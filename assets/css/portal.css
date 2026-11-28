@@ -2447,6 +2447,9 @@
         justify-content: flex-start;
     }
 
+}
+
+@media (max-width: 620px) {
     .algorithm-entry-grid {
         grid-template-columns: 1fr;
     }
