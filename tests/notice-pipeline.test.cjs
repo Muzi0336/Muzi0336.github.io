@@ -213,6 +213,28 @@ function git(cwd, args) {
 
 test('source config keeps approved source state separate and rejects unsafe endpoints', () => {
   const config = sources.loadSourceConfig();
+  const globalConfig = JSON.parse(fs.readFileSync(
+    path.join(root, 'assets', 'notices', '_build', 'source-config.json'),
+    'utf8'
+  ));
+  assert.deepEqual(Object.keys(globalConfig), [
+    'schemaVersion',
+    'crossVerification',
+    'scopes'
+  ]);
+  for (const field of sources.AUTOMATION_FIELDS) {
+    assert.equal(Object.prototype.hasOwnProperty.call(globalConfig, field), false);
+  }
+  const lanqiao = JSON.parse(fs.readFileSync(
+    path.join(root, 'assets', 'contests', 'lanqiao.json'),
+    'utf8'
+  ));
+  assert.equal(lanqiao.automation.sources.some((source) =>
+    source.id === 'lanqiao-individual'), true);
+  assert.deepEqual(
+    lanqiao.automation.coverage.map((entry) => entry.contestId),
+    Array(lanqiao.automation.coverage.length).fill('lanqiao')
+  );
   assert.equal(config.sources.length >= 2, true);
   assert.equal(config.crossVerification.enabled, true);
   assert.match(config.crossVerification.reason, /Independent official families/);
@@ -233,6 +255,28 @@ test('source config keeps approved source state separate and rejects unsafe endp
     source.id === 'hitwh-cnsoftbei-2026-repost' && source.tier === 'repost'), true);
   assert.equal(config.sources.some((source) =>
     source.id === 'sanchuang-spa' || source.id === 'challenge-cup-spa'), false);
+  assert.deepEqual(config.sources.map((source) => source.id), [
+    'lanqiao-individual',
+    'ncccu-2026',
+    'jmu-cyxx-ncccu-2026',
+    'c4-bdc-2026',
+    'cmit-2026',
+    'cnsoftbei-2026',
+    'hitwh-cnsoftbei-2026-repost',
+    'mcm-2026',
+    'jlu-c4-gplt-2026',
+    'cmit-ysu-2026',
+    'cmit-hytc-2026',
+    'mcm-nuaa-2026',
+    'mcm-neepu-2026'
+  ]);
+  assert.equal(config.sources.some((source) =>
+    Object.prototype.hasOwnProperty.call(source, 'collectionOrder')), false);
+  assert.deepEqual(config.trackTargets.slice(0, 2).map((target) =>
+    target.contestId + ':' + target.trackId), [
+    'lanqiao:lanqiao-software',
+    'lanqiao:lanqiao-electronics'
+  ]);
   const expectedTracks = [
     'lanqiao:lanqiao-software',
     'lanqiao:lanqiao-electronics',
@@ -291,6 +335,78 @@ test('source config keeps approved source state separate and rejects unsafe endp
   assert.equal(ncccu.captureStatus, 'partial');
   assert.throws(() => collector.approvedUrl('https://127.0.0.1/notice', ['127.0.0.1']),
     /private IP/);
+});
+
+test('tracked source overlays add independent CMIT and MCM verification', () => {
+  const config = sources.loadSourceConfig();
+  for (const id of [
+    'cmit-ysu-2026',
+    'cmit-hytc-2026',
+    'mcm-nuaa-2026',
+    'mcm-neepu-2026'
+  ]) {
+    const source = config.sources.find((entry) => entry.id === id);
+    assert.equal(source.parser, 'html');
+    assert.equal(source.tier, 'secondary');
+    assert.equal(source.extract.scope.region, '全国');
+  }
+  const cmit = config.coverage.find((entry) =>
+    entry.contestId === 'cmit-2026' && entry.trackId === 'cmit-2026-main');
+  const mcm = config.coverage.find((entry) =>
+    entry.contestId === 'mcm-2026' && entry.trackId === 'mcm-2026-main');
+  assert.deepEqual(cmit.sourceIds, [
+    'cmit-2026',
+    'cmit-ysu-2026',
+    'cmit-hytc-2026'
+  ]);
+  assert.deepEqual(mcm.sourceIds, [
+    'mcm-2026',
+    'mcm-nuaa-2026',
+    'mcm-neepu-2026'
+  ]);
+
+  const parse = (id, html) => {
+    const source = config.sources.find((entry) => entry.id === id);
+    return collector.parseGenericHtml(html, {
+      url: source.url,
+      sourceDefinition: source
+    });
+  };
+  const items = [
+    parse('cmit-ysu-2026', `
+      <div>三、赛程安排 报名时间：即日起—2026年10月23日23:59
+      校赛时间：2026年10月24日—2026年10月28日 四、其他事项</div>
+    `),
+    parse('cmit-hytc-2026', `
+      <div>（三）时间安排 报名注册、提交作品参赛时间：截止到10月23日23:59:59
+      注：过期不再审核。四、奖项设置</div>
+    `),
+    parse('mcm-nuaa-2026', `
+      <div>一、竞赛信息 竞赛时间 ： 202 6 年9月 10 日18时至9月 13 日20时
+      竞赛内容：测试 二、参赛对象</div>
+    `),
+    parse('mcm-neepu-2026', `
+      <div>2026 年“高教社杯”全国大学生数学建模竞赛将于 9 月 10 日（周四）
+      18 时至 9 月 13 日（周日） 20 时举行，此前 校内报名通知。</div>
+    `)
+  ];
+  const checked = crossCheck.applyCrossChecks({ items }, config).items;
+  const cmitRecord = checked.find((item) => item.sourceId === 'cmit-ysu-2026')
+    .factRecords.find((record) => record.field === 'registrationEnd');
+  assert.equal(cmitRecord.value, '2026-10-23T23:59:00+08:00');
+  assert.equal(cmitRecord.evidence.verification.status, 'confirmed');
+  assert.deepEqual(cmitRecord.evidence.verification.families, [
+    'hytc-cmit',
+    'ysu-cmit'
+  ]);
+  const mcmRecord = checked.find((item) => item.sourceId === 'mcm-nuaa-2026')
+    .factRecords.find((record) => record.field === 'examStart');
+  assert.equal(mcmRecord.value, '2026-09-10T18:00:00+08:00');
+  assert.equal(mcmRecord.evidence.verification.status, 'confirmed');
+  assert.deepEqual(mcmRecord.evidence.verification.families, [
+    'neepu-mcm',
+    'nuaa-mcm'
+  ]);
 });
 
 test('generic source reports partial when its configured rules produce no facts', async () => {

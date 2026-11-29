@@ -1,0 +1,170 @@
+{
+  "sources": [
+    {
+      "id": "cmit-ysu-2026",
+      "parser": "html",
+      "family": "ysu-cmit",
+      "tier": "secondary",
+      "title": "燕山大学 · 2026 CMIT 全国报名截止",
+      "url": "https://cxcy.ysu.edu.cn/info/1043/4151.htm",
+      "hosts": ["cxcy.ysu.edu.cn"],
+      "attachmentHosts": ["cxcy.ysu.edu.cn"],
+      "limits": { "maxPages": 1, "maxDetails": 1, "maxBytes": 2097152, "timeoutMs": 20000 },
+      "extract": {
+        "attachments": false,
+        "contentStartRegex": "三、赛程安排",
+        "contentEndRegex": "四、其他事项",
+        "year": "2026",
+        "scope": { "season": "2026", "region": "全国", "group": "", "stage": "全部阶段" },
+        "rules": [
+          {
+            "contestId": "cmit-2026",
+            "trackId": "cmit-2026-main",
+            "phase": "registration",
+            "field": "registrationEnd",
+            "regex": "报名时间[：:]即日起[—–-](?<year>\\d{4})年(?<month>\\d{1,2})月(?<day>\\d{1,2})日(?<hour>\\d{1,2}):(?<minute>\\d{2})"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cmit-hytc-2026",
+      "parser": "html",
+      "family": "hytc-cmit",
+      "tier": "secondary",
+      "title": "淮阴师范学院 · 2026 CMIT 官网报名及提交截止",
+      "url": "https://jwc.hytc.edu.cn/info/1602/34687.htm",
+      "hosts": ["jwc.hytc.edu.cn"],
+      "attachmentHosts": ["jwc.hytc.edu.cn"],
+      "limits": { "maxPages": 1, "maxDetails": 1, "maxBytes": 2097152, "timeoutMs": 20000 },
+      "extract": {
+        "attachments": false,
+        "contentStartRegex": "（三）时间安排",
+        "contentEndRegex": "四、奖项设置",
+        "year": "2026",
+        "scope": { "season": "2026", "region": "全国", "group": "", "stage": "全部阶段" },
+        "rules": [
+          {
+            "contestId": "cmit-2026",
+            "trackId": "cmit-2026-main",
+            "phase": "registration",
+            "field": "registrationEnd",
+            "regex": "报名注册、提交作品参赛时间[：:]截止到(?<month>\\d{1,2})月(?<day>\\d{1,2})日(?<hour>\\d{1,2}):(?<minute>\\d{2}):\\d{2}"
+          },
+          {
+            "contestId": "cmit-2026",
+            "trackId": "cmit-2026-main",
+            "phase": "submission",
+            "field": "submissionEnd",
+            "regex": "报名注册、提交作品参赛时间[：:]截止到(?<month>\\d{1,2})月(?<day>\\d{1,2})日(?<hour>\\d{1,2}):(?<minute>\\d{2}):\\d{2}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mcm-nuaa-2026",
+      "parser": "html",
+      "family": "nuaa-mcm",
+      "tier": "secondary",
+      "title": "南京航空航天大学 · 2026 高教社杯全国竞赛时间",
+      "url": "https://aao.nuaa.edu.cn/2026/0618/c8222a402024/page.htm",
+      "hosts": ["aao.nuaa.edu.cn"],
+      "attachmentHosts": ["aao.nuaa.edu.cn"],
+      "limits": { "maxPages": 1, "maxDetails": 1, "maxBytes": 2097152, "timeoutMs": 20000 },
+      "extract": {
+        "attachments": false,
+        "contentStartRegex": "一\\s*、\\s*竞赛信息",
+        "contentEndRegex": "二、参赛对象",
+        "year": "2026",
+        "scope": { "season": "2026", "region": "全国", "group": "", "stage": "全部阶段" },
+        "rules": [
+          {
+            "contestId": "mcm-2026",
+            "trackId": "mcm-2026-main",
+            "phase": "competition",
+            "field": "examStart",
+            "regex": "竞赛时间\\s*[：:][\\s\\S]{0,30}?(?<month>\\d{1,2})\\s*月\\s*(?<day>\\d{1,2})\\s*日\\s*(?<hour>\\d{1,2})\\s*时"
+          },
+          {
+            "contestId": "mcm-2026",
+            "trackId": "mcm-2026-main",
+            "phase": "competition",
+            "field": "examEnd",
+            "regex": "至\\s*(?<month>\\d{1,2})\\s*月\\s*(?<day>\\d{1,2})\\s*日\\s*(?<hour>\\d{1,2})\\s*时"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mcm-neepu-2026",
+      "parser": "html",
+      "family": "neepu-mcm",
+      "tier": "secondary",
+      "title": "东北电力大学 · 2026 高教社杯全国竞赛时间",
+      "url": "https://jwc.neepu.edu.cn/info/1014/11868.htm",
+      "hosts": ["jwc.neepu.edu.cn"],
+      "attachmentHosts": ["jwc.neepu.edu.cn"],
+      "limits": { "maxPages": 1, "maxDetails": 1, "maxBytes": 2097152, "timeoutMs": 20000 },
+      "extract": {
+        "attachments": false,
+        "contentStartRegex": "2026\\s*年“高教社杯”全国大学生数学建模竞赛将于",
+        "contentEndRegex": "此前",
+        "year": "2026",
+        "scope": { "season": "2026", "region": "全国", "group": "", "stage": "全部阶段" },
+        "rules": [
+          {
+            "contestId": "mcm-2026",
+            "trackId": "mcm-2026-main",
+            "phase": "competition",
+            "field": "examStart",
+            "regex": "(?<month>\\d{1,2})\\s*月\\s*(?<day>\\d{1,2})\\s*日[^。]{0,20}?(?<hour>\\d{1,2})\\s*时"
+          },
+          {
+            "contestId": "mcm-2026",
+            "trackId": "mcm-2026-main",
+            "phase": "competition",
+            "field": "examEnd",
+            "regex": "至\\s*(?<month>\\d{1,2})\\s*月\\s*(?<day>\\d{1,2})\\s*日[^。]{0,20}?(?<hour>\\d{1,2})\\s*时"
+          }
+        ]
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "contestId": "cmit-2026",
+      "trackId": "cmit-2026-main",
+      "status": "enabled",
+      "sourceIds": ["cmit-2026", "cmit-ysu-2026", "cmit-hytc-2026"],
+      "urls": [
+        "https://www.cmit.cn/html/tongzhigonggao/show-144-45826-1.html",
+        "https://cxcy.ysu.edu.cn/info/1043/4151.htm",
+        "https://jwc.hytc.edu.cn/info/1602/34687.htm"
+      ],
+      "reason": "官方主通知与两所高校独立组织通知共同核验 2026-10-23 23:59 全国报名/作品提交截止；高校校内推荐安排不纳入全国字段"
+    },
+    {
+      "contestId": "mcm-2026",
+      "trackId": "mcm-2026-main",
+      "status": "enabled",
+      "sourceIds": ["mcm-2026", "mcm-nuaa-2026", "mcm-neepu-2026"],
+      "urls": [
+        "https://www.mcm.edu.cn/html_cn/node/d6fd7a0ee8f3a3d525e30af1c365fcec.html",
+        "https://aao.nuaa.edu.cn/2026/0618/c8222a402024/page.htm",
+        "https://jwc.neepu.edu.cn/info/1014/11868.htm"
+      ],
+      "reason": "两所高校独立组织通知均给出 2026-09-10 18:00 至 09-13 20:00 全国竞赛时间；校内报名截止不作为全国字段"
+    },
+    {
+      "contestId": "sanchuang",
+      "trackId": "sanchuang-domestic",
+      "status": "disabled",
+      "sourceIds": [],
+      "urls": [
+        "https://www.3chuang.net/#/news-notice-detail/179",
+        "https://www.3chuang.net/#/news-notice-detail/180"
+      ],
+      "reason": "第十七届官方 API 已核实启动与省级承办安排，但未检索到可核验全国报名/赛程字段的 2026-2027 高校独立原文；检索到的多数高校页面为第十六届或校内选拔，不启用"
+    }
+  ]
+}

@@ -4,6 +4,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const CONFIG_PATH = path.join(__dirname, 'source-config.json');
+const OVERLAY_PATH = path.join(__dirname, 'source-overlays.json');
+const CONTEST_DIR = path.resolve(__dirname, '..', '..', 'contests');
+const AUTOMATION_FIELDS = ['sources', 'trackTargets', 'coverage'];
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -70,6 +73,125 @@ function validateSource(source, index) {
   }
 }
 
+function validateContestAutomation(contest, filename) {
+  const automation = contest.automation;
+  if (automation === undefined) return;
+  assert(automation && typeof automation === 'object' && !Array.isArray(automation),
+    filename + '.automation must be an object.');
+  for (const field of AUTOMATION_FIELDS) {
+    if (automation[field] !== undefined) {
+      assert(Array.isArray(automation[field]),
+        filename + '.automation.' + field + ' must be an array.');
+    }
+  }
+  if (automation.collectionOrder !== undefined) {
+    assert(Number.isInteger(automation.collectionOrder) &&
+      automation.collectionOrder > 0,
+    filename + '.automation.collectionOrder must be a positive integer.');
+  }
+  (automation.trackTargets || []).forEach((target, index) => {
+    assert(target && target.contestId === contest.id,
+      filename + '.automation.trackTargets[' + index +
+      '] must belong to contest ' + contest.id + '.');
+  });
+  (automation.coverage || []).forEach((entry, index) => {
+    assert(entry && entry.contestId === contest.id,
+      filename + '.automation.coverage[' + index +
+      '] must belong to contest ' + contest.id + '.');
+  });
+  (automation.sources || []).forEach((source, index) => {
+    if (source && source.collectionOrder !== undefined) {
+      assert(Number.isInteger(source.collectionOrder) && source.collectionOrder > 0,
+        filename + '.automation.sources[' + index +
+        '].collectionOrder must be a positive integer.');
+    }
+  });
+}
+
+function readContestAutomation(directory) {
+  assert(fs.existsSync(directory), 'Contest config directory is missing: ' + directory);
+  const files = fs.readdirSync(directory)
+    .filter((name) => name.endsWith('.json'))
+    .sort();
+  assert(files.length, 'Contest config directory has no JSON files.');
+  const result = {
+    sources: [],
+    trackTargets: [],
+    coverage: [],
+    contests: []
+  };
+  for (const filename of files) {
+    let contest;
+    try {
+      contest = JSON.parse(fs.readFileSync(path.join(directory, filename), 'utf8'));
+    } catch (error) {
+      throw new Error(filename + ' is not valid JSON: ' + error.message);
+    }
+    assert(contest && typeof contest === 'object' && !Array.isArray(contest),
+      filename + ' must contain a contest object.');
+    assert(typeof contest.id === 'string' && contest.id,
+      filename + ' must contain a contest id.');
+    validateContestAutomation(contest, filename);
+    result.contests.push({
+      filename,
+      contest,
+      automation: contest.automation || {}
+    });
+  }
+  result.contests.sort((left, right) =>
+    Number(left.automation.collectionOrder || Number.MAX_SAFE_INTEGER) -
+      Number(right.automation.collectionOrder || Number.MAX_SAFE_INTEGER) ||
+    left.filename.localeCompare(right.filename));
+  const sourceRows = [];
+  for (const item of result.contests) {
+    const automation = item.automation;
+    for (const field of AUTOMATION_FIELDS) {
+      if (field === 'sources') {
+        sourceRows.push(...clone(automation[field] || []).map((source) => ({
+          source,
+          order: Number(source.collectionOrder || Number.MAX_SAFE_INTEGER)
+        })));
+      } else {
+        result[field].push(...clone(automation[field] || []));
+      }
+    }
+  }
+  result.sources = sourceRows.sort((left, right) =>
+    left.order - right.order ||
+    left.source.id.localeCompare(right.source.id)).map((row) => {
+    delete row.source.collectionOrder;
+    return row.source;
+  });
+  delete result.contests;
+  return result;
+}
+
+function readSourceOverlays(file) {
+  if (!fs.existsSync(file)) return { sources: [], coverage: [] };
+  let overlay;
+  try {
+    overlay = JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch (error) {
+    throw new Error('source-overlays.json is not valid JSON: ' + error.message);
+  }
+  assert(overlay && typeof overlay === 'object' && !Array.isArray(overlay),
+    'Source overlays must be an object.');
+  assert(overlay.sources === undefined || Array.isArray(overlay.sources),
+    'Source overlay sources must be an array.');
+  assert(overlay.coverage === undefined || Array.isArray(overlay.coverage),
+    'Source overlay coverage must be an array.');
+  return {
+    sources: clone(overlay.sources || []),
+    coverage: clone(overlay.coverage || [])
+  };
+}
+
+function mergeByKey(base, overlays, keyFor) {
+  const result = new Map((base || []).map((entry) => [keyFor(entry), clone(entry)]));
+  for (const entry of overlays || []) result.set(keyFor(entry), clone(entry));
+  return [...result.values()];
+}
+
 function validateConfig(config) {
   assert(config && typeof config === 'object', 'Source config must be an object.');
   assert(config.schemaVersion === 1, 'Unsupported source config version.');
@@ -133,7 +255,23 @@ function validateConfig(config) {
 function loadSourceConfig(options) {
   const opts = options || {};
   const file = opts.file || CONFIG_PATH;
-  return validateConfig(JSON.parse(fs.readFileSync(file, 'utf8')));
+  const globalConfig = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const legacyFields = AUTOMATION_FIELDS.filter((field) =>
+    Object.prototype.hasOwnProperty.call(globalConfig, field));
+  assert(!legacyFields.length,
+    'Per-contest automation must live in assets/contests/*.json, not source-config.json: ' +
+    legacyFields.join(', '));
+  const contestAutomation = readContestAutomation(
+    opts.contestDir || path.resolve(path.dirname(file), '..', '..', 'contests'));
+  const overlays = readSourceOverlays(
+    opts.overlayFile || path.resolve(path.dirname(file), 'source-overlays.json'));
+  const merged = Object.assign({}, globalConfig, contestAutomation, {
+    sources: mergeByKey(contestAutomation.sources, overlays.sources,
+      (source) => source.id),
+    coverage: mergeByKey(contestAutomation.coverage, overlays.coverage,
+      (entry) => entry.contestId + ':' + entry.trackId)
+  });
+  return validateConfig(merged);
 }
 
 function sourceById(config, id) {
@@ -164,7 +302,13 @@ function sourceStatusReport(capture, config) {
 
 module.exports = {
   CONFIG_PATH,
+  OVERLAY_PATH,
+  CONTEST_DIR,
+  AUTOMATION_FIELDS,
   validateConfig,
+  validateContestAutomation,
+  readContestAutomation,
+  readSourceOverlays,
   loadSourceConfig,
   sourceById,
   sourceStatusReport,
