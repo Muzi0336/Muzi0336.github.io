@@ -7,7 +7,9 @@ const {
   collectAll,
   captureFingerprint
 } = require('./collector.cjs');
-const { persistCapture } = require('./persist.cjs');
+const { persistCapture, noticeIdForItem } = require('./persist.cjs');
+const { loadSourceConfig } = require('./source-config.cjs');
+const crossCheck = require('./cross-check.cjs');
 
 function loadArchive() {
   const modulePath = process.env.NOTICES_ARCHIVE_MODULE || path.join(__dirname, 'archive.cjs');
@@ -34,6 +36,7 @@ function writeSummary(capture, changed, result) {
   if (!process.env.GITHUB_STEP_SUMMARY) return;
   const sourceRows = (capture.sources || []).map((source) =>
     '| ' + markdownCell(source.id) +
+    ' | ' + markdownCell(source.sourceStatus || 'unknown') +
     ' | ' + markdownCell(source.status) +
     ' | ' + markdownCell(source.pages) +
     ' | ' + markdownCell(source.items) +
@@ -55,6 +58,9 @@ function writeSummary(capture, changed, result) {
     (total, item) => total + (item.relations || []).length,
     0
   );
+  const changeCount = result && Array.isArray(result.changes)
+    ? result.changes.reduce((total, change) => total + (change.fields || []).length, 0)
+    : 0;
   const text = [
     '## Notice source sync',
     '',
@@ -62,13 +68,19 @@ function writeSummary(capture, changed, result) {
     'Capture: `' + captureFingerprint(capture).slice(0, 12) + '`',
     'Items: `' + capture.items.length + '`',
     'Relations: `' + relationCount + '`',
-    'Archive result: `' + markdownCell(JSON.stringify(result || {})) + '`',
+    'Field changes: `' + changeCount + '`',
+    'Archive result: `' + markdownCell(JSON.stringify({
+      changed: Boolean(result && result.changed),
+      written: Number(result && result.written || 0),
+      preserved: Number(result && result.preserved || 0),
+      skipped: Boolean(result && result.skipped)
+    })) + '`',
     '',
     '### Sources',
     '',
-    '| Source | Status | Pages | Items |',
-    '| --- | --- | ---: | ---: |',
-    ...(sourceRows.length ? sourceRows : ['| - | - | 0 | 0 |']),
+    '| Source | Source status | Capture status | Pages | Items |',
+    '| --- | --- | --- | ---: | ---: |',
+    ...(sourceRows.length ? sourceRows : ['| - | - | - | 0 | 0 |']),
     '',
     '### Failures',
     '',
@@ -85,13 +97,67 @@ function writeSummary(capture, changed, result) {
   fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, text);
 }
 
+function reviewReport(capture, archiveResult, config) {
+  const itemById = new Map((capture.items || []).map((item) => [
+    noticeIdForItem(item),
+    item
+  ]));
+  return {
+    sources: crossCheck.reviewReport(capture, config).sources,
+    failures: (capture.failures || []).map((failure) => ({
+      sourceId: failure.sourceId,
+      scope: failure.scope,
+      officialId: failure.officialId || '',
+      message: failure.message
+    })),
+    changes: (archiveResult && archiveResult.changes || []).map((change) => {
+      const item = itemById.get(change.id) || {};
+      return Object.assign({}, change, {
+        reviewReasons: item.review && item.review.reasons || [],
+        reposts: item.reposts || [],
+        verification: item.verification || null,
+        evidence: Object.keys(item.fieldEvidence || {}).sort().map((field) => ({
+          field,
+          value: item.facts && item.facts[field] || null,
+          evidence: item.fieldEvidence[field]
+        }))
+      });
+    })
+  };
+}
+
+function writeReviewArtifacts(capture, archiveResult, config, options) {
+  const opts = options || {};
+  const root = path.resolve(opts.root || path.resolve(__dirname, '..', '..', '..'));
+  const cache = path.join(root, '.cache', 'notices');
+  fs.mkdirSync(cache, { recursive: true });
+  const report = reviewReport(capture, archiveResult, config);
+  const sourceState = {
+    sources: crossCheck.reviewReport(capture, config).sources,
+    failures: report.failures
+  };
+  const reportPath = opts.reportPath || path.join(cache, 'review-report.json');
+  const statePath = opts.statePath || path.join(cache, 'source-status.json');
+  for (const file of [reportPath, statePath]) {
+    const relative = path.relative(cache, path.resolve(file));
+    if (!relative || relative.startsWith('..') || path.isAbsolute(relative)) {
+      throw new Error('Notice review artifacts must stay under .cache/notices.');
+    }
+  }
+  fs.writeFileSync(reportPath, JSON.stringify(report, null, 2) + '\n');
+  fs.writeFileSync(statePath, JSON.stringify(sourceState, null, 2) + '\n');
+  return { report, reportPath, statePath };
+}
+
 async function sync(options) {
   const opts = options || {};
-  const capture = await collectAll({
+  const config = opts.sourceConfig || loadSourceConfig();
+  const collected = await collectAll({
     fetch: opts.fetch,
     season: opts.season,
     collectors: opts.collectors,
-    targets: opts.targets,
+    targets: opts.targets || config.trackTargets,
+    sourceConfig: config,
     maxPages: opts.maxPages,
     maxDetails: opts.maxDetails,
     concurrency: opts.concurrency,
@@ -99,8 +165,23 @@ async function sync(options) {
     maxBytes: opts.maxBytes,
     homepageUrl: opts.homepageUrl,
     noticeIndexUrl: opts.noticeIndexUrl,
-    attachmentHosts: opts.attachmentHosts
+    attachmentHosts: opts.attachmentHosts,
+    downloadDocuments: opts.downloadDocuments === true,
+    artifactRoot: opts.artifactRoot,
+    maxAttachmentsPerNotice: opts.maxAttachmentsPerNotice,
+    maxAttachmentBytes: opts.maxAttachmentBytes,
+    aiEnabled: opts.aiEnabled,
+    aiExtractor: opts.aiExtractor,
+    aiEndpoint: opts.aiEndpoint,
+    aiApiKey: opts.aiApiKey,
+    aiModel: opts.aiModel,
+    aiAllowedHosts: opts.aiAllowedHosts,
+    maxAiItems: opts.maxAiItems,
+    ocr: opts.ocr
   });
+  const capture = opts.crossCheck === false
+    ? collected
+    : crossCheck.applyCrossChecks(collected, config);
   if (!capture.items.length) {
     const archiveResult = {
       changed: false,
@@ -109,6 +190,11 @@ async function sync(options) {
     };
     writeGithubOutput(false);
     writeSummary(capture, false, archiveResult);
+    writeReviewArtifacts(capture, archiveResult, config, {
+      root: opts.root,
+      reportPath: opts.reportPath,
+      statePath: opts.statePath
+    });
     if ((opts.eventName || process.env.GITHUB_EVENT_NAME) === 'schedule') {
       throw new Error('No official notice could be collected; scheduled sync has no fallback update.');
     }
@@ -131,6 +217,11 @@ async function sync(options) {
       writeIndex: opts.writeIndex === true
     });
   const changed = changedFrom(archiveResult);
+  writeReviewArtifacts(capture, archiveResult, config, {
+    root: opts.root,
+    reportPath: opts.reportPath,
+    statePath: opts.statePath
+  });
   writeGithubOutput(changed);
   writeSummary(capture, changed, archiveResult);
   return {
@@ -143,7 +234,19 @@ async function sync(options) {
 }
 
 async function main() {
-  const result = await sync();
+  const aiAllowedHosts = String(process.env.NOTICE_AI_ALLOWED_HOSTS || '')
+    .split(',').map((value) => value.trim()).filter(Boolean);
+  const result = await sync({
+    downloadDocuments: process.env.NOTICE_DOWNLOAD_DOCUMENTS === '1',
+    artifactRoot: path.join(process.cwd(), '.cache', 'notices', 'raw'),
+    ocr: process.env.NOTICE_OCR === '1',
+    aiEnabled: Boolean(process.env.NOTICE_AI_API_KEY),
+    aiEndpoint: process.env.NOTICE_AI_API_URL,
+    aiApiKey: process.env.NOTICE_AI_API_KEY,
+    aiModel: process.env.NOTICE_AI_MODEL,
+    aiAllowedHosts: aiAllowedHosts.length ? aiAllowedHosts : undefined,
+    maxAiItems: Number(process.env.NOTICE_AI_MAX_ITEMS || 10)
+  });
   console.log(JSON.stringify({
     changed: result.changed,
     capture: captureFingerprint(result.capture),
@@ -166,6 +269,8 @@ module.exports = {
   persistCapture,
   writeGithubOutput,
   writeSummary,
+  reviewReport,
+  writeReviewArtifacts,
   sync,
   main
 };

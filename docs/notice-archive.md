@@ -34,6 +34,10 @@ node assets/notices/_build/archive.cjs --check
   `needs-review` 且 `countdownEligible: false`。
 - 附件公告只保留官方来源、发布时间、已知赛道和核查理由，不从官网首页替附件推断阶段。
 - 有效赛程由索引构建时的当前 `active` 阶段合成。撤回或待查阶段不会污染首页与赛事目录。
+- HTML、PDF、DOCX、图片和 OCR/AI 证据可在阶段中保存 `excerpt`、`page`、`image`、
+  `extraction`、`verification`；日期必须有原文证据，缺失时保持待审核。
+- 年度、地区、组别和阶段信息保存在 revision/phase 的 `scope` 中，不匹配的赛道组合
+  不得自动进入有效赛程。
 
 ## 关系与撤回
 

@@ -155,6 +155,25 @@
     return labels[String(type || '')] || '关联';
   }
 
+  function evidenceMarkup(evidence) {
+    if (!evidence || typeof evidence !== 'object') return '';
+    var locator = href(evidence.locator);
+    var location = [];
+    if (evidence.page) location.push('第 ' + escapeHtml(String(evidence.page)) + ' 页');
+    if (evidence.image) location.push('图片 ' + escapeHtml(String(evidence.image)));
+    var verification = evidence.verification && evidence.verification.status
+      ? '<span>核验：' + escapeHtml(evidence.verification.status) + '</span>'
+      : '';
+    return '<details class="verify-note"><summary>字段依据</summary>' +
+      '<p>' + escapeHtml(evidence.label || evidence.kind || '官方来源') +
+      (location.length ? ' · ' + location.join(' · ') : '') + '</p>' +
+      (evidence.excerpt ? '<blockquote>' + escapeHtml(evidence.excerpt) + '</blockquote>' : '') +
+      '<p>' + (locator
+        ? '<a href="' + escapeHtml(locator) + '" target="_blank" rel="noopener noreferrer">' +
+          escapeHtml(evidence.locator) + '</a>'
+        : escapeHtml(evidence.locator || '未提供定位')) + verification + '</p></details>';
+  }
+
   function stageMarkup(notice, stage, activeId) {
     var active = activeId === stage.id;
     var detailLink = href(stage.noticeHref || notice.noticeHref) ||
@@ -175,7 +194,8 @@
       '<div class="notice-detail-stage-links">' +
       (detailLink ? '<a href="' + escapeHtml(detailLink) + '">本节点链接</a>' : '') +
       (practice ? '<a href="' + escapeHtml(practice.href) + '">' +
-        escapeHtml(practice.label) + '</a>' : '') + '</div></section>';
+        escapeHtml(practice.label) + '</a>' : '') + '</div>' +
+      evidenceMarkup(stage.evidence) + '</section>';
   }
 
   function renderError(message) {

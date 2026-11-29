@@ -1,0 +1,150 @@
+name: Collect notices and open review PR
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notice-collection
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      changed: ${{ steps.sync.outputs.changed }}
+    permissions:
+      contents: read
+    steps:
+      - name: Check out main without write credentials
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: '24'
+
+      - name: Install bounded PDF and OCR helpers
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-chi-sim
+
+      - name: Collect and validate official notices
+        id: sync
+        env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          NOTICE_DOWNLOAD_DOCUMENTS: '1'
+          NOTICE_OCR: '1'
+          NOTICE_AI_API_URL: ${{ secrets.NOTICE_AI_API_URL }}
+          NOTICE_AI_API_KEY: ${{ secrets.NOTICE_AI_API_KEY }}
+          NOTICE_AI_MODEL: ${{ secrets.NOTICE_AI_MODEL }}
+          NOTICE_AI_ALLOWED_HOSTS: ${{ secrets.NOTICE_AI_ALLOWED_HOSTS }}
+        run: node assets/notices/_build/sync.cjs
+
+      - name: Rebuild derived notice index
+        if: steps.sync.outputs.changed == 'true'
+        run: node assets/notices/_build/archive.cjs
+
+      - name: Run tests before publishing a review PR
+        if: steps.sync.outputs.changed == 'true'
+        run: node --test tests/*.test.cjs
+
+      - name: Build review patch
+        if: steps.sync.outputs.changed == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .cache/notices
+          git diff -- assets/notices/archive assets/notices/index.json > .cache/notices/notice-sync.patch
+          test -s .cache/notices/notice-sync.patch
+          node .github/scripts/notice-pr.cjs --check-report
+
+      - name: Upload reviewable notice update
+        if: steps.sync.outputs.changed == 'true'
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        with:
+          name: notice-sync-review
+          path: |
+            .cache/notices/notice-sync.patch
+            .cache/notices/review-report.json
+            .cache/notices/source-status.json
+          if-no-files-found: error
+          retention-days: 7
+
+  create-pr:
+    needs: collect
+    if: needs.collect.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Check out main for PR branch only
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: '24'
+
+      - name: Download validated notice patch
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: notice-sync-review
+          path: .cache/notices
+
+      - name: Apply and verify review patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git apply --index .cache/notices/notice-sync.patch
+          if git diff --cached --name-only | grep -Ev '^assets/notices/(archive/[^/]+\.md|index\.json)$'; then
+            echo "Review patch contains files outside notice data." >&2
+            exit 1
+          fi
+          node .github/scripts/notice-pr.cjs --check-report
+          node .github/scripts/notice-pr.cjs --output .cache/notices/pr-body.md
+
+      - name: Commit review branch and open or update PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: automation/notice-sync
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$BRANCH"
+          git commit -m "chore: prepare official notice data review"
+          EXPECTED="$(git ls-remote --heads origin "refs/heads/$BRANCH" | awk '{print $1}')"
+          if [ -n "$EXPECTED" ]; then
+            git push --force-with-lease="refs/heads/$BRANCH:$EXPECTED" \
+              origin "HEAD:refs/heads/$BRANCH"
+          else
+            git push origin "HEAD:refs/heads/$BRANCH"
+          fi
+          PR_NUMBER="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$PR_NUMBER" ]; then
+            gh pr edit "$PR_NUMBER" \
+              --title "chore: review official notice data" \
+              --body-file .cache/notices/pr-body.md
+          else
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore: review official notice data" \
+              --body-file .cache/notices/pr-body.md
+          fi

@@ -875,8 +875,45 @@ test('runtime archive code has no legacy catalog or overlay input and UI exposes
   const detail = fs.readFileSync(path.join(root, 'assets', 'notices', 'detail.js'), 'utf8');
   assert.match(data, /history: Array\.isArray\(notice\.history\)/);
   assert.match(detail, /notice-detail-history/);
+  assert.match(detail, /evidence\.excerpt/);
+  assert.match(detail, /字段依据/);
   assert.match(detail, /本站收录\/迁入/);
   assert.match(detail, /非官方发布时间/);
   assert.match(detail, /escapeHtml\(historyValue\(change\.from\)\)/);
   assert.match(detail, /escapeHtml\(historyValue\(change\.to\)\)/);
+});
+
+test('real archive includes verified historical contests and keeps uncertain schedules out of current state', () => {
+  const index = archive.buildIndex({ root });
+  const byId = new Map(index.contests.map((contest) => [contest.id, contest]));
+
+  for (const id of ['sanchuang', 'challenge-cup', 'cmit-2026', 'mcm-2026', 'cnsoftbei-2026', 'c4']) {
+    assert.ok(byId.has(id), 'missing contest ' + id);
+  }
+
+  const c4 = byId.get('c4');
+  assert.equal(c4.tracks.length, 5);
+  assert.deepEqual(
+    c4.tracks.map((track) => track.name),
+    ['团体程序设计天梯赛', '大数据挑战赛', '移动应用创新赛', '网络技术挑战赛', '人工智能创意赛']
+  );
+
+  const network = c4.tracks.find((track) => track.id === 'c4-network');
+  assert.equal(network.schedule.registrationEnd, '2026-04-20T23:59:59+08:00');
+  assert.ok(network.schedule.events.some((event) => event.date === '2026-08-29'));
+
+  const bdc = c4.tracks.find((track) => track.id === 'c4-big-data');
+  assert.equal(bdc.schedule.registrationEnd, '2026-07-15T12:00:00+08:00');
+  assert.ok(bdc.schedule.events.some((event) => event.date === '2026-08-29'));
+
+  const softwareCup = byId.get('cnsoftbei-2026').tracks[0];
+  assert.ok(softwareCup.schedule.events.some((event) =>
+    event.phase === 'submission' && event.at === '2026-07-20T15:00:00+08:00'));
+
+  const challenge = byId.get('challenge-cup').tracks[0];
+  assert.equal(challenge.schedule, undefined);
+
+  const cmit = byId.get('cmit-2026');
+  assert.ok(cmit.tracks.find((track) => track.id === 'cmit-2026-main').schedule);
+  assert.equal(cmit.tracks.find((track) => track.id === 'cmit-2026-special').schedule, undefined);
 });

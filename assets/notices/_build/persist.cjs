@@ -126,7 +126,9 @@ function sourceMeta(item, capture) {
     label: title,
     url,
     href: url,
-    season: String(declared.season || item.facts && item.facts.season || '')
+    season: String(declared.season || item.facts && item.facts.season || ''),
+    family: String(declared.family || ''),
+    tier: String(declared.tier || fallback.tier || 'primary')
   };
 }
 
@@ -158,6 +160,10 @@ function phaseStatus(item) {
 function structuredPhase(noticeId, item, match, phase, schedule, field) {
   const id = phaseId(noticeId, match.trackId, phase);
   const date = schedule[field];
+  const fieldEvidence = item.fieldEvidence && (
+    item.fieldEvidence[field] ||
+    item.fieldEvidence[match.trackId + ':' + field]
+  );
   const result = {
     id,
     contestId: String(match.contestId || 'unmatched'),
@@ -169,14 +175,19 @@ function structuredPhase(noticeId, item, match, phase, schedule, field) {
         ? '作品提交'
         : '区域赛 / 省赛',
     status: phaseStatus(item),
-    evidence: {
+    evidence: Object.assign({
       kind: 'official-structured',
       locator: 'source:' + (item.officialId || item.canonicalUrl) + '#' + field,
       label: item.title || '官网结构化赛程'
-    },
+    }, fieldEvidence || {}, {
+      excerpt: String(fieldEvidence && fieldEvidence.excerpt || date || '').slice(0, 1000)
+    }),
     noticeHref: detailHref(noticeId, id),
     countdownEligible: true
   };
+  if (item.scope && Object.keys(item.scope).length) {
+    result.scope = clone(item.scope);
+  }
   if (field === 'examStart') result.start = date;
   else if (field === 'examEnd') result.end = date;
   else if (field === 'examDate') result.date = date;
@@ -189,7 +200,7 @@ function structuredPhase(noticeId, item, match, phase, schedule, field) {
 function genericPhase(noticeId, item, match) {
   const phase = inferPhase(item);
   const id = phaseId(noticeId, match.trackId, phase);
-  return {
+  const result = {
     id,
     contestId: String(match.contestId || 'unmatched'),
     trackId: String(match.trackId || 'unmatched'),
@@ -199,12 +210,17 @@ function genericPhase(noticeId, item, match) {
     evidence: {
       kind: 'official-notice',
       locator: 'notice:' + (item.officialId || item.canonicalUrl || noticeId) + '#body',
-      label: '官方公告原文'
+      label: '官方公告原文',
+      excerpt: String(item.bodyText || item.title || '').slice(0, 1000)
     },
     text: String(item.bodyText || item.title || '原文未提取到阶段日期').slice(0, 1200),
     noticeHref: detailHref(noticeId, id),
     countdownEligible: false
   };
+  if (item.scope && Object.keys(item.scope).length) {
+    result.scope = clone(item.scope);
+  }
+  return result;
 }
 
 function scheduleForTrack(item, trackId) {
@@ -354,12 +370,34 @@ function buildPhases(noticeId, item, existingRevision) {
     left.id.localeCompare(right.id));
 }
 
+function normalizedTitle(value) {
+  return String(value || '')
+    .normalize('NFKC')
+    .replace(/[\s\p{P}\p{S}]+/gu, '')
+    .toLowerCase();
+}
+
 function relationTargetId(relation, item, itemIds, existingRecords) {
   const target = relation && relation.target || {};
   const sourceId = target.sourceId || item.sourceId;
   if (target.officialId) {
     const id = noticeIdFor(sourceId, target.officialId, target.canonicalUrl, target.season);
     if (itemIds.has(id) || existingRecords.has(id)) return id;
+  }
+  if (target.title) {
+    const expected = normalizedTitle(target.title);
+    const candidates = Array.from(existingRecords.values()).map((record) => {
+      const latest = latestRevision(record);
+      const actual = normalizedTitle(latest && latest.title);
+      return { record, actual };
+    }).filter((entry) => entry.actual);
+    const exact = candidates.filter((entry) => entry.actual === expected);
+    const matches = (exact.length ? exact : candidates.filter((entry) =>
+      entry.actual.includes(expected) ||
+      expected.includes(entry.actual))).filter((entry) => {
+      return entry.record.id !== item.id;
+    }).map((entry) => entry.record);
+    if (matches.length === 1) return matches[0].id;
   }
   return '';
 }
@@ -400,6 +438,7 @@ function revisionHash(revision) {
     publishedAt: revision.publishedAt,
     summary: revision.summary,
     reviewReason: revision.reviewReason,
+    scope: revision.scope,
     attachments: revision.attachments,
     relations: revision.relations,
     phases: revision.phases
@@ -435,8 +474,14 @@ function buildRevision(item, capture, existingRecord, recordMap, existingRecords
     attachments: (item.attachments || []).map((attachment) => ({
       label: attachment.title || attachment.filename || attachment.url,
       href: attachment.url,
-      kind: attachment.kind || ''
+      kind: attachment.kind || '',
+      contentType: attachment.contentType || undefined,
+      digest: attachment.digest || undefined,
+      size: attachment.size || undefined,
+      page: attachment.page || undefined,
+      extraction: attachment.extraction || undefined
     })),
+    scope: item.scope && typeof item.scope === 'object' ? clone(item.scope) : {},
     relations,
     phases: buildPhases(id, item, previous),
     contentHash: ''
@@ -475,6 +520,72 @@ function latestRevision(record) {
   return record.revisions[record.currentRevision - 1];
 }
 
+function changeFields(revision) {
+  const fields = {
+    title: revision.title,
+    url: revision.url,
+    publishedAt: revision.publishedAt,
+    summary: revision.summary,
+    status: revision.status,
+    reviewReason: revision.reviewReason,
+    scope: revision.scope,
+    relations: revision.relations,
+    attachments: revision.attachments
+  };
+  for (const phase of revision.phases || []) {
+    const prefix = 'phase:' + phase.id;
+    for (const field of [
+      'label',
+      'phase',
+      'status',
+      'at',
+      'start',
+      'end',
+      'date',
+      'text',
+      'countdownEligible',
+      'evidence',
+      'scope'
+    ]) {
+      fields[prefix + '.' + field] = phase[field];
+    }
+  }
+  return fields;
+}
+
+function describeChanges(previous, incoming) {
+  const before = previous ? changeFields(latestRevision(previous)) : {};
+  const after = changeFields(latestRevision(incoming));
+  const keys = new Set(Object.keys(before).concat(Object.keys(after)));
+  const changes = [];
+  for (const field of Array.from(keys).sort()) {
+    const from = before[field] === undefined ? null : before[field];
+    const to = after[field] === undefined ? null : after[field];
+    if (JSON.stringify(from) === JSON.stringify(to)) continue;
+    changes.push({ field, from, to });
+  }
+  return changes;
+}
+
+function hasConfirmedDates(record) {
+  if (!record) return false;
+  return latestRevision(record).phases.some((phase) =>
+    ['at', 'start', 'end', 'date'].some((field) => phase[field]));
+}
+
+function preserveForFailure(item, previous) {
+  if (!previous) return false;
+  if (item.preserveExisting === true) return true;
+  if (!hasConfirmedDates(previous)) return false;
+  const reasons = item.review && item.review.reasons || [];
+  return reasons.some((reason) => [
+    'document-download-failed',
+    'document-parse-failed',
+    'ai-extraction-failed',
+    'ocr-extraction-failed'
+  ].includes(reason));
+}
+
 function persistCapture(capture, options) {
   const opts = options || {};
   const archive = opts.archive;
@@ -498,10 +609,16 @@ function persistCapture(capture, options) {
   }
 
   const changed = [];
+  const changes = [];
   let written = 0;
+  let preserved = 0;
   for (const item of capture.items) {
     const id = noticeIdForItem(item);
     const previous = existingRecords.get(id) || null;
+    if (preserveForFailure(item, previous)) {
+      preserved += 1;
+      continue;
+    }
     const record = buildRecord(
       item,
       capture,
@@ -516,7 +633,14 @@ function persistCapture(capture, options) {
       recordMap.set(id, previous);
       continue;
     }
-    archive.writeNoticeArchive(root, record);
+    const stored = archive.writeNoticeArchive(root, record);
+    changes.push({
+      id,
+      sourceId: item.sourceId,
+      title: latest.title,
+      url: latest.url,
+      fields: describeChanges(previous, stored.record || record)
+    });
     existingRecords.set(id, record);
     recordMap.set(id, record);
     changed.push(id);
@@ -532,6 +656,8 @@ function persistCapture(capture, options) {
     changedNotices: changed.sort(),
     notices: existingRecords.size,
     written,
+    preserved,
+    changes,
     index: index ? {
       contests: index.contests.length,
       notices: index.notices.length,
@@ -549,5 +675,6 @@ module.exports = {
   buildRelations,
   buildRevision,
   buildRecord,
+  describeChanges,
   persistCapture
 };

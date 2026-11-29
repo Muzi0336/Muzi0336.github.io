@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "lanqiao-individual",
+      "parser": "lanqiao",
+      "family": "lanqiao",
+      "tier": "primary",
+      "title": "蓝桥杯官网 · 个人赛",
+      "url": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html",
+      "hosts": [
+        "dasai.lanqiao.cn"
+      ],
+      "attachmentHosts": [],
+      "season": "2026–2027",
+      "limits": {
+        "maxPages": 1,
+        "maxDetails": 1,
+        "maxBytes": 2097152,
+        "timeoutMs": 20000
+      }
+    },
+    {
+      "id": "ncccu-2026",
+      "parser": "ncccu",
+      "family": "ncccu",
+      "tier": "primary",
+      "title": "全国高校计算机能力挑战赛官网",
+      "url": "https://www.ncccu.org.cn/",
+      "noticeIndexUrl": "https://www.ncccu.org.cn/index/Cms/category.html",
+      "hosts": [
+        "www.ncccu.org.cn",
+        "ncccu.org.cn"
+      ],
+      "attachmentHosts": [
+        "ncccu2026.oss-cn-zhangjiakou.aliyuncs.com"
+      ],
+      "season": "2026",
+      "limits": {
+        "maxPages": 20,
+        "maxDetails": 500,
+        "maxBytes": 2097152,
+        "timeoutMs": 20000,
+        "maxAttachmentsPerNotice": 20,
+        "maxAttachmentBytes": 20971520
+      }
+    }
+  ],
+  "trackTargets": [
+    {
+      "contestId": "lanqiao",
+      "trackId": "lanqiao-software",
+      "aliases": ["软件赛", "软件和信息技术专业人才大赛", "个人赛"]
+    },
+    {
+      "contestId": "lanqiao",
+      "trackId": "lanqiao-electronics",
+      "aliases": ["电子赛", "单片机", "嵌入式", "EDA", "FPGA", "物联网", "5G"]
+    },
+    {
+      "contestId": "lanqiao",
+      "trackId": "lanqiao-ai",
+      "aliases": ["人工智能赛", "智能体开发", "AI 模型应用开发"]
+    },
+    {
+      "contestId": "lanqiao",
+      "trackId": "lanqiao-special",
+      "aliases": ["专项赛", "鸿蒙应用开发"]
+    },
+    {
+      "contestId": "lanqiao",
+      "trackId": "lanqiao-visual-design",
+      "aliases": ["视觉艺术设计赛", "设计赛"]
+    },
+    {
+      "contestId": "lanqiao",
+      "trackId": "lanqiao-digital-tech",
+      "aliases": ["数字科技创新赛", "数字科技应用创新"]
+    },
+    {
+      "contestId": "computer-challenge",
+      "trackId": "computer-challenge-office",
+      "aliases": ["Office高级应用赛", "office高级应用赛", "Office 高级应用赛"]
+    },
+    {
+      "contestId": "computer-challenge",
+      "trackId": "computer-challenge-programming",
+      "aliases": ["程序设计挑战赛"]
+    },
+    {
+      "contestId": "computer-challenge",
+      "trackId": "computer-challenge-ai",
+      "aliases": ["人工智能挑战赛"]
+    },
+    {
+      "contestId": "computer-challenge",
+      "trackId": "computer-challenge-big-data",
+      "aliases": ["大数据挑战赛"]
+    },
+    {
+      "contestId": "computer-challenge",
+      "trackId": "computer-challenge-digital-media",
+      "aliases": ["数字媒体创新设计赛"]
+    }
+  ],
+  "scopes": {
+    "regions": ["全国", "北京", "天津", "上海", "重庆", "河北", "山西", "辽宁", "吉林", "黑龙江", "江苏", "浙江", "安徽", "福建", "江西", "山东", "河南", "湖北", "湖南", "广东", "海南", "四川", "贵州", "云南", "陕西", "甘肃", "青海", "内蒙古", "广西", "西藏", "宁夏", "新疆", "香港", "澳门", "台湾"],
+    "groups": ["本科", "研究生", "高职", "高专", "职业本科", "中职", "A组", "B组", "C组", "常规赛", "实战赛", "国际赛", "主体赛", "专项赛"],
+    "stages": ["校赛", "院赛", "省赛", "区域赛", "国赛", "全国总决赛", "复赛", "决赛", "初赛"]
+  }
+}

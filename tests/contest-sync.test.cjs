@@ -847,9 +847,9 @@ test('explicit relation ids resolve from full history while title-only hints sta
     record = archive.loadNoticeRecords({ root: cache })
       .find((item) => item.id === 'ncccu-2026-500');
     const relation = record.revisions[1].relations[0];
-    assert.equal(relation.noticeId, undefined);
-    assert.equal(relation.targetTitle, '【区域赛（省赛）通知】Office高级应用赛');
-    assert.equal(relation.status, 'pending-review');
+    assert.equal(relation.noticeId, 'ncccu-2026-434');
+    assert.equal(relation.targetTitle, undefined);
+    assert.equal(relation.status, 'resolved');
   } finally {
     fs.rmSync(cache, { recursive: true, force: true });
   }
@@ -926,7 +926,7 @@ test('scheduled all-source failure writes failure summary before throwing', asyn
   }
 });
 
-test('GitHub output keeps the changed contract and workflow runs the new notice sync entry', () => {
+test('GitHub output keeps the changed contract and deployment never collects or writes main', () => {
   const outputDir = createTestCache('notice-github-output-');
   const output = path.join(outputDir, 'output.txt');
   const previous = process.env.GITHUB_OUTPUT;
@@ -944,8 +944,10 @@ test('GitHub output keeps the changed contract and workflow runs the new notice 
     path.join(root, '.github', 'workflows', 'deploy-pages.yml'),
     'utf8'
   );
-  assert.match(workflow, /id: sync/);
-  assert.match(workflow, /node assets\/notices\/_build\/sync\.cjs/);
+  assert.doesNotMatch(workflow, /schedule:/);
+  assert.doesNotMatch(workflow, /node assets\/notices\/_build\/sync\.cjs/);
+  assert.doesNotMatch(workflow, /git push/);
+  assert.match(workflow, /contents: read/);
   assert.doesNotMatch(workflow, /problems\/contest\/_build\/contest-sync/);
 });
 
@@ -964,7 +966,8 @@ test('package helper resolution supports the coordinated .github/scripts path', 
     path.join(root, '.github', 'workflows', 'deploy-pages.yml'),
     'utf8'
   );
-  assert.match(workflow, /node assets\/notices\/_build\/sync\.cjs/);
+  assert.doesNotMatch(workflow, /node assets\/notices\/_build\/sync\.cjs/);
+  assert.doesNotMatch(workflow, /git push/);
   assert.match(workflow, /node \.github\/scripts\/deploy-state\.cjs/);
   assert.match(workflow, /node \.github\/scripts\/package-site\.cjs/);
 });

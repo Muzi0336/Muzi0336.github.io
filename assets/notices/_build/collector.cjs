@@ -1,6 +1,12 @@
 'use strict';
 
 const crypto = require('node:crypto');
+const fs = require('node:fs');
+const net = require('node:net');
+const path = require('node:path');
+const documents = require('./documents.cjs');
+const ai = require('./ai.cjs');
+const { loadSourceConfig } = require('./source-config.cjs');
 
 const MAX_SOURCE_BYTES = 2 * 1024 * 1024;
 const REQUEST_TIMEOUT_MS = 20000;
@@ -228,6 +234,7 @@ function parseLanqiaoPage(html, options) {
 
   const titleMatch = String(html || '').match(/<title[^>]*>([\s\S]*?)<\/title>/i);
   const title = titleMatch ? htmlText(titleMatch[1]) : '蓝桥杯全国大学生软件和信息技术大赛个人赛';
+  const excerpt = match[0];
   return {
     sourceId: 'lanqiao-individual',
     officialId: 'official',
@@ -241,6 +248,28 @@ function parseLanqiaoPage(html, options) {
       registrationStart,
       registrationEnd,
       season
+    },
+    fieldEvidence: {
+      registrationStart: {
+        kind: 'official-structured',
+        locator: (opts.url || SOURCE_URLS.lanqiao) + '#registration',
+        label: '蓝桥杯官网报名时间',
+        excerpt,
+        verification: { status: 'single-source', sourceIds: ['lanqiao-individual'] }
+      },
+      registrationEnd: {
+        kind: 'official-structured',
+        locator: (opts.url || SOURCE_URLS.lanqiao) + '#registration',
+        label: '蓝桥杯官网报名时间',
+        excerpt,
+        verification: { status: 'single-source', sourceIds: ['lanqiao-individual'] }
+      }
+    },
+    scope: {
+      season,
+      region: '全国',
+      group: '',
+      stage: '报名'
     },
     attachments: [],
     relations: [],
@@ -331,6 +360,27 @@ function parseNcccuHomepage(html, options) {
       }
     }
   ].sort((left, right) => left.trackId.localeCompare(right.trackId));
+  const fieldEvidence = {};
+  for (const track of tracks) {
+    const trackName = {
+      'computer-challenge-digital-media': '数字媒体创新设计赛',
+      'computer-challenge-office': 'Office高级应用赛',
+      'computer-challenge-programming': '程序设计挑战赛'
+    }[track.trackId];
+    for (const [field, value] of Object.entries(track.schedule || {})) {
+      const dateTokens = [value, value.replace(/-/g, '/')];
+      const sentence = text.split(/[。；;\n]/).find((part) =>
+        (!trackName || part.includes(trackName)) &&
+        dateTokens.some((token) => part.includes(token))) || text;
+      fieldEvidence[track.trackId + ':' + field] = {
+        kind: 'official-structured',
+        locator: (opts.url || SOURCE_URLS.ncccu) + '#structured-schedule',
+        label: '官网结构化赛程',
+        excerpt: sentence.trim(),
+        verification: { status: 'single-source', sourceIds: ['ncccu-2026'] }
+      };
+    }
+  }
 
   return {
     sourceId: 'ncccu-2026',
@@ -349,6 +399,13 @@ function parseNcccuHomepage(html, options) {
     facts: {
       season: String(seriesYear),
       tracks
+    },
+    fieldEvidence,
+    scope: {
+      season: String(seriesYear),
+      region: '全国',
+      group: '',
+      stage: '区域赛/省赛'
     },
     explicitMatches: tracks.map((track) => ({
       contestId: 'computer-challenge',
@@ -447,10 +504,10 @@ function scheduleFieldForLabel(label) {
 function extractBodySchedule(item, trackMatches) {
   const text = String(item.bodyText || '');
   const reasons = [];
-  if (!text) return { facts: {}, reasons };
+  if (!text) return { facts: {}, fieldEvidence: {}, reasons };
   if (item.recordType !== 'notice' || (item.relations || []).length) {
     reasons.push('complex-correction-needs-review');
-    return { facts: {}, reasons };
+    return { facts: {}, fieldEvidence: {}, reasons };
   }
 
   const datePattern = '(\\d{4})年(\\d{1,2})月(\\d{1,2})日' +
@@ -470,20 +527,21 @@ function extractBodySchedule(item, trackMatches) {
       month: Number(match[3]),
       day: Number(match[4]),
       hour: match[5] === undefined ? null : Number(match[5]),
-      minute: match[6] === undefined ? null : Number(match[6])
+      minute: match[6] === undefined ? null : Number(match[6]),
+      excerpt: match[0]
     });
   }
   if (!candidates.length) {
     reasons.push('schedule-date-unknown');
-    return { facts: {}, reasons };
+    return { facts: {}, fieldEvidence: {}, reasons };
   }
   if (candidates.length > 1) {
     reasons.push('ambiguous-schedule-text');
-    return { facts: {}, reasons };
+    return { facts: {}, fieldEvidence: {}, reasons };
   }
   if (trackMatches.length !== 1) {
     reasons.push(trackMatches.length ? 'ambiguous-track' : 'track-unmatched');
-    return { facts: {}, reasons };
+    return { facts: {}, fieldEvidence: {}, reasons };
   }
 
   const candidate = candidates[0];
@@ -500,18 +558,28 @@ function extractBodySchedule(item, trackMatches) {
       );
   } catch (error) {
     reasons.push('schedule-date-invalid');
-    return { facts: {}, reasons };
+    return { facts: {}, fieldEvidence: {}, reasons };
   }
   if (item.publishedAt && value.slice(0, 10) < item.publishedAt) {
     reasons.push('schedule-date-before-publication');
-    return { facts: {}, reasons };
+    return { facts: {}, fieldEvidence: {}, reasons };
   }
 
   const field = scheduleFieldForLabel(candidate.label);
   const facts = {};
   if (field === 'examDate' && candidate.hour !== null) facts.examStart = value;
   else facts[field] = value;
-  return { facts, reasons };
+  const factName = Object.keys(facts)[0];
+  const fieldEvidence = {
+    [factName]: {
+      kind: 'official-notice',
+      locator: 'notice:' + (item.officialId || item.canonicalUrl) + '#body',
+      label: item.title || '官方公告正文',
+      excerpt: candidate.excerpt,
+      verification: { status: 'single-source', sourceIds: [item.sourceId] }
+    }
+  };
+  return { facts, fieldEvidence, reasons };
 }
 
 function attachmentKind(url) {
@@ -644,6 +712,7 @@ function parseNcccuDetail(html, stub, options) {
     matchTracks(items, DEFAULT_TRACK_TARGETS)
   );
   items.facts = schedule.facts;
+  items.fieldEvidence = schedule.fieldEvidence || {};
   items.review.reasons.push(...schedule.reasons);
 
   if (!bodyText) items.review.reasons.push('detail-has-no-text');
@@ -688,8 +757,17 @@ function approvedUrl(value, allowedHosts) {
   }
   assert(url.protocol === 'https:', 'Source URL must use HTTPS: ' + url.href);
   assert(!url.username && !url.password, 'Source URL must not contain credentials.');
-  assert(allowedHosts.includes(url.hostname),
+  const hostname = url.hostname.replace(/^\[|\]$/g, '').toLowerCase();
+  assert(allowedHosts.map((host) => String(host).toLowerCase()).includes(hostname),
     'Source URL uses an unapproved host: ' + url.hostname);
+  assert(hostname !== 'localhost' && !/\.(?:local|internal)$/i.test(hostname),
+    'Source URL must not target a local host.');
+  if (net.isIP(hostname)) {
+    const privateIpv4 = /^(?:10\.|127\.|0\.|169\.254\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)/;
+    const privateIpv6 = /^(?:::1|fc|fd|fe80)/i;
+    assert(!privateIpv4.test(hostname) && !privateIpv6.test(hostname),
+      'Source URL must not target a private IP address.');
+  }
   return url.href;
 }
 
@@ -722,6 +800,278 @@ async function responseText(response, url, maxBytes) {
     offset += chunk.byteLength;
   }
   return new TextDecoder('utf-8').decode(merged).replace(/^\uFEFF/, '');
+}
+
+async function responseBuffer(response, url, maxBytes) {
+  const declaredLength = Number(headerValue(response, 'content-length'));
+  assert(!declaredLength || declaredLength <= maxBytes, 'Source response is too large: ' + url);
+  if (typeof response.arrayBuffer === 'function') {
+    const value = Buffer.from(await response.arrayBuffer());
+    assert(value.length <= maxBytes, 'Source response exceeded the byte limit: ' + url);
+    return value;
+  }
+  if (typeof response.text === 'function') {
+    const value = Buffer.from(await response.text());
+    assert(value.length <= maxBytes, 'Source response exceeded the byte limit: ' + url);
+    return value;
+  }
+  throw new Error('Source response does not expose bytes: ' + url);
+}
+
+async function fetchBinary(url, options) {
+  const opts = options || {};
+  const fetchImpl = opts.fetch || globalThis.fetch;
+  assert(typeof fetchImpl === 'function', 'A fetch implementation is required.');
+  const allowedHosts = opts.allowedHosts || [];
+  assert(allowedHosts.length, 'Allowed hosts are required for source fetching.');
+  const maxBytes = opts.maxBytes || MAX_SOURCE_BYTES;
+  const timeoutMs = opts.timeoutMs || REQUEST_TIMEOUT_MS;
+  let currentUrl = approvedUrl(url, allowedHosts);
+  for (let redirects = 0; redirects <= MAX_REDIRECTS; redirects += 1) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    let response;
+    try {
+      response = await fetchImpl(currentUrl, {
+        redirect: 'manual',
+        signal: controller.signal,
+        headers: {
+          'User-Agent': 'zyyc-notice-collector/1.0 (+https://git.zyyc.cc/)',
+          Accept: opts.accept || 'application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*,*/*'
+        }
+      });
+    } finally {
+      clearTimeout(timer);
+    }
+    assert(response, 'Empty response for ' + currentUrl);
+    const status = Number(response.status || 0);
+    if (status >= 300 && status < 400) {
+      const location = headerValue(response, 'location');
+      assert(location, 'Redirect has no location: ' + currentUrl);
+      currentUrl = approvedUrl(new URL(location, currentUrl).href, allowedHosts);
+      continue;
+    }
+    assert(response.ok !== false && status >= 200 && status < 300,
+      'Request failed for ' + currentUrl + ': HTTP ' + status);
+    const finalUrl = response.url ? approvedUrl(response.url, allowedHosts) : currentUrl;
+    const data = await responseBuffer(response, finalUrl, maxBytes);
+    return {
+      url: finalUrl,
+      status,
+      data,
+      contentType: headerValue(response, 'content-type').split(';')[0].trim().toLowerCase(),
+      headers: response.headers
+    };
+  }
+  throw new Error('Too many redirects for ' + url);
+}
+
+function aiImages(documentRecords) {
+  const images = [];
+  for (const document of documentRecords || []) {
+    for (const image of document.embeddedImages || []) {
+      if (!image.path || !fs.existsSync(image.path) ||
+          images.length >= 8 || image.size > 4 * 1024 * 1024) continue;
+      images.push(Object.assign({}, image, {
+        id: document.id + ':' + image.id,
+        bytes: fs.readFileSync(image.path)
+      }));
+    }
+  }
+  return images;
+}
+
+async function inspectDownloadedDocument(attachment, buffer, options) {
+  const opts = options || {};
+  const artifactRoot = opts.artifactRoot || path.join(
+    process.cwd(),
+    '.cache',
+    'notices',
+    'raw'
+  );
+  const inspection = documents.inspectDocument(buffer, {
+    contentType: attachment.contentType,
+    filename: attachment.filename,
+    url: attachment.url,
+    artifactRoot,
+    sourceId: opts.sourceId,
+    locator: attachment.url
+  });
+  if (attachment.path) {
+    for (const image of inspection.embeddedImages || []) {
+      if (image.bytes) {
+        image.path = documents.writeArtifact(
+          artifactRoot,
+          path.join('documents', documents.safeName(opts.sourceId || 'source'),
+            image.id + '-' + image.filename),
+          image.bytes
+        );
+        delete image.bytes;
+      }
+    }
+  }
+  const documentRecord = {
+    id: 'attachment-' + documents.sha256(Buffer.from(attachment.url)).slice(0, 12),
+    kind: inspection.kind,
+    locator: attachment.url,
+    filename: attachment.filename,
+    path: attachment.path || '',
+    contentType: attachment.contentType || '',
+    digest: attachment.digest,
+    size: attachment.size,
+    text: inspection.text || '',
+    pages: inspection.pages || [],
+    embeddedImages: inspection.embeddedImages || []
+  };
+  if (inspection.kind === 'image' && attachment.path) {
+    documentRecord.embeddedImages.push({
+      id: 'official-image',
+      filename: attachment.filename,
+      kind: 'image',
+      contentType: attachment.contentType,
+      digest: attachment.digest,
+      size: attachment.size,
+      path: attachment.path
+    });
+  }
+  if (inspection.kind === 'pdf' && attachment.path && !documentRecord.text && opts.ocr) {
+    try {
+      const extracted = await documents.runPdfText(attachment.path, {
+        timeoutMs: opts.timeoutMs,
+        maxBytes: opts.maxAttachmentBytes
+      });
+      documentRecord.text = extracted.text;
+      documentRecord.pages = extracted.pages;
+      documentRecord.extraction = 'pdftotext';
+    } catch (error) {
+      documentRecord.pdfTextError = ai.safeMessage(error.message);
+    }
+  }
+  if (opts.ocr) {
+    const imageInputs = [];
+    if (inspection.kind === 'image' && attachment.path) imageInputs.push(attachment.path);
+    for (const image of documentRecord.embeddedImages) {
+      if (image.path) imageInputs.push(image.path);
+    }
+    if (!documentRecord.text && imageInputs.length) {
+      const ocr = [];
+      for (const imagePath of imageInputs.slice(0, 8)) {
+        const text = await documents.runOcr(imagePath, opts.ocrOptions);
+        if (text) ocr.push({
+          image: path.basename(imagePath),
+          text,
+          locator: attachment.url + '#image=' + encodeURIComponent(path.basename(imagePath))
+        });
+      }
+      documentRecord.ocr = ocr;
+      if (ocr.length) {
+        documentRecord.text = ocr.map((entry) => entry.text).join('\n\n');
+        documentRecord.extraction = 'ocr';
+      }
+    }
+  }
+  return documentRecord;
+}
+
+async function hydrateItemDocuments(item, options) {
+  const opts = options || {};
+  if (!opts.downloadDocuments || opts.preserveExisting) return item;
+  const attachments = (item.attachments || []).slice(
+    0,
+    opts.maxAttachmentsPerNotice || 20
+  );
+  const documentRecords = [];
+  let downloadAttempts = 0;
+  let downloadFailures = 0;
+  for (const attachment of attachments) {
+    if (!['pdf', 'docx', 'image', 'file'].includes(attachment.kind)) continue;
+    if (attachment.safe === false) continue;
+    downloadAttempts += 1;
+    try {
+      const fetched = await fetchBinary(attachment.url, {
+        fetch: opts.fetch,
+        allowedHosts: opts.attachmentHosts || [],
+        maxBytes: opts.maxAttachmentBytes || 20 * 1024 * 1024,
+        timeoutMs: opts.timeoutMs
+      });
+      const parsed = path.posix.parse(attachment.filename || '');
+      const kind = documents.contentKind(
+        fetched.contentType,
+        parsed.ext || '',
+        fetched.url
+      );
+      const artifactRoot = opts.artifactRoot || path.join(
+        process.cwd(),
+        '.cache',
+        'notices',
+        'raw'
+      );
+      const target = documents.artifactPath(
+        artifactRoot,
+        item.sourceId,
+        fetched.url,
+        attachment.filename || path.posix.basename(new URL(fetched.url).pathname),
+        kind
+      );
+      documents.writeArtifact(artifactRoot, target, fetched.data);
+      const stored = Object.assign({}, attachment, {
+        safe: true,
+        downloaded: true,
+        contentType: fetched.contentType,
+        digest: documents.sha256(fetched.data),
+        size: fetched.data.length,
+        path: target
+      });
+      Object.assign(attachment, stored);
+      if (['pdf', 'docx', 'image', 'text'].includes(kind)) {
+        documentRecords.push(await inspectDownloadedDocument(attachment, fetched.data, {
+          artifactRoot,
+          sourceId: item.sourceId,
+          ocr: Boolean(opts.ocr),
+          ocrOptions: opts.ocrOptions || {
+            timeoutMs: opts.timeoutMs,
+            maxBytes: opts.maxAttachmentBytes
+          }
+        }));
+      }
+    } catch (error) {
+      attachment.downloadError = ai.safeMessage(error.message);
+      downloadFailures += 1;
+    }
+  }
+  const next = clone(item);
+  next.documents = documentRecords;
+  if (downloadAttempts > 0 && downloadFailures === downloadAttempts) {
+    next.review = next.review || { required: false, reasons: [] };
+    next.review.reasons = [...new Set((next.review.reasons || [])
+      .concat('document-download-failed'))].sort();
+    next.review.required = true;
+  }
+  return next;
+}
+
+async function enrichItem(item, options) {
+  const opts = options || {};
+  let next = clone(item);
+  if (opts.extractDocuments !== false) {
+    next = await hydrateItemDocuments(next, opts);
+  }
+  if (opts.aiExtractor) {
+    const result = await opts.aiExtractor(next, {
+      images: aiImages(next.documents || [])
+    });
+    if (result && result.item) next = result.item;
+  } else if (opts.aiEnabled) {
+    const result = await ai.enrichItemWithAi(next, {
+      endpoint: opts.aiEndpoint,
+      apiKey: opts.aiApiKey,
+      model: opts.aiModel,
+      allowedHosts: opts.aiAllowedHosts,
+      targets: opts.targets || DEFAULT_TRACK_TARGETS
+    });
+    if (result && result.item) next = result.item;
+  }
+  return next;
 }
 
 async function fetchText(url, options) {
@@ -779,6 +1129,12 @@ function matchTracks(item, targets) {
   if (!universe) return [];
   const matches = [];
   for (const target of targets || DEFAULT_TRACK_TARGETS) {
+    if (target.season && item.scope && item.scope.season &&
+        !String(item.scope.season).includes(String(target.season))) continue;
+    if (target.region && item.scope && item.scope.region &&
+        item.scope.region !== target.region) continue;
+    if (target.group && item.scope && item.scope.group &&
+        item.scope.group !== target.group) continue;
     const aliases = target.aliases && target.aliases.length
       ? target.aliases
       : [target.name].filter(Boolean);
@@ -835,7 +1191,22 @@ function itemComparable(item) {
     recordType: item.recordType,
     bodyText: item.bodyText,
     facts: item.facts || {},
+    fieldEvidence: item.fieldEvidence || {},
+    scope: item.scope || {},
     attachments: item.attachments || [],
+    documents: (item.documents || []).map((document) => ({
+      id: document.id,
+      kind: document.kind,
+      locator: document.locator,
+      digest: document.digest,
+      textHash: contentHash(document.text || ''),
+      ocr: document.ocr || [],
+      embeddedImages: (document.embeddedImages || []).map((image) => ({
+        id: image.id,
+        digest: image.digest,
+        size: image.size
+      }))
+    })),
     relations: item.relations || [],
     matches: (item.matches || []).map((match) => ({
       contestId: match.contestId,
@@ -850,6 +1221,10 @@ function normalizeItem(item) {
   next.attachments = (next.attachments || []).slice().sort((left, right) =>
     left.url.localeCompare(right.url));
   next.facts = next.facts || {};
+  next.fieldEvidence = next.fieldEvidence || {};
+  next.scope = next.scope || {};
+  next.documents = next.documents || [];
+  next.reposts = next.reposts || [];
   next.relations = (next.relations || []).slice().sort((left, right) =>
     stableStringify(left).localeCompare(stableStringify(right)));
   next.matches = (next.matches || []).slice().sort((left, right) =>
@@ -892,7 +1267,9 @@ function captureFingerprint(capture) {
     items: (capture.items || []).map((item) => ({
       sourceId: item.sourceId,
       officialId: item.officialId,
-      contentHash: item.contentHash
+        contentHash: item.contentHash,
+        verification: item.verification || null,
+        repostFingerprint: item.repostFingerprint || ''
     })),
     failures: (capture.failures || []).map((failure) => ({
       sourceId: failure.sourceId,
@@ -933,7 +1310,13 @@ async function collectLanqiao(options) {
     season: opts.season
   });
   return {
-    source: { id: 'lanqiao-individual', status: 'ok', pages: 1, items: 1 },
+    source: {
+      id: 'lanqiao-individual',
+      status: 'ok',
+      pages: 1,
+      items: 1,
+      sourceStatus: 'approved'
+    },
     items: [item],
     failures: []
   };
@@ -954,6 +1337,7 @@ async function collectNcccu(options) {
   const failures = [];
   let pageCount = 0;
   let homepageItem = null;
+  let aiItems = 0;
 
   try {
     const homepage = await fetchText(opts.homepageUrl || SOURCE_URLS.ncccu, {
@@ -1022,12 +1406,23 @@ async function collectNcccu(options) {
         timeoutMs: opts.timeoutMs,
         maxBytes: opts.maxBytes
       });
+      const parsed = parseNcccuDetail(fetched.text, stub, {
+        url: fetched.url,
+        attachmentHosts
+      });
+      const shouldUseAi = opts.aiExtractor || opts.aiEnabled
+        ? !Object.keys(parsed.facts || {}).length &&
+          (parsed.attachments || []).length &&
+          aiItems < (opts.maxAiItems || 10)
+        : false;
+      if (shouldUseAi) aiItems += 1;
       return {
         ok: true,
-        item: parseNcccuDetail(fetched.text, stub, {
-          url: fetched.url,
-          attachmentHosts
-        })
+        item: await enrichItem(parsed, Object.assign({}, opts, {
+          attachmentHosts,
+          aiEnabled: shouldUseAi && !opts.aiExtractor,
+          aiExtractor: shouldUseAi ? opts.aiExtractor : undefined
+        }))
       };
     } catch (error) {
       return {
@@ -1058,7 +1453,8 @@ async function collectNcccu(options) {
       pages: pageCount,
       items: items.length,
       indexed: stubs.length,
-      homepage: homepageItem ? 'ok' : 'error'
+      homepage: homepageItem ? 'ok' : 'error',
+      sourceStatus: 'approved'
     },
     items,
     failures
@@ -1070,15 +1466,42 @@ collectNcccu.sourceId = 'ncccu-2026';
 
 async function collectAll(options) {
   const opts = options || {};
+  const config = opts.sourceConfig || loadSourceConfig();
   const collectors = opts.collectors || [collectLanqiao, collectNcccu];
   const items = [];
   const sources = [];
   const failures = [];
   for (const collector of collectors) {
+    const source = (config.sources || []).find((item) =>
+      item.id === collector.sourceId) || {};
+    const limits = source.limits || {};
     try {
-      const result = await collector(Object.assign({}, opts, {
-        fetch: opts.fetch || globalThis.fetch
-      }));
+      const sourceOptions = Object.assign({}, {
+        fetch: globalThis.fetch,
+        sourceConfig: config,
+        url: source.url,
+        homepageUrl: source.url,
+        noticeIndexUrl: source.noticeIndexUrl,
+        allowedHosts: source.hosts,
+        attachmentHosts: source.attachmentHosts,
+        season: opts.season || source.season,
+        maxPages: limits.maxPages,
+        maxDetails: limits.maxDetails,
+        maxBytes: limits.maxBytes,
+        timeoutMs: limits.timeoutMs,
+        maxAttachmentsPerNotice: limits.maxAttachmentsPerNotice,
+        maxAttachmentBytes: limits.maxAttachmentBytes,
+        targets: opts.targets || config.trackTargets
+      });
+      for (const [key, value] of Object.entries(opts)) {
+        if (value !== undefined) sourceOptions[key] = value;
+      }
+      sourceOptions.fetch = opts.fetch || globalThis.fetch;
+      sourceOptions.sourceConfig = config;
+      sourceOptions.targets = opts.targets || config.trackTargets;
+      const result = await collector(sourceOptions);
+      result.source.family = result.source.family || source.family || '';
+      result.source.tier = result.source.tier || source.tier || 'primary';
       sources.push(result.source);
       items.push(...(result.items || []));
       failures.push(...(result.failures || []));
@@ -1092,7 +1515,7 @@ async function collectAll(options) {
       });
     }
   }
-  return normalizeCapture(items, sources, failures, opts.targets);
+  return normalizeCapture(items, sources, failures, opts.targets || config.trackTargets);
 }
 
 module.exports = {
@@ -1108,6 +1531,8 @@ module.exports = {
   parseNcccuHomepage,
   parseNcccuIndex,
   parseNcccuDetail,
+  hydrateItemDocuments,
+  enrichItem,
   findNextPage,
   classifyRecord,
   scheduleFieldForLabel,
@@ -1116,6 +1541,7 @@ module.exports = {
   extractRelations,
   approvedUrl,
   fetchText,
+  fetchBinary,
   matchTracks,
   applyMatches,
   normalizeCapture,

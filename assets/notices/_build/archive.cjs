@@ -18,6 +18,10 @@ const STATUSES = new Set(['active', 'needs-review', 'withdrawn']);
 const EVIDENCE_KINDS = new Set([
   'official-structured',
   'official-notice',
+  'official-document',
+  'official-image',
+  'ocr',
+  'ai-assisted',
   'legacy-reference',
   'notice-metadata',
   'unknown'
@@ -113,6 +117,19 @@ function validPublished(value) {
       validDate(value));
 }
 
+function evidenceContainsDate(excerpt, value) {
+  const text = String(excerpt || '').normalize('NFKC').replace(/\s+/g, ' ');
+  const raw = String(value || '').slice(0, 10);
+  const match = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!match) return false;
+  return [
+    raw,
+    match[1] + '年' + Number(match[2]) + '月' + Number(match[3]) + '日',
+    match[1] + '年' + match[2] + '月' + match[3] + '日',
+    match[1] + '/' + Number(match[2]) + '/' + Number(match[3])
+  ].some((token) => text.includes(token));
+}
+
 function detailHref(noticeId, phaseId) {
   return 'assets/notices/detail.html?id=' + encodeURIComponent(noticeId) +
     '#' + encodeURIComponent(phaseId);
@@ -194,6 +211,9 @@ function normalizeRevision(revision, record) {
   next.trackId = String(next.trackId || '');
   next.contestName = String(next.contestName || '');
   next.trackName = String(next.trackName || '');
+  next.scope = next.scope && typeof next.scope === 'object' && !Array.isArray(next.scope)
+    ? clone(next.scope)
+    : {};
   next.attachments = Array.isArray(next.attachments) ? clone(next.attachments) : [];
   next.relations = normalizeRelations(next.relations);
   next.phases = (Array.isArray(next.phases) ? next.phases : []).map((phase) =>
@@ -254,6 +274,21 @@ function validatePhase(phase, noticeId, label) {
     label + '.evidence.locator is missing.');
   assert(typeof phase.evidence.label === 'string' && phase.evidence.label,
     label + '.evidence.label is missing.');
+  if (phase.evidence.extraction === 'ai-assisted' ||
+      phase.evidence.kind === 'ai-assisted' ||
+      phase.evidence.extraction === 'ocr' ||
+      phase.evidence.kind === 'ocr') {
+    assert(typeof phase.evidence.excerpt === 'string' && phase.evidence.excerpt.trim(),
+      label + '.evidence.excerpt is required for OCR/AI evidence.');
+    assert(Number.isInteger(Number(phase.evidence.page)) && Number(phase.evidence.page) > 0 ||
+      typeof phase.evidence.image === 'string' && phase.evidence.image.trim(),
+    label + '.evidence.page or image location is required for OCR/AI evidence.');
+    const evidenceDate = DATE_FIELDS.map((field) => phase[field]).find(Boolean);
+    if (evidenceDate) {
+      assert(evidenceContainsDate(phase.evidence.excerpt, evidenceDate),
+        label + '.evidence.excerpt does not contain the phase date.');
+    }
+  }
   assert(phase.noticeHref === detailHref(noticeId, phase.id),
     label + '.noticeHref is not canonical.');
   assert(typeof phase.countdownEligible === 'boolean',
@@ -290,6 +325,9 @@ function validateRevision(revision, record, label) {
   assert(typeof revision.url === 'string', label + '.url must be a string.');
   assert(validPublished(revision.publishedAt), label + '.publishedAt is invalid.');
   assert(typeof revision.summary === 'string', label + '.summary must be a string.');
+  assert(revision.scope === undefined ||
+    revision.scope && typeof revision.scope === 'object' && !Array.isArray(revision.scope),
+  label + '.scope must be an object.');
   assert(Array.isArray(revision.relations), label + '.relations must be an array.');
   assert(Array.isArray(revision.attachments), label + '.attachments must be an array.');
   assert(Array.isArray(revision.phases) && revision.phases.length,
@@ -348,6 +386,7 @@ function contentHashForRevision(revision) {
     publishedAt: revision.publishedAt,
     archivedAt: revision.archivedAt,
     summary: revision.summary,
+    scope: revision.scope,
     relations: revision.relations,
     phases: revision.phases
   });
@@ -394,6 +433,15 @@ function renderNoticeMarkdown(record) {
       (phase.countdownEligible ? '允许' : '禁止') + '`');
     lines.push('- 依据：' + phase.evidence.label + '（`' + phase.evidence.kind +
       '`，`' + phase.evidence.locator + '`）');
+    if (phase.evidence.excerpt) {
+      lines.push('- 原文摘录：' + markdownText(phase.evidence.excerpt));
+    }
+    if (phase.evidence.page || phase.evidence.image) {
+      lines.push('- 证据位置：' +
+        (phase.evidence.page ? '第 ' + phase.evidence.page + ' 页' : '') +
+        (phase.evidence.page && phase.evidence.image ? '；' : '') +
+        (phase.evidence.image ? '图片 ' + markdownText(phase.evidence.image) : ''));
+    }
     lines.push('');
   }
   lines.push('## 依据与修订');
@@ -467,6 +515,19 @@ function parseReadableNotice(markdown, record, filename) {
     assert(body.includes('- 依据：' + phase.evidence.label + '（`' +
       phase.evidence.kind + '`，`' + phase.evidence.locator + '`）'),
     'Notice Markdown evidence does not match metadata: ' + filename + '#' + phase.id);
+    if (phase.evidence.excerpt) {
+      assert(body.includes('- 原文摘录：' + markdownText(phase.evidence.excerpt)),
+        'Notice Markdown evidence excerpt does not match metadata: ' +
+        filename + '#' + phase.id);
+    }
+    if (phase.evidence.page || phase.evidence.image) {
+      assert(body.includes('- 证据位置：' +
+        (phase.evidence.page ? '第 ' + phase.evidence.page + ' 页' : '') +
+        (phase.evidence.page && phase.evidence.image ? '；' : '') +
+        (phase.evidence.image ? '图片 ' + markdownText(phase.evidence.image) : '')),
+      'Notice Markdown evidence location does not match metadata: ' +
+      filename + '#' + phase.id);
+    }
   });
 }
 
@@ -653,6 +714,7 @@ function revisionFields(revision) {
     publishedAt: revision.publishedAt,
     summary: revision.summary,
     reviewReason: revision.reviewReason,
+    scope: revision.scope,
     status: revision.status,
     relations: revision.relations,
     attachments: revision.attachments
