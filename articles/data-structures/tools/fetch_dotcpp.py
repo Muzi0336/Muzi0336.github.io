@@ -231,6 +231,7 @@ a{color:var(--accent);text-decoration:none;border-bottom:1px dotted #a8c7fa}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>数据结构教程（Dotcpp 离线版）</title>
 <style>{css}</style>
+<link rel="stylesheet" href="../../assets/css/warm-theme.css">
 </head>
 <body>
 <div class="layout">

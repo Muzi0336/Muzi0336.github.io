@@ -12,6 +12,7 @@ const sync = require(path.join(root, 'assets', 'notices', '_build', 'sync.cjs'))
 const archive = require(path.join(root, 'assets', 'notices', '_build', 'archive.cjs'));
 const persist = require(path.join(root, 'assets', 'notices', '_build', 'persist.cjs'));
 const scheduleApi = require(path.join(root, 'assets', 'notices', 'contest-schedule.js'));
+const sources = require(path.join(root, 'assets', 'notices', '_build', 'source-config.cjs'));
 
 function createTestCache(prefix) {
   fs.mkdirSync(testCacheRoot, { recursive: true });
@@ -120,6 +121,20 @@ function fullFetch(options) {
     if (url === collector.SOURCE_URLS.lanqiao) return response(url, lanqiaoHtml);
     return noticeFetch(url);
   };
+}
+
+function detailedSourceConfig() {
+  const config = sources.loadSourceConfig();
+  const source = config.sources.find((item) => item.id === 'ncccu-2026');
+  delete source.noticeFilter;
+  return config;
+}
+
+async function collectDetailed(options) {
+  return collector.collectAll(Object.assign({
+    fetch: fullFetch(),
+    sourceConfig: detailedSourceConfig()
+  }, options || {}));
 }
 
 test('Lanqiao parser normalizes the official registration window and keeps season checks', () => {
@@ -515,7 +530,7 @@ test('capture fingerprints are deterministic and repeated collection stays idemp
 test('persist adapter writes one Markdown notice per stable official id', async () => {
   const cache = createTestCache('notice-persist-');
   try {
-    const capture = await collector.collectAll({ fetch: fullFetch() });
+    const capture = await collectDetailed();
     const first = persist.persistCapture(capture, {
       archive,
       root: cache,
@@ -587,6 +602,7 @@ test('sync delegates persistence to the adapter without archive.persistCapture',
       fetch: fullFetch(),
       archive,
       root: cache,
+      sourceConfig: detailedSourceConfig(),
       now: '2026-11-29T08:00:00.000Z'
     });
     assert.equal(result.changed, true);
@@ -757,7 +773,7 @@ test('reused schedule URL keeps the migrated season id and creates a new next-se
 test('persist adapter amends revisions by official id and resolves correction relations', async () => {
   const cache = createTestCache('notice-revision-');
   try {
-    const capture = await collector.collectAll({ fetch: fullFetch() });
+    const capture = await collectDetailed();
     persist.persistCapture(capture, {
       archive,
       root: cache,
@@ -793,7 +809,7 @@ test('persist adapter amends revisions by official id and resolves correction re
 test('explicit relation ids resolve from full history while title-only hints stay pending', async () => {
   const cache = createTestCache('notice-relation-history-');
   try {
-    const capture = await collector.collectAll({ fetch: fullFetch() });
+    const capture = await collectDetailed();
     const office = capture.items.filter((item) => item.officialId === '434');
     persist.persistCapture({
       schemaVersion: capture.schemaVersion,

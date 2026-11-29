@@ -2,8 +2,9 @@
 
 ## 数据流
 
-1. `assets/notices/_build/sync.cjs` 合并全局 `source-config.json` 与各
-   `assets/contests/*.json` 的 `automation` 配置，只采集已批准 HTTPS 来源。
+1. `assets/notices/_build/sync.cjs` 读取全局 `source-config.json` 与各
+   `assets/contests/*.json` 的 `automation` 配置，只采集已批准 HTTPS 来源。赛事来源直接
+   归入对应赛事配置，不再使用 `source-overlays.json`。
 2. HTML、PDF、DOCX、官网图片和内嵌图片先进入 `.cache/notices/raw/`；正式归档只保存
    结构化字段、原文摘录、页码/图片位置、附件摘要和核验状态。
 3. 确定性解析优先；PDF 生产路径始终使用 `pdfinfo`/`pdftotext` 获取真实页数。空白或疑似
@@ -11,7 +12,9 @@
    顺序当成官方页码。
 4. DOCX 正文与内嵌图片分别提取；已有正文仍会 OCR 图片。复杂文档可经可配置 API 提取。
    AI/OCR 输出必须绑定对应页、段落或图片 OCR 原文，文档内容始终是不可信数据。
-5. `assets/notices/_build/archive.cjs` 生成 `assets/notices/index.json`。页面只读取该索引。
+5. PDF/DOCX 下载后先计算 SHA-256；档案中已有相同摘要且成功解析过时，只标记
+   `unchanged`，不再重复抽取正文、OCR 或 AI。
+6. `assets/notices/_build/archive.cjs` 生成 `assets/notices/index.json`。页面只读取该索引。
 
 `assets/contests/*.json` 是每项赛事的人工配置真源：网站字段、抓取来源、赛道匹配和
 来源覆盖都放在同一文件。`assets/notices/archive/*.md` 是公告真源，`index.json`
@@ -22,11 +25,12 @@
 - 每个字段保留来源 URL、原文 `excerpt`、`page` 或 `image`；AI/OCR 证据额外标记提取方式。
 - 交叉核验按赛事、赛道、年度、地区、组别、阶段联合分组；只有两个以上独立来源族给出
   相同值时才标记 `confirmed`。同族重复站点不算独立核验。
-- 当前启用的同赛事独立来源：全国高校计算机能力挑战赛官网（`ncccu` 主来源）和集美大学
-  诚毅学院信息工程系 2026-09-15 通知（`jmu-cyxx` 承办院校来源，
-  <https://cyxx.jmu.edu.cn/info/1055/2000.htm>）。官网与高校通知对
-  Office、程序设计和数字媒体报名截止日期一致，交叉核验可确认这些字段；高校通知不提供
-  的考试日期仍保持单源，不会伪称已验证。
+- 每日自动采集只运行官网主源，不再调度高校组织通知、校内通知、转载页或承办院校页面。
+  已由历史多来源核验过的日期保留在公告档案中，不因停止重复抓取而删除。
+- NCCCu 主源按标题规则过滤宣传大使、承办单位、承办院校、模拟赛、规程复刻、报名提醒、
+  校内通知及地区赛/省赛转载；只保留官网完整赛程，以及另有精确时间补充的国赛/决赛或考试通知。
+- 官网主源能给出完整字段时单源即可发布；缺失、冲突或只有附件的通知进入待审核，
+  不从地区赛、高校页面或同名附件猜测全国日期。
 - 同内容转载按来源族和主来源优先级去重，转载 URL 保留在审核报告中。
 - 唯一精确的更正/撤回标题可解析到目标公告；歧义关系仍为 `pending-review`。
 - 下载、解析或 OCR 失败不会覆盖已有确认日期；失败状态只写 `.cache`，不生成仅含时间戳的 PR。
@@ -64,7 +68,7 @@ AI 生成的目标赛事/赛道必须存在于对应赛事的 `automation.trackT
 
 ## 发布流程
 
-`.github/workflows/collect-notices.yml` 每小时或手动运行。采集 job 仅 `contents: read`；
+`.github/workflows/collect-notices.yml` 每天北京时间 12:00 或手动运行。采集 job 仅 `contents: read`；
 PR job 独立拥有 `contents: write` 和 `pull-requests: write`，只提交
 `assets/notices/archive/*.md` 与 `assets/notices/index.json`，并更新固定审核分支
 `automation/notice-sync` 的 PR。patch 生成器会把允许路径中的未跟踪新归档先标记为

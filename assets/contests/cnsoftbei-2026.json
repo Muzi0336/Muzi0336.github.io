@@ -107,49 +107,6 @@
             }
           ]
         }
-      },
-      {
-        "id": "hitwh-cnsoftbei-2026-repost",
-        "collectionOrder": 70,
-        "parser": "html",
-        "family": "hitwh",
-        "tier": "repost",
-        "title": "哈工大威海 · 中国软件杯通知转载",
-        "url": "https://cst.hitwh.edu.cn/2026/0330/c371a211686/page.htm",
-        "hosts": [
-          "cst.hitwh.edu.cn"
-        ],
-        "attachmentHosts": [
-          "cst.hitwh.edu.cn"
-        ],
-        "limits": {
-          "maxPages": 1,
-          "maxDetails": 1,
-          "maxBytes": 2097152,
-          "timeoutMs": 20000
-        },
-        "extract": {
-          "attachments": false,
-          "contentStartRegex": "一、赛事简介",
-          "contentEndRegex": "五、 奖项设置",
-          "publishedAtRegex": "发布时间[：:]\\s*(?<date>\\d{4}-\\d{2}-\\d{2})",
-          "year": "2026",
-          "scope": {
-            "season": "2026",
-            "region": "全国",
-            "group": "",
-            "stage": "全部阶段"
-          },
-          "rules": [
-            {
-              "contestId": "cnsoftbei-2026",
-              "trackId": "cnsoftbei-2026-main",
-              "phase": "registration",
-              "field": "registrationEnd",
-              "regex": "报名阶段[：:]\\d{4}年\\d{1,2}月\\d{1,2}日-(?:(?<year>\\d{4})年)?(?<month>\\d{1,2})月(?<day>\\d{1,2})日"
-            }
-          ]
-        }
       }
     ],
     "trackTargets": [
@@ -170,14 +127,12 @@
         "trackId": "cnsoftbei-2026-main",
         "status": "enabled",
         "sourceIds": [
-          "cnsoftbei-2026",
-          "hitwh-cnsoftbei-2026-repost"
+          "cnsoftbei-2026"
         ],
         "urls": [
-          "https://www.cnsoftbei.com/content-1-1250-1.html",
-          "https://cst.hitwh.edu.cn/2026/0330/c371a211686/page.htm"
+          "https://www.cnsoftbei.com/content-1-1250-1.html"
         ],
-        "reason": "official source enabled; university page is explicitly repost and not independent"
+        "reason": "official primary source only; reposts and university mirrors are not collected"
       }
     ]
   },

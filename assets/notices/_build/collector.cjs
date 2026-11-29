@@ -113,6 +113,52 @@ function contentHash(value) {
   return crypto.createHash('sha256').update(stableStringify(value)).digest('hex');
 }
 
+function noticeMatchesFilter(item, filter) {
+  const options = filter || {};
+  const title = String(item && (item.title || item.name) || '').trim();
+  if (!title) return true;
+  if (options.includeTitleRegex &&
+      !new RegExp(options.includeTitleRegex, 'i').test(title)) {
+    return false;
+  }
+  if (options.excludeTitleRegex &&
+      new RegExp(options.excludeTitleRegex, 'i').test(title)) {
+    return false;
+  }
+  return true;
+}
+
+function documentUrlKey(value) {
+  try {
+    const url = new URL(value);
+    url.hash = '';
+    return url.href;
+  } catch (error) {
+    return String(value || '');
+  }
+}
+
+function normalizeDocumentDigestCache(value) {
+  if (value && value.byUrl instanceof Map && value.digests instanceof Set) {
+    return value;
+  }
+  const cache = {
+    byUrl: new Map(),
+    digests: new Set()
+  };
+  if (value instanceof Map) {
+    for (const [url, digest] of value) {
+      if (url && digest) cache.byUrl.set(documentUrlKey(url), String(digest));
+    }
+  } else if (value && typeof value === 'object') {
+    for (const [url, digest] of Object.entries(value)) {
+      if (url && digest) cache.byUrl.set(documentUrlKey(url), String(digest));
+    }
+  }
+  for (const digest of cache.byUrl.values()) cache.digests.add(digest);
+  return cache;
+}
+
 function decodeEntities(value) {
   return String(value || '')
     .replace(/&nbsp;/gi, ' ')
@@ -1644,6 +1690,7 @@ async function inspectDownloadedDocument(attachment, buffer, options) {
 async function hydrateItemDocuments(item, options) {
   const opts = options || {};
   if (!opts.downloadDocuments || opts.preserveExisting) return item;
+  const digestCache = normalizeDocumentDigestCache(opts.documentDigests);
   const attachments = (item.attachments || []).slice(
     0,
     opts.maxAttachmentsPerNotice || 20
@@ -1692,7 +1739,33 @@ async function hydrateItemDocuments(item, options) {
       });
       Object.assign(attachment, stored);
       if (['pdf', 'docx', 'image', 'text'].includes(kind)) {
-        documentRecords.push(await inspectDownloadedDocument(attachment, fetched.data, {
+        const urlKey = documentUrlKey(attachment.url);
+        const cachedDigest = digestCache.byUrl.get(urlKey);
+        const unchangedDocument = ['pdf', 'docx'].includes(kind) &&
+          (cachedDigest === attachment.digest ||
+            digestCache.digests.has(attachment.digest));
+        if (unchangedDocument) {
+          attachment.extraction = 'unchanged';
+          documentRecords.push({
+            id: 'attachment-' + attachment.digest.slice(0, 12),
+            kind,
+            locator: attachment.url,
+            filename: attachment.filename,
+            path: attachment.path || '',
+            contentType: attachment.contentType || '',
+            digest: attachment.digest,
+            size: attachment.size,
+            text: '',
+            pages: [],
+            embeddedImages: [],
+            extraction: 'unchanged',
+            skipped: true
+          });
+          digestCache.byUrl.set(urlKey, attachment.digest);
+          digestCache.digests.add(attachment.digest);
+          continue;
+        }
+        const inspected = await inspectDownloadedDocument(attachment, fetched.data, {
           artifactRoot,
           sourceId: item.sourceId,
           ocr: Boolean(opts.ocr),
@@ -1711,7 +1784,11 @@ async function hydrateItemDocuments(item, options) {
             timeoutMs: opts.timeoutMs,
             maxBytes: opts.maxAttachmentBytes
           }
-        }));
+        });
+        attachment.extraction = inspected.extraction || kind;
+        documentRecords.push(inspected);
+        digestCache.byUrl.set(urlKey, attachment.digest);
+        digestCache.digests.add(attachment.digest);
       }
     } catch (error) {
       attachment.downloadError = ai.safeMessage(error.message);
@@ -2038,6 +2115,8 @@ async function collectLanqiao(options) {
 
 async function collectNcccu(options) {
   const opts = options || {};
+  const source = opts.sourceDefinition || {};
+  const noticeFilter = source.noticeFilter || {};
   const allowedHosts = ['www.ncccu.org.cn', 'ncccu.org.cn'];
   const attachmentHosts = opts.attachmentHosts || [
     'ncccu2026.oss-cn-zhangjiakou.aliyuncs.com'
@@ -2052,6 +2131,7 @@ async function collectNcccu(options) {
   let pageCount = 0;
   let homepageItem = null;
   let aiItems = 0;
+  let filteredItems = 0;
 
   try {
     const homepage = await fetchText(opts.homepageUrl || SOURCE_URLS.ncccu, {
@@ -2086,6 +2166,10 @@ async function collectNcccu(options) {
       for (const item of pageItems) {
         if (seenIds.has(item.officialId)) continue;
         seenIds.add(item.officialId);
+        if (!noticeMatchesFilter(item, noticeFilter)) {
+          filteredItems += 1;
+          continue;
+        }
         if (stubs.length < maxDetails) stubs.push(item);
       }
       const nextUrl = findNextPage(fetched.text, fetched.url);
@@ -2168,6 +2252,7 @@ async function collectNcccu(options) {
       pages: pageCount,
       items: items.length,
       indexed: stubs.length,
+      filtered: filteredItems,
       homepage: homepageItem ? 'ok' : 'error',
       sourceStatus: 'approved'
     },
@@ -2437,5 +2522,8 @@ module.exports = {
   collectGenericHtml,
   collectAll,
   stableStringify,
-  contentHash
+  contentHash,
+  noticeMatchesFilter,
+  documentUrlKey,
+  normalizeDocumentDigestCache
 };

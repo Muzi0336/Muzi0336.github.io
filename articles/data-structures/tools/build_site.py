@@ -97,6 +97,7 @@ PAGE = """<!DOCTYPE html>
 <link rel="stylesheet" href="../计挑赛/assets/style.css">
 <link rel="stylesheet" href="../计挑赛/assets/detail.css">
 <link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/css/warm-theme.css">
 </head>
 <body>
 {topbar}
@@ -147,6 +148,7 @@ INDEX_PAGE = """<!DOCTYPE html>
 <link rel="stylesheet" href="../计挑赛/assets/style.css">
 <link rel="stylesheet" href="../计挑赛/assets/detail.css">
 <link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/css/warm-theme.css">
 </head>
 <body>
 {topbar}

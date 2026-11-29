@@ -71,28 +71,97 @@
   },
   "automation": {
     "collectionOrder": 70,
-    "sources": [],
+    "sources": [
+      {
+        "id": "sanchuang-api-2026",
+        "collectionOrder": 70,
+        "parser": "sanchuang-api",
+        "family": "sanchuang",
+        "tier": "primary",
+        "title": "三创赛官网 · 新闻公告 API",
+        "url": "https://www.3chuang.net/api/news-notices/page?pageNum=1&pageSize=10&status=1",
+        "hosts": [
+          "www.3chuang.net"
+        ],
+        "attachmentHosts": [
+          "sanchuang-bodao.oss-cn-hangzhou.aliyuncs.com"
+        ],
+        "season": "2026–2027",
+        "limits": {
+          "maxPages": 1,
+          "maxDetails": 10,
+          "maxBytes": 2097152,
+          "timeoutMs": 20000,
+          "maxAttachmentsPerNotice": 20,
+          "maxAttachmentBytes": 20971520,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        },
+        "extract": {
+          "season": "2026–2027",
+          "recentLimit": 10,
+          "scope": {
+            "season": "2026–2027",
+            "region": "全国",
+            "group": "",
+            "stage": "全部阶段"
+          },
+          "noticeRules": [
+            {
+              "noticeId": 178,
+              "contestId": "sanchuang",
+              "trackId": "sanchuang-domestic",
+              "phase": "registration",
+              "field": "registrationStart",
+              "year": "2026",
+              "regex": "第十七届[\\s\\S]{0,80}?(?<month>11)\\s*月\\s*(?<day>1)\\s*日[\\s\\S]{0,30}?报名"
+            },
+            {
+              "noticeId": 179,
+              "contestId": "sanchuang",
+              "trackId": "sanchuang-domestic",
+              "attachmentsOnly": true,
+              "downloadDocuments": true,
+              "reviewReason": "official-registration-notice-attachments-only"
+            },
+            {
+              "noticeId": 180,
+              "contestId": "sanchuang",
+              "trackId": "",
+              "nonStudent": true,
+              "reviewReason": "organizer-application-not-student-registration"
+            }
+          ]
+        }
+      }
+    ],
     "trackTargets": [],
     "coverage": [
       {
         "contestId": "sanchuang",
         "trackId": "sanchuang-domestic",
-        "status": "disabled",
-        "sourceIds": [],
-        "urls": [
-          "https://www.3chuang.net/#/rules"
+        "status": "enabled",
+        "sourceIds": [
+          "sanchuang-api-2026"
         ],
-        "reason": "SPA 无可信静态入口；保留人工 MD 真源"
+        "urls": [
+          "https://www.3chuang.net/api/news-notices/page?pageNum=1&pageSize=10&status=1",
+          "https://www.3chuang.net/#/news-notice-detail/178",
+          "https://www.3chuang.net/#/news-notice-detail/179"
+        ],
+        "reason": "官网 HTTPS JSON API 有界扫描最近通知；附件无内联日期时保留待审核"
       },
       {
         "contestId": "sanchuang",
         "trackId": "sanchuang-international",
-        "status": "disabled",
-        "sourceIds": [],
-        "urls": [
-          "https://www.3chuang.net/#/rules"
+        "status": "enabled",
+        "sourceIds": [
+          "sanchuang-api-2026"
         ],
-        "reason": "SPA 且国际赛报名截止未统一公布"
+        "urls": [
+          "https://www.3chuang.net/api/news-notices/page?pageNum=1&pageSize=10&status=1"
+        ],
+        "reason": "官网公告 API 可发现国际赛公告；无明确日期时只保留元数据"
       }
     ]
   },

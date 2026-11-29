@@ -4,7 +4,6 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const CONFIG_PATH = path.join(__dirname, 'source-config.json');
-const OVERLAY_PATH = path.join(__dirname, 'source-overlays.json');
 const CONTEST_DIR = path.resolve(__dirname, '..', '..', 'contests');
 const AUTOMATION_FIELDS = ['sources', 'trackTargets', 'coverage'];
 
@@ -52,6 +51,23 @@ function validateSource(source, index) {
     label + '.hosts must be a non-empty array.');
   assert(Array.isArray(source.attachmentHosts),
     label + '.attachmentHosts must be an array.');
+  if (source.noticeFilter !== undefined) {
+    assert(source.noticeFilter && typeof source.noticeFilter === 'object' &&
+      !Array.isArray(source.noticeFilter),
+    label + '.noticeFilter must be an object.');
+    for (const field of ['includeTitleRegex', 'excludeTitleRegex']) {
+      if (source.noticeFilter[field] === undefined) continue;
+      assert(typeof source.noticeFilter[field] === 'string' &&
+        source.noticeFilter[field].trim(),
+      label + '.noticeFilter.' + field + ' must be a non-empty string.');
+      try {
+        new RegExp(source.noticeFilter[field], 'i');
+      } catch (error) {
+        throw new Error(label + '.noticeFilter.' + field + ' is invalid: ' +
+          error.message);
+      }
+    }
+  }
   try {
     const url = new URL(source.url);
     assert(url.protocol === 'https:', label + '.url must use HTTPS.');
@@ -176,32 +192,6 @@ function readContestAutomation(directory) {
   return result;
 }
 
-function readSourceOverlays(file) {
-  if (!fs.existsSync(file)) return { sources: [], coverage: [] };
-  let overlay;
-  try {
-    overlay = JSON.parse(fs.readFileSync(file, 'utf8'));
-  } catch (error) {
-    throw new Error('source-overlays.json is not valid JSON: ' + error.message);
-  }
-  assert(overlay && typeof overlay === 'object' && !Array.isArray(overlay),
-    'Source overlays must be an object.');
-  assert(overlay.sources === undefined || Array.isArray(overlay.sources),
-    'Source overlay sources must be an array.');
-  assert(overlay.coverage === undefined || Array.isArray(overlay.coverage),
-    'Source overlay coverage must be an array.');
-  return {
-    sources: clone(overlay.sources || []),
-    coverage: clone(overlay.coverage || [])
-  };
-}
-
-function mergeByKey(base, overlays, keyFor) {
-  const result = new Map((base || []).map((entry) => [keyFor(entry), clone(entry)]));
-  for (const entry of overlays || []) result.set(keyFor(entry), clone(entry));
-  return [...result.values()];
-}
-
 function validateConfig(config) {
   assert(config && typeof config === 'object', 'Source config must be an object.');
   assert(config.schemaVersion === 1, 'Unsupported source config version.');
@@ -273,14 +263,7 @@ function loadSourceConfig(options) {
     legacyFields.join(', '));
   const contestAutomation = readContestAutomation(
     opts.contestDir || path.resolve(path.dirname(file), '..', '..', 'contests'));
-  const overlays = readSourceOverlays(
-    opts.overlayFile || path.resolve(path.dirname(file), 'source-overlays.json'));
-  const merged = Object.assign({}, globalConfig, contestAutomation, {
-    sources: mergeByKey(contestAutomation.sources, overlays.sources,
-      (source) => source.id),
-    coverage: mergeByKey(contestAutomation.coverage, overlays.coverage,
-      (entry) => entry.contestId + ':' + entry.trackId)
-  });
+  const merged = Object.assign({}, globalConfig, contestAutomation);
   return validateConfig(merged);
 }
 
@@ -312,13 +295,11 @@ function sourceStatusReport(capture, config) {
 
 module.exports = {
   CONFIG_PATH,
-  OVERLAY_PATH,
   CONTEST_DIR,
   AUTOMATION_FIELDS,
   validateConfig,
   validateContestAutomation,
   readContestAutomation,
-  readSourceOverlays,
   loadSourceConfig,
   sourceById,
   sourceStatusReport,

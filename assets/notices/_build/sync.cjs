@@ -5,7 +5,8 @@ const path = require('node:path');
 const {
   SOURCE_URLS,
   collectAll,
-  captureFingerprint
+  captureFingerprint,
+  documentUrlKey
 } = require('./collector.cjs');
 const { persistCapture, noticeIdForItem } = require('./persist.cjs');
 const { loadSourceConfig } = require('./source-config.cjs');
@@ -19,6 +20,27 @@ function loadArchive() {
 function changedFrom(result) {
   if (typeof result === 'boolean') return result;
   return Boolean(result && result.changed);
+}
+
+function documentDigestIndex(archive, root) {
+  const index = {
+    byUrl: new Map(),
+    digests: new Set()
+  };
+  if (!archive || typeof archive.loadNoticeRecords !== 'function') return index;
+  if (!fs.existsSync(path.join(root, 'assets', 'notices', 'archive'))) return index;
+  const records = archive.loadNoticeRecords({ root });
+  for (const record of records) {
+    const revision = record.revisions && record.revisions[record.currentRevision - 1];
+    if (!revision || !Array.isArray(revision.attachments)) continue;
+    for (const attachment of revision.attachments) {
+      if (!attachment.digest || !attachment.extraction ||
+          /failed|unreadable/.test(attachment.extraction)) continue;
+      index.byUrl.set(documentUrlKey(attachment.href), attachment.digest);
+      index.digests.add(attachment.digest);
+    }
+  }
+  return index;
 }
 
 function markdownCell(value) {
@@ -163,7 +185,11 @@ function writeReviewArtifacts(capture, archiveResult, config, options) {
 
 async function sync(options) {
   const opts = options || {};
+  const root = path.resolve(opts.root || path.resolve(__dirname, '..', '..', '..'));
+  const archive = opts.archive || loadArchive();
   const config = opts.sourceConfig || loadSourceConfig();
+  const documentDigests = opts.documentDigests ||
+    documentDigestIndex(archive, root);
   const collected = await collectAll({
     fetch: opts.fetch,
     season: opts.season,
@@ -189,7 +215,8 @@ async function sync(options) {
     aiModel: opts.aiModel,
     aiAllowedHosts: opts.aiAllowedHosts,
     maxAiItems: opts.maxAiItems,
-    ocr: opts.ocr
+    ocr: opts.ocr,
+    documentDigests
   });
   const capture = opts.crossCheck === false
     ? collected
@@ -223,8 +250,8 @@ async function sync(options) {
   const archiveResult = opts.persist === false
     ? { changed: false, skipped: true }
     : await persistCapture(capture, {
-      archive: opts.archive || loadArchive(),
-      root: opts.root || path.resolve(__dirname, '..', '..', '..'),
+      archive,
+      root,
       now: opts.now,
       writeIndex: opts.writeIndex === true
     });
@@ -283,6 +310,7 @@ module.exports = {
   writeSummary,
   reviewReport,
   writeReviewArtifacts,
+  documentDigestIndex,
   sync,
   main
 };

@@ -308,6 +308,55 @@
         return match[1] + '-' + String(month).padStart(2, '0');
     }
 
+    function contestArchiveItems(contests, now) {
+        var scheduleApi = window.ContestSchedule;
+        var today = scheduleApi.formatDate(now).slice(0, 10);
+        var items = [];
+        scheduleApi.flatten(contests).forEach(function (entry) {
+            if (entry.placeholder || (entry.contest && entry.contest.placeholder)) return;
+            var title = entry.displayName || entry.name;
+            if (!title) return;
+            var schedule = entry.schedule || {};
+            var events = Array.isArray(schedule.events) ? schedule.events : [];
+            var href = 'contests.html#contest';
+            var override = entry.parentOverride || schedule.override || entry.override;
+            var dated = [];
+            if (!override) {
+                events.forEach(function (event, index) {
+                    if (!event || event.type !== 'exam' || (event.status && event.status !== 'active')) return;
+                    var date = scheduleApi.formatDate(event.start || event.at || event.date);
+                    if (!date) return;
+                    var end = scheduleApi.formatDate(event.end);
+                    dated.push({
+                        id: entry.id + ':' + (event.phaseId || index),
+                        title: title,
+                        month: date.slice(0, 7),
+                        sortDay: date.slice(0, 10),
+                        upcoming: (end || date).slice(0, 10) >= today,
+                        summary: (event.label || '比赛') + ' · ' + date + (end && end !== date ? ' 至 ' + end : ''),
+                        href: safeHref(event.noticeHref) || href
+                    });
+                });
+            }
+            if (dated.length) {
+                items = items.concat(dated);
+            } else {
+                items.push({
+                    id: entry.id,
+                    title: title,
+                    summary: override === 'cancelled' ? '赛事已取消。' :
+                        (override === 'postponed' ? '赛事已延期，新赛期待确认。' : '比赛月份待确认，以赛事公告为准。'),
+                    href: safeHref(schedule.noticeHref) || href
+                });
+            }
+        });
+        return items.sort(function (left, right) {
+            if (!left.sortDay || !right.sortDay) return Number(!left.sortDay) - Number(!right.sortDay);
+            if (left.upcoming !== right.upcoming) return left.upcoming ? -1 : 1;
+            return left.sortDay.localeCompare(right.sortDay) * (left.upcoming ? 1 : -1);
+        });
+    }
+
     function setupHomeArchives() {
         var root = document.querySelector('[data-home-archives]');
         if (!root) return null;
@@ -315,7 +364,7 @@
         var reduceMotion = !!(motionQuery && motionQuery.matches);
 
         function categoryLabel(kind, key) {
-            if (key === '__unknown') return kind === 'courses' ? '学期待补' : '月份待补';
+            if (key === '__unknown') return kind === 'courses' ? '学期待补' : '月份待确认';
             if (kind === 'courses' && key === 'upper') return '上学期';
             if (kind === 'courses' && key === 'lower') return '下学期';
             if (kind === 'contests' && /^\d{4}-\d{2}$/.test(key)) {
@@ -349,11 +398,10 @@
                     '<div><dt>复习提纲</dt><dd>待补充</dd></div>' +
                     '<div><dt>章节与练习</dt><dd>资料待补充</dd></div></dl></div>';
             }
-            return '<div class="home-archive-empty"><p>当前没有已核实的未来赛事档案。</p><dl>' +
-                '<div><dt>赛事名称</dt><dd>待补充</dd></div>' +
-                '<div><dt>比赛月份</dt><dd>按明确月份整理</dd></div>' +
-                '<div><dt>通知来源</dt><dd>待补充</dd></div>' +
-                '<div><dt>赛程与真题</dt><dd>待核实</dd></div></dl></div>';
+            var message = Array.isArray(window.ZYYC_CONTESTS) ? '暂无赛事档案。' :
+                (contestIndexFailed ? '暂时无法加载赛事档案。' : '正在加载赛事档案…');
+            return '<div class="home-archive-empty"><p>' + message + '</p>' +
+                '<a class="home-archive-link" href="contests.html#contest">查看赛事目录</a></div>';
         }
 
         function createPanel(kind, categoryOf) {
@@ -418,7 +466,7 @@
                 var href = item.placeholder ? '' : safeHref(item.href);
                 var action = href
                     ? '<a class="home-archive-link" href="' + escapeHtml(href) + '">' +
-                        (kind === 'courses' ? '查看资料' : '查看赛事') + '</a>'
+                        (kind === 'courses' ? '查看资料' : (href === 'contests.html#contest' ? '查看赛事目录' : '查看赛事公告')) + '</a>'
                     : '<span class="home-archive-pending">' +
                         (kind === 'courses' ? '资料待补充' : '来源与赛程待核实') + '</span>';
                 preview.innerHTML = '<article class="home-archive-item" data-archive-item-id="' +
@@ -460,9 +508,11 @@
                 var filtered = allItems.filter(function (item) {
                     return state.category === 'all' || categoryOf(item) === state.category;
                 });
-                state.items = filtered.slice(0, HOME_ARCHIVE_LIMIT);
+                state.items = kind === 'courses' ? filtered.slice(0, HOME_ARCHIVE_LIMIT) : filtered;
                 state.index = 0;
-                status.textContent = filtered.length ? filtered.length + ' 条' : '待补充';
+                status.textContent = filtered.length ? filtered.length + ' 条' :
+                    (kind === 'courses' ? '待补充' : (Array.isArray(window.ZYYC_CONTESTS) ? '暂无档案' :
+                        (contestIndexFailed ? '加载失败' : '加载中')));
                 paintPreview();
                 scheduleRotation();
             }
@@ -501,14 +551,32 @@
 
         var coursePanel = createPanel('courses', courseArchiveCategory);
         var contestPanel = createPanel('contests', contestArchiveMonth);
+        var contestIndexFailed = false;
+        function refreshContests(fallback) {
+            if (!contestPanel) return;
+            var contests = window.ZYYC_CONTESTS;
+            contestPanel.setItems(Array.isArray(contests) && window.ContestSchedule
+                ? contestArchiveItems(contests, new Date()) : fallback);
+        }
+
         function refresh(source) {
             var data = normalizeHomeArchiveData(source);
             profileStatus();
             if (coursePanel) coursePanel.setItems(data.courses);
-            if (contestPanel) contestPanel.setItems(data.contests);
+            refreshContests(data.contests);
         }
 
         refresh(HOME_ARCHIVE_DATA);
+        document.addEventListener('notices-index-updated', function () {
+            contestIndexFailed = false;
+            refreshContests(normalizeHomeArchiveData(HOME_ARCHIVE_DATA).contests);
+        });
+        document.addEventListener('notices-index-failed', function () {
+            contestIndexFailed = true;
+            if (!Array.isArray(window.ZYYC_CONTESTS)) {
+                refreshContests(normalizeHomeArchiveData(HOME_ARCHIVE_DATA).contests);
+            }
+        });
         window.addEventListener('storage', function (event) {
             if (event.key === 'zyyc.profile.v1') profileStatus();
         });

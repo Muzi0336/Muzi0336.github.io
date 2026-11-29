@@ -81,5 +81,39 @@
     "label": "CCPC 官网",
     "href": "https://ccpc.io/"
   },
+  "automation": {
+    "coverage": [
+      {
+        "contestId": "ccpc-2026",
+        "trackId": "ccpc-2026-network",
+        "status": "disabled",
+        "sourceIds": [],
+        "urls": [
+          "https://ccpc.io/a/388.html"
+        ],
+        "reason": "官网返回 SPA/404 空壳页面；规则未验证，不自动猜日期"
+      },
+      {
+        "contestId": "ccpc-2026",
+        "trackId": "ccpc-2026-stations",
+        "status": "disabled",
+        "sourceIds": [],
+        "urls": [
+          "https://ccpc.io/a/387.html"
+        ],
+        "reason": "分站页面当前无法稳定抓取正文；保留人工档案"
+      },
+      {
+        "contestId": "ccpc-2026",
+        "trackId": "ccpc-2026-finals",
+        "status": "disabled",
+        "sourceIds": [],
+        "urls": [
+          "https://ccpc.io/a/377.html"
+        ],
+        "reason": "总决赛通知固定正文规则未验证，不自动生成日期"
+      }
+    ]
+  },
   "archiveOrder": 70
 }

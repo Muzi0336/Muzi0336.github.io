@@ -469,6 +469,8 @@
           at: stage.at,
           text: stage.text,
           publishedAt: notice.publishedAt,
+          updatedAt: notice.updatedAt,
+          archivedAt: notice.archivedAt,
           noticeHref: safeHref(stage.noticeHref || notice.noticeHref),
           source: stage.source || notice.source,
           contest: contest,

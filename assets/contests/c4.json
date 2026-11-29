@@ -160,56 +160,6 @@
             }
           ]
         }
-      },
-      {
-        "id": "jlu-c4-gplt-2026",
-        "collectionOrder": 90,
-        "parser": "html",
-        "family": "jlu",
-        "tier": "secondary",
-        "title": "吉林大学 · 2026 天梯赛校内组织通知",
-        "url": "https://ccst.jlu.edu.cn/info/1056/20842.htm",
-        "hosts": [
-          "ccst.jlu.edu.cn"
-        ],
-        "attachmentHosts": [
-          "ccst.jlu.edu.cn"
-        ],
-        "limits": {
-          "maxPages": 1,
-          "maxDetails": 1,
-          "maxBytes": 2097152,
-          "timeoutMs": 20000
-        },
-        "extract": {
-          "attachments": false,
-          "contentStartRegex": "团体程序设计天梯赛",
-          "contentEndRegex": "竞赛内容涵盖",
-          "publishedAtRegex": "发布日期[：:]\\s*(?<date>\\d{4}-\\d{2}-\\d{2})",
-          "year": "2026",
-          "scope": {
-            "season": "2026",
-            "region": "全国",
-            "group": "本科",
-            "stage": "校内组织"
-          },
-          "rules": [
-            {
-              "contestId": "c4",
-              "trackId": "c4-gplt",
-              "phase": "competition",
-              "field": "examStart",
-              "regex": "天梯赛[：:](?<month>\\d{1,2})月(?<day>\\d{1,2})日(?<hour>\\d{1,2})[:：](?<minute>\\d{2})"
-            },
-            {
-              "contestId": "c4",
-              "trackId": "c4-gplt",
-              "phase": "competition",
-              "field": "examEnd",
-              "regex": "天梯赛[：:]\\d{1,2}月\\d{1,2}日\\d{1,2}[:：]\\d{2}-(?<hour>\\d{1,2})[:：](?<minute>\\d{2})"
-            }
-          ]
-        }
       }
     ],
     "trackTargets": [
@@ -246,14 +196,12 @@
       {
         "contestId": "c4",
         "trackId": "c4-gplt",
-        "status": "enabled",
-        "sourceIds": [
-          "jlu-c4-gplt-2026"
-        ],
+        "status": "disabled",
+        "sourceIds": [],
         "urls": [
-          "https://ccst.jlu.edu.cn/info/1056/20842.htm"
+          "https://www.c4best.cn/"
         ],
-        "reason": "official university secondary source; national schedule from manual MD"
+        "reason": "manual archive retained; no university mirror is collected daily"
       },
       {
         "contestId": "c4",

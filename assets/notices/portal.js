@@ -236,6 +236,53 @@
         }).format(date).replace(/\//g, '.');
     }
 
+    function formatDateTime(value) {
+        var date = dateValue(value);
+        if (!date) return '';
+        try {
+            return new Intl.DateTimeFormat('zh-CN', {
+                timeZone: 'Asia/Shanghai',
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: false
+            }).format(date).replace(/\//g, '.');
+        } catch (error) {
+            return formatDate(value);
+        }
+    }
+
+    function noticeMetadataDate(notice) {
+        if (!notice || typeof notice !== 'object') return '';
+        return notice.updatedAt || notice.recordedAt || notice.archivedAt ||
+            notice.publishedAt || '';
+    }
+
+    function noticeMetadataTime(notice) {
+        var date = dateValue(noticeMetadataDate(notice));
+        return date ? date.getTime() : 0;
+    }
+
+    function noticeStatusText(status) {
+        var labels = {
+            active: '已确认',
+            'needs-review': '待审核',
+            withdrawn: '已撤回',
+            resolved: '已关联',
+            'pending-review': '待确认'
+        };
+        return labels[String(status || '')] || '状态待确认';
+    }
+
+    function noticeStatusTone(status) {
+        if (status === 'active') return 'open';
+        if (status === 'needs-review') return 'urgent';
+        if (status === 'withdrawn') return 'ended';
+        return 'upcoming';
+    }
+
     function sortContests(contests, now) {
         var source = Array.isArray(contests) ? contests.slice() : [];
         if (API && typeof API.sortContests === 'function') {
@@ -544,6 +591,15 @@
         if (!target) return false;
         initialTrackHashHandled = true;
         if (!target.hasAttribute('data-track-anchor')) return false;
+        if (typeof target.closest === 'function') {
+            var panel = target.closest('details');
+            while (panel) {
+                panel.open = true;
+                panel = typeof panel.parentElement !== 'undefined'
+                    ? panel.parentElement && panel.parentElement.closest('details')
+                    : null;
+            }
+        }
         if (typeof target.scrollIntoView === 'function') {
             target.scrollIntoView({ block: 'start' });
         }
@@ -852,6 +908,26 @@
         var sourceMarkup = noticeSourceMarkup(source, usedHrefs);
         var detail = state.detail || notice && notice.summary || contest.summary || '赛程详情待更新。';
         var itemKey = String(scope || 'notice') + ':' + noticeStableKey(item);
+        var noticeMeta = '';
+        if (notice) {
+            var metaParts = [];
+            if (notice.publishedAt) {
+                metaParts.push('<span>公告 ' + escapeHtml(formatDate(notice.publishedAt)) + '</span>');
+            }
+            if (notice.recordedAt) {
+                metaParts.push('<span>采集 ' + escapeHtml(formatDateTime(notice.recordedAt)) + '</span>');
+            }
+            if (notice.updatedAt) {
+                metaParts.push('<span>更新 ' + escapeHtml(formatDateTime(notice.updatedAt)) + '</span>');
+            }
+            if (notice.revision) {
+                metaParts.push('<span>修订 ' + escapeHtml(String(notice.revision)) + '</span>');
+            }
+            noticeMeta = '<div class="notice-meta"><span class="portal-state ' +
+                escapeHtml(noticeStatusTone(notice.status)) + '">' +
+                escapeHtml(noticeStatusText(notice.status)) + '</span>' +
+                metaParts.join('') + '</div>';
+        }
 
         return '<article class="notice-item" data-tone="' + escapeHtml(state.tone) +
             '" data-phase="' + escapeHtml(item.phase) + '" data-notice-key="' + escapeHtml(itemKey) + '">' +
@@ -859,7 +935,7 @@
             escapeHtml(state.label) + '</span>' + noticeDateMarkup(item, state) + '</div>' +
             '<div class="notice-copy"><div class="notice-title"><h3>' + escapeHtml(displayName(entry)) +
             '</h3><span>' + escapeHtml(contest.domain || (entry.track ? '赛道安排' : '赛事通知')) +
-            '</span></div><p>' + escapeHtml(detail) + '</p>' +
+            '</span></div><p>' + escapeHtml(detail) + '</p>' + noticeMeta +
             '<div class="notice-actions">' + actionMarkup +
             '<span class="source-label">来源：' + sourceMarkup + '</span></div>' +
             '<details class="verify-note" data-state-key="' + escapeHtml(itemKey) + '"><summary data-focus-key="details:' +
@@ -909,12 +985,57 @@
         } else if (current.loaded) {
             value = current.generatedAt
                 ? '通知索引更新于 ' + formatDate(current.generatedAt)
-                : '通知索引已更新';
+                : '官网索引已载入 · 每日采集';
         } else {
             value = '通知索引载入中';
         }
         nodes.forEach(function (node) {
             setTextIfChanged(node, value);
+        });
+    }
+
+    function renderIndexBrief() {
+        var updatedNodes = document.querySelectorAll('[data-index-updated]');
+        var coverageNodes = document.querySelectorAll('[data-index-coverage]');
+        var latestNodes = document.querySelectorAll('[data-index-latest-notice]');
+        var reviewNodes = document.querySelectorAll('[data-index-review-count]');
+        if (!updatedNodes.length && !coverageNodes.length &&
+            !latestNodes.length && !reviewNodes.length) return;
+
+        var current = noticeIndexState();
+        var contests = window.ZYYC_CONTESTS || [];
+        var notices = window.ZYYC_NOTICES || [];
+        var latest = notices.slice().sort(function (left, right) {
+            return noticeMetadataTime(right) - noticeMetadataTime(left);
+        })[0] || null;
+        var pending = notices.filter(function (notice) {
+            return notice && notice.status === 'needs-review';
+        }).length;
+        var active = notices.filter(function (notice) {
+            return notice && notice.status === 'active';
+        }).length;
+
+        var updated = current.generatedAt
+            ? '索引 ' + formatDateTime(current.generatedAt)
+            : (latest && noticeMetadataDate(latest)
+                ? '归档 ' + formatDateTime(noticeMetadataDate(latest))
+                : (current.loaded ? '索引已载入' : '正在读取'));
+        if (current.error) {
+            updated = current.loaded ? '刷新失败 · 保留上次快照' : '索引暂不可用';
+        }
+        updatedNodes.forEach(function (node) {
+            setTextIfChanged(node, updated);
+        });
+        coverageNodes.forEach(function (node) {
+            setTextIfChanged(node, contests.length + ' 项赛事 · ' + notices.length + ' 条公告');
+        });
+        latestNodes.forEach(function (node) {
+            setTextIfChanged(node, latest ? latest.title : '暂无公告');
+        });
+        reviewNodes.forEach(function (node) {
+            setTextIfChanged(node, pending
+                ? active + ' 条已确认 · ' + pending + ' 条待审核'
+                : active + ' 条已确认');
         });
     }
 
@@ -966,8 +1087,7 @@
     }
 
     var noticeHistoryState = {
-        contest: 'all',
-        track: 'all',
+        scope: 'all',
         phase: 'all',
         status: 'all',
         year: 'all',
@@ -1017,22 +1137,84 @@
             }).join('') + '</select></label>';
     }
 
+    function historyScopeGroups(entries) {
+        var groups = [];
+        var contestIndex = {};
+        entries.forEach(function (entry) {
+            var contestId = String(entry.contestId || 'unmatched').trim();
+            var trackId = String(entry.trackId || '').trim();
+            var contestName = String(entry.contestName || contestId).trim() || '未匹配赛事';
+            var trackName = String(entry.trackName || trackId).trim() || '未匹配赛道';
+            if (!contestIndex[contestId]) {
+                contestIndex[contestId] = {
+                    contestId: contestId,
+                    contestName: contestName,
+                    tracks: [],
+                    trackIndex: {}
+                };
+                groups.push(contestIndex[contestId]);
+            }
+            if (!trackId || contestIndex[contestId].trackIndex[trackId]) return;
+            contestIndex[contestId].trackIndex[trackId] = true;
+            contestIndex[contestId].tracks.push({
+                trackId: trackId,
+                trackName: trackName
+            });
+        });
+        groups.forEach(function (group) {
+            group.tracks.sort(function (left, right) {
+                return left.trackName.localeCompare(right.trackName, 'zh-CN');
+            });
+        });
+        return groups.sort(function (left, right) {
+            return left.contestName.localeCompare(right.contestName, 'zh-CN');
+        });
+    }
+
+    function historyScopeKey(contestId, trackId) {
+        return String(contestId || 'unmatched') + ':' +
+            String(trackId || '*');
+    }
+
+    function historyScopeMarkup(groups, current) {
+        var options = ['<option value="all">全部赛事与赛道</option>'];
+        groups.forEach(function (group) {
+            options.push('<optgroup label="' + escapeHtml(group.contestName) + '">');
+            var allValue = historyScopeKey(group.contestId, '*');
+            options.push('<option value="' + escapeHtml(allValue) + '"' +
+                (current === allValue ? ' selected' : '') + '>' +
+                escapeHtml(group.contestName + ' · 全部赛道') + '</option>');
+            group.tracks.forEach(function (track) {
+                var value = historyScopeKey(group.contestId, track.trackId);
+                options.push('<option value="' + escapeHtml(value) + '"' +
+                    (current === value ? ' selected' : '') + '>' +
+                    escapeHtml(group.contestName + ' · ' + track.trackName) +
+                    '</option>');
+            });
+            options.push('</optgroup>');
+        });
+        return '<label><span>赛事 / 赛道</span><select data-history-filter="scope">' +
+            options.join('') + '</select></label>';
+    }
+
     function historyFiltersMarkup(entries) {
-        var contestOptions = uniqueHistoryOptions(entries, 'contestId');
-        var trackOptions = uniqueHistoryOptions(entries, 'trackId');
+        var scopeGroups = historyScopeGroups(entries);
         var phaseOptions = uniqueHistoryOptions(entries, 'phase');
         var statusOptions = uniqueHistoryOptions(entries, 'status');
         var yearOptions = uniqueHistoryOptions(entries, 'year');
-        var contestValues = contestOptions.map(function (item) { return item.value; });
-        var trackValues = trackOptions.map(function (item) { return item.value; });
+        var scopeValues = ['all'];
+        scopeGroups.forEach(function (group) {
+            scopeValues.push(historyScopeKey(group.contestId, '*'));
+            group.tracks.forEach(function (track) {
+                scopeValues.push(historyScopeKey(group.contestId, track.trackId));
+            });
+        });
         var phaseValues = phaseOptions.map(function (item) { return item.value; });
         var statusValues = statusOptions.map(function (item) { return item.value; });
         var yearValues = yearOptions.map(function (item) { return item.value; });
-        if (noticeHistoryState.contest !== 'all' && contestValues.indexOf(noticeHistoryState.contest) < 0) {
-            noticeHistoryState.contest = 'all';
-        }
-        if (noticeHistoryState.track !== 'all' && trackValues.indexOf(noticeHistoryState.track) < 0) {
-            noticeHistoryState.track = 'all';
+        if (noticeHistoryState.scope !== 'all' &&
+            scopeValues.indexOf(noticeHistoryState.scope) < 0) {
+            noticeHistoryState.scope = 'all';
         }
         if (noticeHistoryState.phase !== 'all' && phaseValues.indexOf(noticeHistoryState.phase) < 0) {
             noticeHistoryState.phase = 'all';
@@ -1046,8 +1228,7 @@
         return '<label class="notice-history-search"><span>关键词</span><input type="search" ' +
             'data-history-filter="query" value="' + escapeHtml(noticeHistoryState.query) +
             '" placeholder="赛事、赛道或节点"></label>' +
-            historySelectMarkup('contest', '赛事', contestOptions, noticeHistoryState.contest) +
-            historySelectMarkup('track', '赛道', trackOptions, noticeHistoryState.track) +
+            historyScopeMarkup(scopeGroups, noticeHistoryState.scope) +
             historySelectMarkup('phase', '阶段', phaseOptions, noticeHistoryState.phase) +
             historySelectMarkup('status', '状态', statusOptions, noticeHistoryState.status) +
             historySelectMarkup('year', '年份', yearOptions, noticeHistoryState.year);
@@ -1106,6 +1287,11 @@
             ? '<span>修订 ' + escapeHtml(String(entry.revision)) +
               (entry.recordedAt ? ' · ' + escapeHtml(formatDate(entry.recordedAt)) : '') + '</span>'
             : '';
+        var collected = entry.updatedAt
+            ? '<span>更新 ' + escapeHtml(formatDateTime(entry.updatedAt)) + '</span>'
+            : (entry.archivedAt
+                ? '<span>采集 ' + escapeHtml(formatDateTime(entry.archivedAt)) + '</span>'
+                : '');
         return '<article class="notice-history-item" data-history-key="' +
             escapeHtml(entry.key || entry.noticeId + '|' + entry.stageId) + '">' +
             '<div class="notice-history-date"><time>' + escapeHtml(historyEntryDate(entry)) +
@@ -1120,7 +1306,7 @@
                 : '') +
             '<div class="notice-history-links">' + detailLink +
             '<a href="contests.html#practice">赛事目录</a>' + revision + source +
-            relations + attachments + '</div></div></article>';
+            collected + relations + attachments + '</div></div></article>';
     }
 
     function relationTypeLabel(type) {
@@ -1136,11 +1322,15 @@
 
     function filterNoticeHistory(entries) {
         var query = noticeHistoryState.query.trim().toLowerCase();
+        var scope = noticeHistoryState.scope;
+        var scopeParts = scope === 'all' ? [] : scope.split(':');
+        var contestId = scopeParts.shift() || '';
+        var trackId = scopeParts.join(':') || '*';
         return entries.filter(function (entry) {
-            if (noticeHistoryState.contest !== 'all' &&
-                String(entry.contestId || '') !== noticeHistoryState.contest) return false;
-            if (noticeHistoryState.track !== 'all' &&
-                String(entry.trackId || '') !== noticeHistoryState.track) return false;
+            if (scope !== 'all' &&
+                String(entry.contestId || 'unmatched') !== contestId) return false;
+            if (scope !== 'all' && trackId !== '*' &&
+                String(entry.trackId || '') !== trackId) return false;
             if (noticeHistoryState.phase !== 'all' &&
                 String(entry.phase || '') !== noticeHistoryState.phase) return false;
             if (noticeHistoryState.status !== 'all' &&
@@ -1197,6 +1387,46 @@
         }
     }
 
+    function setupContestDirectory() {
+        var target = document.querySelector('[data-contest-modules]');
+        var tools = document.querySelector('[data-contest-directory-tools]');
+        if (target && typeof target.addEventListener === 'function') {
+            target.addEventListener('toggle', function (event) {
+                var panel = event && event.target;
+                if (!panel || !panel.getAttribute || !panel.hasAttribute) return;
+                if (!panel.hasAttribute('data-contest-key')) return;
+                var key = panel.getAttribute('data-state-key');
+                if (!key) return;
+                contestDirectoryState.open[key] = !!panel.open;
+            }, true);
+        }
+        if (!tools || typeof tools.addEventListener !== 'function') return;
+        var search = tools.querySelector ? tools.querySelector('[data-contest-search]') : null;
+        if (search) {
+            search.value = contestDirectoryState.query;
+            search.addEventListener('input', function (event) {
+                contestDirectoryState.query = event && event.target ? event.target.value || '' : '';
+                renderContestModules(new Date());
+            });
+        }
+        tools.addEventListener('click', function (event) {
+            var button = event && event.target && event.target.closest
+                ? event.target.closest('[data-contest-filter]')
+                : null;
+            if (!button) return;
+            contestDirectoryState.filter = button.getAttribute('data-contest-filter') || 'all';
+            tools.querySelectorAll('[data-contest-filter]').forEach(function (node) {
+                node.setAttribute(
+                    'aria-pressed',
+                    node.getAttribute('data-contest-filter') === contestDirectoryState.filter
+                        ? 'true'
+                        : 'false'
+                );
+            });
+            renderContestModules(new Date());
+        });
+    }
+
     function setupNoticeHistory() {
         var form = document.querySelector('[data-notice-history-filters]');
         if (!form || typeof form.addEventListener !== 'function') return;
@@ -1244,7 +1474,7 @@
         if (!item) {
             targets.forEach(function (target) {
                 setHtmlIfChanged(target,
-                    '<p class="next-action-kicker">下一步</p><strong>待补充</strong>' +
+                    '<strong>待补充</strong>' +
                     '<h2>赛事目录</h2><p>近期节点尚未录入，先查看已有真题与复习记录。</p>' +
                     '<div class="next-action-links"><a href="contests.html#practice">查看赛事目录</a>' +
                     '<a href="tools/mistakes/index.html">复习本地错题</a></div>');
@@ -1279,8 +1509,9 @@
         var directoryLink = '<a href="contests.html#practice">查看全部赛事</a>';
         var compact = document.body.classList.contains('contests-page');
         if (compact) {
-            var compactMarkup = '<p class="next-action-kicker">最紧要节点</p><strong data-next-relative>' +
-                escapeHtml(timeText) + '</strong><h2>' + escapeHtml(displayName(entry)) + '</h2>' +
+            var compactMarkup = '<p class="next-action-time">最紧要节点 · <span data-next-relative>' +
+                escapeHtml(timeText) + '</span></p><strong>' + escapeHtml(dateLine) +
+                '</strong><h2>' + escapeHtml(displayName(entry)) + '</h2>' +
                 '<div class="next-action-links"><a data-focus-key="next:' + escapeHtml(actionKey) +
                 '" href="' + escapeHtml(actionHref) + '">' + escapeHtml(actionLabel) +
                 '</a><a href="tools/mistakes/index.html">复习本地错题</a>' +
@@ -1290,10 +1521,12 @@
             });
             return;
         }
-        var markup = '<p class="next-action-kicker">最紧要节点</p><strong data-next-relative>' +
-            escapeHtml(timeText) + '</strong><h2>' + escapeHtml(displayName(entry)) + '</h2>' +
+        var markup = '<p class="next-action-time">最紧要节点 · ' +
+            '<span data-next-relative>' + escapeHtml(timeText) + '</span></p>' +
+            '<strong>' + escapeHtml(dateLine) + '</strong><h2>' +
+            escapeHtml(displayName(entry)) + '</h2>' +
             '<time datetime="' + escapeHtml(node ? String(node.value) : '') + '">' +
-            escapeHtml(dateLine) + '</time><p>' + escapeHtml(detail) + '</p>' +
+            escapeHtml(node ? String(node.value) : '') + '</time><p>' + escapeHtml(detail) + '</p>' +
             '<div class="next-action-links"><a data-focus-key="next:' + escapeHtml(actionKey) +
             '" href="' + escapeHtml(actionHref) + '">' + escapeHtml(actionLabel) + '</a>' +
             '<a href="tools/mistakes/index.html">复习本地错题</a>' +
@@ -1356,6 +1589,97 @@
         return { state: getState(group.entries[0], now) };
     }
 
+    var contestDirectoryState = {
+        query: '',
+        filter: 'all',
+        open: {},
+        initialized: false
+    };
+
+    function contestGroupKey(group) {
+        var contest = group && group.contest || {};
+        return String(contest.id || contest.name || 'contest');
+    }
+
+    function contestNotices(contestId) {
+        var notices = window.ZYYC_NOTICES || [];
+        if (!contestId) return [];
+        return notices.filter(function (notice) {
+            return notice && String(notice.contestId || '') === String(contestId);
+        }).sort(function (left, right) {
+            return noticeMetadataTime(right) - noticeMetadataTime(left) ||
+                String(right.id || '').localeCompare(String(left.id || ''), 'zh-CN');
+        });
+    }
+
+    function contestGroupBucket(group, now) {
+        var state = statusForGroup(group, now).state;
+        if (state.ended) return 'ended';
+        if (!state.nextAt || state.awaiting ||
+            /^(unknown|placeholder)$/.test(String(state.key || ''))) return 'pending';
+        return 'active';
+    }
+
+    function contestGroupMatches(group, now) {
+        var query = contestDirectoryState.query.trim().toLowerCase();
+        var filter = contestDirectoryState.filter;
+        if (filter !== 'all' && contestGroupBucket(group, now) !== filter) return false;
+        if (!query) return true;
+        var contest = group.contest || {};
+        var text = [
+            contest.name,
+            contest.domain,
+            contest.summary,
+            contest.status
+        ].concat(group.entries.map(function (entry) {
+            return [
+                trackDisplayName(entry.track || {}, 0),
+                taskLabel(entry.task),
+                entry.source && entry.source.label
+            ].join(' ');
+        })).join(' ').toLowerCase();
+        return text.indexOf(query) >= 0;
+    }
+
+    function contestNoticesMarkup(notices) {
+        if (!notices.length) {
+            return '<p class="contest-notice-empty">尚无已采集公告；赛程仍以赛事官网后续通知为准。</p>';
+        }
+        return '<div class="contest-notice-list">' + notices.slice(0, 4).map(function (notice) {
+            var href = resolveSiteHref(notice.noticeHref || '');
+            var source = notice.source || {};
+            var sourceHref = resolveSiteHref(source.href || '');
+            var date = noticeMetadataDate(notice);
+            return '<article class="contest-notice-row"><div><h5>' +
+                (href ? '<a href="' + escapeHtml(href) + '">' : '') +
+                escapeHtml(notice.title || '赛事公告') +
+                (href ? '</a>' : '') + '</h5><p>' +
+                escapeHtml([notice.trackName, notice.trackId].filter(Boolean)[0] || '赛事总公告') +
+                '</p></div><div class="contest-notice-meta"><span class="portal-state ' +
+                escapeHtml(noticeStatusTone(notice.status)) + '">' +
+                escapeHtml(noticeStatusText(notice.status)) + '</span>' +
+                (date ? '<time datetime="' + escapeHtml(String(date)) + '">' +
+                    escapeHtml(formatDateTime(date)) + '</time>' : '<span>时间待补充</span>') +
+                (source.label ? (sourceHref
+                    ? '<a href="' + escapeHtml(sourceHref) + '" target="_blank" rel="noopener noreferrer">' +
+                        escapeHtml(source.label) + '</a>'
+                    : '<span>' + escapeHtml(source.label) + '</span>') : '') +
+                '</div></article>';
+        }).join('') + '</div>';
+    }
+
+    function renderContestDirectorySummary(allGroups, visibleGroups) {
+        var summary = document.querySelector('[data-contest-directory-summary]');
+        if (!summary) return;
+        var tracks = visibleGroups.reduce(function (total, group) {
+            return total + group.entries.filter(function (entry) {
+                return !!entry.track;
+            }).length;
+        }, 0);
+        setTextIfChanged(summary, '显示 ' + visibleGroups.length + ' / ' +
+            allGroups.length + ' 项赛事 · ' + tracks + ' 个赛道');
+    }
+
     function renderContestModules(now) {
         var target = document.querySelector('[data-contest-modules]');
         var contests = window.ZYYC_CONTESTS;
@@ -1376,22 +1700,39 @@
             return;
         }
         var entries = flattenContests(contests, now);
-        var groups = groupEntries(entries).filter(function (group) {
+        var allGroups = groupEntries(entries).filter(function (group) {
             return group.contest && !group.contest.placeholder;
         });
-        groups.sort(function (left, right) {
+        allGroups.sort(function (left, right) {
             var leftState = statusForGroup(left, now).state;
             var rightState = statusForGroup(right, now).state;
             var a = leftState.nextAt ? leftState.nextAt.getTime() : Infinity;
             var b = rightState.nextAt ? rightState.nextAt.getTime() : Infinity;
             return a - b;
         });
+        var groups = allGroups.filter(function (group) {
+            return contestGroupMatches(group, now);
+        });
+        renderContestDirectorySummary(allGroups, groups);
+        if (!groups.length) {
+            setHtmlIfChanged(target,
+                '<div class="portal-empty"><b>没有符合条件的赛事</b>' +
+                '<span>调整关键词或状态筛选后重试。</span></div>');
+            return;
+        }
 
-        var markup = groups.map(function (group) {
+        var markup = groups.map(function (group, groupIndex) {
             var contest = group.contest;
             var headTitle = escapeHtml(contest.name || '未命名赛事');
             var groupState = statusForGroup(group, now).state;
             var hasTracks = group.entries.some(function (entry) { return !!entry.track; });
+            var notices = contestNotices(contest.id);
+            var latestNotice = notices[0] || null;
+            var noticeCounts = notices.reduce(function (counts, notice) {
+                if (notice.status === 'active') counts.active += 1;
+                if (notice.status === 'needs-review') counts.pending += 1;
+                return counts;
+            }, { active: 0, pending: 0 });
             var regularEntries = group.entries.filter(function (entry) {
                 return entry.track && !entry.placeholder;
             });
@@ -1432,8 +1773,9 @@
                     (trackHref ? '<a href="' + escapeHtml(trackHref) + '"><b>' +
                         escapeHtml(trackDisplayName(track, trackIndex)) + '</b></a>' : '<b>' +
                         escapeHtml(trackDisplayName(track, trackIndex)) + '</b>') +
-                    '<span>' + escapeHtml(task || scheduleText) + '</span>' +
-                    (summary ? '<small>' + escapeHtml(summary) + '</small>' : '') +
+                    '<span>' + escapeHtml(task || '赛道任务待补充') + '</span>' +
+                    '<small class="track-node">' + escapeHtml(scheduleText) +
+                    (summary ? ' · ' + escapeHtml(summary) : '') + '</small>' +
                     '</div><span class="portal-state ' + escapeHtml(state.tone || 'done') + '">' +
                     escapeHtml(displayStateLabel) + '</span>' +
                     (links ? '<div class="track-links">' + links + '</div>' : '') + '</div>';
@@ -1454,16 +1796,51 @@
                 ? '<div class="common-resources"><h4>通用备战资料</h4><div class="contest-link-list">' +
                     commonModules.map(moduleMarkup).join('') + '</div></div>'
                 : '';
-            return '<article class="contest-entry"><div class="contest-entry-head"><div><h3>' +
-                headTitle + '</h3><p>' + escapeHtml(contest.domain || '赛事') + ' · ' +
-                escapeHtml(contest.summary || '') + '</p></div><span class="portal-state ' +
-                escapeHtml(groupState.tone || 'done') + '">' +
-                escapeHtml(groupState.label || '时间待补充') + '</span></div>' +
+            var stateTime = groupState.nextAt
+                ? formatDate(groupState.nextAt) + ' · ' + (groupState.nextLabel || '下一节点')
+                : (groupState.label || '时间待补充');
+            var latestText = latestNotice && noticeMetadataDate(latestNotice)
+                ? '最近公告 ' + formatDateTime(noticeMetadataDate(latestNotice))
+                : '尚无已采集公告';
+            var groupKey = contestGroupKey(group);
+            var openKey = 'contest:' + groupKey;
+            var isOpen = Object.prototype.hasOwnProperty.call(contestDirectoryState.open, openKey)
+                ? contestDirectoryState.open[openKey]
+                : (!contestDirectoryState.initialized && groupIndex === 0);
+            if (!Object.prototype.hasOwnProperty.call(contestDirectoryState.open, openKey) &&
+                !contestDirectoryState.initialized) {
+                contestDirectoryState.open[openKey] = isOpen;
+            }
+            return '<details class="contest-entry" data-state-key="' + escapeHtml(openKey) +
+                '" data-contest-key="' + escapeHtml(groupKey) + '"' + (isOpen ? ' open' : '') + '>' +
+                '<summary class="contest-entry-summary"><span class="contest-entry-name"><h3>' +
+                headTitle + '</h3><small>' + escapeHtml(contest.domain || '赛事') + ' · ' +
+                group.entries.length + ' 个赛道 · ' + notices.length + ' 条公告</small></span>' +
+                '<span class="contest-entry-now"><small>最近节点</small><b>' +
+                escapeHtml(stateTime) + '</b></span>' +
+                '<span class="portal-state ' + escapeHtml(groupState.tone || 'done') + '">' +
+                escapeHtml(groupState.label || '时间待补充') + '</span>' +
+                '<span class="contest-entry-updated">' + escapeHtml(latestText) + '</span></summary>' +
+                '<div class="contest-entry-body"><div class="contest-entry-head"><div><p>' +
+                escapeHtml(contest.summary || '赛事说明待补充。') + '</p>' +
+                '<span class="contest-entry-stats">' + escapeHtml((contest.stats || []).join(' · ') ||
+                    '赛道与资料持续补充') + '</span></div><span class="contest-entry-audit">' +
+                escapeHtml(noticeCounts.active + ' 条已确认' +
+                    (noticeCounts.pending ? ' · ' + noticeCounts.pending + ' 条待审核' : '')) +
+                '</span></div>' +
                 (regularRows ? '<div class="track-list">' + regularRows + '</div>' : '') +
                 placeholderDetails +
-                commonMarkup + '<p class="contest-source">来源：' + sourceHtml(contest.source) +
-                (groupState.detail ? ' · ' + escapeHtml(groupState.detail) : '') + '</p></article>';
+                '<section class="contest-notices"><div class="contest-notices-head"><h4>最近公告</h4>' +
+                '<span>' + escapeHtml(notices.length ? '显示最近 ' + Math.min(4, notices.length) +
+                    ' / ' + notices.length + ' 条' : '等待采集') + '</span></div>' +
+                contestNoticesMarkup(notices) + '</section>' +
+                commonMarkup + '<p class="contest-source">赛事来源：' + sourceHtml(contest.source) +
+                (groupState.detail ? ' · ' + escapeHtml(groupState.detail) : '') +
+                (latestNotice && noticeMetadataDate(latestNotice)
+                    ? ' · 索引快照 ' + escapeHtml(formatDateTime(noticeMetadataDate(latestNotice)))
+                    : '') + '</p></div></details>';
         }).join('');
+        if (!contestDirectoryState.initialized) contestDirectoryState.initialized = true;
         setHtmlIfChanged(target, markup);
         locateInitialTrackHash();
     }
@@ -1635,6 +2012,7 @@
     function render(now) {
         var current = now instanceof Date ? now : new Date();
         renderNoticeIndexStatus();
+        renderIndexBrief();
         renderSeason();
         renderRecentEvents(current);
         renderNoticeHistory();
@@ -1654,6 +2032,7 @@
         started = true;
         setupAllNoticeLinks();
         setupNoticeBlurRefresh();
+        setupContestDirectory();
         setupNoticeHistory();
         render(new Date());
         relativeTimer = window.setInterval(function () {

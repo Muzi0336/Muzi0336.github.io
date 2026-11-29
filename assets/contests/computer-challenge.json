@@ -140,6 +140,9 @@
           "ncccu2026.oss-cn-zhangjiakou.aliyuncs.com"
         ],
         "season": "2026",
+        "noticeFilter": {
+          "excludeTitleRegex": "(宣传大使|承办单位|承办院校|模拟赛|赛项规程|大赛规程|报名已开启|校内|区域赛（省赛）通知|【[^】]*(?:省赛|赛区)[^】]*】)"
+        },
         "limits": {
           "maxPages": 20,
           "maxDetails": 500,
@@ -153,76 +156,6 @@
           "ocrDpi": 180,
           "maxOcrPagePixels": 12582912,
           "maxOcrTotalPixels": 75497472
-        }
-      },
-      {
-        "id": "jmu-cyxx-ncccu-2026",
-        "collectionOrder": 30,
-        "parser": "html",
-        "family": "jmu-cyxx",
-        "tier": "secondary",
-        "title": "集美大学诚毅学院信息工程系 · 2026 计挑赛通知",
-        "url": "https://cyxx.jmu.edu.cn/info/1055/2000.htm",
-        "hosts": [
-          "cyxx.jmu.edu.cn"
-        ],
-        "attachmentHosts": [
-          "cyxx.jmu.edu.cn"
-        ],
-        "limits": {
-          "maxPages": 1,
-          "maxDetails": 1,
-          "maxBytes": 2097152,
-          "timeoutMs": 20000
-        },
-        "extract": {
-          "attachments": false,
-          "contentStartRegex": "关于组织参加2026年第八届全国高校计算机能力挑战赛的通知",
-          "contentEndRegex": "四、参赛费用",
-          "publishedAtRegex": "时间[：:]\\s*(?<date>\\d{4}-\\d{2}-\\d{2})",
-          "scope": {
-            "season": "2026",
-            "region": "全国",
-            "group": "",
-            "stage": "全部阶段"
-          },
-          "rules": [
-            {
-              "contestId": "computer-challenge",
-              "trackId": "computer-challenge-big-data",
-              "phase": "registration",
-              "field": "registrationEnd",
-              "regex": "大数据挑战赛[：:]\\s*(?<year>\\d{4})年(?<month>\\d{1,2})月(?<day>\\d{1,2})日截止"
-            },
-            {
-              "contestId": "computer-challenge",
-              "trackId": "computer-challenge-ai",
-              "phase": "registration",
-              "field": "registrationEnd",
-              "regex": "人工智能挑战赛[：:]\\s*(?<year>\\d{4})年(?<month>\\d{1,2})月(?<day>\\d{1,2})日截止"
-            },
-            {
-              "contestId": "computer-challenge",
-              "trackId": "computer-challenge-digital-media",
-              "phase": "registration",
-              "field": "registrationEnd",
-              "regex": "数字媒体创新设计赛[：:]\\s*(?<year>\\d{4})年(?<month>\\d{1,2})月(?<day>\\d{1,2})日截止"
-            },
-            {
-              "contestId": "computer-challenge",
-              "trackId": "computer-challenge-office",
-              "phase": "registration",
-              "field": "registrationEnd",
-              "regex": "Office高级应用赛、程序设计挑战赛[：:]\\s*(?<year>\\d{4})年(?<month>\\d{1,2})月(?<day>\\d{1,2})日截止"
-            },
-            {
-              "contestId": "computer-challenge",
-              "trackId": "computer-challenge-programming",
-              "phase": "registration",
-              "field": "registrationEnd",
-              "regex": "Office高级应用赛、程序设计挑战赛[：:]\\s*(?<year>\\d{4})年(?<month>\\d{1,2})月(?<day>\\d{1,2})日截止"
-            }
-          ]
         }
       }
     ],
@@ -271,70 +204,60 @@
         "trackId": "computer-challenge-office",
         "status": "enabled",
         "sourceIds": [
-          "ncccu-2026",
-          "jmu-cyxx-ncccu-2026"
+          "ncccu-2026"
         ],
         "urls": [
-          "https://www.ncccu.org.cn/",
-          "https://cyxx.jmu.edu.cn/info/1055/2000.htm"
+          "https://www.ncccu.org.cn/"
         ],
-        "reason": "two independent official families for registration deadline"
+        "reason": "official primary source only; verified historical dates remain in the archive"
       },
       {
         "contestId": "computer-challenge",
         "trackId": "computer-challenge-programming",
         "status": "enabled",
         "sourceIds": [
-          "ncccu-2026",
-          "jmu-cyxx-ncccu-2026"
+          "ncccu-2026"
         ],
         "urls": [
-          "https://www.ncccu.org.cn/",
-          "https://cyxx.jmu.edu.cn/info/1055/2000.htm"
+          "https://www.ncccu.org.cn/"
         ],
-        "reason": "two independent official families for registration deadline"
+        "reason": "official primary source only; verified historical dates remain in the archive"
       },
       {
         "contestId": "computer-challenge",
         "trackId": "computer-challenge-ai",
         "status": "enabled",
         "sourceIds": [
-          "ncccu-2026",
-          "jmu-cyxx-ncccu-2026"
+          "ncccu-2026"
         ],
         "urls": [
-          "https://www.ncccu.org.cn/",
-          "https://cyxx.jmu.edu.cn/info/1055/2000.htm"
+          "https://www.ncccu.org.cn/"
         ],
-        "reason": "official sources enabled; AI deadline currently single-source"
+        "reason": "official primary source only; AI dates stay pending when the homepage is incomplete"
       },
       {
         "contestId": "computer-challenge",
         "trackId": "computer-challenge-big-data",
         "status": "enabled",
         "sourceIds": [
-          "ncccu-2026",
-          "jmu-cyxx-ncccu-2026"
+          "ncccu-2026"
         ],
         "urls": [
-          "https://www.ncccu.org.cn/",
-          "https://cyxx.jmu.edu.cn/info/1055/2000.htm"
+          "https://www.ncccu.org.cn/"
         ],
-        "reason": "official sources enabled; big-data deadline currently single-source"
+        "reason": "official primary source only; finals notices are retained when they add exact dates"
       },
       {
         "contestId": "computer-challenge",
         "trackId": "computer-challenge-digital-media",
         "status": "enabled",
         "sourceIds": [
-          "ncccu-2026",
-          "jmu-cyxx-ncccu-2026"
+          "ncccu-2026"
         ],
         "urls": [
-          "https://www.ncccu.org.cn/",
-          "https://cyxx.jmu.edu.cn/info/1055/2000.htm"
+          "https://www.ncccu.org.cn/"
         ],
-        "reason": "two independent official families for registration deadline"
+        "reason": "official primary source only; verified historical dates remain in the archive"
       }
     ]
   },

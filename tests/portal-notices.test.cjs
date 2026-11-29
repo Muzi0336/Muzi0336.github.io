@@ -331,7 +331,50 @@ function noticeKeys(markup) {
     .map((match) => decodeAttribute(match[1]));
 }
 
+function testHomeContestArchive() {
+  const listeners = {};
+  const nodes = {};
+  const panel = {
+    querySelector(selector) {
+      return nodes[selector] ||= { addEventListener() {} };
+    }
+  };
+  const root = { querySelector: (selector) => selector.includes('"contests"') ? panel : null };
+  const document = {
+    readyState: 'complete',
+    querySelector: (selector) => selector === '[data-home-archives]' ? root : null,
+    addEventListener(name, callback) { listeners[name] = callback; }
+  };
+  const window = {
+    ContestSchedule: require('../assets/notices/contest-schedule.js'),
+    addEventListener() {}, setInterval() { return 1; }, clearInterval() {}
+  };
+  vm.runInNewContext(portalSource, { window, document, Date, URL });
+  const preview = nodes['[data-archive-preview]'];
+  assert.match(preview.innerHTML, /正在加载/);
+  listeners['notices-index-failed']();
+  assert.match(preview.innerHTML, /暂时无法加载/);
+  window.ZYYC_CONTESTS = [{
+    id: 'demo', name: '测试赛事', tracks: [{
+      id: 'exam', name: '比赛赛道', schedule: { events: [
+        { type: 'exam', date: '2027-04-01', noticeHref: 'assets/notices/detail.html?id=demo#exam' },
+        { type: 'exam', date: '2027-05-01', status: 'withdrawn' },
+        { type: 'registration', date: '2027-03-01' }
+      ] }
+    }, { id: 'pending', name: '待定赛道' }]
+  }];
+  listeners['notices-index-updated']();
+  assert.match(preview.innerHTML, /测试赛事 · 比赛赛道/);
+  assert.ok(preview.innerHTML.includes('href="assets/notices/detail.html?id=demo#exam"'));
+  assert.equal(nodes['[data-archive-count]'].textContent, '1 / 2');
+  const filters = nodes['[data-archive-filters]'].innerHTML;
+  assert.match(filters, /2027 年 4 月/);
+  assert.match(filters, /月份待确认/);
+  assert.doesNotMatch(filters, /2027 年 [35] 月/);
+}
+
 async function run() {
+  testHomeContestArchive();
   const urgentSource = {
     label: '紧急通知来源',
     href: 'https://urgent.example/notice'
@@ -697,6 +740,11 @@ async function run() {
   assert.match(contestsSource, /id="notice-archive"/);
   assert.doesNotMatch(contestsSource, /id="notice-archive"[^>]*data-reveal/);
   assert.match(contestsSource, /data-notice-history/);
+  assert.match(contestsSource, /data-contest-directory-tools/, '竞赛志提供目录搜索与状态筛选');
+  assert.match(contestsSource, /data-contest-filter="active"/, '竞赛志提供折叠目录的进行中筛选');
+  assert.match(contestsSource, /data-index-review-count/, '竞赛志显示通知审核状态');
+  assert.match(noticesPortalSource, /<details class="contest-entry"/, '赛事目录按赛事折叠');
+  assert.match(noticesPortalSource, /contestNoticesMarkup\(notices\)/, '分组详情关联最近公告');
   const detailSource = fs.readFileSync(path.join(root, 'assets/notices/detail.html'), 'utf8');
   const detailRuntimeSource = fs.readFileSync(path.join(root, 'assets/notices/detail.js'), 'utf8');
   const languagesSource = fs.readFileSync(
@@ -889,8 +937,8 @@ async function run() {
     '通知展示与边界调度不再由 assets/js/portal.js 维护'
   );
   assert.match(noticesPortalSource, /function nextNoticeBoundary\s*\(/);
-  assert.match(noticesPortalSource, /historySelectMarkup\('track', '赛道'/);
-  assert.match(noticesPortalSource, /noticeHistoryState\.track/);
+  assert.match(noticesPortalSource, /historyScopeMarkup\(scopeGroups, noticeHistoryState\.scope\)/);
+  assert.match(noticesPortalSource, /noticeHistoryState\.scope/);
 
   const dispatched = [];
   let indexPayload = {

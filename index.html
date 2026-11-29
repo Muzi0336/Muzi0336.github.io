@@ -11,6 +11,7 @@
     <meta name="description" content="汇集竞赛通知与六赛道安排、历年真题、算法训练和学习文档，串联分层提示、AI 追问与错题复习；校内课程资料也会逐步整理。">
     <link rel="stylesheet" href="assets/css/site.css">
     <link rel="stylesheet" href="assets/css/portal.css">
+    <link rel="stylesheet" href="assets/css/warm-theme.css">
 </head>
 
 <body class="portal-page">
@@ -182,31 +183,17 @@
 
         <section class="portal-section" id="study" data-reveal aria-labelledby="studyTitle">
             <div class="section-heading">
-                <div>
-                    <h2 id="studyTitle">算法训练、知识与文档</h2>
-                    <p>练习、阅读与校内资料分别归档；已有入口直接进入，课程资料按确认后的目录逐步补齐。</p>
-                </div>
-                <a class="text-link" href="knowledge.html">进入研习录</a>
+                <h2 id="studyTitle">算法训练、知识与文档</h2>
             </div>
 
-            <div class="study-groups">
-                <section class="study-group" id="algorithm-entry" aria-labelledby="studyAlgorithmTitle">
-                    <h3 id="studyAlgorithmTitle">算法训练</h3>
-                    <div class="study-links study-links-single">
-                        <a href="problems/algorithm/index.html"><b>算法题库</b><span>按知识分类练习</span></a>
-                        <a href="problems/algorithm/learn.html"><b>算法文档</b><span>基础语法与算法课程</span></a>
-                        <a href="problems/algorithm/lab.html"><b>算法动画</b><span>查看过程与状态变化</span></a>
-                    </div>
-                </section>
-                <section class="study-group" aria-labelledby="studyDocsTitle">
-                    <h3 id="studyDocsTitle">知识与文档</h3>
-                    <div class="study-links study-links-single">
-                        <a href="articles/data-structures/index.html"><b>数据结构教程</b><span>线性表、树、图与查找</span></a>
-                        <a href="articles/algorithm-competition/index.html"><b>算法竞赛教程</b><span>搜索、数学、动态规划与图论</span></a>
-                        <a href="articles/frontend/index.html"><b>前端教程</b><span>HTML、CSS、JavaScript</span></a>
-                        <a href="articles/fullstack/index.html"><b>全栈笔记</b><span>Git、React 与 Next.js</span></a>
-                    </div>
-                </section>
+            <div class="study-group home-study-entry" id="algorithm-entry">
+                <a class="algorithm-entry" href="knowledge.html">
+                    <span class="algorithm-entry-copy">
+                        <b>研习录</b>
+                        <span>算法练习、知识教程与学习文档</span>
+                    </span>
+                    <em>进入研习录 <span aria-hidden="true">→</span></em>
+                </a>
             </div>
 
             <div class="home-archives" id="archive" data-home-archives>
@@ -245,19 +232,13 @@
                             <p>CONTESTS</p>
                             <h3 id="contestArchiveTitle">赛事档案</h3>
                         </div>
-                        <span class="home-archive-status" data-archive-status>待补充</span>
+                        <span class="home-archive-status" data-archive-status>加载中</span>
                     </div>
-                    <p class="home-archive-profile">档案按比赛月份整理 · 来源待补充</p>
+                    <p class="home-archive-profile">按比赛月份归档 · <a href="contests.html#contest">查看赛事目录</a></p>
                     <div class="home-archive-filters" data-archive-filters hidden></div>
                     <div class="home-archive-preview" data-archive-preview>
                         <div class="home-archive-empty">
-                            <p>当前没有已核实的未来赛事档案。</p>
-                            <dl>
-                                <div><dt>赛事名称</dt><dd>待补充</dd></div>
-                                <div><dt>比赛月份</dt><dd>按明确月份整理</dd></div>
-                                <div><dt>通知来源</dt><dd>待补充</dd></div>
-                                <div><dt>赛程与真题</dt><dd>待核实</dd></div>
-                            </dl>
+                            <p>正在加载赛事档案…</p>
                         </div>
                     </div>
                     <span class="home-archive-announcer" data-archive-announcer aria-live="polite"></span>

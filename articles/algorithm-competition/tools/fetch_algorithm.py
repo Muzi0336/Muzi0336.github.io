@@ -197,6 +197,7 @@ def build_page_shell(title, body_html, nav_html, prev_link, next_link, crumb):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{htmllib.escape(title)} · 算法竞赛教程</title>
 <link rel="stylesheet" href="../{PAGE_CSS_PATH}">
+<link rel="stylesheet" href="../../assets/css/warm-theme.css">
 </head>
 <body>
 <aside class="side">
@@ -342,6 +343,7 @@ def main():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>算法竞赛教程（离线版）</title>
 <style>{INDEX_CSS}</style>
+<link rel="stylesheet" href="../../assets/css/warm-theme.css">
 </head>
 <body>
 <div class="wrap">

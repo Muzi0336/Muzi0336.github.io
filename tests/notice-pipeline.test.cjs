@@ -238,11 +238,9 @@ test('source config keeps approved source state separate and rejects unsafe endp
   assert.equal(config.sources.length >= 2, true);
   assert.equal(config.crossVerification.enabled, true);
   assert.match(config.crossVerification.reason, /Independent official families/);
+  assert.equal(config.sources.every((source) => source.tier === 'primary'), true);
   assert.equal(config.sources.some((source) =>
-    source.id === 'jmu-cyxx-ncccu-2026' &&
-    source.parser === 'html' &&
-    source.family === 'jmu-cyxx' &&
-    source.tier === 'secondary'), true);
+    /^(?:jmu|ysu|hytc|nuaa|neepu|jlu|hitwh)-/.test(source.id)), false);
   for (const id of [
     'c4-bdc-2026',
     'cmit-2026',
@@ -252,25 +250,26 @@ test('source config keeps approved source state separate and rejects unsafe endp
     assert.equal(config.sources.some((source) => source.id === id), true);
   }
   assert.equal(config.sources.some((source) =>
-    source.id === 'hitwh-cnsoftbei-2026-repost' && source.tier === 'repost'), true);
+    source.id === 'hitwh-cnsoftbei-2026-repost'), false);
   assert.equal(config.sources.some((source) =>
     source.id === 'sanchuang-spa' || source.id === 'challenge-cup-spa'), false);
   assert.deepEqual(config.sources.map((source) => source.id), [
     'lanqiao-individual',
     'ncccu-2026',
-    'jmu-cyxx-ncccu-2026',
     'c4-bdc-2026',
     'cmit-2026',
     'cnsoftbei-2026',
-    'hitwh-cnsoftbei-2026-repost',
+    'sanchuang-api-2026',
     'mcm-2026',
-    'jlu-c4-gplt-2026',
-    'cmit-ysu-2026',
-    'cmit-hytc-2026',
-    'mcm-nuaa-2026',
-    'mcm-neepu-2026',
-    'sanchuang-api-2026'
   ]);
+  const ncccuSource = config.sources.find((source) => source.id === 'ncccu-2026');
+  assert.match(ncccuSource.noticeFilter.excludeTitleRegex, /承办单位/);
+  assert.equal(collector.noticeMatchesFilter({
+    title: '【承办单位招募】2026年第八届全国高校计算机能力挑战赛'
+  }, ncccuSource.noticeFilter), false);
+  assert.equal(collector.noticeMatchesFilter({
+    title: '【国赛/决赛通知】人工智能挑战赛'
+  }, ncccuSource.noticeFilter), true);
   assert.equal(config.sources.some((source) =>
     Object.prototype.hasOwnProperty.call(source, 'collectionOrder')), false);
   assert.deepEqual(config.trackTargets.slice(0, 2).map((target) =>
@@ -345,76 +344,16 @@ test('source config keeps approved source state separate and rejects unsafe endp
     /private IP/);
 });
 
-test('tracked source overlays add independent CMIT and MCM verification', () => {
+test('configured daily sources stay primary-only and do not rely on overlay files', () => {
   const config = sources.loadSourceConfig();
-  for (const id of [
-    'cmit-ysu-2026',
-    'cmit-hytc-2026',
-    'mcm-nuaa-2026',
-    'mcm-neepu-2026'
-  ]) {
-    const source = config.sources.find((entry) => entry.id === id);
-    assert.equal(source.parser, 'html');
-    assert.equal(source.tier, 'secondary');
-    assert.equal(source.extract.scope.region, '全国');
-  }
-  const cmit = config.coverage.find((entry) =>
-    entry.contestId === 'cmit-2026' && entry.trackId === 'cmit-2026-main');
-  const mcm = config.coverage.find((entry) =>
-    entry.contestId === 'mcm-2026' && entry.trackId === 'mcm-2026-main');
-  assert.deepEqual(cmit.sourceIds, [
-    'cmit-2026',
-    'cmit-ysu-2026',
-    'cmit-hytc-2026'
-  ]);
-  assert.deepEqual(mcm.sourceIds, [
-    'mcm-2026',
-    'mcm-nuaa-2026',
-    'mcm-neepu-2026'
-  ]);
-
-  const parse = (id, html) => {
-    const source = config.sources.find((entry) => entry.id === id);
-    return collector.parseGenericHtml(html, {
-      url: source.url,
-      sourceDefinition: source
-    });
-  };
-  const items = [
-    parse('cmit-ysu-2026', `
-      <div>三、赛程安排 报名时间：即日起—2026年10月23日23:59
-      校赛时间：2026年10月24日—2026年10月28日 四、其他事项</div>
-    `),
-    parse('cmit-hytc-2026', `
-      <div>（三）时间安排 报名注册、提交作品参赛时间：截止到10月23日23:59:59
-      注：过期不再审核。四、奖项设置</div>
-    `),
-    parse('mcm-nuaa-2026', `
-      <div>一、竞赛信息 竞赛时间 ： 202 6 年9月 10 日18时至9月 13 日20时
-      竞赛内容：测试 二、参赛对象</div>
-    `),
-    parse('mcm-neepu-2026', `
-      <div>2026 年“高教社杯”全国大学生数学建模竞赛将于 9 月 10 日（周四）
-      18 时至 9 月 13 日（周日） 20 时举行，此前 校内报名通知。</div>
-    `)
-  ];
-  const checked = crossCheck.applyCrossChecks({ items }, config).items;
-  const cmitRecord = checked.find((item) => item.sourceId === 'cmit-ysu-2026')
-    .factRecords.find((record) => record.field === 'registrationEnd');
-  assert.equal(cmitRecord.value, '2026-10-23T23:59:00+08:00');
-  assert.equal(cmitRecord.evidence.verification.status, 'confirmed');
-  assert.deepEqual(cmitRecord.evidence.verification.families, [
-    'hytc-cmit',
-    'ysu-cmit'
-  ]);
-  const mcmRecord = checked.find((item) => item.sourceId === 'mcm-nuaa-2026')
-    .factRecords.find((record) => record.field === 'examStart');
-  assert.equal(mcmRecord.value, '2026-09-10T18:00:00+08:00');
-  assert.equal(mcmRecord.evidence.verification.status, 'confirmed');
-  assert.deepEqual(mcmRecord.evidence.verification.families, [
-    'neepu-mcm',
-    'nuaa-mcm'
-  ]);
+  assert.equal(config.sources.every((source) => source.tier === 'primary'), true);
+  assert.equal(fs.existsSync(path.join(
+    root, 'assets', 'notices', '_build', 'source-overlays.json'
+  )), false);
+  assert.equal(config.coverage.every((entry) =>
+    entry.status !== 'enabled' || entry.sourceIds.every((id) =>
+      config.sources.some((source) => source.id === id && source.tier === 'primary'))
+  ), true);
 });
 
 test('sanchuang JSON API rules keep organizer and student schedules separate', () => {
@@ -574,7 +513,35 @@ test('generic source reports partial when its configured rules produce no facts'
 test('tentative and repost source dates cannot become active confirmed facts', () => {
   const config = sources.loadSourceConfig();
   const cnsoftbei = config.sources.find((source) => source.id === 'cnsoftbei-2026');
-  const repost = config.sources.find((source) => source.id === 'hitwh-cnsoftbei-2026-repost');
+  const repost = {
+    id: 'fixture-repost',
+    parser: 'html',
+    family: 'fixture-repost',
+    tier: 'repost',
+    title: '转载通知',
+    url: 'https://repost.example/notice.html',
+    hosts: ['repost.example'],
+    extract: {
+      attachments: false,
+      contentStartRegex: '一、赛事简介',
+      contentEndRegex: '五、 奖项设置',
+      publishedAtRegex: '发布时间[：:]\\s*(?<date>\\d{4}-\\d{2}-\\d{2})',
+      year: '2026',
+      scope: {
+        season: '2026',
+        region: '全国',
+        group: '',
+        stage: '全部阶段'
+      },
+      rules: [{
+        contestId: 'cnsoftbei-2026',
+        trackId: 'cnsoftbei-2026-main',
+        phase: 'registration',
+        field: 'registrationEnd',
+        regex: '报名阶段[：:]\\d{4}年\\d{1,2}月\\d{1,2}日-(?:(?<year>\\d{4})年)?(?<month>\\d{1,2})月(?<day>\\d{1,2})日'
+      }]
+    }
+  };
   const tentativeItem = collector.parseGenericHtml(`
     <div>各级教育主管部门、各院校</div>
     <div>作品提交截止时间暂定：2026年7月20日15:00</div>
@@ -613,9 +580,65 @@ test('tentative and repost source dates cannot become active confirmed facts', (
   ), 'mcm-2026-official');
 });
 
-test('generic HTML source extracts configured fields and cross-confirms NCCCu registration dates', () => {
-  const config = sources.loadSourceConfig();
-  const jmuSource = config.sources.find((source) => source.id === 'jmu-cyxx-ncccu-2026');
+test('generic HTML source extracts configured fields for an explicit track fixture', () => {
+  const jmuSource = {
+    id: 'fixture-episode-notice',
+    parser: 'html',
+    family: 'fixture-episode',
+    tier: 'secondary',
+    title: '赛事通知',
+    url: 'https://notice.example/episode.html',
+    hosts: ['notice.example'],
+    extract: {
+      attachments: false,
+      contentStartRegex: '关于组织参加2026年第八届全国高校计算机能力挑战赛的通知',
+      contentEndRegex: '四、参赛费用',
+      publishedAtRegex: '时间[：:]\\s*(?<date>\\d{4}-\\d{2}-\\d{2})',
+      scope: {
+        season: '2026',
+        region: '全国',
+        group: '',
+        stage: '全部阶段'
+      },
+      rules: [
+        {
+          contestId: 'computer-challenge',
+          trackId: 'computer-challenge-big-data',
+          phase: 'registration',
+          field: 'registrationEnd',
+          regex: '大数据挑战赛[：:]\\s*(?<year>\\d{4})年(?<month>\\d{1,2})月(?<day>\\d{1,2})日截止'
+        },
+        {
+          contestId: 'computer-challenge',
+          trackId: 'computer-challenge-ai',
+          phase: 'registration',
+          field: 'registrationEnd',
+          regex: '人工智能挑战赛[：:]\\s*(?<year>\\d{4})年(?<month>\\d{1,2})月(?<day>\\d{1,2})日截止'
+        },
+        {
+          contestId: 'computer-challenge',
+          trackId: 'computer-challenge-digital-media',
+          phase: 'registration',
+          field: 'registrationEnd',
+          regex: '数字媒体创新设计赛[：:]\\s*(?<year>\\d{4})年(?<month>\\d{1,2})月(?<day>\\d{1,2})日截止'
+        },
+        {
+          contestId: 'computer-challenge',
+          trackId: 'computer-challenge-office',
+          phase: 'registration',
+          field: 'registrationEnd',
+          regex: 'Office高级应用赛、程序设计挑战赛[：:]\\s*(?<year>\\d{4})年(?<month>\\d{1,2})月(?<day>\\d{1,2})日截止'
+        },
+        {
+          contestId: 'computer-challenge',
+          trackId: 'computer-challenge-programming',
+          phase: 'registration',
+          field: 'registrationEnd',
+          regex: 'Office高级应用赛、程序设计挑战赛[：:]\\s*(?<year>\\d{4})年(?<month>\\d{1,2})月(?<day>\\d{1,2})日截止'
+        }
+      ]
+    }
+  };
   const jmuHtml = `
     <html><head><title>关于组织参加2026年第八届全国高校计算机能力挑战赛的通知</title></head>
     <body>
@@ -638,38 +661,7 @@ test('generic HTML source extracts configured fields and cross-confirms NCCCu re
   assert.equal(jmu.factRecords.find((record) =>
     record.trackId === 'computer-challenge-big-data').value, '2026-11-06');
 
-  const ncccuHtml = `
-    <html><body>
-      <h1>2026年第八届全国高校计算机能力挑战赛官网</h1>
-      <div>数字媒体创新设计赛 <span>报名&amp;作品提交截止：11月19日</span></div>
-      <div>Office高级应用赛 &amp; 程序设计挑战赛 <span>报名截止：11月25日</span></div>
-      <div>Office高级应用赛 <span>区域赛/省赛考试时间：2026年11月28日</span></div>
-      <div>程序设计挑战赛 <span>区域赛/省赛考试时间：2026年11月29日</span></div>
-      <nav>Office高级应用赛 程序设计挑战赛 人工智能挑战赛 大数据挑战赛 数字媒体创新设计赛</nav>
-    </body></html>
-  `;
-  const ncccu = collector.parseNcccuHomepage(ncccuHtml, {
-    url: 'https://www.ncccu.org.cn/'
-  });
-  ncccu.sourceId = 'ncccu-2026';
-  const capture = collector.normalizeCapture([
-    ncccu,
-    jmu
-  ], [
-    { id: 'ncccu-2026', status: 'ok' },
-    { id: 'jmu-cyxx-ncccu-2026', status: 'ok' }
-  ], [], config.trackTargets);
-  const verified = crossCheck.applyCrossChecks(capture, config);
-  const office = verified.items.find((item) =>
-    item.sourceId === 'ncccu-2026' &&
-    item.factRecords.some((record) =>
-      record.trackId === 'computer-challenge-office' &&
-      record.field === 'registrationEnd'));
-  const officeRecord = office.factRecords.find((record) =>
-    record.trackId === 'computer-challenge-office' &&
-    record.field === 'registrationEnd');
-  assert.equal(officeRecord.evidence.verification.status, 'confirmed');
-  assert.equal(officeRecord.evidence.verification.families.length, 2);
+  assert.equal(jmu.factRecords.length, 5);
 });
 
 test('binary attachment fetching revalidates redirects and enforces byte limits', async () => {
@@ -699,6 +691,64 @@ test('binary attachment fetching revalidates redirects and enforces byte limits'
       arrayBuffer: async () => Buffer.from('123456').buffer
     })
   }), /too large|byte limit/);
+});
+
+test('unchanged PDF and DOCX payloads skip repeated document inspection', async () => {
+  const cache = tempCache('notice-document-digest-');
+  try {
+    const bytes = Buffer.from('not-a-real-docx');
+    const digest = documents.sha256(bytes);
+    const url = 'https://notice.example/files/guide.docx';
+    const item = {
+      sourceId: 'fixture-source',
+      officialId: 'guide',
+      canonicalUrl: 'https://notice.example/guide',
+      title: '赛事通知',
+      attachments: [{
+        label: 'guide.docx',
+        url,
+        filename: 'guide.docx',
+        kind: 'docx',
+        contentType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        safe: true
+      }]
+    };
+    const result = await collector.hydrateItemDocuments(item, {
+      downloadDocuments: true,
+      artifactRoot: cache,
+      attachmentHosts: ['notice.example'],
+      maxAttachmentBytes: 1024,
+      timeoutMs: 1000,
+      documentDigests: {
+        byUrl: new Map([[url, digest]]),
+        digests: new Set([digest])
+      },
+      fetch: async (requestUrl) => ({
+        ok: true,
+        status: 200,
+        url: requestUrl,
+        headers: {
+          get: (name) => {
+            if (name.toLowerCase() === 'content-length') return String(bytes.length);
+            if (name.toLowerCase() === 'content-type') return item.attachments[0].contentType;
+            return null;
+          }
+        },
+        arrayBuffer: async () => bytes.buffer.slice(
+          bytes.byteOffset,
+          bytes.byteOffset + bytes.byteLength
+        )
+      })
+    });
+    assert.equal(result.documents.length, 1);
+    assert.equal(result.documents[0].skipped, true);
+    assert.equal(result.documents[0].extraction, 'unchanged');
+    assert.equal(result.documents[0].extractionError, undefined);
+    assert.equal(result.attachments[0].digest, digest);
+    assert.equal(result.attachments[0].extraction, 'unchanged');
+  } finally {
+    removeTemp(cache);
+  }
 });
 
 test('one stalled source is isolated by source and total collection budgets', async () => {
@@ -2131,6 +2181,7 @@ test('workflow permissions isolate collection from PR writes and pin every actio
   const collect = fs.readFileSync(path.join(root, '.github', 'workflows', 'collect-notices.yml'), 'utf8');
   const deploy = fs.readFileSync(path.join(root, '.github', 'workflows', 'deploy-pages.yml'), 'utf8');
   assert.match(collect, /schedule:/);
+  assert.match(collect, /cron: '0 4 \* \* \*'/);
   assert.match(collect, /workflow_dispatch:/);
   assert.match(collect, /name: Collect notices and open review PR/);
   assert.match(collect, /contents: read/);
