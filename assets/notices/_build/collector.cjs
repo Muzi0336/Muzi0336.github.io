@@ -709,6 +709,221 @@ function extractBodySchedule(item, trackMatches) {
   return { facts, fieldEvidence, reasons };
 }
 
+const DOCUMENT_DATE_RE = new RegExp(
+  '(?<year>\\d{4})(?:年|-)(?<month>\\d{1,2})(?:月|-)(?<day>\\d{1,2})日?' +
+  '(?:\\s*(?:北京时间\\s*)?(?<hour>\\d{1,2})[:：](?<minute>\\d{2}))?',
+  'g'
+);
+
+function documentDateValue(match) {
+  const groups = match.groups;
+  if (!groups || !groups.year || !groups.month || !groups.day) return '';
+  try {
+    return groups.hour
+      ? shanghaiDateTime(
+        Number(groups.year),
+        Number(groups.month),
+        Number(groups.day),
+        Number(groups.hour),
+        Number(groups.minute)
+      )
+      : pureDate(Number(groups.year), Number(groups.month), Number(groups.day));
+  } catch (error) {
+    return '';
+  }
+}
+
+function documentFieldsForSentence(text) {
+  const registration = /报名/.test(text);
+  const submission = /提交/.test(text);
+  const exam = /考试|比赛|竞赛|决赛/.test(text);
+  if (registration) {
+    if (/开始|启动/.test(text)) return ['registrationStart'];
+    if (/截止|结束/.test(text)) return ['registrationEnd'];
+    if (/报名时间|报名日期/.test(text)) return ['registrationStart', 'registrationEnd'];
+  }
+  if (submission) {
+    if (/开始/.test(text)) return ['submissionStart'];
+    if (/截止|结束/.test(text)) return ['submissionEnd'];
+    if (/提交时间|提交日期/.test(text)) return ['submissionStart', 'submissionEnd'];
+  }
+  if (exam) {
+    if (/开始/.test(text)) return ['examStart'];
+    if (/结束/.test(text)) return ['examEnd'];
+    if (/至|到|—|–|~|～/.test(text)) return ['examStart', 'examEnd'];
+    return ['examDate'];
+  }
+  return [];
+}
+
+function documentPieces(document) {
+  function ocrPiece(entry) {
+    return {
+      text: entry.text,
+      image: entry.image,
+      locator: entry.locator || document.locator + '#image=' + encodeURIComponent(entry.image),
+      extraction: 'ocr'
+    };
+  }
+  if (Array.isArray(document.pages) && document.pages.length) {
+    return document.pages.filter((page) => page.text).map((page) => ({
+      text: page.text,
+      page: Number(page.page),
+      locator: document.locator + '#page=' + Number(page.page),
+      extraction: page.textSource === 'ocr' ? 'ocr' : 'rule'
+    }));
+  }
+  if (Array.isArray(document.paragraphs) && document.paragraphs.length) {
+    const paragraphs = document.paragraphs.filter((paragraph) => paragraph.text).map((paragraph) => ({
+      text: paragraph.text,
+      paragraph: Number(paragraph.paragraph),
+      locator: document.locator + '#paragraph=' + Number(paragraph.paragraph),
+      extraction: 'rule'
+    }));
+    return paragraphs.concat((document.ocr || []).filter((entry) => entry.text).map(ocrPiece));
+  }
+  if (Array.isArray(document.ocr) && document.ocr.length) {
+    return document.ocr.filter((entry) => entry.text).map(ocrPiece);
+  }
+  return document.text ? [{
+    text: document.text,
+    locator: document.locator,
+    extraction: 'rule'
+  }] : [];
+}
+
+function extractDocumentFacts(item, options) {
+  const opts = options || {};
+  const targets = opts.targets || DEFAULT_TRACK_TARGETS;
+  const next = clone(item);
+  const records = new Map();
+  const fieldEvidence = {};
+  const reasons = [];
+  for (const document of next.documents || []) {
+    for (const piece of documentPieces(document)) {
+      const sentences = String(piece.text || '')
+        .split(/[。；;\n]+/)
+        .map((value) => value.trim())
+        .filter(Boolean);
+      for (const sentence of sentences) {
+        const fields = documentFieldsForSentence(sentence);
+        if (!fields.length) continue;
+        DOCUMENT_DATE_RE.lastIndex = 0;
+        const dateMatches = Array.from(sentence.matchAll(DOCUMENT_DATE_RE));
+        if (!dateMatches.length) {
+          if (/\d{1,2}月\d{1,2}日/.test(sentence) && !/\d{4}/.test(sentence)) {
+            reasons.push('document-date-year-missing');
+          }
+          continue;
+        }
+        const values = dateMatches.map(documentDateValue).filter(Boolean);
+        if (!values.length) {
+          reasons.push('document-date-invalid');
+          continue;
+        }
+        const sentenceTracks = matchTracks({
+          title: next.title,
+          bodyText: sentence,
+          scope: next.scope
+        }, targets);
+        const trackMatches = sentenceTracks.length ? sentenceTracks :
+          (next.matches || []).length === 1 ? next.matches : [];
+        if (trackMatches.length !== 1) {
+          reasons.push(trackMatches.length ? 'document-track-ambiguous' : 'document-track-unmatched');
+          continue;
+        }
+        let fieldValues;
+        if (values.length === 1) {
+          fieldValues = fields.length === 2 ? [] : [[fields[0], values[0]]];
+          if (!fieldValues.length) {
+            reasons.push('document-range-ambiguous');
+            continue;
+          }
+        } else if (values.length === 2 && fields.length === 2 &&
+            /至|到|—|–|~|～/.test(sentence)) {
+          fieldValues = [[fields[0], values[0]], [fields[1], values[1]]];
+        } else {
+          reasons.push('document-range-ambiguous');
+          continue;
+        }
+        for (const [field, value] of fieldValues) {
+          const phase = field === 'registrationStart' || field === 'registrationEnd'
+            ? 'registration'
+            : field === 'submissionStart' || field === 'submissionEnd'
+              ? 'submission'
+              : /国赛|全国决赛|总决赛/.test(sentence) ? 'national' : 'competition';
+          const key = trackMatches[0].contestId + ':' + trackMatches[0].trackId +
+            ':' + phase + ':' + field;
+          const evidence = {
+            kind: piece.extraction === 'ocr' ? 'ocr' : 'official-document',
+            locator: piece.locator,
+            label: document.filename || '官方文档',
+            excerpt: sentence.slice(0, 1000),
+            extraction: piece.extraction,
+            verified: true,
+            page: piece.page || undefined,
+            paragraph: piece.paragraph || undefined,
+            image: piece.image || undefined,
+            verification: {
+              status: 'single-source',
+              sourceIds: [next.sourceId]
+            }
+          };
+          if (!records.has(key)) records.set(key, []);
+          records.get(key).push({
+            contestId: trackMatches[0].contestId,
+            trackId: trackMatches[0].trackId,
+            phase,
+            field,
+            value,
+            evidence
+          });
+        }
+      }
+    }
+  }
+  const factRecords = [];
+  for (const [key, entries] of records) {
+    const values = new Set(entries.map((entry) => entry.value));
+    if (values.size !== 1) {
+      reasons.push('document-fact-conflict:' + key);
+      continue;
+    }
+    const record = entries[0];
+    factRecords.push(record);
+    fieldEvidence[key] = record.evidence;
+  }
+  const existingKeys = new Set((next.factRecords || []).map((record) =>
+    record.contestId + ':' + record.trackId + ':' + record.phase + ':' + record.field));
+  next.factRecords = (next.factRecords || []).concat(
+    factRecords.filter((record) => !existingKeys.has(
+      record.contestId + ':' + record.trackId + ':' + record.phase + ':' + record.field
+    ))
+  );
+  const matchMap = new Map((next.matches || []).map((match) => [
+    match.contestId + ':' + match.trackId,
+    match
+  ]));
+  for (const record of next.factRecords || []) {
+    matchMap.set(record.contestId + ':' + record.trackId, {
+      contestId: record.contestId,
+      trackId: record.trackId,
+      score: 1000,
+      reasons: ['document-rule-fact']
+    });
+  }
+  next.matches = [...matchMap.values()];
+  next.fieldEvidence = Object.assign({}, next.fieldEvidence || {}, fieldEvidence);
+  next.documentFactReasons = [...new Set(reasons)].sort();
+  if (next.documentFactReasons.length) {
+    next.review = next.review || { required: false, reasons: [] };
+    next.review.reasons = [...new Set((next.review.reasons || [])
+      .concat(next.documentFactReasons))].sort();
+    next.review.required = true;
+  }
+  return next;
+}
+
 function attachmentKind(url) {
   const match = String(url || '').match(/\.([a-z0-9]+)(?:[?#]|$)/i);
   const extension = match ? match[1].toLowerCase() : '';
@@ -1252,12 +1467,18 @@ async function enrichItem(item, options) {
   if (opts.extractDocuments !== false) {
     next = await hydrateItemDocuments(next, opts);
   }
-  if (opts.aiExtractor) {
+  next = extractDocumentFacts(next, {
+    targets: opts.targets || DEFAULT_TRACK_TARGETS
+  });
+  const hasStructuredFacts = (next.factRecords || []).length ||
+    Object.keys(next.facts || {}).some((field) =>
+      /^(?:registration|submission|exam)(?:Start|End|Date)?$/.test(field));
+  if (opts.aiExtractor && !hasStructuredFacts) {
     const result = await opts.aiExtractor(next, {
       images: aiImages(next.documents || [])
     });
     if (result && result.item) next = result.item;
-  } else if (opts.aiEnabled) {
+  } else if (opts.aiEnabled && !hasStructuredFacts) {
     const result = await ai.enrichItemWithAi(next, {
       endpoint: opts.aiEndpoint,
       apiKey: opts.aiApiKey,
@@ -1362,7 +1583,8 @@ function applyMatches(item, targets) {
   const next = clone(item);
   const explicit = Array.isArray(next.explicitMatches) ? next.explicitMatches : [];
   const merged = new Map();
-  for (const match of explicit.concat(matchTracks(next, targets))) {
+  const existing = Array.isArray(next.matches) ? next.matches : [];
+  for (const match of explicit.concat(existing, matchTracks(next, targets))) {
     const key = match.contestId + ':' + match.trackId;
     const previous = merged.get(key);
     if (!previous || match.score > previous.score) merged.set(key, match);
@@ -1783,6 +2005,7 @@ module.exports = {
   parseNcccuIndex,
   parseNcccuDetail,
   parseGenericHtml,
+  extractDocumentFacts,
   hydrateItemDocuments,
   inspectDownloadedDocument,
   enrichItem,

@@ -14,6 +14,7 @@ const collector = require(path.join(root, 'assets', 'notices', '_build', 'collec
 const sources = require(path.join(root, 'assets', 'notices', '_build', 'source-config.cjs'));
 const persist = require(path.join(root, 'assets', 'notices', '_build', 'persist.cjs'));
 const archive = require(path.join(root, 'assets', 'notices', '_build', 'archive.cjs'));
+const syncApi = require(path.join(root, 'assets', 'notices', '_build', 'sync.cjs'));
 const noticePr = require(path.join(root, '.github', 'scripts', 'notice-pr.cjs'));
 const noticePatch = require(path.join(root, '.github', 'scripts', 'notice-patch.cjs'));
 
@@ -481,6 +482,230 @@ test('DOCX embedded images are OCR-processed even when document text already exi
     removeTemp(cache);
   }
 });
+
+test('deterministic document rules bind explicit dates to tracks and stages without guessing year',
+  () => {
+    const config = sources.loadSourceConfig();
+    const item = collector.extractDocumentFacts({
+      sourceId: 'doc-family',
+      canonicalUrl: 'https://docs.example.test/notice',
+      title: '2026 多赛道赛事通知',
+      bodyText: '',
+      facts: {},
+      factRecords: [],
+      fieldEvidence: {},
+      scope: { season: '2026', region: '全国', group: '本科', stage: '全部阶段' },
+      documents: [{
+        id: 'pdf-1',
+        kind: 'pdf',
+        locator: 'https://docs.example.test/notice.pdf',
+        filename: 'notice.pdf',
+        pages: [{
+          page: 2,
+          text: '大数据挑战赛报名截止：2026年11月6日。',
+          textSource: 'pdftotext'
+        }]
+      }, {
+        id: 'docx-1',
+        kind: 'docx',
+        locator: 'https://docs.example.test/notice.docx',
+        filename: 'notice.docx',
+        paragraphs: [{
+          paragraph: 3,
+          text: 'Office高级应用赛考试时间：2026年11月28日。'
+        }],
+        ocr: [{
+          image: 'docx-image-1:deadline.png',
+          locator: 'https://docs.example.test/notice.docx#image=deadline',
+          text: '程序设计挑战赛报名截止：2026年11月25日。'
+        }]
+      }, {
+        id: 'image-1',
+        kind: 'image',
+        locator: 'https://docs.example.test/deadline.png',
+        filename: 'deadline.png',
+        ocr: [{
+          image: 'official-image:deadline.png',
+          locator: 'https://docs.example.test/deadline.png#image=official',
+          text: '人工智能挑战赛报名截止：11月13日。'
+        }]
+      }],
+      review: { required: false, reasons: [] }
+    }, { targets: config.trackTargets });
+    const byKey = Object.fromEntries(item.factRecords.map((record) => [
+      record.trackId + ':' + record.phase + ':' + record.field,
+      record
+    ]));
+    assert.equal(byKey['computer-challenge-big-data:registration:registrationEnd'].value,
+      '2026-11-06');
+    assert.equal(byKey['computer-challenge-office:competition:examDate'].value,
+      '2026-11-28');
+    assert.equal(byKey['computer-challenge-programming:registration:registrationEnd'].value,
+      '2026-11-25');
+    assert.equal(byKey['computer-challenge-ai:registration:registrationEnd'], undefined);
+    assert.equal(item.documentFactReasons.includes('document-date-year-missing'), true);
+    assert.equal(item.factRecords.find((record) =>
+      record.trackId === 'computer-challenge-big-data').evidence.page, 2);
+    assert.equal(item.factRecords.find((record) =>
+      record.trackId === 'computer-challenge-office').evidence.paragraph, 3);
+    assert.equal(item.factRecords.find((record) =>
+      record.trackId === 'computer-challenge-programming').evidence.extraction, 'ocr');
+  });
+
+test('no-AI end-to-end pipeline uses HTML, PDF, DOCX and OCR rules through cross-check, archive and PR report',
+  async () => {
+    const previousKey = process.env.NOTICE_AI_API_KEY;
+    delete process.env.NOTICE_AI_API_KEY;
+    const cache = tempCache('no-ai-e2e-');
+    try {
+      const config = Object.assign({}, sources.loadSourceConfig(), {
+        sources: [{
+          id: 'doc-family',
+          family: 'doc-family',
+          tier: 'primary'
+        }, {
+          id: 'html-family',
+          family: 'html-family',
+          tier: 'secondary'
+        }, {
+          id: 'html-conflict',
+          family: 'html-conflict',
+          tier: 'secondary'
+        }],
+        crossVerification: { enabled: true, reason: 'fixture independent families' }
+      });
+      const documentItem = collector.extractDocumentFacts({
+        sourceId: 'doc-family',
+        officialId: 'doc',
+        canonicalUrl: 'https://docs.example.test/notice',
+        title: '2026 赛事文档通知',
+        bodyText: '',
+        publishedAt: '2026-09-01',
+        facts: {},
+        factRecords: [],
+        fieldEvidence: {},
+        scope: { season: '2026', region: '全国', group: '本科', stage: '全部阶段' },
+        documents: [{
+          id: 'pdf-1',
+          kind: 'pdf',
+          locator: 'https://docs.example.test/notice.pdf',
+          filename: 'notice.pdf',
+          pages: [{ page: 1, text: 'Office高级应用赛报名截止：2026年11月25日。' }]
+        }, {
+          id: 'docx-1',
+          kind: 'docx',
+          locator: 'https://docs.example.test/notice.docx',
+          filename: 'notice.docx',
+          paragraphs: [{ paragraph: 1, text: '程序设计挑战赛报名截止：2026年11月25日。' }]
+        }, {
+          id: 'image-1',
+          kind: 'image',
+          locator: 'https://docs.example.test/deadline.png',
+          filename: 'deadline.png',
+          ocr: [{
+            image: 'official-image:deadline.png',
+            locator: 'https://docs.example.test/deadline.png#image=official',
+            text: '数字媒体创新设计赛报名截止：2026年11月19日。'
+          }]
+        }],
+        review: { required: false, reasons: [] }
+      }, { targets: config.trackTargets });
+      let aiCalls = 0;
+      const enrichedDocument = await collector.enrichItem(documentItem, {
+        extractDocuments: false,
+        aiEnabled: false,
+        aiExtractor: async () => {
+          aiCalls += 1;
+          throw new Error('AI must not run for deterministic document facts');
+        },
+        targets: config.trackTargets
+      });
+      assert.equal(aiCalls, 0);
+
+      function htmlItem(sourceId, officeDate, family) {
+        return collector.parseGenericHtml(`
+          <div>时间：2026-09-01</div>
+          <div>赛事通知开始</div>
+          <p>Office高级应用赛：${officeDate}截止。</p>
+          <p>程序设计挑战赛：2026年11月25日截止。</p>
+          <p>数字媒体创新设计赛：2026年11月19日截止。</p>
+          <div>赛事通知结束</div>
+        `, {
+          url: 'https://' + family + '.example.test/notice',
+          sourceDefinition: {
+            id: sourceId,
+            title: family + ' 官方通知',
+            extract: {
+              contentStartRegex: '赛事通知开始',
+              contentEndRegex: '赛事通知结束',
+              publishedAtRegex: '时间[：:]\\s*(?<date>\\d{4}-\\d{2}-\\d{2})',
+              scope: { season: '2026', region: '全国', group: '本科', stage: '全部阶段' },
+              rules: [{
+                contestId: 'computer-challenge',
+                trackId: 'computer-challenge-office',
+                phase: 'registration',
+                field: 'registrationEnd',
+                regex: 'Office高级应用赛[：:]\\s*(?<year>\\d{4})年(?<month>\\d{1,2})月(?<day>\\d{1,2})日截止'
+              }, {
+                contestId: 'computer-challenge',
+                trackId: 'computer-challenge-programming',
+                phase: 'registration',
+                field: 'registrationEnd',
+                regex: '程序设计挑战赛[：:]\\s*(?<year>\\d{4})年(?<month>\\d{1,2})月(?<day>\\d{1,2})日截止'
+              }, {
+                contestId: 'computer-challenge',
+                trackId: 'computer-challenge-digital-media',
+                phase: 'registration',
+                field: 'registrationEnd',
+                regex: '数字媒体创新设计赛[：:]\\s*(?<year>\\d{4})年(?<month>\\d{1,2})月(?<day>\\d{1,2})日截止'
+              }]
+            }
+          }
+        });
+      }
+
+      const capture = collector.normalizeCapture([
+        enrichedDocument,
+        htmlItem('html-family', '2026年11月25日', 'html-family'),
+        htmlItem('html-conflict', '2026年11月26日', 'html-conflict')
+      ], [
+        { id: 'doc-family', status: 'ok' },
+        { id: 'html-family', status: 'ok' },
+        { id: 'html-conflict', status: 'ok' }
+      ], [], config.trackTargets);
+      const checked = crossCheck.applyCrossChecks(capture, config);
+      const programming = checked.items.find((item) => item.sourceId === 'doc-family')
+        .factRecords.find((record) =>
+          record.trackId === 'computer-challenge-programming');
+      const office = checked.items.find((item) => item.sourceId === 'doc-family')
+        .factRecords.find((record) => record.trackId === 'computer-challenge-office');
+      assert.equal(programming.evidence.verification.status, 'confirmed');
+      assert.equal(office, undefined);
+      assert.equal(checked.items.some((item) =>
+        (item.review && item.review.reasons || [])
+          .includes('cross-source-conflict:registrationEnd')), true);
+
+      const result = persist.persistCapture(checked, {
+        archive,
+        root: cache,
+        now: '2026-11-29T08:00:00.000Z',
+        writeIndex: false
+      });
+      assert.equal(result.changed, true);
+      const artifacts = syncApi.writeReviewArtifacts(checked, result, config, { root: cache });
+      const body = noticePr.bodyFor(artifacts.report, {
+        sources: artifacts.report.sources
+      });
+      assert.match(body, /cross-source-conflict/);
+      assert.match(body, /2026-11-25/);
+      assert.match(body, /2026-11-19/);
+      assert.equal(aiCalls, 0);
+    } finally {
+      if (previousKey === undefined) delete process.env.NOTICE_AI_API_KEY;
+      else process.env.NOTICE_AI_API_KEY = previousKey;
+      removeTemp(cache);
+    }
+  });
 
 test('poppler PDF path uses real pagination and renders only non-text pages for OCR',
   { skip: !(commandAvailable('pdfinfo') && commandAvailable('pdftotext') &&

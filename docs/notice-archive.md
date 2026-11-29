@@ -42,6 +42,8 @@ node assets/notices/_build/archive.cjs --check
   不得自动进入有效赛程。
 - 字段事实按 `contestId + trackId + phase + field` 保存；同一通知中 A/B 赛道或省赛/国赛
   的同名字段不会互相覆盖。
+- 无 AI 时，PDF 页、DOCX 段落和图片 OCR 文本中的完整年月日会按明确语义生成事实；缺年、
+  范围不清、赛道不明或同日事实冲突时保持待审核。
 
 ## 关系与撤回
 
