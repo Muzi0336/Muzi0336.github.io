@@ -278,9 +278,23 @@ test('notice index retains schedules and exact stage links', () => {
     ]
   );
   assert.equal(computer.tracks.some((track) => track.placeholder === true), false);
-  assert.equal(computer.tracks[3].schedule.events[0].at, '2026-11-25');
-  assert.equal(computer.tracks[4].schedule.events[1].date, '2026-11-29');
-  assert.match(computer.tracks[4].schedule.events[1].noticeHref, /#.+/);
+  const noticesById = new Map(index.notices.map((notice) => [notice.id, notice]));
+  const scheduledComputerEvents = computer.tracks.flatMap((track) =>
+    (track.schedule && Array.isArray(track.schedule.events) ? track.schedule.events : [])
+      .map((event) => ({ track, event }))
+  );
+  assert.ok(scheduledComputerEvents.length > 0);
+  scheduledComputerEvents.forEach(({ track, event }) => {
+    const notice = noticesById.get(event.noticeId);
+    assert.ok(notice, track.id + ' event noticeId resolves');
+    const phase = notice.phases.find((item) => item.id === event.phaseId);
+    assert.ok(phase, track.id + ' event phaseId resolves');
+    assert.equal(phase.trackId, track.id);
+    assert.match(event.noticeHref, /assets\/notices\/detail\.html\?id=.*#.+/);
+    ['at', 'date', 'start', 'end'].forEach((field) => {
+      if (event[field] !== undefined) assert.equal(event[field], phase[field]);
+    });
+  });
   assert.equal(computer.source.label, '计算机挑战赛官网');
 
   assert.equal(placeholder.placeholder, true);

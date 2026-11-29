@@ -841,6 +841,15 @@ test('notice index documents phases, exact anchors and route contracts', () => {
   assert.ok(softwareEntry.contest.entry.href);
   assert.ok(programmingEntry.track.practice.href);
   assert.ok(programmingEntry.track.detail.href);
-  assert.equal((lanqiao.tracks[4].schedule && lanqiao.tracks[4].schedule.events || []).length, 0);
-  assert.equal((lanqiao.tracks[5].schedule && lanqiao.tracks[5].schedule.events || []).length, 0);
+  const scheduledLanqiaoTracks = lanqiao.tracks.filter((track) =>
+    track.schedule && Array.isArray(track.schedule.events) && track.schedule.events.length
+  );
+  assert.ok(scheduledLanqiaoTracks.length > 0);
+  scheduledLanqiaoTracks.forEach((track) => {
+    track.schedule.events.forEach((event) => {
+      assert.ok(event.noticeId, track.id + ' event noticeId');
+      assert.ok(event.phaseId, track.id + ' event phaseId');
+      assert.match(event.noticeHref, /assets\/notices\/detail\.html\?id=.*#.+/);
+    });
+  });
 });

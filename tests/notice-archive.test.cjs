@@ -13,18 +13,302 @@ function clone(value) {
   return JSON.parse(JSON.stringify(value));
 }
 
-function tempRoot() {
-  const directory = fs.mkdtempSync(path.join(root, '.cache', 'notice-archive-test-'));
-  fs.mkdirSync(path.join(directory, 'assets'), { recursive: true });
-  fs.cpSync(path.join(root, 'assets', 'contests'), path.join(directory, 'assets', 'contests'), {
-    recursive: true
+function fixtureHref(noticeId, phaseId) {
+  return 'assets/notices/detail.html?id=' + encodeURIComponent(noticeId) +
+    '#' + encodeURIComponent(phaseId);
+}
+
+function fixturePhase(noticeId, phase) {
+  const status = phase.status || 'active';
+  const next = Object.assign({
+    id: phase.id,
+    contestId: phase.contestId,
+    trackId: phase.trackId,
+    phase: phase.phase,
+    label: phase.label,
+    status,
+    evidence: phase.evidence || {
+      kind: 'official-structured',
+      locator: 'fixture/' + noticeId + '/' + phase.id,
+      label: '冻结测试依据'
+    },
+    noticeHref: fixtureHref(noticeId, phase.id),
+    countdownEligible: phase.countdownEligible !== undefined
+      ? phase.countdownEligible
+      : status === 'active'
+  }, phase);
+  next.evidence = phase.evidence || {
+    kind: 'official-structured',
+    locator: 'fixture/' + noticeId + '/' + phase.id,
+    label: '冻结测试依据'
+  };
+  next.noticeHref = fixtureHref(noticeId, phase.id);
+  return next;
+}
+
+function fixtureRecord(options) {
+  const source = Object.assign({
+    id: options.sourceId,
+    title: options.sourceTitle || '冻结测试来源',
+    label: options.sourceTitle || '冻结测试来源',
+    url: 'https://example.test/' + options.sourceId,
+    href: 'https://example.test/' + options.sourceId,
+    season: options.season || '2026'
+  }, options.source || {});
+  const phases = options.phases.map((phase) => fixturePhase(options.id, phase));
+  const revision = {
+    revision: 1,
+    recordedAt: null,
+    archivedAt: '2026-11-29',
+    status: options.status || 'active',
+    kind: 'official',
+    title: options.title,
+    url: options.url || 'https://example.test/notice/' + options.id,
+    publishedAt: options.publishedAt || null,
+    summary: options.summary || '',
+    reviewReason: options.reviewReason || '',
+    contestId: options.contestId || phases[0].contestId,
+    trackId: options.trackId || phases[0].trackId,
+    contestName: options.contestName || '',
+    trackName: options.trackName || '',
+    attachments: options.attachments || [],
+    relations: options.relations || [],
+    phases
+  };
+  revision.contentHash = archive.contentHashForRevision(revision);
+  return {
+    schemaVersion: archive.SCHEMA_VERSION,
+    id: options.id,
+    sourceId: source.id,
+    source,
+    currentRevision: 1,
+    revisions: [revision]
+  };
+}
+
+function writeContestFixtures(directory) {
+  const contestDir = path.join(directory, 'assets', 'contests');
+  fs.mkdirSync(contestDir, { recursive: true });
+  const lanqiaoTracks = [
+    'lanqiao-software',
+    'lanqiao-electronics',
+    'lanqiao-ai',
+    'lanqiao-special',
+    'lanqiao-visual-design',
+    'lanqiao-digital-tech'
+  ].map((id) => ({ id, name: id }));
+  const computerTracks = [
+    'computer-challenge-big-data',
+    'computer-challenge-ai',
+    'computer-challenge-digital-media',
+    'computer-challenge-office',
+    'computer-challenge-programming'
+  ].map((id) => ({ id, name: id }));
+  [
+    {
+      id: 'lanqiao',
+      name: '蓝桥杯',
+      domain: '全国赛事',
+      archiveOrder: 1,
+      entry: { href: 'problems/lanqiao/index.html', label: '进入蓝桥杯' },
+      source: { label: '蓝桥杯官网', href: 'https://dasai.lanqiao.cn/' },
+      tracks: lanqiaoTracks,
+      modules: []
+    },
+    {
+      id: 'computer-challenge',
+      name: '计算机挑战赛',
+      domain: '全国赛事',
+      archiveOrder: 2,
+      entry: { href: 'problems/contest/languages.html', label: '进入计算机挑战赛' },
+      source: { label: '计算机挑战赛官网', href: 'https://www.ncccu.org.cn/' },
+      tracks: computerTracks,
+      modules: [
+        { href: 'problems/contest/index.html', label: 'C 语言' },
+        { href: 'problems/contest/cpp/index.html', label: 'C++' },
+        { href: 'problems/contest/java/index.html', label: 'Java' },
+        { href: 'problems/contest/python/index.html', label: 'Python' }
+      ]
+    },
+    {
+      id: 'future-programming-contest',
+      name: '下一项程序设计赛事',
+      domain: '待公布',
+      archiveOrder: 3,
+      placeholder: true,
+      entry: { href: '', label: '' },
+      source: { label: '待公布', href: '' },
+      tracks: [],
+      modules: []
+    }
+  ].forEach((contest) => {
+    fs.writeFileSync(
+      path.join(contestDir, contest.id + '.json'),
+      JSON.stringify(contest, null, 2) + '\n'
+    );
   });
-  fs.mkdirSync(path.join(directory, 'assets', 'notices'), { recursive: true });
-  fs.cpSync(
-    path.join(root, 'assets', 'notices', 'archive'),
-    path.join(directory, 'assets', 'notices', 'archive'),
-    { recursive: true }
-  );
+}
+
+function tempRoot() {
+  fs.mkdirSync(path.join(root, '.cache'), { recursive: true });
+  const directory = fs.mkdtempSync(path.join(root, '.cache', 'notice-archive-test-'));
+  writeContestFixtures(directory);
+  const records = [
+    fixtureRecord({
+      id: 'lanqiao-individual-official',
+      sourceId: 'lanqiao-fixture',
+      sourceTitle: '蓝桥杯冻结来源',
+      title: '蓝桥杯个人赛冻结窗口',
+      contestId: 'lanqiao',
+      contestName: '蓝桥杯',
+      phases: [
+        {
+          id: 'lanqiao-software--registration--fixture',
+          contestId: 'lanqiao',
+          trackId: 'lanqiao-software',
+          phase: 'registration',
+          label: '软件赛报名',
+          start: '2026-10-08T10:00:00+08:00',
+          end: '2026-12-18T14:00:00+08:00'
+        },
+        {
+          id: 'lanqiao-electronics--registration--fixture',
+          contestId: 'lanqiao',
+          trackId: 'lanqiao-electronics',
+          phase: 'registration',
+          label: '电子赛报名',
+          start: '2026-10-08T10:00:00+08:00',
+          end: '2026-12-18T14:00:00+08:00'
+        },
+        {
+          id: 'lanqiao-special--registration--fixture',
+          contestId: 'lanqiao',
+          trackId: 'lanqiao-special',
+          phase: 'registration',
+          label: '专项赛报名',
+          start: '2026-10-08T10:00:00+08:00',
+          end: '2026-12-18T14:00:00+08:00'
+        },
+        {
+          id: 'lanqiao-electronics--legacy--fixture',
+          contestId: 'lanqiao',
+          trackId: 'lanqiao-electronics',
+          phase: 'announcement',
+          label: '旧目录参考',
+          status: 'needs-review',
+          countdownEligible: false,
+          text: '旧资料未提供精确时间',
+          evidence: {
+            kind: 'legacy-reference',
+            locator: 'fixture/legacy',
+            label: '旧目录参考'
+          }
+        },
+        {
+          id: 'lanqiao-ai--unknown--fixture',
+          contestId: 'lanqiao',
+          trackId: 'lanqiao-ai',
+          phase: 'national',
+          label: '总决赛待公布',
+          status: 'needs-review',
+          countdownEligible: false,
+          text: '时间待官网后续通知',
+          evidence: {
+            kind: 'unknown',
+            locator: 'fixture/unknown',
+            label: '未提供阶段依据'
+          }
+        }
+      ]
+    }),
+    fixtureRecord({
+      id: 'ncccu-2026-official',
+      sourceId: 'ncccu-fixture',
+      sourceTitle: '计算机挑战赛冻结来源',
+      title: '计算机挑战赛首页结构化赛程',
+      contestId: 'computer-challenge',
+      contestName: '计算机挑战赛',
+      phases: [
+        {
+          id: 'computer-challenge-office--registration--fixture',
+          contestId: 'computer-challenge',
+          trackId: 'computer-challenge-office',
+          phase: 'registration',
+          label: 'Office 报名截止',
+          at: '2026-11-20'
+        },
+        {
+          id: 'computer-challenge-office--competition--fixture',
+          contestId: 'computer-challenge',
+          trackId: 'computer-challenge-office',
+          phase: 'competition',
+          label: 'Office 区域赛',
+          date: '2026-11-28'
+        },
+        {
+          id: 'computer-challenge-programming--competition--fixture',
+          contestId: 'computer-challenge',
+          trackId: 'computer-challenge-programming',
+          phase: 'competition',
+          label: '程序设计区域赛',
+          date: '2026-11-29'
+        }
+      ]
+    }),
+    fixtureRecord({
+      id: 'ncccu-2026-434',
+      sourceId: 'ncccu-fixture',
+      sourceTitle: '计算机挑战赛冻结来源',
+      title: 'Office 附件通知',
+      contestId: 'computer-challenge',
+      trackId: 'computer-challenge-office',
+      contestName: '计算机挑战赛',
+      trackName: 'Office 高级应用赛',
+      status: 'needs-review',
+      phases: [{
+        id: 'computer-challenge-office--annex--fixture',
+        contestId: 'computer-challenge',
+        trackId: 'computer-challenge-office',
+        phase: 'announcement',
+        label: '附件通知',
+        status: 'needs-review',
+        countdownEligible: false,
+        text: '公告正文仅提供附件，阶段日期尚未核实',
+        evidence: {
+          kind: 'notice-metadata',
+          locator: 'fixture/attachment/office',
+          label: '公告附件元数据'
+        }
+      }]
+    }),
+    fixtureRecord({
+      id: 'ncccu-2026-435',
+      sourceId: 'ncccu-fixture',
+      sourceTitle: '计算机挑战赛冻结来源',
+      title: '程序设计附件通知',
+      contestId: 'computer-challenge',
+      trackId: 'computer-challenge-programming',
+      contestName: '计算机挑战赛',
+      trackName: '程序设计挑战赛',
+      status: 'needs-review',
+      phases: [{
+        id: 'computer-challenge-programming--annex--fixture',
+        contestId: 'computer-challenge',
+        trackId: 'computer-challenge-programming',
+        phase: 'announcement',
+        label: '附件通知',
+        status: 'needs-review',
+        countdownEligible: false,
+        text: '公告正文仅提供附件，阶段日期尚未核实',
+        evidence: {
+          kind: 'notice-metadata',
+          locator: 'fixture/attachment/programming',
+          label: '公告附件元数据'
+        }
+      }]
+    })
+  ];
+  records.forEach((record) => archive.writeNoticeArchive(directory, record));
   return directory;
 }
 
@@ -54,133 +338,162 @@ function replaceMetadata(markdown, record) {
 }
 
 test('archive directory contains one readable Markdown file per notice and no subdirectories', () => {
-  const directory = path.join(root, 'assets', 'notices', 'archive');
-  const entries = fs.readdirSync(directory, { withFileTypes: true });
-  assert.equal(entries.every((entry) => entry.isFile() && entry.name.endsWith('.md')), true);
-  const records = archive.loadNoticeRecords({ root });
-  assert.equal(entries.length, records.length);
-  records.forEach((record) => {
-    const text = fs.readFileSync(path.join(directory, record.id + '.md'), 'utf8');
-    assert.match(text, /^# /);
-    assert.match(text, /^## 阶段$/m);
-    assert.match(text, /^## 依据与修订$/m);
-    assert.match(text, /本站收录\/迁入时间：`2026-11-29`/);
-    assert.match(text, /```json notice-archive/);
-    record.revisions.forEach((revision) => {
-      assert.equal(revision.archivedAt, '2026-11-29');
-      assert.notEqual(revision.archivedAt, revision.publishedAt);
+  const fixture = tempRoot();
+  try {
+    const directory = path.join(fixture, 'assets', 'notices', 'archive');
+    const entries = fs.readdirSync(directory, { withFileTypes: true });
+    assert.equal(entries.every((entry) => entry.isFile() && entry.name.endsWith('.md')), true);
+    const records = archive.loadNoticeRecords({ root: fixture });
+    assert.equal(entries.length, records.length);
+    records.forEach((record) => {
+      const text = fs.readFileSync(path.join(directory, record.id + '.md'), 'utf8');
+      assert.match(text, /^# /);
+      assert.match(text, /^## 阶段$/m);
+      assert.match(text, /^## 依据与修订$/m);
+      assert.match(text, /本站收录\/迁入时间：`2026-11-29`/);
+      assert.match(text, /```json notice-archive/);
+      record.revisions.forEach((revision) => {
+        assert.equal(revision.archivedAt, '2026-11-29');
+        assert.notEqual(revision.archivedAt, revision.publishedAt);
+      });
     });
-  });
+  } finally {
+    removeTemp(fixture);
+  }
 });
 
 test('contest configs retain directories and resources while schedules come only from Markdown', () => {
-  const configs = archive.loadContestDocs(root);
-  assert.deepEqual(configs.map((contest) => contest.id), [
-    'lanqiao',
-    'computer-challenge',
-    'future-programming-contest'
-  ]);
-  assert.equal(configs[0].tracks.length, 6);
-  assert.equal(configs[1].tracks.length, 5);
-  assert.ok(configs[1].modules.length >= 4);
-  configs.forEach((contest) => {
-    const source = JSON.stringify(contest);
-    assert.doesNotMatch(source, /"schedule"|"events"|"legacySchedule"/);
-  });
+  const fixture = tempRoot();
+  try {
+    const configs = archive.loadContestDocs(fixture);
+    assert.deepEqual(configs.map((contest) => contest.id), [
+      'lanqiao',
+      'computer-challenge',
+      'future-programming-contest'
+    ]);
+    assert.equal(configs[0].tracks.length, 6);
+    assert.equal(configs[1].tracks.length, 5);
+    assert.ok(configs[1].modules.length >= 4);
+    configs.forEach((contest) => {
+      const source = JSON.stringify(contest);
+      assert.doesNotMatch(source, /"schedule"|"events"|"legacySchedule"/);
+    });
 
-  const index = archive.buildIndex({ root });
-  assert.ok(index.contests[0].tracks[0].schedule.events.length > 0);
-  assert.ok(index.contests[0].tracks[0].schedule.noticeHref);
-  assert.match(
-    index.contests[0].tracks[0].schedule.events[0].noticeHref,
-    /^assets\/notices\/detail\.html\?id=[^#]+#/
-  );
+    const index = archive.buildIndex({ root: fixture });
+    const software = index.contests[0].tracks.find((track) =>
+      track.id === 'lanqiao-software');
+    assert.ok(software.schedule.events.length > 0);
+    assert.ok(software.schedule.noticeHref);
+    assert.match(
+      software.schedule.events[0].noticeHref,
+      /^assets\/notices\/detail\.html\?id=[^#]+#/
+    );
+  } finally {
+    removeTemp(fixture);
+  }
 });
 
 test('legacy and unknown evidence never enters the effective schedule', () => {
-  const records = archive.loadNoticeRecords({ root });
-  let legacy = 0;
-  let unknown = 0;
-  for (const record of records) {
-    for (const revision of record.revisions) {
-      for (const phase of revision.phases) {
-        if (phase.evidence.kind === 'legacy-reference') {
-          legacy += 1;
-          assert.equal(phase.status, 'needs-review');
-          assert.equal(phase.countdownEligible, false);
-        }
-        if (phase.evidence.kind === 'unknown') {
-          unknown += 1;
-          assert.equal(phase.status, 'needs-review');
-          assert.equal(phase.countdownEligible, false);
+  const fixture = tempRoot();
+  try {
+    const records = archive.loadNoticeRecords({ root: fixture });
+    let legacy = 0;
+    let unknown = 0;
+    for (const record of records) {
+      for (const revision of record.revisions) {
+        for (const phase of revision.phases) {
+          if (phase.evidence.kind === 'legacy-reference') {
+            legacy += 1;
+            assert.equal(phase.status, 'needs-review');
+            assert.equal(phase.countdownEligible, false);
+          }
+          if (phase.evidence.kind === 'unknown') {
+            unknown += 1;
+            assert.equal(phase.status, 'needs-review');
+            assert.equal(phase.countdownEligible, false);
+          }
         }
       }
     }
-  }
-  assert.equal(legacy, 18);
-  assert.equal(unknown, 13);
+    assert.ok(legacy > 0);
+    assert.ok(unknown > 0);
 
-  const index = archive.buildIndex({ root });
-  const lanqiao = index.contests.find((contest) => contest.id === 'lanqiao');
-  const electronics = lanqiao.tracks.find((track) => track.id === 'lanqiao-electronics');
-  assert.deepEqual(electronics.schedule.events.map((event) => event.phase), ['registration']);
-  assert.equal(JSON.stringify(index.contests).includes('2027-04-24T09:00:00+08:00'), false);
+    const index = archive.buildIndex({ root: fixture });
+    const lanqiao = index.contests.find((contest) => contest.id === 'lanqiao');
+    const electronics = lanqiao.tracks.find((track) => track.id === 'lanqiao-electronics');
+    assert.deepEqual(
+      electronics.schedule.events.map((event) => event.phase),
+      ['registration']
+    );
+  } finally {
+    removeTemp(fixture);
+  }
 });
 
 test('homepage structured schedule and attachment metadata have separate evidence', () => {
-  const index = archive.buildIndex({ root });
-  const official = index.notices.find((notice) => notice.id === 'ncccu-2026-official');
-  const officeReview = index.notices.find((notice) => notice.id === 'ncccu-2026-434');
-  const programmingReview = index.notices.find((notice) => notice.id === 'ncccu-2026-435');
+  const fixture = tempRoot();
+  try {
+    const index = archive.buildIndex({ root: fixture });
+    const official = index.notices.find((notice) => notice.id === 'ncccu-2026-official');
+    const officeReview = index.notices.find((notice) => notice.id === 'ncccu-2026-434');
+    const programmingReview = index.notices.find((notice) => notice.id === 'ncccu-2026-435');
 
-  assert.ok(official.phases.some((phase) =>
-    phase.trackId === 'computer-challenge-office' &&
-    phase.phase === 'competition' &&
-    phase.evidence.kind === 'official-structured' &&
-    phase.date === '2026-11-28'));
-  assert.ok(official.phases.some((phase) =>
-    phase.trackId === 'computer-challenge-programming' &&
-    phase.evidence.kind === 'official-structured' &&
-    phase.date === '2026-11-29'));
-  for (const notice of [officeReview, programmingReview]) {
-    assert.equal(notice.status, 'needs-review');
-    assert.equal(notice.phases.length, 1);
-    assert.equal(notice.phases[0].evidence.kind, 'notice-metadata');
-    assert.equal(notice.phases[0].status, 'needs-review');
-    assert.equal(notice.phases[0].countdownEligible, false);
-    assert.equal('date' in notice.phases[0], false);
-    assert.match(notice.phases[0].text, /附件/);
+    assert.ok(official.phases.some((phase) =>
+      phase.trackId === 'computer-challenge-office' &&
+      phase.phase === 'competition' &&
+      phase.evidence.kind === 'official-structured' &&
+      phase.date === '2026-11-28'));
+    assert.ok(official.phases.some((phase) =>
+      phase.trackId === 'computer-challenge-programming' &&
+      phase.evidence.kind === 'official-structured' &&
+      phase.date === '2026-11-29'));
+    for (const notice of [officeReview, programmingReview]) {
+      assert.equal(notice.status, 'needs-review');
+      assert.equal(notice.phases.length, 1);
+      assert.equal(notice.phases[0].evidence.kind, 'notice-metadata');
+      assert.equal(notice.phases[0].status, 'needs-review');
+      assert.equal(notice.phases[0].countdownEligible, false);
+      assert.equal('date' in notice.phases[0], false);
+      assert.match(notice.phases[0].text, /附件/);
+    }
+  } finally {
+    removeTemp(fixture);
   }
 });
 
 test('Lanqiao registration windows synthesize both boundaries and start as upcoming', () => {
-  const index = archive.buildIndex({ root });
-  const lanqiao = index.contests.find((contest) => contest.id === 'lanqiao');
-  const ids = ['lanqiao-software', 'lanqiao-electronics', 'lanqiao-special'];
-  for (const id of ids) {
-    const track = lanqiao.tracks.find((item) => item.id === id);
-    assert.equal(track.schedule.registrationStart, '2026-10-08T10:00:00+08:00');
-    assert.equal(track.schedule.registrationEnd, '2026-12-18T14:00:00+08:00');
-    const event = track.schedule.events.find((item) => item.phase === 'registration');
-    assert.equal(event.start, '2026-10-08T10:00:00+08:00');
-    assert.equal(event.end, '2026-12-18T14:00:00+08:00');
-    assert.equal('at' in event, false);
-  }
+  const fixture = tempRoot();
+  try {
+    const index = archive.buildIndex({ root: fixture });
+    const lanqiao = index.contests.find((contest) => contest.id === 'lanqiao');
+    const ids = ['lanqiao-software', 'lanqiao-electronics', 'lanqiao-special'];
+    for (const id of ids) {
+      const track = lanqiao.tracks.find((item) => item.id === id);
+      assert.equal(track.schedule.registrationStart, '2026-10-08T10:00:00+08:00');
+      assert.equal(track.schedule.registrationEnd, '2026-12-18T14:00:00+08:00');
+      const event = track.schedule.events.find((item) => item.phase === 'registration');
+      assert.equal(event.start, '2026-10-08T10:00:00+08:00');
+      assert.equal(event.end, '2026-12-18T14:00:00+08:00');
+      assert.equal('at' in event, false);
+    }
 
-  const flattened = schedule.flatten([lanqiao]);
-  for (const id of ids) {
-    const before = schedule.getState(
-      flattened.find((entry) => entry.trackId === id),
-      new Date('2026-10-07T12:00:00+08:00')
-    );
-    assert.equal(before.label, '报名即将开始');
-    assert.equal(before.nextLabel, '报名开始');
-    assert.equal(before.nextAt.toISOString(), '2026-10-08T02:00:00.000Z');
-    const started = schedule.getState(
-      flattened.find((entry) => entry.trackId === id),
-      new Date('2026-10-08T10:00:00+08:00')
-    );
-    assert.equal(started.label, '报名中');
+    const flattened = schedule.flatten([lanqiao]);
+    for (const id of ids) {
+      const before = schedule.getState(
+        flattened.find((entry) => entry.trackId === id),
+        new Date('2026-10-07T12:00:00+08:00')
+      );
+      assert.equal(before.label, '报名即将开始');
+      assert.equal(before.nextLabel, '报名开始');
+      assert.equal(before.nextAt.toISOString(), '2026-10-08T02:00:00.000Z');
+      const started = schedule.getState(
+        flattened.find((entry) => entry.trackId === id),
+        new Date('2026-10-08T10:00:00+08:00')
+      );
+      assert.equal(started.label, '报名中');
+    }
+  } finally {
+    removeTemp(fixture);
   }
 });
 
@@ -301,7 +614,8 @@ test('only confirmed relations may deactivate targeted phases and history remain
       'ncccu-2026-official.md'
     );
     const official = archive.readNoticeArchive(officialFile);
-    const targetPhaseId = official.revisions[0].phases.find((phase) =>
+    const baselineRevisionCount = official.revisions.length;
+    const targetPhaseId = official.revisions[official.currentRevision - 1].phases.find((phase) =>
       phase.trackId === 'computer-challenge-office' && phase.phase === 'competition');
     const base = archive.readNoticeArchive(path.join(
       directory,
@@ -355,12 +669,72 @@ test('only confirmed relations may deactivate targeted phases and history remain
     targetPhase = target.phases.find((phase) => phase.id === targetPhaseId.id);
     assert.equal(targetPhase.status, 'withdrawn');
     assert.equal(targetPhase.countdownEligible, false);
-    assert.equal(target.revisions.length, 1);
-    assert.equal(target.history.length, 1);
+    assert.equal(target.revisions.length, baselineRevisionCount);
+    assert.equal(target.history.length, baselineRevisionCount);
     office = index.contests.find((contest) => contest.id === 'computer-challenge')
       .tracks.find((track) => track.id === 'computer-challenge-office');
     assert.equal(office.schedule.events.some((event) => event.phaseId === targetPhase.id), false);
     assert.ok(office.schedule.events.some((event) => event.phase === 'registration'));
+  } finally {
+    removeTemp(directory);
+  }
+});
+
+test('relation projection preserves existing CI-synced revisions and history', () => {
+  const directory = tempRoot();
+  try {
+    const officialFile = path.join(
+      directory,
+      'assets',
+      'notices',
+      'archive',
+      'ncccu-2026-official.md'
+    );
+    const official = archive.readNoticeArchive(officialFile);
+    const withSecondRevision = nextRevision(official, '2026-12-06T09:00:00.000Z');
+    archive.writeNoticeArchive(directory, withSecondRevision);
+    const current = withSecondRevision.revisions[withSecondRevision.currentRevision - 1];
+    const targetPhase = current.phases.find((phase) =>
+      phase.trackId === 'computer-challenge-office' && phase.phase === 'competition');
+
+    const base = archive.readNoticeArchive(path.join(
+      directory,
+      'assets',
+      'notices',
+      'archive',
+      'ncccu-2026-434.md'
+    ));
+    const sourceId = 'ncccu-2026-history-relation';
+    const source = clone(base);
+    source.id = sourceId;
+    source.currentRevision = 1;
+    source.revisions = [Object.assign(clone(base.revisions[0]), {
+      revision: 1,
+      recordedAt: '2026-12-06T10:00:00.000Z',
+      archivedAt: '2026-11-29',
+      title: '历史修订存在时的确认撤回',
+      status: 'active',
+      relations: [{
+        type: 'supersedes',
+        noticeId: official.id,
+        revision: withSecondRevision.currentRevision,
+        phaseId: targetPhase.id,
+        status: 'resolved'
+      }]
+    })];
+    source.revisions[0].phases = source.revisions[0].phases.map((phase) => Object.assign({}, phase, {
+      noticeHref: `assets/notices/detail.html?id=${sourceId}#${phase.id}`
+    }));
+    source.revisions[0].contentHash = archive.contentHashForRevision(source.revisions[0]);
+    archive.writeNoticeArchive(directory, source);
+
+    const index = archive.buildIndex({ root: directory });
+    const target = index.notices.find((notice) => notice.id === official.id);
+    const projected = target.phases.find((phase) => phase.id === targetPhase.id);
+    assert.equal(projected.status, 'withdrawn');
+    assert.equal(target.revisions.length, 2);
+    assert.equal(target.history.length, 2);
+    assert.equal(target.revision, 2);
   } finally {
     removeTemp(directory);
   }

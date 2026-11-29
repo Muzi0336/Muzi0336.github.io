@@ -6,11 +6,17 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
+const testCacheRoot = path.join(root, '.cache', 'contest-sync-tests');
 const collector = require(path.join(root, 'assets', 'notices', '_build', 'collector.cjs'));
 const sync = require(path.join(root, 'assets', 'notices', '_build', 'sync.cjs'));
 const archive = require(path.join(root, 'assets', 'notices', '_build', 'archive.cjs'));
 const persist = require(path.join(root, 'assets', 'notices', '_build', 'persist.cjs'));
 const scheduleApi = require(path.join(root, 'assets', 'notices', 'contest-schedule.js'));
+
+function createTestCache(prefix) {
+  fs.mkdirSync(testCacheRoot, { recursive: true });
+  return fs.mkdtempSync(path.join(testCacheRoot, prefix));
+}
 
 const lanqiaoHtml = `
   <html><head><title>蓝桥杯大赛</title></head><body>
@@ -507,7 +513,7 @@ test('capture fingerprints are deterministic and repeated collection stays idemp
 });
 
 test('persist adapter writes one Markdown notice per stable official id', async () => {
-  const cache = fs.mkdtempSync(path.join(root, '.cache', 'notice-persist-'));
+  const cache = createTestCache('notice-persist-');
   try {
     const capture = await collector.collectAll({ fetch: fullFetch() });
     const first = persist.persistCapture(capture, {
@@ -574,7 +580,7 @@ test('notices without official ids normalize tracking and fragment differences b
 });
 
 test('sync delegates persistence to the adapter without archive.persistCapture', async () => {
-  const cache = fs.mkdtempSync(path.join(root, '.cache', 'notice-sync-'));
+  const cache = createTestCache('notice-sync-');
   try {
     assert.equal(Object.prototype.hasOwnProperty.call(archive, 'persistCapture'), false);
     const result = await sync.sync({
@@ -598,7 +604,7 @@ test('sync delegates persistence to the adapter without archive.persistCapture',
 });
 
 test('real capture persists a registration window into archive ranking and keeps the legacy stage id', async () => {
-  const cache = fs.mkdtempSync(path.join(root, '.cache', 'notice-ranking-'));
+  const cache = createTestCache('notice-ranking-');
   try {
     fs.cpSync(
       path.join(root, 'assets', 'contests'),
@@ -663,7 +669,7 @@ test('real capture persists a registration window into archive ranking and keeps
 });
 
 test('persist adapter applies structured dates and preserves them on generic reruns', async () => {
-  const cache = fs.mkdtempSync(path.join(root, '.cache', 'notice-phases-'));
+  const cache = createTestCache('notice-phases-');
   try {
     const firstCapture = await collector.collectAll({ fetch: fullFetch() });
     persist.persistCapture(firstCapture, {
@@ -708,7 +714,7 @@ test('persist adapter applies structured dates and preserves them on generic rer
 });
 
 test('reused schedule URL keeps the migrated season id and creates a new next-season document', async () => {
-  const cache = fs.mkdtempSync(path.join(root, '.cache', 'notice-season-'));
+  const cache = createTestCache('notice-season-');
   try {
     const current = await collector.collectAll({ fetch: fullFetch() });
     persist.persistCapture(current, {
@@ -749,7 +755,7 @@ test('reused schedule URL keeps the migrated season id and creates a new next-se
 });
 
 test('persist adapter amends revisions by official id and resolves correction relations', async () => {
-  const cache = fs.mkdtempSync(path.join(root, '.cache', 'notice-revision-'));
+  const cache = createTestCache('notice-revision-');
   try {
     const capture = await collector.collectAll({ fetch: fullFetch() });
     persist.persistCapture(capture, {
@@ -785,7 +791,7 @@ test('persist adapter amends revisions by official id and resolves correction re
 });
 
 test('explicit relation ids resolve from full history while title-only hints stay pending', async () => {
-  const cache = fs.mkdtempSync(path.join(root, '.cache', 'notice-relation-history-'));
+  const cache = createTestCache('notice-relation-history-');
   try {
     const capture = await collector.collectAll({ fetch: fullFetch() });
     const office = capture.items.filter((item) => item.officialId === '434');
@@ -850,7 +856,7 @@ test('explicit relation ids resolve from full history while title-only hints sta
 });
 
 test('all-source failure on ordinary push skips sync and preserves existing archive', async () => {
-  const cache = fs.mkdtempSync(path.join(root, '.cache', 'notice-push-fallback-'));
+  const cache = createTestCache('notice-push-fallback-');
   const previous = process.env.GITHUB_EVENT_NAME;
   try {
     const capture = await collector.collectAll({ fetch: fullFetch() });
@@ -888,12 +894,12 @@ test('all-source failure on ordinary push skips sync and preserves existing arch
 });
 
 test('scheduled all-source failure writes failure summary before throwing', async () => {
-  const summaryPath = path.join(root, '.cache', 'sync-summary-' + process.pid + '.md');
-  const outputPath = path.join(root, '.cache', 'sync-output-' + process.pid + '.txt');
+  const outputDir = createTestCache('notice-summary-');
+  const summaryPath = path.join(outputDir, 'summary.md');
+  const outputPath = path.join(outputDir, 'output.txt');
   const previousEvent = process.env.GITHUB_EVENT_NAME;
   const previousSummary = process.env.GITHUB_STEP_SUMMARY;
   const previousOutput = process.env.GITHUB_OUTPUT;
-  fs.mkdirSync(path.dirname(summaryPath), { recursive: true });
   try {
     process.env.GITHUB_EVENT_NAME = 'schedule';
     process.env.GITHUB_STEP_SUMMARY = summaryPath;
@@ -916,14 +922,13 @@ test('scheduled all-source failure writes failure summary before throwing', asyn
     else process.env.GITHUB_STEP_SUMMARY = previousSummary;
     if (previousOutput === undefined) delete process.env.GITHUB_OUTPUT;
     else process.env.GITHUB_OUTPUT = previousOutput;
-    fs.rmSync(summaryPath, { force: true });
-    fs.rmSync(outputPath, { force: true });
+    fs.rmSync(outputDir, { recursive: true, force: true });
   }
 });
 
 test('GitHub output keeps the changed contract and workflow runs the new notice sync entry', () => {
-  const output = path.join(root, '.cache', 'github-output-' + process.pid + '.txt');
-  fs.mkdirSync(path.dirname(output), { recursive: true });
+  const outputDir = createTestCache('notice-github-output-');
+  const output = path.join(outputDir, 'output.txt');
   const previous = process.env.GITHUB_OUTPUT;
   try {
     process.env.GITHUB_OUTPUT = output;
@@ -932,7 +937,7 @@ test('GitHub output keeps the changed contract and workflow runs the new notice 
   } finally {
     if (previous === undefined) delete process.env.GITHUB_OUTPUT;
     else process.env.GITHUB_OUTPUT = previous;
-    fs.rmSync(output, { force: true });
+    fs.rmSync(outputDir, { recursive: true, force: true });
   }
 
   const workflow = fs.readFileSync(
