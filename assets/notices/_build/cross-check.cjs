@@ -49,7 +49,8 @@ function repostKey(item) {
     normalizeTitle(item.title),
     String(item.publishedAt || ''),
     matchSignature(item),
-    stable(item.facts || {})
+    stable(item.facts || {}),
+    stable(item.factRecords || [])
   ].join('|');
 }
 
@@ -93,6 +94,41 @@ function scopeKey(scope) {
 function independentFamilies(sourceIds, sources) {
   return [...new Set((sourceIds || []).map((id) =>
     (sources.get(id) || {}).family || id))].sort();
+}
+
+const FACT_PHASES = {
+  registrationStart: 'registration',
+  registrationEnd: 'registration',
+  submissionStart: 'submission',
+  submissionEnd: 'submission',
+  examStart: 'competition',
+  examEnd: 'competition',
+  examDate: 'competition'
+};
+
+function verificationRecords(item) {
+  if (Array.isArray(item.factRecords) && item.factRecords.length) {
+    return item.factRecords.map((record) => ({ item, record, legacy: false }));
+  }
+  const result = [];
+  for (const match of item.matches || []) {
+    for (const [field, value] of Object.entries(item.facts || {})) {
+      if (!FACT_PHASES[field]) continue;
+      result.push({
+        item,
+        legacy: true,
+        record: {
+          contestId: match.contestId,
+          trackId: match.trackId,
+          phase: FACT_PHASES[field],
+          field,
+          value,
+          evidence: item.fieldEvidence && item.fieldEvidence[field] || null
+        }
+      });
+    }
+  }
+  return result;
 }
 
 function dedupeReposts(items, config) {
@@ -168,46 +204,64 @@ function crossVerify(items, config) {
     if (!source || source.tier === 'repost') continue;
     for (const match of item.matches || []) {
       const key = match.contestId + ':' + match.trackId + '|' + scopeKey(item.scope);
-      if (!groups.has(key)) groups.set(key, []);
-      groups.get(key).push(item);
+      if (!groups.has(key)) {
+        groups.set(key, {
+          contestId: match.contestId,
+          trackId: match.trackId,
+          items: []
+        });
+      }
+      groups.get(key).items.push(item);
     }
   }
   for (const group of groups.values()) {
-    const families = new Set(group.map((item) =>
+    const families = new Set(group.items.map((item) =>
       ((sources.get(item.sourceId) || {}).family || item.sourceId)));
     if (families.size < 2 || !liveVerification) {
-      group.forEach((item) => {
+      group.items.forEach((item) => {
         item.verification = { status: 'single-source', sourceIds: [item.sourceId] };
-        for (const field of Object.keys(item.facts || {})) {
-          item.fieldEvidence[field] = Object.assign({}, item.fieldEvidence[field] || {}, {
-            value: String(item.facts[field]),
+        for (const entry of verificationRecords(item)) {
+          if (entry.record.contestId !== group.contestId ||
+              entry.record.trackId !== group.trackId) continue;
+          entry.record.evidence = Object.assign({}, entry.record.evidence || {}, {
+            value: String(entry.record.value),
             verification: {
               status: 'single-source',
               sourceIds: [item.sourceId],
               families: independentFamilies([item.sourceId], sources)
             }
           });
+          if (entry.legacy) {
+            item.fieldEvidence[entry.record.field] = entry.record.evidence;
+          }
         }
       });
       continue;
     }
-    const fields = new Set();
-    group.forEach((item) => Object.keys(item.facts || {}).forEach((field) => fields.add(field)));
-    for (const field of fields) {
+    const entriesByField = new Map();
+    group.items.forEach((item) => {
+      for (const entry of verificationRecords(item)) {
+        if (entry.record.contestId !== group.contestId ||
+            entry.record.trackId !== group.trackId) continue;
+        const key = entry.record.phase + ':' + entry.record.field;
+        if (!entriesByField.has(key)) entriesByField.set(key, []);
+        entriesByField.get(key).push(entry);
+      }
+    });
+    for (const [fieldKey, entries] of entriesByField) {
+      const field = entries[0].record.field;
       const values = new Map();
-      group.forEach((item) => {
-        if (item.facts && item.facts[field] !== undefined) {
-          const value = String(item.facts[field]);
-          if (!values.has(value)) values.set(value, []);
-          values.get(value).push(item);
-        }
-      });
+      for (const entry of entries) {
+        const value = String(entry.record.value);
+        if (!values.has(value)) values.set(value, []);
+        values.get(value).push(entry);
+      }
       if (values.size === 1) {
         const [value, matches] = Array.from(values.entries())[0];
-        const sourceIds = [...new Set(matches.map((item) => item.sourceId))].sort();
+        const sourceIds = [...new Set(matches.map((entry) => entry.item.sourceId))].sort();
         const families = independentFamilies(sourceIds, sources);
-        matches.forEach((item) => {
-          item.fieldEvidence[field] = Object.assign({}, item.fieldEvidence[field] || {}, {
+        matches.forEach((entry) => {
+          entry.record.evidence = Object.assign({}, entry.record.evidence || {}, {
             value,
             verification: {
               status: families.length > 1 ? 'confirmed' : 'single-source',
@@ -215,21 +269,24 @@ function crossVerify(items, config) {
               families
             }
           });
-          item.verification = {
+          if (entry.legacy) {
+            entry.item.fieldEvidence[field] = entry.record.evidence;
+          }
+          entry.item.verification = {
             status: families.length > 1 ? 'confirmed' : 'single-source',
-            field,
+            field: fieldKey,
             sourceIds,
             families
           };
         });
       } else {
-        group.forEach((item) => {
-          if (!item.facts || item.facts[field] === undefined) return;
+        entries.forEach((entry) => {
+          const item = entry.item;
           const conflicts = Array.from(values.entries()).map(([value, matches]) => ({
             value,
-            sourceIds: matches.map((match) => match.sourceId).sort()
+            sourceIds: matches.map((match) => match.item.sourceId).sort()
           }));
-          item.fieldEvidence[field] = Object.assign({}, item.fieldEvidence[field] || {}, {
+          entry.record.evidence = Object.assign({}, entry.record.evidence || {}, {
             verification: {
               status: 'conflict',
               conflicts,
@@ -239,8 +296,14 @@ function crossVerify(items, config) {
               )
             }
           });
-          item.verification = { status: 'conflict', field };
-          delete item.facts[field];
+          item.verification = { status: 'conflict', field: fieldKey };
+          if (entry.legacy) {
+            item.fieldEvidence[field] = entry.record.evidence;
+            delete item.facts[field];
+          } else {
+            item.factRecords = (item.factRecords || []).filter((record) =>
+              record !== entry.record);
+          }
           item.review = item.review || { required: false, reasons: [] };
           item.review.reasons = [...new Set((item.review.reasons || [])
             .concat('cross-source-conflict:' + field))].sort();
@@ -287,11 +350,18 @@ function reviewReport(capture, config) {
       reviewReasons: item.review && item.review.reasons || [],
       reposts: item.reposts || [],
       verification: item.verification || null,
-      fields: Object.keys(item.fieldEvidence || {}).sort().map((field) => ({
-        field,
-        value: item.facts && item.facts[field] || null,
-        evidence: item.fieldEvidence[field]
-      }))
+      fields: Array.isArray(item.factRecords) && item.factRecords.length
+        ? item.factRecords.map((record) => ({
+          field: record.contestId + ':' + record.trackId + ':' +
+            record.phase + ':' + record.field,
+          value: record.value,
+          evidence: record.evidence
+        }))
+        : Object.keys(item.fieldEvidence || {}).sort().map((field) => ({
+          field,
+          value: item.facts && item.facts[field] || null,
+          evidence: item.fieldEvidence[field]
+        }))
     }))
   };
 }

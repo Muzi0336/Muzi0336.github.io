@@ -40,6 +40,8 @@ node assets/notices/_build/archive.cjs --check
   时才可写入；纯视觉、无 OCR 文本或无法绑定页码/段落/图片的结果不得确认。
 - 年度、地区、组别和阶段信息保存在 revision/phase 的 `scope` 中，不匹配的赛道组合
   不得自动进入有效赛程。
+- 字段事实按 `contestId + trackId + phase + field` 保存；同一通知中 A/B 赛道或省赛/国赛
+  的同名字段不会互相覆盖。
 
 ## 关系与撤回
 

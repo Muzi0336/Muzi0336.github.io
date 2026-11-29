@@ -4,6 +4,15 @@ const crypto = require('node:crypto');
 const path = require('node:path');
 
 const PHASE_DATE_FIELDS = ['at', 'start', 'end', 'date'];
+const FACT_PHASES = {
+  registrationStart: 'registration',
+  registrationEnd: 'registration',
+  submissionStart: 'submission',
+  submissionEnd: 'submission',
+  examStart: 'competition',
+  examEnd: 'competition',
+  examDate: 'competition'
+};
 const SOURCE_META = {
   'lanqiao-individual': {
     title: '蓝桥杯官网 · 个人赛',
@@ -173,7 +182,9 @@ function structuredPhase(noticeId, item, match, phase, schedule, field) {
       ? '报名'
       : phase === 'submission'
         ? '作品提交'
-        : '区域赛 / 省赛',
+        : phase === 'national'
+          ? '全国总决赛'
+          : '区域赛 / 省赛',
     status: phaseStatus(item),
     evidence: Object.assign({
       kind: 'official-structured',
@@ -229,7 +240,60 @@ function scheduleForTrack(item, trackId) {
   return match && match.schedule ? match.schedule : null;
 }
 
+function factRecordsForMatch(item, match) {
+  return (item.factRecords || []).filter((record) =>
+    record.contestId === match.contestId &&
+    record.trackId === match.trackId &&
+    FACT_PHASES[record.field]);
+}
+
+function phaseFromFactRecords(noticeId, item, match, phase, records) {
+  const schedule = {};
+  for (const record of records) schedule[record.field] = record.value;
+  const primary = schedule.registrationStart
+    ? 'registrationStart'
+    : schedule.registrationEnd
+      ? 'registrationEnd'
+      : schedule.submissionStart
+        ? 'submissionStart'
+        : schedule.submissionEnd
+          ? 'submissionEnd'
+          : schedule.examStart
+            ? 'examStart'
+            : schedule.examEnd
+              ? 'examEnd'
+              : 'examDate';
+  const evidence = (records.find((record) => record.field === primary) || records[0]).evidence;
+  const pseudo = clone(item);
+  pseudo.fieldEvidence = Object.assign({}, item.fieldEvidence || {}, {
+    [primary]: evidence,
+    [match.trackId + ':' + primary]: evidence
+  });
+  const base = structuredPhase(noticeId, pseudo, match, phase, schedule, primary);
+  for (const dateField of PHASE_DATE_FIELDS) delete base[dateField];
+  if (schedule.registrationStart || schedule.submissionStart || schedule.examStart) {
+    base.start = schedule.registrationStart || schedule.submissionStart || schedule.examStart;
+  }
+  if (schedule.registrationEnd || schedule.submissionEnd || schedule.examEnd) {
+    base.end = schedule.registrationEnd || schedule.submissionEnd || schedule.examEnd;
+  }
+  if (schedule.examDate) base.date = schedule.examDate;
+  if (evidence) base.evidence = clone(evidence);
+  return base;
+}
+
 function phasesForMatch(noticeId, item, match) {
+  const records = factRecordsForMatch(item, match);
+  if (records.length) {
+    const byPhase = new Map();
+    for (const record of records) {
+      const phase = record.phase;
+      if (!byPhase.has(phase)) byPhase.set(phase, []);
+      byPhase.get(phase).push(record);
+    }
+    return Array.from(byPhase.entries()).map(([phase, phaseRecords]) =>
+      phaseFromFactRecords(noticeId, item, match, phase, phaseRecords));
+  }
   const schedule = scheduleForTrack(item, match.trackId) ||
     (item.facts && Object.assign({}, item.facts));
   const phases = [];

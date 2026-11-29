@@ -22,8 +22,14 @@ function validateSource(source, index) {
   assert(source && typeof source === 'object', label + ' must be an object.');
   assert(/^[a-z0-9][a-z0-9._-]+$/.test(source.id || ''),
     label + '.id is invalid.');
-  assert(['lanqiao', 'ncccu'].includes(source.parser),
+  assert(['lanqiao', 'ncccu', 'html'].includes(source.parser),
     label + '.parser is unsupported.');
+  if (source.parser === 'html') {
+    assert(source.extract && typeof source.extract === 'object',
+      label + '.extract is required for html sources.');
+    assert(Array.isArray(source.extract.rules) && source.extract.rules.length,
+      label + '.extract.rules must be a non-empty array.');
+  }
   assert(/^[a-z0-9][a-z0-9._-]+$/.test(source.family || ''),
     label + '.family is invalid.');
   assert(['primary', 'secondary', 'repost'].includes(source.tier),

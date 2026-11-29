@@ -361,6 +361,7 @@ function parseNcccuHomepage(html, options) {
     }
   ].sort((left, right) => left.trackId.localeCompare(right.trackId));
   const fieldEvidence = {};
+  const factRecords = [];
   for (const track of tracks) {
     const trackName = {
       'computer-challenge-digital-media': '数字媒体创新设计赛',
@@ -379,6 +380,19 @@ function parseNcccuHomepage(html, options) {
         excerpt: sentence.trim(),
         verification: { status: 'single-source', sourceIds: ['ncccu-2026'] }
       };
+      const phase = field === 'registrationEnd' || field === 'registrationStart'
+        ? 'registration'
+        : field === 'submissionEnd' || field === 'submissionStart'
+          ? 'submission'
+          : 'competition';
+      factRecords.push({
+        contestId: 'computer-challenge',
+        trackId: track.trackId,
+        phase,
+        field,
+        value,
+        evidence: fieldEvidence[track.trackId + ':' + field]
+      });
     }
   }
 
@@ -401,11 +415,12 @@ function parseNcccuHomepage(html, options) {
       tracks
     },
     fieldEvidence,
+    factRecords,
     scope: {
       season: String(seriesYear),
       region: '全国',
       group: '',
-      stage: '区域赛/省赛'
+      stage: '全部阶段'
     },
     explicitMatches: tracks.map((track) => ({
       contestId: 'computer-challenge',
@@ -416,6 +431,118 @@ function parseNcccuHomepage(html, options) {
     attachments: [],
     relations: [],
     review: { required: false, reasons: [] }
+  };
+}
+
+function parseGenericHtml(html, options) {
+  const opts = options || {};
+  const source = opts.sourceDefinition || {};
+  const extract = source.extract || {};
+  const wholeText = htmlText(html);
+  let bodyText = wholeText;
+  if (extract.contentStartRegex) {
+    const start = wholeText.search(new RegExp(extract.contentStartRegex, 'i'));
+    assert(start >= 0, 'Generic source content start marker was not found.');
+    bodyText = wholeText.slice(start);
+  }
+  if (extract.contentEndRegex) {
+    const end = bodyText.search(new RegExp(extract.contentEndRegex, 'i'));
+    if (end >= 0) bodyText = bodyText.slice(0, end);
+  }
+  bodyText = bodyText.replace(/\s+/g, ' ').trim();
+
+  let title = source.title || '';
+  const titleMatch = extract.titleRegex
+    ? wholeText.match(new RegExp(extract.titleRegex, 'i'))
+    : null;
+  if (titleMatch) title = titleMatch.groups && titleMatch.groups.title || titleMatch[1] || title;
+
+  let publishedAt = '';
+  const publishedMatch = extract.publishedAtRegex
+    ? wholeText.match(new RegExp(extract.publishedAtRegex, 'i'))
+    : null;
+  if (publishedMatch) {
+    publishedAt = publishedMatch.groups && publishedMatch.groups.date ||
+      publishedMatch[1] || '';
+  }
+
+  const factRecords = [];
+  const fieldEvidence = {};
+  const matches = new Map();
+  const reasons = [];
+  for (const [index, rule] of (extract.rules || []).entries()) {
+    const match = bodyText.match(new RegExp(rule.regex, rule.flags || 'i'));
+    if (!match) {
+      if (rule.required !== false) reasons.push('generic-rule-missing:' + index);
+      continue;
+    }
+    const groups = match.groups || {};
+    const year = Number(groups.year || extract.year || publishedAt.slice(0, 4));
+    const month = Number(groups.month);
+    const day = Number(groups.day);
+    let value;
+    try {
+      value = groups.hour
+        ? shanghaiDateTime(year, month, day, Number(groups.hour), Number(groups.minute || 0))
+        : pureDate(year, month, day);
+    } catch (error) {
+      reasons.push('generic-date-invalid:' + index);
+      continue;
+    }
+    if (publishedAt && value.slice(0, 10) < publishedAt) {
+      reasons.push('schedule-date-before-publication');
+      continue;
+    }
+    const evidence = {
+      kind: 'official-notice',
+      locator: opts.url + '#generic-rule-' + (index + 1),
+      label: source.title || '官方通知',
+      excerpt: match[0],
+      verification: {
+        status: 'single-source',
+        sourceIds: [source.id]
+      }
+    };
+    const record = {
+      contestId: rule.contestId,
+      trackId: rule.trackId,
+      phase: rule.phase,
+      field: rule.field,
+      value,
+      evidence
+    };
+    factRecords.push(record);
+    fieldEvidence[rule.contestId + ':' + rule.trackId + ':' +
+      rule.phase + ':' + rule.field] = evidence;
+    matches.set(rule.contestId + ':' + rule.trackId, {
+      contestId: rule.contestId,
+      trackId: rule.trackId,
+      score: 1000,
+      reasons: ['configured-generic-rule']
+    });
+  }
+  return {
+    sourceId: source.id,
+    officialId: extract.officialId || 'official',
+    canonicalUrl: opts.url || source.url,
+    title,
+    publishedAt,
+    recordType: 'notice',
+    bodyText,
+    bodyHtml: String(html || ''),
+    facts: {},
+    factRecords,
+    fieldEvidence,
+    explicitMatches: [...matches.values()],
+    scope: clone(extract.scope || {}),
+    attachments: extract.attachments === false
+      ? []
+      : extractAttachments(String(html || ''), { url: opts.url || source.url }),
+    relations: [],
+    review: {
+      required: reasons.length > 0,
+      reasons: [...new Set(reasons)].sort()
+    }
   };
 }
 
@@ -830,9 +957,8 @@ async function fetchBinary(url, options) {
   for (let redirects = 0; redirects <= MAX_REDIRECTS; redirects += 1) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
-    let response;
     try {
-      response = await fetchImpl(currentUrl, {
+      const response = await fetchImpl(currentUrl, {
         redirect: 'manual',
         signal: controller.signal,
         headers: {
@@ -840,28 +966,28 @@ async function fetchBinary(url, options) {
           Accept: opts.accept || 'application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*,*/*'
         }
       });
+      assert(response, 'Empty response for ' + currentUrl);
+      const status = Number(response.status || 0);
+      if (status >= 300 && status < 400) {
+        const location = headerValue(response, 'location');
+        assert(location, 'Redirect has no location: ' + currentUrl);
+        currentUrl = approvedUrl(new URL(location, currentUrl).href, allowedHosts);
+        continue;
+      }
+      assert(response.ok !== false && status >= 200 && status < 300,
+        'Request failed for ' + currentUrl + ': HTTP ' + status);
+      const finalUrl = response.url ? approvedUrl(response.url, allowedHosts) : currentUrl;
+      const data = await responseBuffer(response, finalUrl, maxBytes);
+      return {
+        url: finalUrl,
+        status,
+        data,
+        contentType: headerValue(response, 'content-type').split(';')[0].trim().toLowerCase(),
+        headers: response.headers
+      };
     } finally {
       clearTimeout(timer);
     }
-    assert(response, 'Empty response for ' + currentUrl);
-    const status = Number(response.status || 0);
-    if (status >= 300 && status < 400) {
-      const location = headerValue(response, 'location');
-      assert(location, 'Redirect has no location: ' + currentUrl);
-      currentUrl = approvedUrl(new URL(location, currentUrl).href, allowedHosts);
-      continue;
-    }
-    assert(response.ok !== false && status >= 200 && status < 300,
-      'Request failed for ' + currentUrl + ': HTTP ' + status);
-    const finalUrl = response.url ? approvedUrl(response.url, allowedHosts) : currentUrl;
-    const data = await responseBuffer(response, finalUrl, maxBytes);
-    return {
-      url: finalUrl,
-      status,
-      data,
-      contentType: headerValue(response, 'content-type').split(';')[0].trim().toLowerCase(),
-      headers: response.headers
-    };
   }
   throw new Error('Too many redirects for ' + url);
 }
@@ -1158,9 +1284,8 @@ async function fetchText(url, options) {
   for (let redirects = 0; redirects <= MAX_REDIRECTS; redirects += 1) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
-    let response;
     try {
-      response = await fetchImpl(currentUrl, {
+      const response = await fetchImpl(currentUrl, {
         redirect: 'manual',
         signal: controller.signal,
         headers: {
@@ -1168,22 +1293,22 @@ async function fetchText(url, options) {
           Accept: opts.accept || 'text/html,application/xhtml+xml'
         }
       });
+      assert(response, 'Empty response for ' + currentUrl);
+      const status = Number(response.status || 0);
+      if (status >= 300 && status < 400) {
+        const location = headerValue(response, 'location');
+        assert(location, 'Redirect has no location: ' + currentUrl);
+        currentUrl = approvedUrl(new URL(location, currentUrl).href, allowedHosts);
+        continue;
+      }
+      assert(response.ok !== false && status >= 200 && status < 300,
+        'Request failed for ' + currentUrl + ': HTTP ' + status);
+      const finalUrl = response.url ? approvedUrl(response.url, allowedHosts) : currentUrl;
+      const text = await responseText(response, finalUrl, maxBytes);
+      return { url: finalUrl, status, text, headers: response.headers };
     } finally {
       clearTimeout(timer);
     }
-    assert(response, 'Empty response for ' + currentUrl);
-    const status = Number(response.status || 0);
-    if (status >= 300 && status < 400) {
-      const location = headerValue(response, 'location');
-      assert(location, 'Redirect has no location: ' + currentUrl);
-      currentUrl = approvedUrl(new URL(location, currentUrl).href, allowedHosts);
-      continue;
-    }
-    assert(response.ok !== false && status >= 200 && status < 300,
-      'Request failed for ' + currentUrl + ': HTTP ' + status);
-    const finalUrl = response.url ? approvedUrl(response.url, allowedHosts) : currentUrl;
-    const text = await responseText(response, finalUrl, maxBytes);
-    return { url: finalUrl, status, text, headers: response.headers };
   }
   throw new Error('Too many redirects for ' + url);
 }
@@ -1262,6 +1387,7 @@ function itemComparable(item) {
     recordType: item.recordType,
     bodyText: item.bodyText,
     facts: item.facts || {},
+    factRecords: item.factRecords || [],
     fieldEvidence: item.fieldEvidence || {},
     scope: item.scope || {},
     attachments: item.attachments || [],
@@ -1292,6 +1418,11 @@ function normalizeItem(item) {
   next.attachments = (next.attachments || []).slice().sort((left, right) =>
     left.url.localeCompare(right.url));
   next.facts = next.facts || {};
+  next.factRecords = (next.factRecords || []).slice().sort((left, right) =>
+    String(left.contestId).localeCompare(String(right.contestId)) ||
+    String(left.trackId).localeCompare(String(right.trackId)) ||
+    String(left.phase).localeCompare(String(right.phase)) ||
+    String(left.field).localeCompare(String(right.field)));
   next.fieldEvidence = next.fieldEvidence || {};
   next.scope = next.scope || {};
   next.documents = next.documents || [];
@@ -1483,6 +1614,7 @@ async function collectNcccu(options) {
       });
       const shouldUseAi = opts.aiExtractor || opts.aiEnabled
         ? !Object.keys(parsed.facts || {}).length &&
+          !(parsed.factRecords || []).length &&
           (parsed.attachments || []).length &&
           aiItems < (opts.maxAiItems || 10)
         : false;
@@ -1532,13 +1664,55 @@ async function collectNcccu(options) {
   };
 }
 
+async function collectGenericHtml(options) {
+  const opts = options || {};
+  const source = opts.sourceDefinition || {};
+  assert(source.parser === 'html', 'Generic HTML collector requires an html source config.');
+  const fetched = await fetchText(opts.url || source.url, {
+    fetch: opts.fetch,
+    allowedHosts: source.hosts || [],
+    timeoutMs: opts.timeoutMs || source.limits && source.limits.timeoutMs,
+    maxBytes: opts.maxBytes || source.limits && source.limits.maxBytes
+  });
+  const item = parseGenericHtml(fetched.text, {
+    url: fetched.url,
+    sourceDefinition: source
+  });
+  return {
+    source: {
+      id: source.id,
+      status: 'ok',
+      pages: 1,
+      items: 1,
+      sourceStatus: 'approved'
+    },
+    items: [item],
+    failures: []
+  };
+}
+
 collectLanqiao.sourceId = 'lanqiao-individual';
 collectNcccu.sourceId = 'ncccu-2026';
 
 async function collectAll(options) {
   const opts = options || {};
   const config = opts.sourceConfig || loadSourceConfig();
-  const collectors = opts.collectors || [collectLanqiao, collectNcccu];
+  const parsers = {
+    lanqiao: collectLanqiao,
+    ncccu: collectNcccu,
+    html: collectGenericHtml
+  };
+  const collectors = opts.collectors || config.sources
+    .filter((source) => source.enabled !== false)
+    .map((source) => {
+      const base = parsers[source.parser];
+      assert(base, 'No collector registered for parser: ' + source.parser);
+      const collector = async (collectorOptions) => base(Object.assign({}, collectorOptions, {
+        sourceDefinition: source
+      }));
+      collector.sourceId = source.id;
+      return collector;
+    });
   const items = [];
   const sources = [];
   const failures = [];
@@ -1608,6 +1782,7 @@ module.exports = {
   parseNcccuHomepage,
   parseNcccuIndex,
   parseNcccuDetail,
+  parseGenericHtml,
   hydrateItemDocuments,
   inspectDownloadedDocument,
   enrichItem,
@@ -1627,6 +1802,7 @@ module.exports = {
   captureFingerprint,
   collectLanqiao,
   collectNcccu,
+  collectGenericHtml,
   collectAll,
   stableStringify,
   contentHash

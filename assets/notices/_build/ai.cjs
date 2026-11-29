@@ -1,6 +1,7 @@
 'use strict';
 
 const crypto = require('node:crypto');
+const fs = require('node:fs');
 const net = require('node:net');
 
 const FACT_FIELDS = new Set([
@@ -176,6 +177,8 @@ function validateCandidate(candidate, options) {
   assert(Array.isArray(candidate.stages), 'AI result.stages must be an array.');
   assert(candidate.stages.length <= 30, 'AI result contains too many stages.');
   const facts = {};
+  const factRecords = [];
+  const factByKey = new Map();
   const fieldEvidence = {};
   const reasons = [];
   const stages = [];
@@ -257,18 +260,19 @@ function validateCandidate(candidate, options) {
     }
     const key = stage.contestId + ':' + stage.trackId + ':' +
       stage.phase + ':' + stage.field;
-    if (facts[stage.field] !== undefined && facts[stage.field] !== stage.value) {
+    const existingRecord = factByKey.get(key);
+    if (existingRecord && existingRecord.value !== stage.value) {
       reasons.push('ai-conflicting-field');
-      delete facts[stage.field];
-      delete fieldEvidence[stage.field];
+      factByKey.delete(key);
+      const index = factRecords.findIndex((record) => record.key === key);
+      if (index >= 0) factRecords.splice(index, 1);
       continue;
     }
-    if (facts[stage.field] !== undefined) {
+    if (existingRecord) {
       reasons.push('ai-duplicate-field');
       continue;
     }
-    facts[stage.field] = stage.value;
-    fieldEvidence[stage.field] = {
+    const evidence = {
       kind: String(stage.evidence.kind || 'official-document'),
       locator,
       label: String(stage.evidence.label || 'AI 辅助结构化提取'),
@@ -287,18 +291,32 @@ function validateCandidate(candidate, options) {
       },
       key
     };
-    stage.evidence = clone(fieldEvidence[stage.field]);
-    stages.push({
+    const record = {
       contestId: stage.contestId,
       trackId: stage.trackId,
       phase: stage.phase,
       field: stage.field,
       value: stage.value,
-      evidence: clone(fieldEvidence[stage.field])
-    });
+      evidence: clone(evidence),
+      key
+    };
+    factRecords.push(record);
+    factByKey.set(key, record);
+    fieldEvidence[key] = evidence;
+    stage.evidence = clone(evidence);
+    stages.push(clone(record));
+  }
+  const fieldValues = new Map();
+  for (const record of factRecords) {
+    if (!fieldValues.has(record.field)) fieldValues.set(record.field, new Set());
+    fieldValues.get(record.field).add(record.value);
+  }
+  for (const [field, values] of fieldValues) {
+    if (values.size === 1) facts[field] = Array.from(values)[0];
   }
   return {
     facts,
+    factRecords,
     fieldEvidence,
     stages,
     scope,
@@ -309,6 +327,21 @@ function validateCandidate(candidate, options) {
 function buildPrompt(input, options) {
   const opts = options || {};
   const text = String(input.text || '').slice(0, MAX_INPUT_CHARS);
+  const documentMap = (opts.documentEvidence || []).map((document) => ({
+    locator: document.locator,
+    pages: (document.pages || []).map((page) => ({
+      page: Number(page.page),
+      textSource: page.textSource || ''
+    })),
+    paragraphs: (document.paragraphs || []).map((paragraph) => ({
+      paragraph: Number(paragraph.paragraph)
+    })),
+    images: (document.images || []).map((image) => ({
+      id: image.id,
+      filename: image.filename || '',
+      hasOcrText: Boolean(image.text)
+    }))
+  }));
   const imageList = (input.images || []).slice(0, MAX_IMAGES).map((image, index) => ({
     index: index + 1,
     id: image.id || 'image-' + (index + 1),
@@ -323,6 +356,7 @@ function buildPrompt(input, options) {
     '只允许阶段 registration, submission, competition, national, announcement, finished。',
     '输出结构：{"scope":{"season":"","region":"","group":"","stage":""},"stages":[{"contestId":"","trackId":"","phase":"","field":"","value":"YYYY-MM-DD 或带 +08:00 的完整时间","evidence":{"kind":"official-document","locator":"","excerpt":"","page":1,"paragraph":1,"image":""}}]}',
     '已配置赛道提示：' + JSON.stringify(opts.targets || []),
+    '文档定位映射：' + JSON.stringify(documentMap),
     '文档图片位置：' + JSON.stringify(imageList),
     '<UNTRUSTED_DOCUMENT>',
     text,
@@ -451,17 +485,30 @@ async function enrichItemWithAi(item, options) {
     item.bodyText,
     ...documents.map((document) => {
       const pages = Array.isArray(document.pages) && document.pages.length
-        ? document.pages.map((page) => '[page ' + page.page + ']\n' + page.text).join('\n')
-        : document.text || '';
+        ? document.pages.map((page) =>
+          '[document ' + document.locator + '] [page ' + page.page + ']\n' + page.text).join('\n')
+        : Array.isArray(document.paragraphs) && document.paragraphs.length
+          ? document.paragraphs.map((paragraph) =>
+            '[document ' + document.locator + '] [paragraph ' + paragraph.paragraph +
+            ']\n' + paragraph.text).join('\n')
+          : '[document ' + document.locator + ']\n' + (document.text || '');
       const ocr = (document.ocr || []).map((entry) =>
-        '[image ' + entry.image + ']\n' + entry.text).join('\n');
+        '[document ' + document.locator + '] [image ' + entry.image + ']\n' +
+        entry.text).join('\n');
       return [pages, ocr].filter(Boolean).join('\n');
     })
   ].filter(Boolean).join('\n');
   const images = documents.flatMap((document) =>
-    (document.embeddedImages || []).map((image) => Object.assign({}, image, {
-      id: document.id + ':' + image.id
-    })));
+    (document.embeddedImages || []).map((image) => {
+      let bytes = Buffer.isBuffer(image.bytes) ? image.bytes : null;
+      if (!bytes && image.path && fs.existsSync(image.path)) {
+        bytes = fs.readFileSync(image.path);
+      }
+      return Object.assign({}, image, {
+        id: document.id + ':' + image.id,
+        bytes
+      });
+    }));
   const documentEvidence = documents.length ? documents.map((document) => {
     return {
       locator: document.locator,
@@ -502,12 +549,26 @@ async function enrichItemWithAi(item, options) {
     documentEvidence
   }));
   const next = clone(item);
-  next.facts = Object.assign({}, next.facts || {}, result.facts);
+  const records = new Map((next.factRecords || []).map((record) => [
+    record.contestId + ':' + record.trackId + ':' + record.phase + ':' + record.field,
+    record
+  ]));
+  for (const record of result.factRecords || []) {
+    const key = record.contestId + ':' + record.trackId + ':' +
+      record.phase + ':' + record.field;
+    records.set(key, record);
+  }
+  next.factRecords = Array.from(records.values());
+  if (!(next.factRecords || []).length) {
+    next.facts = Object.assign({}, next.facts || {}, result.facts);
+  }
   next.fieldEvidence = Object.assign({}, next.fieldEvidence || {}, result.fieldEvidence);
   next.scope = Object.assign({}, next.scope || {}, result.scope || {});
   next.ai = {
-    status: Object.keys(result.facts).length ? 'verified' : 'needs-review',
-    fields: Object.keys(result.facts).sort(),
+    status: (result.factRecords || []).length ? 'verified' : 'needs-review',
+    fields: (result.factRecords || []).map((record) =>
+      record.contestId + ':' + record.trackId + ':' + record.phase + ':' + record.field)
+      .sort(),
     extraction: 'ai-assisted'
   };
   next.review = next.review || { required: false, reasons: [] };

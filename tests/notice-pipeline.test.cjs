@@ -213,8 +213,13 @@ function git(cwd, args) {
 test('source config keeps approved source state separate and rejects unsafe endpoints', () => {
   const config = sources.loadSourceConfig();
   assert.equal(config.sources.length >= 2, true);
-  assert.equal(config.crossVerification.enabled, false);
-  assert.match(config.crossVerification.reason, /No independently operated official source/);
+  assert.equal(config.crossVerification.enabled, true);
+  assert.match(config.crossVerification.reason, /JMU Chengyi/);
+  assert.equal(config.sources.some((source) =>
+    source.id === 'jmu-cyxx-ncccu-2026' &&
+    source.parser === 'html' &&
+    source.family === 'jmu-cyxx' &&
+    source.tier === 'secondary'), true);
   assert.equal(config.sources.every((source) =>
     source.hosts.includes(new URL(source.url).hostname)), true);
   assert.throws(() => sources.validateConfig({
@@ -241,6 +246,65 @@ test('source config keeps approved source state separate and rejects unsafe endp
   assert.equal(ncccu.captureStatus, 'partial');
   assert.throws(() => collector.approvedUrl('https://127.0.0.1/notice', ['127.0.0.1']),
     /private IP/);
+});
+
+test('generic HTML source extracts configured fields and cross-confirms NCCCu registration dates', () => {
+  const config = sources.loadSourceConfig();
+  const jmuSource = config.sources.find((source) => source.id === 'jmu-cyxx-ncccu-2026');
+  const jmuHtml = `
+    <html><head><title>关于组织参加2026年第八届全国高校计算机能力挑战赛的通知</title></head>
+    <body>
+      <div>时间：2026-09-15</div>
+      <div>关于组织参加2026年第八届全国计算机能力挑战赛的通知</div>
+      <p>1. 大数据挑战赛：2026年11月6日截止；</p>
+      <p>2. 人工智能挑战赛：2026年11月13日截止；</p>
+      <p>3. 数字媒体创新设计赛：2026年11月19日截止；</p>
+      <p>4. Office高级应用赛、程序设计挑战赛：2026年11月25日截止。</p>
+      <h2>四、参赛费用</h2>
+    </body></html>
+  `;
+  const jmu = collector.parseGenericHtml(jmuHtml, {
+    url: jmuSource.url,
+    sourceDefinition: jmuSource
+  });
+  assert.equal(jmu.factRecords.length, 5);
+  assert.equal(jmu.factRecords.find((record) =>
+    record.trackId === 'computer-challenge-office').value, '2026-11-25');
+  assert.equal(jmu.factRecords.find((record) =>
+    record.trackId === 'computer-challenge-big-data').value, '2026-11-06');
+
+  const ncccuHtml = `
+    <html><body>
+      <h1>2026年第八届全国高校计算机能力挑战赛官网</h1>
+      <div>数字媒体创新设计赛 <span>报名&amp;作品提交截止：11月19日</span></div>
+      <div>Office高级应用赛 &amp; 程序设计挑战赛 <span>报名截止：11月25日</span></div>
+      <div>Office高级应用赛 <span>区域赛/省赛考试时间：2026年11月28日</span></div>
+      <div>程序设计挑战赛 <span>区域赛/省赛考试时间：2026年11月29日</span></div>
+      <nav>Office高级应用赛 程序设计挑战赛 人工智能挑战赛 大数据挑战赛 数字媒体创新设计赛</nav>
+    </body></html>
+  `;
+  const ncccu = collector.parseNcccuHomepage(ncccuHtml, {
+    url: 'https://www.ncccu.org.cn/'
+  });
+  ncccu.sourceId = 'ncccu-2026';
+  const capture = collector.normalizeCapture([
+    ncccu,
+    jmu
+  ], [
+    { id: 'ncccu-2026', status: 'ok' },
+    { id: 'jmu-cyxx-ncccu-2026', status: 'ok' }
+  ], [], config.trackTargets);
+  const verified = crossCheck.applyCrossChecks(capture, config);
+  const office = verified.items.find((item) =>
+    item.sourceId === 'ncccu-2026' &&
+    item.factRecords.some((record) =>
+      record.trackId === 'computer-challenge-office' &&
+      record.field === 'registrationEnd'));
+  const officeRecord = office.factRecords.find((record) =>
+    record.trackId === 'computer-challenge-office' &&
+    record.field === 'registrationEnd');
+  assert.equal(officeRecord.evidence.verification.status, 'confirmed');
+  assert.equal(officeRecord.evidence.verification.families.length, 2);
 });
 
 test('binary attachment fetching revalidates redirects and enforces byte limits', async () => {
@@ -270,6 +334,36 @@ test('binary attachment fetching revalidates redirects and enforces byte limits'
       arrayBuffer: async () => Buffer.from('123456').buffer
     })
   }), /too large|byte limit/);
+});
+
+test('text and binary fetch timeouts remain active while response bodies are read', async () => {
+  await assert.rejects(collector.fetchText('https://www.ncccu.org.cn/file', {
+    allowedHosts: ['www.ncccu.org.cn'],
+    timeoutMs: 20,
+    fetch: async (url, options) => ({
+      ok: true,
+      status: 200,
+      url,
+      headers: { get: () => null },
+      text: () => new Promise((resolve, reject) => {
+        options.signal.addEventListener('abort', () => reject(new Error('body aborted')));
+      })
+    })
+  }), /body aborted/);
+
+  await assert.rejects(collector.fetchBinary('https://www.ncccu.org.cn/file.pdf', {
+    allowedHosts: ['www.ncccu.org.cn'],
+    timeoutMs: 20,
+    fetch: async (url, options) => ({
+      ok: true,
+      status: 200,
+      url,
+      headers: { get: () => null },
+      arrayBuffer: () => new Promise((resolve, reject) => {
+        options.signal.addEventListener('abort', () => reject(new Error('body aborted')));
+      })
+    })
+  }), /body aborted/);
 });
 
 test('notice patch includes untracked archive Markdown and applies in a clean repository', () => {
@@ -506,8 +600,12 @@ test('AI candidates must match configured targets and text actually present on t
   };
   const parsed = ai.validateCandidate(candidate, validationOptions);
   assert.equal(parsed.facts.registrationEnd, '2026-12-18T14:00:00+08:00');
-  assert.equal(parsed.fieldEvidence.registrationEnd.page, 2);
-  assert.equal(parsed.fieldEvidence.registrationEnd.verified, true);
+  assert.equal(parsed.fieldEvidence[
+    'computer-challenge:computer-challenge-office:registration:registrationEnd'
+  ].page, 2);
+  assert.equal(parsed.fieldEvidence[
+    'computer-challenge:computer-challenge-office:registration:registrationEnd'
+  ].verified, true);
   assert.throws(() => ai.validateCandidate(Object.assign({}, candidate, {
     scope: Object.assign({}, candidate.scope, { region: '火星' })
   }), validationOptions), /scope\.region is not configured/);
@@ -608,6 +706,161 @@ test('AI candidates must match configured targets and text actually present on t
       })
     })
   }), /AI request failed/);
+});
+
+test('enrichItemWithAi loads real image files and sends document/image mappings in the HTTP body',
+  async () => {
+    const cache = tempCache('ai-file-image-');
+    try {
+      const imagePath = path.join(cache, 'evidence.png');
+      const imageBytes = Buffer.from([0x89, 0x50, 0x4e, 0x47, 1, 2, 3, 4]);
+      fs.writeFileSync(imagePath, imageBytes);
+      const item = {
+        sourceId: 'fixture-source',
+        officialId: '1',
+        canonicalUrl: 'https://example.test/notice',
+        title: '2026 省赛通知',
+        bodyText: '正文',
+        publishedAt: '2026-11-01',
+        facts: {},
+        factRecords: [],
+        fieldEvidence: {},
+        matches: [{ contestId: 'contest', trackId: 'track' }],
+        review: { required: false, reasons: [] },
+        documents: [{
+          id: 'doc-1',
+          locator: 'https://example.test/notice.pdf',
+          pages: [],
+          paragraphs: [],
+          text: '',
+          ocr: [{
+            image: 'image-1:evidence.png',
+            text: '报名截止 2026-12-18',
+            locator: 'https://example.test/notice.pdf#image=image-1'
+          }],
+          embeddedImages: [{
+            id: 'image-1',
+            filename: 'evidence.png',
+            contentType: 'image/png',
+            size: imageBytes.length,
+            path: imagePath
+          }]
+        }]
+      };
+      let body = null;
+      const result = await ai.enrichItemWithAi(item, {
+        enabled: true,
+        endpoint: 'https://api.openai.com/v1/chat/completions',
+        apiKey: 'test-secret',
+        allowedHosts: ['api.openai.com'],
+        model: 'fixture-model',
+        targets: [{ contestId: 'contest', trackId: 'track' }],
+        fetch: async (url, request) => {
+          body = JSON.parse(request.body);
+          return {
+            ok: true,
+            status: 200,
+            headers: { get: () => null },
+            text: async () => JSON.stringify({
+              choices: [{
+                message: {
+                  content: JSON.stringify({
+                    stages: [{
+                      contestId: 'contest',
+                      trackId: 'track',
+                      phase: 'registration',
+                      field: 'registrationEnd',
+                      value: '2026-12-18',
+                      evidence: {
+                        kind: 'official-image',
+                        locator: 'https://example.test/notice.pdf#image=image-1',
+                        excerpt: '报名截止 2026-12-18',
+                        image: 'doc-1:image-1'
+                      }
+                    }]
+                  })
+                }
+              }]
+            })
+          };
+        }
+      });
+      const userContent = body.messages[1].content;
+      assert.equal(userContent.some((part) => part.type === 'image_url'), true);
+      assert.match(userContent.find((part) => part.type === 'image_url')
+        .image_url.url, /^data:image\/png;base64,/);
+      assert.match(userContent[0].text, /文档定位映射/);
+      assert.match(userContent[0].text, /https:\/\/example\.test\/notice\.pdf/);
+      assert.match(userContent[0].text, /doc-1:image-1/);
+      assert.equal(result.item.factRecords.length, 1);
+      assert.equal(result.item.factRecords[0].field, 'registrationEnd');
+    } finally {
+      removeTemp(cache);
+    }
+  });
+
+test('fact records keep track and phase identities instead of propagating one date to all matches', () => {
+  const phases = persist.buildPhases('fixture-notice', {
+    sourceId: 'fixture-source',
+    officialId: '1',
+    canonicalUrl: 'https://example.test/notice',
+    title: '多赛道多阶段通知',
+    bodyText: '',
+    facts: {},
+    scope: { season: '2026', region: '全国', group: '本科', stage: '省赛' },
+    matches: [
+      { contestId: 'contest', trackId: 'track-a' },
+      { contestId: 'contest', trackId: 'track-b' }
+    ],
+    factRecords: [{
+      contestId: 'contest',
+      trackId: 'track-a',
+      phase: 'competition',
+      field: 'examDate',
+      value: '2026-11-20',
+      evidence: {
+        kind: 'official-document',
+        locator: 'https://example.test/notice#a-competition',
+        label: 'A 赛道省赛',
+        excerpt: 'A 赛道省赛 2026-11-20',
+        page: 1
+      }
+    }, {
+      contestId: 'contest',
+      trackId: 'track-b',
+      phase: 'competition',
+      field: 'examDate',
+      value: '2026-11-21',
+      evidence: {
+        kind: 'official-document',
+        locator: 'https://example.test/notice#b-competition',
+        label: 'B 赛道省赛',
+        excerpt: 'B 赛道省赛 2026-11-21',
+        page: 1
+      }
+    }, {
+      contestId: 'contest',
+      trackId: 'track-a',
+      phase: 'national',
+      field: 'examDate',
+      value: '2026-12-20',
+      evidence: {
+        kind: 'official-document',
+        locator: 'https://example.test/notice#a-national',
+        label: 'A 赛道国赛',
+        excerpt: 'A 赛道国赛 2026-12-20',
+        page: 2
+      }
+    }],
+    review: { required: false, reasons: [] }
+  }, null);
+  const byKey = Object.fromEntries(phases.map((phase) => [
+    phase.trackId + ':' + phase.phase,
+    phase.date
+  ]));
+  assert.equal(byKey['track-a:competition'], '2026-11-20');
+  assert.equal(byKey['track-b:competition'], '2026-11-21');
+  assert.equal(byKey['track-a:national'], '2026-12-20');
 });
 
 test('cross-source verification confirms agreement and removes conflicting values for review', () => {

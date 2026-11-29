@@ -120,11 +120,18 @@ function reviewReport(capture, archiveResult, config) {
         reviewReasons: item.review && item.review.reasons || [],
         reposts: item.reposts || [],
         verification: item.verification || null,
-        evidence: Object.keys(item.fieldEvidence || {}).sort().map((field) => ({
-          field,
-          value: item.facts && item.facts[field] || null,
-          evidence: item.fieldEvidence[field]
-        }))
+        evidence: Array.isArray(item.factRecords) && item.factRecords.length
+          ? item.factRecords.map((record) => ({
+            field: record.contestId + ':' + record.trackId + ':' +
+              record.phase + ':' + record.field,
+            value: record.value,
+            evidence: record.evidence
+          }))
+          : Object.keys(item.fieldEvidence || {}).sort().map((field) => ({
+            field,
+            value: item.facts && item.facts[field] || null,
+            evidence: item.fieldEvidence[field]
+          }))
       });
     })
   };
