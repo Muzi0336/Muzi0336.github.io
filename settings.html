@@ -108,13 +108,31 @@
 
       <section class="set-sec" id="data">
         <header class="set-sec-head"><span class="set-sec-no">03 / DATA</span><h2>数据与隐私</h2></header>
-        <p class="set-sec-desc">这个站点没有账号系统，也不提供付费内容、上传或登录服务。学习偏好、做题进度、AI 配置和代码草稿都只存在当前设备。</p>
+        <p class="set-sec-desc">这个站点没有账号系统，也不提供付费内容、上传或登录服务。学习偏好、做题进度和代码草稿只存在当前浏览器；清理站点数据或切换浏览器后会丢失。你可以把学习记录导出为 JSON 备份，再通过导入合并到另一份浏览器数据中。AI 配置和 API Key 不包含在备份内。</p>
         <div class="set-data-list">
           <div class="set-data-row"><b>学习偏好</b><span>专业与 AI 配置、错题记录分开保存；清除专业不会影响其他资料。</span></div>
-          <div class="set-data-row"><b>做题进度</b><span>保存在 localStorage，换浏览器或清理站点数据后会丢失。</span></div>
-          <div class="set-data-row"><b>AI 配置</b><span>只保存在当前浏览器；保存后仅本机可用。</span></div>
+          <div class="set-data-row"><b>做题进度</b><span>保存在 localStorage；清理站点数据或换浏览器后会丢失，可通过下方 JSON 备份或合并。</span></div>
+          <div class="set-data-row"><b>AI 配置</b><span>只保存在当前浏览器；出于安全考虑，AI 配置和 API Key 永远不导出、不导入。</span></div>
           <div class="set-data-row"><b>代码草稿</b><span>编程题草稿默认留在本机，不会提交在线评测。</span></div>
           <div class="set-data-row"><b>站点统计</b><span>不接入账号、不主动上传做题记录。</span></div>
+        </div>
+        <div class="set-card">
+          <div class="set-card-head">
+            <span>LOCAL RECORDS / 备份与合并</span>
+            <span class="set-state" id="recordsState">正在读取</span>
+          </div>
+          <div class="set-form">
+            <div class="set-field wide">
+              <label for="recordsFile">导入 JSON 备份 <span>只合并支持的学习记录；当前记录优先，较新的带时间记录可更新。</span></label>
+              <input id="recordsFile" type="file" accept=".json,application/json">
+            </div>
+            <div class="set-actions">
+              <button id="recordsExport" class="primary" type="button">导出学习记录</button>
+              <button id="recordsImport" type="button">合并导入</button>
+              <span class="set-test-status" id="recordsStatus" role="status" aria-live="polite"></span>
+            </div>
+            <div class="set-provider-note" id="recordsDetails" aria-live="polite"></div>
+          </div>
         </div>
       </section>
 
@@ -281,6 +299,7 @@
 })();
 </script>
     <script src="assets/js/profile-settings.js" defer></script>
+    <script src="assets/js/local-records.js" defer></script>
     <script src="assets/js/site.js" defer></script>
 </body>
 </html>

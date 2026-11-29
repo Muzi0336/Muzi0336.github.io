@@ -37,6 +37,7 @@
 .detail-head .k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);margin-bottom:8px}
 .detail-head .detail-counts{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--muted)}
 .detail-head .detail-counts b{color:var(--ink)}
+.detail-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .clear-all{background:none;border:1px solid var(--line-2);padding:8px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;cursor:pointer;color:var(--ink-2)}
 .clear-all:hover{border-color:var(--ink);color:var(--ink)}
 .clear-all:disabled{opacity:.4;cursor:default}
@@ -143,7 +144,11 @@
         <h2 id="detailTitle">错题复习</h2>
         <div class="detail-counts" id="detailCounts"></div>
       </div>
-      <button class="clear-all" type="button" id="clearAll">清空本类错题</button>
+      <div class="detail-actions">
+        <a class="clear-all" href="../settings.html#data">数据与隐私</a>
+        <button class="clear-all" type="button" id="hideAnswersToggle" aria-pressed="false" aria-label="答案已隐藏，显示答案">显示答案</button>
+        <button class="clear-all" type="button" id="clearAll">清空本类错题</button>
+      </div>
     </div>
     <div class="wlist" id="wlist"></div>
   </section>
@@ -160,6 +165,7 @@
         <a href="../problems/contest/index.html">计挑赛</a>
         <a href="../problems/algorithm/index.html">算法题库</a>
         <a href="mistakes.html">错题本</a>
+        <a href="../settings.html#data">数据设置</a>
       </nav>
     </div>
     <div class="sf-bottom"><span>© 2026 朝云暮辞</span><span>REVIEW, NOT COLLECT</span></div>
@@ -175,12 +181,15 @@
   const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key) || 'null') || fallback; } catch(e){ return fallback; } };
   const save = (key, val) => { try { localStorage.setItem(key, JSON.stringify(val)); } catch(e){} };
   const DAY = 86400000;
+  const PREFERENCES_KEY = 'mistakes.preferences.v1';
   const REVIEW_KEY = 'mistakes.review.v1';
   const ARENA_KEY = 'arena.v1';
   const reviewAll = read(REVIEW_KEY, {});
-  const hintAll = read('hint.ladder.v1', {});
+  const hintAll = Object.assign({}, read('hint.ladder.v1', {}), read('hint.ladder.v2', {}));
   const arena = read(ARENA_KEY, { status:{}, book:{}, quiz:{}, lessons:{}, code:{}, wrong:{} });
   arena.wrong = arena.wrong || {};
+  const savedPreferences = read(PREFERENCES_KEY, {});
+  let hideAnswers = typeof savedPreferences.hideAnswers === 'boolean' ? savedPreferences.hideAnswers : true;
 
   const CONTEST_TOTAL = 944;
   const LQ_TOTAL = 757;
@@ -303,9 +312,32 @@
   }
 
   function reviewKey(catId, bankId, id){ return catId + ':' + (bankId || '') + ':' + id; }
+  function asTimestamp(value){
+    if (typeof value === 'boolean' || value == null || value === '') return 0;
+    const n = typeof value === 'number' ? value : Number(value);
+    return Number.isFinite(n) && n > 0 && Number.isFinite(new Date(n).getTime()) ? n : 0;
+  }
+  function formatWrongDate(value){
+    const ts = asTimestamp(value);
+    if (!ts) return '日期未记录';
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone:'Asia/Shanghai', year:'numeric', month:'2-digit', day:'2-digit'
+    }).formatToParts(new Date(ts));
+    const map = {};
+    parts.forEach(part => { map[part.type] = part.value; });
+    return '做错于 ' + map.year + '.' + map.month + '.' + map.day;
+  }
   function reviewOf(key){
     const r = reviewAll[key] || {};
-    return { stage:Number(r.stage || 0), due:Number(r.due || 0), last:Number(r.last || 0), mastered:!!r.mastered };
+    const normalized = {
+      stage:Number(r.stage || 0),
+      due:Number(r.due || 0),
+      last:Number(r.last || 0),
+      mastered:!!r.mastered
+    };
+    const updatedAt = asTimestamp(r.updatedAt);
+    if (updatedAt) normalized.updatedAt = updatedAt;
+    return normalized;
   }
   function statusOf(key){
     const r = reviewOf(key);
@@ -325,12 +357,13 @@
   function stageText(key){
     const r = reviewOf(key);
     if (r.mastered) return '已掌握';
-    if (r.stage <= 0) return '新错题 · 今天';
+    if (r.stage <= 0) return '新错题 · 待复习';
     return '复习 ' + r.stage + '/3 · ' + dueText(key);
   }
   function hintText(key){
     if (!key) return '';
-    const lvl = Number(hintAll[key] || 0);
+    const saved = hintAll[key];
+    const lvl = Number(saved && typeof saved === 'object' ? saved.level : saved) || 0;
     if (!lvl) return '';
     return '用过提示 L' + Math.min(3, lvl);
   }
@@ -347,14 +380,17 @@
         r.stage += 1;
         r.due = Date.now() + days * DAY;
       }
+      r.updatedAt = Date.now();
     } else if (action === 'again') {
       r.mastered = false;
       r.stage = 0;
       r.due = Date.now();
+      r.updatedAt = Date.now();
     } else if (action === 'reset') {
       r.mastered = false;
       r.stage = 0;
       r.due = Date.now();
+      r.updatedAt = Date.now();
     } else if (action === 'seen') {
       r.last = Date.now();
     }
@@ -408,9 +444,10 @@
       catId:'contest', bankId:bank.id, id:q.id, key,
       hintKey:'contest:' + bank.lang + ':' + q.id,
       title:q.kind === 'single' ? ('单选题 ' + q.no) : (q.title || q.id),
-      href:bank.href + '?id=' + encodeURIComponent(q.id),
+      href:bank.href + '?id=' + encodeURIComponent(q.id) + '&review=1',
       meta:[bank.name, q.year + ' 年', '第 ' + q.no + ' 题'],
       snippet:q.snippet || '',
+      wrongAt:rec.at,
       evidence:rec.k && q.answer ? ('上次选 ' + rec.k + ' · 正确答案 ' + q.answer) : '',
       q
     };
@@ -420,9 +457,10 @@
     return {
       catId:'lq', bankId:'', id:p.id, key,
       title:p.title || p.id,
-      href:'../problems/lanqiao/problem.html?id=' + encodeURIComponent(p.id),
+      href:'../problems/lanqiao/problem.html?id=' + encodeURIComponent(p.id) + '&review=1',
       meta:[p.year || '未标注年份', (p.tracks || []).join(' / ') || '蓝桥杯', p.src === 'luogu' ? '洛谷' : 'Dotcpp'],
       snippet:p.excerpt || '',
+      wrongAt:p.at,
       evidence:'手动加入 · 对照题解重做',
       raw:p
     };
@@ -433,9 +471,10 @@
       catId:'a', bankId:'', id:p.id, key,
       hintKey:'algorithm:' + p.id,
       title:p.title || p.id,
-      href:'../problems/algorithm/q.html?id=' + encodeURIComponent(p.id),
+      href:'../problems/algorithm/q.html?id=' + encodeURIComponent(p.id) + '&review=1',
       meta:[p.track || '算法', p.difficulty || ''].filter(Boolean),
       snippet:p.excerpt || '',
+      wrongAt:arena.wrong[p.id],
       evidence:'手动加入 · 先自己推，再看题解',
       raw:p
     };
@@ -501,10 +540,11 @@
     return `<div class="wrow" data-row="${esc(item.key)}">
       <div class="wrow-main">
         <div class="wrow-meta">${item.meta.map(x => `<span>${esc(x)}</span>`).join('<span class="dot"></span>')}
-          <span class="dot"></span><span class="review-stage">${esc(stage)}</span></div>
+          <span class="dot"></span><span class="review-stage">${esc(stage)}</span>
+          <span class="dot"></span><span>${esc(formatWrongDate(item.wrongAt))}</span></div>
         <a class="wrow-title" href="${item.href}" data-review-go="${esc(item.key)}">${esc(item.title)}</a>
         ${item.snippet ? `<p>${esc(item.snippet)}</p>` : ''}
-        ${item.evidence ? `<div class="wrow-evidence">${esc(item.evidence)}</div>` : ''}
+        ${!hideAnswers && item.evidence ? `<div class="wrow-evidence">${esc(item.evidence)}</div>` : ''}
         ${tags ? `<div class="wrow-tags">${tags}</div>` : ''}
       </div>
       <div class="wrow-actions">${actions}</div>
@@ -579,6 +619,19 @@
     clearTimeout(el._t);
     el._t = setTimeout(() => el.classList.remove('show'), 2200);
   }
+
+  function paintAnswerPreference(){
+    const toggle = $('#hideAnswersToggle');
+    toggle.textContent = hideAnswers ? '显示答案' : '隐藏答案';
+    toggle.setAttribute('aria-label', hideAnswers ? '答案已隐藏，显示答案' : '答案已显示，隐藏答案');
+    toggle.setAttribute('aria-pressed', String(!hideAnswers));
+  }
+  $('#hideAnswersToggle').addEventListener('click', () => {
+    hideAnswers = !hideAnswers;
+    save(PREFERENCES_KEY, { hideAnswers });
+    paintAnswerPreference();
+    if (activeCat && loaded[activeCat]) renderDetail(activeCat);
+  });
 
   $('#wlist').addEventListener('click', (e) => {
     const master = e.target.closest('[data-review-master]');
@@ -663,6 +716,7 @@
     refresh(); openCat(activeCat);
   });
 
+  paintAnswerPreference();
   refresh();
   const hash = location.hash.replace('#','');
   if (hash === 'contest' || hash === 'c' || hash === 'cpp' || hash === 'java' || hash === 'python') openCat('contest', false);

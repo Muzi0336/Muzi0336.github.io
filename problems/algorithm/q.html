@@ -60,7 +60,7 @@
 <script src="assets/arena.js"></script>
 <script src="../../assets/js/markdown.js"></script>
 <script src="../../assets/js/quiz-ai.js"></script>
-<script src="../../assets/js/hint-ladder.js?v=3"></script>
+<script src="../../assets/js/hint-ladder.js?v=4"></script>
 <script src="../../assets/js/progressive-analysis.js?v=4"></script>
 <script>
 (function(){
@@ -79,6 +79,9 @@
 (function(){
   const id = A.qp('id') || A.data.problems[0].id;
   const p = A.byId(id) || A.data.problems[0];
+  const REVIEW_MODE = A.qp('review') === '1';
+  const reviewQuery = REVIEW_MODE ? '&review=1' : '';
+  const questionHref = qid => 'q.html?id=' + encodeURIComponent(qid) + reviewQuery;
   const idx = p.idx - 1;
   const prev = A.data.problems[idx - 1];
   const next = A.data.problems[idx + 1];
@@ -184,7 +187,7 @@
     ${quiz.length ? `<div class="quiz" id="quiz">${quiz.map((q,qi)=>`<div class="quiz-item">
       <div class="quiz-q"><b>Q${qi+1}</b><span>${fmt(q.question)}</span></div>
       <div class="quiz-opts">${q.options.map((o,oi)=>`<button class="qopt" type="button" data-q="${qi}" data-o="${oi}"><span class="l">${String.fromCharCode(65+oi)}</span><span>${fmt(o)}</span></button>`).join('')}</div>
-    </div>`).join('')}<p class="quiz-note">选择会记在本机。这里没有标准答案的自动判定——回到上面的推导，自己核对为什么。</p></div>` : '<p class="prose small">这道题没有附自测。</p>'}
+    </div>`).join('')}<p class="quiz-note">${REVIEW_MODE ? '复习模式：本次自测选择只保留到离开页面，历史自测记录保持不变。' : '选择会记在本机。这里没有标准答案的自动判定——回到上面的推导，自己核对为什么。'}</p></div>` : '<p class="prose small">这道题没有附自测。</p>'}
   </div>`);
 
   if (p.animation && p.animation.type !== 'none'){
@@ -195,8 +198,8 @@
   }
 
   sections.push(`<div class="qnav">
-    ${prev ? `<a href="q.html?id=${prev.id}"><span class="k">← 上一题 · ${String(prev.idx).padStart(3,'0')}</span><span class="t">${A.esc(prev.title)}</span></a>` : '<a class="disabled"><span class="k">← 上一题</span><span class="t">已经是第一题</span></a>'}
-    ${next ? `<a class="next" href="q.html?id=${next.id}"><span class="k">下一题 · ${String(next.idx).padStart(3,'0')} →</span><span class="t">${A.esc(next.title)}</span></a>` : '<a class="next disabled"><span class="k">下一题 →</span><span class="t">已经是最后一题</span></a>'}
+    ${prev ? `<a href="${questionHref(prev.id)}"><span class="k">← 上一题 · ${String(prev.idx).padStart(3,'0')}</span><span class="t">${A.esc(prev.title)}</span></a>` : '<a class="disabled"><span class="k">← 上一题</span><span class="t">已经是第一题</span></a>'}
+    ${next ? `<a class="next" href="${questionHref(next.id)}"><span class="k">下一题 · ${String(next.idx).padStart(3,'0')} →</span><span class="t">${A.esc(next.title)}</span></a>` : '<a class="next disabled"><span class="k">下一题 →</span><span class="t">已经是最后一题</span></a>'}
   </div>
   <div class="qfoot"><a href="bank.html">← 返回题库</a><span class="qid">ARENA-${p.id} · ${A.esc(p.track)}</span></div>`);
 
@@ -218,9 +221,10 @@
     window.__deriveLadder = HintLadder.mount(document.getElementById('deriveLadder'), {
       key: 'algorithm:' + p.id,
       steps: deriveSteps,
-      note: '未作答时逐步引导；作答自测后全部解锁'
+      note: REVIEW_MODE ? '复习模式：提示只保留在当前页面' : '未作答时逐步引导；作答自测后全部解锁',
+      ephemeral: REVIEW_MODE
     });
-    if (window.__deriveLadder && Object.keys(A.state.quiz[p.id] || {}).length) {
+    if (window.__deriveLadder && !REVIEW_MODE && Object.keys(A.state.quiz[p.id] || {}).length) {
       window.__deriveLadder.unlock({ expand: false });
     }
   }
@@ -245,8 +249,8 @@
       </div>
       <button class="bookmark" id="sideBook" type="button"><span>收藏这道题</span><span>☆</span></button>
       <button class="bookmark" id="sideWrong" type="button"><span>加入错题本</span><span>＋</span></button>
-      <button class="bookmark record-clear" id="sideClear" type="button"><span>清除本题做题记录</span><span>×</span></button>
-      <p class="side-note">进度、草稿和错题标记只存在这台设备的浏览器里，不会上传。</p>
+      <button class="bookmark record-clear" id="sideClear" type="button"><span>${REVIEW_MODE ? '重新自测' : '清除本题做题记录'}</span><span>${REVIEW_MODE ? '↻' : '×'}</span></button>
+      <p class="side-note">${REVIEW_MODE ? '复习模式：本次自测、草稿与提示只在本页暂存，已有记录保持不变。' : '进度、草稿和错题标记只存在这台设备的浏览器里，不会上传。'}</p>
     </div>
     <div class="card" id="infoCard">
       <div class="card-head"><span class="k">INFO <span>/ 题目</span></span></div>
@@ -262,7 +266,7 @@
     </div>
     <div class="card">
       <div class="card-head"><span class="k">SAME TRACK <span>/ ${A.esc(p.track)}</span></span><a class="act" href="bank.html?track=${encodeURIComponent(p.track)}">全部 →</a></div>
-      <div class="side-practice">${sameList.map(x=>`<a href="q.html?id=${x.id}"><span style="color:var(--muted);font-family:var(--mono);font-size:11.5px">${x.id}</span><span>${A.esc(x.title)}</span></a>`).join('')}</div>
+      <div class="side-practice">${sameList.map(x=>`<a href="${questionHref(x.id)}"><span style="color:var(--muted);font-family:var(--mono);font-size:11.5px">${x.id}</span><span>${A.esc(x.title)}</span></a>`).join('')}</div>
     </div>`;
 
   function syncStatus(){
@@ -281,6 +285,15 @@
   }
   document.getElementById('sideWrong').addEventListener('click', () => { A.toggleWrong(p.id); syncWrong(); });
   document.getElementById('sideClear').addEventListener('click', () => {
+    if (REVIEW_MODE) {
+      qState = {};
+      document.querySelectorAll('.qopt').forEach(x => x.classList.remove('picked'));
+      if (window.__deriveLadder) window.__deriveLadder.reset();
+      open = false;
+      card.classList.remove('open');
+      fold.textContent = '展开代码';
+      return;
+    }
     if (!confirm('清除这道题的进度、自测选择、草稿和错题标记？')) return;
     A.clearRecords(p.id);
     location.reload();
@@ -323,17 +336,22 @@
   const edStat = document.getElementById('edStat');
   const edCount = document.getElementById('edCount');
   let acItems = [], acSel = 0, saveTimer = 0;
+  const reviewDrafts = Object.create(null);
+  let draftLang = edLang.value;
 
   function loadDraft(){
-    const text = A.getCode(p.id, edLang.value);
+    draftLang = edLang.value;
+    const text = REVIEW_MODE ? (reviewDrafts[draftLang] || '') : A.getCode(p.id, draftLang);
     ed.value = text;
-    edStat.textContent = text ? '已载入草稿' : '空白 · 自动保存';
+    edStat.textContent = REVIEW_MODE ? '复习草稿 · 仅本页暂存' : (text ? '已载入草稿' : '空白 · 自动保存');
     updateCount();
   }
   function updateCount(){ edCount.textContent = ed.value.length + ' 字符 / ' + (ed.value ? ed.value.split('\n').length : 0) + ' 行'; }
   function saveDraft(){
-    A.setCode(p.id, edLang.value, ed.value);
-    edStat.textContent = '已保存 · ' + new Date().toLocaleTimeString('zh-CN', {hour:'2-digit',minute:'2-digit'});
+    clearTimeout(saveTimer);
+    if (REVIEW_MODE) reviewDrafts[draftLang] = ed.value;
+    else A.setCode(p.id, draftLang, ed.value);
+    edStat.textContent = REVIEW_MODE ? '复习草稿 · 仅本页暂存' : '已保存 · ' + new Date().toLocaleTimeString('zh-CN', {hour:'2-digit',minute:'2-digit'});
   }
   ed.addEventListener('input', () => {
     updateCount();
@@ -384,24 +402,35 @@
     }
   });
   ed.addEventListener('blur', () => setTimeout(closeAc, 120));
-  edLang.addEventListener('change', () => { saveDraft(); loadDraft(); });
+  edLang.addEventListener('change', () => { saveDraft(); closeAc(); loadDraft(); });
   document.getElementById('edClear').addEventListener('click', () => {
     if (!confirm('清空当前语言的草稿？')) return;
-    ed.value = ''; A.setCode(p.id, edLang.value, ''); updateCount(); edStat.textContent = '已清空';
+    ed.value = ''; saveDraft(); updateCount(); edStat.textContent = REVIEW_MODE ? '复习草稿已清空 · 仅本页暂存' : '已清空';
   });
   loadDraft();
 
   // 自测选择
-  const qState = A.state.quiz[p.id] || {};
+  let qState = REVIEW_MODE ? {} : (A.state.quiz[p.id] || {});
   document.querySelectorAll('.qopt').forEach(btn => {
     const qi = +btn.dataset.q, oi = +btn.dataset.o;
     if (qState[qi] === oi) btn.classList.add('picked');
     btn.addEventListener('click', () => {
-      A.state.quiz[p.id] = A.state.quiz[p.id] || {};
-      A.state.quiz[p.id][qi] = oi; A.save();
+      if (REVIEW_MODE) {
+        qState[qi] = oi;
+      } else {
+        A.state.quiz[p.id] = A.state.quiz[p.id] || {};
+        A.state.quiz[p.id][qi] = oi; A.save();
+      }
       document.querySelectorAll(`.qopt[data-q="${qi}"]`).forEach(x => x.classList.toggle('picked', x === btn));
       if (window.__deriveLadder) window.__deriveLadder.unlock({ expand: false });
     });
+  });
+
+  document.addEventListener('keydown', e => {
+    const tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+    if (e.key === 'ArrowLeft' && prev) location.href = questionHref(prev.id);
+    if (e.key === 'ArrowRight' && next) location.href = questionHref(next.id);
   });
 
   // AI 助教

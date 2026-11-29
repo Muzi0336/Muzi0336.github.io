@@ -17,12 +17,13 @@
   function mount(root, opts) {
     if (!root) return null;
     opts = opts || {};
+    var ephemeral = !!opts.ephemeral;
     var key = opts.key || (location.pathname + location.search);
     var steps = opts.steps || [];
     if (!steps.length) return null;
-    var all = read();
-    var saved = all[key];
-    if (!saved) {
+    var all = ephemeral ? {} : read();
+    var saved = ephemeral ? null : all[key];
+    if (!saved && !ephemeral) {
       var legacy = readLegacy()[key];
       saved = typeof legacy === 'number' ? { level: legacy, unlocked: false, open: [] } : null;
     }
@@ -60,6 +61,7 @@
     var baseNote = opts.note || '先自己试，再逐层展开';
 
     function save() {
+      if (ephemeral) return;
       all[key] = {
         level: level,
         unlocked: unlocked,
@@ -149,12 +151,15 @@
       toggle: toggle,
       level: function () { return level; },
       isUnlocked: function () { return unlocked; },
+      isEphemeral: function () { return ephemeral; },
       reset: function () {
         level = 0;
         unlocked = false;
         openSet = {};
-        delete all[key];
-        write(all);
+        if (!ephemeral) {
+          delete all[key];
+          write(all);
+        }
         paint();
       }
     };

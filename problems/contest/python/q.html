@@ -111,7 +111,7 @@
     <script src="data.js"></script>
     <script src="../../../assets/js/markdown.js"></script>
     <script src="../../../assets/js/quiz-ai.js"></script>
-    <script src="../../../assets/js/hint-ladder.js?v=3"></script>
+    <script src="../../../assets/js/hint-ladder.js?v=4"></script>
     <script src="../../../assets/js/progressive-analysis.js?v=4"></script>
     <script>
         (function () {
@@ -121,8 +121,10 @@
             const CODE_PREFIX = 'contest.code.python.';
             const SIDE_NOTE_DESKTOP = '编程题答案已折叠，展开后可直接复制；代码练习区支持关键字自动补全，内容仅保存在本机。';
             const SIDE_NOTE_MOBILE = '编程题答案已折叠，展开后可复制；手机端不显示代码练习区，可在电脑上继续手敲。';
+            const SIDE_NOTE_REVIEW = '复习模式：本次作答、草稿与提示只保留在当前页面，历史作答、草稿、错题和提示记录不会被改动。';
             const QSMALL_DESKTOP = '编程题答案默认折叠，建议先在右侧/下方代码区手敲一遍，再展开参考代码对照。<br>代码会自动保存在本机浏览器，换设备不同步。';
             const QSMALL_MOBILE = '编程题答案默认折叠，建议先自己想一遍，再展开参考代码对照；手机端不显示代码练习区。';
+            const REVIEW_TIP = '复习模式：本次选择只保留到离开页面，历史作答与提示记录保持不变。';
             const $ = s => document.querySelector(s);
             const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -131,12 +133,17 @@
                 try { return JSON.parse(localStorage.getItem(ANS_KEY) || '{}'); } catch (e) { return {}; }
             }
             function saveAns(id, rec) {
+                if (REVIEW_MODE) return;
                 const all = loadAns(); all[id] = rec;
                 try { localStorage.setItem(ANS_KEY, JSON.stringify(all)); } catch (e) { }
             }
 
             const params = new URLSearchParams(location.search);
             const qid = params.get('id') || '';
+            const REVIEW_MODE = params.get('review') === '1';
+            const reviewQuery = REVIEW_MODE ? '&review=1' : '';
+            const questionHref = id => 'q.html?id=' + encodeURIComponent(id) + reviewQuery;
+            let reviewAnswer = null;
             const q = D.questions.find(x => x.id === qid);
 
             if (!q) {
@@ -190,9 +197,9 @@
                     ? ProgressiveAnalysis.contest(q, esc)
                     : [{ title: '完整解析', html: '<p>' + esc(q.expl || '这道题暂无解析。') + '</p>' }];
             }
-            const ladder = window.HintLadder ? HintLadder.mount($('#hintLadder'), { key: 'contest:' + LANG + ':' + q.id, steps: contestLadder(q), note: q.kind === 'single' ? '作答后直接查看解析' : '未作答时逐步引导；展开后逐步推导' }) : null;
+            const ladder = window.HintLadder ? HintLadder.mount($('#hintLadder'), { key: 'contest:' + LANG + ':' + q.id, steps: contestLadder(q), note: q.kind === 'single' ? '作答后直接查看解析' : '未作答时逐步引导；展开后逐步推导', ephemeral: REVIEW_MODE }) : null;
             window.__contestLadder = ladder;
-            if (ladder && q.kind === 'single' && loadAns()[q.id]) ladder.unlock({ expand: false });
+            if (ladder && !REVIEW_MODE && q.kind === 'single' && loadAns()[q.id]) ladder.unlock({ expand: false });
 
             // ---------- 来源 ----------
             const src = q.source || {};
@@ -209,10 +216,10 @@
             const navTitle = x => x.kind === 'single' ? `单选题 ${x.no}` : x.title;
             $('#qnav').innerHTML = `
                 ${prev
-                    ? `<a class="prev" href="q.html?id=${encodeURIComponent(prev.id)}"><span class="k">← PREVIOUS · 第 ${idx} / ${seq.length} 题</span><span class="t">${esc(navTitle(prev))}</span></a>`
+                    ? `<a class="prev" href="${questionHref(prev.id)}"><span class="k">← PREVIOUS · 第 ${idx} / ${seq.length} 题</span><span class="t">${esc(navTitle(prev))}</span></a>`
                     : `<a class="prev disabled"><span class="k">← PREVIOUS</span><span class="t">已经是本年的第一题</span></a>`}
                 ${next
-                    ? `<a class="next" href="q.html?id=${encodeURIComponent(next.id)}"><span class="k">第 ${idx + 2} / ${seq.length} 题 · NEXT →</span><span class="t">${esc(navTitle(next))}</span></a>`
+                    ? `<a class="next" href="${questionHref(next.id)}"><span class="k">第 ${idx + 2} / ${seq.length} 题 · NEXT →</span><span class="t">${esc(navTitle(next))}</span></a>`
                     : `<a class="next disabled"><span class="k">NEXT →</span><span class="t">已经是本年的最后一题</span></a>`}`;
 
             // ---------- 编程题区 ----------
@@ -317,15 +324,18 @@
                 const key = CODE_PREFIX + q.id;
                 let candidates = [], sel = 0, saveTimer = null;
 
-                ed.value = localStorage.getItem(key) || '';
+                ed.value = REVIEW_MODE ? '' : (localStorage.getItem(key) || '');
+                if (REVIEW_MODE) stateEl.textContent = '复习草稿 · 仅本页暂存';
                 updateCount();
 
                 function updateCount() {
                     countEl.textContent = ed.value.length + ' 字符';
                 }
                 function save() {
-                    try { localStorage.setItem(key, ed.value); } catch (e) { }
-                    stateEl.textContent = '已保存 · ' + new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+                    if (!REVIEW_MODE) {
+                        try { localStorage.setItem(key, ed.value); } catch (e) { }
+                    }
+                    stateEl.textContent = REVIEW_MODE ? '复习草稿 · 仅本页暂存' : '已保存 · ' + new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
                 }
                 function softSave() {
                     stateEl.textContent = '输入中…';
@@ -509,10 +519,18 @@
 
             // ---------- 单选作答 ----------
             function renderSideSingle() {
-                let rec = loadAns()[q.id];
+                let rec = REVIEW_MODE ? reviewAnswer : loadAns()[q.id];
                 let revealed = !!rec;
 
                 function retake() {
+                    if (REVIEW_MODE) {
+                        rec = null;
+                        reviewAnswer = null;
+                        revealed = false;
+                        if (window.__contestLadder) window.__contestLadder.reset();
+                        draw();
+                        return;
+                    }
                     const all = loadAns();
                     delete all[q.id];
                     try { localStorage.setItem(ANS_KEY, JSON.stringify(all)); } catch (err) { }
@@ -547,17 +565,18 @@
                             <span class="k">Options <span>/ 选项</span></span>
                             <button class="act" id="revealBtn">${revealed ? '隐藏答案' : '显示答案'}</button>
                         </div>
-                        <p class="tip">点选你的答案，选错会同时标出正确项。</p>
+                        <p class="tip">${REVIEW_MODE ? REVIEW_TIP : '点选你的答案，选错会同时标出正确项。'}</p>
                         <div class="opts">${optsHTML}</div>
                         ${res}`;
 
                     $('#sideCard').querySelectorAll('.opt').forEach(btn => {
                         btn.addEventListener('click', () => {
-                            if (loadAns()[q.id]) return;
+                            if (rec) return;
                             const k = btn.dataset.k;
                             const record = { k: k, ok: k === q.answer, at: Date.now() };
                             saveAns(q.id, record);
                             rec = record;
+                            if (REVIEW_MODE) reviewAnswer = record;
                             revealed = true;
                             if (window.__contestLadder) window.__contestLadder.unlock({ expand: false });
                             draw();
@@ -577,7 +596,7 @@
 
             function renderSideProgram() {
                 const hasCode = !!(q.codeBlocks && q.codeBlocks.length);
-                const draft = localStorage.getItem(CODE_PREFIX + q.id);
+                const draft = REVIEW_MODE ? $('#ed').value : localStorage.getItem(CODE_PREFIX + q.id);
                 $('#sideCard').innerHTML = `
                     <div class="card-head">
                         <span class="k">Paper <span>/ 试卷信息</span></span>
@@ -596,9 +615,10 @@
                         <div class="row"><span>解析</span><b>已补充</b></div>
                     </div>
                     <div class="qsmall" id="sideSmall">${QSMALL_DESKTOP}</div>
-                    <button id="clearProg" type="button" style="margin-top:12px;width:100%;border:1px solid var(--line-2);background:var(--paper-2);padding:7px 10px;font-size:11px;color:#9c3d28">清除本题记录</button>`;
+                    <button id="clearProg" type="button" ${REVIEW_MODE ? 'disabled' : ''} style="margin-top:12px;width:100%;border:1px solid var(--line-2);background:var(--paper-2);padding:7px 10px;font-size:11px;color:#9c3d28">${REVIEW_MODE ? '复习模式不改历史记录' : '清除本题记录'}</button>`;
                 const clearProg = $('#clearProg');
                 if (clearProg) clearProg.addEventListener('click', () => {
+                    if (REVIEW_MODE) return;
                     if (!confirm('清除这道题的草稿和作答记录？')) return;
                     try { localStorage.removeItem(CODE_PREFIX + q.id); } catch (err) { }
                     const all = loadAns(); delete all[q.id];
@@ -612,7 +632,7 @@
             } else {
                 renderProgram();
                 renderSideProgram();
-                $('#sideNote').textContent = SIDE_NOTE_DESKTOP;
+                $('#sideNote').textContent = REVIEW_MODE ? SIDE_NOTE_REVIEW : SIDE_NOTE_DESKTOP;
             }
 
             // ---------- 移动/窄屏：答题卡上移到题干下方 ----------
@@ -625,7 +645,7 @@
             function syncProgramNotes() {
                 if (q.kind !== 'program') return;
                 const phone = mqPhone.matches;
-                $('#sideNote').textContent = phone ? SIDE_NOTE_MOBILE : SIDE_NOTE_DESKTOP;
+                $('#sideNote').textContent = REVIEW_MODE ? SIDE_NOTE_REVIEW : (phone ? SIDE_NOTE_MOBILE : SIDE_NOTE_DESKTOP);
                 const sm = $('#sideSmall');
                 if (sm) sm.innerHTML = phone ? QSMALL_MOBILE : QSMALL_DESKTOP;
             }
@@ -659,7 +679,7 @@
                         return ed ? ed.value : '';
                     },
                     getAnswerInfo: () => {
-                        const rec = loadAns()[q.id];
+                        const rec = REVIEW_MODE ? reviewAnswer : loadAns()[q.id];
                         const visible = !!document.querySelector('#sideCard .opt.reveal-right');
                         return {
                             selected: rec ? rec.k : null,
@@ -677,8 +697,8 @@
             document.addEventListener('keydown', e => {
                 const tag = (e.target.tagName || '').toLowerCase();
                 if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
-                if (e.key === 'ArrowLeft' && prev) location.href = 'q.html?id=' + encodeURIComponent(prev.id);
-                if (e.key === 'ArrowRight' && next) location.href = 'q.html?id=' + encodeURIComponent(next.id);
+                if (e.key === 'ArrowLeft' && prev) location.href = questionHref(prev.id);
+                if (e.key === 'ArrowRight' && next) location.href = questionHref(next.id);
                 if (q.kind === 'single' && /^[a-dA-D]$/.test(e.key) && !e.ctrlKey && !e.metaKey) {
                     const btn = document.querySelector(`.opt[data-k="${e.key.toUpperCase()}"]`);
                     if (btn && !btn.disabled) btn.click();

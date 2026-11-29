@@ -656,41 +656,6 @@
     text-underline-offset: .2em;
 }
 
-.algorithm-entry-panel {
-    margin-top: 30px;
-    padding-top: 16px;
-    border-top: 2px solid var(--portal-ink);
-}
-
-.algorithm-entry-heading {
-    display: flex;
-    justify-content: space-between;
-    gap: 14px 28px;
-    align-items: end;
-    margin-bottom: 12px;
-}
-
-.algorithm-entry-heading h3 {
-    margin: 0 0 3px;
-    font-size: 21px;
-    font-weight: 700;
-    line-height: 1.25;
-}
-
-.algorithm-entry-heading p {
-    margin: 0;
-    color: var(--portal-muted);
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-.algorithm-entry-heading > span {
-    color: var(--portal-muted);
-    font-size: 11px;
-    line-height: 1.5;
-    white-space: nowrap;
-}
-
 .algorithm-entry-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1236,6 +1201,10 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     border-top: 2px solid var(--portal-ink);
+}
+
+.study-group {
+    scroll-margin-top: 88px;
 }
 
 .study-links a {
@@ -2334,7 +2303,7 @@
 
     .route-aside {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: 1fr;
         gap: 28px;
     }
 
@@ -2619,20 +2588,6 @@
 
     .route-aside-block {
         border-bottom: 1px solid var(--portal-line-strong);
-    }
-
-    .algorithm-entry-panel {
-        margin-top: 22px;
-    }
-
-    .algorithm-entry-heading {
-        display: block;
-    }
-
-    .algorithm-entry-heading > span {
-        display: block;
-        margin-top: 4px;
-        white-space: normal;
     }
 
     .algorithm-entry {

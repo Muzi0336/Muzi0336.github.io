@@ -1,5 +1,5 @@
 /* 站点静态资源缓存：页面与日程数据网络优先，普通静态资源缓存后后台更新。 */
-const CACHE = 'zyyc-static-v12';
+const CACHE = 'zyyc-static-v13';
 const NETWORK_TIMEOUT = 2500;
 const PRECACHE = [
   './',
@@ -18,12 +18,14 @@ const PRECACHE = [
   'assets/fonts/lxgw/lxgwwenkai-portal-keys.woff2',
   'assets/js/site.js',
   'assets/js/profile-settings.js',
+  'assets/js/local-records.js',
   'assets/js/portal.js',
   'articles/assets/study-directory.css',
   'articles/assets/study-directory.js',
   'problems/contest/assets/directory.css',
   'problems/contest/assets/directory.js',
   'assets/js/quiz-ai.js',
+  'assets/js/hint-ladder.js?v=4',
   'assets/js/contest-schedule.js',
   'assets/data/contest-catalog.js'
 ];

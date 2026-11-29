@@ -293,6 +293,8 @@
         if (!mount) return;
         var lang = opt.lang || 'cpp';
         var key = 'lq.code.' + opt.key;
+        var ephemeral = opt.ephemeral === true;
+        var drafts = Object.create(null);
 
         function draw() {
             mount.innerHTML = [
@@ -326,13 +328,18 @@
             var candidates = [], sel = 0, timer = null;
 
             var storeKey = key + '.' + lang;
-            ed.value = localStorage.getItem(storeKey) || '';
+            ed.value = ephemeral ? (drafts[storeKey] || '') : (localStorage.getItem(storeKey) || '');
+            if (ephemeral) stateEl.textContent = '复习草稿 · 仅本页暂存';
             count();
 
             function count() { countEl.textContent = ed.value.length + ' 字符'; }
             function save() {
-                try { localStorage.setItem(storeKey, ed.value); } catch (e) { }
-                stateEl.textContent = '已保存 · ' + new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+                clearTimeout(timer);
+                if (ephemeral) drafts[storeKey] = ed.value;
+                else {
+                    try { localStorage.setItem(storeKey, ed.value); } catch (e) { }
+                }
+                stateEl.textContent = ephemeral ? '复习草稿 · 仅本页暂存' : '已保存 · ' + new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
             }
             function soft() {
                 stateEl.textContent = '输入中…';

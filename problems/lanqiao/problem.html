@@ -100,7 +100,7 @@
 
     <script src="data/catalog.js"></script>
     <script src="../../assets/js/markdown.js"></script>
-    <script src="assets/exam.js"></script>
+    <script src="assets/exam.js?v=2"></script>
     <script src="../../assets/js/quiz-ai.js"></script>
     <script>
         (function () {
@@ -108,6 +108,8 @@
             var CAT = LQ.catalog();
             var id = LQ.qs('id');
             var paperId = LQ.qs('p');
+            var reviewMode = LQ.qs('review') === '1';
+            var reviewQuery = reviewMode ? '&review=1' : '';
 
             var IO_HEADS = ['输入格式', '输出格式', '输入', '输出'];
 
@@ -365,10 +367,12 @@
                     var wrong = LQ.STORE.get('lq.wrong', {}) || {};
                     var on = !!wrong[q.id];
                     wrongBtn.classList.toggle('on', on);
-                    wrongBtn.textContent = on ? '已加入错题本 · 点击移出' : '加入错题本';
+                    wrongBtn.textContent = reviewMode ? '复习模式不改错题标记' : (on ? '已加入错题本 · 点击移出' : '加入错题本');
+                    wrongBtn.disabled = reviewMode;
                     wrongBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
                 }
                 wrongBtn.addEventListener('click', function () {
+                    if (reviewMode) return;
                     var wrong = LQ.STORE.get('lq.wrong', {}) || {};
                     if (wrong[q.id]) {
                         delete wrong[q.id];
@@ -381,6 +385,7 @@
                             src: q.src,
                             diff: q.diff,
                             pct: q.pct,
+                            at: Date.now(),
                             excerpt: q.sections && q.sections[0] ? String(q.sections[0].md || '').replace(/!\[[^\]]*\]\([^)]*\)/g, ' ').replace(/:::[^\s]*/g, ' ').replace(/[#*_>`\n\r]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120) : ''
                         };
                     }
@@ -401,7 +406,8 @@
                 LQ.mountEditor({
                     mount: $('#editorMount'),
                     key: q.id,
-                    lang: LQ.guessLang(q.tracks)
+                    lang: LQ.guessLang(q.tracks),
+                    ephemeral: reviewMode
                 });
 
                 // AI 助教
@@ -458,7 +464,7 @@
                 });
                 var at = list.map(function (p) { return p.id; }).indexOf(q.id);
                 var prev = list[at - 1], next = list[at + 1];
-                var qs = paper ? '&p=' + encodeURIComponent(paper.id) : '';
+                var qs = (paper ? '&p=' + encodeURIComponent(paper.id) : '') + reviewQuery;
                 $('#navPair').innerHTML =
                     (prev ? '<a href="problem.html?id=' + encodeURIComponent(prev.id) + qs + '"><span class="k">← 上一题 · ' + (at + 1) + ' / ' + list.length + '</span><span class="t">' + LQ.esc(prev.title) + '</span></a>'
                         : '<a class="ph"><span class="k">← 上一题</span><span class="t">已是本组第一题</span></a>') +
