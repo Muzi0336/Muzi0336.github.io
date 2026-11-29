@@ -1229,40 +1229,47 @@ async function fetchBinary(url, options) {
   assert(allowedHosts.length, 'Allowed hosts are required for source fetching.');
   const maxBytes = opts.maxBytes || MAX_SOURCE_BYTES;
   const timeoutMs = opts.timeoutMs || REQUEST_TIMEOUT_MS;
+  const maxAttempts = Math.max(1, Number(opts.fetchAttempts) || 2);
+  const retryDelayMs = Math.max(0, Number(opts.retryDelayMs) || 250);
   let currentUrl = approvedUrl(url, allowedHosts);
   for (let redirects = 0; redirects <= MAX_REDIRECTS; redirects += 1) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
-    try {
-      const response = await fetchImpl(currentUrl, {
-        redirect: 'manual',
-        signal: controller.signal,
-        headers: {
-          'User-Agent': 'zyyc-notice-collector/1.0 (+https://git.zyyc.cc/)',
-          Accept: opts.accept || 'application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*,*/*'
+    for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const response = await fetchImpl(currentUrl, {
+          redirect: 'manual',
+          signal: controller.signal,
+          headers: {
+            'User-Agent': 'zyyc-notice-collector/1.0 (+https://git.zyyc.cc/)',
+            Accept: opts.accept || 'application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*,*/*'
+          }
+        });
+        assert(response, 'Empty response for ' + currentUrl);
+        const status = Number(response.status || 0);
+        if (status >= 300 && status < 400) {
+          const location = headerValue(response, 'location');
+          assert(location, 'Redirect has no location: ' + currentUrl);
+          currentUrl = approvedUrl(new URL(location, currentUrl).href, allowedHosts);
+          break;
         }
-      });
-      assert(response, 'Empty response for ' + currentUrl);
-      const status = Number(response.status || 0);
-      if (status >= 300 && status < 400) {
-        const location = headerValue(response, 'location');
-        assert(location, 'Redirect has no location: ' + currentUrl);
-        currentUrl = approvedUrl(new URL(location, currentUrl).href, allowedHosts);
-        continue;
+        assert(response.ok !== false && status >= 200 && status < 300,
+          'Request failed for ' + currentUrl + ': HTTP ' + status);
+        const finalUrl = response.url ? approvedUrl(response.url, allowedHosts) : currentUrl;
+        const data = await responseBuffer(response, finalUrl, maxBytes);
+        return {
+          url: finalUrl,
+          status,
+          data,
+          contentType: headerValue(response, 'content-type').split(';')[0].trim().toLowerCase(),
+          headers: response.headers
+        };
+      } catch (error) {
+        if (attempt >= maxAttempts) throw error;
+        await new Promise((resolve) => setTimeout(resolve, retryDelayMs * attempt));
+      } finally {
+        clearTimeout(timer);
       }
-      assert(response.ok !== false && status >= 200 && status < 300,
-        'Request failed for ' + currentUrl + ': HTTP ' + status);
-      const finalUrl = response.url ? approvedUrl(response.url, allowedHosts) : currentUrl;
-      const data = await responseBuffer(response, finalUrl, maxBytes);
-      return {
-        url: finalUrl,
-        status,
-        data,
-        contentType: headerValue(response, 'content-type').split(';')[0].trim().toLowerCase(),
-        headers: response.headers
-      };
-    } finally {
-      clearTimeout(timer);
     }
   }
   throw new Error('Too many redirects for ' + url);
@@ -1561,35 +1568,42 @@ async function fetchText(url, options) {
   assert(allowedHosts.length, 'Allowed hosts are required for source fetching.');
   const maxBytes = opts.maxBytes || MAX_SOURCE_BYTES;
   const timeoutMs = opts.timeoutMs || REQUEST_TIMEOUT_MS;
+  const maxAttempts = Math.max(1, Number(opts.fetchAttempts) || 2);
+  const retryDelayMs = Math.max(0, Number(opts.retryDelayMs) || 250);
   let currentUrl = approvedUrl(url, allowedHosts);
 
   for (let redirects = 0; redirects <= MAX_REDIRECTS; redirects += 1) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
-    try {
-      const response = await fetchImpl(currentUrl, {
-        redirect: 'manual',
-        signal: controller.signal,
-        headers: {
-          'User-Agent': 'zyyc-notice-collector/1.0 (+https://git.zyyc.cc/)',
-          Accept: opts.accept || 'text/html,application/xhtml+xml'
+    for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const response = await fetchImpl(currentUrl, {
+          redirect: 'manual',
+          signal: controller.signal,
+          headers: {
+            'User-Agent': 'zyyc-notice-collector/1.0 (+https://git.zyyc.cc/)',
+            Accept: opts.accept || 'text/html,application/xhtml+xml'
+          }
+        });
+        assert(response, 'Empty response for ' + currentUrl);
+        const status = Number(response.status || 0);
+        if (status >= 300 && status < 400) {
+          const location = headerValue(response, 'location');
+          assert(location, 'Redirect has no location: ' + currentUrl);
+          currentUrl = approvedUrl(new URL(location, currentUrl).href, allowedHosts);
+          break;
         }
-      });
-      assert(response, 'Empty response for ' + currentUrl);
-      const status = Number(response.status || 0);
-      if (status >= 300 && status < 400) {
-        const location = headerValue(response, 'location');
-        assert(location, 'Redirect has no location: ' + currentUrl);
-        currentUrl = approvedUrl(new URL(location, currentUrl).href, allowedHosts);
-        continue;
+        assert(response.ok !== false && status >= 200 && status < 300,
+          'Request failed for ' + currentUrl + ': HTTP ' + status);
+        const finalUrl = response.url ? approvedUrl(response.url, allowedHosts) : currentUrl;
+        const text = await responseText(response, finalUrl, maxBytes);
+        return { url: finalUrl, status, text, headers: response.headers };
+      } catch (error) {
+        if (attempt >= maxAttempts) throw error;
+        await new Promise((resolve) => setTimeout(resolve, retryDelayMs * attempt));
+      } finally {
+        clearTimeout(timer);
       }
-      assert(response.ok !== false && status >= 200 && status < 300,
-        'Request failed for ' + currentUrl + ': HTTP ' + status);
-      const finalUrl = response.url ? approvedUrl(response.url, allowedHosts) : currentUrl;
-      const text = await responseText(response, finalUrl, maxBytes);
-      return { url: finalUrl, status, text, headers: response.headers };
-    } finally {
-      clearTimeout(timer);
     }
   }
   throw new Error('Too many redirects for ' + url);

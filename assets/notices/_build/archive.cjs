@@ -632,7 +632,7 @@ function mergeNoticeArchive(existing, incoming) {
   return validateNoticeRecord({
     schemaVersion: SCHEMA_VERSION,
     id: existing.id,
-    sourceId: existing.sourceId,
+    sourceId: incoming.sourceId,
     source: clone(incoming.source),
     currentRevision: incoming.currentRevision,
     revisions: Array.from(revisions.values())

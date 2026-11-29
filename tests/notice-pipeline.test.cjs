@@ -1565,6 +1565,129 @@ test('field-level evidence reaches phases and failed extraction preserves confir
   }
 });
 
+test('existing CNSoftBei, CMIT and MCM confirmed nodes survive stale or metadata-only collection',
+  { skip: ![
+    'cnsoftbei-2026-official.md',
+    'cmit-2026-official.md',
+    'mcm-2026-official.md'
+  ].every((name) => fs.existsSync(path.join(root, 'assets', 'notices', 'archive', name))) },
+  () => {
+    const cache = tempCache('real-record-persist-');
+    try {
+      const sourceArchive = path.join(root, 'assets', 'notices', 'archive');
+      const targetArchive = path.join(cache, 'assets', 'notices', 'archive');
+      fs.mkdirSync(targetArchive, { recursive: true });
+      for (const name of [
+        'cnsoftbei-2026-official.md',
+        'cmit-2026-official.md',
+        'mcm-2026-official.md'
+      ]) {
+        fs.copyFileSync(path.join(sourceArchive, name), path.join(targetArchive, name));
+      }
+      const before = new Map(archive.loadNoticeRecords({ root: cache }).map((record) => [
+        record.id,
+        record.revisions[record.currentRevision - 1]
+      ]));
+      const capture = {
+        sources: [
+          { id: 'cnsoftbei-2026', status: 'ok' },
+          { id: 'cmit-2026', status: 'ok' },
+          { id: 'mcm-2026', status: 'ok' }
+        ],
+        failures: [],
+        items: [{
+          sourceId: 'cnsoftbei-2026',
+          officialId: 'official',
+          canonicalUrl: 'https://www.cnsoftbei.com/content-1-1250-1.html',
+          title: '第十五届“中国软件杯”大学生软件设计大赛',
+          publishedAt: '2026-03-24',
+          bodyText: '旧通知：报名截止2026年6月30日。',
+          facts: {
+            registrationEnd: '2026-06-30',
+            submissionEnd: '2026-06-30'
+          },
+          fieldEvidence: {},
+          matches: [{
+            contestId: 'cnsoftbei-2026',
+            trackId: 'cnsoftbei-2026-main'
+          }],
+          attachments: [],
+          relations: [],
+          review: { required: false, reasons: [] }
+        }, {
+          sourceId: 'cmit-2026',
+          officialId: 'official',
+          canonicalUrl: 'https://www.cmit.cn/html/tongzhigonggao/show-144-45826-1.html',
+          title: '2026 年第十四届全国大学生数字媒体科技作品及创意竞赛',
+          publishedAt: '2026-09-24',
+          bodyText: '',
+          facts: {},
+          fieldEvidence: {},
+          matches: [{
+            contestId: 'cmit-2026',
+            trackId: 'cmit-2026-main'
+          }],
+          attachments: [],
+          relations: [],
+          review: { required: false, reasons: [] }
+        }, {
+          sourceId: 'mcm-2026',
+          officialId: 'official',
+          canonicalUrl: 'https://www.mcm.edu.cn/html_cn/node/d6fd7a0ee8f3a3d525e30af1c365fcec.html',
+          title: '2026 高教社杯全国大学生数学建模竞赛',
+          publishedAt: null,
+          bodyText: '',
+          facts: {},
+          fieldEvidence: {},
+          matches: [{
+            contestId: 'mcm-2026',
+            trackId: 'mcm-2026-main'
+          }],
+          attachments: [],
+          relations: [],
+          review: { required: false, reasons: [] }
+        }]
+      };
+      persist.persistCapture(capture, {
+        archive,
+        root: cache,
+        now: '2026-11-29T12:00:00.000Z',
+        writeIndex: false
+      });
+      const after = new Map(archive.loadNoticeRecords({ root: cache }).map((record) => [
+        record.id,
+        record.revisions[record.currentRevision - 1]
+      ]));
+      const cnsoftbei = after.get('cnsoftbei-2026-official');
+      assert.ok(cnsoftbei.phases.some((phase) =>
+        phase.phase === 'registration' &&
+        (phase.at === '2026-07-20T15:00:00+08:00' ||
+          phase.end === '2026-07-20T15:00:00+08:00')));
+      assert.ok(cnsoftbei.phases.some((phase) =>
+        phase.phase === 'submission' &&
+        phase.start === '2026-08-15T09:00:00+08:00'));
+      assert.match(cnsoftbei.reviewReason, /incoming-date-conflict/);
+      assert.equal(cnsoftbei.phases.some((phase) =>
+        phase.at === '2026-06-30T00:00:00+08:00'), false);
+
+      for (const id of ['cmit-2026-official', 'mcm-2026-official']) {
+        const beforeDates = new Map(before.get(id).phases.map((phase) => [
+          phase.id,
+          phase.at || phase.start || phase.end || phase.date || ''
+        ]));
+        for (const phase of after.get(id).phases) {
+          if (!beforeDates.has(phase.id) || !beforeDates.get(phase.id)) continue;
+          assert.equal(
+            phase.at || phase.start || phase.end || phase.date || '',
+            beforeDates.get(phase.id)
+          );
+        }
+      }
+    } finally {
+      removeTemp(cache);
+    }
+  });
+
 test('review PR body contains field diffs and source evidence, never a timestamp-only update', () => {
   const report = {
     changes: [{

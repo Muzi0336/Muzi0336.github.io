@@ -363,6 +363,24 @@ function genericPhaseKeys(phase) {
   return String(phase.text || '').trim().length > 0 && !hasDate(phase);
 }
 
+function phaseDateSnapshot(phase) {
+  const snapshot = {};
+  for (const field of PHASE_DATE_FIELDS) {
+    if (phase && phase[field]) snapshot[field] = phase[field];
+  }
+  return snapshot;
+}
+
+function conflictingDateFields(existing, incoming) {
+  const before = phaseDateSnapshot(existing);
+  const after = phaseDateSnapshot(incoming);
+  const beforeValues = [...new Set(Object.values(before).map(String))].sort();
+  const afterValues = [...new Set(Object.values(after).map(String))].sort();
+  if (JSON.stringify(beforeValues) === JSON.stringify(afterValues)) return [];
+  return Object.keys(Object.assign({}, before, after)).filter((field) =>
+    String(before[field]) !== String(after[field]));
+}
+
 function mergePhases(existingPhases, incomingPhases) {
   const existingById = new Map((existingPhases || []).map((phase) => [phase.id, clone(phase)]));
   const existingByKey = new Map();
@@ -378,7 +396,19 @@ function mergePhases(existingPhases, incomingPhases) {
     let phase = clone(incoming);
     if (existing) {
       consumed.add(existing.id);
-      if (hasDate(existing) && !hasDate(incoming)) {
+      const conflicts = conflictingDateFields(existing, incoming);
+      if (conflicts.length) {
+        phase = clone(existing);
+        phase.sourceConflict = {
+          conflicts: conflicts.map((field) => ({
+            field,
+            existing: existing[field],
+            incoming: incoming[field]
+          })),
+          incomingEvidence: clone(incoming.evidence || {}),
+          incomingStatus: incoming.status
+        };
+      } else if (hasDate(existing) && !hasDate(incoming)) {
         phase = clone(existing);
         phase.status = incoming.status;
         if (incoming.status === 'withdrawn') {
@@ -518,9 +548,14 @@ function buildRevision(item, capture, existingRecord, recordMap, existingRecords
   const relations = buildRelations(item, recordMap, existingRecords);
   const unresolved = relations.some((relation) => relation.status === 'pending-review');
   const reviewReasons = (item.review && item.review.reasons) || [];
+  const phases = buildPhases(id, item, previous);
+  const conflictReasons = phases
+    .filter((phase) => phase.sourceConflict)
+    .map((phase) => 'incoming-date-conflict:' + phase.id);
+  const allReviewReasons = [...new Set(reviewReasons.concat(conflictReasons))].sort();
   const needsReview = Boolean(item.review && item.review.required) ||
     unresolved ||
-    reviewReasons.length > 0;
+    allReviewReasons.length > 0;
   const revision = {
     revision: existingRecord ? existingRecord.currentRevision + 1 : 1,
     recordedAt: now,
@@ -531,7 +566,7 @@ function buildRevision(item, capture, existingRecord, recordMap, existingRecords
     url: normalizeSourceUrl(item.canonicalUrl),
     publishedAt: item.publishedAt || null,
     summary: String(item.bodyText || item.title || '').slice(0, 500),
-    reviewReason: reviewReasons.join(', '),
+    reviewReason: allReviewReasons.join(', '),
     contestId: '',
     trackId: '',
     contestName: '',
@@ -548,7 +583,7 @@ function buildRevision(item, capture, existingRecord, recordMap, existingRecords
     })),
     scope: item.scope && typeof item.scope === 'object' ? clone(item.scope) : {},
     relations,
-    phases: buildPhases(id, item, previous),
+    phases,
     contentHash: ''
   };
   revision.contestId = revision.phases[0].contestId;
