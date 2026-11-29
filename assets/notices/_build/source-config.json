@@ -306,12 +306,72 @@
         "scope": { "season": "2026", "region": "全国", "group": "", "stage": "全部阶段" },
         "rules": []
       }
+    },
+    {
+      "id": "jlu-c4-gplt-2026",
+      "parser": "html",
+      "family": "jlu",
+      "tier": "secondary",
+      "title": "吉林大学 · 2026 天梯赛校内组织通知",
+      "url": "https://ccst.jlu.edu.cn/info/1056/20842.htm",
+      "hosts": ["ccst.jlu.edu.cn"],
+      "attachmentHosts": ["ccst.jlu.edu.cn"],
+      "limits": { "maxPages": 1, "maxDetails": 1, "maxBytes": 2097152, "timeoutMs": 20000 },
+      "extract": {
+        "attachments": false,
+        "contentStartRegex": "团体程序设计天梯赛",
+        "contentEndRegex": "竞赛内容涵盖",
+        "publishedAtRegex": "发布日期[：:]\\s*(?<date>\\d{4}-\\d{2}-\\d{2})",
+        "year": "2026",
+        "scope": { "season": "2026", "region": "全国", "group": "本科", "stage": "校内组织" },
+        "rules": [
+          {
+            "contestId": "c4",
+            "trackId": "c4-gplt",
+            "phase": "competition",
+            "field": "examStart",
+            "regex": "天梯赛[：:](?<month>\\d{1,2})月(?<day>\\d{1,2})日(?<hour>\\d{1,2})[:：](?<minute>\\d{2})"
+          },
+          {
+            "contestId": "c4",
+            "trackId": "c4-gplt",
+            "phase": "competition",
+            "field": "examEnd",
+            "regex": "天梯赛[：:]\\d{1,2}月\\d{1,2}日\\d{1,2}[:：]\\d{2}-(?<hour>\\d{1,2})[:：](?<minute>\\d{2})"
+          }
+        ]
+      }
     }
   ],
   "crossVerification": {
     "enabled": true,
     "reason": "Independent official families are enabled per contest when verified; reposts and single-source notices do not count as independent confirmation."
   },
+  "coverage": [
+    { "contestId": "lanqiao", "trackId": "lanqiao-software", "status": "enabled", "sourceIds": ["lanqiao-individual"], "urls": ["https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html"], "reason": "official parser enabled" },
+    { "contestId": "lanqiao", "trackId": "lanqiao-electronics", "status": "enabled", "sourceIds": ["lanqiao-individual"], "urls": ["https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html"], "reason": "official parser enabled" },
+    { "contestId": "lanqiao", "trackId": "lanqiao-ai", "status": "enabled", "sourceIds": ["lanqiao-individual"], "urls": ["https://dasai.lanqiao.cn/match/ai/sign-up"], "reason": "official parser enabled; independent second source unavailable" },
+    { "contestId": "lanqiao", "trackId": "lanqiao-special", "status": "enabled", "sourceIds": ["lanqiao-individual"], "urls": ["https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html"], "reason": "official parser enabled; independent second source unavailable" },
+    { "contestId": "lanqiao", "trackId": "lanqiao-visual-design", "status": "disabled", "sourceIds": [], "urls": ["https://design.lanqiao.cn"], "reason": "固定自动规则尚未核实；保留人工 MD 真源" },
+    { "contestId": "lanqiao", "trackId": "lanqiao-digital-tech", "status": "disabled", "sourceIds": [], "urls": ["https://dasai.lanqiao.cn/match/innovation/sign-up/matchdetail"], "reason": "固定公告路径和日期规则尚未核实" },
+    { "contestId": "computer-challenge", "trackId": "computer-challenge-office", "status": "enabled", "sourceIds": ["ncccu-2026", "jmu-cyxx-ncccu-2026"], "urls": ["https://www.ncccu.org.cn/", "https://cyxx.jmu.edu.cn/info/1055/2000.htm"], "reason": "two independent official families for registration deadline" },
+    { "contestId": "computer-challenge", "trackId": "computer-challenge-programming", "status": "enabled", "sourceIds": ["ncccu-2026", "jmu-cyxx-ncccu-2026"], "urls": ["https://www.ncccu.org.cn/", "https://cyxx.jmu.edu.cn/info/1055/2000.htm"], "reason": "two independent official families for registration deadline" },
+    { "contestId": "computer-challenge", "trackId": "computer-challenge-ai", "status": "enabled", "sourceIds": ["ncccu-2026", "jmu-cyxx-ncccu-2026"], "urls": ["https://www.ncccu.org.cn/", "https://cyxx.jmu.edu.cn/info/1055/2000.htm"], "reason": "official sources enabled; AI deadline currently single-source" },
+    { "contestId": "computer-challenge", "trackId": "computer-challenge-big-data", "status": "enabled", "sourceIds": ["ncccu-2026", "jmu-cyxx-ncccu-2026"], "urls": ["https://www.ncccu.org.cn/", "https://cyxx.jmu.edu.cn/info/1055/2000.htm"], "reason": "official sources enabled; big-data deadline currently single-source" },
+    { "contestId": "computer-challenge", "trackId": "computer-challenge-digital-media", "status": "enabled", "sourceIds": ["ncccu-2026", "jmu-cyxx-ncccu-2026"], "urls": ["https://www.ncccu.org.cn/", "https://cyxx.jmu.edu.cn/info/1055/2000.htm"], "reason": "two independent official families for registration deadline" },
+    { "contestId": "c4", "trackId": "c4-big-data", "status": "enabled", "sourceIds": ["c4-bdc-official"], "urls": ["https://nercbds.tsinghua.edu.cn/bdc/szsm.html"], "reason": "official source enabled; independent second source unavailable" },
+    { "contestId": "c4", "trackId": "c4-gplt", "status": "enabled", "sourceIds": ["jlu-c4-gplt-2026"], "urls": ["https://ccst.jlu.edu.cn/info/1056/20842.htm"], "reason": "official university secondary source; national schedule from manual MD" },
+    { "contestId": "c4", "trackId": "c4-mobile", "status": "disabled", "sourceIds": [], "urls": ["https://www.appcontest.net/home/newsDetails?newsId=123346"], "reason": "页面为 SPA 且固定正文规则未核实" },
+    { "contestId": "c4", "trackId": "c4-network", "status": "disabled", "sourceIds": [], "urls": ["http://net.c4best.cn/"], "reason": "官网仅 HTTP 且 TLS/反爬不可安全自动抓取" },
+    { "contestId": "c4", "trackId": "c4-ai", "status": "disabled", "sourceIds": [], "urls": ["https://developer.huawei.com/home/C4-AI"], "reason": "SPA 日期需人工核对，静态 HTML 不提供完整赛程" },
+    { "contestId": "cmit-2026", "trackId": "cmit-2026-main", "status": "enabled", "sourceIds": ["cmit-2026-official"], "urls": ["https://www.cmit.cn/html/tongzhigonggao/show-144-45826-1.html"], "reason": "official source enabled; independent second source unavailable" },
+    { "contestId": "cmit-2026", "trackId": "cmit-2026-special", "status": "disabled", "sourceIds": [], "urls": ["https://www.cmit.cn/html/tongzhigonggao/show-144-45835-1.html"], "reason": "专项赛官方截止口径冲突，保持人工待核" },
+    { "contestId": "cnsoftbei-2026", "trackId": "cnsoftbei-2026-main", "status": "enabled", "sourceIds": ["cnsoftbei-2026-official", "hitwh-cnsoftbei-2026-repost"], "urls": ["https://www.cnsoftbei.com/content-1-1250-1.html", "https://cst.hitwh.edu.cn/2026/0330/c371a211686/page.htm"], "reason": "official source enabled; university page is explicitly repost and not independent" },
+    { "contestId": "mcm-2026", "trackId": "mcm-2026-main", "status": "enabled", "sourceIds": ["mcm-2026-official"], "urls": ["https://www.mcm.edu.cn/html_cn/node/d6fd7a0ee8f3a3d525e30af1c365fcec.html"], "reason": "official PDF attachment discovery enabled; date extraction requires poppler/OCR and remains unverified until parsed" },
+    { "contestId": "sanchuang", "trackId": "sanchuang-domestic", "status": "disabled", "sourceIds": [], "urls": ["https://www.3chuang.net/#/rules"], "reason": "SPA 无可信静态入口；保留人工 MD 真源" },
+    { "contestId": "sanchuang", "trackId": "sanchuang-international", "status": "disabled", "sourceIds": [], "urls": ["https://www.3chuang.net/#/rules"], "reason": "SPA 且国际赛报名截止未统一公布" },
+    { "contestId": "challenge-cup", "trackId": "challenge-cup-20", "status": "disabled", "sourceIds": [], "urls": ["https://www.tiaozhanbei.net/rules", "https://www.tiaozhanbei.net/tzb/notice"], "reason": "二十届全国精确赛程尚未发布" }
+  ],
   "trackTargets": [
     {
       "contestId": "lanqiao",
@@ -372,6 +432,11 @@
       "contestId": "c4",
       "trackId": "c4-big-data",
       "aliases": ["C4 大数据挑战赛", "中国高校计算机大赛 大数据挑战赛"]
+    },
+    {
+      "contestId": "c4",
+      "trackId": "c4-gplt",
+      "aliases": ["团体程序设计天梯赛", "C4 天梯赛"]
     },
     {
       "contestId": "cmit-2026",

@@ -233,6 +233,38 @@ test('source config keeps approved source state separate and rejects unsafe endp
     source.id === 'hitwh-cnsoftbei-2026-repost' && source.tier === 'repost'), true);
   assert.equal(config.sources.some((source) =>
     source.id === 'sanchuang-spa' || source.id === 'challenge-cup-spa'), false);
+  const expectedTracks = [
+    'lanqiao:lanqiao-software',
+    'lanqiao:lanqiao-electronics',
+    'lanqiao:lanqiao-ai',
+    'lanqiao:lanqiao-special',
+    'lanqiao:lanqiao-visual-design',
+    'lanqiao:lanqiao-digital-tech',
+    'computer-challenge:computer-challenge-office',
+    'computer-challenge:computer-challenge-programming',
+    'computer-challenge:computer-challenge-ai',
+    'computer-challenge:computer-challenge-big-data',
+    'computer-challenge:computer-challenge-digital-media',
+    'c4:c4-big-data',
+    'c4:c4-gplt',
+    'c4:c4-mobile',
+    'c4:c4-network',
+    'c4:c4-ai',
+    'cmit-2026:cmit-2026-main',
+    'cmit-2026:cmit-2026-special',
+    'cnsoftbei-2026:cnsoftbei-2026-main',
+    'mcm-2026:mcm-2026-main',
+    'sanchuang:sanchuang-domestic',
+    'sanchuang:sanchuang-international',
+    'challenge-cup:challenge-cup-20'
+  ];
+  assert.deepEqual(
+    config.coverage.map((entry) => entry.contestId + ':' + entry.trackId).sort(),
+    expectedTracks.slice().sort()
+  );
+  assert.equal(config.coverage.every((entry) =>
+    ['enabled', 'disabled'].includes(entry.status) &&
+    entry.urls.length > 0 && entry.reason), true);
   assert.equal(config.sources.every((source) =>
     source.hosts.includes(new URL(source.url).hostname)), true);
   assert.throws(() => sources.validateConfig({

@@ -145,7 +145,8 @@ function writeReviewArtifacts(capture, archiveResult, config, options) {
   const report = reviewReport(capture, archiveResult, config);
   const sourceState = {
     sources: crossCheck.reviewReport(capture, config).sources,
-    failures: report.failures
+    failures: report.failures,
+    coverage: config.coverage || []
   };
   const reportPath = opts.reportPath || path.join(cache, 'review-report.json');
   const statePath = opts.statePath || path.join(cache, 'source-status.json');

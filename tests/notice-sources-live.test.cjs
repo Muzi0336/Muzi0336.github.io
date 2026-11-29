@@ -16,7 +16,8 @@ test('live verified official HTML sources extract configured facts',
       'c4-bdc-official',
       'cmit-2026-official',
       'cnsoftbei-2026-official',
-      'hitwh-cnsoftbei-2026-repost'
+      'hitwh-cnsoftbei-2026-repost',
+      'jlu-c4-gplt-2026'
     ]) {
       const source = config.sources.find((item) => item.id === sourceId);
       const response = await fetch(source.url, {

@@ -100,6 +100,33 @@ function validateConfig(config) {
     assert(!targetIds.has(key), 'Duplicate track target: ' + key);
     targetIds.add(key);
   });
+  assert(Array.isArray(config.coverage) && config.coverage.length,
+    'Source config must contain coverage entries.');
+  const coverageIds = new Set();
+  const sourceIds = new Set(config.sources.map((source) => source.id));
+  config.coverage.forEach((entry, index) => {
+    const label = 'coverage[' + index + ']';
+    assert(entry && typeof entry === 'object', label + ' must be an object.');
+    assert(typeof entry.contestId === 'string' && entry.contestId,
+      label + '.contestId is missing.');
+    assert(typeof entry.trackId === 'string' && entry.trackId,
+      label + '.trackId is missing.');
+    assert(['enabled', 'disabled'].includes(entry.status),
+      label + '.status is invalid.');
+    assert(Array.isArray(entry.urls) && entry.urls.length,
+      label + '.urls must be a non-empty array.');
+    assert(typeof entry.reason === 'string' && entry.reason,
+      label + '.reason is missing.');
+    const key = entry.contestId + ':' + entry.trackId;
+    assert(!coverageIds.has(key), 'Duplicate coverage entry: ' + key);
+    coverageIds.add(key);
+    if (entry.status === 'enabled') {
+      assert(Array.isArray(entry.sourceIds) && entry.sourceIds.length,
+        label + '.sourceIds must be non-empty when enabled.');
+      entry.sourceIds.forEach((id) => assert(sourceIds.has(id),
+        label + ' references unknown source: ' + id));
+    }
+  });
   return config;
 }
 
