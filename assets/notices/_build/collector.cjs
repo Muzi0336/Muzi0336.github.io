@@ -391,7 +391,13 @@ function parseNcccuHomepage(html, options) {
         phase,
         field,
         value,
-        evidence: fieldEvidence[track.trackId + ':' + field]
+        evidence: fieldEvidence[track.trackId + ':' + field],
+        scope: {
+          season: String(seriesYear),
+          region: '全国',
+          group: '',
+          stage: '全部阶段'
+        }
       });
     }
   }
@@ -509,7 +515,8 @@ function parseGenericHtml(html, options) {
       phase: rule.phase,
       field: rule.field,
       value,
-      evidence
+      evidence,
+      scope: clone(extract.scope || {})
     };
     factRecords.push(record);
     fieldEvidence[rule.contestId + ':' + rule.trackId + ':' +
@@ -519,6 +526,14 @@ function parseGenericHtml(html, options) {
       trackId: rule.trackId,
       score: 1000,
       reasons: ['configured-generic-rule']
+    });
+  }
+  for (const match of extract.matchTargets || []) {
+    matches.set(match.contestId + ':' + match.trackId, {
+      contestId: match.contestId,
+      trackId: match.trackId,
+      score: 900,
+      reasons: ['configured-document-target']
     });
   }
   return {
@@ -899,7 +914,8 @@ function extractDocumentFacts(item, options) {
             phase,
             field,
             value,
-            evidence
+            evidence,
+            scope: clone(next.scope || {})
           });
         }
       }
@@ -1935,20 +1951,44 @@ async function collectGenericHtml(options) {
     timeoutMs: opts.timeoutMs || source.limits && source.limits.timeoutMs,
     maxBytes: opts.maxBytes || source.limits && source.limits.maxBytes
   });
-  const item = parseGenericHtml(fetched.text, {
+  let item = parseGenericHtml(fetched.text, {
     url: fetched.url,
     sourceDefinition: source
   });
+  item = await enrichItem(item, Object.assign({}, opts, {
+    sourceDefinition: source,
+    targets: opts.targets || DEFAULT_TRACK_TARGETS,
+    attachmentHosts: source.attachmentHosts || [],
+    downloadDocuments: source.documentAttachments === true
+  }));
+  const failures = [];
+  if (!(item.factRecords || []).length) {
+    failures.push({
+      sourceId: source.id,
+      scope: 'extract',
+      url: fetched.url,
+      message: 'no-structured-facts'
+    });
+  }
+  for (const reason of (item.review && item.review.reasons) || []) {
+    if (!/^generic-|^document-|^pdf-/.test(reason)) continue;
+    failures.push({
+      sourceId: source.id,
+      scope: 'extract',
+      url: fetched.url,
+      message: reason
+    });
+  }
   return {
     source: {
       id: source.id,
-      status: 'ok',
+      status: failures.length ? 'partial' : 'ok',
       pages: 1,
       items: 1,
       sourceStatus: 'approved'
     },
     items: [item],
-    failures: []
+    failures
   };
 }
 
@@ -1958,6 +1998,9 @@ collectNcccu.sourceId = 'ncccu-2026';
 async function collectAll(options) {
   const opts = options || {};
   const config = opts.sourceConfig || loadSourceConfig();
+  const maxTotalMs = Number(opts.maxTotalMs) || 120000;
+  const sourceTimeoutMs = Number(opts.sourceTimeoutMs) || 30000;
+  const deadline = Date.now() + maxTotalMs;
   const parsers = {
     lanqiao: collectLanqiao,
     ncccu: collectNcccu,
@@ -1981,6 +2024,18 @@ async function collectAll(options) {
     const source = (config.sources || []).find((item) =>
       item.id === collector.sourceId) || {};
     const limits = source.limits || {};
+    const remainingMs = deadline - Date.now();
+    const sourceBudgetMs = Math.min(remainingMs, sourceTimeoutMs);
+    if (remainingMs <= 0) {
+      const sourceId = collector.sourceId || 'unknown-source';
+      sources.push({ id: sourceId, status: 'error', pages: 0, items: 0 });
+      failures.push({
+        sourceId,
+        scope: 'source',
+        message: 'collection total time limit reached'
+      });
+      continue;
+    }
     try {
       const sourceOptions = Object.assign({}, {
         fetch: globalThis.fetch,
@@ -1994,7 +2049,7 @@ async function collectAll(options) {
         maxPages: limits.maxPages,
         maxDetails: limits.maxDetails,
         maxBytes: limits.maxBytes,
-        timeoutMs: limits.timeoutMs,
+        timeoutMs: Math.min(Number(limits.timeoutMs) || 20000, sourceBudgetMs),
         maxAttachmentsPerNotice: limits.maxAttachmentsPerNotice,
         maxAttachmentBytes: limits.maxAttachmentBytes,
         maxPdfPages: limits.maxPdfPages,
@@ -2011,7 +2066,14 @@ async function collectAll(options) {
       sourceOptions.fetch = opts.fetch || globalThis.fetch;
       sourceOptions.sourceConfig = config;
       sourceOptions.targets = opts.targets || config.trackTargets;
-      const result = await collector(sourceOptions);
+      let timeoutHandle;
+      const result = await Promise.race([
+        collector(sourceOptions),
+        new Promise((resolve, reject) => {
+          timeoutHandle = setTimeout(() =>
+            reject(new Error('collection source time limit reached')), sourceBudgetMs);
+        })
+      ]).finally(() => clearTimeout(timeoutHandle));
       result.source.family = result.source.family || source.family || '';
       result.source.tier = result.source.tier || source.tier || 'primary';
       sources.push(result.source);

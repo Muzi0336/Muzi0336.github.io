@@ -215,12 +215,24 @@ test('source config keeps approved source state separate and rejects unsafe endp
   const config = sources.loadSourceConfig();
   assert.equal(config.sources.length >= 2, true);
   assert.equal(config.crossVerification.enabled, true);
-  assert.match(config.crossVerification.reason, /JMU Chengyi/);
+  assert.match(config.crossVerification.reason, /Independent official families/);
   assert.equal(config.sources.some((source) =>
     source.id === 'jmu-cyxx-ncccu-2026' &&
     source.parser === 'html' &&
     source.family === 'jmu-cyxx' &&
     source.tier === 'secondary'), true);
+  for (const id of [
+    'c4-bdc-official',
+    'cmit-2026-official',
+    'cnsoftbei-2026-official',
+    'mcm-2026-official'
+  ]) {
+    assert.equal(config.sources.some((source) => source.id === id), true);
+  }
+  assert.equal(config.sources.some((source) =>
+    source.id === 'hitwh-cnsoftbei-2026-repost' && source.tier === 'repost'), true);
+  assert.equal(config.sources.some((source) =>
+    source.id === 'sanchuang-spa' || source.id === 'challenge-cup-spa'), false);
   assert.equal(config.sources.every((source) =>
     source.hosts.includes(new URL(source.url).hostname)), true);
   assert.throws(() => sources.validateConfig({
@@ -247,6 +259,46 @@ test('source config keeps approved source state separate and rejects unsafe endp
   assert.equal(ncccu.captureStatus, 'partial');
   assert.throws(() => collector.approvedUrl('https://127.0.0.1/notice', ['127.0.0.1']),
     /private IP/);
+});
+
+test('generic source reports partial when its configured rules produce no facts', async () => {
+  const source = {
+    id: 'missing-rule-source',
+    parser: 'html',
+    family: 'missing-rule',
+    tier: 'primary',
+    title: '固定通知',
+    url: 'https://official.example.test/notice',
+    hosts: ['official.example.test'],
+    attachmentHosts: [],
+    extract: {
+      contentStartRegex: '开始',
+      contentEndRegex: '结束',
+      scope: { season: '2026', region: '全国' },
+      rules: [{
+        contestId: 'contest',
+        trackId: 'track',
+        phase: 'registration',
+        field: 'registrationEnd',
+        regex: '报名截止[：:](?<year>\\d{4})年(?<month>\\d{1,2})月(?<day>\\d{1,2})日'
+      }]
+    }
+  };
+  const result = await collector.collectGenericHtml({
+    sourceDefinition: source,
+    fetch: async (url) => ({
+      ok: true,
+      status: 200,
+      url,
+      headers: { get: () => null },
+      text: async () => '<div>开始 正文没有日期 结束</div>'
+    })
+  });
+  assert.equal(result.source.status, 'partial');
+  assert.equal(result.failures.some((failure) =>
+    failure.message === 'no-structured-facts'), true);
+  assert.equal(result.items[0].review.reasons.some((reason) =>
+    reason.startsWith('generic-rule-missing')), true);
 });
 
 test('generic HTML source extracts configured fields and cross-confirms NCCCu registration dates', () => {
@@ -335,6 +387,43 @@ test('binary attachment fetching revalidates redirects and enforces byte limits'
       arrayBuffer: async () => Buffer.from('123456').buffer
     })
   }), /too large|byte limit/);
+});
+
+test('one stalled source is isolated by source and total collection budgets', async () => {
+  const slow = async () => new Promise(() => {});
+  slow.sourceId = 'slow-source';
+  const fast = async () => ({
+    source: { id: 'fast-source', status: 'ok', pages: 1, items: 1 },
+    items: [{
+      sourceId: 'fast-source',
+      officialId: '1',
+      canonicalUrl: 'https://fast.example.test/1',
+      title: '全国赛事通知',
+      publishedAt: '2026-01-01',
+      recordType: 'notice',
+      bodyText: '全国赛事通知',
+      facts: {},
+      fieldEvidence: {},
+      attachments: [],
+      relations: []
+    }],
+    failures: []
+  });
+  fast.sourceId = 'fast-source';
+  const capture = await collector.collectAll({
+    collectors: [slow, fast],
+    sourceConfig: {
+      sources: [
+        { id: 'slow-source', family: 'slow', tier: 'primary' },
+        { id: 'fast-source', family: 'fast', tier: 'primary' }
+      ]
+    },
+    sourceTimeoutMs: 20,
+    maxTotalMs: 200
+  });
+  assert.equal(capture.sources.find((source) => source.id === 'slow-source').status, 'error');
+  assert.equal(capture.sources.find((source) => source.id === 'fast-source').status, 'ok');
+  assert.equal(capture.items.some((item) => item.sourceId === 'fast-source'), true);
 });
 
 test('text and binary fetch timeouts remain active while response bodies are read', async () => {
@@ -1295,6 +1384,54 @@ test('cross-source verification confirms agreement and removes conflicting value
       !(item.review && item.review.reasons || [])
         .some((reason) => reason.startsWith('cross-source-conflict'))), true);
   }
+});
+
+test('field-level scopes prevent campus and national deadlines from being cross-confirmed', () => {
+  const config = {
+    sources: [
+      { id: 'source-a', family: 'family-a', tier: 'primary' },
+      { id: 'source-b', family: 'family-b', tier: 'secondary' }
+    ],
+    crossVerification: { enabled: true }
+  };
+  function item(sourceId, scope) {
+    return {
+      sourceId,
+      officialId: sourceId,
+      canonicalUrl: 'https://' + sourceId + '.example.test/notice',
+      title: '2026 赛事通知',
+      publishedAt: '2026-01-01',
+      facts: {},
+      factRecords: [{
+        contestId: 'contest',
+        trackId: 'track',
+        phase: 'registration',
+        field: 'registrationEnd',
+        value: '2026-11-25',
+        scope,
+        evidence: {
+          kind: 'official-notice',
+          locator: 'https://' + sourceId + '.example.test/notice#1',
+          label: sourceId,
+          excerpt: '报名截止 2026-11-25'
+        }
+      }],
+      fieldEvidence: {},
+      scope,
+      matches: [{ contestId: 'contest', trackId: 'track' }],
+      review: { required: false, reasons: [] }
+    };
+  }
+  const checked = crossCheck.applyCrossChecks({
+    sources: [],
+    failures: [],
+    items: [
+      item('source-a', { season: '2026', region: '全国', group: '本科', stage: '校赛' }),
+      item('source-b', { season: '2026', region: '全国', group: '本科', stage: '国赛' })
+    ]
+  }, config);
+  assert.equal(checked.items.every((entry) =>
+    entry.factRecords[0].evidence.verification.status === 'single-source'), true);
 });
 
 test('field-level evidence reaches phases and failed extraction preserves confirmed dates', () => {

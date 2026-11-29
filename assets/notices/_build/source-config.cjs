@@ -27,8 +27,9 @@ function validateSource(source, index) {
   if (source.parser === 'html') {
     assert(source.extract && typeof source.extract === 'object',
       label + '.extract is required for html sources.');
-    assert(Array.isArray(source.extract.rules) && source.extract.rules.length,
-      label + '.extract.rules must be a non-empty array.');
+    assert(source.extract.documentOnly === true ||
+      Array.isArray(source.extract.rules) && source.extract.rules.length,
+    label + '.extract.rules must be a non-empty array unless documentOnly is true.');
   }
   assert(/^[a-z0-9][a-z0-9._-]+$/.test(source.family || ''),
     label + '.family is invalid.');

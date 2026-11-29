@@ -123,7 +123,8 @@ function verificationRecords(item) {
           phase: FACT_PHASES[field],
           field,
           value,
-          evidence: item.fieldEvidence && item.fieldEvidence[field] || null
+          evidence: item.fieldEvidence && item.fieldEvidence[field] || null,
+          scope: clone(item.scope || {})
         }
       });
     }
@@ -202,12 +203,15 @@ function crossVerify(items, config) {
   for (const item of next) {
     const source = sources.get(item.sourceId);
     if (!source || source.tier === 'repost') continue;
-    for (const match of item.matches || []) {
-      const key = match.contestId + ':' + match.trackId + '|' + scopeKey(item.scope);
+    for (const entry of verificationRecords(item)) {
+      const record = entry.record;
+      const recordScope = record.scope || item.scope;
+      const key = record.contestId + ':' + record.trackId + '|' + scopeKey(recordScope);
       if (!groups.has(key)) {
         groups.set(key, {
-          contestId: match.contestId,
-          trackId: match.trackId,
+          contestId: record.contestId,
+          trackId: record.trackId,
+          scope: recordScope,
           items: []
         });
       }
@@ -222,7 +226,8 @@ function crossVerify(items, config) {
         item.verification = { status: 'single-source', sourceIds: [item.sourceId] };
         for (const entry of verificationRecords(item)) {
           if (entry.record.contestId !== group.contestId ||
-              entry.record.trackId !== group.trackId) continue;
+              entry.record.trackId !== group.trackId ||
+              scopeKey(entry.record.scope || item.scope) !== scopeKey(group.scope)) continue;
           entry.record.evidence = Object.assign({}, entry.record.evidence || {}, {
             value: String(entry.record.value),
             verification: {
@@ -242,7 +247,8 @@ function crossVerify(items, config) {
     group.items.forEach((item) => {
       for (const entry of verificationRecords(item)) {
         if (entry.record.contestId !== group.contestId ||
-            entry.record.trackId !== group.trackId) continue;
+            entry.record.trackId !== group.trackId ||
+            scopeKey(entry.record.scope || item.scope) !== scopeKey(group.scope)) continue;
         const key = entry.record.phase + ':' + entry.record.field;
         if (!entriesByField.has(key)) entriesByField.set(key, []);
         entriesByField.get(key).push(entry);

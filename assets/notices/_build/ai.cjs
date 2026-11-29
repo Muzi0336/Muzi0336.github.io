@@ -298,6 +298,7 @@ function validateCandidate(candidate, options) {
       field: stage.field,
       value: stage.value,
       evidence: clone(evidence),
+      scope: clone(scope),
       key
     };
     factRecords.push(record);

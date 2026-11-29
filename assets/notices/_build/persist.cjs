@@ -265,6 +265,7 @@ function phaseFromFactRecords(noticeId, item, match, phase, records) {
               : 'examDate';
   const evidence = (records.find((record) => record.field === primary) || records[0]).evidence;
   const pseudo = clone(item);
+  pseudo.scope = records[0].scope || item.scope;
   pseudo.fieldEvidence = Object.assign({}, item.fieldEvidence || {}, {
     [primary]: evidence,
     [match.trackId + ':' + primary]: evidence

@@ -119,11 +119,198 @@
           }
         ]
       }
+    },
+    {
+      "id": "c4-bdc-official",
+      "parser": "html",
+      "family": "c4-bdc",
+      "tier": "primary",
+      "title": "C4 大数据挑战赛 · 清华官方赛制说明",
+      "url": "https://nercbds.tsinghua.edu.cn/bdc/szsm.html",
+      "hosts": ["nercbds.tsinghua.edu.cn"],
+      "attachmentHosts": ["nercbds.tsinghua.edu.cn"],
+      "limits": { "maxPages": 1, "maxDetails": 1, "maxBytes": 2097152, "timeoutMs": 20000 },
+      "extract": {
+        "attachments": false,
+        "contentStartRegex": "本次大赛分为报名&组队",
+        "contentEndRegex": "决赛将以现场答辩会",
+        "publishedAtRegex": "(?<date>2026-\\d{2}-\\d{2})",
+        "year": "2026",
+        "scope": { "season": "2026", "region": "全国", "group": "", "stage": "全部阶段" },
+        "rules": [
+          {
+            "contestId": "c4",
+            "trackId": "c4-big-data",
+            "phase": "registration",
+            "field": "registrationStart",
+            "regex": "报名系统开放时间为北京时间(?<year>\\d{4})年(?<month>\\d{1,2})月(?<day>\\d{1,2})日(?<hour>\\d{1,2}):(?<minute>\\d{2})"
+          },
+          {
+            "contestId": "c4",
+            "trackId": "c4-big-data",
+            "phase": "registration",
+            "field": "registrationEnd",
+            "regex": "截止时间为北京时间(?<year>\\d{4})年(?<month>\\d{1,2})月(?<day>\\d{1,2})日中午(?<hour>\\d{1,2}):(?<minute>\\d{2})"
+          },
+          {
+            "contestId": "c4",
+            "trackId": "c4-big-data",
+            "phase": "national",
+            "field": "examDate",
+            "regex": "决赛（(?:(?<year>\\d{4})年)?(?<month>\\d{1,2})月(?<day>\\d{1,2})日）"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cmit-2026-official",
+      "parser": "html",
+      "family": "cmit",
+      "tier": "primary",
+      "title": "数媒竞赛网 · 2026 CMIT 主通知",
+      "url": "https://www.cmit.cn/html/tongzhigonggao/show-144-45826-1.html",
+      "hosts": ["www.cmit.cn"],
+      "attachmentHosts": ["www.cmit.cn"],
+      "limits": { "maxPages": 1, "maxDetails": 1, "maxBytes": 2097152, "timeoutMs": 20000 },
+      "extract": {
+        "attachments": false,
+        "contentStartRegex": "关于举办2026年第十四届全国大学生数字媒体科技作品及创意竞赛的通知",
+        "contentEndRegex": "七、材料提交",
+        "publishedAtRegex": "发布时间[：:]\\s*(?<date>\\d{4}-\\d{2}-\\d{2})",
+        "year": "2026",
+        "scope": { "season": "2026", "region": "全国", "group": "", "stage": "全部阶段" },
+        "rules": [
+          {
+            "contestId": "cmit-2026",
+            "trackId": "cmit-2026-main",
+            "phase": "registration",
+            "field": "registrationEnd",
+            "regex": "报名及作品提交[\\s\\S]{0,80}截至(?<year>\\d{4})年(?<month>\\d{1,2})月(?<day>\\d{1,2})日(?<hour>\\d{1,2}):(?<minute>\\d{2}):\\d{2}"
+          },
+          {
+            "contestId": "cmit-2026",
+            "trackId": "cmit-2026-main",
+            "phase": "submission",
+            "field": "submissionEnd",
+            "regex": "报名及作品提交[\\s\\S]{0,80}截至(?<year>\\d{4})年(?<month>\\d{1,2})月(?<day>\\d{1,2})日(?<hour>\\d{1,2}):(?<minute>\\d{2}):\\d{2}"
+          },
+          {
+            "contestId": "cmit-2026",
+            "trackId": "cmit-2026-main",
+            "phase": "national",
+            "field": "examStart",
+            "regex": "全国总决赛\\s*赛程时间[：:](?<year>\\d{4})年(?<month>\\d{1,2})月(?<day>\\d{1,2})日"
+          },
+          {
+            "contestId": "cmit-2026",
+            "trackId": "cmit-2026-main",
+            "phase": "national",
+            "field": "examEnd",
+            "regex": "全国总决赛\\s*赛程时间[：:]\\d{4}年\\d{1,2}月\\d{1,2}日—(?<month>\\d{1,2})月(?<day>\\d{1,2})日"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cnsoftbei-2026-official",
+      "parser": "html",
+      "family": "cnsoftbei",
+      "tier": "primary",
+      "title": "中国软件杯官网 · 第十五届大赛通知",
+      "url": "https://www.cnsoftbei.com/content-1-1250-1.html",
+      "hosts": ["www.cnsoftbei.com"],
+      "attachmentHosts": ["www.cnsoftbei.com"],
+      "limits": { "maxPages": 1, "maxDetails": 1, "maxBytes": 2097152, "timeoutMs": 20000 },
+      "extract": {
+        "attachments": false,
+        "contentStartRegex": "各级教育主管部门、各院校",
+        "contentEndRegex": "主办单位 工业和信息化部",
+        "publishedAtRegex": "2026年3月24日",
+        "year": "2026",
+        "scope": { "season": "2026", "region": "全国", "group": "", "stage": "全部阶段" },
+        "rules": [
+          {
+            "contestId": "cnsoftbei-2026",
+            "trackId": "cnsoftbei-2026-main",
+            "phase": "registration",
+            "field": "registrationEnd",
+            "regex": "报名阶段\\(\\d{4}年\\d{1,2}月\\d{1,2}日-(?<month>\\d{1,2})月(?<day>\\d{1,2})日\\)"
+          },
+          {
+            "contestId": "cnsoftbei-2026",
+            "trackId": "cnsoftbei-2026-main",
+            "phase": "submission",
+            "field": "submissionEnd",
+            "regex": "作品提交截止时间暂定[：:](?<year>\\d{4})年(?<month>\\d{1,2})月(?<day>\\d{1,2})日(?<hour>\\d{1,2}):(?<minute>\\d{2})"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hitwh-cnsoftbei-2026-repost",
+      "parser": "html",
+      "family": "hitwh",
+      "tier": "repost",
+      "title": "哈工大威海 · 中国软件杯通知转载",
+      "url": "https://cst.hitwh.edu.cn/2026/0330/c371a211686/page.htm",
+      "hosts": ["cst.hitwh.edu.cn"],
+      "attachmentHosts": ["cst.hitwh.edu.cn"],
+      "limits": { "maxPages": 1, "maxDetails": 1, "maxBytes": 2097152, "timeoutMs": 20000 },
+      "extract": {
+        "attachments": false,
+        "contentStartRegex": "一、赛事简介",
+        "contentEndRegex": "五、 奖项设置",
+        "publishedAtRegex": "发布时间[：:]\\s*(?<date>\\d{4}-\\d{2}-\\d{2})",
+        "year": "2026",
+        "scope": { "season": "2026", "region": "全国", "group": "", "stage": "全部阶段" },
+        "rules": [
+          {
+            "contestId": "cnsoftbei-2026",
+            "trackId": "cnsoftbei-2026-main",
+            "phase": "registration",
+            "field": "registrationEnd",
+            "regex": "报名阶段[：:]\\d{4}年\\d{1,2}月\\d{1,2}日-(?:(?<year>\\d{4})年)?(?<month>\\d{1,2})月(?<day>\\d{1,2})日"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mcm-2026-official",
+      "parser": "html",
+      "family": "mcm",
+      "tier": "primary",
+      "title": "全国大学生数学建模竞赛官网 · 2026 第一次通知",
+      "url": "https://www.mcm.edu.cn/html_cn/node/d6fd7a0ee8f3a3d525e30af1c365fcec.html",
+      "hosts": ["www.mcm.edu.cn"],
+      "attachmentHosts": ["www.mcm.edu.cn"],
+      "documentAttachments": true,
+      "limits": {
+        "maxPages": 1,
+        "maxDetails": 1,
+        "maxBytes": 2097152,
+        "timeoutMs": 20000,
+        "maxAttachmentsPerNotice": 4,
+        "maxAttachmentBytes": 20971520,
+        "maxPdfPages": 30,
+        "maxOcrPages": 4
+      },
+      "extract": {
+        "attachments": true,
+        "contentStartRegex": "2026高教社杯全国大学生数学建模竞赛第一次通知",
+        "contentEndRegex": "前一篇",
+        "publishedAtRegex": "作者:.*?(?<date>\\d{4}-\\d{2}-\\d{2})",
+        "documentOnly": true,
+        "matchTargets": [
+          { "contestId": "mcm-2026", "trackId": "mcm-2026-main" }
+        ],
+        "scope": { "season": "2026", "region": "全国", "group": "", "stage": "全部阶段" },
+        "rules": []
+      }
     }
   ],
   "crossVerification": {
     "enabled": true,
-    "reason": "NCCCu national official source and JMU Chengyi independent official university source share 2026 registration deadlines."
+    "reason": "Independent official families are enabled per contest when verified; reposts and single-source notices do not count as independent confirmation."
   },
   "trackTargets": [
     {
@@ -180,6 +367,26 @@
       "contestId": "computer-challenge",
       "trackId": "computer-challenge-digital-media",
       "aliases": ["数字媒体创新设计赛"]
+    },
+    {
+      "contestId": "c4",
+      "trackId": "c4-big-data",
+      "aliases": ["C4 大数据挑战赛", "中国高校计算机大赛 大数据挑战赛"]
+    },
+    {
+      "contestId": "cmit-2026",
+      "trackId": "cmit-2026-main",
+      "aliases": ["数字媒体科技作品及创意竞赛", "数媒竞赛", "CMIT"]
+    },
+    {
+      "contestId": "cnsoftbei-2026",
+      "trackId": "cnsoftbei-2026-main",
+      "aliases": ["中国软件杯", "A组", "B组", "信创专项"]
+    },
+    {
+      "contestId": "mcm-2026",
+      "trackId": "mcm-2026-main",
+      "aliases": ["全国大学生数学建模竞赛", "数学建模竞赛", "高教社杯"]
     }
   ],
   "scopes": {
