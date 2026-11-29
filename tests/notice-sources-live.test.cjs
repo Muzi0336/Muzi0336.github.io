@@ -105,3 +105,25 @@ test('live CMIT and MCM secondary sources confirm independent national fields',
     assert.equal(cmitRecord && cmitRecord.evidence.verification.status, 'confirmed');
     assert.equal(mcmRecord && mcmRecord.evidence.verification.status, 'confirmed');
   });
+
+test('live Sanchuang official JSON API extracts registration start only',
+  { skip: process.env.NOTICE_LIVE_SOURCES !== '1' },
+  async () => {
+    const config = sources.loadSourceConfig();
+    const source = config.sources.find((item) => item.id === 'sanchuang-api-2026');
+    const captured = await collector.collectSanchuangApi({
+      sourceDefinition: source,
+      maxDetails: 10,
+      maxBytes: source.limits.maxBytes,
+      timeoutMs: 10000
+    });
+    const start = captured.items.find((item) =>
+      item.officialId === '3chuang-notice-178');
+    const organizer = captured.items.find((item) =>
+      item.officialId === '3chuang-notice-180');
+    assert.equal(start.factRecords.find((record) =>
+      record.field === 'registrationStart').value, '2026-11-01');
+    assert.equal(organizer.factRecords.length, 0);
+    assert.equal(organizer.review.reasons.includes(
+      'organizer-application-not-student-registration'), true);
+  });

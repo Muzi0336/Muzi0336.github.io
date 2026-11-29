@@ -128,6 +128,62 @@
           }
         ]
       }
+    },
+    {
+      "id": "sanchuang-api-2026",
+      "parser": "sanchuang-api",
+      "family": "sanchuang",
+      "tier": "primary",
+      "title": "三创赛官网 · 新闻公告 API",
+      "url": "https://www.3chuang.net/api/news-notices/page?pageNum=1&pageSize=10&status=1",
+      "hosts": ["www.3chuang.net"],
+      "attachmentHosts": ["sanchuang-bodao.oss-cn-hangzhou.aliyuncs.com"],
+      "season": "2026–2027",
+      "limits": {
+        "maxPages": 1,
+        "maxDetails": 10,
+        "maxBytes": 2097152,
+        "timeoutMs": 20000,
+        "maxAttachmentsPerNotice": 20,
+        "maxAttachmentBytes": 20971520,
+        "maxPdfPages": 30,
+        "maxOcrPages": 8
+      },
+      "extract": {
+        "season": "2026–2027",
+        "recentLimit": 10,
+        "scope": {
+          "season": "2026–2027",
+          "region": "全国",
+          "group": "",
+          "stage": "全部阶段"
+        },
+        "noticeRules": [
+          {
+            "noticeId": 178,
+            "contestId": "sanchuang",
+            "trackId": "sanchuang-domestic",
+            "phase": "registration",
+            "field": "registrationStart",
+            "year": "2026",
+            "regex": "第十七届[\\s\\S]{0,80}?(?<month>11)\\s*月\\s*(?<day>1)\\s*日[\\s\\S]{0,30}?报名"
+          },
+          {
+            "noticeId": 179,
+            "contestId": "sanchuang",
+            "trackId": "sanchuang-domestic",
+            "metadataOnly": true,
+            "reviewReason": "official-registration-notice-attachments-only"
+          },
+          {
+            "noticeId": 180,
+            "contestId": "sanchuang",
+            "trackId": "",
+            "metadataOnly": true,
+            "reviewReason": "organizer-application-not-student-registration"
+          }
+        ]
+      }
     }
   ],
   "coverage": [
@@ -158,13 +214,80 @@
     {
       "contestId": "sanchuang",
       "trackId": "sanchuang-domestic",
+      "status": "enabled",
+      "sourceIds": ["sanchuang-api-2026"],
+      "urls": [
+        "https://www.3chuang.net/api/news-notices/page?pageNum=1&pageSize=10&status=1",
+        "https://www.3chuang.net/#/news-notice-detail/178",
+        "https://www.3chuang.net/#/news-notice-detail/179"
+      ],
+      "reason": "官网优先：官方 HTTPS JSON API 有界扫描最近通知；从启动公告提取第十七届报名开始 2026-11-01，报名通知附件/规则无内联日期时保留待审核；省级承办申请日期不进入学生赛道"
+    },
+    {
+      "contestId": "sanchuang",
+      "trackId": "sanchuang-international",
+      "status": "enabled",
+      "sourceIds": ["sanchuang-api-2026"],
+      "urls": [
+        "https://www.3chuang.net/api/news-notices/page?pageNum=1&pageSize=10&status=1"
+      ],
+      "reason": "官网公告 API 可发现国际赛相关公告；当前无明确统一报名日期时仅保留公告元数据并进入待审核，不猜日期"
+    },
+    {
+      "contestId": "ccpc-2026",
+      "trackId": "ccpc-2026-network",
       "status": "disabled",
       "sourceIds": [],
-      "urls": [
-        "https://www.3chuang.net/#/news-notice-detail/179",
-        "https://www.3chuang.net/#/news-notice-detail/180"
-      ],
-      "reason": "第十七届官方 API 已核实启动与省级承办安排，但未检索到可核验全国报名/赛程字段的 2026-2027 高校独立原文；检索到的多数高校页面为第十六届或校内选拔，不启用"
+      "urls": ["https://ccpc.io/a/388.html"],
+      "reason": "官网已识别，但当前返回 SPA/404 空壳页面；固定公告正文规则未验证，不自动猜日期"
+    },
+    {
+      "contestId": "ccpc-2026",
+      "trackId": "ccpc-2026-stations",
+      "status": "disabled",
+      "sourceIds": [],
+      "urls": ["https://ccpc.io/a/387.html"],
+      "reason": "官网已识别，但分站页面当前无法稳定抓取正文；保留人工配置与公告元数据，不猜分站日期"
+    },
+    {
+      "contestId": "ccpc-2026",
+      "trackId": "ccpc-2026-finals",
+      "status": "disabled",
+      "sourceIds": [],
+      "urls": ["https://ccpc.io/a/377.html"],
+      "reason": "官网已识别总决赛通知；固定正文规则未验证，不自动猜日期"
+    },
+    {
+      "contestId": "icpc-2026",
+      "trackId": "icpc-2026-network",
+      "status": "disabled",
+      "sourceIds": [],
+      "urls": ["https://icpc.pku.edu.cn/tzgg/12450f30353743ccaa302be16a7a1d85.htm"],
+      "reason": "官方静态通知已识别，但同一赛道含两场网络赛与两个报名截止，需逐场结构化后再启用"
+    },
+    {
+      "contestId": "icpc-2026",
+      "trackId": "icpc-2026-regionals",
+      "status": "disabled",
+      "sourceIds": [],
+      "urls": ["https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm"],
+      "reason": "官方汇总页明确标注日期为拟定；尚未逐站确认最终报名通知，不自动生成确定日期"
+    },
+    {
+      "contestId": "icpc-2026",
+      "trackId": "icpc-2026-ec-final",
+      "status": "disabled",
+      "sourceIds": [],
+      "urls": ["https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm"],
+      "reason": "EC Final 拟定为 2027-01-26 至 01-28，需等待最终报名通知确认"
+    },
+    {
+      "contestId": "icpc-2026",
+      "trackId": "icpc-2026-world-finals",
+      "status": "disabled",
+      "sourceIds": [],
+      "urls": ["https://worldfinals.icpc.global/2026/"],
+      "reason": "官方全球总决赛页面当前返回 406/访问限制；保留人工核对，不自动猜日期"
     }
   ]
 }

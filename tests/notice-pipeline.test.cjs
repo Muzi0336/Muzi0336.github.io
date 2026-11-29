@@ -268,7 +268,8 @@ test('source config keeps approved source state separate and rejects unsafe endp
     'cmit-ysu-2026',
     'cmit-hytc-2026',
     'mcm-nuaa-2026',
-    'mcm-neepu-2026'
+    'mcm-neepu-2026',
+    'sanchuang-api-2026'
   ]);
   assert.equal(config.sources.some((source) =>
     Object.prototype.hasOwnProperty.call(source, 'collectionOrder')), false);
@@ -300,7 +301,14 @@ test('source config keeps approved source state separate and rejects unsafe endp
     'mcm-2026:mcm-2026-main',
     'sanchuang:sanchuang-domestic',
     'sanchuang:sanchuang-international',
-    'challenge-cup:challenge-cup-20'
+    'challenge-cup:challenge-cup-20',
+    'ccpc-2026:ccpc-2026-network',
+    'ccpc-2026:ccpc-2026-stations',
+    'ccpc-2026:ccpc-2026-finals',
+    'icpc-2026:icpc-2026-network',
+    'icpc-2026:icpc-2026-regionals',
+    'icpc-2026:icpc-2026-ec-final',
+    'icpc-2026:icpc-2026-world-finals'
   ];
   assert.deepEqual(
     config.coverage.map((entry) => entry.contestId + ':' + entry.trackId).sort(),
@@ -407,6 +415,98 @@ test('tracked source overlays add independent CMIT and MCM verification', () => 
     'neepu-mcm',
     'nuaa-mcm'
   ]);
+});
+
+test('sanchuang JSON API rules keep organizer and student schedules separate', () => {
+  const config = sources.loadSourceConfig();
+  const source = config.sources.find((entry) => entry.id === 'sanchuang-api-2026');
+  assert.equal(source.parser, 'sanchuang-api');
+  assert.equal(source.extract.recentLimit, 10);
+  assert.equal(config.coverage.find((entry) =>
+    entry.contestId === 'sanchuang' &&
+    entry.trackId === 'sanchuang-domestic').status, 'enabled');
+
+  const registrationStart = collector.parseSanchuangNotice({
+    id: 178,
+    title: '第十七届三创赛启动仪式在浙江药科职业大学正式启动',
+    createTime: '2026-11-01 11:19:36',
+    content: '<p>第十七届三创赛将于11月1日开启团队参赛报名。</p>'
+  }, { sourceDefinition: source });
+  assert.equal(registrationStart.officialId, '3chuang-notice-178');
+  assert.equal(registrationStart.factRecords.length, 1);
+  assert.equal(registrationStart.factRecords[0].field, 'registrationStart');
+  assert.equal(registrationStart.factRecords[0].value, '2026-11-01');
+  assert.equal(registrationStart.factRecords[0].trackId, 'sanchuang-domestic');
+
+  const registrationNotice = collector.parseSanchuangNotice({
+    id: 179,
+    title: '第十七届三创赛报名通知和规则',
+    createTime: '2026-11-03 15:29:03',
+    content: '<a href="https://sanchuang-bodao.oss-cn-hangzhou.aliyuncs.com/notice.pdf">报名通知.pdf</a>'
+  }, { sourceDefinition: source });
+  assert.equal(registrationNotice.factRecords.length, 0);
+  assert.equal(registrationNotice.attachments.length, 1);
+  assert.equal(registrationNotice.review.reasons.includes(
+    'official-registration-notice-attachments-only'), true);
+
+  const organizer = collector.parseSanchuangNotice({
+    id: 180,
+    title: '关于征集第十七届三创赛省级赛承办单位的通知',
+    createTime: '2026-11-09 08:53:42',
+    content: '<p>省级赛承办单位申请时间为2026年11月1日—2026年11月30日。</p>'
+  }, { sourceDefinition: source });
+  assert.equal(organizer.factRecords.length, 0);
+  assert.equal(organizer.explicitMatches.length, 0);
+  assert.equal(organizer.review.reasons.includes(
+    'organizer-application-not-student-registration'), true);
+});
+
+test('sanchuang JSON API collector bounds list size and validates records', async () => {
+  const config = sources.loadSourceConfig();
+  const source = config.sources.find((entry) => entry.id === 'sanchuang-api-2026');
+  let requestedUrl = '';
+  const captured = await collector.collectSanchuangApi({
+    sourceDefinition: source,
+    maxDetails: 2,
+    fetch: async (url) => {
+      requestedUrl = String(url);
+      return {
+        ok: true,
+        status: 200,
+        url,
+        headers: { get: () => 'application/json' },
+        text: async () => JSON.stringify({
+          code: 200,
+          data: {
+            records: [
+              {
+                id: 178,
+                title: '第十七届三创赛启动仪式',
+                createTime: '2026-11-01 11:19:36',
+                content: '<p>第十七届三创赛将于11月1日开启团队参赛报名。</p>'
+              },
+              {
+                id: 179,
+                title: '第十七届三创赛报名通知和规则',
+                createTime: '2026-11-03 15:29:03',
+                content: '<p>报名通知见附件。</p>'
+              },
+              {
+                id: 180,
+                title: '省级赛承办单位通知',
+                createTime: '2026-11-09 08:53:42',
+                content: '<p>省级赛申请时间。</p>'
+              }
+            ]
+          }
+        })
+      };
+    }
+  });
+  assert.equal(new URL(requestedUrl).searchParams.get('pageSize'), '2');
+  assert.equal(captured.items.length, 2);
+  assert.equal(captured.items.some((item) => item.officialId === '3chuang-notice-180'),
+    false);
 });
 
 test('generic source reports partial when its configured rules produce no facts', async () => {

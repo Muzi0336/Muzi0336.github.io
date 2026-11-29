@@ -25,7 +25,7 @@ function validateSource(source, index) {
   assert(source && typeof source === 'object', label + ' must be an object.');
   assert(/^[a-z0-9][a-z0-9._-]+$/.test(source.id || ''),
     label + '.id is invalid.');
-  assert(['lanqiao', 'ncccu', 'html'].includes(source.parser),
+  assert(['lanqiao', 'ncccu', 'html', 'sanchuang-api'].includes(source.parser),
     label + '.parser is unsupported.');
   if (source.parser === 'html') {
     assert(source.extract && typeof source.extract === 'object',
@@ -33,6 +33,16 @@ function validateSource(source, index) {
     assert(source.extract.documentOnly === true ||
       Array.isArray(source.extract.rules) && source.extract.rules.length,
     label + '.extract.rules must be a non-empty array unless documentOnly is true.');
+  }
+  if (source.parser === 'sanchuang-api') {
+    assert(source.extract && typeof source.extract === 'object',
+      label + '.extract is required for sanchuang-api sources.');
+    assert(Array.isArray(source.extract.noticeRules) &&
+      source.extract.noticeRules.length,
+    label + '.extract.noticeRules must be a non-empty array.');
+    assert(Number.isInteger(source.extract.recentLimit) &&
+      source.extract.recentLimit > 0 && source.extract.recentLimit <= 50,
+    label + '.extract.recentLimit must be between 1 and 50.');
   }
   assert(/^[a-z0-9][a-z0-9._-]+$/.test(source.family || ''),
     label + '.family is invalid.');

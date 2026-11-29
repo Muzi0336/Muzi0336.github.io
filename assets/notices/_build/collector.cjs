@@ -567,6 +567,196 @@ function parseGenericHtml(html, options) {
   };
 }
 
+function parseSanchuangNotice(record, options) {
+  const opts = options || {};
+  const source = opts.sourceDefinition || {};
+  const extract = source.extract || {};
+  assert(record && typeof record === 'object', 'Sanchuang API record must be an object.');
+  const noticeId = Number(record.id);
+  assert(Number.isInteger(noticeId) && noticeId > 0,
+    'Sanchuang API record id is invalid.');
+  assert(typeof record.title === 'string' && record.title.trim(),
+    'Sanchuang API record title is missing.');
+  const publishedAt = String(record.createTime || '').slice(0, 10);
+  assert(/^\d{4}-\d{2}-\d{2}$/.test(publishedAt),
+    'Sanchuang API record createTime is invalid.');
+  const bodyHtml = String(record.content || '');
+  const bodyText = htmlText(bodyHtml);
+  const canonicalUrl = 'https://www.3chuang.net/#/news-notice-detail/' + noticeId;
+  const scope = clone(extract.scope || {
+    season: extract.season || source.season || '',
+    region: '全国',
+    group: '',
+    stage: '全部阶段'
+  });
+  const rules = Array.isArray(extract.noticeRules) ? extract.noticeRules : [];
+  const rule = rules.find((item) => Number(item.noticeId) === noticeId);
+  const matches = new Map();
+  const reasons = [];
+  const factRecords = [];
+  const fieldEvidence = {};
+
+  function addMatch(trackId) {
+    if (!trackId) return;
+    matches.set('sanchuang:' + trackId, {
+      contestId: 'sanchuang',
+      trackId,
+      score: 1200,
+      reasons: ['sanchuang-notice-rule']
+    });
+  }
+
+  if (rule) {
+    addMatch(rule.trackId);
+    if (rule.metadataOnly) {
+      reasons.push(rule.reviewReason || 'official-notice-metadata-only');
+    }
+    if (rule.field) {
+      const match = bodyText.match(new RegExp(rule.regex, rule.flags || 'i'));
+      if (!match) {
+        reasons.push('official-rule-missing:' + noticeId);
+      } else if (/暂定|拟定|预计|待定|另行通知/.test(match[0])) {
+        reasons.push('tentative-date-needs-review:' + noticeId);
+      } else {
+        const groups = match.groups || {};
+        const year = Number(groups.year || rule.year ||
+          extract.year || publishedAt.slice(0, 4));
+        const month = Number(groups.month);
+        const day = Number(groups.day);
+        let value;
+        try {
+          value = groups.hour
+            ? shanghaiDateTime(year, month, day,
+              Number(groups.hour), Number(groups.minute || 0))
+            : pureDate(year, month, day);
+        } catch (error) {
+          reasons.push('official-date-invalid:' + noticeId);
+        }
+        if (value) {
+          const evidence = {
+            kind: 'official-notice',
+            locator: canonicalUrl,
+            label: source.title || '三创赛官网公告',
+            excerpt: match[0],
+            verification: {
+              status: 'single-source',
+              sourceIds: [source.id]
+            }
+          };
+          factRecords.push({
+            contestId: 'sanchuang',
+            trackId: rule.trackId,
+            phase: rule.phase,
+            field: rule.field,
+            value,
+            evidence,
+            scope: clone(scope)
+          });
+          fieldEvidence['sanchuang:' + rule.trackId + ':' +
+            rule.phase + ':' + rule.field] = evidence;
+        }
+      }
+    }
+  } else {
+    const universe = [record.title, bodyText].join(' ');
+    if (/国际赛/.test(universe)) {
+      addMatch('sanchuang-international');
+      reasons.push('international-no-explicit-date');
+    } else if (/第十七届/.test(universe)) {
+      addMatch('sanchuang-domestic');
+      reasons.push('new-official-notice-needs-review');
+    }
+  }
+  if (!factRecords.length && !reasons.length) {
+    reasons.push('official-notice-metadata-only');
+  }
+
+  const attachments = extractAttachments(bodyHtml, { url: canonicalUrl })
+    .slice(0, Number(source.limits && source.limits.maxAttachmentsPerNotice) || 20);
+  return {
+    sourceId: source.id,
+    officialId: '3chuang-notice-' + noticeId,
+    canonicalUrl,
+    title: record.title.trim(),
+    publishedAt,
+    recordType: 'notice',
+    bodyText,
+    bodyHtml,
+    facts: {},
+    factRecords,
+    fieldEvidence,
+    explicitMatches: [...matches.values()],
+    scope,
+    attachments,
+    relations: [],
+    review: {
+      required: reasons.length > 0,
+      reasons: [...new Set(reasons)].sort()
+    }
+  };
+}
+
+async function collectSanchuangApi(options) {
+  const opts = options || {};
+  const source = opts.sourceDefinition || {};
+  assert(source.parser === 'sanchuang-api',
+    'Sanchuang API collector requires a sanchuang-api source config.');
+  const recentLimit = Math.max(1, Math.min(
+    Number(opts.maxDetails || source.limits && source.limits.maxDetails ||
+      source.extract && source.extract.recentLimit || 10),
+    50
+  ));
+  const apiUrl = new URL(opts.url || source.url);
+  apiUrl.searchParams.set('pageNum', '1');
+  apiUrl.searchParams.set('pageSize', String(recentLimit));
+  apiUrl.searchParams.set('status', '1');
+  const fetched = await fetchText(apiUrl.href, {
+    fetch: opts.fetch,
+    allowedHosts: source.hosts || [],
+    timeoutMs: opts.timeoutMs || source.limits && source.limits.timeoutMs,
+    maxBytes: opts.maxBytes || source.limits && source.limits.maxBytes,
+    accept: 'application/json'
+  });
+  let payload;
+  try {
+    payload = JSON.parse(fetched.text);
+  } catch (error) {
+    throw new Error('Sanchuang API returned invalid JSON: ' + error.message);
+  }
+  assert(payload && payload.code === 200, 'Sanchuang API returned a non-200 status.');
+  assert(payload.data && Array.isArray(payload.data.records),
+    'Sanchuang API response records are missing.');
+  const records = payload.data.records.slice(0, recentLimit);
+  const items = [];
+  const failures = [];
+  for (const record of records) {
+    try {
+      items.push(parseSanchuangNotice(record, { sourceDefinition: source }));
+    } catch (error) {
+      failures.push({
+        sourceId: source.id,
+        scope: 'record',
+        officialId: record && record.id ? '3chuang-notice-' + record.id : '',
+        url: apiUrl.href,
+        message: error.message
+      });
+    }
+  }
+  assert(items.length, 'Sanchuang API did not return any valid notice records.');
+  return {
+    source: {
+      id: source.id,
+      status: failures.length ? 'partial' : 'ok',
+      pages: 1,
+      items: items.length,
+      recordsScanned: records.length,
+      sourceStatus: 'approved'
+    },
+    items,
+    failures
+  };
+}
+
 function pad(value) {
   return String(value).padStart(2, '0');
 }
@@ -2014,6 +2204,7 @@ async function collectGenericHtml(options) {
 
 collectLanqiao.sourceId = 'lanqiao-individual';
 collectNcccu.sourceId = 'ncccu-2026';
+collectSanchuangApi.sourceId = 'sanchuang-api-2026';
 
 async function collectAll(options) {
   const opts = options || {};
@@ -2024,7 +2215,8 @@ async function collectAll(options) {
   const parsers = {
     lanqiao: collectLanqiao,
     ncccu: collectNcccu,
-    html: collectGenericHtml
+    html: collectGenericHtml,
+    'sanchuang-api': collectSanchuangApi
   };
   const collectors = opts.collectors || config.sources
     .filter((source) => source.enabled !== false)
@@ -2126,6 +2318,8 @@ module.exports = {
   parseNcccuIndex,
   parseNcccuDetail,
   parseGenericHtml,
+  parseSanchuangNotice,
+  collectSanchuangApi,
   extractDocumentFacts,
   hydrateItemDocuments,
   inspectDownloadedDocument,
