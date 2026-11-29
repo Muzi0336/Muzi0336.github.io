@@ -552,6 +552,92 @@ test('deterministic document rules bind explicit dates to tracks and stages with
       record.trackId === 'computer-challenge-programming').evidence.extraction, 'ocr');
   });
 
+test('document rules reject mixed, negated, cancelled and conflicting sentence semantics', () => {
+  const config = sources.loadSourceConfig();
+  const item = collector.extractDocumentFacts({
+    sourceId: 'doc-family',
+    canonicalUrl: 'https://docs.example.test/ambiguous',
+    title: '程序设计挑战赛 2027 通知',
+    bodyText: '',
+    facts: {},
+    factRecords: [],
+    fieldEvidence: {},
+    matches: [{
+      contestId: 'computer-challenge',
+      trackId: 'computer-challenge-programming'
+    }],
+    scope: { season: '2027', region: '全国', group: '本科', stage: '全部阶段' },
+    documents: [{
+      id: 'pdf-1',
+      kind: 'pdf',
+      locator: 'https://docs.example.test/ambiguous.pdf',
+      filename: 'ambiguous.pdf',
+      pages: [{
+        page: 1,
+        text: '报名截止2027年4月1日，比赛2027年5月1日。'
+      }, {
+        page: 2,
+        text: '报名开始2027年4月1日至2027年4月20日截止。'
+      }, {
+        page: 3,
+        text: '比赛不在2027年5月1日举行，时间另行通知。'
+      }, {
+        page: 4,
+        text: '比赛已取消，原定2027年5月1日。'
+      }]
+    }],
+    review: { required: false, reasons: [] }
+  }, { targets: config.trackTargets });
+  const byField = Object.fromEntries(item.factRecords.map((record) => [
+    record.field,
+    record.value
+  ]));
+  assert.equal(byField.registrationStart, '2027-04-01');
+  assert.equal(byField.registrationEnd, '2027-04-20');
+  assert.equal(byField.examDate, undefined);
+  assert.equal(item.documentFactReasons.includes('document-sentence-multiple-semantics'), true);
+  assert.equal(item.documentFactReasons.includes('document-date-invalid-context'), true);
+
+  const conflict = collector.extractDocumentFacts({
+    sourceId: 'doc-family',
+    canonicalUrl: 'https://docs.example.test/conflict',
+    title: 'Office高级应用赛通知',
+    bodyText: '',
+    facts: {},
+    factRecords: [{
+      contestId: 'computer-challenge',
+      trackId: 'computer-challenge-office',
+      phase: 'registration',
+      field: 'registrationEnd',
+      value: '2026-11-24',
+      evidence: {
+        kind: 'official-notice',
+        locator: 'https://docs.example.test/existing#1',
+        label: '已有来源',
+        excerpt: '报名截止 2026-11-24'
+      }
+    }],
+    fieldEvidence: {},
+    matches: [{
+      contestId: 'computer-challenge',
+      trackId: 'computer-challenge-office'
+    }],
+    scope: { season: '2026', region: '全国', group: '本科', stage: '全部阶段' },
+    documents: [{
+      id: 'pdf-2',
+      kind: 'pdf',
+      locator: 'https://docs.example.test/conflict.pdf',
+      filename: 'conflict.pdf',
+      pages: [{ page: 1, text: 'Office高级应用赛报名截止：2026年11月25日。' }]
+    }],
+    review: { required: false, reasons: [] }
+  }, { targets: config.trackTargets });
+  assert.equal(conflict.factRecords.length, 0);
+  assert.equal(conflict.documentFactReasons.some((reason) =>
+    reason.startsWith('document-fact-conflict:')), true);
+  assert.equal(conflict.review.required, true);
+});
+
 test('no-AI end-to-end pipeline uses HTML, PDF, DOCX and OCR rules through cross-check, archive and PR report',
   async () => {
     const previousKey = process.env.NOTICE_AI_API_KEY;

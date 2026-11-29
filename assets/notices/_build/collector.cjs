@@ -737,12 +737,15 @@ function documentFieldsForSentence(text) {
   const registration = /报名/.test(text);
   const submission = /提交/.test(text);
   const exam = /考试|比赛|竞赛|决赛/.test(text);
+  const range = /至|到|—|–|~|～/.test(text);
   if (registration) {
+    if (range) return ['registrationStart', 'registrationEnd'];
     if (/开始|启动/.test(text)) return ['registrationStart'];
     if (/截止|结束/.test(text)) return ['registrationEnd'];
     if (/报名时间|报名日期/.test(text)) return ['registrationStart', 'registrationEnd'];
   }
   if (submission) {
+    if (range) return ['submissionStart', 'submissionEnd'];
     if (/开始/.test(text)) return ['submissionStart'];
     if (/截止|结束/.test(text)) return ['submissionEnd'];
     if (/提交时间|提交日期/.test(text)) return ['submissionStart', 'submissionEnd'];
@@ -750,10 +753,22 @@ function documentFieldsForSentence(text) {
   if (exam) {
     if (/开始/.test(text)) return ['examStart'];
     if (/结束/.test(text)) return ['examEnd'];
-    if (/至|到|—|–|~|～/.test(text)) return ['examStart', 'examEnd'];
+    if (range) return ['examStart', 'examEnd'];
     return ['examDate'];
   }
   return [];
+}
+
+function documentSentenceSemanticCount(text) {
+  return [
+    /报名/.test(text),
+    /提交/.test(text),
+    /考试|比赛|竞赛|决赛/.test(text)
+  ].filter(Boolean).length;
+}
+
+function documentSentenceRejectedByContext(text) {
+  return /取消|不(?:再)?(?:在[^，。；]*)?举行|不在[^，。；]*举行|延期|另行通知|未定|待定|原定/.test(text);
 }
 
 function documentPieces(document) {
@@ -806,6 +821,14 @@ function extractDocumentFacts(item, options) {
         .map((value) => value.trim())
         .filter(Boolean);
       for (const sentence of sentences) {
+        if (documentSentenceSemanticCount(sentence) > 1) {
+          reasons.push('document-sentence-multiple-semantics');
+          continue;
+        }
+        if (documentSentenceRejectedByContext(sentence)) {
+          reasons.push('document-date-invalid-context');
+          continue;
+        }
         const fields = documentFieldsForSentence(sentence);
         if (!fields.length) continue;
         DOCUMENT_DATE_RE.lastIndex = 0;
@@ -893,13 +916,29 @@ function extractDocumentFacts(item, options) {
     factRecords.push(record);
     fieldEvidence[key] = record.evidence;
   }
-  const existingKeys = new Set((next.factRecords || []).map((record) =>
-    record.contestId + ':' + record.trackId + ':' + record.phase + ':' + record.field));
-  next.factRecords = (next.factRecords || []).concat(
-    factRecords.filter((record) => !existingKeys.has(
-      record.contestId + ':' + record.trackId + ':' + record.phase + ':' + record.field
-    ))
-  );
+  const existingByKey = new Map((next.factRecords || []).map((record) => [
+    record.contestId + ':' + record.trackId + ':' + record.phase + ':' + record.field,
+    record
+  ]));
+  let mergedRecords = (next.factRecords || []).slice();
+  const conflictedKeys = new Set();
+  for (const record of factRecords) {
+    const key = record.contestId + ':' + record.trackId + ':' + record.phase + ':' + record.field;
+    const existing = existingByKey.get(key);
+    if (conflictedKeys.has(key)) continue;
+    if (existing) {
+      if (String(existing.value) === String(record.value)) continue;
+      reasons.push('document-fact-conflict:' + key);
+      conflictedKeys.add(key);
+      mergedRecords = mergedRecords.filter((entry) =>
+        entry.contestId + ':' + entry.trackId + ':' + entry.phase + ':' + entry.field !== key);
+      delete fieldEvidence[key];
+      continue;
+    }
+    existingByKey.set(key, record);
+    mergedRecords.push(record);
+  }
+  next.factRecords = mergedRecords;
   const matchMap = new Map((next.matches || []).map((match) => [
     match.contestId + ':' + match.trackId,
     match
