@@ -7,6 +7,10 @@
  * - examStart / examEnd：比赛开始与结束。
  * - examDate：只有比赛日期、没有具体时刻时使用。
  * - events：多阶段时间线。日期节点支持 start/end/at/date，非精确月份节点使用 text。
+ *   event.phase 使用 submission / competition / registration / national /
+ *   announcement / finished，表达阶段和常规通知优先级。
+ * - schedule.noticeHref 指向赛道通知；event.noticeHref 可指向更精确的阶段锚点。
+ *   候选会原样带出经验证的 noticeHref、noticeId、stageId。
  * - verifiedAt：原仓库整理日期，不是实时核验时间。
  * - season / note：赛季与通知补充。
  * - override：postponed / cancelled / pending，优先于所有日期状态。
@@ -21,6 +25,14 @@
  * - flatten(contests) => 独立赛事/赛道实体数组；tracks 容器不会被父级 schedule 补时。
  * - notificationEntries(contests, now = new Date()) =>
  *   [{ contest, state, nextAt, nextLabel, nextField }]，按独立下一节点排序。
+ * - recentNoticeEntries(contests, now = new Date(), limit = 6) =>
+ *   { visible, all }。每项为 { key, entry, state, phase, noticeHref, noticeId,
+ *   stageId }；key 由赛道身份、
+ *   phase 和事件序号组成，同 event 在相同 now/输入下稳定，同赛道同 phase
+ *   的不同 event 也不会复用。entry 是 flatten 后的实体。
+ *   all 默认只含 active、未来 30 天和待定文本；仅当该 primary cohort 完全为空时，
+ *   才整体切换到 180 天内最近未来的 bounded fallback，远端日期不进入通知。
+ *   同级候选按北京时间 6 小时 clock bucket 在父赛事、赛道之间确定性轮换。
  * - sortContests(contests, now = new Date()) => 新数组，不修改输入。
  * - formatDate(value) => 北京时间 YYYY.MM.DD 或 YYYY.MM.DD HH:mm；
  *   纯日期字符串只显示年月日，无效值返回空字符串。
@@ -31,8 +43,30 @@
   'use strict';
 
   var SHANGHAI_OFFSET_MS = 8 * 60 * 60 * 1000;
+  var HOUR_MS = 60 * 60 * 1000;
   var DAY_MS = 24 * 60 * 60 * 1000;
   var URGENT_WINDOW_MS = 72 * 60 * 60 * 1000;
+  var NOTICE_URGENT_WINDOW_MS = 24 * HOUR_MS;
+  var NOTICE_REGULAR_WINDOW_MS = 30 * DAY_MS;
+  var NOTICE_FALLBACK_WINDOW_MS = 180 * DAY_MS;
+  var NOTICE_ROTATION_BUCKET_MS = 6 * HOUR_MS;
+  var DEFAULT_NOTICE_LIMIT = 6;
+  var NOTICE_PHASES = [
+    'submission',
+    'competition',
+    'registration',
+    'national',
+    'announcement',
+    'finished'
+  ];
+  var NOTICE_PHASE_PRIORITY = {
+    submission: 0,
+    competition: 1,
+    registration: 2,
+    national: 3,
+    announcement: 4,
+    finished: 5
+  };
   var PURE_DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
   var LOCAL_DATE_TIME_RE = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,3}))?)?$/;
   var dateFormatter;
@@ -329,9 +363,11 @@
     var deadlineIsToday = isPureDateString(info.startRaw) &&
       sameShanghaiDay(parseDateValue(info.startRaw, false), now);
     if (type === 'registration') {
+      if (info.start && info.end && now < info.start) return '报名即将开始';
       return deadlineIsToday ? '今日截止' : '报名中';
     }
     if (type === 'submission') {
+      if (info.start && info.end && now < info.start) return '提交即将开始';
       return deadlineIsToday ? '今日提交截止' : '提交中';
     }
     if (type === 'exam') return '备赛中';
@@ -345,6 +381,8 @@
     var type = eventType(event);
     var label = futureEventLabel(event, info, now);
     var detailDate = eventRangeText(event, info);
+    var beforeRangeStart = info.start && info.end && now < info.start;
+    if (beforeRangeStart) nodeAt = info.start;
     var tone = nodeAt && nodeAt.getTime() - now.getTime() <= URGENT_WINDOW_MS ? 'urgent' : 'accent';
     if (!info.deadlineTypes && type !== 'exam') tone = 'neutral';
     return withNext({
@@ -355,7 +393,9 @@
       nextAt: nodeAt,
       nextValue: info.deadlineTypes ? info.startRaw : info.startRaw,
       ended: false
-    }, event.label || '赛事节点', '');
+    }, beforeRangeStart
+      ? (type === 'registration' ? '报名开始' : '提交开始')
+      : (event.label || '赛事节点'), '');
   }
 
   function activeEventState(event, info, now) {
@@ -691,6 +731,611 @@
     };
   }
 
+  function normalizeNoticePhase(value) {
+    value = typeof value === 'string' ? value.trim().toLowerCase() : '';
+    return NOTICE_PHASES.indexOf(value) >= 0 ? value : '';
+  }
+
+  function noticePhaseForEvent(event) {
+    var phase = normalizeNoticePhase(event && event.phase);
+    if (phase) return phase;
+    var type = eventType(event);
+    if (type === 'submission' || type === 'registration' || type === 'competition' ||
+        type === 'national' || type === 'finished') {
+      return type;
+    }
+    if (type === 'announcement' || type === 'award' || type === 'qualification') {
+      return 'announcement';
+    }
+    if (type === 'exam') {
+      return /总决赛|全国决赛|国赛/.test(String(event.label || ''))
+        ? 'national'
+        : 'competition';
+    }
+    return 'announcement';
+  }
+
+  function noticePhaseRank(phase) {
+    return Object.prototype.hasOwnProperty.call(NOTICE_PHASE_PRIORITY, phase)
+      ? NOTICE_PHASE_PRIORITY[phase]
+      : NOTICE_PHASE_PRIORITY.announcement;
+  }
+
+  function noticeIdentity(entry, index) {
+    var contest = entry && entry.contest && typeof entry.contest === 'object'
+      ? entry.contest
+      : entry || {};
+    var parentKey = String(entry && entry.parentId || contest.id ||
+      contest.name || ('contest-' + index));
+    var trackKey = String(entry && (entry.trackId || entry.track && entry.track.id) ||
+      entry && entry.id || ('track-' + index));
+    return {
+      entryKey: String(entry && entry.id || (parentKey + ':' + trackKey + ':' + index)),
+      parentKey: parentKey,
+      trackKey: trackKey,
+      pairKey: parentKey + '|' + trackKey
+    };
+  }
+
+  function noticeLinkInfo(event, schedule) {
+    var href = String(
+      event && event.noticeHref || schedule && schedule.noticeHref || ''
+    ).trim();
+    var probe = href.replace(/[\u0000-\u0020\u007f]+/g, '');
+    if (/^(?:javascript|data|vbscript|file|blob):/i.test(probe) ||
+        /^[\\/]{2}/.test(href) || href.indexOf('\\') >= 0 ||
+        /^[a-z][a-z0-9+.-]*:/i.test(probe) && !/^https?:/i.test(probe)) {
+      href = '';
+    }
+    var stageId = String(event && (event.stageId || event.id) || '').trim();
+    var noticeId = String(event && event.noticeId || '').trim();
+    if (href) {
+      try {
+        var parsed = new URL(href, 'https://example.invalid/assets/notices/index.json');
+        noticeId = noticeId || parsed.searchParams.get('id') || '';
+        stageId = parsed.hash ? decodeURIComponent(parsed.hash.slice(1)) : stageId;
+      } catch (error) {
+        var query = href.match(/[?&]id=([^&#]+)/);
+        var hash = href.match(/#([^&]+)/);
+        noticeId = noticeId || (query ? decodeURIComponent(query[1]) : '');
+        stageId = stageId || (hash ? decodeURIComponent(hash[1]) : '');
+      }
+      if (stageId && href.indexOf('#') < 0) href += '#' + encodeURIComponent(stageId);
+    }
+    return {
+      noticeHref: href,
+      noticeId: noticeId,
+      stageId: stageId
+    };
+  }
+
+  function textMonthWindow(text) {
+    text = typeof text === 'string' ? text : '';
+    var years = [];
+    var months = [];
+    var match;
+    var yearRe = /(\d{4})\s*年/g;
+    var monthRe = /(\d{1,2})\s*月/g;
+    while ((match = yearRe.exec(text))) {
+      years.push({ index: match.index, value: Number(match[1]) });
+    }
+    while ((match = monthRe.exec(text))) {
+      months.push({ index: match.index, value: Number(match[1]) });
+    }
+    if (!months.length) return null;
+
+    var previousYear = null;
+    var windows = [];
+    months.forEach(function (item) {
+      if (item.value < 1 || item.value > 12) return;
+      var year = null;
+      years.forEach(function (candidate) {
+        if (candidate.index <= item.index) year = candidate.value;
+      });
+      year = year || previousYear;
+      if (!year) return;
+      previousYear = year;
+      var start = shanghaiDayStart(year, item.value, 1);
+      var end = item.value === 12
+        ? shanghaiDayStart(year + 1, 1, 1)
+        : shanghaiDayStart(year, item.value + 1, 1);
+      if (start && end) windows.push({ start: start, end: end });
+    });
+    if (!windows.length) return null;
+    return windows.reduce(function (result, item) {
+      if (!result) return { start: item.start, end: item.end };
+      if (item.start < result.start) result.start = item.start;
+      if (item.end > result.end) result.end = item.end;
+      return result;
+    }, null);
+  }
+
+  function rawOnShanghaiDay(raw, now) {
+    var date = parseDateValue(raw, false);
+    return !!date && sameShanghaiDay(date, now);
+  }
+
+  function eventOnShanghaiDay(info, now) {
+    return rawOnShanghaiDay(info.startRaw, now) || rawOnShanghaiDay(info.endRaw, now);
+  }
+
+  function eventForNoticePhase(event, phase) {
+    var type = eventType(event);
+    var targetType = '';
+    if ((phase === 'competition' || phase === 'national') && type !== 'exam') {
+      targetType = 'exam';
+    } else if (phase === 'registration' && type !== 'registration') {
+      targetType = 'registration';
+    } else if (phase === 'submission' && type !== 'submission') {
+      targetType = 'submission';
+    }
+    return targetType ? Object.assign({}, event, { type: targetType }) : event;
+  }
+
+  function noticePendingLabel(phase) {
+    var labels = {
+      submission: '提交时间待公布',
+      competition: '比赛时间待公布',
+      registration: '报名时间待公布',
+      national: '全国总决赛待公布'
+    };
+    return labels[phase] || '';
+  }
+
+  function noticeStateForEvent(event, phase, now) {
+    var shaped = eventForNoticePhase(event, phase);
+    var info = eventDateInfo(shaped);
+    var state = null;
+    var textWindow = null;
+
+    if (!info.start && !info.end) {
+      if (!event.text) return null;
+      textWindow = textMonthWindow(event.text);
+      if (textWindow && textWindow.end <= now) return null;
+      state = pendingEventState(shaped);
+      state.label = event.pendingLabel || noticePendingLabel(phase) || state.label;
+      state.nextValue = event.text;
+    } else {
+      state = activeEventState(shaped, info, now);
+      if (!state && info.start && info.end && now >= info.start && now < info.end) {
+        var rangeState = futureEventState(shaped, info, now);
+        if (rangeState) {
+          state = withNext(Object.assign({}, rangeState), event.label || '赛事节点', 'events');
+          state.nextAt = info.end;
+          state.nextValue = info.endRaw || info.startRaw;
+          state.nextLabel = event.label || '赛事节点';
+          state.active = true;
+        }
+      }
+      if (!state) {
+        var nodeAt = eventNodeAt(info);
+        if (nodeAt && nodeAt > now) state = futureEventState(shaped, info, now);
+      }
+    }
+    if (!state) return null;
+    state.phase = phase;
+    state.nextValue = state.nextValue || info.startRaw || info.endRaw || event.text || '';
+    return { state: state, info: info, textWindow: textWindow, event: event };
+  }
+
+  function noticeFieldEvents(schedule) {
+    var items = [];
+    if (schedule.registrationStart || schedule.registrationEnd) {
+      items.push({
+        event: {
+          type: 'registration', phase: 'registration', label: '报名',
+          start: schedule.registrationStart || '',
+          end: schedule.registrationEnd || ''
+        },
+        key: 'field:registration'
+      });
+    }
+    if (schedule.submissionStart || schedule.submissionEnd) {
+      items.push({
+        event: {
+          type: 'submission', phase: 'submission', label: '作品 / 方案提交',
+          start: schedule.submissionStart || '',
+          end: schedule.submissionEnd || ''
+        },
+        key: 'field:submission'
+      });
+    }
+    if (schedule.examStart || schedule.examEnd || schedule.examDate) {
+      items.push({
+        event: {
+          type: 'exam', phase: 'competition', label: '比赛',
+          start: schedule.examStart || schedule.examDate || '',
+          end: schedule.examEnd || ''
+        },
+        key: 'field:exam'
+      });
+    }
+    return items;
+  }
+
+  function activeFinishedEvent(event, now) {
+    if (!event || event.status === 'withdrawn') return null;
+    var info = eventDateInfo(event);
+    if (!info.start || !info.end || now < info.start || now >= info.end) return null;
+    return {
+      event: event,
+      info: info,
+      state: {
+        key: 'finished',
+        label: String(event.pendingLabel || event.label || '阶段结束'),
+        tone: 'muted',
+        detail: String(event.label || '结束公告') + '：' +
+          formatDate(info.startRaw || info.start) + ' 至 ' +
+          formatDate(info.endRaw || info.end) + '。',
+        phase: 'finished',
+        urgent: false,
+        nextAt: info.end,
+        nextLabel: '结束时间',
+        nextField: 'events',
+        nextValue: info.endRaw || info.startRaw || '',
+        awaiting: false,
+        ended: false
+      }
+    };
+  }
+
+  function noticeCandidatesForEntry(entry, index, now, primaryCutoff, fallbackCutoff) {
+    var identity = noticeIdentity(entry, index);
+    var schedule = entry && entry.schedule && typeof entry.schedule === 'object'
+      ? entry.schedule
+      : {};
+    var override = effectiveOverride(entry, schedule);
+    var candidates = [];
+    var phaseSeen = {};
+
+    function add(notice, phase, sourceKey, options) {
+      if (!notice) return;
+      var state = notice.state;
+      var info = notice.info || {};
+      var stateAt = state.nextAt ? state.nextAt.getTime() : Number.POSITIVE_INFINITY;
+      var activeCompetition = (phase === 'competition' || phase === 'national') &&
+        !!info.start && now >= info.start && (!info.end || now < info.end);
+      var deadlineAt = (phase === 'registration' || phase === 'submission')
+        ? state.nextAt
+        : null;
+      var urgent = !options || options.urgent !== false
+        ? (activeCompetition || eventOnShanghaiDay(info, now) ||
+        (deadlineAt && deadlineAt > now &&
+          deadlineAt.getTime() - now.getTime() <= NOTICE_URGENT_WINDOW_MS))
+        : false;
+      var windowRank = 0;
+
+      if (!urgent) {
+        if (notice.textWindow) {
+          if (notice.textWindow.start > primaryCutoff) windowRank = 1;
+          if (notice.textWindow.start > fallbackCutoff) return;
+        } else if (state.nextAt && stateAt > primaryCutoff) {
+          windowRank = 1;
+          if (stateAt > fallbackCutoff) return;
+        } else if (!state.nextAt && !state.awaiting) {
+          return;
+        }
+      }
+
+      phaseSeen[phase] = true;
+      state.phase = phase;
+      var link = noticeLinkInfo(notice.event, schedule);
+      state.status = String(notice.event && notice.event.status || '');
+      state.countdownEligible = !notice.event || notice.event.countdownEligible !== false;
+      state.urgent = !!urgent;
+      state.nextAt = state.nextAt || null;
+      state.nextValue = state.nextValue || '';
+      state.nextLabel = state.nextAt && state.nextLabel ? state.nextLabel : '';
+      state.nextField = state.nextField || phase;
+      state.noticeHref = link.noticeHref;
+      state.noticeId = link.noticeId;
+      state.stageId = link.stageId;
+      candidates.push({
+        entry: entry,
+        state: state,
+        phase: phase,
+        urgent: !!urgent,
+        override: false,
+        windowRank: urgent ? 0 : windowRank,
+        nextAtMs: stateAt,
+        entryKey: identity.entryKey,
+        parentKey: identity.parentKey,
+        trackKey: identity.trackKey,
+        pairKey: identity.pairKey,
+        candidateKey: identity.entryKey + '|' + phase + '|' + sourceKey,
+        noticeHref: link.noticeHref,
+        noticeId: link.noticeId,
+        stageId: link.stageId
+      });
+    }
+
+    if (override) {
+      var overrideNoticeState = overrideState(override, schedule);
+      var overrideLink = noticeLinkInfo(null, schedule);
+      candidates.push({
+        entry: entry,
+        state: Object.assign(overrideNoticeState, {
+          phase: 'announcement',
+          urgent: true,
+          nextValue: '',
+          nextField: 'override'
+        }),
+        phase: 'announcement',
+        urgent: true,
+        override: true,
+        windowRank: 0,
+        nextAtMs: Number.POSITIVE_INFINITY,
+        entryKey: identity.entryKey,
+        parentKey: identity.parentKey,
+        trackKey: identity.trackKey,
+        pairKey: identity.pairKey,
+        candidateKey: identity.entryKey + '|override|' + override,
+        noticeHref: overrideLink.noticeHref,
+        noticeId: overrideLink.noticeId,
+        stageId: overrideLink.stageId
+      });
+      return candidates;
+    }
+    if (entry && entry.placeholder === true) return candidates;
+
+    var events = Array.isArray(schedule.events) ? schedule.events : [];
+    var reachedFinished = [];
+    events.forEach(function (event, eventIndex) {
+      if (!event || noticePhaseForEvent(event) !== 'finished') return;
+      var info = eventDateInfo(event);
+      var finishedAt = info.end || info.start;
+      if (finishedAt && now >= finishedAt) {
+        reachedFinished.push({ index: eventIndex, at: finishedAt });
+      }
+    });
+    events.forEach(function (event, eventIndex) {
+      if (!event || typeof event !== 'object') return;
+      var phase = noticePhaseForEvent(event);
+      phaseSeen[phase] = true;
+      if (phase === 'finished') {
+        add(activeFinishedEvent(event, now), phase, 'event:' + eventIndex, {
+          urgent: false
+        });
+        return;
+      }
+      if (event.status === 'withdrawn' || event.countdownEligible === false) return;
+      var rawInfo = eventDateInfo(event);
+      if (!rawInfo.start && !rawInfo.end && event.text &&
+          reachedFinished.some(function (finished) {
+            return finished.index > eventIndex;
+          })) {
+        return;
+      }
+      add(noticeStateForEvent(event, phase, now), phase, 'event:' + eventIndex);
+    });
+    noticeFieldEvents(schedule).forEach(function (item) {
+      var phase = noticePhaseForEvent(item.event);
+      if (phaseSeen[phase]) return;
+      add(noticeStateForEvent(item.event, phase, now), phase, item.key);
+    });
+    return candidates;
+  }
+
+  function compareNoticeText(left, right) {
+    if (left === right) return 0;
+    return left < right ? -1 : 1;
+  }
+
+  function sortRegularNotices(left, right) {
+    if (left.phaseRank !== right.phaseRank) return left.phaseRank - right.phaseRank;
+    if (left.nextAtMs !== right.nextAtMs) return left.nextAtMs - right.nextAtMs;
+    return compareNoticeText(left.entryKey, right.entryKey) ||
+      compareNoticeText(left.candidateKey, right.candidateKey);
+  }
+
+  function sortUrgentNotices(left, right) {
+    if (left.override !== right.override) return left.override ? -1 : 1;
+    return sortRegularNotices(left, right);
+  }
+
+  function sortVisibleNotices(left, right) {
+    if (left.urgent !== right.urgent) return left.urgent ? -1 : 1;
+    return left.urgent ? sortUrgentNotices(left, right) : sortRegularNotices(left, right);
+  }
+
+  function rotateNoticeList(list, offset) {
+    if (!list.length) return [];
+    var shift = ((offset % list.length) + list.length) % list.length;
+    return list.slice(shift).concat(list.slice(0, shift));
+  }
+
+  function noticeRotationBucket(now) {
+    return Math.floor((now.getTime() + SHANGHAI_OFFSET_MS) / NOTICE_ROTATION_BUCKET_MS);
+  }
+
+  function selectFairTiedNotices(candidates, count, now) {
+    if (!candidates.length || count <= 0) return [];
+    var bucket = noticeRotationBucket(now);
+    var parentMap = {};
+    candidates.forEach(function (candidate) {
+      var parent = parentMap[candidate.parentKey] ||
+        (parentMap[candidate.parentKey] = { key: candidate.parentKey, tracks: {} });
+      var track = parent.tracks[candidate.trackKey] ||
+        (parent.tracks[candidate.trackKey] = []);
+      track.push(candidate);
+    });
+
+    var parentKeys = Object.keys(parentMap).sort(compareNoticeText);
+    var parents = rotateNoticeList(parentKeys, bucket).map(function (key) {
+      var parent = parentMap[key];
+      var baseIndex = parentKeys.indexOf(key);
+      var trackKeys = Object.keys(parent.tracks).sort(compareNoticeText);
+      var trackOffset = Math.floor(bucket / parentKeys.length) + baseIndex;
+      parent.tracks = rotateNoticeList(trackKeys, trackOffset).map(function (trackKey) {
+        return parent.tracks[trackKey].slice().sort(sortRegularNotices);
+      });
+      return parent;
+    });
+
+    var selected = [];
+    var maxTracks = parents.reduce(function (max, parent) {
+      return Math.max(max, parent.tracks.length);
+    }, 0);
+    var maxDepth = parents.reduce(function (max, parent) {
+      return parent.tracks.reduce(function (depth, track) {
+        return Math.max(depth, track.length);
+      }, max);
+    }, 0);
+    for (var depth = 0; depth < maxDepth && selected.length < count; depth += 1) {
+      for (var tier = 0; tier < maxTracks && selected.length < count; tier += 1) {
+        parents.forEach(function (parent) {
+          if (selected.length < count && parent.tracks[tier] && parent.tracks[tier][depth]) {
+            selected.push(parent.tracks[tier][depth]);
+          }
+        });
+      }
+    }
+    return selected;
+  }
+
+  function selectFairNotices(candidates, count, now) {
+    var remaining = candidates.slice().sort(sortRegularNotices);
+    var selected = [];
+    while (remaining.length && selected.length < count) {
+      var earliest = remaining[0].nextAtMs;
+      var tied = remaining.filter(function (candidate) {
+        return candidate.nextAtMs === earliest;
+      });
+      var picked = selectFairTiedNotices(tied, count - selected.length, now);
+      if (!picked.length) break;
+      var pickedKeys = {};
+      picked.forEach(function (candidate) {
+        pickedKeys[candidate.candidateKey] = true;
+        selected.push(candidate);
+      });
+      remaining = remaining.filter(function (candidate) {
+        return !pickedKeys[candidate.candidateKey];
+      });
+    }
+    return selected;
+  }
+
+  function selectRegularNotices(regular, count, now) {
+    var selected = [];
+    NOTICE_PHASES.forEach(function (phase) {
+      if (phase === 'finished' || selected.length >= count) return;
+      var tier = regular.filter(function (candidate) {
+        return candidate.windowRank === 0 && candidate.phase === phase;
+      });
+      selected = selected.concat(selectFairNotices(tier, count - selected.length, now));
+    });
+
+    if (selected.length < count) {
+      var finishedTier = regular.filter(function (candidate) {
+        return candidate.windowRank === 0 && candidate.phase === 'finished';
+      });
+      selected = selected.concat(selectFairNotices(
+        finishedTier,
+        count - selected.length,
+        now
+      ));
+    }
+
+    if (selected.length < count) {
+      var fallback = regular.filter(function (candidate) {
+        return candidate.windowRank === 1;
+      }).sort(function (left, right) {
+        if (left.nextAtMs !== right.nextAtMs) return left.nextAtMs - right.nextAtMs;
+        if (left.phaseRank !== right.phaseRank) return left.phaseRank - right.phaseRank;
+        return compareNoticeText(left.entryKey, right.entryKey) ||
+          compareNoticeText(left.candidateKey, right.candidateKey);
+      });
+      selected = selected.concat(fallback.slice(0, count - selected.length));
+    }
+    return selected;
+  }
+
+  function normalizeNoticeLimit(value) {
+    if (value === null || value === undefined || value === '') {
+      return DEFAULT_NOTICE_LIMIT;
+    }
+    var number = Number(value);
+    return isFinite(number) ? Math.max(0, Math.floor(number)) : DEFAULT_NOTICE_LIMIT;
+  }
+
+  function publicNotice(candidate) {
+    return {
+      key: candidate.candidateKey,
+      entry: candidate.entry,
+      state: candidate.state,
+      phase: candidate.phase,
+      noticeHref: candidate.noticeHref || candidate.state.noticeHref || '',
+      noticeId: candidate.noticeId || candidate.state.noticeId || '',
+      stageId: candidate.stageId || candidate.state.stageId || ''
+    };
+  }
+
+  function recentNoticeEntries(contests, nowValue, limit) {
+    var now = coerceNow(nowValue);
+    var primaryCutoff = now.getTime() + NOTICE_REGULAR_WINDOW_MS;
+    var fallbackCutoff = now.getTime() + NOTICE_FALLBACK_WINDOW_MS;
+    var candidates = [];
+    flatten(contests).forEach(function (entry, index) {
+      candidates = candidates.concat(
+        noticeCandidatesForEntry(entry, index, now, primaryCutoff, fallbackCutoff)
+      );
+    });
+    candidates.forEach(function (candidate) {
+      candidate.phaseRank = noticePhaseRank(candidate.phase);
+    });
+
+    var urgent = candidates.filter(function (candidate) {
+      return candidate.urgent;
+    }).sort(sortUrgentNotices);
+    var regular = candidates.filter(function (candidate) {
+      return !candidate.urgent;
+    }).sort(sortRegularNotices);
+    var primary = urgent.concat(regular.filter(function (candidate) {
+      return candidate.windowRank === 0;
+    })).sort(sortVisibleNotices);
+    var fallback = regular.filter(function (candidate) {
+      return candidate.windowRank === 1;
+    }).sort(sortRegularNotices);
+    var cohort = primary.length ? primary : fallback;
+    var cohortUrgent = cohort.filter(function (candidate) {
+      return candidate.urgent;
+    });
+    var cohortRegular = cohort.filter(function (candidate) {
+      return !candidate.urgent;
+    });
+    var normalizedLimit = normalizeNoticeLimit(limit);
+    var visibleUrgent = cohortUrgent.slice(0, normalizedLimit);
+    var usedPairs = {};
+    visibleUrgent.forEach(function (candidate) {
+      usedPairs[candidate.pairKey] = true;
+    });
+
+    var alternatives = cohortRegular.filter(function (candidate) {
+      return !usedPairs[candidate.pairKey];
+    });
+    var repeated = cohortRegular.filter(function (candidate) {
+      return usedPairs[candidate.pairKey];
+    });
+    var visibleRegular = selectRegularNotices(
+      alternatives,
+      normalizedLimit - visibleUrgent.length,
+      now
+    );
+    if (visibleRegular.length < normalizedLimit - visibleUrgent.length) {
+      visibleRegular = visibleRegular.concat(selectRegularNotices(
+        repeated,
+        normalizedLimit - visibleUrgent.length - visibleRegular.length,
+        now
+      ));
+    }
+    var visible = visibleUrgent.concat(visibleRegular).sort(sortVisibleNotices);
+
+    return {
+      visible: visible.map(publicNotice),
+      all: cohort.map(publicNotice)
+    };
+  }
+
   function flatten(contests) {
     var list = Array.isArray(contests) ? contests : [];
     var entries = [];
@@ -792,7 +1437,8 @@
     sortContests: sortContests,
     formatDate: formatDate,
     flatten: flatten,
-    notificationEntries: notificationEntries
+    notificationEntries: notificationEntries,
+    recentNoticeEntries: recentNoticeEntries
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

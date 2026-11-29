@@ -1,0 +1,149 @@
+{
+  "id": "lanqiao",
+  "name": "蓝桥杯",
+  "domain": "全国赛事",
+  "status": "多赛项赛程已录入",
+  "summary": "软件赛、电子赛、人工智能赛、专项赛、视觉艺术设计赛和数字科技创新赛分别安排；同日组别合并展示。",
+  "stats": [
+    "6 个赛项",
+    "2026–2027 赛程",
+    "2012—2026 真题"
+  ],
+  "entry": {
+    "href": "problems/lanqiao/index.html",
+    "label": "进入蓝桥杯备考"
+  },
+  "tracks": [
+    {
+      "id": "lanqiao-software",
+      "name": "软件赛",
+      "task": "个人赛 · C/C++、Java、Python、Web、软件测试、网络安全",
+      "entry": {
+        "href": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html",
+        "label": "查看软件赛报名页"
+      },
+      "practice": {
+        "href": "problems/lanqiao/index.html",
+        "label": "进入软件赛历年真题"
+      },
+      "source": {
+        "label": "蓝桥杯官网 · 个人赛",
+        "href": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "lanqiao-electronics",
+      "name": "电子赛",
+      "task": "个人赛 · 单片机、嵌入式、EDA、FPGA、物联网、5G",
+      "entry": {
+        "href": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html",
+        "label": "查看电子赛报名页"
+      },
+      "detail": {
+        "href": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html",
+        "label": "查看电子赛详情"
+      },
+      "source": {
+        "label": "蓝桥杯官网 · 个人赛",
+        "href": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "lanqiao-ai",
+      "name": "人工智能赛",
+      "task": "个人赛 · 智能体开发、AI 模型应用开发、数据分析与可视化",
+      "entry": {
+        "href": "https://dasai.lanqiao.cn/match/ai/sign-up",
+        "label": "查看人工智能赛"
+      },
+      "detail": {
+        "href": "https://dasai.lanqiao.cn/match/ai/sign-up",
+        "label": "查看人工智能赛详情"
+      },
+      "source": {
+        "label": "蓝桥杯官网 · 人工智能赛",
+        "href": "https://dasai.lanqiao.cn/match/ai/sign-up"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "lanqiao-special",
+      "name": "专项赛",
+      "task": "鸿蒙应用开发 · 大学组",
+      "entry": {
+        "href": "https://dasai.lanqiao.cn/match/special/sign-up",
+        "label": "查看专项赛"
+      },
+      "detail": {
+        "href": "https://dasai.lanqiao.cn/match/special/sign-up",
+        "label": "查看专项赛详情"
+      },
+      "source": {
+        "label": "蓝桥杯官网 · 个人赛",
+        "href": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "lanqiao-visual-design",
+      "name": "视觉艺术设计赛",
+      "task": "团队赛 1–3 人 · 海报、文创、UI、插画、视频、动画、AIGC、环境艺术、工业产品、包装",
+      "entry": {
+        "href": "https://design.lanqiao.cn",
+        "label": "查看视觉艺术设计赛"
+      },
+      "detail": {
+        "href": "https://design.lanqiao.cn",
+        "label": "查看视觉艺术设计赛详情"
+      },
+      "source": {
+        "label": "蓝桥杯设计赛官网",
+        "href": "https://design.lanqiao.cn"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "lanqiao-digital-tech",
+      "name": "数字科技创新赛",
+      "task": "团队赛 · 数字科技应用创新、智能装备数字化建模",
+      "entry": {
+        "href": "https://dasai.lanqiao.cn/match/innovation/sign-up/matchdetail",
+        "label": "查看数字科技创新赛"
+      },
+      "detail": {
+        "href": "https://dasai.lanqiao.cn/match/innovation/sign-up/matchdetail",
+        "label": "查看数字科技创新赛详情"
+      },
+      "source": {
+        "label": "蓝桥杯官网 · 数字科技创新赛",
+        "href": "https://dasai.lanqiao.cn/match/innovation/sign-up/matchdetail"
+      },
+      "modules": [],
+      "override": ""
+    }
+  ],
+  "modules": [
+    {
+      "href": "problems/lanqiao/index.html",
+      "label": "历年真题",
+      "note": "按年份选择省赛与国赛"
+    },
+    {
+      "href": "problems/lanqiao/bank.html",
+      "label": "全部题目",
+      "note": "按年份、组别和赛段筛题"
+    }
+  ],
+  "source": {
+    "label": "蓝桥杯官网",
+    "href": "https://dasai.lanqiao.cn/"
+  },
+  "archiveOrder": 1
+}

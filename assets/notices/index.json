@@ -1,0 +1,4314 @@
+{
+  "contests": [
+    {
+      "id": "lanqiao",
+      "name": "蓝桥杯",
+      "domain": "全国赛事",
+      "status": "多赛项赛程已录入",
+      "summary": "软件赛、电子赛、人工智能赛、专项赛、视觉艺术设计赛和数字科技创新赛分别安排；同日组别合并展示。",
+      "stats": [
+        "6 个赛项",
+        "2026–2027 赛程",
+        "2012—2026 真题"
+      ],
+      "entry": {
+        "href": "problems/lanqiao/index.html",
+        "label": "进入蓝桥杯备考"
+      },
+      "tracks": [
+        {
+          "id": "lanqiao-software",
+          "name": "软件赛",
+          "task": "个人赛 · C/C++、Java、Python、Web、软件测试、网络安全",
+          "entry": {
+            "href": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html",
+            "label": "查看软件赛报名页"
+          },
+          "practice": {
+            "href": "problems/lanqiao/index.html",
+            "label": "进入软件赛历年真题"
+          },
+          "source": {
+            "label": "蓝桥杯官网 · 个人赛",
+            "href": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html"
+          },
+          "modules": [],
+          "override": "",
+          "schedule": {
+            "events": [
+              {
+                "type": "registration",
+                "phase": "registration",
+                "label": "报名截止",
+                "phaseId": "lanqiao-software--registration--registration-registration-item",
+                "noticeId": "lanqiao-individual-official",
+                "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-software--registration--registration-registration-item",
+                "status": "active",
+                "countdownEligible": true,
+                "evidence": {
+                  "kind": "official-structured",
+                  "locator": "contest-updates.json#/patches/1/schedule/registrationEnd",
+                  "label": "官网结构化报名窗口：registrationStart / registrationEnd"
+                },
+                "start": "2026-10-08T10:00:00+08:00",
+                "end": "2026-12-18T14:00:00+08:00"
+              }
+            ],
+            "registrationStart": "2026-10-08T10:00:00+08:00",
+            "registrationEnd": "2026-12-18T14:00:00+08:00",
+            "noticeId": "lanqiao-individual-official",
+            "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-software--registration--registration-registration-item",
+            "noticeIds": [
+              "lanqiao-individual-official"
+            ],
+            "note": "赛程由公告档案中的当前有效阶段生成。"
+          }
+        },
+        {
+          "id": "lanqiao-electronics",
+          "name": "电子赛",
+          "task": "个人赛 · 单片机、嵌入式、EDA、FPGA、物联网、5G",
+          "entry": {
+            "href": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html",
+            "label": "查看电子赛报名页"
+          },
+          "detail": {
+            "href": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html",
+            "label": "查看电子赛详情"
+          },
+          "source": {
+            "label": "蓝桥杯官网 · 个人赛",
+            "href": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html"
+          },
+          "modules": [],
+          "override": "",
+          "schedule": {
+            "events": [
+              {
+                "type": "registration",
+                "phase": "registration",
+                "label": "报名截止",
+                "phaseId": "lanqiao-electronics--registration--registration-registration-item",
+                "noticeId": "lanqiao-individual-official",
+                "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-electronics--registration--registration-registration-item",
+                "status": "active",
+                "countdownEligible": true,
+                "evidence": {
+                  "kind": "official-structured",
+                  "locator": "contest-updates.json#/patches/0/schedule/registrationEnd",
+                  "label": "官网结构化报名窗口：registrationStart / registrationEnd"
+                },
+                "start": "2026-10-08T10:00:00+08:00",
+                "end": "2026-12-18T14:00:00+08:00"
+              }
+            ],
+            "registrationStart": "2026-10-08T10:00:00+08:00",
+            "registrationEnd": "2026-12-18T14:00:00+08:00",
+            "noticeId": "lanqiao-individual-official",
+            "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-electronics--registration--registration-registration-item",
+            "noticeIds": [
+              "lanqiao-individual-official"
+            ],
+            "note": "赛程由公告档案中的当前有效阶段生成。"
+          }
+        },
+        {
+          "id": "lanqiao-ai",
+          "name": "人工智能赛",
+          "task": "个人赛 · 智能体开发、AI 模型应用开发、数据分析与可视化",
+          "entry": {
+            "href": "https://dasai.lanqiao.cn/match/ai/sign-up",
+            "label": "查看人工智能赛"
+          },
+          "detail": {
+            "href": "https://dasai.lanqiao.cn/match/ai/sign-up",
+            "label": "查看人工智能赛详情"
+          },
+          "source": {
+            "label": "蓝桥杯官网 · 人工智能赛",
+            "href": "https://dasai.lanqiao.cn/match/ai/sign-up"
+          },
+          "modules": [],
+          "override": ""
+        },
+        {
+          "id": "lanqiao-special",
+          "name": "专项赛",
+          "task": "鸿蒙应用开发 · 大学组",
+          "entry": {
+            "href": "https://dasai.lanqiao.cn/match/special/sign-up",
+            "label": "查看专项赛"
+          },
+          "detail": {
+            "href": "https://dasai.lanqiao.cn/match/special/sign-up",
+            "label": "查看专项赛详情"
+          },
+          "source": {
+            "label": "蓝桥杯官网 · 个人赛",
+            "href": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html"
+          },
+          "modules": [],
+          "override": "",
+          "schedule": {
+            "events": [
+              {
+                "type": "registration",
+                "phase": "registration",
+                "label": "报名截止",
+                "phaseId": "lanqiao-special--registration--registration-registration-item",
+                "noticeId": "lanqiao-individual-official",
+                "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-special--registration--registration-registration-item",
+                "status": "active",
+                "countdownEligible": true,
+                "evidence": {
+                  "kind": "official-structured",
+                  "locator": "contest-updates.json#/patches/2/schedule/registrationEnd",
+                  "label": "官网结构化报名窗口：registrationStart / registrationEnd"
+                },
+                "start": "2026-10-08T10:00:00+08:00",
+                "end": "2026-12-18T14:00:00+08:00"
+              }
+            ],
+            "registrationStart": "2026-10-08T10:00:00+08:00",
+            "registrationEnd": "2026-12-18T14:00:00+08:00",
+            "noticeId": "lanqiao-individual-official",
+            "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-special--registration--registration-registration-item",
+            "noticeIds": [
+              "lanqiao-individual-official"
+            ],
+            "note": "赛程由公告档案中的当前有效阶段生成。"
+          }
+        },
+        {
+          "id": "lanqiao-visual-design",
+          "name": "视觉艺术设计赛",
+          "task": "团队赛 1–3 人 · 海报、文创、UI、插画、视频、动画、AIGC、环境艺术、工业产品、包装",
+          "entry": {
+            "href": "https://design.lanqiao.cn",
+            "label": "查看视觉艺术设计赛"
+          },
+          "detail": {
+            "href": "https://design.lanqiao.cn",
+            "label": "查看视觉艺术设计赛详情"
+          },
+          "source": {
+            "label": "蓝桥杯设计赛官网",
+            "href": "https://design.lanqiao.cn"
+          },
+          "modules": [],
+          "override": ""
+        },
+        {
+          "id": "lanqiao-digital-tech",
+          "name": "数字科技创新赛",
+          "task": "团队赛 · 数字科技应用创新、智能装备数字化建模",
+          "entry": {
+            "href": "https://dasai.lanqiao.cn/match/innovation/sign-up/matchdetail",
+            "label": "查看数字科技创新赛"
+          },
+          "detail": {
+            "href": "https://dasai.lanqiao.cn/match/innovation/sign-up/matchdetail",
+            "label": "查看数字科技创新赛详情"
+          },
+          "source": {
+            "label": "蓝桥杯官网 · 数字科技创新赛",
+            "href": "https://dasai.lanqiao.cn/match/innovation/sign-up/matchdetail"
+          },
+          "modules": [],
+          "override": ""
+        }
+      ],
+      "modules": [
+        {
+          "href": "problems/lanqiao/index.html",
+          "label": "历年真题",
+          "note": "按年份选择省赛与国赛"
+        },
+        {
+          "href": "problems/lanqiao/bank.html",
+          "label": "全部题目",
+          "note": "按年份、组别和赛段筛题"
+        }
+      ],
+      "source": {
+        "label": "蓝桥杯官网",
+        "href": "https://dasai.lanqiao.cn/"
+      },
+      "archiveOrder": 1
+    },
+    {
+      "id": "computer-challenge",
+      "name": "计算机挑战赛",
+      "domain": "全国赛事",
+      "status": "参考赛程已录入",
+      "summary": "已登记 5 个赛道的参考时间；具体安排仍以赛事主办方通知为准。",
+      "stats": [
+        "5 个赛道",
+        "2026 参考赛程",
+        "通用语言资料"
+      ],
+      "entry": {
+        "href": "problems/contest/languages.html",
+        "label": "进入计算机挑战赛"
+      },
+      "tracks": [
+        {
+          "id": "computer-challenge-big-data",
+          "name": "大数据挑战赛",
+          "task": "团队赛",
+          "detail": {
+            "href": "problems/contest/languages.html#computer-challenge-big-data",
+            "label": "查看大数据挑战赛详情"
+          },
+          "source": {
+            "label": "全国高校计算机能力挑战赛官网",
+            "href": "https://www.ncccu.org.cn/"
+          },
+          "modules": [],
+          "override": ""
+        },
+        {
+          "id": "computer-challenge-ai",
+          "name": "人工智能挑战赛",
+          "task": "团队赛",
+          "detail": {
+            "href": "problems/contest/languages.html#computer-challenge-ai",
+            "label": "查看人工智能挑战赛详情"
+          },
+          "source": {
+            "label": "全国高校计算机能力挑战赛官网",
+            "href": "https://www.ncccu.org.cn/"
+          },
+          "modules": [],
+          "override": ""
+        },
+        {
+          "id": "computer-challenge-digital-media",
+          "name": "数字媒体创新设计赛",
+          "task": "团队赛",
+          "detail": {
+            "href": "problems/contest/languages.html#computer-challenge-digital-media",
+            "label": "查看数字媒体创新设计赛详情"
+          },
+          "source": {
+            "label": "全国高校计算机能力挑战赛官网",
+            "href": "https://www.ncccu.org.cn/"
+          },
+          "modules": [],
+          "override": "",
+          "schedule": {
+            "events": [
+              {
+                "type": "registration",
+                "phase": "registration",
+                "label": "报名截止",
+                "phaseId": "computer-challenge-digital-media--registration--registration-registration-item",
+                "noticeId": "ncccu-2026-official",
+                "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-digital-media--registration--registration-registration-item",
+                "status": "active",
+                "countdownEligible": true,
+                "evidence": {
+                  "kind": "official-structured",
+                  "locator": "contest-updates.json#/patches/5/schedule/registrationEnd",
+                  "label": "官网结构化时间：registrationEnd"
+                },
+                "at": "2026-11-19"
+              },
+              {
+                "type": "submission",
+                "phase": "submission",
+                "label": "作品提交截止",
+                "phaseId": "computer-challenge-digital-media--submission--submission-submission-item",
+                "noticeId": "ncccu-2026-official",
+                "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-digital-media--submission--submission-submission-item",
+                "status": "active",
+                "countdownEligible": true,
+                "evidence": {
+                  "kind": "official-structured",
+                  "locator": "contest-updates.json#/patches/5/schedule/submissionEnd",
+                  "label": "官网结构化时间：submissionEnd"
+                },
+                "at": "2026-11-19"
+              }
+            ],
+            "registrationEnd": "2026-11-19",
+            "submissionEnd": "2026-11-19",
+            "noticeId": "ncccu-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-digital-media--registration--registration-registration-item",
+            "noticeIds": [
+              "ncccu-2026-official"
+            ],
+            "note": "赛程由公告档案中的当前有效阶段生成。"
+          }
+        },
+        {
+          "id": "computer-challenge-office",
+          "name": "Office 高级应用赛",
+          "task": "个人赛",
+          "detail": {
+            "href": "problems/contest/languages.html#computer-challenge-office",
+            "label": "查看 Office 高级应用赛详情"
+          },
+          "source": {
+            "label": "全国高校计算机能力挑战赛官网",
+            "href": "https://www.ncccu.org.cn/"
+          },
+          "modules": [],
+          "override": "",
+          "schedule": {
+            "events": [
+              {
+                "type": "registration",
+                "phase": "registration",
+                "label": "报名截止",
+                "phaseId": "computer-challenge-office--registration--registration-registration-item",
+                "noticeId": "ncccu-2026-official",
+                "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-office--registration--registration-registration-item",
+                "status": "active",
+                "countdownEligible": true,
+                "evidence": {
+                  "kind": "official-structured",
+                  "locator": "contest-updates.json#/patches/6/schedule/registrationEnd",
+                  "label": "官网结构化时间：registrationEnd"
+                },
+                "at": "2026-11-25"
+              },
+              {
+                "type": "exam",
+                "phase": "competition",
+                "label": "区域赛 / 省赛考试",
+                "phaseId": "computer-challenge-office--competition--exam-competition-item",
+                "noticeId": "ncccu-2026-official",
+                "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-office--competition--exam-competition-item",
+                "status": "active",
+                "countdownEligible": true,
+                "evidence": {
+                  "kind": "official-structured",
+                  "locator": "contest-updates.json#/patches/6/schedule/examDate",
+                  "label": "官网结构化时间：examDate"
+                },
+                "date": "2026-11-28"
+              }
+            ],
+            "registrationEnd": "2026-11-25",
+            "examDate": "2026-11-28",
+            "noticeId": "ncccu-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-office--registration--registration-registration-item",
+            "noticeIds": [
+              "ncccu-2026-official"
+            ],
+            "note": "赛程由公告档案中的当前有效阶段生成。"
+          }
+        },
+        {
+          "id": "computer-challenge-programming",
+          "name": "程序设计挑战赛",
+          "task": "个人赛",
+          "detail": {
+            "href": "problems/contest/languages.html#computer-challenge-programming",
+            "label": "查看程序设计挑战赛详情"
+          },
+          "practice": {
+            "href": "problems/contest/languages.html#languages",
+            "label": "进入程序设计题库"
+          },
+          "source": {
+            "label": "全国高校计算机能力挑战赛官网",
+            "href": "https://www.ncccu.org.cn/"
+          },
+          "modules": [],
+          "override": "",
+          "schedule": {
+            "events": [
+              {
+                "type": "registration",
+                "phase": "registration",
+                "label": "报名截止",
+                "phaseId": "computer-challenge-programming--registration--registration-registration-item",
+                "noticeId": "ncccu-2026-official",
+                "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-programming--registration--registration-registration-item",
+                "status": "active",
+                "countdownEligible": true,
+                "evidence": {
+                  "kind": "official-structured",
+                  "locator": "contest-updates.json#/patches/7/schedule/registrationEnd",
+                  "label": "官网结构化时间：registrationEnd"
+                },
+                "at": "2026-11-25"
+              },
+              {
+                "type": "exam",
+                "phase": "competition",
+                "label": "区域赛 / 省赛考试",
+                "phaseId": "computer-challenge-programming--competition--exam-competition-item",
+                "noticeId": "ncccu-2026-official",
+                "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-programming--competition--exam-competition-item",
+                "status": "active",
+                "countdownEligible": true,
+                "evidence": {
+                  "kind": "official-structured",
+                  "locator": "contest-updates.json#/patches/7/schedule/examDate",
+                  "label": "官网结构化时间：examDate"
+                },
+                "date": "2026-11-29"
+              }
+            ],
+            "registrationEnd": "2026-11-25",
+            "examDate": "2026-11-29",
+            "noticeId": "ncccu-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-programming--registration--registration-registration-item",
+            "noticeIds": [
+              "ncccu-2026-official"
+            ],
+            "note": "赛程由公告档案中的当前有效阶段生成。"
+          }
+        }
+      ],
+      "modules": [
+        {
+          "href": "problems/contest/index.html",
+          "label": "C 语言",
+          "note": "指针、结构体与基础算法"
+        },
+        {
+          "href": "problems/contest/cpp/index.html",
+          "label": "C++",
+          "note": "STL、类与竞赛写法"
+        },
+        {
+          "href": "problems/contest/java/index.html",
+          "label": "Java",
+          "note": "集合、字符串与面向对象"
+        },
+        {
+          "href": "problems/contest/python/index.html",
+          "label": "Python",
+          "note": "列表、字典与内置库"
+        }
+      ],
+      "source": {
+        "label": "计算机挑战赛官网",
+        "href": "https://www.ncccu.org.cn/"
+      },
+      "archiveOrder": 2
+    },
+    {
+      "id": "future-programming-contest",
+      "name": "下一项程序设计赛事",
+      "domain": "待公布",
+      "status": "赛程待公布",
+      "summary": "目录预留位置。赛事名称、日期、题数与报名方式均以主办方后续通知为准。",
+      "stats": [],
+      "modules": [],
+      "source": {
+        "label": "待公布",
+        "href": ""
+      },
+      "placeholder": true,
+      "archiveOrder": 3
+    }
+  ],
+  "notices": [
+    {
+      "revision": 1,
+      "recordedAt": null,
+      "archivedAt": "2026-11-29",
+      "status": "needs-review",
+      "kind": "official",
+      "title": "蓝桥杯官网 · 人工智能赛",
+      "url": "https://dasai.lanqiao.cn/match/ai/sign-up",
+      "publishedAt": null,
+      "summary": "三个科目均安排在 2027-04-24 09:00—13:00，按日期合并展示。",
+      "reviewReason": "",
+      "contestId": "lanqiao",
+      "trackId": "lanqiao-ai",
+      "contestName": "蓝桥杯",
+      "trackName": "人工智能赛",
+      "attachments": [],
+      "relations": [],
+      "phases": [
+        {
+          "id": "lanqiao-ai--competition--exam-competition-ai",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-ai",
+          "phase": "competition",
+          "label": "省赛 / 全国选拔赛：三个 AI 科目",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-ai/schedule/events/1",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-ai-official#lanqiao-ai--competition--exam-competition-ai",
+          "countdownEligible": false,
+          "start": "2027-04-24T09:00:00+08:00",
+          "end": "2027-04-24T13:00:00+08:00"
+        },
+        {
+          "id": "lanqiao-ai--registration--registration-registration-item",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-ai",
+          "phase": "registration",
+          "label": "报名截止",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-ai/schedule/events/0",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-ai-official#lanqiao-ai--registration--registration-registration-item",
+          "countdownEligible": false,
+          "at": "2026-12-18T14:00:00+08:00"
+        },
+        {
+          "id": "lanqiao-ai--national--announcement-national-item",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-ai",
+          "phase": "national",
+          "label": "全国总决赛",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "unknown",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-ai/schedule/events/2",
+            "label": "原目录未给出精确阶段日期"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-ai-official#lanqiao-ai--national--announcement-national-item",
+          "countdownEligible": false,
+          "text": "时间待官网后续通知"
+        }
+      ],
+      "contentHash": "fc05fb4c3892d326ecaa41aa18e21f269e24ba16c40805704842910bbb276b05",
+      "id": "lanqiao-ai-official",
+      "sourceId": "lanqiao-ai",
+      "source": {
+        "id": "lanqiao-ai",
+        "title": "蓝桥杯官网 · 人工智能赛",
+        "label": "蓝桥杯官网 · 人工智能赛",
+        "url": "https://dasai.lanqiao.cn/match/ai/sign-up",
+        "href": "https://dasai.lanqiao.cn/match/ai/sign-up",
+        "season": "2026–2027"
+      },
+      "revisions": [
+        {
+          "revision": 1,
+          "recordedAt": null,
+          "archivedAt": "2026-11-29",
+          "status": "needs-review",
+          "contentHash": "fc05fb4c3892d326ecaa41aa18e21f269e24ba16c40805704842910bbb276b05",
+          "summary": "三个科目均安排在 2027-04-24 09:00—13:00，按日期合并展示。"
+        }
+      ],
+      "stages": [
+        {
+          "id": "lanqiao-ai--competition--exam-competition-ai",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-ai",
+          "phase": "competition",
+          "label": "省赛 / 全国选拔赛：三个 AI 科目",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-ai/schedule/events/1",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-ai-official#lanqiao-ai--competition--exam-competition-ai",
+          "countdownEligible": false,
+          "start": "2027-04-24T09:00:00+08:00",
+          "end": "2027-04-24T13:00:00+08:00"
+        },
+        {
+          "id": "lanqiao-ai--registration--registration-registration-item",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-ai",
+          "phase": "registration",
+          "label": "报名截止",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-ai/schedule/events/0",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-ai-official#lanqiao-ai--registration--registration-registration-item",
+          "countdownEligible": false,
+          "at": "2026-12-18T14:00:00+08:00"
+        },
+        {
+          "id": "lanqiao-ai--national--announcement-national-item",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-ai",
+          "phase": "national",
+          "label": "全国总决赛",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "unknown",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-ai/schedule/events/2",
+            "label": "原目录未给出精确阶段日期"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-ai-official#lanqiao-ai--national--announcement-national-item",
+          "countdownEligible": false,
+          "text": "时间待官网后续通知"
+        }
+      ],
+      "history": [
+        {
+          "revision": 1,
+          "recordedAt": null,
+          "archivedAt": "2026-11-29",
+          "status": "needs-review",
+          "changes": [
+            {
+              "field": "attachments",
+              "from": null,
+              "to": "[]"
+            },
+            {
+              "field": "phase:lanqiao-ai--competition--exam-competition-ai.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:lanqiao-ai--competition--exam-competition-ai.end",
+              "from": null,
+              "to": "2027-04-24T13:00:00+08:00"
+            },
+            {
+              "field": "phase:lanqiao-ai--competition--exam-competition-ai.evidence",
+              "from": null,
+              "to": "{\"kind\":\"legacy-reference\",\"locator\":\"contest-catalog.js#lanqiao/lanqiao-ai/schedule/events/1\",\"label\":\"原目录参考资料\"}"
+            },
+            {
+              "field": "phase:lanqiao-ai--competition--exam-competition-ai.label",
+              "from": null,
+              "to": "省赛 / 全国选拔赛：三个 AI 科目"
+            },
+            {
+              "field": "phase:lanqiao-ai--competition--exam-competition-ai.phase",
+              "from": null,
+              "to": "competition"
+            },
+            {
+              "field": "phase:lanqiao-ai--competition--exam-competition-ai.start",
+              "from": null,
+              "to": "2027-04-24T09:00:00+08:00"
+            },
+            {
+              "field": "phase:lanqiao-ai--competition--exam-competition-ai.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "phase:lanqiao-ai--national--announcement-national-item.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:lanqiao-ai--national--announcement-national-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"unknown\",\"locator\":\"contest-catalog.js#lanqiao/lanqiao-ai/schedule/events/2\",\"label\":\"原目录未给出精确阶段日期\"}"
+            },
+            {
+              "field": "phase:lanqiao-ai--national--announcement-national-item.label",
+              "from": null,
+              "to": "全国总决赛"
+            },
+            {
+              "field": "phase:lanqiao-ai--national--announcement-national-item.phase",
+              "from": null,
+              "to": "national"
+            },
+            {
+              "field": "phase:lanqiao-ai--national--announcement-national-item.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "phase:lanqiao-ai--national--announcement-national-item.text",
+              "from": null,
+              "to": "时间待官网后续通知"
+            },
+            {
+              "field": "phase:lanqiao-ai--registration--registration-registration-item.at",
+              "from": null,
+              "to": "2026-12-18T14:00:00+08:00"
+            },
+            {
+              "field": "phase:lanqiao-ai--registration--registration-registration-item.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:lanqiao-ai--registration--registration-registration-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"legacy-reference\",\"locator\":\"contest-catalog.js#lanqiao/lanqiao-ai/schedule/events/0\",\"label\":\"原目录参考资料\"}"
+            },
+            {
+              "field": "phase:lanqiao-ai--registration--registration-registration-item.label",
+              "from": null,
+              "to": "报名截止"
+            },
+            {
+              "field": "phase:lanqiao-ai--registration--registration-registration-item.phase",
+              "from": null,
+              "to": "registration"
+            },
+            {
+              "field": "phase:lanqiao-ai--registration--registration-registration-item.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "relations",
+              "from": null,
+              "to": "[]"
+            },
+            {
+              "field": "status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "summary",
+              "from": null,
+              "to": "三个科目均安排在 2027-04-24 09:00—13:00，按日期合并展示。"
+            },
+            {
+              "field": "title",
+              "from": null,
+              "to": "蓝桥杯官网 · 人工智能赛"
+            },
+            {
+              "field": "url",
+              "from": null,
+              "to": "https://dasai.lanqiao.cn/match/ai/sign-up"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "revision": 1,
+      "recordedAt": null,
+      "archivedAt": "2026-11-29",
+      "status": "needs-review",
+      "kind": "official",
+      "title": "蓝桥杯官网 · 数字科技创新赛",
+      "url": "https://dasai.lanqiao.cn/match/innovation/sign-up/matchdetail",
+      "publishedAt": null,
+      "summary": "智能装备数字化建模分大学组和职业院校组，报名与作品提交截止时间相同；数字科技应用创新按同页公开时间记录。",
+      "reviewReason": "",
+      "contestId": "lanqiao",
+      "trackId": "lanqiao-digital-tech",
+      "contestName": "蓝桥杯",
+      "trackName": "数字科技创新赛",
+      "attachments": [],
+      "relations": [],
+      "phases": [
+        {
+          "id": "lanqiao-digital-tech--submission--submission-submission-item",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-digital-tech",
+          "phase": "submission",
+          "label": "报名及方案 / 作品提交截止",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-digital-tech/schedule/events/0",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-digital-tech-official#lanqiao-digital-tech--submission--submission-submission-item",
+          "countdownEligible": false,
+          "at": "2027-04-26T14:00:00+08:00"
+        },
+        {
+          "id": "lanqiao-digital-tech--national--announcement-national-item",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-digital-tech",
+          "phase": "national",
+          "label": "智能装备数字化建模总决赛",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "unknown",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-digital-tech/schedule/events/1",
+            "label": "原目录未给出精确阶段日期"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-digital-tech-official#lanqiao-digital-tech--national--announcement-national-item",
+          "countdownEligible": false,
+          "text": "2027 年 5 月下旬或 6 月上旬，具体时间地点待官网通知"
+        }
+      ],
+      "contentHash": "a2da932a5388458f348924f2edb641149b2863a9bf8e9a1f9b1157df5c999fa1",
+      "id": "lanqiao-digital-tech-official",
+      "sourceId": "lanqiao-digital-tech",
+      "source": {
+        "id": "lanqiao-digital-tech",
+        "title": "蓝桥杯官网 · 数字科技创新赛",
+        "label": "蓝桥杯官网 · 数字科技创新赛",
+        "url": "https://dasai.lanqiao.cn/match/innovation/sign-up/matchdetail",
+        "href": "https://dasai.lanqiao.cn/match/innovation/sign-up/matchdetail",
+        "season": "2026–2027"
+      },
+      "revisions": [
+        {
+          "revision": 1,
+          "recordedAt": null,
+          "archivedAt": "2026-11-29",
+          "status": "needs-review",
+          "contentHash": "a2da932a5388458f348924f2edb641149b2863a9bf8e9a1f9b1157df5c999fa1",
+          "summary": "智能装备数字化建模分大学组和职业院校组，报名与作品提交截止时间相同；数字科技应用创新按同页公开时间记录。"
+        }
+      ],
+      "stages": [
+        {
+          "id": "lanqiao-digital-tech--submission--submission-submission-item",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-digital-tech",
+          "phase": "submission",
+          "label": "报名及方案 / 作品提交截止",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-digital-tech/schedule/events/0",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-digital-tech-official#lanqiao-digital-tech--submission--submission-submission-item",
+          "countdownEligible": false,
+          "at": "2027-04-26T14:00:00+08:00"
+        },
+        {
+          "id": "lanqiao-digital-tech--national--announcement-national-item",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-digital-tech",
+          "phase": "national",
+          "label": "智能装备数字化建模总决赛",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "unknown",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-digital-tech/schedule/events/1",
+            "label": "原目录未给出精确阶段日期"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-digital-tech-official#lanqiao-digital-tech--national--announcement-national-item",
+          "countdownEligible": false,
+          "text": "2027 年 5 月下旬或 6 月上旬，具体时间地点待官网通知"
+        }
+      ],
+      "history": [
+        {
+          "revision": 1,
+          "recordedAt": null,
+          "archivedAt": "2026-11-29",
+          "status": "needs-review",
+          "changes": [
+            {
+              "field": "attachments",
+              "from": null,
+              "to": "[]"
+            },
+            {
+              "field": "phase:lanqiao-digital-tech--national--announcement-national-item.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:lanqiao-digital-tech--national--announcement-national-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"unknown\",\"locator\":\"contest-catalog.js#lanqiao/lanqiao-digital-tech/schedule/events/1\",\"label\":\"原目录未给出精确阶段日期\"}"
+            },
+            {
+              "field": "phase:lanqiao-digital-tech--national--announcement-national-item.label",
+              "from": null,
+              "to": "智能装备数字化建模总决赛"
+            },
+            {
+              "field": "phase:lanqiao-digital-tech--national--announcement-national-item.phase",
+              "from": null,
+              "to": "national"
+            },
+            {
+              "field": "phase:lanqiao-digital-tech--national--announcement-national-item.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "phase:lanqiao-digital-tech--national--announcement-national-item.text",
+              "from": null,
+              "to": "2027 年 5 月下旬或 6 月上旬，具体时间地点待官网通知"
+            },
+            {
+              "field": "phase:lanqiao-digital-tech--submission--submission-submission-item.at",
+              "from": null,
+              "to": "2027-04-26T14:00:00+08:00"
+            },
+            {
+              "field": "phase:lanqiao-digital-tech--submission--submission-submission-item.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:lanqiao-digital-tech--submission--submission-submission-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"legacy-reference\",\"locator\":\"contest-catalog.js#lanqiao/lanqiao-digital-tech/schedule/events/0\",\"label\":\"原目录参考资料\"}"
+            },
+            {
+              "field": "phase:lanqiao-digital-tech--submission--submission-submission-item.label",
+              "from": null,
+              "to": "报名及方案 / 作品提交截止"
+            },
+            {
+              "field": "phase:lanqiao-digital-tech--submission--submission-submission-item.phase",
+              "from": null,
+              "to": "submission"
+            },
+            {
+              "field": "phase:lanqiao-digital-tech--submission--submission-submission-item.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "relations",
+              "from": null,
+              "to": "[]"
+            },
+            {
+              "field": "status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "summary",
+              "from": null,
+              "to": "智能装备数字化建模分大学组和职业院校组，报名与作品提交截止时间相同；数字科技应用创新按同页公开时间记录。"
+            },
+            {
+              "field": "title",
+              "from": null,
+              "to": "蓝桥杯官网 · 数字科技创新赛"
+            },
+            {
+              "field": "url",
+              "from": null,
+              "to": "https://dasai.lanqiao.cn/match/innovation/sign-up/matchdetail"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "revision": 1,
+      "recordedAt": null,
+      "archivedAt": "2026-11-29",
+      "status": "needs-review",
+      "kind": "official",
+      "title": "蓝桥杯全国大学生软件和信息技术大赛个人赛",
+      "url": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html",
+      "publishedAt": null,
+      "summary": "C/C++、Java、Python 设研究生组与大学 A/B/C 组；Web 为大学组、职业院校组。同科目各组日期一致，按日期合并。",
+      "reviewReason": "",
+      "contestId": "lanqiao",
+      "trackId": "lanqiao-electronics",
+      "contestName": "蓝桥杯",
+      "trackName": "电子赛",
+      "attachments": [],
+      "relations": [],
+      "phases": [
+        {
+          "id": "lanqiao-electronics--competition--exam-competition-9-00-14-00-5g-9-00-13-00",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-electronics",
+          "phase": "competition",
+          "label": "省赛：物联网 9:00—14:00；5G 9:00—13:00",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-electronics/schedule/events/2",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-electronics--competition--exam-competition-9-00-14-00-5g-9-00-13-00",
+          "countdownEligible": false,
+          "start": "2027-04-24T09:00:00+08:00",
+          "end": "2027-04-24T14:00:00+08:00"
+        },
+        {
+          "id": "lanqiao-electronics--competition--exam-competition-eda-fpga",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-electronics",
+          "phase": "competition",
+          "label": "省赛：单片机、嵌入式、EDA、FPGA",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-electronics/schedule/events/1",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-electronics--competition--exam-competition-eda-fpga",
+          "countdownEligible": false,
+          "start": "2027-04-11T09:00:00+08:00",
+          "end": "2027-04-11T14:00:00+08:00"
+        },
+        {
+          "id": "lanqiao-electronics--registration--registration-registration-item",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-electronics",
+          "phase": "registration",
+          "label": "报名截止",
+          "status": "active",
+          "evidence": {
+            "kind": "official-structured",
+            "locator": "contest-updates.json#/patches/0/schedule/registrationEnd",
+            "label": "官网结构化报名窗口：registrationStart / registrationEnd"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-electronics--registration--registration-registration-item",
+          "countdownEligible": true,
+          "start": "2026-10-08T10:00:00+08:00",
+          "end": "2026-12-18T14:00:00+08:00"
+        },
+        {
+          "id": "lanqiao-electronics--national--announcement-national-5g",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-electronics",
+          "phase": "national",
+          "label": "5G 全国总决赛",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "unknown",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-electronics/schedule/events/4",
+            "label": "原目录未给出精确阶段日期"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-electronics--national--announcement-national-5g",
+          "countdownEligible": false,
+          "text": "时间待官网后续通知"
+        },
+        {
+          "id": "lanqiao-electronics--national--exam-national-item",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-electronics",
+          "phase": "national",
+          "label": "全国总决赛（多数电子科目）",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-electronics/schedule/events/3",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-electronics--national--exam-national-item",
+          "countdownEligible": false,
+          "date": "2027-06-12"
+        },
+        {
+          "id": "lanqiao-software--competition--exam-competition-c-c-java-python-web",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-software",
+          "phase": "competition",
+          "label": "省赛：C/C++、Java、Python、Web",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-software/schedule/events/1",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-software--competition--exam-competition-c-c-java-python-web",
+          "countdownEligible": false,
+          "start": "2027-04-10T09:00:00+08:00",
+          "end": "2027-04-10T13:00:00+08:00"
+        },
+        {
+          "id": "lanqiao-software--competition--exam-competition-item",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-software",
+          "phase": "competition",
+          "label": "省赛：软件测试、网络安全",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-software/schedule/events/2",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-software--competition--exam-competition-item",
+          "countdownEligible": false,
+          "start": "2027-04-24T09:00:00+08:00",
+          "end": "2027-04-24T13:00:00+08:00"
+        },
+        {
+          "id": "lanqiao-software--registration--registration-registration-item",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-software",
+          "phase": "registration",
+          "label": "报名截止",
+          "status": "active",
+          "evidence": {
+            "kind": "official-structured",
+            "locator": "contest-updates.json#/patches/1/schedule/registrationEnd",
+            "label": "官网结构化报名窗口：registrationStart / registrationEnd"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-software--registration--registration-registration-item",
+          "countdownEligible": true,
+          "start": "2026-10-08T10:00:00+08:00",
+          "end": "2026-12-18T14:00:00+08:00"
+        },
+        {
+          "id": "lanqiao-software--national--announcement-national-item",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-software",
+          "phase": "national",
+          "label": "其他软件科目决赛",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "unknown",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-software/schedule/events/4",
+            "label": "原目录未给出精确阶段日期"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-software--national--announcement-national-item",
+          "countdownEligible": false,
+          "text": "软件测试、网络安全总决赛时间待官网后续通知"
+        },
+        {
+          "id": "lanqiao-software--national--exam-national-item",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-software",
+          "phase": "national",
+          "label": "全国总决赛（多数软件科目）",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-software/schedule/events/3",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-software--national--exam-national-item",
+          "countdownEligible": false,
+          "date": "2027-06-12"
+        },
+        {
+          "id": "lanqiao-special--competition--exam-competition-item",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-special",
+          "phase": "competition",
+          "label": "省赛 / 全国选拔赛：鸿蒙应用开发",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-special/schedule/events/1",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-special--competition--exam-competition-item",
+          "countdownEligible": false,
+          "start": "2027-04-24T09:00:00+08:00",
+          "end": "2027-04-24T13:00:00+08:00"
+        },
+        {
+          "id": "lanqiao-special--registration--registration-registration-item",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-special",
+          "phase": "registration",
+          "label": "报名截止",
+          "status": "active",
+          "evidence": {
+            "kind": "official-structured",
+            "locator": "contest-updates.json#/patches/2/schedule/registrationEnd",
+            "label": "官网结构化报名窗口：registrationStart / registrationEnd"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-special--registration--registration-registration-item",
+          "countdownEligible": true,
+          "start": "2026-10-08T10:00:00+08:00",
+          "end": "2026-12-18T14:00:00+08:00"
+        },
+        {
+          "id": "lanqiao-special--national--announcement-national-item",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-special",
+          "phase": "national",
+          "label": "全国总决赛",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "unknown",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-special/schedule/events/2",
+            "label": "原目录未给出精确阶段日期"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-special--national--announcement-national-item",
+          "countdownEligible": false,
+          "text": "时间待官网后续通知"
+        }
+      ],
+      "contentHash": "713a99fac2606ca027cf7cb5efa808d14ce16cc1d190aa48a0806d942767d7e9",
+      "id": "lanqiao-individual-official",
+      "sourceId": "lanqiao-individual",
+      "source": {
+        "id": "lanqiao-individual",
+        "title": "蓝桥杯全国大学生软件和信息技术大赛个人赛",
+        "label": "蓝桥杯全国大学生软件和信息技术大赛个人赛",
+        "url": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html",
+        "href": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html",
+        "season": "2026–2027"
+      },
+      "revisions": [
+        {
+          "revision": 1,
+          "recordedAt": null,
+          "archivedAt": "2026-11-29",
+          "status": "needs-review",
+          "contentHash": "713a99fac2606ca027cf7cb5efa808d14ce16cc1d190aa48a0806d942767d7e9",
+          "summary": "C/C++、Java、Python 设研究生组与大学 A/B/C 组；Web 为大学组、职业院校组。同科目各组日期一致，按日期合并。"
+        }
+      ],
+      "stages": [
+        {
+          "id": "lanqiao-electronics--competition--exam-competition-9-00-14-00-5g-9-00-13-00",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-electronics",
+          "phase": "competition",
+          "label": "省赛：物联网 9:00—14:00；5G 9:00—13:00",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-electronics/schedule/events/2",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-electronics--competition--exam-competition-9-00-14-00-5g-9-00-13-00",
+          "countdownEligible": false,
+          "start": "2027-04-24T09:00:00+08:00",
+          "end": "2027-04-24T14:00:00+08:00"
+        },
+        {
+          "id": "lanqiao-electronics--competition--exam-competition-eda-fpga",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-electronics",
+          "phase": "competition",
+          "label": "省赛：单片机、嵌入式、EDA、FPGA",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-electronics/schedule/events/1",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-electronics--competition--exam-competition-eda-fpga",
+          "countdownEligible": false,
+          "start": "2027-04-11T09:00:00+08:00",
+          "end": "2027-04-11T14:00:00+08:00"
+        },
+        {
+          "id": "lanqiao-electronics--registration--registration-registration-item",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-electronics",
+          "phase": "registration",
+          "label": "报名截止",
+          "status": "active",
+          "evidence": {
+            "kind": "official-structured",
+            "locator": "contest-updates.json#/patches/0/schedule/registrationEnd",
+            "label": "官网结构化报名窗口：registrationStart / registrationEnd"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-electronics--registration--registration-registration-item",
+          "countdownEligible": true,
+          "start": "2026-10-08T10:00:00+08:00",
+          "end": "2026-12-18T14:00:00+08:00"
+        },
+        {
+          "id": "lanqiao-electronics--national--announcement-national-5g",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-electronics",
+          "phase": "national",
+          "label": "5G 全国总决赛",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "unknown",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-electronics/schedule/events/4",
+            "label": "原目录未给出精确阶段日期"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-electronics--national--announcement-national-5g",
+          "countdownEligible": false,
+          "text": "时间待官网后续通知"
+        },
+        {
+          "id": "lanqiao-electronics--national--exam-national-item",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-electronics",
+          "phase": "national",
+          "label": "全国总决赛（多数电子科目）",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-electronics/schedule/events/3",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-electronics--national--exam-national-item",
+          "countdownEligible": false,
+          "date": "2027-06-12"
+        },
+        {
+          "id": "lanqiao-software--competition--exam-competition-c-c-java-python-web",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-software",
+          "phase": "competition",
+          "label": "省赛：C/C++、Java、Python、Web",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-software/schedule/events/1",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-software--competition--exam-competition-c-c-java-python-web",
+          "countdownEligible": false,
+          "start": "2027-04-10T09:00:00+08:00",
+          "end": "2027-04-10T13:00:00+08:00"
+        },
+        {
+          "id": "lanqiao-software--competition--exam-competition-item",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-software",
+          "phase": "competition",
+          "label": "省赛：软件测试、网络安全",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-software/schedule/events/2",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-software--competition--exam-competition-item",
+          "countdownEligible": false,
+          "start": "2027-04-24T09:00:00+08:00",
+          "end": "2027-04-24T13:00:00+08:00"
+        },
+        {
+          "id": "lanqiao-software--registration--registration-registration-item",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-software",
+          "phase": "registration",
+          "label": "报名截止",
+          "status": "active",
+          "evidence": {
+            "kind": "official-structured",
+            "locator": "contest-updates.json#/patches/1/schedule/registrationEnd",
+            "label": "官网结构化报名窗口：registrationStart / registrationEnd"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-software--registration--registration-registration-item",
+          "countdownEligible": true,
+          "start": "2026-10-08T10:00:00+08:00",
+          "end": "2026-12-18T14:00:00+08:00"
+        },
+        {
+          "id": "lanqiao-software--national--announcement-national-item",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-software",
+          "phase": "national",
+          "label": "其他软件科目决赛",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "unknown",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-software/schedule/events/4",
+            "label": "原目录未给出精确阶段日期"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-software--national--announcement-national-item",
+          "countdownEligible": false,
+          "text": "软件测试、网络安全总决赛时间待官网后续通知"
+        },
+        {
+          "id": "lanqiao-software--national--exam-national-item",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-software",
+          "phase": "national",
+          "label": "全国总决赛（多数软件科目）",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-software/schedule/events/3",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-software--national--exam-national-item",
+          "countdownEligible": false,
+          "date": "2027-06-12"
+        },
+        {
+          "id": "lanqiao-special--competition--exam-competition-item",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-special",
+          "phase": "competition",
+          "label": "省赛 / 全国选拔赛：鸿蒙应用开发",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-special/schedule/events/1",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-special--competition--exam-competition-item",
+          "countdownEligible": false,
+          "start": "2027-04-24T09:00:00+08:00",
+          "end": "2027-04-24T13:00:00+08:00"
+        },
+        {
+          "id": "lanqiao-special--registration--registration-registration-item",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-special",
+          "phase": "registration",
+          "label": "报名截止",
+          "status": "active",
+          "evidence": {
+            "kind": "official-structured",
+            "locator": "contest-updates.json#/patches/2/schedule/registrationEnd",
+            "label": "官网结构化报名窗口：registrationStart / registrationEnd"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-special--registration--registration-registration-item",
+          "countdownEligible": true,
+          "start": "2026-10-08T10:00:00+08:00",
+          "end": "2026-12-18T14:00:00+08:00"
+        },
+        {
+          "id": "lanqiao-special--national--announcement-national-item",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-special",
+          "phase": "national",
+          "label": "全国总决赛",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "unknown",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-special/schedule/events/2",
+            "label": "原目录未给出精确阶段日期"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-special--national--announcement-national-item",
+          "countdownEligible": false,
+          "text": "时间待官网后续通知"
+        }
+      ],
+      "history": [
+        {
+          "revision": 1,
+          "recordedAt": null,
+          "archivedAt": "2026-11-29",
+          "status": "needs-review",
+          "changes": [
+            {
+              "field": "attachments",
+              "from": null,
+              "to": "[]"
+            },
+            {
+              "field": "phase:lanqiao-electronics--competition--exam-competition-9-00-14-00-5g-9-00-13-00.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:lanqiao-electronics--competition--exam-competition-9-00-14-00-5g-9-00-13-00.end",
+              "from": null,
+              "to": "2027-04-24T14:00:00+08:00"
+            },
+            {
+              "field": "phase:lanqiao-electronics--competition--exam-competition-9-00-14-00-5g-9-00-13-00.evidence",
+              "from": null,
+              "to": "{\"kind\":\"legacy-reference\",\"locator\":\"contest-catalog.js#lanqiao/lanqiao-electronics/schedule/events/2\",\"label\":\"原目录参考资料\"}"
+            },
+            {
+              "field": "phase:lanqiao-electronics--competition--exam-competition-9-00-14-00-5g-9-00-13-00.label",
+              "from": null,
+              "to": "省赛：物联网 9:00—14:00；5G 9:00—13:00"
+            },
+            {
+              "field": "phase:lanqiao-electronics--competition--exam-competition-9-00-14-00-5g-9-00-13-00.phase",
+              "from": null,
+              "to": "competition"
+            },
+            {
+              "field": "phase:lanqiao-electronics--competition--exam-competition-9-00-14-00-5g-9-00-13-00.start",
+              "from": null,
+              "to": "2027-04-24T09:00:00+08:00"
+            },
+            {
+              "field": "phase:lanqiao-electronics--competition--exam-competition-9-00-14-00-5g-9-00-13-00.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "phase:lanqiao-electronics--competition--exam-competition-eda-fpga.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:lanqiao-electronics--competition--exam-competition-eda-fpga.end",
+              "from": null,
+              "to": "2027-04-11T14:00:00+08:00"
+            },
+            {
+              "field": "phase:lanqiao-electronics--competition--exam-competition-eda-fpga.evidence",
+              "from": null,
+              "to": "{\"kind\":\"legacy-reference\",\"locator\":\"contest-catalog.js#lanqiao/lanqiao-electronics/schedule/events/1\",\"label\":\"原目录参考资料\"}"
+            },
+            {
+              "field": "phase:lanqiao-electronics--competition--exam-competition-eda-fpga.label",
+              "from": null,
+              "to": "省赛：单片机、嵌入式、EDA、FPGA"
+            },
+            {
+              "field": "phase:lanqiao-electronics--competition--exam-competition-eda-fpga.phase",
+              "from": null,
+              "to": "competition"
+            },
+            {
+              "field": "phase:lanqiao-electronics--competition--exam-competition-eda-fpga.start",
+              "from": null,
+              "to": "2027-04-11T09:00:00+08:00"
+            },
+            {
+              "field": "phase:lanqiao-electronics--competition--exam-competition-eda-fpga.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "phase:lanqiao-electronics--national--announcement-national-5g.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:lanqiao-electronics--national--announcement-national-5g.evidence",
+              "from": null,
+              "to": "{\"kind\":\"unknown\",\"locator\":\"contest-catalog.js#lanqiao/lanqiao-electronics/schedule/events/4\",\"label\":\"原目录未给出精确阶段日期\"}"
+            },
+            {
+              "field": "phase:lanqiao-electronics--national--announcement-national-5g.label",
+              "from": null,
+              "to": "5G 全国总决赛"
+            },
+            {
+              "field": "phase:lanqiao-electronics--national--announcement-national-5g.phase",
+              "from": null,
+              "to": "national"
+            },
+            {
+              "field": "phase:lanqiao-electronics--national--announcement-national-5g.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "phase:lanqiao-electronics--national--announcement-national-5g.text",
+              "from": null,
+              "to": "时间待官网后续通知"
+            },
+            {
+              "field": "phase:lanqiao-electronics--national--exam-national-item.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:lanqiao-electronics--national--exam-national-item.date",
+              "from": null,
+              "to": "2027-06-12"
+            },
+            {
+              "field": "phase:lanqiao-electronics--national--exam-national-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"legacy-reference\",\"locator\":\"contest-catalog.js#lanqiao/lanqiao-electronics/schedule/events/3\",\"label\":\"原目录参考资料\"}"
+            },
+            {
+              "field": "phase:lanqiao-electronics--national--exam-national-item.label",
+              "from": null,
+              "to": "全国总决赛（多数电子科目）"
+            },
+            {
+              "field": "phase:lanqiao-electronics--national--exam-national-item.phase",
+              "from": null,
+              "to": "national"
+            },
+            {
+              "field": "phase:lanqiao-electronics--national--exam-national-item.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "phase:lanqiao-electronics--registration--registration-registration-item.countdownEligible",
+              "from": null,
+              "to": true
+            },
+            {
+              "field": "phase:lanqiao-electronics--registration--registration-registration-item.end",
+              "from": null,
+              "to": "2026-12-18T14:00:00+08:00"
+            },
+            {
+              "field": "phase:lanqiao-electronics--registration--registration-registration-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"official-structured\",\"locator\":\"contest-updates.json#/patches/0/schedule/registrationEnd\",\"label\":\"官网结构化报名窗口：registrationStart / registrationEnd\"}"
+            },
+            {
+              "field": "phase:lanqiao-electronics--registration--registration-registration-item.label",
+              "from": null,
+              "to": "报名截止"
+            },
+            {
+              "field": "phase:lanqiao-electronics--registration--registration-registration-item.phase",
+              "from": null,
+              "to": "registration"
+            },
+            {
+              "field": "phase:lanqiao-electronics--registration--registration-registration-item.start",
+              "from": null,
+              "to": "2026-10-08T10:00:00+08:00"
+            },
+            {
+              "field": "phase:lanqiao-electronics--registration--registration-registration-item.status",
+              "from": null,
+              "to": "active"
+            },
+            {
+              "field": "phase:lanqiao-software--competition--exam-competition-c-c-java-python-web.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:lanqiao-software--competition--exam-competition-c-c-java-python-web.end",
+              "from": null,
+              "to": "2027-04-10T13:00:00+08:00"
+            },
+            {
+              "field": "phase:lanqiao-software--competition--exam-competition-c-c-java-python-web.evidence",
+              "from": null,
+              "to": "{\"kind\":\"legacy-reference\",\"locator\":\"contest-catalog.js#lanqiao/lanqiao-software/schedule/events/1\",\"label\":\"原目录参考资料\"}"
+            },
+            {
+              "field": "phase:lanqiao-software--competition--exam-competition-c-c-java-python-web.label",
+              "from": null,
+              "to": "省赛：C/C++、Java、Python、Web"
+            },
+            {
+              "field": "phase:lanqiao-software--competition--exam-competition-c-c-java-python-web.phase",
+              "from": null,
+              "to": "competition"
+            },
+            {
+              "field": "phase:lanqiao-software--competition--exam-competition-c-c-java-python-web.start",
+              "from": null,
+              "to": "2027-04-10T09:00:00+08:00"
+            },
+            {
+              "field": "phase:lanqiao-software--competition--exam-competition-c-c-java-python-web.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "phase:lanqiao-software--competition--exam-competition-item.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:lanqiao-software--competition--exam-competition-item.end",
+              "from": null,
+              "to": "2027-04-24T13:00:00+08:00"
+            },
+            {
+              "field": "phase:lanqiao-software--competition--exam-competition-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"legacy-reference\",\"locator\":\"contest-catalog.js#lanqiao/lanqiao-software/schedule/events/2\",\"label\":\"原目录参考资料\"}"
+            },
+            {
+              "field": "phase:lanqiao-software--competition--exam-competition-item.label",
+              "from": null,
+              "to": "省赛：软件测试、网络安全"
+            },
+            {
+              "field": "phase:lanqiao-software--competition--exam-competition-item.phase",
+              "from": null,
+              "to": "competition"
+            },
+            {
+              "field": "phase:lanqiao-software--competition--exam-competition-item.start",
+              "from": null,
+              "to": "2027-04-24T09:00:00+08:00"
+            },
+            {
+              "field": "phase:lanqiao-software--competition--exam-competition-item.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "phase:lanqiao-software--national--announcement-national-item.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:lanqiao-software--national--announcement-national-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"unknown\",\"locator\":\"contest-catalog.js#lanqiao/lanqiao-software/schedule/events/4\",\"label\":\"原目录未给出精确阶段日期\"}"
+            },
+            {
+              "field": "phase:lanqiao-software--national--announcement-national-item.label",
+              "from": null,
+              "to": "其他软件科目决赛"
+            },
+            {
+              "field": "phase:lanqiao-software--national--announcement-national-item.phase",
+              "from": null,
+              "to": "national"
+            },
+            {
+              "field": "phase:lanqiao-software--national--announcement-national-item.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "phase:lanqiao-software--national--announcement-national-item.text",
+              "from": null,
+              "to": "软件测试、网络安全总决赛时间待官网后续通知"
+            },
+            {
+              "field": "phase:lanqiao-software--national--exam-national-item.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:lanqiao-software--national--exam-national-item.date",
+              "from": null,
+              "to": "2027-06-12"
+            },
+            {
+              "field": "phase:lanqiao-software--national--exam-national-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"legacy-reference\",\"locator\":\"contest-catalog.js#lanqiao/lanqiao-software/schedule/events/3\",\"label\":\"原目录参考资料\"}"
+            },
+            {
+              "field": "phase:lanqiao-software--national--exam-national-item.label",
+              "from": null,
+              "to": "全国总决赛（多数软件科目）"
+            },
+            {
+              "field": "phase:lanqiao-software--national--exam-national-item.phase",
+              "from": null,
+              "to": "national"
+            },
+            {
+              "field": "phase:lanqiao-software--national--exam-national-item.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "phase:lanqiao-software--registration--registration-registration-item.countdownEligible",
+              "from": null,
+              "to": true
+            },
+            {
+              "field": "phase:lanqiao-software--registration--registration-registration-item.end",
+              "from": null,
+              "to": "2026-12-18T14:00:00+08:00"
+            },
+            {
+              "field": "phase:lanqiao-software--registration--registration-registration-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"official-structured\",\"locator\":\"contest-updates.json#/patches/1/schedule/registrationEnd\",\"label\":\"官网结构化报名窗口：registrationStart / registrationEnd\"}"
+            },
+            {
+              "field": "phase:lanqiao-software--registration--registration-registration-item.label",
+              "from": null,
+              "to": "报名截止"
+            },
+            {
+              "field": "phase:lanqiao-software--registration--registration-registration-item.phase",
+              "from": null,
+              "to": "registration"
+            },
+            {
+              "field": "phase:lanqiao-software--registration--registration-registration-item.start",
+              "from": null,
+              "to": "2026-10-08T10:00:00+08:00"
+            },
+            {
+              "field": "phase:lanqiao-software--registration--registration-registration-item.status",
+              "from": null,
+              "to": "active"
+            },
+            {
+              "field": "phase:lanqiao-special--competition--exam-competition-item.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:lanqiao-special--competition--exam-competition-item.end",
+              "from": null,
+              "to": "2027-04-24T13:00:00+08:00"
+            },
+            {
+              "field": "phase:lanqiao-special--competition--exam-competition-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"legacy-reference\",\"locator\":\"contest-catalog.js#lanqiao/lanqiao-special/schedule/events/1\",\"label\":\"原目录参考资料\"}"
+            },
+            {
+              "field": "phase:lanqiao-special--competition--exam-competition-item.label",
+              "from": null,
+              "to": "省赛 / 全国选拔赛：鸿蒙应用开发"
+            },
+            {
+              "field": "phase:lanqiao-special--competition--exam-competition-item.phase",
+              "from": null,
+              "to": "competition"
+            },
+            {
+              "field": "phase:lanqiao-special--competition--exam-competition-item.start",
+              "from": null,
+              "to": "2027-04-24T09:00:00+08:00"
+            },
+            {
+              "field": "phase:lanqiao-special--competition--exam-competition-item.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "phase:lanqiao-special--national--announcement-national-item.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:lanqiao-special--national--announcement-national-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"unknown\",\"locator\":\"contest-catalog.js#lanqiao/lanqiao-special/schedule/events/2\",\"label\":\"原目录未给出精确阶段日期\"}"
+            },
+            {
+              "field": "phase:lanqiao-special--national--announcement-national-item.label",
+              "from": null,
+              "to": "全国总决赛"
+            },
+            {
+              "field": "phase:lanqiao-special--national--announcement-national-item.phase",
+              "from": null,
+              "to": "national"
+            },
+            {
+              "field": "phase:lanqiao-special--national--announcement-national-item.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "phase:lanqiao-special--national--announcement-national-item.text",
+              "from": null,
+              "to": "时间待官网后续通知"
+            },
+            {
+              "field": "phase:lanqiao-special--registration--registration-registration-item.countdownEligible",
+              "from": null,
+              "to": true
+            },
+            {
+              "field": "phase:lanqiao-special--registration--registration-registration-item.end",
+              "from": null,
+              "to": "2026-12-18T14:00:00+08:00"
+            },
+            {
+              "field": "phase:lanqiao-special--registration--registration-registration-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"official-structured\",\"locator\":\"contest-updates.json#/patches/2/schedule/registrationEnd\",\"label\":\"官网结构化报名窗口：registrationStart / registrationEnd\"}"
+            },
+            {
+              "field": "phase:lanqiao-special--registration--registration-registration-item.label",
+              "from": null,
+              "to": "报名截止"
+            },
+            {
+              "field": "phase:lanqiao-special--registration--registration-registration-item.phase",
+              "from": null,
+              "to": "registration"
+            },
+            {
+              "field": "phase:lanqiao-special--registration--registration-registration-item.start",
+              "from": null,
+              "to": "2026-10-08T10:00:00+08:00"
+            },
+            {
+              "field": "phase:lanqiao-special--registration--registration-registration-item.status",
+              "from": null,
+              "to": "active"
+            },
+            {
+              "field": "relations",
+              "from": null,
+              "to": "[]"
+            },
+            {
+              "field": "status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "summary",
+              "from": null,
+              "to": "C/C++、Java、Python 设研究生组与大学 A/B/C 组；Web 为大学组、职业院校组。同科目各组日期一致，按日期合并。"
+            },
+            {
+              "field": "title",
+              "from": null,
+              "to": "蓝桥杯全国大学生软件和信息技术大赛个人赛"
+            },
+            {
+              "field": "url",
+              "from": null,
+              "to": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "revision": 1,
+      "recordedAt": null,
+      "archivedAt": "2026-11-29",
+      "status": "active",
+      "kind": "official",
+      "title": "蓝桥杯设计赛官网",
+      "url": "https://design.lanqiao.cn",
+      "publishedAt": null,
+      "summary": "官网当前只公布阶段月份，未给出具体截止日或考试日，因此不显示精确倒计时。",
+      "reviewReason": "",
+      "contestId": "lanqiao",
+      "trackId": "lanqiao-visual-design",
+      "contestName": "蓝桥杯",
+      "trackName": "视觉艺术设计赛",
+      "attachments": [],
+      "relations": [],
+      "phases": [
+        {
+          "id": "lanqiao-visual-design--registration--registration-registration-item",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-visual-design",
+          "phase": "registration",
+          "label": "报名时间",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "unknown",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-visual-design/schedule/events/0",
+            "label": "原目录未给出精确阶段日期"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-visual-design-official#lanqiao-visual-design--registration--registration-registration-item",
+          "countdownEligible": false,
+          "text": "2026 年 10 月—2027 年 4 月",
+          "pendingLabel": "报名中"
+        },
+        {
+          "id": "lanqiao-visual-design--announcement--announcement-announcement-item",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-visual-design",
+          "phase": "announcement",
+          "label": "选拔赛奖项发布",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "unknown",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-visual-design/schedule/events/2",
+            "label": "原目录未给出精确阶段日期"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-visual-design-official#lanqiao-visual-design--announcement--announcement-announcement-item",
+          "countdownEligible": false,
+          "text": "2027 年 5 月—6 月"
+        },
+        {
+          "id": "lanqiao-visual-design--announcement--award-announcement-item",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-visual-design",
+          "phase": "announcement",
+          "label": "决赛奖项发布",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "unknown",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-visual-design/schedule/events/3",
+            "label": "原目录未给出精确阶段日期"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-visual-design-official#lanqiao-visual-design--announcement--award-announcement-item",
+          "countdownEligible": false,
+          "text": "2027 年 6 月"
+        },
+        {
+          "id": "lanqiao-visual-design--announcement--qualification-announcement-item",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-visual-design",
+          "phase": "announcement",
+          "label": "奖项评审",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "unknown",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-visual-design/schedule/events/1",
+            "label": "原目录未给出精确阶段日期"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-visual-design-official#lanqiao-visual-design--announcement--qualification-announcement-item",
+          "countdownEligible": false,
+          "text": "2027 年 5 月"
+        }
+      ],
+      "contentHash": "41d393d23a2377cbaccec09bd847239f857ad6440011cdc6052ba1c521edee15",
+      "id": "lanqiao-visual-design-official",
+      "sourceId": "lanqiao-visual-design",
+      "source": {
+        "id": "lanqiao-visual-design",
+        "title": "蓝桥杯设计赛官网",
+        "label": "蓝桥杯设计赛官网",
+        "url": "https://design.lanqiao.cn",
+        "href": "https://design.lanqiao.cn",
+        "season": "2026–2027"
+      },
+      "revisions": [
+        {
+          "revision": 1,
+          "recordedAt": null,
+          "archivedAt": "2026-11-29",
+          "status": "active",
+          "contentHash": "41d393d23a2377cbaccec09bd847239f857ad6440011cdc6052ba1c521edee15",
+          "summary": "官网当前只公布阶段月份，未给出具体截止日或考试日，因此不显示精确倒计时。"
+        }
+      ],
+      "stages": [
+        {
+          "id": "lanqiao-visual-design--registration--registration-registration-item",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-visual-design",
+          "phase": "registration",
+          "label": "报名时间",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "unknown",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-visual-design/schedule/events/0",
+            "label": "原目录未给出精确阶段日期"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-visual-design-official#lanqiao-visual-design--registration--registration-registration-item",
+          "countdownEligible": false,
+          "text": "2026 年 10 月—2027 年 4 月",
+          "pendingLabel": "报名中"
+        },
+        {
+          "id": "lanqiao-visual-design--announcement--announcement-announcement-item",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-visual-design",
+          "phase": "announcement",
+          "label": "选拔赛奖项发布",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "unknown",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-visual-design/schedule/events/2",
+            "label": "原目录未给出精确阶段日期"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-visual-design-official#lanqiao-visual-design--announcement--announcement-announcement-item",
+          "countdownEligible": false,
+          "text": "2027 年 5 月—6 月"
+        },
+        {
+          "id": "lanqiao-visual-design--announcement--award-announcement-item",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-visual-design",
+          "phase": "announcement",
+          "label": "决赛奖项发布",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "unknown",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-visual-design/schedule/events/3",
+            "label": "原目录未给出精确阶段日期"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-visual-design-official#lanqiao-visual-design--announcement--award-announcement-item",
+          "countdownEligible": false,
+          "text": "2027 年 6 月"
+        },
+        {
+          "id": "lanqiao-visual-design--announcement--qualification-announcement-item",
+          "contestId": "lanqiao",
+          "trackId": "lanqiao-visual-design",
+          "phase": "announcement",
+          "label": "奖项评审",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "unknown",
+            "locator": "contest-catalog.js#lanqiao/lanqiao-visual-design/schedule/events/1",
+            "label": "原目录未给出精确阶段日期"
+          },
+          "noticeHref": "assets/notices/detail.html?id=lanqiao-visual-design-official#lanqiao-visual-design--announcement--qualification-announcement-item",
+          "countdownEligible": false,
+          "text": "2027 年 5 月"
+        }
+      ],
+      "history": [
+        {
+          "revision": 1,
+          "recordedAt": null,
+          "archivedAt": "2026-11-29",
+          "status": "active",
+          "changes": [
+            {
+              "field": "attachments",
+              "from": null,
+              "to": "[]"
+            },
+            {
+              "field": "phase:lanqiao-visual-design--announcement--announcement-announcement-item.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:lanqiao-visual-design--announcement--announcement-announcement-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"unknown\",\"locator\":\"contest-catalog.js#lanqiao/lanqiao-visual-design/schedule/events/2\",\"label\":\"原目录未给出精确阶段日期\"}"
+            },
+            {
+              "field": "phase:lanqiao-visual-design--announcement--announcement-announcement-item.label",
+              "from": null,
+              "to": "选拔赛奖项发布"
+            },
+            {
+              "field": "phase:lanqiao-visual-design--announcement--announcement-announcement-item.phase",
+              "from": null,
+              "to": "announcement"
+            },
+            {
+              "field": "phase:lanqiao-visual-design--announcement--announcement-announcement-item.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "phase:lanqiao-visual-design--announcement--announcement-announcement-item.text",
+              "from": null,
+              "to": "2027 年 5 月—6 月"
+            },
+            {
+              "field": "phase:lanqiao-visual-design--announcement--award-announcement-item.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:lanqiao-visual-design--announcement--award-announcement-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"unknown\",\"locator\":\"contest-catalog.js#lanqiao/lanqiao-visual-design/schedule/events/3\",\"label\":\"原目录未给出精确阶段日期\"}"
+            },
+            {
+              "field": "phase:lanqiao-visual-design--announcement--award-announcement-item.label",
+              "from": null,
+              "to": "决赛奖项发布"
+            },
+            {
+              "field": "phase:lanqiao-visual-design--announcement--award-announcement-item.phase",
+              "from": null,
+              "to": "announcement"
+            },
+            {
+              "field": "phase:lanqiao-visual-design--announcement--award-announcement-item.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "phase:lanqiao-visual-design--announcement--award-announcement-item.text",
+              "from": null,
+              "to": "2027 年 6 月"
+            },
+            {
+              "field": "phase:lanqiao-visual-design--announcement--qualification-announcement-item.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:lanqiao-visual-design--announcement--qualification-announcement-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"unknown\",\"locator\":\"contest-catalog.js#lanqiao/lanqiao-visual-design/schedule/events/1\",\"label\":\"原目录未给出精确阶段日期\"}"
+            },
+            {
+              "field": "phase:lanqiao-visual-design--announcement--qualification-announcement-item.label",
+              "from": null,
+              "to": "奖项评审"
+            },
+            {
+              "field": "phase:lanqiao-visual-design--announcement--qualification-announcement-item.phase",
+              "from": null,
+              "to": "announcement"
+            },
+            {
+              "field": "phase:lanqiao-visual-design--announcement--qualification-announcement-item.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "phase:lanqiao-visual-design--announcement--qualification-announcement-item.text",
+              "from": null,
+              "to": "2027 年 5 月"
+            },
+            {
+              "field": "phase:lanqiao-visual-design--registration--registration-registration-item.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:lanqiao-visual-design--registration--registration-registration-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"unknown\",\"locator\":\"contest-catalog.js#lanqiao/lanqiao-visual-design/schedule/events/0\",\"label\":\"原目录未给出精确阶段日期\"}"
+            },
+            {
+              "field": "phase:lanqiao-visual-design--registration--registration-registration-item.label",
+              "from": null,
+              "to": "报名时间"
+            },
+            {
+              "field": "phase:lanqiao-visual-design--registration--registration-registration-item.phase",
+              "from": null,
+              "to": "registration"
+            },
+            {
+              "field": "phase:lanqiao-visual-design--registration--registration-registration-item.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "phase:lanqiao-visual-design--registration--registration-registration-item.text",
+              "from": null,
+              "to": "2026 年 10 月—2027 年 4 月"
+            },
+            {
+              "field": "relations",
+              "from": null,
+              "to": "[]"
+            },
+            {
+              "field": "status",
+              "from": null,
+              "to": "active"
+            },
+            {
+              "field": "summary",
+              "from": null,
+              "to": "官网当前只公布阶段月份，未给出具体截止日或考试日，因此不显示精确倒计时。"
+            },
+            {
+              "field": "title",
+              "from": null,
+              "to": "蓝桥杯设计赛官网"
+            },
+            {
+              "field": "url",
+              "from": null,
+              "to": "https://design.lanqiao.cn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "revision": 1,
+      "recordedAt": null,
+      "archivedAt": "2026-11-29",
+      "status": "needs-review",
+      "kind": "review",
+      "title": "【国赛/决赛通知】大数据挑战赛",
+      "url": "https://www.ncccu.org.cn/index/Cms/content.html?id=433",
+      "publishedAt": "2026-11-11",
+      "summary": "公告正文仅提供附件，附件中的阶段日期尚未核实",
+      "reviewReason": "公告正文仅提供附件，附件中的阶段日期尚未核实",
+      "contestId": "computer-challenge",
+      "trackId": "computer-challenge-big-data",
+      "contestName": "计算机挑战赛",
+      "trackName": "大数据挑战赛",
+      "attachments": [],
+      "relations": [
+        {
+          "type": "relates-to",
+          "noticeId": "ncccu-2026-official",
+          "revision": 1,
+          "status": "resolved"
+        }
+      ],
+      "phases": [
+        {
+          "id": "ncccu-2026-433--annex--computer-challenge-big-data",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-big-data",
+          "phase": "announcement",
+          "label": "附件公告（阶段待核查）",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "notice-metadata",
+            "locator": "archive:ncccu-2026-433#published-metadata",
+            "label": "公告附件元数据；未从正文提取阶段日期"
+          },
+          "text": "附件内容尚未核实，本公告不进入有效赛程或倒计时。",
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-433#ncccu-2026-433--annex--computer-challenge-big-data",
+          "countdownEligible": false
+        }
+      ],
+      "contentHash": "a4a5ad8aa57aebf2f4bdcdd0af5cb5e9ab303cbb6f253cf6f77ff232b585f59c",
+      "id": "ncccu-2026-433",
+      "sourceId": "ncccu-2026",
+      "source": {
+        "id": "ncccu-2026",
+        "title": "2026年第八届全国高校计算机能力挑战赛",
+        "label": "2026年第八届全国高校计算机能力挑战赛",
+        "url": "https://www.ncccu.org.cn/",
+        "href": "https://www.ncccu.org.cn/",
+        "season": "2026"
+      },
+      "revisions": [
+        {
+          "revision": 1,
+          "recordedAt": null,
+          "archivedAt": "2026-11-29",
+          "status": "needs-review",
+          "contentHash": "a4a5ad8aa57aebf2f4bdcdd0af5cb5e9ab303cbb6f253cf6f77ff232b585f59c",
+          "summary": "公告正文仅提供附件，附件中的阶段日期尚未核实"
+        }
+      ],
+      "stages": [
+        {
+          "id": "ncccu-2026-433--annex--computer-challenge-big-data",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-big-data",
+          "phase": "announcement",
+          "label": "附件公告（阶段待核查）",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "notice-metadata",
+            "locator": "archive:ncccu-2026-433#published-metadata",
+            "label": "公告附件元数据；未从正文提取阶段日期"
+          },
+          "text": "附件内容尚未核实，本公告不进入有效赛程或倒计时。",
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-433#ncccu-2026-433--annex--computer-challenge-big-data",
+          "countdownEligible": false
+        }
+      ],
+      "history": [
+        {
+          "revision": 1,
+          "recordedAt": null,
+          "archivedAt": "2026-11-29",
+          "status": "needs-review",
+          "changes": [
+            {
+              "field": "attachments",
+              "from": null,
+              "to": "[]"
+            },
+            {
+              "field": "phase:ncccu-2026-433--annex--computer-challenge-big-data.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:ncccu-2026-433--annex--computer-challenge-big-data.evidence",
+              "from": null,
+              "to": "{\"kind\":\"notice-metadata\",\"locator\":\"archive:ncccu-2026-433#published-metadata\",\"label\":\"公告附件元数据；未从正文提取阶段日期\"}"
+            },
+            {
+              "field": "phase:ncccu-2026-433--annex--computer-challenge-big-data.label",
+              "from": null,
+              "to": "附件公告（阶段待核查）"
+            },
+            {
+              "field": "phase:ncccu-2026-433--annex--computer-challenge-big-data.phase",
+              "from": null,
+              "to": "announcement"
+            },
+            {
+              "field": "phase:ncccu-2026-433--annex--computer-challenge-big-data.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "phase:ncccu-2026-433--annex--computer-challenge-big-data.text",
+              "from": null,
+              "to": "附件内容尚未核实，本公告不进入有效赛程或倒计时。"
+            },
+            {
+              "field": "publishedAt",
+              "from": null,
+              "to": "2026-11-11"
+            },
+            {
+              "field": "relations",
+              "from": null,
+              "to": "[{\"type\":\"relates-to\",\"noticeId\":\"ncccu-2026-official\",\"revision\":1,\"status\":\"resolved\"}]"
+            },
+            {
+              "field": "reviewReason",
+              "from": null,
+              "to": "公告正文仅提供附件，附件中的阶段日期尚未核实"
+            },
+            {
+              "field": "status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "summary",
+              "from": null,
+              "to": "公告正文仅提供附件，附件中的阶段日期尚未核实"
+            },
+            {
+              "field": "title",
+              "from": null,
+              "to": "【国赛/决赛通知】大数据挑战赛"
+            },
+            {
+              "field": "url",
+              "from": null,
+              "to": "https://www.ncccu.org.cn/index/Cms/content.html?id=433"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "revision": 1,
+      "recordedAt": null,
+      "archivedAt": "2026-11-29",
+      "status": "needs-review",
+      "kind": "review",
+      "title": "【区域赛（省赛）通知】Office高级应用赛",
+      "url": "https://www.ncccu.org.cn/index/Cms/content.html?id=434",
+      "publishedAt": "2026-11-20",
+      "summary": "公告正文仅提供附件，附件中的阶段日期尚未核实",
+      "reviewReason": "公告正文仅提供附件，附件中的阶段日期尚未核实",
+      "contestId": "computer-challenge",
+      "trackId": "computer-challenge-office",
+      "contestName": "计算机挑战赛",
+      "trackName": "Office 高级应用赛",
+      "attachments": [],
+      "relations": [
+        {
+          "type": "relates-to",
+          "noticeId": "ncccu-2026-official",
+          "revision": 1,
+          "status": "resolved"
+        }
+      ],
+      "phases": [
+        {
+          "id": "ncccu-2026-434--annex--computer-challenge-office",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-office",
+          "phase": "announcement",
+          "label": "附件公告（阶段待核查）",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "notice-metadata",
+            "locator": "archive:ncccu-2026-434#published-metadata",
+            "label": "公告附件元数据；未从正文提取阶段日期"
+          },
+          "text": "附件内容尚未核实，本公告不进入有效赛程或倒计时。",
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-434#ncccu-2026-434--annex--computer-challenge-office",
+          "countdownEligible": false
+        }
+      ],
+      "contentHash": "4c625da29ea36b092c1bd58b2dc303bf05ca6ad7f544052c5751b7d235163f1b",
+      "id": "ncccu-2026-434",
+      "sourceId": "ncccu-2026",
+      "source": {
+        "id": "ncccu-2026",
+        "title": "2026年第八届全国高校计算机能力挑战赛",
+        "label": "2026年第八届全国高校计算机能力挑战赛",
+        "url": "https://www.ncccu.org.cn/",
+        "href": "https://www.ncccu.org.cn/",
+        "season": "2026"
+      },
+      "revisions": [
+        {
+          "revision": 1,
+          "recordedAt": null,
+          "archivedAt": "2026-11-29",
+          "status": "needs-review",
+          "contentHash": "4c625da29ea36b092c1bd58b2dc303bf05ca6ad7f544052c5751b7d235163f1b",
+          "summary": "公告正文仅提供附件，附件中的阶段日期尚未核实"
+        }
+      ],
+      "stages": [
+        {
+          "id": "ncccu-2026-434--annex--computer-challenge-office",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-office",
+          "phase": "announcement",
+          "label": "附件公告（阶段待核查）",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "notice-metadata",
+            "locator": "archive:ncccu-2026-434#published-metadata",
+            "label": "公告附件元数据；未从正文提取阶段日期"
+          },
+          "text": "附件内容尚未核实，本公告不进入有效赛程或倒计时。",
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-434#ncccu-2026-434--annex--computer-challenge-office",
+          "countdownEligible": false
+        }
+      ],
+      "history": [
+        {
+          "revision": 1,
+          "recordedAt": null,
+          "archivedAt": "2026-11-29",
+          "status": "needs-review",
+          "changes": [
+            {
+              "field": "attachments",
+              "from": null,
+              "to": "[]"
+            },
+            {
+              "field": "phase:ncccu-2026-434--annex--computer-challenge-office.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:ncccu-2026-434--annex--computer-challenge-office.evidence",
+              "from": null,
+              "to": "{\"kind\":\"notice-metadata\",\"locator\":\"archive:ncccu-2026-434#published-metadata\",\"label\":\"公告附件元数据；未从正文提取阶段日期\"}"
+            },
+            {
+              "field": "phase:ncccu-2026-434--annex--computer-challenge-office.label",
+              "from": null,
+              "to": "附件公告（阶段待核查）"
+            },
+            {
+              "field": "phase:ncccu-2026-434--annex--computer-challenge-office.phase",
+              "from": null,
+              "to": "announcement"
+            },
+            {
+              "field": "phase:ncccu-2026-434--annex--computer-challenge-office.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "phase:ncccu-2026-434--annex--computer-challenge-office.text",
+              "from": null,
+              "to": "附件内容尚未核实，本公告不进入有效赛程或倒计时。"
+            },
+            {
+              "field": "publishedAt",
+              "from": null,
+              "to": "2026-11-20"
+            },
+            {
+              "field": "relations",
+              "from": null,
+              "to": "[{\"type\":\"relates-to\",\"noticeId\":\"ncccu-2026-official\",\"revision\":1,\"status\":\"resolved\"}]"
+            },
+            {
+              "field": "reviewReason",
+              "from": null,
+              "to": "公告正文仅提供附件，附件中的阶段日期尚未核实"
+            },
+            {
+              "field": "status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "summary",
+              "from": null,
+              "to": "公告正文仅提供附件，附件中的阶段日期尚未核实"
+            },
+            {
+              "field": "title",
+              "from": null,
+              "to": "【区域赛（省赛）通知】Office高级应用赛"
+            },
+            {
+              "field": "url",
+              "from": null,
+              "to": "https://www.ncccu.org.cn/index/Cms/content.html?id=434"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "revision": 1,
+      "recordedAt": null,
+      "archivedAt": "2026-11-29",
+      "status": "needs-review",
+      "kind": "review",
+      "title": "【区域赛（省赛）通知】程序设计挑战赛",
+      "url": "https://www.ncccu.org.cn/index/Cms/content.html?id=435",
+      "publishedAt": "2026-11-20",
+      "summary": "公告正文仅提供附件，附件中的阶段日期尚未核实",
+      "reviewReason": "公告正文仅提供附件，附件中的阶段日期尚未核实",
+      "contestId": "computer-challenge",
+      "trackId": "computer-challenge-programming",
+      "contestName": "计算机挑战赛",
+      "trackName": "程序设计挑战赛",
+      "attachments": [],
+      "relations": [
+        {
+          "type": "relates-to",
+          "noticeId": "ncccu-2026-official",
+          "revision": 1,
+          "status": "resolved"
+        }
+      ],
+      "phases": [
+        {
+          "id": "ncccu-2026-435--annex--computer-challenge-programming",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-programming",
+          "phase": "announcement",
+          "label": "附件公告（阶段待核查）",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "notice-metadata",
+            "locator": "archive:ncccu-2026-435#published-metadata",
+            "label": "公告附件元数据；未从正文提取阶段日期"
+          },
+          "text": "附件内容尚未核实，本公告不进入有效赛程或倒计时。",
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-435#ncccu-2026-435--annex--computer-challenge-programming",
+          "countdownEligible": false
+        }
+      ],
+      "contentHash": "e43685d059ed557a3ba35eb0f9493c49df10869330555c6ecf5cc1ebe807279e",
+      "id": "ncccu-2026-435",
+      "sourceId": "ncccu-2026",
+      "source": {
+        "id": "ncccu-2026",
+        "title": "2026年第八届全国高校计算机能力挑战赛",
+        "label": "2026年第八届全国高校计算机能力挑战赛",
+        "url": "https://www.ncccu.org.cn/",
+        "href": "https://www.ncccu.org.cn/",
+        "season": "2026"
+      },
+      "revisions": [
+        {
+          "revision": 1,
+          "recordedAt": null,
+          "archivedAt": "2026-11-29",
+          "status": "needs-review",
+          "contentHash": "e43685d059ed557a3ba35eb0f9493c49df10869330555c6ecf5cc1ebe807279e",
+          "summary": "公告正文仅提供附件，附件中的阶段日期尚未核实"
+        }
+      ],
+      "stages": [
+        {
+          "id": "ncccu-2026-435--annex--computer-challenge-programming",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-programming",
+          "phase": "announcement",
+          "label": "附件公告（阶段待核查）",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "notice-metadata",
+            "locator": "archive:ncccu-2026-435#published-metadata",
+            "label": "公告附件元数据；未从正文提取阶段日期"
+          },
+          "text": "附件内容尚未核实，本公告不进入有效赛程或倒计时。",
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-435#ncccu-2026-435--annex--computer-challenge-programming",
+          "countdownEligible": false
+        }
+      ],
+      "history": [
+        {
+          "revision": 1,
+          "recordedAt": null,
+          "archivedAt": "2026-11-29",
+          "status": "needs-review",
+          "changes": [
+            {
+              "field": "attachments",
+              "from": null,
+              "to": "[]"
+            },
+            {
+              "field": "phase:ncccu-2026-435--annex--computer-challenge-programming.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:ncccu-2026-435--annex--computer-challenge-programming.evidence",
+              "from": null,
+              "to": "{\"kind\":\"notice-metadata\",\"locator\":\"archive:ncccu-2026-435#published-metadata\",\"label\":\"公告附件元数据；未从正文提取阶段日期\"}"
+            },
+            {
+              "field": "phase:ncccu-2026-435--annex--computer-challenge-programming.label",
+              "from": null,
+              "to": "附件公告（阶段待核查）"
+            },
+            {
+              "field": "phase:ncccu-2026-435--annex--computer-challenge-programming.phase",
+              "from": null,
+              "to": "announcement"
+            },
+            {
+              "field": "phase:ncccu-2026-435--annex--computer-challenge-programming.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "phase:ncccu-2026-435--annex--computer-challenge-programming.text",
+              "from": null,
+              "to": "附件内容尚未核实，本公告不进入有效赛程或倒计时。"
+            },
+            {
+              "field": "publishedAt",
+              "from": null,
+              "to": "2026-11-20"
+            },
+            {
+              "field": "relations",
+              "from": null,
+              "to": "[{\"type\":\"relates-to\",\"noticeId\":\"ncccu-2026-official\",\"revision\":1,\"status\":\"resolved\"}]"
+            },
+            {
+              "field": "reviewReason",
+              "from": null,
+              "to": "公告正文仅提供附件，附件中的阶段日期尚未核实"
+            },
+            {
+              "field": "status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "summary",
+              "from": null,
+              "to": "公告正文仅提供附件，附件中的阶段日期尚未核实"
+            },
+            {
+              "field": "title",
+              "from": null,
+              "to": "【区域赛（省赛）通知】程序设计挑战赛"
+            },
+            {
+              "field": "url",
+              "from": null,
+              "to": "https://www.ncccu.org.cn/index/Cms/content.html?id=435"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "revision": 1,
+      "recordedAt": null,
+      "archivedAt": "2026-11-29",
+      "status": "needs-review",
+      "kind": "review",
+      "title": "【国赛/决赛通知】人工智能挑战赛",
+      "url": "https://www.ncccu.org.cn/index/Cms/content.html?id=437",
+      "publishedAt": "2026-11-21",
+      "summary": "公告正文仅提供附件，附件中的阶段日期尚未核实",
+      "reviewReason": "公告正文仅提供附件，附件中的阶段日期尚未核实",
+      "contestId": "computer-challenge",
+      "trackId": "computer-challenge-ai",
+      "contestName": "计算机挑战赛",
+      "trackName": "人工智能挑战赛",
+      "attachments": [],
+      "relations": [
+        {
+          "type": "relates-to",
+          "noticeId": "ncccu-2026-official",
+          "revision": 1,
+          "status": "resolved"
+        }
+      ],
+      "phases": [
+        {
+          "id": "ncccu-2026-437--annex--computer-challenge-ai",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-ai",
+          "phase": "announcement",
+          "label": "附件公告（阶段待核查）",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "notice-metadata",
+            "locator": "archive:ncccu-2026-437#published-metadata",
+            "label": "公告附件元数据；未从正文提取阶段日期"
+          },
+          "text": "附件内容尚未核实，本公告不进入有效赛程或倒计时。",
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-437#ncccu-2026-437--annex--computer-challenge-ai",
+          "countdownEligible": false
+        }
+      ],
+      "contentHash": "1b7eada0e79f3b2987d66b389bb10a6d4b9d8294a33ae167d4415c6440f06013",
+      "id": "ncccu-2026-437",
+      "sourceId": "ncccu-2026",
+      "source": {
+        "id": "ncccu-2026",
+        "title": "2026年第八届全国高校计算机能力挑战赛",
+        "label": "2026年第八届全国高校计算机能力挑战赛",
+        "url": "https://www.ncccu.org.cn/",
+        "href": "https://www.ncccu.org.cn/",
+        "season": "2026"
+      },
+      "revisions": [
+        {
+          "revision": 1,
+          "recordedAt": null,
+          "archivedAt": "2026-11-29",
+          "status": "needs-review",
+          "contentHash": "1b7eada0e79f3b2987d66b389bb10a6d4b9d8294a33ae167d4415c6440f06013",
+          "summary": "公告正文仅提供附件，附件中的阶段日期尚未核实"
+        }
+      ],
+      "stages": [
+        {
+          "id": "ncccu-2026-437--annex--computer-challenge-ai",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-ai",
+          "phase": "announcement",
+          "label": "附件公告（阶段待核查）",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "notice-metadata",
+            "locator": "archive:ncccu-2026-437#published-metadata",
+            "label": "公告附件元数据；未从正文提取阶段日期"
+          },
+          "text": "附件内容尚未核实，本公告不进入有效赛程或倒计时。",
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-437#ncccu-2026-437--annex--computer-challenge-ai",
+          "countdownEligible": false
+        }
+      ],
+      "history": [
+        {
+          "revision": 1,
+          "recordedAt": null,
+          "archivedAt": "2026-11-29",
+          "status": "needs-review",
+          "changes": [
+            {
+              "field": "attachments",
+              "from": null,
+              "to": "[]"
+            },
+            {
+              "field": "phase:ncccu-2026-437--annex--computer-challenge-ai.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:ncccu-2026-437--annex--computer-challenge-ai.evidence",
+              "from": null,
+              "to": "{\"kind\":\"notice-metadata\",\"locator\":\"archive:ncccu-2026-437#published-metadata\",\"label\":\"公告附件元数据；未从正文提取阶段日期\"}"
+            },
+            {
+              "field": "phase:ncccu-2026-437--annex--computer-challenge-ai.label",
+              "from": null,
+              "to": "附件公告（阶段待核查）"
+            },
+            {
+              "field": "phase:ncccu-2026-437--annex--computer-challenge-ai.phase",
+              "from": null,
+              "to": "announcement"
+            },
+            {
+              "field": "phase:ncccu-2026-437--annex--computer-challenge-ai.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "phase:ncccu-2026-437--annex--computer-challenge-ai.text",
+              "from": null,
+              "to": "附件内容尚未核实，本公告不进入有效赛程或倒计时。"
+            },
+            {
+              "field": "publishedAt",
+              "from": null,
+              "to": "2026-11-21"
+            },
+            {
+              "field": "relations",
+              "from": null,
+              "to": "[{\"type\":\"relates-to\",\"noticeId\":\"ncccu-2026-official\",\"revision\":1,\"status\":\"resolved\"}]"
+            },
+            {
+              "field": "reviewReason",
+              "from": null,
+              "to": "公告正文仅提供附件，附件中的阶段日期尚未核实"
+            },
+            {
+              "field": "status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "summary",
+              "from": null,
+              "to": "公告正文仅提供附件，附件中的阶段日期尚未核实"
+            },
+            {
+              "field": "title",
+              "from": null,
+              "to": "【国赛/决赛通知】人工智能挑战赛"
+            },
+            {
+              "field": "url",
+              "from": null,
+              "to": "https://www.ncccu.org.cn/index/Cms/content.html?id=437"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "revision": 1,
+      "recordedAt": null,
+      "archivedAt": "2026-11-29",
+      "status": "needs-review",
+      "kind": "review",
+      "title": "【甘肃赛区】关于甘肃赛区数字媒体创新设计赛评审的通知",
+      "url": "https://www.ncccu.org.cn/index/Cms/content.html?id=438",
+      "publishedAt": "2026-11-23",
+      "summary": "需要人工核对后再更新赛程",
+      "reviewReason": "需要人工核对后再更新赛程",
+      "contestId": "computer-challenge",
+      "trackId": "computer-challenge-digital-media",
+      "contestName": "计算机挑战赛",
+      "trackName": "数字媒体创新设计赛",
+      "attachments": [],
+      "relations": [
+        {
+          "type": "relates-to",
+          "noticeId": "ncccu-2026-official",
+          "revision": 1,
+          "status": "resolved"
+        }
+      ],
+      "phases": [
+        {
+          "id": "ncccu-2026-438--annex--computer-challenge-digital-media",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-digital-media",
+          "phase": "announcement",
+          "label": "附件公告（阶段待核查）",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "notice-metadata",
+            "locator": "archive:ncccu-2026-438#published-metadata",
+            "label": "公告附件元数据；未从正文提取阶段日期"
+          },
+          "text": "附件内容尚未核实，本公告不进入有效赛程或倒计时。",
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-438#ncccu-2026-438--annex--computer-challenge-digital-media",
+          "countdownEligible": false
+        }
+      ],
+      "contentHash": "0b02b28b9cc0d746ee15945a2457cbe34fead8cd1379d84a436b5da413a0d960",
+      "id": "ncccu-2026-438",
+      "sourceId": "ncccu-2026",
+      "source": {
+        "id": "ncccu-2026",
+        "title": "2026年第八届全国高校计算机能力挑战赛",
+        "label": "2026年第八届全国高校计算机能力挑战赛",
+        "url": "https://www.ncccu.org.cn/",
+        "href": "https://www.ncccu.org.cn/",
+        "season": "2026"
+      },
+      "revisions": [
+        {
+          "revision": 1,
+          "recordedAt": null,
+          "archivedAt": "2026-11-29",
+          "status": "needs-review",
+          "contentHash": "0b02b28b9cc0d746ee15945a2457cbe34fead8cd1379d84a436b5da413a0d960",
+          "summary": "需要人工核对后再更新赛程"
+        }
+      ],
+      "stages": [
+        {
+          "id": "ncccu-2026-438--annex--computer-challenge-digital-media",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-digital-media",
+          "phase": "announcement",
+          "label": "附件公告（阶段待核查）",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "notice-metadata",
+            "locator": "archive:ncccu-2026-438#published-metadata",
+            "label": "公告附件元数据；未从正文提取阶段日期"
+          },
+          "text": "附件内容尚未核实，本公告不进入有效赛程或倒计时。",
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-438#ncccu-2026-438--annex--computer-challenge-digital-media",
+          "countdownEligible": false
+        }
+      ],
+      "history": [
+        {
+          "revision": 1,
+          "recordedAt": null,
+          "archivedAt": "2026-11-29",
+          "status": "needs-review",
+          "changes": [
+            {
+              "field": "attachments",
+              "from": null,
+              "to": "[]"
+            },
+            {
+              "field": "phase:ncccu-2026-438--annex--computer-challenge-digital-media.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:ncccu-2026-438--annex--computer-challenge-digital-media.evidence",
+              "from": null,
+              "to": "{\"kind\":\"notice-metadata\",\"locator\":\"archive:ncccu-2026-438#published-metadata\",\"label\":\"公告附件元数据；未从正文提取阶段日期\"}"
+            },
+            {
+              "field": "phase:ncccu-2026-438--annex--computer-challenge-digital-media.label",
+              "from": null,
+              "to": "附件公告（阶段待核查）"
+            },
+            {
+              "field": "phase:ncccu-2026-438--annex--computer-challenge-digital-media.phase",
+              "from": null,
+              "to": "announcement"
+            },
+            {
+              "field": "phase:ncccu-2026-438--annex--computer-challenge-digital-media.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "phase:ncccu-2026-438--annex--computer-challenge-digital-media.text",
+              "from": null,
+              "to": "附件内容尚未核实，本公告不进入有效赛程或倒计时。"
+            },
+            {
+              "field": "publishedAt",
+              "from": null,
+              "to": "2026-11-23"
+            },
+            {
+              "field": "relations",
+              "from": null,
+              "to": "[{\"type\":\"relates-to\",\"noticeId\":\"ncccu-2026-official\",\"revision\":1,\"status\":\"resolved\"}]"
+            },
+            {
+              "field": "reviewReason",
+              "from": null,
+              "to": "需要人工核对后再更新赛程"
+            },
+            {
+              "field": "status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "summary",
+              "from": null,
+              "to": "需要人工核对后再更新赛程"
+            },
+            {
+              "field": "title",
+              "from": null,
+              "to": "【甘肃赛区】关于甘肃赛区数字媒体创新设计赛评审的通知"
+            },
+            {
+              "field": "url",
+              "from": null,
+              "to": "https://www.ncccu.org.cn/index/Cms/content.html?id=438"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "revision": 1,
+      "recordedAt": null,
+      "archivedAt": "2026-11-29",
+      "status": "needs-review",
+      "kind": "official",
+      "title": "2026年第八届全国高校计算机能力挑战赛",
+      "url": "https://www.ncccu.org.cn/",
+      "publishedAt": null,
+      "summary": "赛事主办方提供的参考时间，实际安排以正式通知为准。",
+      "reviewReason": "",
+      "contestId": "computer-challenge",
+      "trackId": "computer-challenge-ai",
+      "contestName": "计算机挑战赛",
+      "trackName": "人工智能挑战赛",
+      "attachments": [],
+      "relations": [
+        {
+          "type": "relates-to",
+          "noticeId": "ncccu-2026-433",
+          "revision": 1,
+          "status": "resolved"
+        },
+        {
+          "type": "relates-to",
+          "noticeId": "ncccu-2026-434",
+          "revision": 1,
+          "status": "resolved"
+        },
+        {
+          "type": "relates-to",
+          "noticeId": "ncccu-2026-435",
+          "revision": 1,
+          "status": "resolved"
+        },
+        {
+          "type": "relates-to",
+          "noticeId": "ncccu-2026-437",
+          "revision": 1,
+          "status": "resolved"
+        },
+        {
+          "type": "relates-to",
+          "noticeId": "ncccu-2026-438",
+          "revision": 1,
+          "status": "resolved"
+        }
+      ],
+      "phases": [
+        {
+          "id": "computer-challenge-ai--announcement--announcement-announcement-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-ai",
+          "phase": "announcement",
+          "label": "国赛公示",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "unknown",
+            "locator": "contest-catalog.js#computer-challenge/computer-challenge-ai/schedule/events/3",
+            "label": "原目录未给出精确阶段日期"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-ai--announcement--announcement-announcement-item",
+          "countdownEligible": false,
+          "text": "2026 年 12 月中下旬"
+        },
+        {
+          "id": "computer-challenge-ai--registration--registration-registration-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-ai",
+          "phase": "registration",
+          "label": "报名截止",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#computer-challenge/computer-challenge-ai/schedule/events/0",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-ai--registration--registration-registration-item",
+          "countdownEligible": false,
+          "at": "2026-11-13"
+        },
+        {
+          "id": "computer-challenge-ai--submission--submission-submission-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-ai",
+          "phase": "submission",
+          "label": "区域赛 / 省赛作品提交截止",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#computer-challenge/computer-challenge-ai/schedule/events/1",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-ai--submission--submission-submission-item",
+          "countdownEligible": false,
+          "at": "2026-11-13T23:59:00+08:00"
+        },
+        {
+          "id": "computer-challenge-big-data--announcement--announcement-announcement-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-big-data",
+          "phase": "announcement",
+          "label": "国赛公示",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "unknown",
+            "locator": "contest-catalog.js#computer-challenge/computer-challenge-big-data/schedule/events/3",
+            "label": "原目录未给出精确阶段日期"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-big-data--announcement--announcement-announcement-item",
+          "countdownEligible": false,
+          "text": "2026 年 12 月中下旬"
+        },
+        {
+          "id": "computer-challenge-big-data--registration--registration-registration-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-big-data",
+          "phase": "registration",
+          "label": "报名截止",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#computer-challenge/computer-challenge-big-data/schedule/events/0",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-big-data--registration--registration-registration-item",
+          "countdownEligible": false,
+          "at": "2026-11-06"
+        },
+        {
+          "id": "computer-challenge-big-data--submission--submission-submission-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-big-data",
+          "phase": "submission",
+          "label": "区域赛 / 省赛作品提交截止",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#computer-challenge/computer-challenge-big-data/schedule/events/1",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-big-data--submission--submission-submission-item",
+          "countdownEligible": false,
+          "at": "2026-11-06"
+        },
+        {
+          "id": "computer-challenge-digital-media--registration--registration-registration-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-digital-media",
+          "phase": "registration",
+          "label": "报名截止",
+          "status": "active",
+          "evidence": {
+            "kind": "official-structured",
+            "locator": "contest-updates.json#/patches/5/schedule/registrationEnd",
+            "label": "官网结构化时间：registrationEnd"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-digital-media--registration--registration-registration-item",
+          "countdownEligible": true,
+          "at": "2026-11-19"
+        },
+        {
+          "id": "computer-challenge-digital-media--submission--submission-submission-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-digital-media",
+          "phase": "submission",
+          "label": "作品提交截止",
+          "status": "active",
+          "evidence": {
+            "kind": "official-structured",
+            "locator": "contest-updates.json#/patches/5/schedule/submissionEnd",
+            "label": "官网结构化时间：submissionEnd"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-digital-media--submission--submission-submission-item",
+          "countdownEligible": true,
+          "at": "2026-11-19"
+        },
+        {
+          "id": "computer-challenge-office--announcement--award-announcement-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-office",
+          "phase": "announcement",
+          "label": "国赛获奖公示",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "unknown",
+            "locator": "contest-catalog.js#computer-challenge/computer-challenge-office/schedule/events/4",
+            "label": "原目录未给出精确阶段日期"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-office--announcement--award-announcement-item",
+          "countdownEligible": false,
+          "text": "2026 年 12 月底"
+        },
+        {
+          "id": "computer-challenge-office--announcement--qualification-announcement-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-office",
+          "phase": "announcement",
+          "label": "国赛晋级公示",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#computer-challenge/computer-challenge-office/schedule/events/2",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-office--announcement--qualification-announcement-item",
+          "countdownEligible": false,
+          "at": "2026-12-14T16:00:00+08:00"
+        },
+        {
+          "id": "computer-challenge-office--competition--exam-competition-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-office",
+          "phase": "competition",
+          "label": "区域赛 / 省赛考试",
+          "status": "active",
+          "evidence": {
+            "kind": "official-structured",
+            "locator": "contest-updates.json#/patches/6/schedule/examDate",
+            "label": "官网结构化时间：examDate"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-office--competition--exam-competition-item",
+          "countdownEligible": true,
+          "date": "2026-11-28"
+        },
+        {
+          "id": "computer-challenge-office--national--exam-national-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-office",
+          "phase": "national",
+          "label": "国赛考试",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#computer-challenge/computer-challenge-office/schedule/events/3",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-office--national--exam-national-item",
+          "countdownEligible": false,
+          "date": "2026-12-19"
+        },
+        {
+          "id": "computer-challenge-office--registration--registration-registration-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-office",
+          "phase": "registration",
+          "label": "报名截止",
+          "status": "active",
+          "evidence": {
+            "kind": "official-structured",
+            "locator": "contest-updates.json#/patches/6/schedule/registrationEnd",
+            "label": "官网结构化时间：registrationEnd"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-office--registration--registration-registration-item",
+          "countdownEligible": true,
+          "at": "2026-11-25"
+        },
+        {
+          "id": "computer-challenge-programming--announcement--award-announcement-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-programming",
+          "phase": "announcement",
+          "label": "国赛获奖公示",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "unknown",
+            "locator": "contest-catalog.js#computer-challenge/computer-challenge-programming/schedule/events/4",
+            "label": "原目录未给出精确阶段日期"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-programming--announcement--award-announcement-item",
+          "countdownEligible": false,
+          "text": "2026 年 12 月底"
+        },
+        {
+          "id": "computer-challenge-programming--announcement--qualification-announcement-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-programming",
+          "phase": "announcement",
+          "label": "国赛晋级公示",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#computer-challenge/computer-challenge-programming/schedule/events/2",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-programming--announcement--qualification-announcement-item",
+          "countdownEligible": false,
+          "at": "2026-12-15T16:00:00+08:00"
+        },
+        {
+          "id": "computer-challenge-programming--competition--exam-competition-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-programming",
+          "phase": "competition",
+          "label": "区域赛 / 省赛考试",
+          "status": "active",
+          "evidence": {
+            "kind": "official-structured",
+            "locator": "contest-updates.json#/patches/7/schedule/examDate",
+            "label": "官网结构化时间：examDate"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-programming--competition--exam-competition-item",
+          "countdownEligible": true,
+          "date": "2026-11-29"
+        },
+        {
+          "id": "computer-challenge-programming--national--exam-national-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-programming",
+          "phase": "national",
+          "label": "国赛考试",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#computer-challenge/computer-challenge-programming/schedule/events/3",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-programming--national--exam-national-item",
+          "countdownEligible": false,
+          "date": "2026-12-20"
+        },
+        {
+          "id": "computer-challenge-programming--registration--registration-registration-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-programming",
+          "phase": "registration",
+          "label": "报名截止",
+          "status": "active",
+          "evidence": {
+            "kind": "official-structured",
+            "locator": "contest-updates.json#/patches/7/schedule/registrationEnd",
+            "label": "官网结构化时间：registrationEnd"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-programming--registration--registration-registration-item",
+          "countdownEligible": true,
+          "at": "2026-11-25"
+        }
+      ],
+      "contentHash": "dc843e3d726c440cec9b8e5510d8faa2900cab40379dba11689ea17d6bde0ccc",
+      "id": "ncccu-2026-official",
+      "sourceId": "ncccu-2026",
+      "source": {
+        "id": "ncccu-2026",
+        "title": "2026年第八届全国高校计算机能力挑战赛",
+        "label": "2026年第八届全国高校计算机能力挑战赛",
+        "url": "https://www.ncccu.org.cn/",
+        "href": "https://www.ncccu.org.cn/",
+        "season": "2026"
+      },
+      "revisions": [
+        {
+          "revision": 1,
+          "recordedAt": null,
+          "archivedAt": "2026-11-29",
+          "status": "needs-review",
+          "contentHash": "dc843e3d726c440cec9b8e5510d8faa2900cab40379dba11689ea17d6bde0ccc",
+          "summary": "赛事主办方提供的参考时间，实际安排以正式通知为准。"
+        }
+      ],
+      "stages": [
+        {
+          "id": "computer-challenge-ai--announcement--announcement-announcement-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-ai",
+          "phase": "announcement",
+          "label": "国赛公示",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "unknown",
+            "locator": "contest-catalog.js#computer-challenge/computer-challenge-ai/schedule/events/3",
+            "label": "原目录未给出精确阶段日期"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-ai--announcement--announcement-announcement-item",
+          "countdownEligible": false,
+          "text": "2026 年 12 月中下旬"
+        },
+        {
+          "id": "computer-challenge-ai--registration--registration-registration-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-ai",
+          "phase": "registration",
+          "label": "报名截止",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#computer-challenge/computer-challenge-ai/schedule/events/0",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-ai--registration--registration-registration-item",
+          "countdownEligible": false,
+          "at": "2026-11-13"
+        },
+        {
+          "id": "computer-challenge-ai--submission--submission-submission-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-ai",
+          "phase": "submission",
+          "label": "区域赛 / 省赛作品提交截止",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#computer-challenge/computer-challenge-ai/schedule/events/1",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-ai--submission--submission-submission-item",
+          "countdownEligible": false,
+          "at": "2026-11-13T23:59:00+08:00"
+        },
+        {
+          "id": "computer-challenge-big-data--announcement--announcement-announcement-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-big-data",
+          "phase": "announcement",
+          "label": "国赛公示",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "unknown",
+            "locator": "contest-catalog.js#computer-challenge/computer-challenge-big-data/schedule/events/3",
+            "label": "原目录未给出精确阶段日期"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-big-data--announcement--announcement-announcement-item",
+          "countdownEligible": false,
+          "text": "2026 年 12 月中下旬"
+        },
+        {
+          "id": "computer-challenge-big-data--registration--registration-registration-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-big-data",
+          "phase": "registration",
+          "label": "报名截止",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#computer-challenge/computer-challenge-big-data/schedule/events/0",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-big-data--registration--registration-registration-item",
+          "countdownEligible": false,
+          "at": "2026-11-06"
+        },
+        {
+          "id": "computer-challenge-big-data--submission--submission-submission-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-big-data",
+          "phase": "submission",
+          "label": "区域赛 / 省赛作品提交截止",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#computer-challenge/computer-challenge-big-data/schedule/events/1",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-big-data--submission--submission-submission-item",
+          "countdownEligible": false,
+          "at": "2026-11-06"
+        },
+        {
+          "id": "computer-challenge-digital-media--registration--registration-registration-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-digital-media",
+          "phase": "registration",
+          "label": "报名截止",
+          "status": "active",
+          "evidence": {
+            "kind": "official-structured",
+            "locator": "contest-updates.json#/patches/5/schedule/registrationEnd",
+            "label": "官网结构化时间：registrationEnd"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-digital-media--registration--registration-registration-item",
+          "countdownEligible": true,
+          "at": "2026-11-19"
+        },
+        {
+          "id": "computer-challenge-digital-media--submission--submission-submission-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-digital-media",
+          "phase": "submission",
+          "label": "作品提交截止",
+          "status": "active",
+          "evidence": {
+            "kind": "official-structured",
+            "locator": "contest-updates.json#/patches/5/schedule/submissionEnd",
+            "label": "官网结构化时间：submissionEnd"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-digital-media--submission--submission-submission-item",
+          "countdownEligible": true,
+          "at": "2026-11-19"
+        },
+        {
+          "id": "computer-challenge-office--announcement--award-announcement-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-office",
+          "phase": "announcement",
+          "label": "国赛获奖公示",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "unknown",
+            "locator": "contest-catalog.js#computer-challenge/computer-challenge-office/schedule/events/4",
+            "label": "原目录未给出精确阶段日期"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-office--announcement--award-announcement-item",
+          "countdownEligible": false,
+          "text": "2026 年 12 月底"
+        },
+        {
+          "id": "computer-challenge-office--announcement--qualification-announcement-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-office",
+          "phase": "announcement",
+          "label": "国赛晋级公示",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#computer-challenge/computer-challenge-office/schedule/events/2",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-office--announcement--qualification-announcement-item",
+          "countdownEligible": false,
+          "at": "2026-12-14T16:00:00+08:00"
+        },
+        {
+          "id": "computer-challenge-office--competition--exam-competition-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-office",
+          "phase": "competition",
+          "label": "区域赛 / 省赛考试",
+          "status": "active",
+          "evidence": {
+            "kind": "official-structured",
+            "locator": "contest-updates.json#/patches/6/schedule/examDate",
+            "label": "官网结构化时间：examDate"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-office--competition--exam-competition-item",
+          "countdownEligible": true,
+          "date": "2026-11-28"
+        },
+        {
+          "id": "computer-challenge-office--national--exam-national-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-office",
+          "phase": "national",
+          "label": "国赛考试",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#computer-challenge/computer-challenge-office/schedule/events/3",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-office--national--exam-national-item",
+          "countdownEligible": false,
+          "date": "2026-12-19"
+        },
+        {
+          "id": "computer-challenge-office--registration--registration-registration-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-office",
+          "phase": "registration",
+          "label": "报名截止",
+          "status": "active",
+          "evidence": {
+            "kind": "official-structured",
+            "locator": "contest-updates.json#/patches/6/schedule/registrationEnd",
+            "label": "官网结构化时间：registrationEnd"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-office--registration--registration-registration-item",
+          "countdownEligible": true,
+          "at": "2026-11-25"
+        },
+        {
+          "id": "computer-challenge-programming--announcement--award-announcement-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-programming",
+          "phase": "announcement",
+          "label": "国赛获奖公示",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "unknown",
+            "locator": "contest-catalog.js#computer-challenge/computer-challenge-programming/schedule/events/4",
+            "label": "原目录未给出精确阶段日期"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-programming--announcement--award-announcement-item",
+          "countdownEligible": false,
+          "text": "2026 年 12 月底"
+        },
+        {
+          "id": "computer-challenge-programming--announcement--qualification-announcement-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-programming",
+          "phase": "announcement",
+          "label": "国赛晋级公示",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#computer-challenge/computer-challenge-programming/schedule/events/2",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-programming--announcement--qualification-announcement-item",
+          "countdownEligible": false,
+          "at": "2026-12-15T16:00:00+08:00"
+        },
+        {
+          "id": "computer-challenge-programming--competition--exam-competition-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-programming",
+          "phase": "competition",
+          "label": "区域赛 / 省赛考试",
+          "status": "active",
+          "evidence": {
+            "kind": "official-structured",
+            "locator": "contest-updates.json#/patches/7/schedule/examDate",
+            "label": "官网结构化时间：examDate"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-programming--competition--exam-competition-item",
+          "countdownEligible": true,
+          "date": "2026-11-29"
+        },
+        {
+          "id": "computer-challenge-programming--national--exam-national-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-programming",
+          "phase": "national",
+          "label": "国赛考试",
+          "status": "needs-review",
+          "evidence": {
+            "kind": "legacy-reference",
+            "locator": "contest-catalog.js#computer-challenge/computer-challenge-programming/schedule/events/3",
+            "label": "原目录参考资料"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-programming--national--exam-national-item",
+          "countdownEligible": false,
+          "date": "2026-12-20"
+        },
+        {
+          "id": "computer-challenge-programming--registration--registration-registration-item",
+          "contestId": "computer-challenge",
+          "trackId": "computer-challenge-programming",
+          "phase": "registration",
+          "label": "报名截止",
+          "status": "active",
+          "evidence": {
+            "kind": "official-structured",
+            "locator": "contest-updates.json#/patches/7/schedule/registrationEnd",
+            "label": "官网结构化时间：registrationEnd"
+          },
+          "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-programming--registration--registration-registration-item",
+          "countdownEligible": true,
+          "at": "2026-11-25"
+        }
+      ],
+      "history": [
+        {
+          "revision": 1,
+          "recordedAt": null,
+          "archivedAt": "2026-11-29",
+          "status": "needs-review",
+          "changes": [
+            {
+              "field": "attachments",
+              "from": null,
+              "to": "[]"
+            },
+            {
+              "field": "phase:computer-challenge-ai--announcement--announcement-announcement-item.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:computer-challenge-ai--announcement--announcement-announcement-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"unknown\",\"locator\":\"contest-catalog.js#computer-challenge/computer-challenge-ai/schedule/events/3\",\"label\":\"原目录未给出精确阶段日期\"}"
+            },
+            {
+              "field": "phase:computer-challenge-ai--announcement--announcement-announcement-item.label",
+              "from": null,
+              "to": "国赛公示"
+            },
+            {
+              "field": "phase:computer-challenge-ai--announcement--announcement-announcement-item.phase",
+              "from": null,
+              "to": "announcement"
+            },
+            {
+              "field": "phase:computer-challenge-ai--announcement--announcement-announcement-item.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "phase:computer-challenge-ai--announcement--announcement-announcement-item.text",
+              "from": null,
+              "to": "2026 年 12 月中下旬"
+            },
+            {
+              "field": "phase:computer-challenge-ai--registration--registration-registration-item.at",
+              "from": null,
+              "to": "2026-11-13"
+            },
+            {
+              "field": "phase:computer-challenge-ai--registration--registration-registration-item.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:computer-challenge-ai--registration--registration-registration-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"legacy-reference\",\"locator\":\"contest-catalog.js#computer-challenge/computer-challenge-ai/schedule/events/0\",\"label\":\"原目录参考资料\"}"
+            },
+            {
+              "field": "phase:computer-challenge-ai--registration--registration-registration-item.label",
+              "from": null,
+              "to": "报名截止"
+            },
+            {
+              "field": "phase:computer-challenge-ai--registration--registration-registration-item.phase",
+              "from": null,
+              "to": "registration"
+            },
+            {
+              "field": "phase:computer-challenge-ai--registration--registration-registration-item.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "phase:computer-challenge-ai--submission--submission-submission-item.at",
+              "from": null,
+              "to": "2026-11-13T23:59:00+08:00"
+            },
+            {
+              "field": "phase:computer-challenge-ai--submission--submission-submission-item.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:computer-challenge-ai--submission--submission-submission-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"legacy-reference\",\"locator\":\"contest-catalog.js#computer-challenge/computer-challenge-ai/schedule/events/1\",\"label\":\"原目录参考资料\"}"
+            },
+            {
+              "field": "phase:computer-challenge-ai--submission--submission-submission-item.label",
+              "from": null,
+              "to": "区域赛 / 省赛作品提交截止"
+            },
+            {
+              "field": "phase:computer-challenge-ai--submission--submission-submission-item.phase",
+              "from": null,
+              "to": "submission"
+            },
+            {
+              "field": "phase:computer-challenge-ai--submission--submission-submission-item.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "phase:computer-challenge-big-data--announcement--announcement-announcement-item.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:computer-challenge-big-data--announcement--announcement-announcement-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"unknown\",\"locator\":\"contest-catalog.js#computer-challenge/computer-challenge-big-data/schedule/events/3\",\"label\":\"原目录未给出精确阶段日期\"}"
+            },
+            {
+              "field": "phase:computer-challenge-big-data--announcement--announcement-announcement-item.label",
+              "from": null,
+              "to": "国赛公示"
+            },
+            {
+              "field": "phase:computer-challenge-big-data--announcement--announcement-announcement-item.phase",
+              "from": null,
+              "to": "announcement"
+            },
+            {
+              "field": "phase:computer-challenge-big-data--announcement--announcement-announcement-item.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "phase:computer-challenge-big-data--announcement--announcement-announcement-item.text",
+              "from": null,
+              "to": "2026 年 12 月中下旬"
+            },
+            {
+              "field": "phase:computer-challenge-big-data--registration--registration-registration-item.at",
+              "from": null,
+              "to": "2026-11-06"
+            },
+            {
+              "field": "phase:computer-challenge-big-data--registration--registration-registration-item.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:computer-challenge-big-data--registration--registration-registration-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"legacy-reference\",\"locator\":\"contest-catalog.js#computer-challenge/computer-challenge-big-data/schedule/events/0\",\"label\":\"原目录参考资料\"}"
+            },
+            {
+              "field": "phase:computer-challenge-big-data--registration--registration-registration-item.label",
+              "from": null,
+              "to": "报名截止"
+            },
+            {
+              "field": "phase:computer-challenge-big-data--registration--registration-registration-item.phase",
+              "from": null,
+              "to": "registration"
+            },
+            {
+              "field": "phase:computer-challenge-big-data--registration--registration-registration-item.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "phase:computer-challenge-big-data--submission--submission-submission-item.at",
+              "from": null,
+              "to": "2026-11-06"
+            },
+            {
+              "field": "phase:computer-challenge-big-data--submission--submission-submission-item.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:computer-challenge-big-data--submission--submission-submission-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"legacy-reference\",\"locator\":\"contest-catalog.js#computer-challenge/computer-challenge-big-data/schedule/events/1\",\"label\":\"原目录参考资料\"}"
+            },
+            {
+              "field": "phase:computer-challenge-big-data--submission--submission-submission-item.label",
+              "from": null,
+              "to": "区域赛 / 省赛作品提交截止"
+            },
+            {
+              "field": "phase:computer-challenge-big-data--submission--submission-submission-item.phase",
+              "from": null,
+              "to": "submission"
+            },
+            {
+              "field": "phase:computer-challenge-big-data--submission--submission-submission-item.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "phase:computer-challenge-digital-media--registration--registration-registration-item.at",
+              "from": null,
+              "to": "2026-11-19"
+            },
+            {
+              "field": "phase:computer-challenge-digital-media--registration--registration-registration-item.countdownEligible",
+              "from": null,
+              "to": true
+            },
+            {
+              "field": "phase:computer-challenge-digital-media--registration--registration-registration-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"official-structured\",\"locator\":\"contest-updates.json#/patches/5/schedule/registrationEnd\",\"label\":\"官网结构化时间：registrationEnd\"}"
+            },
+            {
+              "field": "phase:computer-challenge-digital-media--registration--registration-registration-item.label",
+              "from": null,
+              "to": "报名截止"
+            },
+            {
+              "field": "phase:computer-challenge-digital-media--registration--registration-registration-item.phase",
+              "from": null,
+              "to": "registration"
+            },
+            {
+              "field": "phase:computer-challenge-digital-media--registration--registration-registration-item.status",
+              "from": null,
+              "to": "active"
+            },
+            {
+              "field": "phase:computer-challenge-digital-media--submission--submission-submission-item.at",
+              "from": null,
+              "to": "2026-11-19"
+            },
+            {
+              "field": "phase:computer-challenge-digital-media--submission--submission-submission-item.countdownEligible",
+              "from": null,
+              "to": true
+            },
+            {
+              "field": "phase:computer-challenge-digital-media--submission--submission-submission-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"official-structured\",\"locator\":\"contest-updates.json#/patches/5/schedule/submissionEnd\",\"label\":\"官网结构化时间：submissionEnd\"}"
+            },
+            {
+              "field": "phase:computer-challenge-digital-media--submission--submission-submission-item.label",
+              "from": null,
+              "to": "作品提交截止"
+            },
+            {
+              "field": "phase:computer-challenge-digital-media--submission--submission-submission-item.phase",
+              "from": null,
+              "to": "submission"
+            },
+            {
+              "field": "phase:computer-challenge-digital-media--submission--submission-submission-item.status",
+              "from": null,
+              "to": "active"
+            },
+            {
+              "field": "phase:computer-challenge-office--announcement--award-announcement-item.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:computer-challenge-office--announcement--award-announcement-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"unknown\",\"locator\":\"contest-catalog.js#computer-challenge/computer-challenge-office/schedule/events/4\",\"label\":\"原目录未给出精确阶段日期\"}"
+            },
+            {
+              "field": "phase:computer-challenge-office--announcement--award-announcement-item.label",
+              "from": null,
+              "to": "国赛获奖公示"
+            },
+            {
+              "field": "phase:computer-challenge-office--announcement--award-announcement-item.phase",
+              "from": null,
+              "to": "announcement"
+            },
+            {
+              "field": "phase:computer-challenge-office--announcement--award-announcement-item.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "phase:computer-challenge-office--announcement--award-announcement-item.text",
+              "from": null,
+              "to": "2026 年 12 月底"
+            },
+            {
+              "field": "phase:computer-challenge-office--announcement--qualification-announcement-item.at",
+              "from": null,
+              "to": "2026-12-14T16:00:00+08:00"
+            },
+            {
+              "field": "phase:computer-challenge-office--announcement--qualification-announcement-item.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:computer-challenge-office--announcement--qualification-announcement-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"legacy-reference\",\"locator\":\"contest-catalog.js#computer-challenge/computer-challenge-office/schedule/events/2\",\"label\":\"原目录参考资料\"}"
+            },
+            {
+              "field": "phase:computer-challenge-office--announcement--qualification-announcement-item.label",
+              "from": null,
+              "to": "国赛晋级公示"
+            },
+            {
+              "field": "phase:computer-challenge-office--announcement--qualification-announcement-item.phase",
+              "from": null,
+              "to": "announcement"
+            },
+            {
+              "field": "phase:computer-challenge-office--announcement--qualification-announcement-item.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "phase:computer-challenge-office--competition--exam-competition-item.countdownEligible",
+              "from": null,
+              "to": true
+            },
+            {
+              "field": "phase:computer-challenge-office--competition--exam-competition-item.date",
+              "from": null,
+              "to": "2026-11-28"
+            },
+            {
+              "field": "phase:computer-challenge-office--competition--exam-competition-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"official-structured\",\"locator\":\"contest-updates.json#/patches/6/schedule/examDate\",\"label\":\"官网结构化时间：examDate\"}"
+            },
+            {
+              "field": "phase:computer-challenge-office--competition--exam-competition-item.label",
+              "from": null,
+              "to": "区域赛 / 省赛考试"
+            },
+            {
+              "field": "phase:computer-challenge-office--competition--exam-competition-item.phase",
+              "from": null,
+              "to": "competition"
+            },
+            {
+              "field": "phase:computer-challenge-office--competition--exam-competition-item.status",
+              "from": null,
+              "to": "active"
+            },
+            {
+              "field": "phase:computer-challenge-office--national--exam-national-item.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:computer-challenge-office--national--exam-national-item.date",
+              "from": null,
+              "to": "2026-12-19"
+            },
+            {
+              "field": "phase:computer-challenge-office--national--exam-national-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"legacy-reference\",\"locator\":\"contest-catalog.js#computer-challenge/computer-challenge-office/schedule/events/3\",\"label\":\"原目录参考资料\"}"
+            },
+            {
+              "field": "phase:computer-challenge-office--national--exam-national-item.label",
+              "from": null,
+              "to": "国赛考试"
+            },
+            {
+              "field": "phase:computer-challenge-office--national--exam-national-item.phase",
+              "from": null,
+              "to": "national"
+            },
+            {
+              "field": "phase:computer-challenge-office--national--exam-national-item.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "phase:computer-challenge-office--registration--registration-registration-item.at",
+              "from": null,
+              "to": "2026-11-25"
+            },
+            {
+              "field": "phase:computer-challenge-office--registration--registration-registration-item.countdownEligible",
+              "from": null,
+              "to": true
+            },
+            {
+              "field": "phase:computer-challenge-office--registration--registration-registration-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"official-structured\",\"locator\":\"contest-updates.json#/patches/6/schedule/registrationEnd\",\"label\":\"官网结构化时间：registrationEnd\"}"
+            },
+            {
+              "field": "phase:computer-challenge-office--registration--registration-registration-item.label",
+              "from": null,
+              "to": "报名截止"
+            },
+            {
+              "field": "phase:computer-challenge-office--registration--registration-registration-item.phase",
+              "from": null,
+              "to": "registration"
+            },
+            {
+              "field": "phase:computer-challenge-office--registration--registration-registration-item.status",
+              "from": null,
+              "to": "active"
+            },
+            {
+              "field": "phase:computer-challenge-programming--announcement--award-announcement-item.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:computer-challenge-programming--announcement--award-announcement-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"unknown\",\"locator\":\"contest-catalog.js#computer-challenge/computer-challenge-programming/schedule/events/4\",\"label\":\"原目录未给出精确阶段日期\"}"
+            },
+            {
+              "field": "phase:computer-challenge-programming--announcement--award-announcement-item.label",
+              "from": null,
+              "to": "国赛获奖公示"
+            },
+            {
+              "field": "phase:computer-challenge-programming--announcement--award-announcement-item.phase",
+              "from": null,
+              "to": "announcement"
+            },
+            {
+              "field": "phase:computer-challenge-programming--announcement--award-announcement-item.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "phase:computer-challenge-programming--announcement--award-announcement-item.text",
+              "from": null,
+              "to": "2026 年 12 月底"
+            },
+            {
+              "field": "phase:computer-challenge-programming--announcement--qualification-announcement-item.at",
+              "from": null,
+              "to": "2026-12-15T16:00:00+08:00"
+            },
+            {
+              "field": "phase:computer-challenge-programming--announcement--qualification-announcement-item.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:computer-challenge-programming--announcement--qualification-announcement-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"legacy-reference\",\"locator\":\"contest-catalog.js#computer-challenge/computer-challenge-programming/schedule/events/2\",\"label\":\"原目录参考资料\"}"
+            },
+            {
+              "field": "phase:computer-challenge-programming--announcement--qualification-announcement-item.label",
+              "from": null,
+              "to": "国赛晋级公示"
+            },
+            {
+              "field": "phase:computer-challenge-programming--announcement--qualification-announcement-item.phase",
+              "from": null,
+              "to": "announcement"
+            },
+            {
+              "field": "phase:computer-challenge-programming--announcement--qualification-announcement-item.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "phase:computer-challenge-programming--competition--exam-competition-item.countdownEligible",
+              "from": null,
+              "to": true
+            },
+            {
+              "field": "phase:computer-challenge-programming--competition--exam-competition-item.date",
+              "from": null,
+              "to": "2026-11-29"
+            },
+            {
+              "field": "phase:computer-challenge-programming--competition--exam-competition-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"official-structured\",\"locator\":\"contest-updates.json#/patches/7/schedule/examDate\",\"label\":\"官网结构化时间：examDate\"}"
+            },
+            {
+              "field": "phase:computer-challenge-programming--competition--exam-competition-item.label",
+              "from": null,
+              "to": "区域赛 / 省赛考试"
+            },
+            {
+              "field": "phase:computer-challenge-programming--competition--exam-competition-item.phase",
+              "from": null,
+              "to": "competition"
+            },
+            {
+              "field": "phase:computer-challenge-programming--competition--exam-competition-item.status",
+              "from": null,
+              "to": "active"
+            },
+            {
+              "field": "phase:computer-challenge-programming--national--exam-national-item.countdownEligible",
+              "from": null,
+              "to": false
+            },
+            {
+              "field": "phase:computer-challenge-programming--national--exam-national-item.date",
+              "from": null,
+              "to": "2026-12-20"
+            },
+            {
+              "field": "phase:computer-challenge-programming--national--exam-national-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"legacy-reference\",\"locator\":\"contest-catalog.js#computer-challenge/computer-challenge-programming/schedule/events/3\",\"label\":\"原目录参考资料\"}"
+            },
+            {
+              "field": "phase:computer-challenge-programming--national--exam-national-item.label",
+              "from": null,
+              "to": "国赛考试"
+            },
+            {
+              "field": "phase:computer-challenge-programming--national--exam-national-item.phase",
+              "from": null,
+              "to": "national"
+            },
+            {
+              "field": "phase:computer-challenge-programming--national--exam-national-item.status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "phase:computer-challenge-programming--registration--registration-registration-item.at",
+              "from": null,
+              "to": "2026-11-25"
+            },
+            {
+              "field": "phase:computer-challenge-programming--registration--registration-registration-item.countdownEligible",
+              "from": null,
+              "to": true
+            },
+            {
+              "field": "phase:computer-challenge-programming--registration--registration-registration-item.evidence",
+              "from": null,
+              "to": "{\"kind\":\"official-structured\",\"locator\":\"contest-updates.json#/patches/7/schedule/registrationEnd\",\"label\":\"官网结构化时间：registrationEnd\"}"
+            },
+            {
+              "field": "phase:computer-challenge-programming--registration--registration-registration-item.label",
+              "from": null,
+              "to": "报名截止"
+            },
+            {
+              "field": "phase:computer-challenge-programming--registration--registration-registration-item.phase",
+              "from": null,
+              "to": "registration"
+            },
+            {
+              "field": "phase:computer-challenge-programming--registration--registration-registration-item.status",
+              "from": null,
+              "to": "active"
+            },
+            {
+              "field": "relations",
+              "from": null,
+              "to": "[{\"type\":\"relates-to\",\"noticeId\":\"ncccu-2026-433\",\"revision\":1,\"status\":\"resolved\"},{\"type\":\"relates-to\",\"noticeId\":\"ncccu-2026-434\",\"revision\":1,\"status\":\"resolved\"},{\"type\":\"relates-to\",\"noticeId\":\"ncccu-2026-435\",\"revision\":1,\"status\":\"resolved\"},{\"type\":\"relates-to\",\"noticeId\":\"ncccu-2026-437\",\"revision\":1,\"status\":\"resolved\"},{\"type\":\"relates-to\",\"noticeId\":\"ncccu-2026-438\",\"revision\":1,\"status\":\"resolved\"}]"
+            },
+            {
+              "field": "status",
+              "from": null,
+              "to": "needs-review"
+            },
+            {
+              "field": "summary",
+              "from": null,
+              "to": "赛事主办方提供的参考时间，实际安排以正式通知为准。"
+            },
+            {
+              "field": "title",
+              "from": null,
+              "to": "2026年第八届全国高校计算机能力挑战赛"
+            },
+            {
+              "field": "url",
+              "from": null,
+              "to": "https://www.ncccu.org.cn/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

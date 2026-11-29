@@ -17,13 +17,13 @@
     { id: 'home', label: '首页', href: new URL('index.html', root).href, text: '首页：站点入口与全景导览' },
     { id: 'contest', label: '竞赛志', href: new URL('contests.html', root).href, text: '竞赛志：计挑赛与蓝桥杯通知、赛程和真题入口' },
     { id: 'knowledge', label: '研习录', href: new URL('knowledge.html', root).href, text: '研习录：算法训练、数据结构与开发教程' },
-    { id: 'review', label: '温故集', href: new URL('tools/mistakes.html', root).href, text: '温故集：错题归档与复习队列' },
+    { id: 'review', label: '温故集', href: new URL('tools/mistakes/index.html', root).href, text: '温故集：错题归档与复习队列' },
     { id: 'ai', label: 'AI问学', href: new URL('ai.html', root).href, text: 'AI问学：AI 助教与学习问答' }
   ];
   var settingsLink = {
     id: 'settings',
     label: '设置',
-    href: new URL('settings.html', root).href,
+    href: new URL('tools/settings/index.html', root).href,
     text: '站点设置：AI 接口、数据与隐私'
   };
 
@@ -31,9 +31,9 @@
     if (!relativePath || /^index\.html$/i.test(relativePath)) return 'home';
     if (/^(?:contests\.html|problems\/(?:contest|lanqiao)(?:\/|$))/i.test(relativePath)) return 'contest';
     if (/^(?:knowledge\.html|articles(?:\/|$)|problems\/algorithm(?:\/|$))/i.test(relativePath)) return 'knowledge';
-    if (/^tools\/mistakes\.html$/i.test(relativePath)) return 'review';
+    if (/^tools\/mistakes(?:\/index\.html)?$/i.test(relativePath)) return 'review';
     if (/^ai\.html$/i.test(relativePath)) return 'ai';
-    if (/^settings\.html$/i.test(relativePath)) return 'settings';
+    if (/^settings(?:\/index\.html)?$/i.test(relativePath)) return 'settings';
     return '';
   }
 

@@ -13,6 +13,7 @@
 
 ## 加载策略
 
-- `assets/css/fonts.css` 直接声明正文和代码 face，不再通过 `@import` 引入字体 CSS。
-- 正文、代码均使用 `font-display: optional`，避免字体晚到后再切换字形；冷缓存慢网可能保持系统回退。
-- `lxgw/lxgwwenkai-portal-keys.woff2` 仅含四个门户品牌、导航和首屏通知/标题所需字符，由 fontTools 从上面的官方子集合并生成，只在这些门户预载。
+- `assets/css/fonts.css` 直接声明正文和代码 face。
+- 字体文件优先从阿里云 `registry.npmmirror.com` 镜像加载，本地字体文件作为断网或镜像失败时的回退。
+- 正文、代码均使用 `font-display: swap`，字体到达后立即切换，不会因慢网一直停留在系统回退字体。
+- 四个门户页预连接镜像站并预载常用 ASCII/中文子集 `119`，减少首屏字体发现延迟。

@@ -8,7 +8,7 @@
       ch01.html ... ch12.html（阅读页：左目录 / 中正文 / 右小标题）
       assets/webp/*.webp（图片压缩副本，由 tools/optimize_images.py 生成）
 
-想改呈现形式：改 assets/reader.css（样式）+ 本文件下方的 TEMPLATE。
+想改呈现形式：改 ../../assets/reader.css（样式）+ 本文件下方的 TEMPLATE。
 想改内容：改 笔记/*.md，然后运行  python tools/build_site.py
 """
 import json
@@ -53,7 +53,7 @@ TOPBAR = """<div class="topbar">
     <a href="{nav_prefix}数据结构教程/index.html"{ds_active}>数据结构</a>
     <a href="{nav_prefix}frontend/index.html">前端教程</a>
     <a href="{nav_prefix}boke/index.html">全栈笔记</a>
-    <a href="{nav_prefix}学习工具/错题本.html">错题本</a>
+    <a href="../../tools/mistakes/index.html">错题本</a>
   </nav>
 </div>
 """
@@ -76,7 +76,7 @@ FOOTER = """<footer class="site-foot">
         <a href="{nav_prefix}算法/index.html">算法题库</a>
         <a href="{nav_prefix}frontend/index.html">前端教程</a>
         <a href="{nav_prefix}boke/index.html">全栈笔记</a>
-        <a href="{nav_prefix}学习工具/错题本.html">错题本</a>
+        <a href="../../tools/mistakes/index.html">错题本</a>
       </nav>
     </div>
     <div class="sf-bottom">
@@ -96,7 +96,7 @@ PAGE = """<!DOCTYPE html>
 <meta name="description" content="{desc}">
 <link rel="stylesheet" href="../计挑赛/assets/style.css">
 <link rel="stylesheet" href="../计挑赛/assets/detail.css">
-<link rel="stylesheet" href="assets/reader.css">
+<link rel="stylesheet" href="../../assets/reader.css">
 </head>
 <body>
 {topbar}
@@ -132,7 +132,7 @@ PAGE = """<!DOCTYPE html>
   </aside>
 </div>
 {footer}
-<script src="assets/reader.js" defer></script>
+<script src="../../assets/reader.js" defer></script>
 </body>
 </html>
 """
@@ -146,7 +146,7 @@ INDEX_PAGE = """<!DOCTYPE html>
 <meta name="description" content="数据结构与算法教程笔记，12 章 87 节，按章分页阅读，含原文配图。">
 <link rel="stylesheet" href="../计挑赛/assets/style.css">
 <link rel="stylesheet" href="../计挑赛/assets/detail.css">
-<link rel="stylesheet" href="assets/reader.css">
+<link rel="stylesheet" href="../../assets/reader.css">
 </head>
 <body>
 {topbar}

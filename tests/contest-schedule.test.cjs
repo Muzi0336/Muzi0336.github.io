@@ -4,11 +4,10 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const vm = require('node:vm');
 const { spawnSync } = require('node:child_process');
 
-const modulePath = path.resolve(__dirname, '..', 'assets', 'js', 'contest-schedule.js');
-const catalogPath = path.resolve(__dirname, '..', 'assets', 'data', 'contest-catalog.js');
+const modulePath = path.resolve(__dirname, '..', 'assets', 'notices', 'contest-schedule.js');
+const indexPath = path.resolve(__dirname, '..', 'assets', 'notices', 'index.json');
 const schedule = require(modulePath);
 
 function contest(scheduleData, extra) {
@@ -245,42 +244,26 @@ test('sortContests returns a new array ordered by next node, then ended, then pl
   ]);
 });
 
-test('catalog retains existing fields and records known schedules', () => {
-  const source = fs.readFileSync(catalogPath, 'utf8');
-  const sandbox = { window: {} };
-  vm.runInNewContext(source, sandbox, { filename: catalogPath });
-  const contests = sandbox.window.ZYYC_CONTESTS;
+test('notice index retains schedules and exact stage links', () => {
+  const index = JSON.parse(fs.readFileSync(indexPath, 'utf8'));
+  const contests = index.contests;
   const lanqiao = contests.find((item) => item.id === 'lanqiao');
   const computer = contests.find((item) => item.id === 'computer-challenge');
   const placeholder = contests.find((item) => item.placeholder === true);
 
   assert.ok(lanqiao.entry.href);
-  assert.ok(lanqiao.modules.length > 0);
-  assert.equal(lanqiao.schedule.registrationStart, '2026-10-08T10:00:00+08:00');
-  assert.equal(lanqiao.schedule.registrationEnd, '2026-12-18T14:00:00+08:00');
-  assert.equal(lanqiao.schedule.examStart, '2027-04-10T09:00:00+08:00');
-  assert.equal(lanqiao.schedule.examEnd, '2027-04-10T13:00:00+08:00');
-  assert.equal(lanqiao.schedule.verifiedAt, '2026-11-29');
   assert.equal(lanqiao.domain, '全国赛事');
   assert.equal(lanqiao.tracks.length, 6);
   assert.deepEqual(
     Array.from(lanqiao.tracks.map((track) => track.name)),
     ['软件赛', '电子赛', '人工智能赛', '专项赛', '视觉艺术设计赛', '数字科技创新赛']
   );
-  assert.equal(lanqiao.tracks[0].schedule.events[1].start, '2027-04-10T09:00:00+08:00');
-  assert.equal(lanqiao.tracks[2].schedule.events[1].start, '2027-04-24T09:00:00+08:00');
-  assert.equal(lanqiao.tracks[4].schedule.events[0].text, '2026 年 10 月—2027 年 4 月');
-  assert.equal(lanqiao.tracks[5].schedule.events[0].at, '2027-04-26T14:00:00+08:00');
+  assert.ok(lanqiao.tracks[0].schedule.noticeHref);
+  assert.match(lanqiao.tracks[0].schedule.noticeHref, /assets\/notices\/detail\.html\?id=/);
+  assert.equal(lanqiao.tracks[0].schedule.events[0].phase, 'registration');
   assert.equal(lanqiao.source.label, '蓝桥杯官网');
 
   assert.ok(computer.entry.href);
-  assert.ok(computer.modules.length > 0);
-  assert.equal(computer.schedule.registrationStart, '');
-  assert.equal(computer.schedule.registrationEnd, '');
-  assert.equal(computer.schedule.examDate, '');
-  assert.equal(computer.legacySchedule.registrationStart, '2026-10-15T00:00:00+08:00');
-  assert.equal(computer.legacySchedule.registrationEnd, '2026-11-25T23:59:59+08:00');
-  assert.equal(computer.legacySchedule.examDate, '2026-11-29');
   assert.equal(computer.domain, '全国赛事');
   assert.equal(computer.tracks.length, 5);
   assert.equal(computer.tracks.filter((track) => track.placeholder !== true).length, 5);
@@ -295,15 +278,15 @@ test('catalog retains existing fields and records known schedules', () => {
     ]
   );
   assert.equal(computer.tracks.some((track) => track.placeholder === true), false);
-  assert.equal(computer.tracks[0].schedule.events[2].start, '2026-11-13');
-  assert.equal(computer.tracks[1].schedule.events[2].start, '2026-11-19T17:00:00+08:00');
-  assert.equal(computer.tracks[3].schedule.events[2].at, '2026-12-14T16:00:00+08:00');
-  assert.equal(computer.source.label, '赛事主办方（参考时间）');
+  assert.equal(computer.tracks[3].schedule.events[0].at, '2026-11-25');
+  assert.equal(computer.tracks[4].schedule.events[1].date, '2026-11-29');
+  assert.match(computer.tracks[4].schedule.events[1].noticeHref, /#.+/);
+  assert.equal(computer.source.label, '计算机挑战赛官网');
 
   assert.equal(placeholder.placeholder, true);
   assert.equal(placeholder.entry, undefined);
-  assert.equal(placeholder.modules.length, 0);
-  assert.equal(placeholder.stats.length, 0);
+  assert.equal(placeholder.tracks, undefined);
+  assert.ok(Array.isArray(index.notices) && index.notices.length > 0);
 });
 
 test('tracks flatten into independent notification entities with stable identity fields', () => {

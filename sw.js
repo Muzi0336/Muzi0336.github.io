@@ -1,5 +1,5 @@
-/* 站点静态资源缓存：页面与日程数据网络优先，普通静态资源缓存后后台更新。 */
-const CACHE = 'zyyc-static-v13';
+/* 站点静态资源缓存：页面与通知索引网络优先，普通静态资源缓存后后台更新。 */
+const CACHE = 'zyyc-static-v18';
 const NETWORK_TIMEOUT = 2500;
 const PRECACHE = [
   './',
@@ -9,25 +9,39 @@ const PRECACHE = [
   'ai.html',
   'problems/contest/languages.html',
   'tools/mistakes.html',
+  'tools/mistakes/index.html',
   'settings.html',
+  'tools/settings/index.html',
   'assets/css/site.css',
   'assets/css/portal.css',
   'assets/css/detail.css',
-  'assets/css/settings.css',
-  'assets/css/fonts.css?v=2',
-  'assets/fonts/lxgw/lxgwwenkai-portal-keys.woff2',
+  'assets/css/fonts.css?v=3',
   'assets/js/site.js',
-  'assets/js/profile-settings.js',
-  'assets/js/local-records.js',
   'assets/js/portal.js',
+  'assets/js/progressive-analysis.js?v=4',
+  'articles/assets/reader.css',
+  'articles/assets/reader.js',
   'articles/assets/study-directory.css',
   'articles/assets/study-directory.js',
+  'assets/notices/index.json',
+  'assets/notices/data.js',
+  'assets/notices/contest-schedule.js',
+  'assets/notices/portal.js',
+  'assets/notices/detail.html',
+  'assets/notices/detail.js',
+  'assets/notices/notice.css',
+  'assets/hints/hints.css?v=2',
+  'assets/hints/hint-ladder.js?v=4',
+  'assets/content/markdown.js',
+  'assets/ai/quiz-ai.js',
+  'assets/records/local-records.js',
   'problems/contest/assets/directory.css',
   'problems/contest/assets/directory.js',
-  'assets/js/quiz-ai.js',
-  'assets/js/hint-ladder.js?v=4',
-  'assets/js/contest-schedule.js',
-  'assets/data/contest-catalog.js'
+  'tools/mistakes/mistakes.css',
+  'tools/mistakes/mistakes.js',
+  'tools/settings/settings.css',
+  'tools/settings/settings.js',
+  'tools/settings/profile-settings.js'
 ];
 
 self.addEventListener('install', (event) => {
@@ -36,6 +50,9 @@ self.addEventListener('install', (event) => {
     const base = self.registration.scope;
     await Promise.all(PRECACHE.map((path) => {
       const request = new Request(new URL(path, base).href, { cache: 'reload' });
+      if (isNoticeIndexUrl(new URL(request.url))) {
+        return fetchAndCache(request, cache, 10000, isNoticeIndexResponse);
+      }
       return cache.add(request).catch(() => null);
     }));
     await self.skipWaiting();
@@ -62,9 +79,32 @@ function isHtml(request, url) {
 }
 
 function isNetworkFirstAsset(url) {
-  return url.pathname.endsWith('/assets/data/contest-catalog.js') ||
-    url.pathname.endsWith('/assets/js/contest-schedule.js') ||
+  return isNoticeIndexUrl(url) ||
+    url.pathname.endsWith('/assets/notices/data.js') ||
+    url.pathname.endsWith('/assets/notices/contest-schedule.js') ||
     url.pathname.endsWith('/assets/css/fonts.css');
+}
+
+function isNoticeIndexUrl(url) {
+  return url.pathname.endsWith('/assets/notices/index.json');
+}
+
+function validNoticeIndexPayload(value) {
+  return Boolean(value) &&
+    typeof value === 'object' &&
+    !Array.isArray(value) &&
+    Object.keys(value).length === 2 &&
+    Array.isArray(value.contests) &&
+    Array.isArray(value.notices);
+}
+
+async function isNoticeIndexResponse(response) {
+  if (!response || !response.ok) return false;
+  try {
+    return validNoticeIndexPayload(await response.clone().json());
+  } catch (error) {
+    return false;
+  }
 }
 
 function offlineResponse(request) {
@@ -88,7 +128,7 @@ function offlineResponse(request) {
   });
 }
 
-async function fetchAndCache(request, cache, timeout) {
+async function fetchAndCache(request, cache, timeout, validate) {
   const controller = typeof AbortController === 'function' ? new AbortController() : null;
   const timer = setTimeout(() => {
     if (controller) controller.abort();
@@ -97,6 +137,7 @@ async function fetchAndCache(request, cache, timeout) {
   try {
     const response = await fetch(request, controller ? { signal: controller.signal } : undefined);
     if (response && response.ok) {
+      if (validate && !(await validate(response))) return null;
       cache.put(request, response.clone()).catch(() => null);
     }
     return response;
@@ -109,8 +150,15 @@ async function fetchAndCache(request, cache, timeout) {
 
 async function networkFirst(request) {
   const cache = await caches.open(CACHE);
-  const cached = await cache.match(request);
-  const response = await fetchAndCache(request, cache, NETWORK_TIMEOUT);
+  const validate = isNoticeIndexUrl(new URL(request.url)) ? isNoticeIndexResponse : null;
+  let cached = await cache.match(request);
+  if (cached && validate && !(await validate(cached))) {
+    cached = null;
+    if (typeof cache.delete === 'function') {
+      cache.delete(request).catch(() => null);
+    }
+  }
+  const response = await fetchAndCache(request, cache, NETWORK_TIMEOUT, validate);
 
   if (response && response.ok) return response;
   if (cached) return cached;

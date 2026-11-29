@@ -1,4 +1,4 @@
-/* Portal-side rendering for the homepage and aggregate pages. */
+/* Portal entry orchestration and non-notice modules. */
 (function () {
     'use strict';
 
@@ -28,37 +28,6 @@
     var HOME_ARCHIVE_LIMIT = 5;
     var HOME_ARCHIVE_DATA = window.ZYYC_HOME_ARCHIVES || { courses: [], contests: [] };
     var homeArchiveController = null;
-    var lastNextAction = null;
-    var stateTones = {
-        open: 'open',
-        active: 'active',
-        accent: 'open',
-        urgent: 'urgent',
-        neutral: 'upcoming',
-        muted: 'ended',
-        registering: 'open',
-        submissionUpcoming: 'upcoming',
-        submissionClosed: 'done',
-        submitting: 'open',
-        submission: 'open',
-        competing: 'active',
-        examday: 'urgent',
-        pending: 'upcoming',
-        preparation: 'upcoming',
-        preparing: 'upcoming',
-        registration: 'open',
-        exam: 'upcoming',
-        qualification: 'upcoming',
-        announcement: 'upcoming',
-        award: 'upcoming',
-        milestone: 'upcoming',
-        upcoming: 'upcoming',
-        closed: 'done',
-        ended: 'ended',
-        done: 'done',
-        placeholder: 'done',
-        unknown: 'done'
-    };
 
     function escapeHtml(value) {
         return String(value == null ? '' : value).replace(/[&<>"']/g, function (char) {
@@ -73,7 +42,52 @@
     }
 
     function setHtmlIfChanged(target, markup) {
-        if (target && target.innerHTML !== markup) target.innerHTML = markup;
+        if (!target || target.innerHTML === markup) return;
+
+        var activeElement = document.activeElement;
+        var focusKey = '';
+        if (activeElement && target.contains(activeElement)) {
+            try {
+                var focusNode = activeElement.closest
+                    ? activeElement.closest('[data-focus-key]')
+                    : (activeElement.getAttribute &&
+                        activeElement.getAttribute('data-focus-key')
+                        ? activeElement
+                        : null);
+                focusKey = focusNode ? focusNode.getAttribute('data-focus-key') || '' : '';
+            } catch (error) {
+                focusKey = '';
+            }
+        }
+
+        var openDetails = [];
+        try {
+            target.querySelectorAll('details[data-state-key][open]').forEach(function (node) {
+                var key = node.getAttribute('data-state-key');
+                if (key) openDetails.push(key);
+            });
+        } catch (error) {
+            openDetails = [];
+        }
+
+        target.innerHTML = markup;
+
+        openDetails.forEach(function (key) {
+            target.querySelectorAll('details[data-state-key]').forEach(function (node) {
+                if (node.getAttribute('data-state-key') === key) node.open = true;
+            });
+        });
+
+        if (!focusKey) return;
+        var focusTarget = null;
+        target.querySelectorAll('[data-focus-key]').forEach(function (node) {
+            if (!focusTarget && node.getAttribute('data-focus-key') === focusKey) {
+                focusTarget = node;
+            }
+        });
+        if (focusTarget && typeof focusTarget.focus === 'function') {
+            focusTarget.focus({ preventScroll: true });
+        }
     }
 
     function setTextIfChanged(target, text) {
@@ -82,8 +96,19 @@
 
     function safeHref(value) {
         var href = String(value || '').trim();
-        if (!href || /^(?:javascript|data):/i.test(href)) return '';
-        return href;
+        if (!href) return '';
+        var data = window.NoticesData;
+        if (data && typeof data.safeHref === 'function') {
+            try {
+                return data.safeHref(href);
+            } catch (error) {
+                return '';
+            }
+        }
+        if (/^(?:javascript|data|vbscript|file|blob):/i.test(href) ||
+            /^[\\/]{2}/.test(href) || href.indexOf('\\') >= 0) return '';
+        if (/^(?:https?:|#)/i.test(href)) return href;
+        return /^[a-z][a-z0-9+.-]*:/i.test(href) ? '' : href;
     }
 
     function dateValue(value) {
@@ -116,705 +141,6 @@
         } catch (error) {
             return hasTime ? date.toLocaleString('zh-CN') : date.toLocaleDateString('zh-CN');
         }
-    }
-
-    function fallbackState(contest) {
-        return {
-            key: contest && contest.placeholder ? 'placeholder' : 'unknown',
-            label: contest && contest.placeholder ? '赛程待公布' : '时间待补充',
-            tone: 'done',
-            detail: contest && contest.placeholder
-                ? '该赛事尚未开放入口，赛程以主办方后续通知为准。'
-                : '尚未录入已核实的赛道时间，请以来源通知为准。',
-            nextAt: null,
-            ended: !!(contest && contest.placeholder)
-        };
-    }
-
-    function getState(contest, now) {
-        var current = now instanceof Date ? now : new Date();
-        if (API && typeof API.getState === 'function') {
-            try {
-                var state = API.getState(contest, current);
-                if (state && typeof state === 'object') {
-                    return {
-                        key: state.key || 'unknown',
-                        label: state.label || '时间待补充',
-                        tone: stateTones[state.tone] || stateTones[state.key] || state.tone || 'done',
-                        detail: state.detail || '',
-                        nextAt: state.nextAt || null,
-                        nextLabel: state.nextLabel || '',
-                        nextField: state.nextField || '',
-                        nextValue: state.nextValue || '',
-                        nextText: state.nextText || '',
-                        awaiting: !!state.awaiting,
-                        ended: !!state.ended
-                    };
-                }
-            } catch (error) {
-                /* Use the deterministic local fallback. */
-            }
-        }
-        return fallbackState(contest);
-    }
-
-    function sortContests(contests, now) {
-        var source = Array.isArray(contests) ? contests.slice() : [];
-        if (API && typeof API.sortContests === 'function') {
-            try {
-                var sorted = API.sortContests(source, now);
-                if (Array.isArray(sorted)) return sorted;
-            } catch (error) {
-                /* Use the deterministic local ordering below. */
-            }
-        }
-        return source.sort(function (left, right) {
-            return Number(!!(left && left.placeholder)) - Number(!!(right && right.placeholder));
-        });
-    }
-
-    function sourceHtml(source) {
-        if (!source || !source.label) return '来源待补充';
-        var href = safeHref(source.href);
-        if (!href) return escapeHtml(source.label);
-        return '<a href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer">' +
-            escapeHtml(source.label) + '</a>';
-    }
-
-    function trackName(track) {
-        if (!track) return '';
-        return String(track.name || track.label || track.title || '').trim();
-    }
-
-    function trackDisplayName(track, index) {
-        return trackName(track) || ('赛道 ' + (Number(index) + 1));
-    }
-
-    function taskLabel(task) {
-        if (!task) return '';
-        if (typeof task === 'string') return task;
-        if (typeof task !== 'object') return '';
-        return String(task.label || task.title || task.name || task.note || '').trim();
-    }
-
-    function entryHref(entry) {
-        return safeHref(
-            entry && entry.entry && entry.entry.href ||
-            entry && entry.track && entry.track.entry && entry.track.entry.href ||
-            entry && entry.contest && entry.contest.entry && entry.contest.entry.href
-        );
-    }
-
-    function displayName(entry) {
-        if (!entry) return '未命名赛事';
-        if (entry.displayName) return entry.displayName;
-        var contest = entry.contest || {};
-        var track = entry.track;
-        var name = contest.name || entry.name || '未命名赛事';
-        var sub = trackName(track);
-        return sub ? name + ' · ' + sub : name;
-    }
-
-    function normalizeEntry(raw, fallbackContest, fallbackTrack) {
-        var item = raw && typeof raw === 'object' ? raw : {};
-        var plainContest = !fallbackContest && !fallbackTrack && !item.contest && !item.track;
-        var contest = item.contest || item.parent || fallbackContest || (plainContest ? item : {});
-        var track = item.track || fallbackTrack || null;
-        var schedule = item.schedule || (track && track.schedule) ||
-            (!track ? contest.schedule : {}) || {};
-        var source = item.source || (track && track.source) || contest.source || null;
-        var modules = item.modules || (track && track.modules) || [];
-        var entry = item.entry || (track && track.entry) || contest.entry || null;
-        return {
-            id: item.id || ((contest.id || 'contest') + (track ? ':' + (track.id || trackName(track)) : '')),
-            contest: contest,
-            track: track,
-            schedule: schedule && typeof schedule === 'object' ? schedule : {},
-            source: source,
-            modules: Array.isArray(modules) ? modules : [],
-            entry: entry,
-            task: item.task || (track && track.task) || null,
-            override: item.override != null ? item.override : ((track && track.override) || contest.override || ''),
-            parentOverride: item.parentOverride != null
-                ? item.parentOverride
-                : (contest.parentOverride || ''),
-            placeholder: item.placeholder === true || contest.placeholder === true ||
-                !!(track && track.placeholder),
-            displayName: displayName({ contest: contest, track: track, displayName: item.displayName })
-        };
-    }
-
-    function localFlatten(contests) {
-        var list = Array.isArray(contests) ? contests : [];
-        var flattened = [];
-        list.forEach(function (contest) {
-            if (!contest || typeof contest !== 'object') return;
-            if (Array.isArray(contest.tracks) && contest.tracks.length) {
-                contest.tracks.forEach(function (track) {
-                    flattened.push(normalizeEntry({}, contest, track));
-                });
-                return;
-            }
-            flattened.push(normalizeEntry({}, contest, null));
-        });
-        return flattened;
-    }
-
-    function flattenContests(contests, now) {
-        var apiFlatten = API && API.flatten;
-        if (typeof apiFlatten === 'function') {
-            try {
-                var result = apiFlatten(contests, now);
-                if (Array.isArray(result)) {
-                    return result.map(function (item) {
-                        return normalizeEntry(item, item && item.contest, item && item.track);
-                    });
-                }
-            } catch (error) {
-                /* Fall back to the track shape documented in contest-catalog.js. */
-            }
-        }
-        return localFlatten(contests);
-    }
-
-    function isPureDate(value) {
-        return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value.trim());
-    }
-
-    function nextScheduleNode(entry, state) {
-        if (!state || !state.nextAt) return null;
-        var schedule = entry && entry.schedule ? entry.schedule : {};
-        if (state.nextValue) {
-            return {
-                value: state.nextValue,
-                label: state.nextLabel || '下一节点'
-            };
-        }
-        if (state.nextText) {
-            return {
-                text: state.nextText,
-                label: state.nextLabel || '下一节点'
-            };
-        }
-        if (state.nextField && schedule[state.nextField]) {
-            return {
-                value: schedule[state.nextField],
-                label: state.nextLabel || '下一节点'
-            };
-        }
-
-        var key = String(state.key || '');
-        var value;
-        if (/submission|submit/.test(key)) {
-            value = schedule.submissionEnd || schedule.submissionStart;
-            if (value) return { value: value, label: '任务截止' };
-        }
-        if (/register/.test(key)) {
-            value = schedule.registrationEnd || schedule.registrationStart;
-            if (value) return { value: value, label: /start/.test(key) ? '报名开始' : '报名截止' };
-        }
-        if (/exam|compet|prepar/.test(key)) {
-            value = schedule.examStart || schedule.examDate || schedule.examEnd;
-            if (value) return { value: value, label: isPureDate(schedule.examStart) ? '比赛日' : '比赛开始' };
-        }
-        return null;
-    }
-
-    function formatNodeRange(start, end) {
-        var startText = formatDate(start);
-        var endText = formatDate(end);
-        if (!startText) return endText;
-        if (!endText) return startText;
-        if (String(start).slice(0, 10) === String(end).slice(0, 10)) {
-            var endTime = String(end).match(/T(\d{2}:\d{2})/);
-            return startText + (endTime ? '—' + endTime[1] : '');
-        }
-        return startText + ' 至 ' + endText;
-    }
-
-    function scheduleSummary(entry) {
-        var schedule = entry && entry.schedule ? entry.schedule : {};
-        var events = Array.isArray(schedule.events) ? schedule.events : [];
-        if (!events.length) return '';
-        return events.map(function (event) {
-            if (!event || typeof event !== 'object') return '';
-            var label = String(event.label || '赛事节点').trim();
-            var start = event.start || event.at || event.date || '';
-            var end = event.end || '';
-            if (start && end) {
-                return label + '：' + formatNodeRange(start, end);
-            }
-            if (start) return label + '：' + formatDate(start);
-            if (event.text) return label + '：' + event.text;
-            return '';
-        }).filter(Boolean).join('；');
-    }
-
-    function groupEntries(entries) {
-        var groups = [];
-        var index = {};
-        entries.forEach(function (entry) {
-            var contest = entry.contest || {};
-            var key = contest.id || contest.name || entry.id;
-            if (!index[key]) {
-                index[key] = { contest: contest, entries: [] };
-                groups.push(index[key]);
-            }
-            index[key].entries.push(entry);
-        });
-        return groups;
-    }
-
-    function recentItems(contests, now) {
-        var entries = flattenContests(contests, now);
-        var groups = groupEntries(entries);
-        var items = [];
-
-        groups.forEach(function (group) {
-            var contest = group.contest;
-            if (!contest || contest.placeholder) return;
-            var scheduled = [];
-            var unscheduled = [];
-            var overrides = [];
-            var hasUnknownTrack = false;
-            group.entries.forEach(function (entry) {
-                var state = getState(entry, now);
-                if (entry.placeholder) {
-                    hasUnknownTrack = true;
-                    return;
-                }
-                if (state.ended) return;
-                if (!state.nextAt) {
-                    if (/^(postponed|cancelled|pending)$/.test(state.key)) {
-                        overrides.push({
-                            contest: contest,
-                            entry: entry,
-                            track: entry.track,
-                            state: state,
-                            node: null,
-                            override: true
-                        });
-                    } else if (state.awaiting || /^(qualification|announcement|award)$/.test(state.key)) {
-                        unscheduled.push({
-                            contest: contest,
-                            entry: entry,
-                            track: entry.track,
-                            state: state,
-                            node: null,
-                            unscheduled: true
-                        });
-                    } else if (state.key === 'unknown' || state.key === 'placeholder') {
-                        hasUnknownTrack = true;
-                    }
-                    return;
-                }
-                var node = nextScheduleNode(entry, state);
-                if (!node) return;
-                scheduled.push({
-                    contest: contest,
-                    entry: entry,
-                    track: entry.track,
-                    state: state,
-                    node: node
-                });
-            });
-            if (scheduled.length) {
-                var seenScheduled = {};
-                scheduled = scheduled.filter(function (item) {
-                    var key = String(contest.id || contest.name || '') + '|' +
-                        String(item.node && item.node.label || '') + '|' +
-                        String(item.node && item.node.value || '');
-                    if (seenScheduled[key]) return false;
-                    seenScheduled[key] = true;
-                    return true;
-                });
-            }
-            if (scheduled.length) {
-                items = items.concat(scheduled, unscheduled);
-                return;
-            }
-            if (overrides.length) {
-                items = items.concat(overrides, unscheduled);
-                return;
-            }
-            if (unscheduled.length) {
-                items = items.concat(unscheduled);
-                return;
-            }
-            if (!hasUnknownTrack) return;
-            items.push({
-                contest: contest,
-                entry: normalizeEntry({}, contest, null),
-                track: null,
-                aggregate: true,
-                state: {
-                    key: 'unknown',
-                    label: '各赛道时间待补充',
-                    tone: 'upcoming',
-                    detail: '尚未录入可核实的赛道安排；通用备战资料仍可进入。',
-                    nextAt: null,
-                    ended: false
-                },
-                node: null
-            });
-        });
-
-        items.sort(function (left, right) {
-            var leftTime = left.state.nextAt ? left.state.nextAt.getTime() : Infinity;
-            var rightTime = right.state.nextAt ? right.state.nextAt.getTime() : Infinity;
-            if (leftTime !== rightTime) return leftTime - rightTime;
-            return String(displayName(left.entry)).localeCompare(String(displayName(right.entry)), 'zh-CN');
-        });
-        return items;
-    }
-
-    function verifiedText(entry) {
-        var verifiedAt = entry && entry.schedule && entry.schedule.verifiedAt;
-        return verifiedAt
-            ? '原资料整理于 ' + formatDate(verifiedAt) + '，非实时核验。'
-            : '原资料整理日期待补充，非实时核验。';
-    }
-
-    function detailWithoutRepeatedDate(detail, node, item) {
-        var text = String(detail || '').trim();
-        if (!text || !node || !item || item.aggregate || item.override || item.unscheduled) return text;
-        var dateText = formatDate(node.value);
-        var index = dateText ? text.indexOf(dateText) : -1;
-        if (index < 0) return text;
-        var tail = text.slice(index + dateText.length)
-            .replace(/^[。；;，,\s]*(?:截止|开始|结束)?[。；;，,\s]*/, '')
-            .trim();
-        if (!tail) return text;
-        return '具体安排以来源通知为准。' + tail;
-    }
-
-    function renderRecentEvents(now) {
-        var targets = document.querySelectorAll('[data-recent-events]');
-        if (!targets.length) return;
-        var contests = window.ZYYC_CONTESTS || [];
-        var items = recentItems(contests, now);
-
-        targets.forEach(function (target) {
-            var limit = Number(target.getAttribute('data-limit')) || 3;
-            var list = items.slice(0, limit);
-            var emptyText = target.getAttribute('data-empty') ||
-                '暂时没有可显示的近期赛程。赛事目录、真题和本地复习仍可继续使用。';
-            if (!list.length) {
-                setHtmlIfChanged(target,
-                    '<div class="portal-empty"><b>近期节点暂未录入</b><span>' +
-                    escapeHtml(emptyText) + '</span></div>');
-                return;
-            }
-
-            var markup = list.map(function (item) {
-                var contest = item.contest || {};
-                var entry = item.entry || {};
-                var state = item.state;
-                var node = item.node;
-                var href = entryHref(entry);
-                var title = href
-                    ? '<a class="notice-title-link" href="' + escapeHtml(href) + '">' +
-                        escapeHtml(displayName(entry)) + '</a>'
-                    : escapeHtml(displayName(entry));
-                var dateMarkup = item.aggregate
-                    ? ''
-                    : item.override || item.unscheduled
-                        ? '<span class="notice-unknown-date">无倒计时</span>'
-                        : '<time datetime="' + escapeHtml(String(node.value)) + '">' +
-                            escapeHtml(formatDate(node.value)) + '</time><small>' +
-                            escapeHtml(node.label) + '</small>';
-                var detail = item.aggregate
-                    ? '各赛道报名、提交与比赛日期尚未核实；先进入通用备战资料。'
-                    : (state.detail || contest.summary || '赛程详情待更新。');
-                detail = detailWithoutRepeatedDate(detail, node, item);
-                var actionHref = href || (contest.entry && safeHref(contest.entry.href));
-                var actionLabel = item.track
-                    ? '查看赛道安排'
-                    : (contest.id === 'computer-challenge' ? '进入赛事真题' : '进入赛事备考');
-                var action = actionHref
-                    ? '<a class="portal-button" href="' + escapeHtml(actionHref) + '">' +
-                        actionLabel + '</a>'
-                    : '';
-                var source = entry.source || contest.source;
-                return '<article class="notice-item" data-tone="' + escapeHtml(state.tone || 'done') + '">' +
-                    '<div class="notice-marker"><span class="portal-state ' + escapeHtml(state.tone || 'done') +
-                    '">' + escapeHtml(state.label || '时间待补充') + '</span>' + dateMarkup + '</div>' +
-                    '<div class="notice-copy"><div class="notice-title"><h3>' + title + '</h3><span>' +
-                    escapeHtml(contest.domain || (item.track ? '赛道安排' : '赛事通知')) +
-                    '</span></div><p>' + escapeHtml(detail) + '</p><div class="notice-actions">' + action +
-                    '<span class="source-label">来源：' + sourceHtml(source) + '</span></div>' +
-                    '<details class="verify-note"><summary>核验说明</summary><p>' +
-                    escapeHtml(verifiedText(entry)) + '具体安排以来源通知为准。</p></details></div></article>';
-            }).join('');
-            setHtmlIfChanged(target, markup);
-        });
-    }
-
-    function relativeTime(date, now) {
-        if (!date) return '待补充';
-        var delta = date.getTime() - now.getTime();
-        if (delta <= 0) return '节点已到';
-        var minutes = Math.ceil(delta / MINUTE);
-        if (minutes < 60) return '约 ' + minutes + ' 分钟';
-        var hours = Math.ceil(delta / (60 * MINUTE));
-        if (hours < 24) return '约 ' + hours + ' 小时';
-        var days = Math.ceil(delta / (24 * 60 * MINUTE));
-        return '约 ' + days + ' 天';
-    }
-
-    function firstActionItem(now) {
-        var items = recentItems(window.ZYYC_CONTESTS || [], now);
-        return items.filter(function (item) {
-            return !item.aggregate && item.state && item.state.nextAt;
-        })[0] || items[0] || null;
-    }
-
-    function updateNextActionTime(now) {
-        if (!lastNextAction || !lastNextAction.state || !lastNextAction.state.nextAt) return;
-        document.querySelectorAll('[data-next-relative]').forEach(function (node) {
-            setTextIfChanged(node, relativeTime(lastNextAction.state.nextAt, now));
-        });
-    }
-
-    function renderNextActions(now) {
-        var targets = document.querySelectorAll('[data-next-actions]');
-        if (!targets.length) return;
-        var item = firstActionItem(now);
-        lastNextAction = item;
-        if (!item) {
-            targets.forEach(function (target) {
-                setHtmlIfChanged(target,
-                    '<p class="next-action-kicker">下一步</p><strong>待补充</strong>' +
-                    '<h2>赛事目录</h2><p>近期节点尚未录入，先查看已有真题与复习记录。</p>' +
-                    '<div class="next-action-links"><a href="contests.html#practice">查看赛事目录</a>' +
-                    '<a href="tools/mistakes.html">复习本地错题</a></div>');
-            });
-            return;
-        }
-
-        var contest = item.contest || {};
-        var entry = item.entry || {};
-        var state = item.state;
-        var href = entryHref(entry) || safeHref(contest.entry && contest.entry.href) || 'contests.html#practice';
-        var source = entry.source || contest.source;
-        var sourceHref = source && safeHref(source.href);
-        var sourceLink = sourceHref
-            ? '<a href="' + escapeHtml(sourceHref) + '" target="_blank" rel="noopener noreferrer">核对报名来源</a>'
-            : '';
-        var dateLine = item.aggregate
-            ? '各赛道时间待补充'
-            : item.override || item.unscheduled
-                ? state.label
-                : formatDate(item.node.value) + ' · ' + item.node.label;
-        var timeText = item.aggregate
-            ? '待补充'
-            : item.override || item.unscheduled
-                ? '无倒计时'
-                : relativeTime(state.nextAt, now);
-        var detail = item.aggregate
-            ? '先进入通用语言目录与真题资料，等赛道安排核实后再按日期排复习。'
-            : (state.detail || contest.summary || '按当前节点安排练习。');
-        detail = detailWithoutRepeatedDate(detail, item.node, item);
-        var compact = document.body.classList.contains('contests-page');
-        if (compact) {
-            var compactMarkup = '<p class="next-action-kicker">最紧要节点</p><strong data-next-relative>' +
-                escapeHtml(timeText) + '</strong><h2>' + escapeHtml(displayName(entry)) + '</h2>' +
-                '<div class="next-action-links"><a href="' + escapeHtml(href) +
-                '">进入赛事真题</a>' + sourceLink + '<a href="tools/mistakes.html">复习本地错题</a>' +
-                '<a href="contests.html#practice">查看全部赛事</a></div>';
-            targets.forEach(function (target) {
-                setHtmlIfChanged(target, compactMarkup);
-            });
-            return;
-        }
-        var markup = '<p class="next-action-kicker">最紧要节点</p><strong data-next-relative>' +
-            escapeHtml(timeText) + '</strong><h2>' + escapeHtml(displayName(entry)) + '</h2>' +
-            '<time datetime="' + escapeHtml(item.aggregate || item.override || item.unscheduled ? '' : String(item.node.value)) + '">' +
-            escapeHtml(dateLine) + '</time><p>' + escapeHtml(detail) + '</p>' +
-            '<div class="next-action-links"><a href="' + escapeHtml(href) + '">进入赛事真题</a>' +
-            sourceLink + '<a href="tools/mistakes.html">复习本地错题</a>' +
-            '<a href="contests.html#practice">查看全部赛事</a></div>';
-        targets.forEach(function (target) {
-            setHtmlIfChanged(target, markup);
-        });
-    }
-
-    function moduleMarkup(module) {
-        if (!module) return '';
-        var href = safeHref(module.href);
-        var label = escapeHtml(module.label || module.name || '资料入口');
-        var note = escapeHtml(module.note || module.description || '');
-        var status = escapeHtml(module.statusLabel || (module.placeholder ? '待开放' : ''));
-        if (!href) {
-            return '<div class="contest-link is-disabled"><b>' + label + '</b><span>' +
-                (note || '资料待补充') + '</span><em>' + (status || '待补充') + '</em></div>';
-        }
-        return '<a class="contest-link" href="' + escapeHtml(href) + '"><b>' + label +
-            '</b><span>' + note + '</span><em>打开</em></a>';
-    }
-
-    function statusForGroup(group, now) {
-        var hasTracks = group.entries.some(function (entry) { return !!entry.track; });
-        var active = group.entries.map(function (entry) {
-            return { entry: entry, state: getState(entry, now) };
-        }).filter(function (item) {
-            return !item.state.ended;
-        });
-        var scheduled = active.filter(function (item) {
-            return !!item.state.nextAt;
-        }).sort(function (left, right) {
-            var a = left.state.nextAt ? left.state.nextAt.getTime() : Infinity;
-            var b = right.state.nextAt ? right.state.nextAt.getTime() : Infinity;
-            return a - b;
-        });
-        if (scheduled.length) return scheduled[0];
-        var overrides = active.filter(function (item) {
-            return /^(postponed|cancelled|pending)$/.test(item.state.key);
-        });
-        if (overrides.length) return overrides[0];
-        var unknown = active.filter(function (item) {
-            return item.entry.placeholder || item.state.key === 'unknown' || item.state.key === 'placeholder';
-        });
-        if (unknown.length) {
-            return {
-                state: {
-                    key: 'unknown',
-                    label: hasTracks ? '各赛道时间待补充' : '时间待补充',
-                    tone: 'upcoming',
-                    detail: hasTracks
-                        ? '尚未录入可核实的赛道安排。'
-                        : '尚未录入可核实的时间。',
-                    nextAt: null,
-                    ended: false
-                }
-            };
-        }
-        return { state: getState(group.entries[0], now) };
-    }
-
-    function renderContestModules(now) {
-        var target = document.querySelector('[data-contest-modules]');
-        var contests = window.ZYYC_CONTESTS;
-        if (!target || !Array.isArray(contests) || !contests.length) return;
-        var entries = flattenContests(contests, now);
-        var groups = groupEntries(entries).filter(function (group) {
-            return group.contest && !group.contest.placeholder;
-        });
-        groups.sort(function (left, right) {
-            var leftState = statusForGroup(left, now).state;
-            var rightState = statusForGroup(right, now).state;
-            var a = leftState.nextAt ? leftState.nextAt.getTime() : Infinity;
-            var b = rightState.nextAt ? rightState.nextAt.getTime() : Infinity;
-            return a - b;
-        });
-
-        var markup = groups.map(function (group) {
-            var contest = group.contest;
-            var generic = safeHref(contest.entry && contest.entry.href);
-            var headTitle = generic
-                ? '<a href="' + escapeHtml(generic) + '">' + escapeHtml(contest.name || '未命名赛事') + '</a>'
-                : escapeHtml(contest.name || '未命名赛事');
-            var groupState = statusForGroup(group, now).state;
-            var hasTracks = group.entries.some(function (entry) { return !!entry.track; });
-            var regularEntries = group.entries.filter(function (entry) {
-                return entry.track && !entry.placeholder;
-            });
-            var placeholderEntries = group.entries.filter(function (entry) {
-                return entry.track && entry.placeholder;
-            });
-            function trackRow(entry, compact) {
-                var track = entry.track || {};
-                var trackIndex = group.entries.indexOf(entry);
-                var state = getState(entry, now);
-                var displayStateLabel = entry.placeholder ? '待补充' : (state.label || '时间待补充');
-                var node = nextScheduleNode(entry, state);
-                var scheduleText = node
-                    ? formatDate(node.value) + ' · ' + node.label
-                    : '该赛道时间待补充';
-                var trackHref = entry.placeholder ? '' : entryHref(entry);
-                var task = taskLabel(entry.task);
-                var summary = scheduleSummary(entry);
-                if (entry.placeholder) {
-                    return '<div class="track-row track-placeholder-row"><div class="track-main"><b>' +
-                        escapeHtml(trackDisplayName(track, trackIndex)) +
-                        '</b><span>赛道名称、任务与时间待补充</span></div>' +
-                        '<span class="portal-state done">待补充</span></div>';
-                }
-                var links = entry.modules.map(function (module) {
-                    var href = safeHref(module && module.href);
-                    return href
-                        ? '<a href="' + escapeHtml(href) + '">' + escapeHtml(module.label || '赛道资料') + '</a>'
-                        : '<span>' + escapeHtml(module && (module.label || module.note) || '资料待补充') + '</span>';
-                }).join('');
-                return '<div class="track-row' + (compact ? ' is-compact' : '') + '"><div class="track-main">' +
-                    (trackHref ? '<a href="' + escapeHtml(trackHref) + '"><b>' +
-                        escapeHtml(trackDisplayName(track, trackIndex)) + '</b></a>' : '<b>' +
-                        escapeHtml(trackDisplayName(track, trackIndex)) + '</b>') +
-                    '<span>' + escapeHtml(task || scheduleText) + '</span>' +
-                    (summary ? '<small>' + escapeHtml(summary) + '</small>' : '') +
-                    '</div><span class="portal-state ' + escapeHtml(state.tone || 'done') + '">' +
-                    escapeHtml(displayStateLabel) + '</span>' +
-                    (links ? '<div class="track-links">' + links + '</div>' : '') + '</div>';
-            }
-            var regularRows = regularEntries.map(function (entry) {
-                return trackRow(entry, false);
-            }).join('');
-            var placeholderRows = placeholderEntries.map(function (entry) {
-                return trackRow(entry, true);
-            }).join('');
-            var placeholderDetails = placeholderRows
-                ? '<details class="track-placeholder-details"><summary>' +
-                    placeholderEntries.length + ' 个赛道安排待补充</summary>' +
-                    '<div class="track-list placeholder-track-list">' + placeholderRows + '</div></details>'
-                : '';
-            var commonModules = Array.isArray(contest.modules) ? contest.modules : [];
-            var commonMarkup = commonModules.length
-                ? '<div class="common-resources"><h4>通用备战资料</h4><div class="contest-link-list">' +
-                    commonModules.map(moduleMarkup).join('') + '</div></div>'
-                : '';
-            return '<article class="contest-entry"><div class="contest-entry-head"><div><h3>' +
-                headTitle + '</h3><p>' + escapeHtml(contest.domain || '赛事') + ' · ' +
-                escapeHtml(contest.summary || '') + '</p></div><span class="portal-state ' +
-                escapeHtml(groupState.tone || 'done') + '">' +
-                escapeHtml(groupState.label || '时间待补充') + '</span></div>' +
-                (regularRows ? '<div class="track-list">' + regularRows + '</div>' : '') +
-                placeholderDetails +
-                commonMarkup + '<p class="contest-source">来源：' + sourceHtml(contest.source) +
-                (groupState.detail ? ' · ' + escapeHtml(groupState.detail) : '') + '</p></article>';
-        }).join('');
-        setHtmlIfChanged(target, markup);
-    }
-
-    function renderContestBadges(now) {
-        var nodes = document.querySelectorAll('[data-contest-badge]');
-        if (!nodes.length) return;
-        var entries = flattenContests(window.ZYYC_CONTESTS || [], now);
-        nodes.forEach(function (node) {
-            var id = node.getAttribute('data-contest-badge');
-            var entry = entries.filter(function (item) {
-                return item.contest && item.contest.id === id;
-            })[0];
-            if (!entry) return;
-            var state = getState(entry, now);
-            var className = 'portal-state ' + (state.tone || 'done');
-            if (node.className !== className) node.className = className;
-            setTextIfChanged(node, state.label || '时间待补充');
-            if (node.getAttribute('title') !== (state.detail || '')) {
-                node.setAttribute('title', state.detail || '');
-            }
-        });
-    }
-
-    function renderSeason() {
-        var contests = flattenContests(window.ZYYC_CONTESTS || [], new Date());
-        var seasons = contests.map(function (entry) {
-            return entry.schedule && entry.schedule.season;
-        }).filter(Boolean);
-        if (!seasons.length) return;
-        var value = String(seasons[0]).replace('-', '–');
-        document.querySelectorAll('[data-current-season]').forEach(function (node) {
-            setTextIfChanged(node, value);
-        });
     }
 
     function readStorageObject(storage, key, fallback) {
@@ -927,13 +253,24 @@
             return;
         }
         if (!summary.total) {
-            setHtmlIfChanged(message, '当前浏览器还没有错题记录。<a href="tools/mistakes.html">进入温故集</a>开始记录。');
+            setHtmlIfChanged(message, '当前浏览器还没有错题记录。答错单选题，或在题目页点“加入错题本”，记录就会出现在这里。<a href="problems/algorithm/index.html">去算法题库做一题</a>');
             setHtmlIfChanged(metrics, '<div class="review-metric"><b>0</b><span>本地错题</span></div>' +
                 '<div class="review-metric"><b>0</b><span>今天复习</span></div>' +
                 '<div class="review-metric"><b>0</b><span>已掌握</span></div>');
             return;
         }
-        setTextIfChanged(message, '当前浏览器记录了 ' + summary.total + ' 道错题。');
+        var reviewMessage;
+        if (summary.due > 0) {
+            reviewMessage = '今天有 ' + summary.due + ' 道错题到期' +
+                (summary.later > 0 ? '，另有 ' + summary.later + ' 道稍后复习' : '') +
+                (summary.mastered > 0 ? '，已掌握 ' + summary.mastered + ' 道' : '') + '。';
+        } else if (summary.later > 0) {
+            reviewMessage = '今天没有到期错题；' + summary.later + ' 道稍后复习' +
+                (summary.mastered > 0 ? '，已掌握 ' + summary.mastered + ' 道' : '') + '。';
+        } else {
+            reviewMessage = '当前记录的 ' + summary.total + ' 道题都已掌握；想巩固时，可以从温故集重新排期。';
+        }
+        setTextIfChanged(message, reviewMessage);
         setHtmlIfChanged(metrics,
             '<div class="review-metric"><b>' + summary.total + '</b><span>本地错题</span></div>' +
             '<div class="review-metric"><b>' + summary.due + '</b><span>今天复习</span></div>' +
@@ -1000,7 +337,7 @@
             if (major) {
                 target.textContent = '专业已设置 · ' + major;
             } else {
-                target.innerHTML = '专业待设置 · <a href="settings.html#profile">前往设置</a>';
+                target.innerHTML = '专业待设置 · <a href="tools/settings/index.html#profile">前往设置</a>';
             }
         }
 
@@ -1431,50 +768,61 @@
         selectTab('hint', false);
     }
 
+
     function render(now) {
         var current = now instanceof Date ? now : new Date();
-        renderSeason();
-        renderRecentEvents(current);
-        renderNextActions(current);
-        renderContestModules(current);
-        renderContestBadges(current);
         renderReviewSummary(current);
-        updateNextActionTime(current);
-    }
-
-    var lastScheduleRefresh = 0;
-    function refreshSchedule() {
-        var now = new Date();
-        if (now.getTime() - lastScheduleRefresh < 1000) return;
-        lastScheduleRefresh = now.getTime();
-        render(now);
     }
 
     function boot() {
         homeArchiveController = setupHomeArchives();
         setupHomeAiLoop();
         setupAiDemo();
+        if (window.NoticesPortal && typeof window.NoticesPortal.start === 'function') {
+            window.NoticesPortal.start();
+        }
         render(new Date());
         window.setInterval(function () {
             render(new Date());
         }, MINUTE);
-        document.addEventListener('visibilitychange', function () {
-            if (!document.hidden) refreshSchedule();
-        });
+    }
+
+    function delegate(name) {
+        return function () {
+            var api = window.NoticesPortal;
+            return api && typeof api[name] === 'function'
+                ? api[name].apply(api, arguments)
+                : null;
+        };
     }
 
     window.ZYYCPortal = {
-        getState: getState,
-        sortContests: sortContests,
-        flattenContests: flattenContests,
-        formatDate: formatDate,
+        getState: delegate('getState'),
+        sortContests: delegate('sortContests'),
+        flattenContests: delegate('flattenContests'),
+        formatDate: delegate('formatDate'),
+        setHtmlIfChanged: setHtmlIfChanged,
+        primaryAction: delegate('primaryAction'),
+        firstActionItem: delegate('firstActionItem'),
+        trackAnchorId: delegate('trackAnchorId'),
+        locateInitialTrackHash: delegate('locateInitialTrackHash'),
+        setupAllNoticeLinks: delegate('setupAllNoticeLinks'),
+        setupNoticeBlurRefresh: delegate('setupNoticeBlurRefresh'),
+        recentNoticeEntries: delegate('recentNoticeEntries'),
+        renderNoticeHistory: delegate('renderNoticeHistory'),
+        renderRecentEvents: delegate('renderRecentEvents'),
         reviewStatus: reviewStatus,
         localReviewSummary: localReviewSummary,
         refreshHomeArchives: function (data) {
             if (data) HOME_ARCHIVE_DATA = data;
             if (homeArchiveController) homeArchiveController.refresh(HOME_ARCHIVE_DATA);
         },
-        refresh: refreshSchedule
+        refresh: function (now) {
+            render(now);
+            if (window.NoticesPortal && typeof window.NoticesPortal.refresh === 'function') {
+                window.NoticesPortal.refresh(now);
+            }
+        }
     };
 
     if (document.readyState === 'loading') {

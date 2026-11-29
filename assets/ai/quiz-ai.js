@@ -396,7 +396,7 @@
 
     function goSettings() {
         var back = encodeURIComponent(location.pathname + location.search + location.hash);
-        location.href = '/settings.html?return=' + back;
+        location.href = '/tools/settings/index.html?return=' + back;
     }
 
     function openChat(prompt, autoSend, displayText) {
@@ -691,7 +691,7 @@
         var cfg = getConfig();
         if (cfg.apiKey && cfg.baseUrl && cfg.model) {
             status.innerHTML = '<span class="dot ok"></span>已配置 · ' + esc(maskedKey(cfg.apiKey)) +
-                '<a href="/settings.html">修改</a>';
+                '<a href="/tools/settings/index.html">修改</a>';
         } else {
             status.innerHTML = '<span class="dot"></span>未配置 API Key';
         }
@@ -710,7 +710,7 @@
             card.id = 'qaiCard';
             card.innerHTML =
                 '<div class="card-head"><span class="k">AI <span>/ ' + esc(ctx.cardSub || '助教') + '</span></span>' +
-                '<a class="act qai-set" id="qaiSettings" href="/settings.html">设置</a></div>' +
+                '<a class="act qai-set" id="qaiSettings" href="/tools/settings/index.html">设置</a></div>' +
                 '<p class="tip">用自己的 API Key 提问。AI 生成内容，非官方答案。</p>' +
                 '<div class="qai-actions">' +
                 '<button class="qai-btn primary" id="qaiAsk" type="button">问 AI</button>' +

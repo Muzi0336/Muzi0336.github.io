@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+    <link rel="stylesheet" href="../../assets/css/fonts.css?v=3">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>错题复习 · 朝云暮辞</title>
+<meta name="description" content="朝云暮辞错题复习页：按今天该复习、稍后复习、已掌握排错题，记复习进度并回到原题重做。">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/detail.css">
+<link rel="stylesheet" href="mistakes.css">
+</head>
+<body>
+<div class="topbar">
+  <a class="brand" href="../../index.html" title="返回站点导航">
+    <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 4H4v22h6M20 4h6v22h-6"/><path d="M17.5 9.5 12.5 20.5" stroke-width="1.6"/></svg>
+    <span class="brand-text"><b>朝云暮辞</b><small>Zhaoyun Muci</small></span>
+  </a>
+    <nav class="nav" aria-label="主要导航">
+    <a href="../../index.html" title="首页：站点入口与全景导览" aria-label="首页：站点入口与全景导览">首页</a>
+    <a href="../../contests.html" title="竞赛志：计挑赛、蓝桥与算法练习总览" aria-label="竞赛志：计挑赛、蓝桥与算法练习总览">竞赛志</a>
+    <a href="../../knowledge.html" title="研习录：教程、笔记与数据结构研习" aria-label="研习录：教程、笔记与数据结构研习">研习录</a>
+    <a class="active" aria-current="page" href="index.html" title="温故集：错题归档与复习队列" aria-label="温故集：错题归档与复习队列">温故集</a>
+    <a href="../../ai.html" title="AI问学：AI 助教与学习问答" aria-label="AI问学：AI 助教与学习问答">AI问学</a>
+    <a class="nav-settings" href="../../tools/settings/index.html" title="站点设置：AI 接口、数据与隐私" aria-label="站点设置：AI 接口、数据与隐私">设置</a>
+  </nav>
+</div>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-left">
+      <div class="eyebrow">— Review queue / 一个界面</div>
+      <h1>错题，<br>要回来做。</h1>
+      <p class="lede">不是收藏夹，是复习队列。先做今天到期的题；做完再标记“记住了”或“还没懂”，下次按 1 / 3 / 7 天重新排。</p>
+      <p class="summary-line" id="summaryLine">正在读取本地复习记录…</p>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="n" id="totalWrong">0</div><div class="l">错题总数</div></div>
+      <div class="hero-stat"><div class="n" id="dueToday">0</div><div class="l">今天复习</div></div>
+      <div class="hero-stat"><div class="n" id="masteredCount">0</div><div class="l">已掌握</div></div>
+    </div>
+  </section>
+
+  <section class="cat-grid" id="catGrid" aria-label="错题分类"></section>
+
+  <section class="detail" id="detail" hidden>
+    <div class="detail-head">
+      <div>
+        <div class="k" id="detailKicker">REVIEW QUEUE</div>
+        <h2 id="detailTitle">错题复习</h2>
+        <div class="detail-counts" id="detailCounts"></div>
+      </div>
+      <div class="detail-actions">
+        <a class="clear-all" href="../../tools/settings/index.html#data">数据与隐私</a>
+        <button class="clear-all" type="button" id="hideAnswersToggle" aria-pressed="false" aria-label="答案已隐藏，显示答案">显示答案</button>
+        <button class="clear-all" type="button" id="clearAll">清空本类错题</button>
+      </div>
+    </div>
+    <div class="wlist" id="wlist"></div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="sf-inner">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.2" style="flex:none"><path d="M10 4H4v22h6M20 4h6v22h-6"/><path d="M17.5 9.5 12.5 20.5" stroke-width="1.6"/></svg>
+        <div><span class="brand-text" style="line-height:1.1"><b>朝云暮辞</b><small>Zhaoyun Muci</small></span><p>做题记录、错题与复习进度只保存在当前浏览器。</p></div>
+      </div>
+      <nav class="sf-links">
+        <a href="../../problems/contest/index.html">计挑赛</a>
+        <a href="../../problems/algorithm/index.html">算法题库</a>
+        <a href="index.html">错题本</a>
+        <a href="../../tools/settings/index.html#data">数据设置</a>
+      </nav>
+    </div>
+    <div class="sf-bottom"><span>© 2026 朝云暮辞</span><span>REVIEW, NOT COLLECT</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="mistakes.js" defer></script>
+    <script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

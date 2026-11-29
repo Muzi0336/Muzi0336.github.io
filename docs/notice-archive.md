@@ -1,0 +1,60 @@
+# 赛事公告档案
+
+## 真源边界
+
+- `assets/contests/*.json` 只保存赛事、赛道和资源链接，不保存 `schedule`、日期或 `events`。
+- `assets/notices/archive/*.md` 是公告真源，目录只允许直属 Markdown 文件。
+- `assets/notices/index.json` 是唯一派生缓存，由 `buildIndex()` 生成，不手工维护。
+- 旧 `contest-catalog.js`、`contest-updates.json` 只用于一次性迁移，不进入运行链路。
+
+## 时间语义
+
+- `publishedAt`：官方页面公布的发布时间，可以为空。
+- `archivedAt`：本站收录或迁入日期，必填；历史导入统一为 `2026-11-29`。
+- `recordedAt`：后续修订写入时间，可以为空。
+- 本站时间不得当成官方发布时间，也不得作为具体阶段的核验依据。
+
+## Markdown 工作流
+
+每个 Markdown 顶部是可读标题、摘要和阶段，底部是唯一权威的
+`json notice-archive` 块。维护者只编辑该结构化块，不手工同步可读正文：
+
+```powershell
+node assets/notices/_build/archive.cjs --render
+node assets/notices/_build/archive.cjs --check
+```
+
+`--render` 从结构化块重渲染标题、摘要、阶段、依据与修订；`--check`
+会拒绝正文与元数据不一致、缺失 `archivedAt`、非法 ID、断档修订或无效关系。
+
+## 阶段与证据
+
+- 只有 `official-structured` 阶段可以进入有效赛程并倒计时。
+- `legacy-reference`、`unknown`、`notice-metadata` 保留供历史查看，状态必须为
+  `needs-review` 且 `countdownEligible: false`。
+- 附件公告只保留官方来源、发布时间、已知赛道和核查理由，不从官网首页替附件推断阶段。
+- 有效赛程由索引构建时的当前 `active` 阶段合成。撤回或待查阶段不会污染首页与赛事目录。
+
+## 关系与撤回
+
+关系支持 `withdraws`、`supersedes`、`corrects`、`amends`、`relates-to`。
+只有来源公告为 `active` 且关系为 `resolved` 时才影响索引；`needs-review` 或
+`withdrawn` 来源不改变赛程。关系可用 `phaseId` 或 `phaseIds` 定向停用阶段，
+未定向时才处理整条目标公告。历史修订永久保留。
+
+## API
+
+`assets/notices/_build/archive.cjs` 导出：
+
+`parseNoticeMarkdown`, `serializeNoticeMarkdown`, `readNoticeArchive`,
+`renderNoticeArchiveFile`, `writeNoticeArchive`, `mergeNoticeArchive`,
+`contentHashForRevision`, `loadContestDocs`, `loadNoticeRecords`,
+`buildIndex`, `validateIndex`, `writeIndex`。
+
+`buildIndex()` 返回 `{ contests, notices }`。公告 ID 约束为
+`^[a-z0-9][a-z0-9._-]{0,127}$`，阶段 ID 约束为
+`^[a-z0-9][a-z0-9._-]{0,159}$`。详情链接统一为
+`assets/notices/detail.html?id=<公告ID>#<阶段ID>`。
+
+采集 adapter 负责把采集结果转换成上述记录格式；`archive.cjs` 负责校验、修订合并、
+Markdown 序列化和索引生成。

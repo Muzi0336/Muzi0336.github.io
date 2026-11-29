@@ -117,8 +117,8 @@ function loadHintLadder(storage, query) {
     location: { pathname: '/problems/contest/q.html', search: query || '' }
   };
   vm.createContext(context);
-  vm.runInContext(read('assets/js/hint-ladder.js'), context, {
-    filename: 'assets/js/hint-ladder.js'
+  vm.runInContext(read('assets/hints/hint-ladder.js'), context, {
+    filename: 'assets/hints/hint-ladder.js'
   });
   return context.window.HintLadder;
 }
@@ -190,7 +190,7 @@ test('non-ephemeral hint ladder still persists v2 state', () => {
 });
 
 test('wrong dates are Shanghai-local, strict about booleans, and never fall back to today', () => {
-  const source = read('tools/mistakes.html');
+  const source = read('tools/mistakes/mistakes.js');
   const code = [
     extractFunction(source, 'asTimestamp'),
     extractFunction(source, 'formatWrongDate'),
@@ -198,7 +198,7 @@ test('wrong dates are Shanghai-local, strict about booleans, and never fall back
   ].join('\n');
   const context = {};
   vm.createContext(context);
-  vm.runInContext(code, context, { filename: 'tools/mistakes.html' });
+  vm.runInContext(code, context, { filename: 'tools/mistakes/mistakes.js' });
 
   assert.equal(context.result.formatWrongDate(undefined), '日期未记录');
   assert.equal(context.result.formatWrongDate('not-a-time'), '日期未记录');
@@ -211,7 +211,7 @@ test('wrong dates are Shanghai-local, strict about booleans, and never fall back
 });
 
 test('review schedule timestamps preserve updatedAt and only mutate it on schedule changes', () => {
-  const source = read('tools/mistakes.html');
+  const source = read('tools/mistakes/mistakes.js');
   const code = [
     extractFunction(source, 'asTimestamp'),
     extractFunction(source, 'reviewOf'),
@@ -237,7 +237,7 @@ test('review schedule timestamps preserve updatedAt and only mutate it on schedu
     }
   };
   vm.createContext(context);
-  vm.runInContext(code, context, { filename: 'tools/mistakes.html' });
+  vm.runInContext(code, context, { filename: 'tools/mistakes/mistakes.js' });
 
   const before = context.result.reviewOf('contest:c:q1');
   assert.equal(before.updatedAt, 1700000000000);
@@ -255,13 +255,14 @@ test('review schedule timestamps preserve updatedAt and only mutate it on schedu
 });
 
 test('notebook preferences, links, and answer evidence follow the shared contract', () => {
-  const source = read('tools/mistakes.html');
+  const source = read('tools/mistakes/mistakes.js');
+  const page = read('tools/mistakes/index.html');
 
   assert.match(source, /mistakes\.preferences\.v1/);
   assert.match(source, /typeof savedPreferences\.hideAnswers === 'boolean' \? savedPreferences\.hideAnswers : true/);
   assert.match(source, /save\(PREFERENCES_KEY, \{ hideAnswers \}\)/);
   assert.match(source, /!hideAnswers && item\.evidence/);
-  assert.match(source, /href="\.\.\/settings\.html#data"/);
+  assert.match(page, /href="\.\.\/\.\.\/tools\/settings\/index\.html#data"/);
   assert.match(source, /formatWrongDate\(item\.wrongAt\)/);
   assert.match(source, /wrongAt:rec\.at/);
   assert.match(source, /wrongAt:p\.at/);
@@ -280,7 +281,7 @@ test('contest review pages isolate answers, hints, resets, and navigation', () =
 
   for (const page of pages) {
     const source = read(page);
-    assert.match(source, /hint-ladder\.js\?v=4/, page);
+    assert.match(source, /hints\/hint-ladder\.js\?v=4/, page);
     assert.match(source, /const REVIEW_MODE = params\.get\('review'\) === '1'/, page);
     assert.match(source, /function saveAns\(id, rec\) \{\s*if \(REVIEW_MODE\) return;/, page);
     assert.match(source, /let rec = REVIEW_MODE \? reviewAnswer : loadAns\(\)\[q\.id\]/, page);
@@ -345,7 +346,7 @@ test('algorithm and lanqiao review modes preserve navigation and temporary quiz 
 
 test('inline scripts in the changed HTML pages parse', () => {
   const pages = [
-    'tools/mistakes.html',
+    'tools/mistakes/index.html',
     'problems/contest/q.html',
     'problems/contest/cpp/q.html',
     'problems/contest/java/q.html',

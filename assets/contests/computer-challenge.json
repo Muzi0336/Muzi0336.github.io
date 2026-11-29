@@ -1,0 +1,124 @@
+{
+  "id": "computer-challenge",
+  "name": "计算机挑战赛",
+  "domain": "全国赛事",
+  "status": "参考赛程已录入",
+  "summary": "已登记 5 个赛道的参考时间；具体安排仍以赛事主办方通知为准。",
+  "stats": [
+    "5 个赛道",
+    "2026 参考赛程",
+    "通用语言资料"
+  ],
+  "entry": {
+    "href": "problems/contest/languages.html",
+    "label": "进入计算机挑战赛"
+  },
+  "tracks": [
+    {
+      "id": "computer-challenge-big-data",
+      "name": "大数据挑战赛",
+      "task": "团队赛",
+      "detail": {
+        "href": "problems/contest/languages.html#computer-challenge-big-data",
+        "label": "查看大数据挑战赛详情"
+      },
+      "source": {
+        "label": "全国高校计算机能力挑战赛官网",
+        "href": "https://www.ncccu.org.cn/"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "computer-challenge-ai",
+      "name": "人工智能挑战赛",
+      "task": "团队赛",
+      "detail": {
+        "href": "problems/contest/languages.html#computer-challenge-ai",
+        "label": "查看人工智能挑战赛详情"
+      },
+      "source": {
+        "label": "全国高校计算机能力挑战赛官网",
+        "href": "https://www.ncccu.org.cn/"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "computer-challenge-digital-media",
+      "name": "数字媒体创新设计赛",
+      "task": "团队赛",
+      "detail": {
+        "href": "problems/contest/languages.html#computer-challenge-digital-media",
+        "label": "查看数字媒体创新设计赛详情"
+      },
+      "source": {
+        "label": "全国高校计算机能力挑战赛官网",
+        "href": "https://www.ncccu.org.cn/"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "computer-challenge-office",
+      "name": "Office 高级应用赛",
+      "task": "个人赛",
+      "detail": {
+        "href": "problems/contest/languages.html#computer-challenge-office",
+        "label": "查看 Office 高级应用赛详情"
+      },
+      "source": {
+        "label": "全国高校计算机能力挑战赛官网",
+        "href": "https://www.ncccu.org.cn/"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "computer-challenge-programming",
+      "name": "程序设计挑战赛",
+      "task": "个人赛",
+      "detail": {
+        "href": "problems/contest/languages.html#computer-challenge-programming",
+        "label": "查看程序设计挑战赛详情"
+      },
+      "practice": {
+        "href": "problems/contest/languages.html#languages",
+        "label": "进入程序设计题库"
+      },
+      "source": {
+        "label": "全国高校计算机能力挑战赛官网",
+        "href": "https://www.ncccu.org.cn/"
+      },
+      "modules": [],
+      "override": ""
+    }
+  ],
+  "modules": [
+    {
+      "href": "problems/contest/index.html",
+      "label": "C 语言",
+      "note": "指针、结构体与基础算法"
+    },
+    {
+      "href": "problems/contest/cpp/index.html",
+      "label": "C++",
+      "note": "STL、类与竞赛写法"
+    },
+    {
+      "href": "problems/contest/java/index.html",
+      "label": "Java",
+      "note": "集合、字符串与面向对象"
+    },
+    {
+      "href": "problems/contest/python/index.html",
+      "label": "Python",
+      "note": "列表、字典与内置库"
+    }
+  ],
+  "source": {
+    "label": "计算机挑战赛官网",
+    "href": "https://www.ncccu.org.cn/"
+  },
+  "archiveOrder": 2
+}

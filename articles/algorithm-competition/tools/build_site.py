@@ -8,7 +8,7 @@
       ch01.html ... ch10.html（阅读页：左＝10 章目录，中＝正文，右＝本章小标题）
 
 改内容：改 笔记/*.md → python tools/build_site.py
-改呈现：改 assets/reader.css ＋ 本文件下面的模板
+改呈现：改 ../../assets/reader.css ＋ 本文件下面的模板
 补图：python tools/fetch_images.py → tools/attach_images.py → tools/optimize_images.py
 """
 import json
@@ -55,7 +55,7 @@ TOPBAR = """<div class="topbar">
     <a href="{p}算法竞赛教程/index.html"{active}>算法竞赛</a>
     <a href="{p}frontend/index.html">前端教程</a>
     <a href="{p}boke/index.html">全栈笔记</a>
-    <a href="{p}学习工具/错题本.html">错题本</a>
+    <a href="../../tools/mistakes/index.html">错题本</a>
   </nav>
 </div>
 """
@@ -78,7 +78,7 @@ FOOTER = """<footer class="site-foot">
         <a href="{p}数据结构教程/index.html">数据结构教程</a>
         <a href="{p}算法/index.html">算法题库</a>
         <a href="{p}frontend/index.html">前端教程</a>
-        <a href="{p}学习工具/错题本.html">错题本</a>
+        <a href="../../tools/mistakes/index.html">错题本</a>
       </nav>
     </div>
     <div class="sf-bottom">
@@ -99,7 +99,7 @@ PAGE = """<!DOCTYPE html>
 <meta name="theme-color" content="#f4f1e9">
 <link rel="stylesheet" href="../计挑赛/assets/style.css">
 <link rel="stylesheet" href="../计挑赛/assets/detail.css">
-<link rel="stylesheet" href="assets/reader.css">
+<link rel="stylesheet" href="../../assets/reader.css">
 </head>
 <body>
 {topbar}
@@ -135,7 +135,7 @@ PAGE = """<!DOCTYPE html>
   </aside>
 </div>
 {footer}
-<script src="assets/reader.js" defer></script>
+<script src="../../assets/reader.js" defer></script>
 </body>
 </html>
 """
@@ -149,7 +149,7 @@ INDEX_PAGE = """<!DOCTYPE html>
 <meta name="description" content="算法竞赛教程笔记，10 章 172 节，按章分页阅读，含原文配图。">
 <link rel="stylesheet" href="../计挑赛/assets/style.css">
 <link rel="stylesheet" href="../计挑赛/assets/detail.css">
-<link rel="stylesheet" href="assets/reader.css">
+<link rel="stylesheet" href="../../assets/reader.css">
 </head>
 <body>
 {topbar}

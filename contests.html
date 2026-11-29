@@ -3,8 +3,9 @@
 
 <head>
     <meta charset="UTF-8">
-    <link rel="preload" href="assets/fonts/lxgw/lxgwwenkai-portal-keys.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/fonts.css?v=2">
+    <link rel="preconnect" href="https://registry.npmmirror.com" crossorigin>
+    <link rel="preload" href="https://registry.npmmirror.com/lxgw-wenkai-webfont/1.7.0/files/files/lxgwwenkai-regular-subset-119.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/fonts.css?v=3">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>竞赛志 · 赛事通知与历史入口｜朝云暮辞</title>
     <meta name="description" content="查看近期赛事通知、报名与考试节点、历史赛事与真题入口，以及蓝桥杯和计算机挑战赛的 C、C++、Java、Python 语言题库。">
@@ -25,9 +26,9 @@
             <a href="index.html" title="返回首页与备考总览">首页</a>
             <a class="active" href="contests.html" title="查看赛事通知、历史赛事与赛程入口">竞赛志</a>
             <a href="knowledge.html" title="查看算法、数据结构与开发学习入口">研习录</a>
-            <a href="tools/mistakes.html" title="按本地记录复习错题">温故集</a>
+            <a href="tools/mistakes/index.html" title="按本地记录复习错题">温故集</a>
             <a href="ai.html" title="了解静态提示、AI 追问与配置方式">AI问学</a>
-            <a class="nav-settings" href="settings.html#ai" title="配置本机 AI 接口与数据设置">设置</a>
+            <a class="nav-settings" href="tools/settings/index.html#ai" title="配置本机 AI 接口与数据设置">设置</a>
         </nav>
     </header>
 
@@ -45,6 +46,7 @@
             </div>
             <div class="portal-heading-links" aria-label="竞赛志快捷入口">
                 <a href="#notices">近期通知</a>
+                <a href="#notice-archive">通知档案</a>
                 <a href="#practice">赛事目录</a>
             </div>
         </section>
@@ -55,52 +57,57 @@
                     <h2 id="noticesTitle">近期通知与赛事</h2>
                     <p>报名、提交与比赛安排，按赛道分别查看。</p>
                 </div>
-                <span class="workbench-stamp">状态按设备时间计算 · 北京时间</span>
+                <div class="workbench-head-actions">
+                    <span class="workbench-stamp">状态按设备时间计算 · 北京时间</span>
+                    <span class="source-label" data-notices-status>通知索引载入中</span>
+                    <a class="text-link" data-all-notices-link href="#all-notices">查看全部近期通知</a>
+                </div>
             </div>
             <div class="workbench-grid">
-                <div class="notice-stack" data-recent-events data-limit="3" data-empty="暂时没有可显示的近期赛程。历史赛事、真题入口与本地复习仍可继续使用。">
-                    <article class="notice-item" data-tone="open">
-                        <div class="notice-marker">
-                            <span class="portal-state open">报名中</span>
-                            <time datetime="2026-12-18T14:00:00+08:00">2026.12.18 14:00</time>
-                            <small>报名截止</small>
-                        </div>
-                        <div class="notice-copy">
-                            <div class="notice-title"><h3>蓝桥杯</h3><span>2026–2027 赛季</span></div>
-                            <p>校内截止可能更早，请按学校通知安排提交。</p>
-                            <div class="notice-actions">
-                                <a class="portal-button" href="problems/lanqiao/index.html">进入历年真题</a>
-                                <a class="source-label portal-link" href="https://dasai.lanqiao.cn/" target="_blank" rel="noopener noreferrer">查看蓝桥杯官网</a>
-                            </div>
-                            <details class="verify-note"><summary>核验说明</summary><p>原资料整理于 2026.11.28，非实时核验；报名与考试安排以官网及校内通知为准。</p></details>
-                        </div>
-                    </article>
-                    <article class="notice-item" data-tone="open">
-                        <div class="notice-marker">
-                            <span class="portal-state open">5 个赛道已登记</span>
-                        </div>
-                        <div class="notice-copy">
-                            <div class="notice-title"><h3>计算机挑战赛</h3><span>全国赛事</span></div>
-                            <p>已录入 5 个赛道的报名、提交、比赛与公示参考节点。</p>
-                            <div class="notice-actions">
-                                <a class="portal-button" href="problems/contest/languages.html">查看参考赛程</a>
-                                <span class="source-label">来源：赛事主办方（参考时间）</span>
-                            </div>
-                            <details class="verify-note"><summary>核验说明</summary><p>时间由赛事主办方提供；实际安排可能与通知存在差异，提交和考试前仍需核对正式来源。</p></details>
-                        </div>
-                    </article>
+                <div class="notice-stack" data-recent-events data-limit="3" aria-label="近期通知" data-empty="暂时没有可显示的近期赛程。历史赛事、真题入口与本地复习仍可继续使用。">
+                    <div class="portal-empty">
+                        <b>近期通知载入中</b>
+                        <span>启用脚本后会按当前时间轮换通知；也可以直接查看<a href="#practice">赛事目录</a>并核对来源。</span>
+                    </div>
                 </div>
                 <aside class="next-action" data-next-actions aria-labelledby="contestNextTitle">
-                    <p class="next-action-kicker">最紧要节点</p>
-                    <strong data-next-relative>约 20 天</strong>
-                    <h2 id="contestNextTitle">蓝桥杯</h2>
+                    <p class="next-action-kicker">下一步</p>
+                    <strong data-next-relative>待读取</strong>
+                    <h2 id="contestNextTitle">赛事目录</h2>
                     <div class="next-action-links">
-                        <a href="https://dasai.lanqiao.cn/" target="_blank" rel="noopener noreferrer">核对报名来源</a>
-                        <a href="problems/lanqiao/index.html">进入历年真题</a>
-                        <a href="tools/mistakes.html">复习本地错题</a>
                         <a href="#practice">查看赛事目录</a>
+                        <a href="tools/mistakes/index.html">复习本地错题</a>
+                        <a href="knowledge.html#algorithm">补算法基础</a>
                     </div>
                 </aside>
+            </div>
+            <details class="all-notices" id="all-notices">
+                <summary>全部近期通知</summary>
+                <div class="notice-stack" data-all-recent-events aria-label="全部近期通知" data-empty="暂时没有可显示的通知。历史赛事、真题入口与本地复习仍可继续使用。">
+                    <div class="portal-empty">
+                        <b>全部通知载入中</b>
+                        <span>启用脚本后会读取完整通知列表；也可以直接查看<a href="#practice">赛事目录</a>并核对来源。</span>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <section class="portal-section notice-archive-section" id="notice-archive" aria-labelledby="noticeArchiveTitle">
+            <div class="section-heading">
+                <div>
+                    <h2 id="noticeArchiveTitle">通知档案</h2>
+                    <p>按赛事、赛道、阶段、状态和年份筛选已收录通知；每条记录都回到对应的阶段锚点。</p>
+                </div>
+                <span class="section-state" data-notice-history-summary>等待通知索引</span>
+            </div>
+            <div class="notice-history-filters" data-notice-history-filters>
+                <span>通知索引载入后显示筛选条件。</span>
+            </div>
+            <div class="notice-history" data-notice-history aria-live="polite">
+                <div class="portal-empty">
+                    <b>通知档案载入中</b>
+                    <span>读取索引后会显示历史节点、来源与详情入口。</span>
+                </div>
             </div>
         </section>
 
@@ -113,56 +120,11 @@
                 <a class="text-link" href="knowledge.html#algorithm">补算法基础</a>
             </div>
             <div class="contest-directory" id="contest" data-contest-modules>
-                <article class="contest-entry">
-                    <div class="contest-entry-head">
-                        <div>
-                            <h3><a href="problems/contest/languages.html">计算机挑战赛</a></h3>
-                            <p>2026 参考赛程 · 5 个赛道。</p>
-                        </div>
-                        <span class="portal-state open">参考赛程已录入</span>
-                    </div>
-                    <div class="contest-link-list">
-                        <a href="problems/contest/index.html"><b>C 语言</b><span>指针、结构体、文件与基础算法</span></a>
-                        <a href="problems/contest/cpp/index.html"><b>C++</b><span>STL、类与竞赛写法</span></a>
-                        <a href="problems/contest/java/index.html"><b>Java</b><span>集合、字符串与面向对象</span></a>
-                        <a href="problems/contest/python/index.html"><b>Python</b><span>列表、字典与内置库</span></a>
-                    </div>
-                    <p class="contest-source">来源：赛事主办方（参考时间）· 日期按已有资料整理</p>
-                </article>
-                <article class="contest-entry">
-                    <div class="contest-entry-head">
-                        <div>
-                            <h3><a href="problems/lanqiao/index.html">蓝桥杯</a></h3>
-                            <p>全国赛事 · 软件、电子、AI、专项、视觉设计与数字科技分赛项安排。</p>
-                        </div>
-                        <span class="portal-state open">报名中</span>
-                    </div>
-                    <div class="contest-link-list">
-                        <a href="problems/lanqiao/index.html"><b>历年真题</b><span>按年份选择省赛与国赛</span></a>
-                        <a href="problems/lanqiao/bank.html"><b>全部题目</b><span>按年份、组别和赛段筛题</span></a>
-                    </div>
-                    <p class="contest-source">来源：<a href="https://dasai.lanqiao.cn/" target="_blank" rel="noopener noreferrer">蓝桥杯官网</a> · 日期按已有资料整理</p>
-                </article>
-            </div>
-        </section>
-
-        <section class="portal-section" data-reveal aria-labelledby="archiveTitle">
-            <div class="section-heading">
-                <div>
-                    <h2 id="archiveTitle">赛事档案</h2>
-                    <p>下一项赛事在名称、来源、赛程与真题都核实后进入目录。</p>
+                <div class="portal-empty">
+                    <b>赛事目录载入中</b>
+                    <span>目录、赛道和来源统一从通知索引读取。</span>
                 </div>
-                <span class="section-state">筹备中的栏目</span>
             </div>
-            <article class="archive-sheet archive-sheet-wide" aria-label="待补充赛事档案">
-                <dl>
-                    <div><dt>赛事名称</dt><dd>待公布</dd></div>
-                    <div><dt>通知来源</dt><dd>待补充</dd></div>
-                    <div><dt>赛程</dt><dd>待公布</dd></div>
-                    <div><dt>真题</dt><dd>待收录</dd></div>
-                </dl>
-                <p>这里保留档案结构，不显示猜测的年份、报名日期或入口状态。</p>
-            </article>
         </section>
     </main>
 
@@ -179,9 +141,9 @@
                 </div>
             </div>
             <nav class="portal-footer-links" aria-label="页脚链接">
-                <a href="index.html#contest">按语言备战</a>
+                <a href="problems/contest/languages.html#languages">按语言备战</a>
                 <a href="knowledge.html">研习录</a>
-                <a href="tools/mistakes.html">温故集</a>
+                <a href="tools/mistakes/index.html">温故集</a>
                 <a href="ai.html">AI问学</a>
             </nav>
             <div class="portal-footer-bottom">
@@ -191,8 +153,9 @@
         </div>
     </footer>
 
-    <script src="assets/data/contest-catalog.js" defer></script>
-    <script src="assets/js/contest-schedule.js" defer></script>
+    <script src="assets/notices/data.js" defer></script>
+    <script src="assets/notices/contest-schedule.js" defer></script>
+    <script src="assets/notices/portal.js" defer></script>
     <script src="assets/js/portal.js" defer></script>
     <script src="assets/js/site.js" defer></script>
 </body>

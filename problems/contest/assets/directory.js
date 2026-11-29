@@ -6,15 +6,63 @@
   var root = new URL('../../../', selfScript ? selfScript.src : location.href);
   var trackTarget = document.querySelector('[data-contest-track-directory]');
   var languageTarget = document.querySelector('[data-contest-language-directory]');
-  if (!trackTarget && !languageTarget) return;
 
   var sourceTarget = trackTarget || languageTarget;
-  var contestId = sourceTarget.getAttribute('data-contest-id') || 'computer-challenge';
-  var contests = Array.isArray(window.ZYYC_CONTESTS) ? window.ZYYC_CONTESTS : [];
-  var contest = contests.filter(function (item) {
-    return item && item.id === contestId;
-  })[0];
-  if (!contest) return;
+  var contestId = sourceTarget
+    ? sourceTarget.getAttribute('data-contest-id') || 'computer-challenge'
+    : 'computer-challenge';
+  var initialHash = window.location && window.location.hash || location.hash || '';
+  var initialHashHandled = !initialHash;
+
+  function findContest() {
+    var contests = Array.isArray(window.ZYYC_CONTESTS) ? window.ZYYC_CONTESTS : [];
+    return contests.filter(function (item) {
+      return item && item.id === contestId;
+    })[0] || null;
+  }
+
+  function trackAnchorId(track) {
+    if (!track || typeof track !== 'object') return '';
+    var detailHref = track.detail && typeof track.detail === 'object' ? track.detail.href : '';
+    if (typeof detailHref === 'string' && detailHref.trim()) {
+      try {
+        var hash = new URL(detailHref.trim(), location.href).hash.slice(1);
+        if (hash) return decodeURIComponent(hash);
+      } catch (error) {
+        /* Use the stable track id below. */
+      }
+    }
+    var id = typeof track.id === 'string' ? track.id.trim() : '';
+    return id ? 'track-' + id.replace(/[^a-zA-Z0-9_-]+/g, '-') : '';
+  }
+
+  function locateInitialHash() {
+    if (initialHashHandled) return false;
+    var id;
+    try {
+      id = decodeURIComponent(initialHash.slice(1));
+    } catch (error) {
+      initialHashHandled = true;
+      return false;
+    }
+    var target = id ? document.getElementById(id) : null;
+    if (!target) return false;
+    initialHashHandled = true;
+    if (!target.hasAttribute('data-track-anchor')) return false;
+    if (typeof target.scrollIntoView === 'function') {
+      target.scrollIntoView({ block: 'start' });
+    }
+    return true;
+  }
+
+  window.ContestDirectory = {
+    anchorId: trackAnchorId,
+    locateInitialHash: locateInitialHash
+  };
+
+  if (!trackTarget && !languageTarget) return;
+
+  var contest = findContest();
 
   function text(value, fallback) {
     return typeof value === 'string' && value.trim() ? value.trim() : fallback;
@@ -25,7 +73,13 @@
     var value = typeof module === 'string'
       ? module.trim()
       : typeof module.href === 'string' ? module.href.trim() : '';
-    if (!value || /^(?:javascript|data):/i.test(value)) return '';
+    if (!value) return '';
+    if (window.NoticesData && typeof window.NoticesData.resolveHref === 'function') {
+      return window.NoticesData.resolveHref(value);
+    }
+    if (/^(?:javascript|data|vbscript|file|blob):/i.test(value) ||
+        /^[\\/]{2}/.test(value) || value.indexOf('\\') >= 0) return '';
+    if (/^[a-z][a-z0-9+.-]*:/i.test(value) && !/^https?:/i.test(value)) return '';
     try {
       return new URL(value, root).href;
     } catch (error) {
@@ -155,6 +209,19 @@
     if (links.childNodes.length) container.appendChild(links);
   }
 
+  function appendTrackNotice(container, track) {
+    var noticeHref = track && track.schedule && track.schedule.noticeHref;
+    var href = moduleHref({ href: noticeHref });
+    if (!href) return;
+    var links = document.createElement('div');
+    links.className = 'mini-links';
+    var link = document.createElement('a');
+    link.href = href;
+    link.textContent = '查看通知详情';
+    links.appendChild(link);
+    container.appendChild(links);
+  }
+
   function appendCell(row, className, tagName) {
     var cell = document.createElement(tagName || 'div');
     cell.className = className;
@@ -165,6 +232,11 @@
   function renderTrack(track, index) {
     var row = document.createElement('article');
     row.className = 'contest-directory-row';
+    var anchorId = trackAnchorId(track);
+    if (anchorId) {
+      row.id = anchorId;
+      row.setAttribute('data-track-anchor', '');
+    }
 
     var indexCell = appendCell(row, 'contest-directory-index');
     indexCell.textContent = String(index + 1).padStart(2, '0');
@@ -185,6 +257,7 @@
       schedule.textContent = scheduleText(track);
       if (schedule.textContent) detail.appendChild(schedule);
       appendTrackModules(detail, track);
+      appendTrackNotice(detail, track);
     }
 
     var status = document.createElement('span');
@@ -208,15 +281,7 @@
 
     var main = appendCell(row, 'contest-directory-name');
     var heading = document.createElement('h3');
-    if (href) {
-      var titleLink = document.createElement('a');
-      titleLink.className = 'portal-link';
-      titleLink.href = href;
-      titleLink.textContent = label;
-      heading.appendChild(titleLink);
-    } else {
-      heading.textContent = label;
-    }
+    heading.textContent = label;
     main.appendChild(heading);
 
     var detail = appendCell(row, 'contest-directory-detail');
@@ -241,7 +306,7 @@
   }
 
   function renderTracks() {
-    if (!trackTarget) return;
+    if (!trackTarget || !contest) return;
     var tracks = Array.isArray(contest.tracks) ? contest.tracks : [];
     var fragment = document.createDocumentFragment();
     tracks.forEach(function (track, index) {
@@ -272,7 +337,7 @@
   }
 
   function renderLanguages() {
-    if (!languageTarget) return;
+    if (!languageTarget || !contest) return;
     var modules = Array.isArray(contest.modules) ? contest.modules : [];
     var fragment = document.createDocumentFragment();
     modules.forEach(function (module, index) {
@@ -282,7 +347,7 @@
   }
 
   function refreshTracks() {
-    if (!trackTarget) return;
+    if (!trackTarget || !contest) return;
     var tracks = Array.isArray(contest.tracks) ? contest.tracks : [];
     tracks.forEach(function (track) {
       if (!track || typeof track !== 'object') return;
@@ -293,23 +358,38 @@
       if (status) status.textContent = trackState(track);
       if (schedule) schedule.textContent = scheduleText(track);
     });
+    locateInitialHash();
   }
 
   function render() {
+    if (!contest) return;
     renderTracks();
     renderLanguages();
     refreshTracks();
+    locateInitialHash();
   }
 
-  window.ContestDirectory = {
-    render: render,
-    refresh: refreshTracks,
-    resolveHref: moduleHref
-  };
+  window.ContestDirectory.render = render;
+  window.ContestDirectory.refresh = refreshTracks;
+  window.ContestDirectory.resolveHref = moduleHref;
   render();
   window.setInterval(refreshTracks, 60000);
-  window.addEventListener('pageshow', refreshTracks);
+  window.addEventListener('pageshow', function () {
+    contest = findContest();
+    render();
+  });
   document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'visible') refreshTracks();
+    if (document.visibilityState === 'visible') {
+      contest = findContest();
+      render();
+    }
+  });
+  document.addEventListener('notices-index-updated', function () {
+    contest = findContest();
+    render();
+  });
+  document.addEventListener('notices-index-failed', function () {
+    contest = findContest();
+    render();
   });
 })();

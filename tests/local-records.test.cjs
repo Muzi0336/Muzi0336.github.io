@@ -4,7 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 
-const modulePath = path.resolve(__dirname, '..', 'assets', 'js', 'local-records.js');
+const modulePath = path.resolve(__dirname, '..', 'assets', 'records', 'local-records.js');
 const records = require(modulePath);
 
 const EXPORTED_AT = '2026-11-29T08:00:00.000Z';

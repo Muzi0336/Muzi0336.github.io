@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../css/fonts.css?v=3">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>通知详情｜朝云暮辞</title>
+    <meta name="description" content="查看赛事通知的阶段、时间、来源与关联赛事入口。">
+    <link rel="stylesheet" href="../css/site.css">
+    <link rel="stylesheet" href="../css/portal.css">
+    <link rel="stylesheet" href="notice.css">
+</head>
+
+<body class="portal-page notice-detail-page">
+    <header class="topbar">
+        <a class="brand" href="../../index.html" title="朝云暮辞首页">
+            <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M10 4H4v22h6M20 4h6v22h-6" />
+                <path d="M17.5 9.5 12.5 20.5" stroke-width="1.6" />
+            </svg>
+            <span class="brand-text"><b>朝云暮辞</b><small>Zhaoyun Muci</small></span>
+        </a>
+        <nav class="nav" aria-label="主要导航">
+            <a href="../../index.html" title="首页">首页</a>
+            <a class="active" aria-current="page" href="../../contests.html#notice-archive" title="通知档案">竞赛志</a>
+            <a href="../../knowledge.html" title="研习录">研习录</a>
+            <a href="../../tools/mistakes/index.html" title="温故集">温故集</a>
+            <a href="../../ai.html" title="AI问学">AI问学</a>
+            <a class="nav-settings" href="../../tools/settings/index.html#ai" title="设置">设置</a>
+        </nav>
+    </header>
+
+    <main class="portal-main notice-detail-main" data-notice-detail>
+        <div class="portal-empty" role="status">
+            <b>正在读取通知详情</b>
+            <span>从通知索引中定位赛事、阶段与来源。</span>
+        </div>
+    </main>
+
+    <footer class="portal-footer">
+        <div class="portal-footer-inner">
+            <div class="portal-footer-brand">
+                <b>朝云暮辞</b>
+                <p>通知详情与赛事目录来自同一份公开索引。</p>
+            </div>
+            <nav class="portal-footer-links" aria-label="页脚链接">
+                <a href="../../contests.html#notice-archive">通知档案</a>
+                <a href="../../knowledge.html">研习录</a>
+                <a href="../../tools/mistakes/index.html">温故集</a>
+            </nav>
+            <div class="portal-footer-bottom">
+                <span>© 2026 朝云暮辞</span>
+                <span>具体安排以官方原文为准；本站归档 Markdown 记录修订与阶段。</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data.js" defer></script>
+    <script src="contest-schedule.js" defer></script>
+    <script src="detail.js" defer></script>
+    <script src="../js/site.js" defer></script>
+</body>
+
+</html>
