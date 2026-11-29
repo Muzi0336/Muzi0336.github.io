@@ -1,0 +1,100 @@
+{
+  "id": "icpc-2026",
+  "name": "国际大学生程序设计竞赛（ICPC）",
+  "domain": "国际赛事",
+  "status": "2026–2027 亚洲赛季已收录",
+  "summary": "ICPC 为三人一机、五小时算法竞赛。2026 亚洲网络预选赛两场在 PTA 举行；亚洲区域赛、EC Final 与全球总决赛分阶段进行。",
+  "stats": [
+    "2026–2027",
+    "3 人 1 机",
+    "10—13 题"
+  ],
+  "entry": {
+    "href": "https://icpc.pku.edu.cn/",
+    "label": "打开 ICPC 北京总部通知"
+  },
+  "tracks": [
+    {
+      "id": "icpc-2026-network",
+      "name": "亚洲网络预选赛",
+      "task": "两场网络赛，每场 120 元/队；成绩作为区域赛入围的重要参考",
+      "entry": {
+        "href": "https://icpc.pku.edu.cn/tzgg/12450f30353743ccaa302be16a7a1d85.htm",
+        "label": "查看网络预选通知"
+      },
+      "source": {
+        "label": "ICPC 北京总部",
+        "href": "https://icpc.pku.edu.cn/"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "icpc-2026-regionals",
+      "name": "亚洲区域赛",
+      "task": "西安、成都、武汉、南京、沈阳、上海、南昌、香港等分站；表内日期为官方拟定安排",
+      "entry": {
+        "href": "https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm",
+        "label": "查看区域赛汇总"
+      },
+      "source": {
+        "label": "ICPC 北京总部 · 区域赛汇总",
+        "href": "https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "icpc-2026-ec-final",
+      "name": "EC Final",
+      "task": "2026 亚洲东大陆总决赛，杭州站，不是普通区域赛",
+      "entry": {
+        "href": "https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm",
+        "label": "查看 EC Final 安排"
+      },
+      "source": {
+        "label": "ICPC 北京总部 · 区域赛汇总",
+        "href": "https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "icpc-2026-world-finals",
+      "name": "全球总决赛",
+      "task": "2026 ICPC World Finals Dubai，2027 年 4 月 4—9 日举行",
+      "entry": {
+        "href": "https://worldfinals.icpc.global/2026/",
+        "label": "查看全球总决赛"
+      },
+      "source": {
+        "label": "ICPC World Finals",
+        "href": "https://worldfinals.icpc.global/2026/"
+      },
+      "modules": [],
+      "override": ""
+    }
+  ],
+  "modules": [
+    {
+      "href": "https://icpc.pku.edu.cn/tzgg/12450f30353743ccaa302be16a7a1d85.htm",
+      "label": "网络预选通知",
+      "note": "两场时间、PTA 平台和费用"
+    },
+    {
+      "href": "https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm",
+      "label": "区域赛汇总",
+      "note": "各分站官方拟定时间"
+    },
+    {
+      "href": "https://worldfinals.icpc.global/2026/",
+      "label": "全球总决赛",
+      "note": "Dubai 2027 年 4 月 4—9 日"
+    }
+  ],
+  "source": {
+    "label": "ICPC 官方与北京总部",
+    "href": "https://icpc.pku.edu.cn/"
+  },
+  "archiveOrder": 80
+}

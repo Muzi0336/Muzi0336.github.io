@@ -31,3 +31,6 @@ bin-release/
 *.log
 **/__pycache__/
 cache/
+
+# 本地功能实验目录
+/feat2/

@@ -1,0 +1,80 @@
+{
+  "id": "ccf-cat-2026",
+  "name": "第七届 CCF 中国计算机应用技术大赛",
+  "domain": "全国赛事",
+  "status": "2026 全国总决赛已收录",
+  "summary": "2026 年全国总决赛在武汉华中科技大学举行，设算法精英、测试开发、网络安全运维三个个人赛道；总决赛为邀请制并免收参赛费。",
+  "stats": [
+    "第七届",
+    "3 个个人赛道",
+    "2026"
+  ],
+  "entry": {
+    "href": "https://ccf.org.cn/cat2026",
+    "label": "打开 CCF CAT 官网"
+  },
+  "tracks": [
+    {
+      "id": "ccf-cat-2026-algorithm",
+      "name": "算法精英",
+      "task": "个人赛；总决赛比赛内容、赛制与联赛保持一致",
+      "entry": {
+        "href": "https://ccf.org.cn/cat2026",
+        "label": "查看 CCF CAT 官网"
+      },
+      "source": {
+        "label": "CCF CAT 官网",
+        "href": "https://ccf.org.cn/cat2026"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "ccf-cat-2026-testing",
+      "name": "测试开发",
+      "task": "个人赛；总决赛统一使用承办院校电脑与指定编程环境",
+      "entry": {
+        "href": "https://ccf.org.cn/cat2026",
+        "label": "查看 CCF CAT 官网"
+      },
+      "source": {
+        "label": "CCF CAT 官网",
+        "href": "https://ccf.org.cn/cat2026"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "ccf-cat-2026-security",
+      "name": "网络安全运维",
+      "task": "个人赛；总决赛含虚拟实操环境，统一使用承办院校电脑",
+      "entry": {
+        "href": "https://ccf.org.cn/cat2026",
+        "label": "查看 CCF CAT 官网"
+      },
+      "source": {
+        "label": "CCF CAT 官网",
+        "href": "https://ccf.org.cn/cat2026"
+      },
+      "modules": [],
+      "override": ""
+    }
+  ],
+  "modules": [
+    {
+      "href": "https://ccf.org.cn/cat2026/news_d_3016",
+      "label": "全国总决赛通知",
+      "note": "报名确认、时间地点与费用"
+    },
+    {
+      "href": "https://ccf.org.cn/cat2026/news_d_3013",
+      "label": "赛事详细说明",
+      "note": "三赛道、比赛方式与设备要求"
+    }
+  ],
+  "source": {
+    "label": "CCF CAT 官网",
+    "href": "https://ccf.org.cn/cat2026"
+  },
+  "archiveOrder": 65
+}

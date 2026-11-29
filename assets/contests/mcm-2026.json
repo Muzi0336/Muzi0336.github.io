@@ -1,0 +1,135 @@
+{
+  "id": "mcm-2026",
+  "name": "全国大学生数学建模竞赛（高教社杯）",
+  "domain": "全国赛事",
+  "status": "2026 赛季已结束",
+  "summary": "2026 年竞赛于 9 月 10 日 18:00 至 9 月 13 日 20:00 举行。每队 1—3 名同校大学生，研究生不得参加。",
+  "stats": [
+    "2026",
+    "1—3 人",
+    "本科组 / 高职高专组"
+  ],
+  "entry": {
+    "href": "https://www.mcm.edu.cn/",
+    "label": "打开数学建模竞赛官网"
+  },
+  "tracks": [
+    {
+      "id": "mcm-2026-main",
+      "name": "本科组 / 高职高专组",
+      "task": "本科组选 A/B/C 题；高职高专组选 D/E 题，高职高专学生也可自愿参加本科组",
+      "entry": {
+        "href": "https://www.mcm.edu.cn/",
+        "label": "查看竞赛官网"
+      },
+      "detail": {
+        "href": "https://www.mcm.edu.cn/html_cn/node/9d8e511fe7a1447b35f53a82c908e2e0.html",
+        "label": "查看 2026 参赛规则"
+      },
+      "source": {
+        "label": "数学建模竞赛官网",
+        "href": "https://www.mcm.edu.cn/"
+      },
+      "modules": [],
+      "override": ""
+    }
+  ],
+  "modules": [
+    {
+      "href": "https://www.mcm.edu.cn/html_cn/node/d6fd7a0ee8f3a3d525e30af1c365fcec.html",
+      "label": "2026 第一次通知",
+      "note": "比赛时间、组队与报名安排"
+    },
+    {
+      "href": "https://www.mcm.edu.cn/html_cn/node/9d8e511fe7a1447b35f53a82c908e2e0.html",
+      "label": "2026 参赛规则",
+      "note": "组别、论文与提交要求"
+    },
+    {
+      "href": "https://www.mcm.edu.cn/html_cn/node/27b6e148f8113f09b0269f64a02629fb.html",
+      "label": "2026 赛题发布",
+      "note": "A/B/C/D/E 五题"
+    }
+  ],
+  "source": {
+    "label": "全国大学生数学建模竞赛官网",
+    "href": "https://www.mcm.edu.cn/"
+  },
+  "automation": {
+    "collectionOrder": 60,
+    "sources": [
+      {
+        "id": "mcm-2026",
+        "collectionOrder": 80,
+        "parser": "html",
+        "family": "mcm",
+        "tier": "primary",
+        "title": "全国大学生数学建模竞赛官网 · 2026 第一次通知",
+        "url": "https://www.mcm.edu.cn/html_cn/node/d6fd7a0ee8f3a3d525e30af1c365fcec.html",
+        "hosts": [
+          "www.mcm.edu.cn"
+        ],
+        "attachmentHosts": [
+          "www.mcm.edu.cn"
+        ],
+        "documentAttachments": true,
+        "limits": {
+          "maxPages": 1,
+          "maxDetails": 1,
+          "maxBytes": 2097152,
+          "timeoutMs": 20000,
+          "maxAttachmentsPerNotice": 4,
+          "maxAttachmentBytes": 20971520,
+          "maxPdfPages": 30,
+          "maxOcrPages": 4
+        },
+        "extract": {
+          "attachments": true,
+          "contentStartRegex": "2026高教社杯全国大学生数学建模竞赛第一次通知",
+          "contentEndRegex": "前一篇",
+          "publishedAtRegex": "作者:.*?(?<date>\\d{4}-\\d{2}-\\d{2})",
+          "documentOnly": true,
+          "matchTargets": [
+            {
+              "contestId": "mcm-2026",
+              "trackId": "mcm-2026-main"
+            }
+          ],
+          "scope": {
+            "season": "2026",
+            "region": "全国",
+            "group": "",
+            "stage": "全部阶段"
+          },
+          "rules": []
+        }
+      }
+    ],
+    "trackTargets": [
+      {
+        "contestId": "mcm-2026",
+        "trackId": "mcm-2026-main",
+        "aliases": [
+          "全国大学生数学建模竞赛",
+          "数学建模竞赛",
+          "高教社杯"
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "contestId": "mcm-2026",
+        "trackId": "mcm-2026-main",
+        "status": "enabled",
+        "sourceIds": [
+          "mcm-2026"
+        ],
+        "urls": [
+          "https://www.mcm.edu.cn/html_cn/node/d6fd7a0ee8f3a3d525e30af1c365fcec.html"
+        ],
+        "reason": "official PDF attachment discovery enabled; date extraction requires poppler/OCR and remains unverified until parsed"
+      }
+    ]
+  },
+  "archiveOrder": 30
+}

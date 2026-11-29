@@ -669,7 +669,7 @@ function writeNoticeArchive(rootOrFile, record, options) {
 
 function buildIndex(options) {
   const root = rootOf(options);
-  const contestConfigs = loadContestDocs(root);
+  const contestConfigs = loadContestDocs(root).map(displayContest);
   const records = loadNoticeRecords({ root });
   const notices = records.map((record) => flattenNotice(record));
   applyWithdrawalRelations(notices);
@@ -679,6 +679,12 @@ function buildIndex(options) {
     notices
   };
   return validateIndex(index);
+}
+
+function displayContest(contest) {
+  const next = clone(contest);
+  delete next.automation;
+  return next;
 }
 
 function loadContestDocs(root) {
@@ -767,6 +773,10 @@ function validateContestDoc(contest, filename) {
   assert(contest && typeof contest === 'object', 'Contest file must be an object: ' + filename);
   assert(typeof contest.id === 'string' && contest.id,
     'Contest id is missing: ' + filename);
+  assert(contest.automation === undefined ||
+    contest.automation && typeof contest.automation === 'object' &&
+      !Array.isArray(contest.automation),
+  'Contest automation must be an object: ' + contest.id);
   assert(!Object.prototype.hasOwnProperty.call(contest, 'schedule') &&
     !Object.prototype.hasOwnProperty.call(contest, 'legacySchedule'),
   'Contest config must not contain schedule/legacySchedule: ' + contest.id);
@@ -1096,6 +1106,7 @@ module.exports = {
   mergeNoticeArchive,
   contentHashForRevision,
   loadContestDocs,
+  displayContest,
   loadNoticeRecords,
   buildIndex,
   validateIndex,

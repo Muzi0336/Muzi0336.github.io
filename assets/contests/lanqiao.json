@@ -145,5 +145,157 @@
     "label": "蓝桥杯官网",
     "href": "https://dasai.lanqiao.cn/"
   },
+  "automation": {
+    "collectionOrder": 10,
+    "sources": [
+      {
+        "id": "lanqiao-individual",
+        "collectionOrder": 10,
+        "parser": "lanqiao",
+        "family": "lanqiao",
+        "tier": "primary",
+        "title": "蓝桥杯官网 · 个人赛",
+        "url": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html",
+        "hosts": [
+          "dasai.lanqiao.cn"
+        ],
+        "attachmentHosts": [],
+        "season": "2026–2027",
+        "limits": {
+          "maxPages": 1,
+          "maxDetails": 1,
+          "maxBytes": 2097152,
+          "timeoutMs": 20000
+        }
+      }
+    ],
+    "trackTargets": [
+      {
+        "contestId": "lanqiao",
+        "trackId": "lanqiao-software",
+        "aliases": [
+          "软件赛",
+          "软件和信息技术专业人才大赛",
+          "个人赛"
+        ]
+      },
+      {
+        "contestId": "lanqiao",
+        "trackId": "lanqiao-electronics",
+        "aliases": [
+          "电子赛",
+          "单片机",
+          "嵌入式",
+          "EDA",
+          "FPGA",
+          "物联网",
+          "5G"
+        ]
+      },
+      {
+        "contestId": "lanqiao",
+        "trackId": "lanqiao-ai",
+        "aliases": [
+          "人工智能赛",
+          "智能体开发",
+          "AI 模型应用开发"
+        ]
+      },
+      {
+        "contestId": "lanqiao",
+        "trackId": "lanqiao-special",
+        "aliases": [
+          "专项赛",
+          "鸿蒙应用开发"
+        ]
+      },
+      {
+        "contestId": "lanqiao",
+        "trackId": "lanqiao-visual-design",
+        "aliases": [
+          "视觉艺术设计赛",
+          "设计赛"
+        ]
+      },
+      {
+        "contestId": "lanqiao",
+        "trackId": "lanqiao-digital-tech",
+        "aliases": [
+          "数字科技创新赛",
+          "数字科技应用创新"
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "contestId": "lanqiao",
+        "trackId": "lanqiao-software",
+        "status": "enabled",
+        "sourceIds": [
+          "lanqiao-individual"
+        ],
+        "urls": [
+          "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html"
+        ],
+        "reason": "official parser enabled"
+      },
+      {
+        "contestId": "lanqiao",
+        "trackId": "lanqiao-electronics",
+        "status": "enabled",
+        "sourceIds": [
+          "lanqiao-individual"
+        ],
+        "urls": [
+          "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html"
+        ],
+        "reason": "official parser enabled"
+      },
+      {
+        "contestId": "lanqiao",
+        "trackId": "lanqiao-ai",
+        "status": "enabled",
+        "sourceIds": [
+          "lanqiao-individual"
+        ],
+        "urls": [
+          "https://dasai.lanqiao.cn/match/ai/sign-up"
+        ],
+        "reason": "official parser enabled; independent second source unavailable"
+      },
+      {
+        "contestId": "lanqiao",
+        "trackId": "lanqiao-special",
+        "status": "enabled",
+        "sourceIds": [
+          "lanqiao-individual"
+        ],
+        "urls": [
+          "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html"
+        ],
+        "reason": "official parser enabled; independent second source unavailable"
+      },
+      {
+        "contestId": "lanqiao",
+        "trackId": "lanqiao-visual-design",
+        "status": "disabled",
+        "sourceIds": [],
+        "urls": [
+          "https://design.lanqiao.cn"
+        ],
+        "reason": "固定自动规则尚未核实；保留人工 MD 真源"
+      },
+      {
+        "contestId": "lanqiao",
+        "trackId": "lanqiao-digital-tech",
+        "status": "disabled",
+        "sourceIds": [],
+        "urls": [
+          "https://dasai.lanqiao.cn/match/innovation/sign-up/matchdetail"
+        ],
+        "reason": "固定公告路径和日期规则尚未核实"
+      }
+    ]
+  },
   "archiveOrder": 1
 }

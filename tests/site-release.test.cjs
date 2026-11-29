@@ -46,6 +46,17 @@ function commitAll(directory, message) {
 
 test('production release includes tracked files plus explicit generated notice data', () => {
   const directory = fixture('production');
+  const binary = Buffer.from([0x00, 0xff, 0x80, 0x0a]);
+  write(directory, 'assets/images/binary.bin', binary);
+  write(directory, 'assets/contests/tracked.json', JSON.stringify({
+    id: 'tracked',
+    name: 'Tracked contest',
+    automation: {
+      sources: [{ id: 'tracked-source' }],
+      trackTargets: [],
+      coverage: []
+    }
+  }, null, 2) + '\n');
   const revision = commitAll(directory);
 
   write(directory, 'assets/notices/index.json', JSON.stringify({
@@ -67,6 +78,15 @@ test('production release includes tracked files plus explicit generated notice d
   });
   assert.ok(files.includes('assets/notices/index.json'));
   assert.ok(files.includes('assets/notices/archive/generated.md'));
+  assert.ok(files.includes('assets/contests/tracked.json'));
+  assert.deepEqual(
+    fs.readFileSync(path.join(directory, '.cache', 'pages-site', 'assets', 'images', 'binary.bin')),
+    binary
+  );
+  const packagedContest = JSON.parse(fs.readFileSync(path.join(
+    directory, '.cache', 'pages-site', 'assets', 'contests', 'tracked.json'), 'utf8'));
+  assert.equal(packagedContest.id, 'tracked');
+  assert.equal(Object.prototype.hasOwnProperty.call(packagedContest, 'automation'), false);
   assert.equal(files.includes('archive/2026/root.md'), false);
   assert.equal(files.includes('assets/contests/manual-untracked.json'), false);
   assert.equal(files.includes('articles/algorithm-competition/lessons/untracked.js'), false);
@@ -81,7 +101,15 @@ test('local worktree release includes new runtime files and generated notice dat
     contests: [{ id: 'generated' }],
     notices: [{ id: 'generated-notice' }]
   }));
-  write(directory, 'assets/contests/generated.json', '{"id":"generated"}\n');
+  write(directory, 'assets/contests/generated.json', JSON.stringify({
+    id: 'generated',
+    name: 'Generated contest',
+    automation: {
+      sources: [{ id: 'generated-source' }],
+      trackTargets: [],
+      coverage: []
+    }
+  }, null, 2) + '\n');
   write(directory, 'assets/notices/archive/generated.md', '# Generated notice\n');
   write(directory, 'archive/2026/root.md', '# Root archive must not ship\n');
   write(directory, 'articles/algorithm-competition/lessons/new-lesson.js', 'export const lesson = true;\n');
@@ -98,6 +126,10 @@ test('local worktree release includes new runtime files and generated notice dat
   });
   assert.ok(files.includes('assets/notices/index.json'));
   assert.ok(files.includes('assets/contests/generated.json'));
+  const packagedContest = JSON.parse(fs.readFileSync(path.join(
+    directory, '.cache', 'pages-site', 'assets', 'contests', 'generated.json'), 'utf8'));
+  assert.equal(packagedContest.name, 'Generated contest');
+  assert.equal(Object.prototype.hasOwnProperty.call(packagedContest, 'automation'), false);
   assert.ok(files.includes('assets/notices/archive/generated.md'));
   assert.ok(files.includes('articles/algorithm-competition/lessons/new-lesson.js'));
   assert.ok(files.includes('tools/mistakes/index.html'));

@@ -1,0 +1,140 @@
+{
+  "id": "huawei-ict-2026",
+  "name": "第十一届华为 ICT 大赛（2026–2027）",
+  "domain": "国际赛事",
+  "status": "中国赛区部分赛道报名中",
+  "summary": "2026–2027 赛季设实践、创新、编程、挑战、算子、精英、教学七大赛道。全球总决赛计划于 2027 年 5 月在深圳举行。",
+  "stats": [
+    "第十一届",
+    "7 个赛道",
+    "2026–2027"
+  ],
+  "entry": {
+    "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132004",
+    "label": "打开华为 ICT 大赛官网"
+  },
+  "tracks": [
+    {
+      "id": "huawei-ict-2026-practice",
+      "name": "实践赛",
+      "task": "3 名学生 + 1 名同校指导教师；设网络、云、基础软件，分高教组与高职组",
+      "entry": {
+        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132004",
+        "label": "查看实践赛"
+      },
+      "source": {
+        "label": "华为 ICT 大赛官网",
+        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132004"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "huawei-ict-2026-innovation",
+      "name": "创新赛",
+      "task": "不超过 3 名学生 + 1 名指导教师；AI 与 ICT 创新应用、解决方案或智能体开发",
+      "entry": {
+        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132004",
+        "label": "查看创新赛"
+      },
+      "source": {
+        "label": "华为 ICT 大赛官网",
+        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132004"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "huawei-ict-2026-programming",
+      "name": "编程赛",
+      "task": "不超过 3 名学生 + 1 名指导教师；仓颉编程，分高教组与高职组",
+      "entry": {
+        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132004",
+        "label": "查看编程赛"
+      },
+      "source": {
+        "label": "华为 ICT 大赛官网",
+        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132004"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "huawei-ict-2026-challenge",
+      "name": "挑战赛",
+      "task": "同一高校 3—5 名学生 + 1 名指导教师；仅高教组；基于昇腾与鲲鹏平台",
+      "entry": {
+        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132004",
+        "label": "查看挑战赛"
+      },
+      "source": {
+        "label": "华为 ICT 大赛官网",
+        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132004"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "huawei-ict-2026-operator",
+      "name": "算子赛",
+      "task": "不超过 3 名学生 + 1 名指导教师；Ascend C 自定义算子开发，资格赛须完成两项认证",
+      "entry": {
+        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132004",
+        "label": "查看算子赛"
+      },
+      "source": {
+        "label": "华为 ICT 大赛官网",
+        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132004"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "huawei-ict-2026-elite",
+      "name": "精英赛",
+      "task": "个人报名、资格选拔后校内组队；组队人数在官方手册不同章节存在 3 人与 4 人口径冲突",
+      "entry": {
+        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132004",
+        "label": "查看精英赛"
+      },
+      "source": {
+        "label": "华为 ICT 大赛官网",
+        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132004"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "huawei-ict-2026-teaching",
+      "name": "教学赛",
+      "task": "面向教师，产教融合赛道；具体队伍人数待官方专项通知明确",
+      "entry": {
+        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132004",
+        "label": "查看教学赛"
+      },
+      "source": {
+        "label": "华为 ICT 大赛官网",
+        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132004"
+      },
+      "modules": [],
+      "override": ""
+    }
+  ],
+  "modules": [
+    {
+      "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132004",
+      "label": "赛事官网",
+      "note": "七赛道报名入口与截止时间"
+    },
+    {
+      "href": "https://e.huawei.com/cn/documents/others/d669576d54064e609b5b87924aa24be2",
+      "label": "2026–2027 大赛手册",
+      "note": "赛道说明、组队规则与全球总决赛安排"
+    }
+  ],
+  "source": {
+    "label": "华为 ICT 大赛官网",
+    "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132004"
+  },
+  "archiveOrder": 90
+}

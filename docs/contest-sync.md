@@ -2,7 +2,8 @@
 
 ## 数据流
 
-1. `assets/notices/_build/sync.cjs` 读取 `source-config.json`，只采集已批准 HTTPS 来源。
+1. `assets/notices/_build/sync.cjs` 合并全局 `source-config.json` 与各
+   `assets/contests/*.json` 的 `automation` 配置，只采集已批准 HTTPS 来源。
 2. HTML、PDF、DOCX、官网图片和内嵌图片先进入 `.cache/notices/raw/`；正式归档只保存
    结构化字段、原文摘录、页码/图片位置、附件摘要和核验状态。
 3. 确定性解析优先；PDF 生产路径始终使用 `pdfinfo`/`pdftotext` 获取真实页数。空白或疑似
@@ -12,8 +13,9 @@
    AI/OCR 输出必须绑定对应页、段落或图片 OCR 原文，文档内容始终是不可信数据。
 5. `assets/notices/_build/archive.cjs` 生成 `assets/notices/index.json`。页面只读取该索引。
 
-`assets/contests/*.json` 是人工配置输入。`assets/notices/archive/*.md` 是公告真源，
-`index.json` 是派生缓存。三者不能由临时候选 JSON 代替。
+`assets/contests/*.json` 是每项赛事的人工配置真源：网站字段、抓取来源、赛道匹配和
+来源覆盖都放在同一文件。`assets/notices/archive/*.md` 是公告真源，`index.json`
+是派生缓存。三者不能由临时候选 JSON 代替。
 
 ## 证据与冲突
 
@@ -31,9 +33,13 @@
 
 ## 来源与安全
 
-`assets/notices/_build/source-config.json` 定义来源族、可信级别、允许主机、附件主机和页数/
-大小/超时上限。下载仅允许 HTTPS 和配置内主机，每次重定向重新校验，限制响应大小、页数、
-附件数量与执行时间。默认拒绝带凭据 URL、私网 IP 字面量和非允许主机。
+每个 `assets/contests/*.json` 的 `automation.sources` 定义该赛事来源族、可信级别、
+允许主机、附件主机和页数/大小/超时上限；`automation.trackTargets` 定义赛道别名；
+`automation.coverage` 定义启用状态、来源和边界说明；`automation.collectionOrder`
+保留跨赛事的顺序采集优先级。全局
+`assets/notices/_build/source-config.json` 只保留版本、跨源核验和范围词典。
+下载仅允许 HTTPS 和配置内主机，每次重定向重新校验，限制响应大小、页数、附件数量与
+执行时间。默认拒绝带凭据 URL、私网 IP 字面量和非允许主机。
 
 通用 HTML 适配器由 `parser: "html"` 配置：正文起止标记限定范围，标题/发布时间用正则提取，
 `rules` 逐字段绑定赛事、赛道、阶段和日期正则；适合固定官方公告页，不用于任意 URL 发现。
@@ -47,7 +53,7 @@
 `NOTICE_AI_ALLOWED_HOSTS`。密钥只注入只读采集 job，不写入仓库或日志。
 `NOTICE_OCR_COMMAND` 可替换 OCR 命令；未配置 AI 时按普通解析运行。
 
-AI 生成的目标赛事/赛道必须存在于 `trackTargets`，字段必须与阶段兼容。`excerpt` 必须在
+AI 生成的目标赛事/赛道必须存在于对应赛事的 `automation.trackTargets`，字段必须与阶段兼容。`excerpt` 必须在
 对应输入页、DOCX 段落或图片 OCR 文本中真实出现；纯视觉无法复核的图片证据不写入字段，
 只保留待审核理由。
 
@@ -81,3 +87,5 @@ node .github/scripts/package-site.cjs
 
 需要更新索引时运行 `node assets/notices/_build/archive.cjs`。临时下载、OCR、日志和报告
 必须位于仓库 `.cache/`，不得把 `_build`、测试、原始文档或截图加入 Pages 产物。
+生产打包会移除 `assets/contests/*.json` 的 `automation` 属性，避免把内部抓取规则和
+固定来源配置发布到 Pages 产物；仓库文件仍保留完整配置供工作流读取。

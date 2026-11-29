@@ -1,0 +1,185 @@
+{
+  "id": "cnsoftbei-2026",
+  "name": "第十五届“中国软件杯”大学生软件设计大赛",
+  "domain": "全国赛事",
+  "status": "2026 赛季已结束",
+  "summary": "2026 年第十五届中国软件杯设 A/B 组和信创专项，按官方企业命题参赛。报名与作品提交最终均延至 2026-07-20 15:00。",
+  "stats": [
+    "第十五届",
+    "2026",
+    "A/B 组 + 信创专项"
+  ],
+  "entry": {
+    "href": "https://www.cnsoftbei.com/",
+    "label": "打开中国软件杯官网"
+  },
+  "tracks": [
+    {
+      "id": "cnsoftbei-2026-main",
+      "name": "A/B 组与信创专项",
+      "task": "A 组覆盖本科、研究生、中职、高职与职业本科；B 组面向中职、高职、职业本科；每队最多 4 人，含队长和指导教师各 1 名",
+      "entry": {
+        "href": "https://www.cnsoftbei.com/",
+        "label": "查看赛事官网"
+      },
+      "detail": {
+        "href": "https://www.cnsoftbei.com/content-1-1250-1.html",
+        "label": "查看第十五届大赛通知"
+      },
+      "source": {
+        "label": "中国软件杯官网",
+        "href": "https://www.cnsoftbei.com/"
+      },
+      "modules": [],
+      "override": ""
+    }
+  ],
+  "modules": [
+    {
+      "href": "https://www.cnsoftbei.com/content-1-1250-1.html",
+      "label": "大赛通知",
+      "note": "赛制、组别、队伍人数与费用说明"
+    },
+    {
+      "href": "https://www.cnsoftbei.com/content-1-1349-1.html",
+      "label": "截止时间通知",
+      "note": "报名与作品提交延至 7 月 20 日 15:00"
+    },
+    {
+      "href": "https://www.cnsoftbei.com/content-1-1357-1.html",
+      "label": "全国总决赛通知",
+      "note": "8 月 21—23 日线上举行"
+    }
+  ],
+  "source": {
+    "label": "中国软件杯官网",
+    "href": "https://www.cnsoftbei.com/"
+  },
+  "automation": {
+    "collectionOrder": 50,
+    "sources": [
+      {
+        "id": "cnsoftbei-2026",
+        "collectionOrder": 60,
+        "parser": "html",
+        "family": "cnsoftbei",
+        "tier": "primary",
+        "title": "中国软件杯官网 · 第十五届大赛通知",
+        "url": "https://www.cnsoftbei.com/content-1-1250-1.html",
+        "hosts": [
+          "www.cnsoftbei.com"
+        ],
+        "attachmentHosts": [
+          "www.cnsoftbei.com"
+        ],
+        "limits": {
+          "maxPages": 1,
+          "maxDetails": 1,
+          "maxBytes": 2097152,
+          "timeoutMs": 20000
+        },
+        "extract": {
+          "attachments": false,
+          "contentStartRegex": "各级教育主管部门、各院校",
+          "contentEndRegex": "主办单位 工业和信息化部",
+          "publishedAtRegex": "2026年3月24日",
+          "year": "2026",
+          "scope": {
+            "season": "2026",
+            "region": "全国",
+            "group": "",
+            "stage": "全部阶段"
+          },
+          "rules": [
+            {
+              "contestId": "cnsoftbei-2026",
+              "trackId": "cnsoftbei-2026-main",
+              "phase": "registration",
+              "field": "registrationEnd",
+              "regex": "报名阶段\\(\\d{4}年\\d{1,2}月\\d{1,2}日-(?<month>\\d{1,2})月(?<day>\\d{1,2})日\\)"
+            },
+            {
+              "contestId": "cnsoftbei-2026",
+              "trackId": "cnsoftbei-2026-main",
+              "phase": "submission",
+              "field": "submissionEnd",
+              "regex": "作品提交截止时间暂定[：:](?<year>\\d{4})年(?<month>\\d{1,2})月(?<day>\\d{1,2})日(?<hour>\\d{1,2}):(?<minute>\\d{2})"
+            }
+          ]
+        }
+      },
+      {
+        "id": "hitwh-cnsoftbei-2026-repost",
+        "collectionOrder": 70,
+        "parser": "html",
+        "family": "hitwh",
+        "tier": "repost",
+        "title": "哈工大威海 · 中国软件杯通知转载",
+        "url": "https://cst.hitwh.edu.cn/2026/0330/c371a211686/page.htm",
+        "hosts": [
+          "cst.hitwh.edu.cn"
+        ],
+        "attachmentHosts": [
+          "cst.hitwh.edu.cn"
+        ],
+        "limits": {
+          "maxPages": 1,
+          "maxDetails": 1,
+          "maxBytes": 2097152,
+          "timeoutMs": 20000
+        },
+        "extract": {
+          "attachments": false,
+          "contentStartRegex": "一、赛事简介",
+          "contentEndRegex": "五、 奖项设置",
+          "publishedAtRegex": "发布时间[：:]\\s*(?<date>\\d{4}-\\d{2}-\\d{2})",
+          "year": "2026",
+          "scope": {
+            "season": "2026",
+            "region": "全国",
+            "group": "",
+            "stage": "全部阶段"
+          },
+          "rules": [
+            {
+              "contestId": "cnsoftbei-2026",
+              "trackId": "cnsoftbei-2026-main",
+              "phase": "registration",
+              "field": "registrationEnd",
+              "regex": "报名阶段[：:]\\d{4}年\\d{1,2}月\\d{1,2}日-(?:(?<year>\\d{4})年)?(?<month>\\d{1,2})月(?<day>\\d{1,2})日"
+            }
+          ]
+        }
+      }
+    ],
+    "trackTargets": [
+      {
+        "contestId": "cnsoftbei-2026",
+        "trackId": "cnsoftbei-2026-main",
+        "aliases": [
+          "中国软件杯",
+          "A组",
+          "B组",
+          "信创专项"
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "contestId": "cnsoftbei-2026",
+        "trackId": "cnsoftbei-2026-main",
+        "status": "enabled",
+        "sourceIds": [
+          "cnsoftbei-2026",
+          "hitwh-cnsoftbei-2026-repost"
+        ],
+        "urls": [
+          "https://www.cnsoftbei.com/content-1-1250-1.html",
+          "https://cst.hitwh.edu.cn/2026/0330/c371a211686/page.htm"
+        ],
+        "reason": "official source enabled; university page is explicitly repost and not independent"
+      }
+    ]
+  },
+  "archiveOrder": 40
+}

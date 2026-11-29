@@ -1,0 +1,291 @@
+{
+  "id": "c4",
+  "name": "中国高校计算机大赛（C4）",
+  "domain": "全国赛事",
+  "status": "2026 核心赛道已收录",
+  "summary": "C4 是系列竞赛，不是一场统一比赛。天梯赛、大数据、移动应用、网络技术和人工智能创意赛分别由不同官网与规则组织。",
+  "stats": [
+    "2026",
+    "系列赛事",
+    "5 个核心赛道"
+  ],
+  "entry": {
+    "href": "https://www.c4best.cn/",
+    "label": "打开 C4 官网"
+  },
+  "tracks": [
+    {
+      "id": "c4-gplt",
+      "name": "团体程序设计天梯赛",
+      "task": "15 题、基础总分 290；每队最多 10 人，高校管理员统一报名，每队至少 1 名本校正式教师教练",
+      "entry": {
+        "href": "https://gplt.patest.cn/",
+        "label": "查看天梯赛官网"
+      },
+      "source": {
+        "label": "GPLT 官网",
+        "href": "https://gplt.patest.cn/"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "c4-big-data",
+      "name": "大数据挑战赛",
+      "task": "基于沪深 300 历史数据预测未来一周股票组合；可单人，或 2—3 人组队",
+      "entry": {
+        "href": "https://nercbds.tsinghua.edu.cn/bdc.html",
+        "label": "查看大数据挑战赛官网"
+      },
+      "source": {
+        "label": "清华官方大数据挑战赛",
+        "href": "https://nercbds.tsinghua.edu.cn/bdc.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "c4-mobile",
+      "name": "移动应用创新赛",
+      "task": "启明、启迪、启航三赛道；iOS/iPadOS/visionOS 应用，鼓励使用 Swift；队内 1—2 名指导教师",
+      "entry": {
+        "href": "https://www.appcontest.net/",
+        "label": "查看移动应用创新赛官网"
+      },
+      "source": {
+        "label": "移动应用创新赛官网",
+        "href": "https://www.appcontest.net/"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "c4-network",
+      "name": "网络技术挑战赛",
+      "task": "创意 A、攻关 B；A-ST 网络安全、A-ICV 车联网；每队 2—6 人，可跨校，分本科与研究生组",
+      "entry": {
+        "href": "http://net.c4best.cn/",
+        "label": "查看网络技术挑战赛官网"
+      },
+      "source": {
+        "label": "网络技术挑战赛官网",
+        "href": "http://net.c4best.cn/"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "c4-ai",
+      "name": "人工智能创意赛",
+      "task": "鸿蒙赛道按应用、Agent、体验、系统智能自由创作；昇腾赛道指定模型优化赛题；最多 3 人，允许跨校",
+      "entry": {
+        "href": "https://developer.huawei.com/home/C4-AI",
+        "label": "查看人工智能创意赛"
+      },
+      "source": {
+        "label": "华为开发者 · C4-AI",
+        "href": "https://developer.huawei.com/home/C4-AI"
+      },
+      "modules": [],
+      "override": ""
+    }
+  ],
+  "modules": [
+    {
+      "href": "https://www.c4best.cn/",
+      "label": "C4 官网",
+      "note": "系列赛事与官方竞赛规程"
+    }
+  ],
+  "source": {
+    "label": "中国高校计算机大赛官网",
+    "href": "https://www.c4best.cn/"
+  },
+  "automation": {
+    "collectionOrder": 30,
+    "sources": [
+      {
+        "id": "c4-bdc-2026",
+        "collectionOrder": 40,
+        "parser": "html",
+        "family": "c4-bdc",
+        "tier": "primary",
+        "title": "C4 大数据挑战赛 · 清华官方赛制说明",
+        "url": "https://nercbds.tsinghua.edu.cn/bdc/szsm.html",
+        "hosts": [
+          "nercbds.tsinghua.edu.cn"
+        ],
+        "attachmentHosts": [
+          "nercbds.tsinghua.edu.cn"
+        ],
+        "limits": {
+          "maxPages": 1,
+          "maxDetails": 1,
+          "maxBytes": 2097152,
+          "timeoutMs": 20000
+        },
+        "extract": {
+          "attachments": false,
+          "contentStartRegex": "本次大赛分为报名&组队",
+          "contentEndRegex": "决赛将以现场答辩会",
+          "publishedAtRegex": "(?<date>2026-\\d{2}-\\d{2})",
+          "year": "2026",
+          "scope": {
+            "season": "2026",
+            "region": "全国",
+            "group": "",
+            "stage": "全部阶段"
+          },
+          "rules": [
+            {
+              "contestId": "c4",
+              "trackId": "c4-big-data",
+              "phase": "registration",
+              "field": "registrationStart",
+              "regex": "报名系统开放时间为北京时间(?<year>\\d{4})年(?<month>\\d{1,2})月(?<day>\\d{1,2})日(?<hour>\\d{1,2}):(?<minute>\\d{2})"
+            },
+            {
+              "contestId": "c4",
+              "trackId": "c4-big-data",
+              "phase": "registration",
+              "field": "registrationEnd",
+              "regex": "截止时间为北京时间(?<year>\\d{4})年(?<month>\\d{1,2})月(?<day>\\d{1,2})日中午(?<hour>\\d{1,2}):(?<minute>\\d{2})"
+            },
+            {
+              "contestId": "c4",
+              "trackId": "c4-big-data",
+              "phase": "national",
+              "field": "examDate",
+              "regex": "决赛（(?:(?<year>\\d{4})年)?(?<month>\\d{1,2})月(?<day>\\d{1,2})日）"
+            }
+          ]
+        }
+      },
+      {
+        "id": "jlu-c4-gplt-2026",
+        "collectionOrder": 90,
+        "parser": "html",
+        "family": "jlu",
+        "tier": "secondary",
+        "title": "吉林大学 · 2026 天梯赛校内组织通知",
+        "url": "https://ccst.jlu.edu.cn/info/1056/20842.htm",
+        "hosts": [
+          "ccst.jlu.edu.cn"
+        ],
+        "attachmentHosts": [
+          "ccst.jlu.edu.cn"
+        ],
+        "limits": {
+          "maxPages": 1,
+          "maxDetails": 1,
+          "maxBytes": 2097152,
+          "timeoutMs": 20000
+        },
+        "extract": {
+          "attachments": false,
+          "contentStartRegex": "团体程序设计天梯赛",
+          "contentEndRegex": "竞赛内容涵盖",
+          "publishedAtRegex": "发布日期[：:]\\s*(?<date>\\d{4}-\\d{2}-\\d{2})",
+          "year": "2026",
+          "scope": {
+            "season": "2026",
+            "region": "全国",
+            "group": "本科",
+            "stage": "校内组织"
+          },
+          "rules": [
+            {
+              "contestId": "c4",
+              "trackId": "c4-gplt",
+              "phase": "competition",
+              "field": "examStart",
+              "regex": "天梯赛[：:](?<month>\\d{1,2})月(?<day>\\d{1,2})日(?<hour>\\d{1,2})[:：](?<minute>\\d{2})"
+            },
+            {
+              "contestId": "c4",
+              "trackId": "c4-gplt",
+              "phase": "competition",
+              "field": "examEnd",
+              "regex": "天梯赛[：:]\\d{1,2}月\\d{1,2}日\\d{1,2}[:：]\\d{2}-(?<hour>\\d{1,2})[:：](?<minute>\\d{2})"
+            }
+          ]
+        }
+      }
+    ],
+    "trackTargets": [
+      {
+        "contestId": "c4",
+        "trackId": "c4-big-data",
+        "aliases": [
+          "C4 大数据挑战赛",
+          "中国高校计算机大赛 大数据挑战赛"
+        ]
+      },
+      {
+        "contestId": "c4",
+        "trackId": "c4-gplt",
+        "aliases": [
+          "团体程序设计天梯赛",
+          "C4 天梯赛"
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "contestId": "c4",
+        "trackId": "c4-big-data",
+        "status": "enabled",
+        "sourceIds": [
+          "c4-bdc-2026"
+        ],
+        "urls": [
+          "https://nercbds.tsinghua.edu.cn/bdc/szsm.html"
+        ],
+        "reason": "official source enabled; independent second source unavailable"
+      },
+      {
+        "contestId": "c4",
+        "trackId": "c4-gplt",
+        "status": "enabled",
+        "sourceIds": [
+          "jlu-c4-gplt-2026"
+        ],
+        "urls": [
+          "https://ccst.jlu.edu.cn/info/1056/20842.htm"
+        ],
+        "reason": "official university secondary source; national schedule from manual MD"
+      },
+      {
+        "contestId": "c4",
+        "trackId": "c4-mobile",
+        "status": "disabled",
+        "sourceIds": [],
+        "urls": [
+          "https://www.appcontest.net/home/newsDetails?newsId=123346"
+        ],
+        "reason": "页面为 SPA 且固定正文规则未核实"
+      },
+      {
+        "contestId": "c4",
+        "trackId": "c4-network",
+        "status": "disabled",
+        "sourceIds": [],
+        "urls": [
+          "http://net.c4best.cn/"
+        ],
+        "reason": "官网仅 HTTP 且 TLS/反爬不可安全自动抓取"
+      },
+      {
+        "contestId": "c4",
+        "trackId": "c4-ai",
+        "status": "disabled",
+        "sourceIds": [],
+        "urls": [
+          "https://developer.huawei.com/home/C4-AI"
+        ],
+        "reason": "SPA 日期需人工核对，静态 HTML 不提供完整赛程"
+      }
+    ]
+  },
+  "archiveOrder": 50
+}

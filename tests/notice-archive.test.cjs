@@ -113,7 +113,12 @@ function writeContestFixtures(directory) {
       entry: { href: 'problems/lanqiao/index.html', label: '进入蓝桥杯' },
       source: { label: '蓝桥杯官网', href: 'https://dasai.lanqiao.cn/' },
       tracks: lanqiaoTracks,
-      modules: []
+      modules: [],
+      automation: {
+        sources: [],
+        trackTargets: [],
+        coverage: []
+      }
     },
     {
       id: 'computer-challenge',
@@ -372,6 +377,7 @@ test('contest configs retain directories and resources while schedules come only
       'future-programming-contest'
     ]);
     assert.equal(configs[0].tracks.length, 6);
+    assert.ok(configs[0].automation);
     assert.equal(configs[1].tracks.length, 5);
     assert.ok(configs[1].modules.length >= 4);
     configs.forEach((contest) => {
@@ -380,6 +386,8 @@ test('contest configs retain directories and resources while schedules come only
     });
 
     const index = archive.buildIndex({ root: fixture });
+    assert.equal(index.contests.every((contest) =>
+      !Object.prototype.hasOwnProperty.call(contest, 'automation')), true);
     const software = index.contests[0].tracks.find((track) =>
       track.id === 'lanqiao-software');
     assert.ok(software.schedule.events.length > 0);
@@ -901,14 +909,23 @@ test('real archive includes verified historical contests and keeps uncertain sch
   const network = c4.tracks.find((track) => track.id === 'c4-network');
   assert.equal(network.schedule.registrationEnd, '2026-04-20T23:59:59+08:00');
   assert.ok(network.schedule.events.some((event) => event.date === '2026-08-29'));
+  assert.ok(network.schedule.events.some((event) => event.date === '2026-09-01'));
 
   const bdc = c4.tracks.find((track) => track.id === 'c4-big-data');
   assert.equal(bdc.schedule.registrationEnd, '2026-07-15T12:00:00+08:00');
   assert.ok(bdc.schedule.events.some((event) => event.date === '2026-08-29'));
 
+  const gplt = c4.tracks.find((track) => track.id === 'c4-gplt');
+  assert.equal(gplt.schedule.registrationEnd, '2026-03-22T23:59:59+08:00');
+
   const softwareCup = byId.get('cnsoftbei-2026').tracks[0];
   assert.ok(softwareCup.schedule.events.some((event) =>
     event.phase === 'submission' && event.at === '2026-07-20T15:00:00+08:00'));
+  assert.ok(softwareCup.schedule.events.some((event) =>
+    event.phase === 'submission' && event.start === '2026-08-15T09:00:00+08:00'));
+
+  const mcm = byId.get('mcm-2026').tracks[0];
+  assert.equal(mcm.schedule.registrationEnd, '2026-09-07T20:00:00+08:00');
 
   const challenge = byId.get('challenge-cup').tracks[0];
   assert.equal(challenge.schedule, undefined);
@@ -916,4 +933,9 @@ test('real archive includes verified historical contests and keeps uncertain sch
   const cmit = byId.get('cmit-2026');
   assert.ok(cmit.tracks.find((track) => track.id === 'cmit-2026-main').schedule);
   assert.equal(cmit.tracks.find((track) => track.id === 'cmit-2026-special').schedule, undefined);
+  const cmitNotice = index.notices.find((notice) => notice.id === 'cmit-2026-official');
+  assert.ok(cmitNotice.phases.some((phase) =>
+    phase.id === 'cmit-2026-main--announcement--finalists'));
+  assert.ok(cmitNotice.phases.some((phase) =>
+    phase.id === 'cmit-2026-main--award--ceremony'));
 });

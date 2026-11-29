@@ -2,7 +2,8 @@
 
 ## 真源边界
 
-- `assets/contests/*.json` 只保存赛事、赛道和资源链接，不保存 `schedule`、日期或 `events`。
+- `assets/contests/*.json` 保存赛事、赛道、资源链接和本赛事 `automation` 配置，不保存
+  `schedule`、日期或 `events`。公开索引和 Pages 产物不包含 `automation`。
 - `assets/notices/archive/*.md` 是公告真源，目录只允许直属 Markdown 文件。
 - `assets/notices/index.json` 是唯一派生缓存，由 `buildIndex()` 生成，不手工维护。
 - 旧 `contest-catalog.js`、`contest-updates.json` 只用于一次性迁移，不进入运行链路。
@@ -61,7 +62,8 @@ node assets/notices/_build/archive.cjs --check
 `contentHashForRevision`, `loadContestDocs`, `loadNoticeRecords`,
 `buildIndex`, `validateIndex`, `writeIndex`。
 
-`buildIndex()` 返回 `{ contests, notices }`。公告 ID 约束为
+`buildIndex()` 返回 `{ contests, notices }`，其中赛事对象已移除内部 `automation`。
+公告 ID 约束为
 `^[a-z0-9][a-z0-9._-]{0,127}$`，阶段 ID 约束为
 `^[a-z0-9][a-z0-9._-]{0,159}$`。详情链接统一为
 `assets/notices/detail.html?id=<公告ID>#<阶段ID>`。

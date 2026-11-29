@@ -47,6 +47,7 @@ const MAINTENANCE_SEGMENTS = new Set([
 const MAINTENANCE_BASENAMES = new Set(['README.md', 'AGENTS.md']);
 const MAINTENANCE_EXTENSIONS = new Set(['.py']);
 const RELEASE_MARKER = 'assets/data/release.json';
+const CONTEST_CONFIG_PREFIX = 'assets/contests/';
 
 function normalized(file) {
   return file.replace(/\\/g, '/');
@@ -172,6 +173,23 @@ function assertOutputPath(root, output) {
   assertInsideRoot(root, path.resolve(output), 'Pages output');
 }
 
+function isContestConfig(file) {
+  return file.startsWith(CONTEST_CONFIG_PREFIX) &&
+    path.extname(file).toLowerCase() === '.json';
+}
+
+function sanitizeSiteFile(file, source) {
+  if (!isContestConfig(file)) {
+    return null;
+  }
+  const contest = JSON.parse(source);
+  if (!contest || !Object.prototype.hasOwnProperty.call(contest, 'automation')) {
+    return null;
+  }
+  delete contest.automation;
+  return JSON.stringify(contest, null, 2) + '\n';
+}
+
 function currentRevision(root) {
   return execFileSync('git', ['rev-parse', 'HEAD'], {
     cwd: root || ROOT,
@@ -223,7 +241,14 @@ function packageSite(options) {
     }
     const destination = path.join(output, file);
     fs.mkdirSync(path.dirname(destination), { recursive: true });
-    fs.copyFileSync(source, destination);
+    const sanitized = isContestConfig(file)
+      ? sanitizeSiteFile(file, fs.readFileSync(source, 'utf8'))
+      : null;
+    if (sanitized === null) {
+      fs.copyFileSync(source, destination);
+    } else {
+      fs.writeFileSync(destination, sanitized);
+    }
   }
 
   const markerPath = path.join(output, RELEASE_MARKER);
@@ -249,12 +274,15 @@ module.exports = {
   GENERATED_DIRECTORIES,
   REQUIRED_SITE_FILES,
   RELEASE_MARKER,
+  CONTEST_CONFIG_PREFIX,
   readConfigExclusions,
   isExcluded,
   generatedFiles,
   worktreeFiles,
   currentRevision,
   releaseMarker,
+  isContestConfig,
+  sanitizeSiteFile,
   selectSiteFiles,
   packageSite
 };

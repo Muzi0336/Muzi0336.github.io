@@ -1,0 +1,72 @@
+{
+  "id": "challenge-cup",
+  "name": "“挑战杯”全国大学生课外学术科技作品竞赛",
+  "domain": "全国赛事",
+  "status": "第二十届赛程待全国通知",
+  "summary": "2027 年举办第二十届“大挑”。主体赛分自然科学类学术论文、哲学社会科学类社会调查报告、科技发明制作三类；各校校赛时间和省级安排不统一。",
+  "stats": [
+    "第二十届",
+    "2027",
+    "主体赛 + 专项赛"
+  ],
+  "entry": {
+    "href": "https://www.tiaozhanbei.net/",
+    "label": "打开挑战杯官网"
+  },
+  "tracks": [
+    {
+      "id": "challenge-cup-20",
+      "name": "主体赛 / 专项赛",
+      "task": "自然科学论文、哲社调查报告、科技发明制作；另设揭榜挂帅与人工智能+专项，20 届具体方案待发布",
+      "entry": {
+        "href": "https://www.tiaozhanbei.net/",
+        "label": "查看挑战杯官网"
+      },
+      "detail": {
+        "href": "https://www.tiaozhanbei.net/rules",
+        "label": "查看挑战杯章程"
+      },
+      "source": {
+        "label": "挑战杯官网",
+        "href": "https://www.tiaozhanbei.net/"
+      },
+      "modules": [],
+      "override": ""
+    }
+  ],
+  "modules": [
+    {
+      "href": "https://www.tiaozhanbei.net/rules",
+      "label": "竞赛章程",
+      "note": "主体赛分类、申报资格与署名规则"
+    },
+    {
+      "href": "https://www.tiaozhanbei.net/tzb/notice",
+      "label": "赛事通知",
+      "note": "第二十届全国通知尚未完整发布"
+    }
+  ],
+  "source": {
+    "label": "挑战杯官网",
+    "href": "https://www.tiaozhanbei.net/"
+  },
+  "automation": {
+    "collectionOrder": 80,
+    "sources": [],
+    "trackTargets": [],
+    "coverage": [
+      {
+        "contestId": "challenge-cup",
+        "trackId": "challenge-cup-20",
+        "status": "disabled",
+        "sourceIds": [],
+        "urls": [
+          "https://www.tiaozhanbei.net/rules",
+          "https://www.tiaozhanbei.net/tzb/notice"
+        ],
+        "reason": "二十届全国精确赛程尚未发布"
+      }
+    ]
+  },
+  "archiveOrder": 20
+}
