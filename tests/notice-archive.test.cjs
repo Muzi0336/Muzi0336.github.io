@@ -547,6 +547,40 @@ test('readable body is generated from metadata and contradictions are rejected b
   }
 });
 
+test('CRLF and LF are equivalent for check and render without accidental rewrites', () => {
+  assert.equal(archive.sameText('a\nb\n', 'a\r\nb\r\n'), true);
+  assert.equal(archive.normalizeNewlines('a\r\nb\rc\n'), 'a\nb\nc\n');
+
+  const directory = tempRoot();
+  try {
+    const markdownFile = path.join(
+      directory,
+      'assets',
+      'notices',
+      'archive',
+      'ncccu-2026-official.md'
+    );
+    const canonical = fs.readFileSync(markdownFile, 'utf8');
+    const crlf = canonical.replace(/\n/g, '\r\n');
+    fs.writeFileSync(markdownFile, crlf);
+    const rendered = archive.renderNoticeArchiveFile(markdownFile);
+    assert.equal(rendered.changed, false);
+    assert.equal(fs.readFileSync(markdownFile, 'utf8'), crlf);
+
+    const index = archive.buildIndex({ root: directory });
+    archive.writeIndex(index, { root: directory });
+    const indexFile = path.join(directory, 'assets', 'notices', 'index.json');
+    const lfIndex = fs.readFileSync(indexFile, 'utf8');
+    const crlfIndex = lfIndex.replace(/\n/g, '\r\n');
+    fs.writeFileSync(indexFile, crlfIndex);
+    archive.writeIndex(index, { root: directory });
+    assert.equal(fs.readFileSync(indexFile, 'utf8'), crlfIndex);
+    assert.equal(archive.sameText(fs.readFileSync(indexFile, 'utf8'), lfIndex), true);
+  } finally {
+    removeTemp(directory);
+  }
+});
+
 test('multiple real exam windows use events only and do not synthesize a cross-window span', () => {
   const directory = tempRoot();
   try {

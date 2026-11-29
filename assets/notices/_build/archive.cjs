@@ -42,6 +42,14 @@ function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
 
+function normalizeNewlines(value) {
+  return String(value == null ? '' : value).replace(/\r\n?/g, '\n');
+}
+
+function sameText(left, right) {
+  return normalizeNewlines(left) === normalizeNewlines(right);
+}
+
 function rootOf(options) {
   return path.resolve(options && options.root || ROOT);
 }
@@ -493,7 +501,7 @@ function renderNoticeArchiveFile(file) {
   const before = fs.readFileSync(file, 'utf8');
   const record = parseNoticeMarkdown(before, file, { metadataOnly: true });
   const after = serializeNoticeMarkdown(record);
-  const changed = before !== after;
+  const changed = !sameText(before, after);
   if (changed) writeFileAtomic(file, after);
   return { record, changed };
 }
@@ -574,6 +582,12 @@ function writeFileAtomic(file, content) {
   fs.renameSync(temporary, file);
 }
 
+function writeFileIfChanged(file, content) {
+  const changed = !fs.existsSync(file) || !sameText(fs.readFileSync(file, 'utf8'), content);
+  if (changed) writeFileAtomic(file, content);
+  return changed;
+}
+
 function writeNoticeArchive(rootOrFile, record, options) {
   const opts = options || {};
   let file = rootOrFile;
@@ -585,8 +599,7 @@ function writeNoticeArchive(rootOrFile, record, options) {
   let next = validateNoticeRecord(record);
   if (fs.existsSync(file)) next = mergeNoticeArchive(readNoticeArchive(file), next);
   const content = serializeNoticeMarkdown(next);
-  const changed = !fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== content;
-  if (changed) writeFileAtomic(file, content);
+  const changed = writeFileIfChanged(file, content);
   return { record: next, changed };
 }
 
@@ -956,7 +969,7 @@ function writeIndex(indexOrOptions, options) {
   const index = indexOrOptions && indexOrOptions.contests
     ? indexOrOptions
     : buildIndex({ root });
-  writeFileAtomic(indexPath(root), serializeIndex(index));
+  writeFileIfChanged(indexPath(root), serializeIndex(index));
   return index;
 }
 
@@ -968,7 +981,7 @@ function main() {
       changed: renderNoticeArchiveFile(file).changed
     }));
     const index = buildIndex();
-    writeFileAtomic(indexPath(ROOT), serializeIndex(index));
+    writeFileIfChanged(indexPath(ROOT), serializeIndex(index));
     console.log(JSON.stringify({
       rendered: rendered.length,
       changed: rendered.filter((item) => item.changed).length,
@@ -983,10 +996,10 @@ function main() {
   const file = indexPath(ROOT);
   if (check) {
     assert(fs.existsSync(file), 'Notice index is missing.');
-    assert(fs.readFileSync(file, 'utf8') === expected,
+    assert(sameText(fs.readFileSync(file, 'utf8'), expected),
       'Notice index is stale. Run node assets/notices/_build/archive.cjs.');
   } else {
-    writeFileAtomic(file, expected);
+    writeFileIfChanged(file, expected);
   }
   console.log(JSON.stringify({
     contests: index.contests.length,
@@ -1008,6 +1021,8 @@ if (require.main === module) {
 module.exports = {
   SCHEMA_VERSION,
   PHASES,
+  normalizeNewlines,
+  sameText,
   parseNoticeMarkdown,
   serializeNoticeMarkdown,
   readNoticeArchive,
