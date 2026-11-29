@@ -29,6 +29,8 @@
 
 - HTML 规则、PDF/DOCX 文本和图片 OCR 文本先经过确定性字段规则。
 - 缺年、否定、取消、延期、范围或赛道歧义不生成有效日期。
+- `collectAll` 先执行全部 primary；secondary/repost 只在覆盖字段不足、primary 失败/冲突或 `verifyAll` 时执行，备用源不会排在其他赛事 primary 之前。
+- `nonStudent`/`metadataOnly` 通知不会自动匹配赛道或从附件生成学生日期；附件型通知走下载和文档解析，缺失解析依赖时待审核。
 - 字段可在多来源时按 scope 和独立 family 核验；不要求每次凑多源，`repost` 不参与独立确认。
 - 规则未产生事实时来源状态为 `partial`，审核报告记录 `no-structured-facts` 或具体提取原因。
 - `assets/contests/*.json` 的 `automation.coverage` 是各赛事机读覆盖清单；每个非占位

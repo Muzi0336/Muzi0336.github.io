@@ -172,14 +172,15 @@
             "noticeId": 179,
             "contestId": "sanchuang",
             "trackId": "sanchuang-domestic",
-            "metadataOnly": true,
+            "attachmentsOnly": true,
+            "downloadDocuments": true,
             "reviewReason": "official-registration-notice-attachments-only"
           },
           {
             "noticeId": 180,
             "contestId": "sanchuang",
             "trackId": "",
-            "metadataOnly": true,
+            "nonStudent": true,
             "reviewReason": "organizer-application-not-student-registration"
           }
         ]

@@ -459,6 +459,28 @@ test('sanchuang JSON API rules keep organizer and student schedules separate', (
   assert.equal(organizer.explicitMatches.length, 0);
   assert.equal(organizer.review.reasons.includes(
     'organizer-application-not-student-registration'), true);
+  const blocked = collector.extractDocumentFacts(Object.assign({}, organizer, {
+    documents: [{ text: '省级赛报名截止2026年11月30日。' }]
+  }));
+  assert.equal(blocked.factRecords.length, 0);
+
+  const oldNotice = collector.parseSanchuangNotice({
+    id: 170,
+    title: '第十六届三创赛报名通知',
+    createTime: '2025-10-20 09:00:00',
+    content: '<p>第十六届三创赛报名截止2025年12月31日。</p>'
+  }, { sourceDefinition: source });
+  assert.equal(oldNotice.metadataOnly, true);
+  assert.equal(oldNotice.explicitMatches.length, 0);
+  assert.equal(oldNotice.review.reasons.includes('official-notice-season-mismatch'), true);
+
+  const parsedAttachment = collector.extractDocumentFacts(Object.assign(
+    {}, registrationNotice, {
+      documents: [{ text: '第十七届三创赛报名截止2027年1月20日。' }]
+    }
+  ));
+  assert.equal(parsedAttachment.factRecords.some((record) =>
+    record.field === 'registrationEnd'), true);
 });
 
 test('sanchuang JSON API collector bounds list size and validates records', async () => {
@@ -714,6 +736,176 @@ test('one stalled source is isolated by source and total collection budgets', as
   assert.equal(capture.sources.find((source) => source.id === 'slow-source').status, 'error');
   assert.equal(capture.sources.find((source) => source.id === 'fast-source').status, 'ok');
   assert.equal(capture.items.some((item) => item.sourceId === 'fast-source'), true);
+});
+
+test('official-first collection runs primary before supplemental and skips complete backups',
+  async () => {
+    const calls = [];
+    const factItem = (sourceId, officialId, value) => ({
+      sourceId,
+      officialId,
+      canonicalUrl: 'https://' + sourceId + '.example.test/' + officialId,
+      title: '全国赛事通知',
+      publishedAt: '2026-01-01',
+      recordType: 'notice',
+      bodyText: '全国赛事通知',
+      facts: {},
+      factRecords: [{
+        contestId: 'contest',
+        trackId: 'track',
+        phase: 'registration',
+        field: 'registrationEnd',
+        value,
+        evidence: { kind: 'official-notice', locator: 'notice' },
+        scope: { season: '2026', region: '全国', group: '', stage: '全部阶段' }
+      }],
+      fieldEvidence: {},
+      attachments: [],
+      matches: [{ contestId: 'contest', trackId: 'track' }],
+      relations: []
+    });
+    const primary = async () => {
+      calls.push('primary');
+      return {
+        source: { id: 'primary', status: 'ok', pages: 1, items: 1 },
+        items: [factItem('primary', '1', '2026-05-01')],
+        failures: []
+      };
+    };
+    primary.sourceId = 'primary';
+    const secondary = async () => {
+      calls.push('secondary');
+      return {
+        source: { id: 'secondary', status: 'ok', pages: 1, items: 1 },
+        items: [factItem('secondary', '2', '2026-05-01')],
+        failures: []
+      };
+    };
+    secondary.sourceId = 'secondary';
+    const config = {
+      sources: [
+        { id: 'primary', family: 'primary-family', tier: 'primary' },
+        { id: 'secondary', family: 'secondary-family', tier: 'secondary' }
+      ],
+      coverage: [{
+        contestId: 'contest',
+        trackId: 'track',
+        status: 'enabled',
+        sourceIds: ['primary', 'secondary'],
+        urls: ['https://primary.example.test/1'],
+        reason: 'test',
+        requiredFields: ['registrationEnd']
+      }],
+      trackTargets: []
+    };
+    const complete = await collector.collectAll({
+      collectors: [secondary, primary],
+      sourceConfig: config
+    });
+    assert.deepEqual(calls, ['primary']);
+    assert.equal(complete.sources.find((source) => source.id === 'secondary').status,
+      'skipped');
+
+    calls.length = 0;
+    const failingPrimary = async () => {
+      calls.push('primary');
+      throw new Error('primary down');
+    };
+    failingPrimary.sourceId = 'primary';
+    const fallback = await collector.collectAll({
+      collectors: [secondary, failingPrimary],
+      sourceConfig: config
+    });
+    assert.deepEqual(calls, ['primary', 'secondary']);
+    assert.equal(fallback.items.some((item) => item.sourceId === 'secondary'), true);
+
+    calls.length = 0;
+    const verified = await collector.collectAll({
+      collectors: [secondary, primary],
+      sourceConfig: config,
+      verifyAll: true
+    });
+    assert.deepEqual(calls, ['primary', 'secondary']);
+    assert.equal(verified.items.some((item) => item.sourceId === 'secondary'), true);
+  });
+
+test('supplemental collection cannot run before other primary contests', async () => {
+  const calls = [];
+  const item = () => ({
+    sourceId: 'second-primary',
+    officialId: 'second',
+    canonicalUrl: 'https://second.example.test/1',
+    title: '第二赛事',
+    publishedAt: '2026-01-01',
+    recordType: 'notice',
+    bodyText: '第二赛事',
+    facts: {},
+    factRecords: [],
+    fieldEvidence: {},
+    attachments: [],
+    relations: []
+  });
+  const firstPrimary = async () => {
+    calls.push('first-primary');
+    return {
+      source: { id: 'first-primary', status: 'ok', pages: 1, items: 1 },
+      items: [],
+      failures: []
+    };
+  };
+  firstPrimary.sourceId = 'first-primary';
+  const secondPrimary = async () => {
+    calls.push('second-primary');
+    return {
+      source: { id: 'second-primary', status: 'ok', pages: 1, items: 1 },
+      items: [item()],
+      failures: []
+    };
+  };
+  secondPrimary.sourceId = 'second-primary';
+  const secondary = async () => {
+    calls.push('secondary');
+    return {
+      source: { id: 'secondary', status: 'ok', pages: 1, items: 0 },
+      items: [],
+      failures: []
+    };
+  };
+  secondary.sourceId = 'secondary';
+  const config = {
+    sources: [
+      { id: 'first-primary', family: 'first', tier: 'primary' },
+      { id: 'second-primary', family: 'second', tier: 'primary' },
+      { id: 'secondary', family: 'backup', tier: 'secondary' }
+    ],
+    coverage: [
+      {
+        contestId: 'first',
+        trackId: 'track',
+        status: 'enabled',
+        sourceIds: ['first-primary', 'secondary'],
+        urls: ['https://first.example.test/1'],
+        reason: 'needs backup',
+        requiredFields: ['registrationEnd']
+      },
+      {
+        contestId: 'second',
+        trackId: 'track',
+        status: 'enabled',
+        sourceIds: ['second-primary'],
+        urls: ['https://second.example.test/1'],
+        reason: 'primary complete',
+        requiredFields: ['registrationEnd']
+      }
+    ],
+    trackTargets: []
+  };
+  await collector.collectAll({
+    collectors: [secondary, firstPrimary, secondPrimary],
+    sourceConfig: config,
+    maxTotalMs: 1000
+  });
+  assert.deepEqual(calls, ['first-primary', 'second-primary', 'secondary']);
 });
 
 test('text and binary fetch timeouts remain active while response bodies are read', async () => {

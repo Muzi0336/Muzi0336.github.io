@@ -119,6 +119,8 @@ test('live Sanchuang official JSON API extracts registration start only',
     });
     const start = captured.items.find((item) =>
       item.officialId === '3chuang-notice-178');
+    const registrationNotice = captured.items.find((item) =>
+      item.officialId === '3chuang-notice-179');
     const organizer = captured.items.find((item) =>
       item.officialId === '3chuang-notice-180');
     assert.equal(start.factRecords.find((record) =>
@@ -126,4 +128,7 @@ test('live Sanchuang official JSON API extracts registration start only',
     assert.equal(organizer.factRecords.length, 0);
     assert.equal(organizer.review.reasons.includes(
       'organizer-application-not-student-registration'), true);
+    assert.ok(registrationNotice.attachments.some((attachment) =>
+      attachment.downloaded === true));
+    assert.ok(registrationNotice.documents.length > 0);
   });

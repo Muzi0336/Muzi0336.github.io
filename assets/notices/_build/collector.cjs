@@ -553,6 +553,7 @@ function parseGenericHtml(html, options) {
     factRecords,
     fieldEvidence,
     explicitMatches: [...matches.values()],
+    matches: [...matches.values()],
     scope: clone(extract.scope || {}),
     attachments: extract.attachments === false
       ? []
@@ -591,6 +592,11 @@ function parseSanchuangNotice(record, options) {
   });
   const rules = Array.isArray(extract.noticeRules) ? extract.noticeRules : [];
   const rule = rules.find((item) => Number(item.noticeId) === noticeId);
+  const nonStudent = Boolean(rule && rule.nonStudent);
+  let metadataOnly = Boolean(rule && rule.metadataOnly);
+  const acceptsDocumentFacts = Boolean(
+    rule && (rule.downloadDocuments || rule.attachmentsOnly)
+  );
   const matches = new Map();
   const reasons = [];
   const factRecords = [];
@@ -608,10 +614,10 @@ function parseSanchuangNotice(record, options) {
 
   if (rule) {
     addMatch(rule.trackId);
-    if (rule.metadataOnly) {
+    if (nonStudent || metadataOnly || rule.attachmentsOnly) {
       reasons.push(rule.reviewReason || 'official-notice-metadata-only');
     }
-    if (rule.field) {
+    if (rule.field && !nonStudent && !metadataOnly) {
       const match = bodyText.match(new RegExp(rule.regex, rule.flags || 'i'));
       if (!match) {
         reasons.push('official-rule-missing:' + noticeId);
@@ -659,7 +665,12 @@ function parseSanchuangNotice(record, options) {
     }
   } else {
     const universe = [record.title, bodyText].join(' ');
-    if (/国际赛/.test(universe)) {
+    const edition = (String(record.title || '').match(/第[一二三四五六七八九十百\d]+届/) ||
+      bodyText.match(/第[一二三四五六七八九十百\d]+届/) || [])[0] || '';
+    if (edition && edition !== '第十七届') {
+      metadataOnly = true;
+      reasons.push('official-notice-season-mismatch');
+    } else if (/国际赛/.test(universe)) {
       addMatch('sanchuang-international');
       reasons.push('international-no-explicit-date');
     } else if (/第十七届/.test(universe)) {
@@ -682,10 +693,14 @@ function parseSanchuangNotice(record, options) {
     recordType: 'notice',
     bodyText,
     bodyHtml,
+    metadataOnly,
+    nonStudent,
+    downloadDocuments: acceptsDocumentFacts,
     facts: {},
     factRecords,
     fieldEvidence,
     explicitMatches: [...matches.values()],
+    matches: [...matches.values()],
     scope,
     attachments,
     relations: [],
@@ -731,7 +746,13 @@ async function collectSanchuangApi(options) {
   const failures = [];
   for (const record of records) {
     try {
-      items.push(parseSanchuangNotice(record, { sourceDefinition: source }));
+      const parsed = parseSanchuangNotice(record, { sourceDefinition: source });
+      items.push(await enrichItem(parsed, Object.assign({}, opts, {
+        sourceDefinition: source,
+        targets: opts.targets || DEFAULT_TRACK_TARGETS,
+        attachmentHosts: source.attachmentHosts || [],
+        downloadDocuments: parsed.downloadDocuments === true
+      })));
     } catch (error) {
       failures.push({
         sourceId: source.id,
@@ -1022,6 +1043,7 @@ function extractDocumentFacts(item, options) {
   const opts = options || {};
   const targets = opts.targets || DEFAULT_TRACK_TARGETS;
   const next = clone(item);
+  if (next.nonStudent === true || next.metadataOnly === true) return next;
   const records = new Map();
   const fieldEvidence = {};
   const reasons = [];
@@ -1849,7 +1871,10 @@ function applyMatches(item, targets) {
   const explicit = Array.isArray(next.explicitMatches) ? next.explicitMatches : [];
   const merged = new Map();
   const existing = Array.isArray(next.matches) ? next.matches : [];
-  for (const match of explicit.concat(existing, matchTracks(next, targets))) {
+  const inferred = next.nonStudent === true || next.metadataOnly === true
+    ? []
+    : matchTracks(next, targets);
+  for (const match of explicit.concat(existing, inferred)) {
     const key = match.contestId + ':' + match.trackId;
     const previous = merged.get(key);
     if (!previous || match.score > previous.score) merged.set(key, match);
@@ -2229,12 +2254,23 @@ async function collectAll(options) {
       collector.sourceId = source.id;
       return collector;
     });
+  const sourceById = new Map((config.sources || []).map((source) => [source.id, source]));
+  const descriptors = collectors.map((collector) => ({
+    collector,
+    source: sourceById.get(collector.sourceId) || { id: collector.sourceId }
+  }));
+  const primary = descriptors.filter((entry) =>
+    !entry.source.tier || entry.source.tier === 'primary');
+  const supplemental = descriptors.filter((entry) =>
+    entry.source.tier === 'secondary' || entry.source.tier === 'repost');
   const items = [];
   const sources = [];
   const failures = [];
-  for (const collector of collectors) {
-    const source = (config.sources || []).find((item) =>
-      item.id === collector.sourceId) || {};
+  const runById = new Map();
+
+  async function runDescriptor(entry) {
+    const collector = entry.collector;
+    const source = entry.source;
     const limits = source.limits || {};
     const remainingMs = deadline - Date.now();
     const sourceBudgetMs = Math.min(remainingMs, sourceTimeoutMs);
@@ -2246,7 +2282,8 @@ async function collectAll(options) {
         scope: 'source',
         message: 'collection total time limit reached'
       });
-      continue;
+      runById.set(collector.sourceId, { status: 'error', items: 0 });
+      return;
     }
     try {
       const sourceOptions = Object.assign({}, {
@@ -2291,6 +2328,7 @@ async function collectAll(options) {
       sources.push(result.source);
       items.push(...(result.items || []));
       failures.push(...(result.failures || []));
+      runById.set(collector.sourceId, result.source);
     } catch (error) {
       const sourceId = collector.sourceId || 'unknown-source';
       sources.push({ id: sourceId, status: 'error', pages: 0, items: 0 });
@@ -2298,6 +2336,62 @@ async function collectAll(options) {
         sourceId,
         scope: 'source',
         message: error.message
+      });
+      runById.set(sourceId, { status: 'error', items: 0 });
+    }
+  }
+
+  function coverageSatisfiedByPrimary(entry) {
+    const coveredIds = new Set(entry.sourceIds || []);
+    const primaryIds = new Set(primary
+      .map((candidate) => candidate.source.id)
+      .filter((id) => coveredIds.has(id)));
+    if (!primaryIds.size) return false;
+    for (const sourceId of primaryIds) {
+      const run = runById.get(sourceId);
+      if (!run || run.status === 'error' || Number(run.items || 0) === 0) return false;
+    }
+    const records = items
+      .filter((item) => primaryIds.has(item.sourceId))
+      .flatMap((item) => item.factRecords || [])
+      .filter((record) =>
+        record.contestId === entry.contestId && record.trackId === entry.trackId);
+    if (!records.length) return false;
+    const requiredFields = Array.isArray(entry.requiredFields)
+      ? entry.requiredFields
+      : [];
+    if (requiredFields.some((field) =>
+      !records.some((record) => record.field === field))) return false;
+    const values = new Map();
+    for (const record of records) {
+      const key = record.phase + ':' + record.field;
+      if (!values.has(key)) values.set(key, new Set());
+      values.get(key).add(String(record.value));
+    }
+    return [...values.values()].every((set) => set.size <= 1);
+  }
+
+  function sourceNeeded(entry) {
+    if (opts.verifyAll === true || opts.verifySecondary === true) return true;
+    const rows = (config.coverage || []).filter((coverage) =>
+      coverage.status === 'enabled' &&
+      Array.isArray(coverage.sourceIds) &&
+      coverage.sourceIds.includes(entry.source.id));
+    if (!rows.length) return false;
+    return rows.some((coverage) => !coverageSatisfiedByPrimary(coverage));
+  }
+
+  for (const entry of primary) await runDescriptor(entry);
+  for (const entry of supplemental) {
+    if (sourceNeeded(entry)) {
+      await runDescriptor(entry);
+    } else {
+      sources.push({
+        id: entry.source.id,
+        status: 'skipped',
+        pages: 0,
+        items: 0,
+        reason: 'official-primary-sufficient'
       });
     }
   }
