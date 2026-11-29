@@ -13,9 +13,9 @@ test('live verified official HTML sources extract configured facts',
   async () => {
     const config = sources.loadSourceConfig();
     for (const sourceId of [
-      'c4-bdc-official',
-      'cmit-2026-official',
-      'cnsoftbei-2026-official',
+      'c4-bdc-2026',
+      'cmit-2026',
+      'cnsoftbei-2026',
       'hitwh-cnsoftbei-2026-repost',
       'jlu-c4-gplt-2026'
     ]) {
@@ -36,7 +36,7 @@ test('live MCM official notice page exposes its PDF attachment',
   { skip: process.env.NOTICE_LIVE_SOURCES !== '1' },
   async () => {
     const source = sources.loadSourceConfig().sources.find((item) =>
-      item.id === 'mcm-2026-official');
+      item.id === 'mcm-2026');
     const response = await fetch(source.url, {
       headers: { 'User-Agent': 'zyyc-notice-collector/1.0' }
     });

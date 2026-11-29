@@ -121,7 +121,7 @@
       }
     },
     {
-      "id": "c4-bdc-official",
+      "id": "c4-bdc-2026",
       "parser": "html",
       "family": "c4-bdc",
       "tier": "primary",
@@ -163,7 +163,7 @@
       }
     },
     {
-      "id": "cmit-2026-official",
+      "id": "cmit-2026",
       "parser": "html",
       "family": "cmit",
       "tier": "primary",
@@ -212,7 +212,7 @@
       }
     },
     {
-      "id": "cnsoftbei-2026-official",
+      "id": "cnsoftbei-2026",
       "parser": "html",
       "family": "cnsoftbei",
       "tier": "primary",
@@ -275,7 +275,7 @@
       }
     },
     {
-      "id": "mcm-2026-official",
+      "id": "mcm-2026",
       "parser": "html",
       "family": "mcm",
       "tier": "primary",
@@ -359,15 +359,15 @@
     { "contestId": "computer-challenge", "trackId": "computer-challenge-ai", "status": "enabled", "sourceIds": ["ncccu-2026", "jmu-cyxx-ncccu-2026"], "urls": ["https://www.ncccu.org.cn/", "https://cyxx.jmu.edu.cn/info/1055/2000.htm"], "reason": "official sources enabled; AI deadline currently single-source" },
     { "contestId": "computer-challenge", "trackId": "computer-challenge-big-data", "status": "enabled", "sourceIds": ["ncccu-2026", "jmu-cyxx-ncccu-2026"], "urls": ["https://www.ncccu.org.cn/", "https://cyxx.jmu.edu.cn/info/1055/2000.htm"], "reason": "official sources enabled; big-data deadline currently single-source" },
     { "contestId": "computer-challenge", "trackId": "computer-challenge-digital-media", "status": "enabled", "sourceIds": ["ncccu-2026", "jmu-cyxx-ncccu-2026"], "urls": ["https://www.ncccu.org.cn/", "https://cyxx.jmu.edu.cn/info/1055/2000.htm"], "reason": "two independent official families for registration deadline" },
-    { "contestId": "c4", "trackId": "c4-big-data", "status": "enabled", "sourceIds": ["c4-bdc-official"], "urls": ["https://nercbds.tsinghua.edu.cn/bdc/szsm.html"], "reason": "official source enabled; independent second source unavailable" },
+    { "contestId": "c4", "trackId": "c4-big-data", "status": "enabled", "sourceIds": ["c4-bdc-2026"], "urls": ["https://nercbds.tsinghua.edu.cn/bdc/szsm.html"], "reason": "official source enabled; independent second source unavailable" },
     { "contestId": "c4", "trackId": "c4-gplt", "status": "enabled", "sourceIds": ["jlu-c4-gplt-2026"], "urls": ["https://ccst.jlu.edu.cn/info/1056/20842.htm"], "reason": "official university secondary source; national schedule from manual MD" },
     { "contestId": "c4", "trackId": "c4-mobile", "status": "disabled", "sourceIds": [], "urls": ["https://www.appcontest.net/home/newsDetails?newsId=123346"], "reason": "页面为 SPA 且固定正文规则未核实" },
     { "contestId": "c4", "trackId": "c4-network", "status": "disabled", "sourceIds": [], "urls": ["http://net.c4best.cn/"], "reason": "官网仅 HTTP 且 TLS/反爬不可安全自动抓取" },
     { "contestId": "c4", "trackId": "c4-ai", "status": "disabled", "sourceIds": [], "urls": ["https://developer.huawei.com/home/C4-AI"], "reason": "SPA 日期需人工核对，静态 HTML 不提供完整赛程" },
-    { "contestId": "cmit-2026", "trackId": "cmit-2026-main", "status": "enabled", "sourceIds": ["cmit-2026-official"], "urls": ["https://www.cmit.cn/html/tongzhigonggao/show-144-45826-1.html"], "reason": "official source enabled; independent second source unavailable" },
+    { "contestId": "cmit-2026", "trackId": "cmit-2026-main", "status": "enabled", "sourceIds": ["cmit-2026"], "urls": ["https://www.cmit.cn/html/tongzhigonggao/show-144-45826-1.html"], "reason": "official source enabled; independent second source unavailable" },
     { "contestId": "cmit-2026", "trackId": "cmit-2026-special", "status": "disabled", "sourceIds": [], "urls": ["https://www.cmit.cn/html/tongzhigonggao/show-144-45835-1.html"], "reason": "专项赛官方截止口径冲突，保持人工待核" },
-    { "contestId": "cnsoftbei-2026", "trackId": "cnsoftbei-2026-main", "status": "enabled", "sourceIds": ["cnsoftbei-2026-official", "hitwh-cnsoftbei-2026-repost"], "urls": ["https://www.cnsoftbei.com/content-1-1250-1.html", "https://cst.hitwh.edu.cn/2026/0330/c371a211686/page.htm"], "reason": "official source enabled; university page is explicitly repost and not independent" },
-    { "contestId": "mcm-2026", "trackId": "mcm-2026-main", "status": "enabled", "sourceIds": ["mcm-2026-official"], "urls": ["https://www.mcm.edu.cn/html_cn/node/d6fd7a0ee8f3a3d525e30af1c365fcec.html"], "reason": "official PDF attachment discovery enabled; date extraction requires poppler/OCR and remains unverified until parsed" },
+    { "contestId": "cnsoftbei-2026", "trackId": "cnsoftbei-2026-main", "status": "enabled", "sourceIds": ["cnsoftbei-2026", "hitwh-cnsoftbei-2026-repost"], "urls": ["https://www.cnsoftbei.com/content-1-1250-1.html", "https://cst.hitwh.edu.cn/2026/0330/c371a211686/page.htm"], "reason": "official source enabled; university page is explicitly repost and not independent" },
+    { "contestId": "mcm-2026", "trackId": "mcm-2026-main", "status": "enabled", "sourceIds": ["mcm-2026"], "urls": ["https://www.mcm.edu.cn/html_cn/node/d6fd7a0ee8f3a3d525e30af1c365fcec.html"], "reason": "official PDF attachment discovery enabled; date extraction requires poppler/OCR and remains unverified until parsed" },
     { "contestId": "sanchuang", "trackId": "sanchuang-domestic", "status": "disabled", "sourceIds": [], "urls": ["https://www.3chuang.net/#/rules"], "reason": "SPA 无可信静态入口；保留人工 MD 真源" },
     { "contestId": "sanchuang", "trackId": "sanchuang-international", "status": "disabled", "sourceIds": [], "urls": ["https://www.3chuang.net/#/rules"], "reason": "SPA 且国际赛报名截止未统一公布" },
     { "contestId": "challenge-cup", "trackId": "challenge-cup-20", "status": "disabled", "sourceIds": [], "urls": ["https://www.tiaozhanbei.net/rules", "https://www.tiaozhanbei.net/tzb/notice"], "reason": "二十届全国精确赛程尚未发布" }

@@ -222,10 +222,10 @@ test('source config keeps approved source state separate and rejects unsafe endp
     source.family === 'jmu-cyxx' &&
     source.tier === 'secondary'), true);
   for (const id of [
-    'c4-bdc-official',
-    'cmit-2026-official',
-    'cnsoftbei-2026-official',
-    'mcm-2026-official'
+    'c4-bdc-2026',
+    'cmit-2026',
+    'cnsoftbei-2026',
+    'mcm-2026'
   ]) {
     assert.equal(config.sources.some((source) => source.id === id), true);
   }
@@ -331,6 +331,48 @@ test('generic source reports partial when its configured rules produce no facts'
     failure.message === 'no-structured-facts'), true);
   assert.equal(result.items[0].review.reasons.some((reason) =>
     reason.startsWith('generic-rule-missing')), true);
+});
+
+test('tentative and repost source dates cannot become active confirmed facts', () => {
+  const config = sources.loadSourceConfig();
+  const cnsoftbei = config.sources.find((source) => source.id === 'cnsoftbei-2026');
+  const repost = config.sources.find((source) => source.id === 'hitwh-cnsoftbei-2026-repost');
+  const tentativeItem = collector.parseGenericHtml(`
+    <div>各级教育主管部门、各院校</div>
+    <div>作品提交截止时间暂定：2026年7月20日15:00</div>
+    <div>主办单位 工业和信息化部</div>
+  `, {
+    url: cnsoftbei.url,
+    sourceDefinition: cnsoftbei
+  });
+  assert.equal(tentativeItem.factRecords.some((record) =>
+    record.field === 'submissionEnd'), false);
+  assert.equal(tentativeItem.review.reasons.some((reason) =>
+    reason.startsWith('tentative-date-needs-review')), true);
+
+  const repostItem = collector.parseGenericHtml(`
+    <div>发布时间：2026-03-30</div>
+    <div>一、赛事简介</div>
+    <div>报名阶段：2026年3月24日-6月30日。</div>
+    <div>五、 奖项设置</div>
+  `, {
+    url: repost.url,
+    sourceDefinition: repost
+  });
+  assert.equal(repostItem.review.reasons.includes('repost-not-independent'), true);
+  assert.equal(repostItem.review.required, true);
+
+  assert.equal(persist.noticeIdFor(
+    'cnsoftbei-2026', 'official', cnsoftbei.url, '2026'
+  ), 'cnsoftbei-2026-official');
+  assert.equal(persist.noticeIdFor(
+    'cmit-2026', 'official', config.sources.find((source) =>
+      source.id === 'cmit-2026').url, '2026'
+  ), 'cmit-2026-official');
+  assert.equal(persist.noticeIdFor(
+    'mcm-2026', 'official', config.sources.find((source) =>
+      source.id === 'mcm-2026').url, '2026'
+  ), 'mcm-2026-official');
 });
 
 test('generic HTML source extracts configured fields and cross-confirms NCCCu registration dates', () => {

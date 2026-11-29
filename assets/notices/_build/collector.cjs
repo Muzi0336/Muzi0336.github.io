@@ -482,6 +482,10 @@ function parseGenericHtml(html, options) {
       if (rule.required !== false) reasons.push('generic-rule-missing:' + index);
       continue;
     }
+    if (/暂定|拟定|预计|待定|另行通知/.test(match[0])) {
+      reasons.push('tentative-date-needs-review:' + index);
+      continue;
+    }
     const groups = match.groups || {};
     const year = Number(groups.year || extract.year || publishedAt.slice(0, 4));
     const month = Number(groups.month);
@@ -555,8 +559,10 @@ function parseGenericHtml(html, options) {
       : extractAttachments(String(html || ''), { url: opts.url || source.url }),
     relations: [],
     review: {
-      required: reasons.length > 0,
-      reasons: [...new Set(reasons)].sort()
+      required: reasons.length > 0 || source.tier === 'repost',
+      reasons: [...new Set(reasons.concat(
+        source.tier === 'repost' ? ['repost-not-independent'] : []
+      ))].sort()
     }
   };
 }
