@@ -48,7 +48,13 @@ function validateSource(source, index) {
     'maxBytes',
     'timeoutMs',
     'maxAttachmentsPerNotice',
-    'maxAttachmentBytes'
+    'maxAttachmentBytes',
+    'maxPdfPages',
+    'maxOcrPages',
+    'maxOcrImages',
+    'ocrDpi',
+    'maxOcrPagePixels',
+    'maxOcrTotalPixels'
   ]) {
     if (limits[name] !== undefined) {
       assert(Number.isInteger(limits[name]) && limits[name] > 0,
@@ -64,6 +70,9 @@ function validateConfig(config) {
     'Source config must contain sources.');
   assert(Array.isArray(config.trackTargets) && config.trackTargets.length,
     'Source config must contain trackTargets.');
+  assert(config.crossVerification === undefined ||
+    config.crossVerification && typeof config.crossVerification === 'object',
+  'Source config crossVerification must be an object.');
   const ids = new Set();
   config.sources.forEach((source, index) => {
     validateSource(source, index);

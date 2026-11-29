@@ -889,86 +889,133 @@ async function inspectDownloadedDocument(attachment, buffer, options) {
     'notices',
     'raw'
   );
-  const inspection = documents.inspectDocument(buffer, {
-    contentType: attachment.contentType,
-    filename: attachment.filename,
-    url: attachment.url,
-    artifactRoot,
-    sourceId: opts.sourceId,
-    locator: attachment.url
-  });
-  if (attachment.path) {
-    for (const image of inspection.embeddedImages || []) {
-      if (image.bytes) {
-        image.path = documents.writeArtifact(
-          artifactRoot,
-          path.join('documents', documents.safeName(opts.sourceId || 'source'),
-            image.id + '-' + image.filename),
-          image.bytes
-        );
-        delete image.bytes;
-      }
-    }
-  }
+  const kind = documents.contentKind(
+    attachment.contentType,
+    attachment.filename,
+    attachment.url
+  );
+  let inspection = {
+    kind,
+    text: '',
+    pages: [],
+    paragraphs: [],
+    embeddedImages: []
+  };
   const documentRecord = {
     id: 'attachment-' + documents.sha256(Buffer.from(attachment.url)).slice(0, 12),
-    kind: inspection.kind,
+    kind,
     locator: attachment.url,
     filename: attachment.filename,
     path: attachment.path || '',
     contentType: attachment.contentType || '',
     digest: attachment.digest,
     size: attachment.size,
-    text: inspection.text || '',
-    pages: inspection.pages || [],
-    embeddedImages: inspection.embeddedImages || []
+    text: '',
+    pages: [],
+    embeddedImages: []
   };
-  if (inspection.kind === 'image' && attachment.path) {
-    documentRecord.embeddedImages.push({
-      id: 'official-image',
-      filename: attachment.filename,
-      kind: 'image',
-      contentType: attachment.contentType,
-      digest: attachment.digest,
-      size: attachment.size,
-      path: attachment.path
-    });
-  }
-  if (inspection.kind === 'pdf' && attachment.path && !documentRecord.text && opts.ocr) {
-    try {
-      const extracted = await documents.runPdfText(attachment.path, {
+  try {
+    if (kind === 'pdf') {
+      assert(attachment.path, 'PDF artifact path is missing.');
+      const extracted = await documents.extractPdfWithPoppler(attachment.path, {
+        maxPages: opts.maxPdfPages,
+        maxOcrPages: opts.maxOcrPages,
+        dpi: opts.ocrDpi,
+        maxPagePixels: opts.maxOcrPagePixels,
+        maxTotalPixels: opts.maxOcrTotalPixels,
+        maxBytes: opts.maxAttachmentBytes,
         timeoutMs: opts.timeoutMs,
-        maxBytes: opts.maxAttachmentBytes
+        pdfinfoCommand: opts.pdfinfoCommand,
+        pdftotextCommand: opts.pdftotextCommand,
+        pdftoppmCommand: opts.pdftoppmCommand,
+        artifactRoot,
+        sourceId: opts.sourceId,
+        locator: attachment.url,
+        ocr: Boolean(opts.ocr),
+        runOcr: opts.runOcr,
+        ocrOptions: opts.ocrOptions || {
+          timeoutMs: opts.timeoutMs,
+          maxBytes: opts.maxAttachmentBytes
+        }
       });
       documentRecord.text = extracted.text;
       documentRecord.pages = extracted.pages;
-      documentRecord.extraction = 'pdftotext';
-    } catch (error) {
-      documentRecord.pdfTextError = ai.safeMessage(error.message);
+      documentRecord.ocr = extracted.ocr || [];
+      documentRecord.renderedPages = extracted.renderedPages || [];
+      documentRecord.extraction = 'poppler';
+      documentRecord.pagination = extracted.pagination;
+      documentRecord.pageCount = extracted.pageCount;
+      documentRecord.unreadablePages = extracted.unreadablePages || [];
+      if (!documents.usefulExtractedText(documentRecord.text)) {
+        documentRecord.reviewReason = 'pdf-text-unreadable';
+      } else if (documentRecord.unreadablePages.length) {
+        documentRecord.reviewReason = 'pdf-page-unreadable';
+      }
+    } else {
+      inspection = documents.inspectDocument(buffer, {
+        contentType: attachment.contentType,
+        filename: attachment.filename,
+        url: attachment.url,
+        artifactRoot,
+        sourceId: opts.sourceId,
+        locator: attachment.url
+      });
+      documentRecord.text = inspection.text || '';
+      documentRecord.pages = inspection.pages || [];
+      documentRecord.paragraphs = inspection.paragraphs || [];
+      documentRecord.embeddedImages = inspection.embeddedImages || [];
     }
-  }
-  if (opts.ocr) {
-    const imageInputs = [];
-    if (inspection.kind === 'image' && attachment.path) imageInputs.push(attachment.path);
-    for (const image of documentRecord.embeddedImages) {
-      if (image.path) imageInputs.push(image.path);
+    if (attachment.path) {
+      for (const image of documentRecord.embeddedImages || []) {
+        if (image.bytes) {
+          image.path = documents.writeArtifact(
+            artifactRoot,
+            path.join('documents', documents.safeName(opts.sourceId || 'source'),
+              image.id + '-' + image.filename),
+            image.bytes
+          );
+          delete image.bytes;
+        }
+      }
     }
-    if (!documentRecord.text && imageInputs.length) {
+    if (kind === 'image' && attachment.path) {
+      documentRecord.embeddedImages.push({
+        id: 'official-image',
+        filename: attachment.filename,
+        kind: 'image',
+        contentType: attachment.contentType,
+        digest: attachment.digest,
+        size: attachment.size,
+        path: attachment.path
+      });
+    }
+    if (opts.ocr && kind !== 'pdf') {
+      const imageInputs = documentRecord.embeddedImages
+        .filter((image) => image.path)
+        .slice(0, opts.maxOcrImages || 8);
       const ocr = [];
-      for (const imagePath of imageInputs.slice(0, 8)) {
-        const text = await documents.runOcr(imagePath, opts.ocrOptions);
-        if (text) ocr.push({
-          image: path.basename(imagePath),
-          text,
-          locator: attachment.url + '#image=' + encodeURIComponent(path.basename(imagePath))
-        });
+      for (const image of imageInputs) {
+        const text = await (opts.runOcr || documents.runOcr)(image.path, opts.ocrOptions);
+        if (documents.usefulExtractedText(text)) {
+          ocr.push({
+            image: image.id + ':' + image.filename,
+            text,
+            locator: attachment.url + '#image=' + encodeURIComponent(image.id)
+          });
+        }
       }
-      documentRecord.ocr = ocr;
       if (ocr.length) {
-        documentRecord.text = ocr.map((entry) => entry.text).join('\n\n');
-        documentRecord.extraction = 'ocr';
+        documentRecord.ocr = ocr;
+        documentRecord.extraction = documentRecord.text ? 'mixed' : 'ocr';
+        documentRecord.text = [documentRecord.text]
+          .concat(ocr.map((entry) => entry.text))
+          .filter(Boolean)
+          .join('\n\n');
       }
     }
+  } catch (error) {
+    documentRecord.extractionError = ai.safeMessage(error.message);
+    documentRecord.reviewReason = 'document-parse-failed';
   }
   return documentRecord;
 }
@@ -1028,6 +1075,17 @@ async function hydrateItemDocuments(item, options) {
           artifactRoot,
           sourceId: item.sourceId,
           ocr: Boolean(opts.ocr),
+          maxPdfPages: opts.maxPdfPages,
+          maxOcrPages: opts.maxOcrPages,
+          maxOcrImages: opts.maxOcrImages,
+          ocrDpi: opts.ocrDpi,
+          maxOcrPagePixels: opts.maxOcrPagePixels,
+          maxOcrTotalPixels: opts.maxOcrTotalPixels,
+          maxAttachmentBytes: opts.maxAttachmentBytes,
+          timeoutMs: opts.timeoutMs,
+          pdfinfoCommand: opts.pdfinfoCommand,
+          pdftotextCommand: opts.pdftotextCommand,
+          pdftoppmCommand: opts.pdftoppmCommand,
           ocrOptions: opts.ocrOptions || {
             timeoutMs: opts.timeoutMs,
             maxBytes: opts.maxAttachmentBytes
@@ -1041,10 +1099,22 @@ async function hydrateItemDocuments(item, options) {
   }
   const next = clone(item);
   next.documents = documentRecords;
+  const parseFailures = documentRecords.filter((document) =>
+    document.extractionError).length;
+  const documentReviewReasons = documentRecords
+    .map((document) => document.reviewReason)
+    .filter(Boolean);
   if (downloadAttempts > 0 && downloadFailures === downloadAttempts) {
     next.review = next.review || { required: false, reasons: [] };
     next.review.reasons = [...new Set((next.review.reasons || [])
       .concat('document-download-failed'))].sort();
+    next.review.required = true;
+  }
+  if (parseFailures || documentReviewReasons.length) {
+    next.review = next.review || { required: false, reasons: [] };
+    next.review.reasons = [...new Set((next.review.reasons || [])
+      .concat('document-parse-failed')
+      .concat(documentReviewReasons))].sort();
     next.review.required = true;
   }
   return next;
@@ -1067,7 +1137,8 @@ async function enrichItem(item, options) {
       apiKey: opts.aiApiKey,
       model: opts.aiModel,
       allowedHosts: opts.aiAllowedHosts,
-      targets: opts.targets || DEFAULT_TRACK_TARGETS
+      targets: opts.targets || DEFAULT_TRACK_TARGETS,
+      scopes: opts.sourceConfig && opts.sourceConfig.scopes
     });
     if (result && result.item) next = result.item;
   }
@@ -1491,6 +1562,12 @@ async function collectAll(options) {
         timeoutMs: limits.timeoutMs,
         maxAttachmentsPerNotice: limits.maxAttachmentsPerNotice,
         maxAttachmentBytes: limits.maxAttachmentBytes,
+        maxPdfPages: limits.maxPdfPages,
+        maxOcrPages: limits.maxOcrPages,
+        maxOcrImages: limits.maxOcrImages,
+        ocrDpi: limits.ocrDpi,
+        maxOcrPagePixels: limits.maxOcrPagePixels,
+        maxOcrTotalPixels: limits.maxOcrTotalPixels,
         targets: opts.targets || config.trackTargets
       });
       for (const [key, value] of Object.entries(opts)) {
@@ -1532,6 +1609,7 @@ module.exports = {
   parseNcccuIndex,
   parseNcccuDetail,
   hydrateItemDocuments,
+  inspectDownloadedDocument,
   enrichItem,
   findNextPage,
   classifyRecord,

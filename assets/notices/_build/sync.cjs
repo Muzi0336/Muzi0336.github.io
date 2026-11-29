@@ -104,6 +104,10 @@ function reviewReport(capture, archiveResult, config) {
   ]));
   return {
     sources: crossCheck.reviewReport(capture, config).sources,
+    crossVerification: capture.crossVerification || {
+      enabled: false,
+      reason: 'cross-verification-not-run'
+    },
     failures: (capture.failures || []).map((failure) => ({
       sourceId: failure.sourceId,
       scope: failure.scope,

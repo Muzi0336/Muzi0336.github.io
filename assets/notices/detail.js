@@ -160,6 +160,7 @@
     var locator = href(evidence.locator);
     var location = [];
     if (evidence.page) location.push('第 ' + escapeHtml(String(evidence.page)) + ' 页');
+    if (evidence.paragraph) location.push('第 ' + escapeHtml(String(evidence.paragraph)) + ' 段');
     if (evidence.image) location.push('图片 ' + escapeHtml(String(evidence.image)));
     var verification = evidence.verification && evidence.verification.status
       ? '<span>核验：' + escapeHtml(evidence.verification.status) + '</span>'

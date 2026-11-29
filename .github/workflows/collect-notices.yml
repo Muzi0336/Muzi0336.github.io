@@ -64,8 +64,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p .cache/notices
-          git diff -- assets/notices/archive assets/notices/index.json > .cache/notices/notice-sync.patch
-          test -s .cache/notices/notice-sync.patch
+          node .github/scripts/notice-patch.cjs --output .cache/notices/notice-sync.patch
           node .github/scripts/notice-pr.cjs --check-report
 
       - name: Upload reviewable notice update
@@ -113,6 +112,10 @@ jobs:
           git apply --index .cache/notices/notice-sync.patch
           if git diff --cached --name-only | grep -Ev '^assets/notices/(archive/[^/]+\.md|index\.json)$'; then
             echo "Review patch contains files outside notice data." >&2
+            exit 1
+          fi
+          if git diff --cached --summary | grep -E 'mode 120000|create mode 160000'; then
+            echo "Review patch contains a symlink, submodule, or non-regular entry." >&2
             exit 1
           fi
           node .github/scripts/notice-pr.cjs --check-report

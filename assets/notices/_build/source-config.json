@@ -42,10 +42,20 @@
         "maxBytes": 2097152,
         "timeoutMs": 20000,
         "maxAttachmentsPerNotice": 20,
-        "maxAttachmentBytes": 20971520
+        "maxAttachmentBytes": 20971520,
+        "maxPdfPages": 50,
+        "maxOcrPages": 8,
+        "maxOcrImages": 8,
+        "ocrDpi": 180,
+        "maxOcrPagePixels": 12582912,
+        "maxOcrTotalPixels": 75497472
       }
     }
   ],
+  "crossVerification": {
+    "enabled": false,
+    "reason": "No independently operated official source family is enabled for the same contest event."
+  },
   "trackTargets": [
     {
       "contestId": "lanqiao",

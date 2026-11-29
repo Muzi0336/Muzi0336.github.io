@@ -581,6 +581,8 @@ function preserveForFailure(item, previous) {
   return reasons.some((reason) => [
     'document-download-failed',
     'document-parse-failed',
+    'pdf-text-unreadable',
+    'pdf-page-unreadable',
     'ai-extraction-failed',
     'ocr-extraction-failed'
   ].includes(reason));

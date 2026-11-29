@@ -11,6 +11,11 @@ const TEXT_EXTENSIONS = new Set(['txt', 'md', 'csv']);
 const DOCUMENT_EXTENSIONS = new Set(['pdf', 'docx']);
 const MAX_DOCX_ENTRY_BYTES = 8 * 1024 * 1024;
 const MAX_DOCX_TOTAL_BYTES = 24 * 1024 * 1024;
+const DEFAULT_MAX_PDF_PAGES = 50;
+const DEFAULT_MAX_OCR_PAGES = 8;
+const DEFAULT_OCR_DPI = 180;
+const DEFAULT_MAX_PAGE_PIXELS = 12 * 1024 * 1024;
+const DEFAULT_MAX_TOTAL_PIXELS = 72 * 1024 * 1024;
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -221,6 +226,10 @@ function extractDocx(buffer, options) {
     kind: 'docx',
     text: paragraphs.join('\n\n'),
     pages: [],
+    paragraphs: paragraphs.map((text, index) => ({
+      paragraph: index + 1,
+      text
+    })),
     embeddedImages
   };
 }
@@ -268,7 +277,7 @@ function extractPdf(buffer, options) {
   const opts = options || {};
   const source = buffer.toString('latin1');
   const streamRe = /(\d+)\s+(\d+)\s+obj([\s\S]*?)stream\r?\n([\s\S]*?)\r?\nendstream/g;
-  const pages = [];
+  const textChunks = [];
   const embeddedImages = [];
   let match;
   let streamIndex = 0;
@@ -310,17 +319,18 @@ function extractPdf(buffer, options) {
       continue;
     }
     const text = extractPdfTextOperator(decoded.toString('latin1'));
-    if (text) pages.push({ page: pages.length + 1, text });
+    if (text) textChunks.push(text);
   }
-  if (!pages.length) {
+  if (!textChunks.length) {
     const text = extractPdfTextOperator(source);
-    if (text) pages.push({ page: 1, text });
+    if (text) textChunks.push(text);
   }
   return {
     kind: 'pdf',
-    text: pages.map((page) => page.text).join('\n\n').trim(),
-    pages,
-    embeddedImages
+    text: textChunks.join('\n\n').trim(),
+    pages: [],
+    embeddedImages,
+    pagination: 'unverified'
   };
 }
 
@@ -346,35 +356,209 @@ function runOcr(file, options) {
   });
 }
 
+function commandOutput(command, args, options) {
+  const opts = options || {};
+  return new Promise((resolve, reject) => {
+    execFile(command, args, {
+      timeout: Number(opts.timeoutMs) || 60000,
+      maxBuffer: Number(opts.maxBytes) || 4 * 1024 * 1024,
+      windowsHide: true
+    }, (error, stdout, stderr) => {
+      if (error) {
+        const status = error.code === 'ENOENT'
+          ? 'PDF_TEXT_DEPENDENCY_MISSING: ' + command
+          : command + ' failed: ' + error.message;
+        reject(new Error(status + (stderr ? ' (' + String(stderr).trim() + ')' : '')));
+        return;
+      }
+      resolve(String(stdout || ''));
+    });
+  });
+}
+
+async function pdfInfo(file, options) {
+  const opts = options || {};
+  const command = opts.command || process.env.NOTICE_PDFINFO_COMMAND || 'pdfinfo';
+  const output = await commandOutput(command, [file], {
+    timeoutMs: opts.timeoutMs,
+    maxBytes: 1024 * 1024
+  });
+  const pagesMatch = output.match(/^Pages:\s+(\d+)\s*$/mi);
+  assert(pagesMatch, 'pdfinfo did not report a page count.');
+  const pages = Number(pagesMatch[1]);
+  assert(Number.isInteger(pages) && pages > 0, 'pdfinfo page count is invalid.');
+  assert(pages <= (Number(opts.maxPages) || DEFAULT_MAX_PDF_PAGES),
+    'PDF page count exceeds the configured limit: ' + pages);
+  const sizeMatch = output.match(/^Page size:\s+([\d.]+)\s+x\s+([\d.]+)\s+pts/mi);
+  const pageSize = sizeMatch
+    ? { width: Number(sizeMatch[1]), height: Number(sizeMatch[2]) }
+    : { width: 612, height: 792 };
+  const detailed = await commandOutput(command, ['-f', '1', '-l', String(pages), file], {
+    timeoutMs: opts.timeoutMs,
+    maxBytes: 1024 * 1024
+  });
+  const pageSizes = {};
+  for (const match of detailed.matchAll(/^Page\s+(\d+)\s+size:\s+([\d.]+)\s+x\s+([\d.]+)\s+pts/gim)) {
+    pageSizes[Number(match[1])] = {
+      width: Number(match[2]),
+      height: Number(match[3])
+    };
+  }
+  for (let page = 1; page <= pages; page += 1) {
+    if (!pageSizes[page]) pageSizes[page] = pageSize;
+  }
+  return { pages, pageSize, pageSizes };
+}
+
+function usefulExtractedText(value) {
+  const text = String(value || '').normalize('NFKC').trim();
+  if (text.length < 4) return false;
+  const bad = (text.match(/[\uFFFD\u0000-\u0008\u000B\u000C\u000E-\u001F\uE000-\uF8FF]/g) || []).length;
+  const useful = (text.match(/[\p{L}\p{N}]/gu) || []).length;
+  return bad / text.length < 0.05 && useful / text.length >= 0.35;
+}
+
+function pdfPagesFromText(output, pageCount) {
+  const parts = String(output || '').split(/\f/);
+  if (parts.length > 1 && !parts[parts.length - 1].trim()) parts.pop();
+  return Array.from({ length: pageCount }, (_, index) => ({
+    page: index + 1,
+    text: String(parts[index] || '').trim(),
+    textSource: usefulExtractedText(parts[index]) ? 'pdftotext' : 'empty'
+  }));
+}
+
 function runPdfText(file, options) {
   const opts = options || {};
   const command = opts.command || process.env.NOTICE_PDFTOTEXT_COMMAND || 'pdftotext';
   const args = Array.isArray(opts.args)
     ? opts.args.map((value) => String(value))
     : ['-layout', '-enc', 'UTF-8', file, '-'];
-  return new Promise((resolve, reject) => {
-    execFile(command, args, {
-      timeout: Number(opts.timeoutMs) || 60000,
-      maxBuffer: Number(opts.maxBytes) || 4 * 1024 * 1024,
-      windowsHide: true
-    }, (error, stdout) => {
-      if (error) {
-        reject(new Error('pdftotext failed: ' + error.message));
-        return;
-      }
-      const pages = String(stdout || '').split(/\f/).map((text, index) => ({
-        page: index + 1,
-        text: text.trim()
-      })).filter((page) => page.text);
-      resolve({ text: pages.map((page) => page.text).join('\n\n'), pages });
-    });
+  return commandOutput(command, args, {
+    timeoutMs: opts.timeoutMs,
+    maxBytes: opts.maxBytes
+  }).then((output) => {
+    const pages = pdfPagesFromText(output, Number(opts.pageCount) || 1);
+    return { text: pages.map((page) => page.text).join('\n\n'), pages };
   });
+}
+
+async function renderPdfPage(file, page, options) {
+  const opts = options || {};
+  const command = opts.command || process.env.NOTICE_PDFTOPPM_COMMAND || 'pdftoppm';
+  const cacheRoot = path.resolve(opts.artifactRoot || path.join(process.cwd(), '.cache'));
+  const digest = sha256(Buffer.from(file + ':' + page + ':' + (opts.dpi || DEFAULT_OCR_DPI)))
+    .slice(0, 16);
+  const directory = path.join(cacheRoot, 'ocr', safeName(opts.sourceId || 'source'));
+  fs.mkdirSync(directory, { recursive: true });
+  const prefix = path.join(directory, 'page-' + digest);
+  const target = prefix + '.png';
+  assertCachePath(cacheRoot, target);
+  await commandOutput(command, [
+    '-f', String(page),
+    '-l', String(page),
+    '-r', String(opts.dpi || DEFAULT_OCR_DPI),
+    '-png',
+    '-singlefile',
+    file,
+    prefix
+  ], {
+    timeoutMs: opts.timeoutMs,
+    maxBytes: 1024 * 1024
+  });
+  assert(fs.existsSync(target), 'pdftoppm did not create the rendered page.');
+  const stat = fs.statSync(target);
+  assert(stat.isFile() && stat.size <= (opts.maxRenderedBytes || 20 * 1024 * 1024),
+    'Rendered PDF page is missing or too large.');
+  return {
+    path: target,
+    digest: sha256(fs.readFileSync(target)),
+    size: stat.size
+  };
+}
+
+async function extractPdfWithPoppler(file, options) {
+  const opts = options || {};
+  const info = await pdfInfo(file, {
+    command: opts.pdfinfoCommand,
+    timeoutMs: opts.timeoutMs,
+    maxPages: opts.maxPages
+  });
+  const dpi = Number(opts.dpi) || DEFAULT_OCR_DPI;
+  const maxPagePixels = Number(opts.maxPagePixels) || DEFAULT_MAX_PAGE_PIXELS;
+  const maxTotalPixels = Number(opts.maxTotalPixels) || DEFAULT_MAX_TOTAL_PIXELS;
+  function pixelsForPage(page) {
+    const size = info.pageSizes[page] || info.pageSize;
+    return Math.ceil(size.width / 72 * dpi) *
+      Math.ceil(size.height / 72 * dpi);
+  }
+  for (let page = 1; page <= info.pages; page += 1) {
+    assert(pixelsForPage(page) <= maxPagePixels,
+      'Rendered PDF page exceeds the pixel limit: page ' + page);
+  }
+  const textual = await runPdfText(file, {
+    command: opts.pdftotextCommand,
+    timeoutMs: opts.timeoutMs,
+    maxBytes: opts.maxBytes,
+    pageCount: info.pages
+  });
+  const pages = textual.pages.map((page) => Object.assign({}, page));
+  const renderedPages = [];
+  const ocr = [];
+  let ocrPages = 0;
+  let totalPixels = 0;
+  if (opts.ocr) {
+    for (const page of pages) {
+      if (usefulExtractedText(page.text)) continue;
+      ocrPages += 1;
+      assert(ocrPages <= (Number(opts.maxOcrPages) || DEFAULT_MAX_OCR_PAGES),
+        'PDF requires OCR on more pages than the configured limit.');
+      const pagePixels = pixelsForPage(page.page);
+      totalPixels += pagePixels;
+      assert(totalPixels <= maxTotalPixels,
+        'PDF OCR rendering exceeds the total pixel limit.');
+      const rendered = await renderPdfPage(file, page.page, {
+        command: opts.pdftoppmCommand,
+        artifactRoot: opts.artifactRoot,
+        sourceId: opts.sourceId,
+        dpi,
+        timeoutMs: opts.timeoutMs
+      });
+      renderedPages.push(Object.assign({ page: page.page }, rendered));
+      const text = await (opts.runOcr || runOcr)(rendered.path, opts.ocrOptions);
+      page.text = usefulExtractedText(text) ? text : '';
+      page.textSource = page.text ? 'ocr' : 'unreadable';
+      page.ocr = true;
+      page.renderedImage = path.basename(rendered.path);
+      page.renderedImageDigest = rendered.digest;
+      ocr.push({
+        page: page.page,
+        image: path.basename(rendered.path),
+        text: page.text,
+        locator: opts.locator + '#page=' + page.page
+      });
+    }
+  }
+  return {
+    kind: 'pdf',
+    pagination: 'poppler',
+    pageCount: info.pages,
+    pages,
+    text: pages.map((page) => page.text).filter(Boolean).join('\n\n'),
+    ocr,
+    renderedPages,
+    embeddedImages: [],
+    unreadablePages: pages.filter((page) =>
+      !usefulExtractedText(page.text)).map((page) => page.page)
+  };
 }
 
 function inspectDocument(buffer, options) {
   const opts = options || {};
   const kind = contentKind(opts.contentType, opts.filename, opts.url);
-  if (kind === 'pdf') return extractPdf(buffer, opts);
+  if (kind === 'pdf') {
+    throw new Error('PDF inspection requires extractPdfWithPoppler for verified page numbers.');
+  }
   if (kind === 'docx') return extractDocx(buffer, opts);
   if (kind === 'text') {
     return { kind: 'text', text: buffer.toString('utf8'), pages: [], embeddedImages: [] };
@@ -394,9 +578,13 @@ module.exports = {
   readZipEntries,
   extractDocx,
   extractPdf,
+  pdfInfo,
+  usefulExtractedText,
+  runPdfText,
+  renderPdfPage,
+  extractPdfWithPoppler,
   inspectDocument,
   runOcr,
-  runPdfText,
   sha256,
   clone
 };

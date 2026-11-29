@@ -36,6 +36,8 @@ node assets/notices/_build/archive.cjs --check
 - 有效赛程由索引构建时的当前 `active` 阶段合成。撤回或待查阶段不会污染首页与赛事目录。
 - HTML、PDF、DOCX、图片和 OCR/AI 证据可在阶段中保存 `excerpt`、`page`、`image`、
   `extraction`、`verification`；日期必须有原文证据，缺失时保持待审核。
+- AI 字段只有在此前提取的对应页、DOCX 段落或图片 OCR 文本中真实包含同一 `excerpt`
+  时才可写入；纯视觉、无 OCR 文本或无法绑定页码/段落/图片的结果不得确认。
 - 年度、地区、组别和阶段信息保存在 revision/phase 的 `scope` 中，不匹配的赛道组合
   不得自动进入有效赛程。
 

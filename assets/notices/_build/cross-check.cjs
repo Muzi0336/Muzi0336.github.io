@@ -80,6 +80,21 @@ function scopeMatches(scope, target) {
   return true;
 }
 
+function scopeKey(scope) {
+  const value = scope || {};
+  return [
+    String(value.season || ''),
+    String(value.region || ''),
+    String(value.group || ''),
+    String(value.stage || '')
+  ].map((part) => part.replace(/[|\r\n]+/g, ' ').trim()).join('|');
+}
+
+function independentFamilies(sourceIds, sources) {
+  return [...new Set((sourceIds || []).map((id) =>
+    (sources.get(id) || {}).family || id))].sort();
+}
+
 function dedupeReposts(items, config) {
   const sources = sourceMap(config);
   const sorted = items.slice().sort((left, right) => {
@@ -139,6 +154,8 @@ function sameFactSet(items) {
 
 function crossVerify(items, config) {
   const sources = sourceMap(config);
+  const liveVerification = !(config.crossVerification &&
+    config.crossVerification.enabled === false);
   const next = items.map((item) => {
     const result = clone(item);
     result.scope = extractScope(result, config);
@@ -150,7 +167,7 @@ function crossVerify(items, config) {
     const source = sources.get(item.sourceId);
     if (!source || source.tier === 'repost') continue;
     for (const match of item.matches || []) {
-      const key = match.contestId + ':' + match.trackId;
+      const key = match.contestId + ':' + match.trackId + '|' + scopeKey(item.scope);
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push(item);
     }
@@ -158,9 +175,19 @@ function crossVerify(items, config) {
   for (const group of groups.values()) {
     const families = new Set(group.map((item) =>
       ((sources.get(item.sourceId) || {}).family || item.sourceId)));
-    if (families.size < 2) {
+    if (families.size < 2 || !liveVerification) {
       group.forEach((item) => {
         item.verification = { status: 'single-source', sourceIds: [item.sourceId] };
+        for (const field of Object.keys(item.facts || {})) {
+          item.fieldEvidence[field] = Object.assign({}, item.fieldEvidence[field] || {}, {
+            value: String(item.facts[field]),
+            verification: {
+              status: 'single-source',
+              sourceIds: [item.sourceId],
+              families: independentFamilies([item.sourceId], sources)
+            }
+          });
+        }
       });
       continue;
     }
@@ -178,17 +205,22 @@ function crossVerify(items, config) {
       if (values.size === 1) {
         const [value, matches] = Array.from(values.entries())[0];
         const sourceIds = [...new Set(matches.map((item) => item.sourceId))].sort();
+        const families = independentFamilies(sourceIds, sources);
         matches.forEach((item) => {
           item.fieldEvidence[field] = Object.assign({}, item.fieldEvidence[field] || {}, {
             value,
             verification: {
-              status: sourceIds.length > 1 ? 'confirmed' : 'single-source',
+              status: families.length > 1 ? 'confirmed' : 'single-source',
               sourceIds,
-              families: sourceIds.map((id) =>
-                (sources.get(id) || {}).family || id).filter((value, index, list) =>
-                list.indexOf(value) === index)
+              families
             }
           });
+          item.verification = {
+            status: families.length > 1 ? 'confirmed' : 'single-source',
+            field,
+            sourceIds,
+            families
+          };
         });
       } else {
         group.forEach((item) => {
@@ -198,8 +230,16 @@ function crossVerify(items, config) {
             sourceIds: matches.map((match) => match.sourceId).sort()
           }));
           item.fieldEvidence[field] = Object.assign({}, item.fieldEvidence[field] || {}, {
-            verification: { status: 'conflict', conflicts }
+            verification: {
+              status: 'conflict',
+              conflicts,
+              families: independentFamilies(
+                conflicts.flatMap((conflict) => conflict.sourceIds),
+                sources
+              )
+            }
           });
+          item.verification = { status: 'conflict', field };
           delete item.facts[field];
           item.review = item.review || { required: false, reasons: [] };
           item.review.reasons = [...new Set((item.review.reasons || [])
@@ -216,7 +256,15 @@ function applyCrossChecks(capture, config) {
   assert(capture && Array.isArray(capture.items), 'Capture items are required.');
   const deduped = dedupeReposts(capture.items, config);
   const items = crossVerify(deduped, config);
-  return Object.assign({}, capture, { items });
+  const crossVerification = {
+    enabled: Boolean(config.crossVerification && config.crossVerification.enabled),
+    reason: config.crossVerification && config.crossVerification.reason || '',
+    confirmedItems: items.filter((item) =>
+      item.verification && item.verification.status === 'confirmed').length,
+    conflictItems: items.filter((item) =>
+      item.verification && item.verification.status === 'conflict').length
+  };
+  return Object.assign({}, capture, { items, crossVerification });
 }
 
 function reviewReport(capture, config) {
@@ -251,6 +299,7 @@ function reviewReport(capture, config) {
 module.exports = {
   normalizeTitle,
   extractScope,
+  scopeKey,
   scopeMatches,
   dedupeReposts,
   crossVerify,

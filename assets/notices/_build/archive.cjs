@@ -281,8 +281,9 @@ function validatePhase(phase, noticeId, label) {
     assert(typeof phase.evidence.excerpt === 'string' && phase.evidence.excerpt.trim(),
       label + '.evidence.excerpt is required for OCR/AI evidence.');
     assert(Number.isInteger(Number(phase.evidence.page)) && Number(phase.evidence.page) > 0 ||
+      Number.isInteger(Number(phase.evidence.paragraph)) && Number(phase.evidence.paragraph) > 0 ||
       typeof phase.evidence.image === 'string' && phase.evidence.image.trim(),
-    label + '.evidence.page or image location is required for OCR/AI evidence.');
+    label + '.evidence.page, paragraph or image location is required for OCR/AI evidence.');
     const evidenceDate = DATE_FIELDS.map((field) => phase[field]).find(Boolean);
     if (evidenceDate) {
       assert(evidenceContainsDate(phase.evidence.excerpt, evidenceDate),
@@ -436,10 +437,11 @@ function renderNoticeMarkdown(record) {
     if (phase.evidence.excerpt) {
       lines.push('- 原文摘录：' + markdownText(phase.evidence.excerpt));
     }
-    if (phase.evidence.page || phase.evidence.image) {
+    if (phase.evidence.page || phase.evidence.paragraph || phase.evidence.image) {
       lines.push('- 证据位置：' +
         (phase.evidence.page ? '第 ' + phase.evidence.page + ' 页' : '') +
-        (phase.evidence.page && phase.evidence.image ? '；' : '') +
+        (phase.evidence.paragraph ? '第 ' + phase.evidence.paragraph + ' 段' : '') +
+        ((phase.evidence.page || phase.evidence.paragraph) && phase.evidence.image ? '；' : '') +
         (phase.evidence.image ? '图片 ' + markdownText(phase.evidence.image) : ''));
     }
     lines.push('');
@@ -520,10 +522,11 @@ function parseReadableNotice(markdown, record, filename) {
         'Notice Markdown evidence excerpt does not match metadata: ' +
         filename + '#' + phase.id);
     }
-    if (phase.evidence.page || phase.evidence.image) {
+    if (phase.evidence.page || phase.evidence.paragraph || phase.evidence.image) {
       assert(body.includes('- 证据位置：' +
         (phase.evidence.page ? '第 ' + phase.evidence.page + ' 页' : '') +
-        (phase.evidence.page && phase.evidence.image ? '；' : '') +
+        (phase.evidence.paragraph ? '第 ' + phase.evidence.paragraph + ' 段' : '') +
+        ((phase.evidence.page || phase.evidence.paragraph) && phase.evidence.image ? '；' : '') +
         (phase.evidence.image ? '图片 ' + markdownText(phase.evidence.image) : '')),
       'Notice Markdown evidence location does not match metadata: ' +
       filename + '#' + phase.id);

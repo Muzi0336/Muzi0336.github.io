@@ -61,6 +61,12 @@ function bodyFor(report, state) {
     '',
     '本 PR 仅包含采集生成的通知归档和派生索引。请核对字段变化、原文摘录、页码/图片位置及跨源冲突；合并后由部署工作流发布。',
     '',
+    '跨源核验：`' + cell(report.crossVerification && report.crossVerification.enabled
+      ? 'enabled' : 'not-enabled') + '`' +
+      (report.crossVerification && report.crossVerification.reason
+        ? '；' + cell(report.crossVerification.reason)
+        : ''),
+    '',
     '### 来源状态',
     '',
     '| 来源 | 来源状态 | 抓取状态 | 条目 |',
@@ -94,6 +100,7 @@ function bodyFor(report, state) {
           cell(evidence.label || evidence.kind || '官方原文') +
           '；位置 `' + cell(evidence.locator) + '`' +
           (evidence.page ? '；页 ' + Number(evidence.page) : '') +
+          (evidence.paragraph ? '；段 ' + Number(evidence.paragraph) : '') +
           (evidence.image ? '；图片 ' + cell(evidence.image) : ''));
         if (evidence.excerpt) lines.push('  > ' + markdownSafe(evidence.excerpt, 500));
         if (evidence.verification) {
