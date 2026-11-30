@@ -308,58 +308,110 @@
         return match[1] + '-' + String(month).padStart(2, '0');
     }
 
+    function normalizeArchiveDate(value) {
+        var match = String(value || '').match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/);
+        if (!match) return '';
+        return match[1] + '-' + String(Number(match[2])).padStart(2, '0') + '-' +
+            String(Number(match[3])).padStart(2, '0');
+    }
+
+    function archiveMonthRange(items) {
+        var months = [];
+        items.forEach(function (item) {
+            if (item.month && months.indexOf(item.month) < 0) months.push(item.month);
+        });
+        months.sort();
+        if (!months.length) return '月份待更新';
+        var firstMonth = Number(months[0].slice(5));
+        var lastMonth = Number(months[months.length - 1].slice(5));
+        var crossesYear = months[0].slice(0, 4) !== months[months.length - 1].slice(0, 4);
+        return firstMonth + ' 月到' + (crossesYear ? '次年 ' : '') + lastMonth + ' 月';
+    }
+
     function contestArchiveItems(contests, now) {
         var scheduleApi = window.ContestSchedule;
-        var today = scheduleApi.formatDate(now).slice(0, 10);
+        var groups = [];
+        var groupIndex = {};
         var items = [];
         scheduleApi.flatten(contests).forEach(function (entry) {
             if (entry.placeholder || (entry.contest && entry.contest.placeholder)) return;
-            var title = entry.displayName || entry.name;
+            var contest = entry.contest || {};
+            var title = contest.name || entry.parentName || entry.name;
             if (!title) return;
-            var schedule = entry.schedule || {};
-            var events = Array.isArray(schedule.events) ? schedule.events : [];
-            var href = 'contests.html#contest';
-            var override = entry.parentOverride || schedule.override || entry.override;
-            var dated = [];
-            if (!override) {
+            var key = String(contest.id || entry.parentId || entry.id || title);
+            var group = groupIndex[key];
+            if (!group) {
+                group = groupIndex[key] = {
+                    title: title,
+                    contest: contest,
+                    entries: []
+                };
+                groups.push(group);
+            }
+            group.entries.push(entry);
+        });
+
+        groups.forEach(function (group) {
+            var candidates = [];
+            group.entries.forEach(function (entry) {
+                var schedule = entry.schedule || {};
+                var events = Array.isArray(schedule.events) ? schedule.events : [];
+                var href = 'contests.html#contest';
+                var override = entry.parentOverride || schedule.override || entry.override;
+                if (override) return;
                 events.forEach(function (event, index) {
-                    if (!event || event.type !== 'exam' || (event.status && event.status !== 'active')) return;
-                    var date = scheduleApi.formatDate(event.start || event.at || event.date);
+                    if (!event || event.type !== 'exam' ||
+                        (event.status && event.status !== 'active')) return;
+                    var date = normalizeArchiveDate(
+                        scheduleApi.formatDate(event.start || event.at || event.date)
+                    );
                     if (!date) return;
-                    var end = scheduleApi.formatDate(event.end);
-                    dated.push({
+                    var end = normalizeArchiveDate(scheduleApi.formatDate(event.end));
+                    candidates.push({
                         id: entry.id + ':' + (event.phaseId || index),
-                        title: title,
+                        startDay: date,
+                        endDay: end || date,
                         month: date.slice(0, 7),
-                        sortDay: date.slice(0, 10),
-                        upcoming: (end || date).slice(0, 10) >= today,
-                        summary: (event.label || '比赛') + ' · ' + date + (end && end !== date ? ' 至 ' + end : ''),
+                        dateText: date.replace(/-/g, '.') +
+                            (end && end !== date ? ' 至 ' + end.replace(/-/g, '.') : ''),
+                        label: event.label || '比赛',
+                        trackName: entry.track && entry.track.name || '',
                         href: safeHref(event.noticeHref) || href
                     });
                 });
-            }
-            if (dated.length) {
-                items = items.concat(dated);
-            } else {
-                items.push({
-                    id: entry.id,
-                    title: title,
-                    summary: override === 'cancelled' ? '赛事已取消。' :
-                        (override === 'postponed' ? '赛事已延期，新赛期待确认。' : '比赛月份待确认，以赛事公告为准。'),
-                    href: safeHref(schedule.noticeHref) || href
-                });
-            }
+            });
+            if (!candidates.length) return;
+            candidates.sort(function (left, right) {
+                return left.startDay.localeCompare(right.startDay);
+            });
+            var selected = candidates[0];
+            var summary = [
+                selected.trackName,
+                selected.label,
+                selected.dateText
+            ].filter(function (value) {
+                return !!value;
+            }).filter(function (value, index, list) {
+                return list.indexOf(value) === index;
+            }).join(' · ');
+            items.push({
+                id: group.title + ':' + selected.startDay,
+                title: group.title,
+                month: selected.month,
+                sortDay: selected.startDay,
+                summary: summary,
+                href: selected.href
+            });
         });
         return items.sort(function (left, right) {
-            if (!left.sortDay || !right.sortDay) return Number(!left.sortDay) - Number(!right.sortDay);
-            if (left.upcoming !== right.upcoming) return left.upcoming ? -1 : 1;
-            return left.sortDay.localeCompare(right.sortDay) * (left.upcoming ? 1 : -1);
+            return String(left.month || '').localeCompare(String(right.month || ''));
         });
     }
 
     function setupHomeArchives() {
         var root = document.querySelector('[data-home-archives]');
         if (!root) return null;
+        var contestMonths = root.querySelector('[data-contest-months]');
         var motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
         var reduceMotion = !!(motionQuery && motionQuery.matches);
 
@@ -368,7 +420,7 @@
             if (kind === 'courses' && key === 'upper') return '上学期';
             if (kind === 'courses' && key === 'lower') return '下学期';
             if (kind === 'contests' && /^\d{4}-\d{2}$/.test(key)) {
-                return key.slice(0, 4) + ' 年 ' + Number(key.slice(5)) + ' 月';
+                return Number(key.slice(5)) + ' 月';
             }
             return key;
         }
@@ -398,7 +450,9 @@
                     '<div><dt>复习提纲</dt><dd>待补充</dd></div>' +
                     '<div><dt>章节与练习</dt><dd>资料待补充</dd></div></dl></div>';
             }
-            var message = Array.isArray(window.ZYYC_CONTESTS) ? '暂无赛事档案。' :
+            var message = Array.isArray(window.ZYYC_CONTESTS)
+                ? '暂无已核实比赛，完整赛事请查看竞赛志。'
+                :
                 (contestIndexFailed ? '暂时无法加载赛事档案。' : '正在加载赛事档案…');
             return '<div class="home-archive-empty"><p>' + message + '</p>' +
                 '<a class="home-archive-link" href="contests.html#contest">查看赛事目录</a></div>';
@@ -485,6 +539,11 @@
             }
 
             function paintFilters(items) {
+                if (kind === 'contests') {
+                    filters.hidden = true;
+                    filters.innerHTML = '';
+                    return;
+                }
                 if (items.length <= 1) {
                     filters.hidden = true;
                     filters.innerHTML = '';
@@ -510,8 +569,10 @@
                 });
                 state.items = kind === 'courses' ? filtered.slice(0, HOME_ARCHIVE_LIMIT) : filtered;
                 state.index = 0;
-                status.textContent = filtered.length ? filtered.length + ' 条' :
-                    (kind === 'courses' ? '待补充' : (Array.isArray(window.ZYYC_CONTESTS) ? '暂无档案' :
+                status.textContent = filtered.length
+                    ? filtered.length + (kind === 'contests' ? ' 项' : ' 条')
+                    :
+                    (kind === 'courses' ? '待补充' : (Array.isArray(window.ZYYC_CONTESTS) ? '暂无近期比赛' :
                         (contestIndexFailed ? '加载失败' : '加载中')));
                 paintPreview();
                 scheduleRotation();
@@ -555,8 +616,10 @@
         function refreshContests(fallback) {
             if (!contestPanel) return;
             var contests = window.ZYYC_CONTESTS;
-            contestPanel.setItems(Array.isArray(contests) && window.ContestSchedule
-                ? contestArchiveItems(contests, new Date()) : fallback);
+            var items = Array.isArray(contests) && window.ContestSchedule
+                ? contestArchiveItems(contests, new Date()) : fallback;
+            if (contestMonths) contestMonths.textContent = archiveMonthRange(items);
+            contestPanel.setItems(items);
         }
 
         function refresh(source) {

@@ -195,6 +195,10 @@
     align-items: start;
 }
 
+.workbench-grid.is-reminders {
+    grid-template-columns: minmax(0, 1fr);
+}
+
 .workbench-head-actions {
     display: flex;
     align-items: center;
@@ -468,6 +472,67 @@
 .notice-stack {
     min-width: 0;
     border-top: 2px solid var(--portal-ink);
+}
+
+.reminder-item {
+    display: grid;
+    grid-template-columns: 108px minmax(0, 1fr) auto;
+    gap: 18px;
+    align-items: center;
+    min-height: 68px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--portal-line-strong);
+}
+
+.reminder-date {
+    display: grid;
+    gap: 3px;
+    align-content: center;
+    min-width: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.reminder-date time,
+.reminder-date > span {
+    color: var(--portal-ink);
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.3;
+}
+
+.reminder-date small {
+    color: var(--portal-muted);
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.reminder-copy {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+}
+
+.reminder-title {
+    color: var(--portal-ink);
+    font-family: var(--portal-display);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+a.reminder-title {
+    width: fit-content;
+    text-decoration: underline;
+    text-decoration-color: var(--portal-line-strong);
+    text-underline-offset: .18em;
+}
+
+.reminder-copy small {
+    color: var(--portal-muted);
+    font-size: 11px;
+    line-height: 1.45;
 }
 
 .notice-item {
@@ -1497,7 +1562,7 @@
     align-items: center;
     min-height: 0;
     padding: 18px;
-    background: #fffaf0;
+    background: transparent;
 }
 
 .home-study-entry .algorithm-entry-copy > span,
@@ -2022,6 +2087,74 @@
 .track-list {
     margin-top: 16px;
     border-top: 1px solid var(--portal-line);
+}
+
+.track-entry {
+    min-width: 0;
+    border-bottom: 1px solid var(--portal-line);
+}
+
+.track-entry > .track-row {
+    border-bottom: 0;
+}
+
+.track-timeline {
+    margin: 0 0 12px 18px;
+    padding-left: 18px;
+    border-left: 1px solid var(--portal-line);
+}
+
+.track-timeline summary {
+    width: fit-content;
+    cursor: pointer;
+    color: var(--portal-muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.track-timeline summary span {
+    margin-left: 5px;
+    font-variant-numeric: tabular-nums;
+}
+
+.track-timeline-list {
+    display: grid;
+    gap: 0;
+    margin: 7px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--portal-line);
+}
+
+.track-timeline-row {
+    display: grid;
+    grid-template-columns: 92px 88px minmax(0, 1fr) auto auto;
+    gap: 10px;
+    align-items: center;
+    min-height: 42px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--portal-line);
+    color: var(--portal-text);
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.track-timeline-row time,
+.track-timeline-phase {
+    color: var(--portal-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.track-timeline-label {
+    min-width: 0;
+    color: var(--portal-ink);
+    overflow-wrap: anywhere;
+}
+
+.track-timeline-row > a {
+    color: var(--portal-ink);
+    text-decoration: underline;
+    text-underline-offset: .18em;
 }
 
 .track-placeholder-details {
@@ -3490,6 +3623,62 @@
     .home-review-panel .review-metric + .review-metric {
         border-top: 0;
         border-left: 1px solid var(--portal-line);
+    }
+}
+
+@media (max-width: 720px) {
+    .reminder-item {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 6px 12px;
+        align-items: start;
+        padding: 12px 0;
+    }
+
+    .reminder-date {
+        grid-column: 1;
+        grid-row: 1;
+        display: flex;
+        gap: 8px;
+        align-items: baseline;
+    }
+
+    .reminder-copy {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .reminder-item > .portal-state {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .reminder-title {
+        font-size: 17px;
+    }
+
+    .track-timeline {
+        margin-left: 8px;
+        padding-left: 12px;
+    }
+
+    .track-timeline-row {
+        grid-template-columns: 78px minmax(0, 1fr) auto;
+        gap: 5px 10px;
+    }
+
+    .track-timeline-phase {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .track-timeline-label {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .track-timeline-row > .portal-state,
+    .track-timeline-row > a {
+        grid-row: 1;
     }
 }
 

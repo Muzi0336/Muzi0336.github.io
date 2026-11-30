@@ -43,10 +43,10 @@
                     <span>官网采集 · 审核发布</span>
                 </p>
                 <h1 id="contestsTitle">竞赛志</h1>
-                <p>近期节点按官网采集索引更新；赛事目录按赛事折叠，展开后查看赛道时间、公告、来源与练习入口。</p>
+                <p>只显示当下需要关注的开始与截止提醒；完整赛程按赛事和赛道折叠查看。</p>
             </div>
             <div class="portal-heading-links" aria-label="竞赛志快捷入口">
-                <a href="#notices">近期更新</a>
+                <a href="#notices">近期赛事</a>
                 <a href="#notice-archive">公告时间线</a>
                 <a href="#practice">折叠目录</a>
             </div>
@@ -55,13 +55,13 @@
         <section class="portal-section workbench" id="notices" aria-labelledby="noticesTitle">
             <div class="workbench-head">
                 <div>
-                    <h2 id="noticesTitle">近期更新</h2>
-                    <p>优先显示临近报名、提交和比赛节点；公告状态、证据来源与更新时间随索引一并展示。</p>
+                    <h2 id="noticesTitle">近期赛事</h2>
+                    <p>显示正在报名、即将开始和将要截止的节点；已结束的赛事不再提示。</p>
                 </div>
                 <div class="workbench-head-actions">
                     <span class="workbench-stamp">节点按北京时间计算</span>
                     <span class="source-label" data-notices-status>通知索引载入中</span>
-                    <a class="text-link" data-all-notices-link href="#all-notices">查看全部近期通知</a>
+                    <a class="text-link" data-all-notices-link href="#all-notices">查看全部近期赛事</a>
                 </div>
             </div>
             <div class="index-brief" aria-label="通知索引与更新流程">
@@ -73,7 +73,7 @@
                 <div class="index-brief-item">
                     <span>采集覆盖</span>
                     <strong data-index-coverage>0 项赛事</strong>
-                    <small>GitHub Actions 每小时检查官方来源</small>
+                    <small>GitHub Actions 每天检查官方来源</small>
                 </div>
                 <div class="index-brief-item">
                     <span>最近公告</span>
@@ -81,25 +81,16 @@
                     <small data-index-review-count>审核状态载入中</small>
                 </div>
             </div>
-            <div class="workbench-grid">
+            <div class="workbench-grid is-reminders">
                 <div class="notice-stack" data-recent-events data-limit="4" aria-label="近期通知" data-empty="暂时没有可显示的近期赛程。历史赛事、真题入口与本地复习仍可继续使用。">
                     <div class="portal-empty">
                         <b>近期通知载入中</b>
                         <span>启用脚本后会按当前时间轮换通知；也可以直接查看<a href="#practice">赛事目录</a>并核对来源。</span>
                     </div>
                 </div>
-                <aside class="next-action" data-next-actions aria-labelledby="contestNextTitle">
-                    <strong data-next-relative>待读取</strong>
-                    <h2 id="contestNextTitle">赛事目录</h2>
-                    <div class="next-action-links">
-                        <a href="#practice">查看赛事目录</a>
-                        <a href="tools/mistakes/index.html">复习本地错题</a>
-                        <a href="knowledge.html#algorithm">补算法基础</a>
-                    </div>
-                </aside>
             </div>
             <details class="all-notices" id="all-notices">
-                <summary>全部近期通知</summary>
+                <summary>展开全部关注项</summary>
                 <div class="notice-stack" data-all-recent-events aria-label="全部近期通知" data-empty="暂时没有可显示的通知。历史赛事、真题入口与本地复习仍可继续使用。">
                     <div class="portal-empty">
                         <b>全部通知载入中</b>
@@ -109,30 +100,13 @@
             </details>
         </section>
 
-        <section class="portal-section notice-archive-section" id="notice-archive" aria-labelledby="noticeArchiveTitle">
-            <div class="section-heading">
-                <div>
-                    <h2 id="noticeArchiveTitle">通知档案</h2>
-                    <p>按赛事与赛道的组合、阶段、状态和年份筛选；每条记录保留阶段锚点、来源和采集时间。</p>
-                </div>
-                <span class="section-state" data-notice-history-summary>等待通知索引</span>
-            </div>
-            <div class="notice-history-filters" data-notice-history-filters>
-                <span>通知索引载入后显示筛选条件。</span>
-            </div>
-            <div class="notice-history" data-notice-history aria-live="polite">
-                <div class="portal-empty">
-                    <b>通知档案载入中</b>
-                    <span>读取索引后会显示历史节点、来源与详情入口。</span>
-                </div>
-            </div>
-        </section>
+        <span class="legacy-anchor" id="notice-archive" aria-hidden="true"></span>
 
         <section class="portal-section" id="practice" data-reveal aria-labelledby="historyTitle">
             <div class="section-heading">
                 <div>
-                    <h2 id="historyTitle">赛事与内容目录</h2>
-                    <p>赛事按组折叠；展开后查看当前节点、赛道公告与练习入口，未核实赛道单独收在待补充目录里。</p>
+                    <h2 id="historyTitle">赛事与进度</h2>
+                    <p>按赛事、赛道折叠完整阶段；只有展开后才显示公告时间线与来源。</p>
                 </div>
                 <a class="text-link" href="knowledge.html#algorithm">补算法基础</a>
             </div>

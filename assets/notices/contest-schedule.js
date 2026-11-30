@@ -49,6 +49,11 @@
   var NOTICE_URGENT_WINDOW_MS = 24 * HOUR_MS;
   var NOTICE_REGULAR_WINDOW_MS = 30 * DAY_MS;
   var NOTICE_FALLBACK_WINDOW_MS = 180 * DAY_MS;
+  var NOTICE_REMINDER_OPENING_MS = 3 * DAY_MS;
+  var NOTICE_REMINDER_DEADLINE_MS = 7 * DAY_MS;
+  var NOTICE_REMINDER_URGENT_MS = 24 * HOUR_MS;
+  var NOTICE_REMINDER_UPCOMING_MS = 7 * DAY_MS;
+  var NOTICE_REMINDER_ACTIVE_HORIZON_MS = 30 * DAY_MS;
   var NOTICE_ROTATION_BUCKET_MS = 6 * HOUR_MS;
   var DEFAULT_NOTICE_LIMIT = 6;
   var NOTICE_PHASES = [
@@ -1336,6 +1341,214 @@
     };
   }
 
+  function reminderPhaseName(phase) {
+    var labels = {
+      registration: '报名',
+      submission: '提交',
+      competition: '比赛',
+      national: '全国总决赛',
+      announcement: '结果公示'
+    };
+    return labels[phase] || '赛事节点';
+  }
+
+  function reminderTrackName(entry) {
+    var track = entry && entry.track || {};
+    return String(track.name || entry && entry.trackName || '赛事').trim();
+  }
+
+  function reminderLink(event, schedule) {
+    var link = noticeLinkInfo(event, schedule);
+    return {
+      noticeHref: link.noticeHref,
+      noticeId: link.noticeId,
+      stageId: link.stageId
+    };
+  }
+
+  function reminderForEvent(entry, identity, event, phase, sourceKey, now) {
+    if (!entry || !event || event.status === 'withdrawn' ||
+        event.countdownEligible === false) return null;
+    var info = eventDateInfo(event);
+    var start = info.start;
+    var end = info.end;
+    var kind = '';
+    var severity = 'info';
+    var at = null;
+    var startsAt = null;
+    var expiresAt = null;
+    var displayAt = '';
+    var specificity = info.startRaw &&
+      /(?:T|\d{1,2}:\d{2})/.test(String(info.startRaw)) ? 3 :
+      (info.startRaw || info.endRaw ? 2 : 1);
+    var deadlinePhase = phase === 'registration' || phase === 'submission';
+
+    if (deadlinePhase && end && now >= end) return null;
+    if (deadlinePhase && end) {
+      if (now >= new Date(end.getTime() - NOTICE_REMINDER_URGENT_MS) && now < end) {
+        kind = 'deadline-urgent';
+        severity = 'urgent';
+        at = end;
+        displayAt = info.endRaw || info.startRaw;
+        startsAt = new Date(end.getTime() - NOTICE_REMINDER_URGENT_MS);
+        expiresAt = end;
+      } else if (now >= new Date(end.getTime() - NOTICE_REMINDER_DEADLINE_MS) && now < end) {
+        kind = 'deadline-soon';
+        severity = 'attention';
+        at = end;
+        displayAt = info.endRaw || info.startRaw;
+        startsAt = new Date(end.getTime() - NOTICE_REMINDER_DEADLINE_MS);
+        expiresAt = end;
+      } else if (now >= new Date((start || end).getTime() + NOTICE_REMINDER_OPENING_MS) &&
+          now < new Date(end.getTime() - NOTICE_REMINDER_DEADLINE_MS) &&
+          end.getTime() - now.getTime() <= NOTICE_REMINDER_ACTIVE_HORIZON_MS) {
+        kind = 'ongoing';
+        at = end;
+        displayAt = info.endRaw || info.startRaw;
+        startsAt = start ? new Date(start.getTime() + NOTICE_REMINDER_OPENING_MS) : now;
+        expiresAt = new Date(end.getTime() - NOTICE_REMINDER_DEADLINE_MS);
+      }
+    }
+
+    if (!kind && deadlinePhase && start && now >= start &&
+        now < new Date(start.getTime() + NOTICE_REMINDER_OPENING_MS) &&
+        (!end || now < end)) {
+      kind = 'opening';
+      at = start;
+      displayAt = info.startRaw || info.endRaw;
+      startsAt = start;
+      expiresAt = new Date(start.getTime() + NOTICE_REMINDER_OPENING_MS);
+      if (end && expiresAt > end) expiresAt = end;
+    }
+
+    if (!kind && !deadlinePhase && phase !== 'announcement') {
+      var anchor = start || end;
+      if (anchor && now >= new Date(anchor.getTime() - NOTICE_REMINDER_UPCOMING_MS) &&
+          now < anchor) {
+        kind = 'competition-upcoming';
+        severity = 'attention';
+        at = anchor;
+        displayAt = info.startRaw || info.endRaw;
+        startsAt = new Date(anchor.getTime() - NOTICE_REMINDER_UPCOMING_MS);
+        expiresAt = anchor;
+      }
+    }
+
+    if (!kind || !at || !expiresAt || now >= expiresAt) return null;
+    var action = reminderPhaseName(phase);
+    var title = action;
+    if (kind === 'opening') title += '已开始';
+    else if (kind === 'ongoing') title += '中';
+    else if (kind === 'deadline-soon') title += '即将截止';
+    else if (kind === 'deadline-urgent') title += '24 小时内截止';
+    else title += '即将开始';
+    var link = reminderLink(event, entry.schedule || {});
+    return {
+      id: identity.entryKey + '|' + phase + '|' + sourceKey + '|' + kind,
+      kind: kind,
+      severity: severity,
+      title: reminderTrackName(entry) + title,
+      phase: phase,
+      phaseLabel: action,
+      contestName: String(entry.contest && entry.contest.name || entry.parentName || '').trim(),
+      trackName: reminderTrackName(entry),
+      at: at.toISOString(),
+      atMs: at.getTime(),
+      displayAt: displayAt,
+      startsAt: startsAt.toISOString(),
+      expiresAt: expiresAt.toISOString(),
+      noticeHref: link.noticeHref,
+      noticeId: link.noticeId,
+      stageId: link.stageId,
+      specificity: specificity,
+      phasePriority: phase === 'national' ? 2 : (phase === 'competition' ? 1 : 0),
+      entry: entry
+    };
+  }
+
+  function reminderCandidatesForEntry(entry, index, now) {
+    var schedule = entry && entry.schedule && typeof entry.schedule === 'object'
+      ? entry.schedule
+      : {};
+    if (!entry || entry.placeholder === true || effectiveOverride(entry, schedule)) return [];
+    var identity = noticeIdentity(entry, index);
+    var phaseSeen = {};
+    var reminders = [];
+    var events = Array.isArray(schedule.events) ? schedule.events : [];
+    events.forEach(function (event, eventIndex) {
+      if (!event || typeof event !== 'object') return;
+      var phase = noticePhaseForEvent(event);
+      phaseSeen[phase] = true;
+      var reminder = reminderForEvent(
+        entry,
+        identity,
+        event,
+        phase,
+        'event:' + eventIndex,
+        now
+      );
+      if (reminder) reminders.push(reminder);
+    });
+    noticeFieldEvents(schedule).forEach(function (item) {
+      var phase = noticePhaseForEvent(item.event);
+      if (phaseSeen[phase]) return;
+      var reminder = reminderForEvent(
+        entry,
+        identity,
+        item.event,
+        phase,
+        item.key,
+        now
+      );
+      if (reminder) reminders.push(reminder);
+    });
+    return reminders;
+  }
+
+  function sortReminders(left, right) {
+    var rank = { urgent: 0, attention: 1, info: 2 };
+    var leftRank = rank[left.severity] == null ? 3 : rank[left.severity];
+    var rightRank = rank[right.severity] == null ? 3 : rank[right.severity];
+    if (leftRank !== rightRank) return leftRank - rightRank;
+    if (left.atMs !== right.atMs) return left.atMs - right.atMs;
+    return String(left.id).localeCompare(String(right.id), 'zh-CN');
+  }
+
+  function noticeReminderFeed(contests, nowValue, limit) {
+    var now = coerceNow(nowValue);
+    var reminders = [];
+    flatten(contests).forEach(function (entry, index) {
+      reminders = reminders.concat(reminderCandidatesForEntry(entry, index, now));
+    });
+    var deduped = {};
+    reminders.forEach(function (reminder) {
+      var entry = reminder.entry || {};
+      var contestId = String(entry.contest && entry.contest.id || '');
+      var trackId = String(entry.track && entry.track.id || '');
+      var deadlineKind = reminder.kind === 'deadline-soon' ||
+        reminder.kind === 'deadline-urgent' ||
+        reminder.kind === 'ongoing' ||
+        reminder.kind === 'opening';
+      var key = [contestId, trackId, deadlineKind ? reminder.phase : 'event', reminder.kind,
+        formatDate(reminder.at).slice(0, 10)].join('|');
+      var current = deduped[key];
+      if (!current || reminder.specificity > current.specificity ||
+          (reminder.specificity === current.specificity &&
+            reminder.phasePriority > current.phasePriority)) {
+        deduped[key] = reminder;
+      }
+    });
+    reminders = Object.keys(deduped).map(function (key) {
+      return deduped[key];
+    });
+    reminders.sort(sortReminders);
+    var normalizedLimit = normalizeNoticeLimit(limit);
+    return {
+      visible: reminders.slice(0, normalizedLimit),
+      all: reminders
+    };
+  }
+
   function flatten(contests) {
     var list = Array.isArray(contests) ? contests : [];
     var entries = [];
@@ -1438,7 +1651,8 @@
     formatDate: formatDate,
     flatten: flatten,
     notificationEntries: notificationEntries,
-    recentNoticeEntries: recentNoticeEntries
+    recentNoticeEntries: recentNoticeEntries,
+    noticeReminderFeed: noticeReminderFeed
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

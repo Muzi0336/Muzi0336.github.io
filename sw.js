@@ -1,5 +1,5 @@
 /* 站点静态资源缓存：页面与通知索引网络优先，普通静态资源缓存后后台更新。 */
-const CACHE = 'zyyc-static-v19';
+const CACHE = 'zyyc-static-v22';
 const NETWORK_TIMEOUT = 2500;
 const PRECACHE = [
   './',
@@ -15,6 +15,7 @@ const PRECACHE = [
   'assets/css/site.css',
   'assets/css/portal.css',
   'assets/css/warm-theme.css',
+  'assets/images/print/home-folio.webp',
   'assets/css/detail.css',
   'assets/css/fonts.css?v=3',
   'assets/js/site.js',

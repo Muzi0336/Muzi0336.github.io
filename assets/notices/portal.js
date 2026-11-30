@@ -703,6 +703,57 @@
         }
     }
 
+    function legacyReminder(item) {
+        var normalized = normalizeNoticeItem(item);
+        var entry = normalized.entry || {};
+        var state = normalized.state || {};
+        var phase = normalized.phase || state.phase || 'announcement';
+        var kind = phase === 'registration' || phase === 'submission'
+            ? (/中|开始/.test(state.label || '') ? 'ongoing' : 'deadline-soon')
+            : 'competition-upcoming';
+        var track = entry.track || {};
+        var contest = entry.contest || {};
+        var title = displayName(entry) || state.label || '赛事提醒';
+        return {
+            id: normalized.key || String(title + ':' + phase),
+            kind: kind,
+            severity: state.urgent ? 'urgent' : 'info',
+            title: title,
+            phase: phase,
+            phaseLabel: noticePhaseLabel(phase),
+            contestName: contest.name || '',
+            trackName: track.name || '',
+            at: state.nextAt || state.nextValue || '',
+            displayAt: state.nextValue || state.nextAt || '',
+            noticeHref: normalized.noticeHref,
+            noticeId: normalized.noticeId,
+            stageId: normalized.stageId
+        };
+    }
+
+    function noticeReminderEntries(contests, now, limit) {
+        var schedule = getScheduleApi();
+        if (schedule && typeof schedule.noticeReminderFeed === 'function') {
+            try {
+                var result = schedule.noticeReminderFeed(contests, now, limit);
+                if (result && Array.isArray(result.visible)) {
+                    return {
+                        visible: result.visible.slice(0, limit),
+                        all: Array.isArray(result.all) ? result.all.slice() : result.visible.slice()
+                    };
+                }
+            } catch (error) {
+                /* Fall back to the legacy feed while older assets are cached. */
+            }
+        }
+        var legacy = recentNoticeEntries(contests, now, limit);
+        if (!legacy) return null;
+        return {
+            visible: legacy.visible.map(legacyReminder),
+            all: legacy.all.map(legacyReminder)
+        };
+    }
+
     function noticePhaseLabel(phase) {
         var labels = {
             registration: '报名节点',
@@ -943,6 +994,64 @@
             escapeHtml(verifiedText(entry)) + '具体安排以来源通知为准。</p></details></div></article>';
     }
 
+    function reminderStatusLabel(kind) {
+        return {
+            opening: '已开始',
+            ongoing: '进行中',
+            'deadline-soon': '即将截止',
+            'deadline-urgent': '24 小时内截止',
+            'competition-upcoming': '即将开始'
+        }[String(kind || '')] || '提醒';
+    }
+
+    function reminderStatusTone(severity) {
+        if (severity === 'urgent') return 'urgent';
+        if (severity === 'attention') return 'upcoming';
+        return 'open';
+    }
+
+    function reminderItemMarkup(reminder, scope) {
+        var contestName = String(reminder && reminder.contestName || '').trim();
+        var title = String(reminder && reminder.title || '赛事提醒').trim();
+        var fullTitle = contestName && contestName !== title
+            ? contestName + ' · ' + title
+            : title;
+        var href = resolveSiteHref(reminder && reminder.noticeHref);
+        if (!href && noticesData() && typeof noticesData().detailHref === 'function') {
+            href = noticesData().detailHref(
+                reminder && reminder.noticeId,
+                reminder && reminder.stageId
+            );
+        }
+        var date = rawDateText(reminder && (reminder.displayAt || reminder.at));
+        var status = reminderStatusLabel(reminder && reminder.kind);
+        var tone = reminderStatusTone(reminder && reminder.severity);
+        var trackName = String(reminder && reminder.trackName || '').trim();
+        return '<article class="reminder-item" data-tone="' + escapeHtml(tone) +
+            '" data-notice-key="' + escapeHtml(String(scope || 'reminder') + ':' +
+                (reminder && reminder.id || fullTitle)) + '">' +
+            '<div class="reminder-date">' +
+            (date && date.text
+                ? '<time datetime="' + escapeHtml(date.datetime || '') + '">' +
+                    escapeHtml(date.text) + '</time>' +
+                  '<small>' + escapeHtml(reminder && reminder.phaseLabel || '') + '</small>'
+                : '<span>待定</span><small>' + escapeHtml(reminder && reminder.phaseLabel || '') + '</small>') +
+            '</div><div class="reminder-copy">' +
+            (href
+                ? '<a class="reminder-title" data-focus-key="reminder:' +
+                    escapeHtml(String(reminder && reminder.id || fullTitle)) +
+                    '" href="' + escapeHtml(href) + '">' +
+                    escapeHtml(fullTitle) + '</a>'
+                : '<span class="reminder-title" data-focus-key="reminder:' +
+                    escapeHtml(String(reminder && reminder.id || fullTitle)) +
+                    '">' + escapeHtml(fullTitle) + '</span>') +
+            (trackName && trackName !== fullTitle
+                ? '<small>' + escapeHtml(trackName) + '</small>'
+                : '') +
+            '</div><span class="portal-state ' + escapeHtml(tone) + '">' +
+            escapeHtml(status) + '</span></article>';
+    }
+
     function noticeEmptyMarkup(target, unavailable) {
         var emptyText = target.getAttribute('data-empty') ||
             '暂时没有可显示的近期赛程。赛事目录、真题和本地复习仍可继续使用。';
@@ -1048,7 +1157,7 @@
 
         targets.forEach(function (target) {
             var limit = Math.max(1, Number(target.getAttribute('data-limit')) || 3);
-            var result = recentNoticeEntries(contests, now, limit);
+            var result = noticeReminderEntries(contests, now, limit);
             var list = result ? result.visible.slice(0, limit) : [];
             if (!list.length) {
                 setNoticeHtmlIfChanged(
@@ -1063,16 +1172,16 @@
             }
 
             var markup = list.map(function (item) {
-                return noticeItemMarkup(item, 'preview');
+                return reminderItemMarkup(item, 'reminder');
             }).join('');
             setNoticeHtmlIfChanged(target, markup);
         });
 
         if (!allTargets.length) return;
-        var allResult = recentNoticeEntries(contests, now, Number.MAX_SAFE_INTEGER);
+        var allResult = noticeReminderEntries(contests, now, Number.MAX_SAFE_INTEGER);
         var all = allResult ? allResult.all : [];
         var allMarkup = all.length
-            ? all.map(function (item) { return noticeItemMarkup(item, 'all'); }).join('')
+            ? all.map(function (item) { return reminderItemMarkup(item, 'all-reminders'); }).join('')
             : (!allResult
                 ? noticeEmptyMarkup(allTargets[0], true)
                 : (!indexState.loaded && !indexState.error
@@ -1668,6 +1777,60 @@
         }).join('') + '</div>';
     }
 
+    function timelineIndex() {
+        var data = noticesData();
+        var result = {};
+        if (!data || typeof data.timelineGroups !== 'function') return result;
+        try {
+            data.timelineGroups().forEach(function (contest) {
+                (contest.tracks || []).forEach(function (track) {
+                    result[contest.contestId + ':' + track.trackId] = track.entries || [];
+                });
+            });
+        } catch (error) {
+            return {};
+        }
+        return result;
+    }
+
+    function timelineEntryDate(entry) {
+        var value = entry && (entry.start || entry.at || entry.end);
+        return value ? formatDate(value) : '待定';
+    }
+
+    function timelineEntryHref(entry) {
+        return resolveSiteHref(entry && entry.noticeHref) ||
+            (noticesData() && noticesData().detailHref(
+                entry && entry.noticeId,
+                entry && entry.stageId
+            ));
+    }
+
+    function timelineEntryMarkup(entry) {
+        var href = timelineEntryHref(entry);
+        var status = entry.statusLabel || statusLabel(entry.status) || '状态待确认';
+        var tone = entry.status === 'active'
+            ? 'open'
+            : (entry.status === 'withdrawn' ? 'ended' : 'upcoming');
+        return '<li class="track-timeline-row">' +
+            '<time>' + escapeHtml(timelineEntryDate(entry)) + '</time>' +
+            '<span class="track-timeline-phase">' +
+            escapeHtml(entry.phaseLabel || noticePhaseLabel(entry.phase)) + '</span>' +
+            '<span class="track-timeline-label">' + escapeHtml(entry.label || entry.title || '赛事节点') + '</span>' +
+            '<span class="portal-state ' + escapeHtml(tone) + '">' + escapeHtml(status) + '</span>' +
+            (href ? '<a href="' + escapeHtml(href) + '">公告</a>' : '') +
+            '</li>';
+    }
+
+    function trackTimelineMarkup(entries) {
+        if (!Array.isArray(entries) || !entries.length) return '';
+        return '<details class="track-timeline">' +
+            '<summary>查看进度时间线 <span>' + escapeHtml(String(entries.length)) + ' 个节点</span></summary>' +
+            '<ol class="track-timeline-list">' +
+            entries.map(timelineEntryMarkup).join('') +
+            '</ol></details>';
+    }
+
     function renderContestDirectorySummary(allGroups, visibleGroups) {
         var summary = document.querySelector('[data-contest-directory-summary]');
         if (!summary) return;
@@ -1700,6 +1863,7 @@
             return;
         }
         var entries = flattenContests(contests, now);
+        var timelines = timelineIndex();
         var allGroups = groupEntries(entries).filter(function (group) {
             return group.contest && !group.contest.placeholder;
         });
@@ -1769,7 +1933,11 @@
                         ? '<a href="' + escapeHtml(href) + '">' + escapeHtml(module.label || '赛道资料') + '</a>'
                         : '<span>' + escapeHtml(module && (module.label || module.note) || '资料待补充') + '</span>';
                 }).join('');
-                return '<div class="track-row' + (compact ? ' is-compact' : '') + '"' + anchorAttributes + '><div class="track-main">' +
+                var timeline = trackTimelineMarkup(
+                    timelines[String(contest.id) + ':' + String(track.id)]
+                );
+                return '<div class="track-entry"><div class="track-row' +
+                    (compact ? ' is-compact' : '') + '"' + anchorAttributes + '><div class="track-main">' +
                     (trackHref ? '<a href="' + escapeHtml(trackHref) + '"><b>' +
                         escapeHtml(trackDisplayName(track, trackIndex)) + '</b></a>' : '<b>' +
                         escapeHtml(trackDisplayName(track, trackIndex)) + '</b>') +
@@ -1778,7 +1946,8 @@
                     (summary ? ' · ' + escapeHtml(summary) : '') + '</small>' +
                     '</div><span class="portal-state ' + escapeHtml(state.tone || 'done') + '">' +
                     escapeHtml(displayStateLabel) + '</span>' +
-                    (links ? '<div class="track-links">' + links + '</div>' : '') + '</div>';
+                    (links ? '<div class="track-links">' + links + '</div>' : '') +
+                    '</div>' + timeline + '</div>';
             }
             var regularRows = regularEntries.map(function (entry) {
                 return trackRow(entry, false);
@@ -2015,7 +2184,6 @@
         renderIndexBrief();
         renderSeason();
         renderRecentEvents(current);
-        renderNoticeHistory();
         renderNextActions(current);
         renderContestModules(current);
         renderContestBadges(current);
@@ -2033,7 +2201,6 @@
         setupAllNoticeLinks();
         setupNoticeBlurRefresh();
         setupContestDirectory();
-        setupNoticeHistory();
         render(new Date());
         relativeTimer = window.setInterval(function () {
             updateNextActionTime(new Date());
@@ -2045,9 +2212,7 @@
         document.addEventListener('notices-index-failed', function () { refresh(new Date()); });
         window.addEventListener('pageshow', function () { refresh(new Date()); });
         window.addEventListener('focus', function () { refresh(new Date()); });
-        window.addEventListener('hashchange', function () {
-            if (window.location && window.location.hash === '#notice-archive') renderNoticeHistory();
-        });
+        window.addEventListener('hashchange', function () {});
     }
 
     window.NoticesPortal = {
@@ -2067,7 +2232,7 @@
         setupAllNoticeLinks: setupAllNoticeLinks,
         setupNoticeBlurRefresh: setupNoticeBlurRefresh,
         recentNoticeEntries: recentNoticeEntries,
-        renderNoticeHistory: renderNoticeHistory,
+        noticeReminderEntries: noticeReminderEntries,
         renderRecentEvents: renderRecentEvents
     };
 })();

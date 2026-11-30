@@ -773,6 +773,104 @@ test('all remains stable while visible obeys limit boundaries', () => {
   );
 });
 
+test('reminder feed keeps registration opening and deadline warnings short-lived and deduplicated', () => {
+  const contest = parent('reminder-contest', [{
+    id: 'reminder-track',
+    name: '报名赛道',
+    schedule: {
+      events: [{
+        type: 'registration',
+        phase: 'registration',
+        label: '报名',
+        start: '2026-12-01T09:00:00+08:00',
+        end: '2026-12-20T23:59:00+08:00',
+        status: 'active',
+        countdownEligible: true,
+        noticeHref: 'assets/notices/detail.html?id=reminder#registration'
+      }]
+    }
+  }]);
+  assert.deepEqual(
+    schedule.noticeReminderFeed([contest], new Date('2026-12-01T10:00:00+08:00')).visible
+      .map((item) => item.kind),
+    ['opening']
+  );
+  assert.deepEqual(
+    schedule.noticeReminderFeed([contest], new Date('2026-12-10T10:00:00+08:00')).visible
+      .map((item) => item.kind),
+    ['ongoing']
+  );
+  assert.deepEqual(
+    schedule.noticeReminderFeed([contest], new Date('2026-12-14T10:00:00+08:00')).visible
+      .map((item) => item.kind),
+    ['deadline-soon']
+  );
+  assert.deepEqual(
+    schedule.noticeReminderFeed([contest], new Date('2026-12-20T12:00:00+08:00')).visible
+      .map((item) => item.kind),
+    ['deadline-urgent']
+  );
+  assert.equal(
+    schedule.noticeReminderFeed([contest], new Date('2026-12-21T00:00:00+08:00')).visible.length,
+    0
+  );
+});
+
+test('reminder feed prefers the precise same-day event and ignores far-future text', () => {
+  const contest = parent('precise-reminder', [{
+    id: 'precise-track',
+    name: '决赛赛道',
+    schedule: {
+      events: [{
+        type: 'exam',
+        phase: 'competition',
+        label: '决赛',
+        date: '2026-12-19',
+        status: 'active',
+        countdownEligible: true,
+        noticeHref: 'assets/notices/detail.html?id=precise#date'
+      }, {
+        type: 'exam',
+        phase: 'competition',
+        label: '决赛',
+        start: '2026-12-19T08:30:00+08:00',
+        status: 'active',
+        countdownEligible: true,
+        noticeHref: 'assets/notices/detail.html?id=precise#time'
+      }, {
+        type: 'national',
+        phase: 'national',
+        label: '总决赛',
+        text: '2027 年 5 月下旬或 6 月上旬，具体时间待通知',
+        status: 'needs-review',
+        countdownEligible: false
+      }]
+    }
+  }]);
+  const feed = schedule.noticeReminderFeed(
+    [contest],
+    new Date('2026-12-18T09:00:00+08:00')
+  );
+  assert.equal(feed.visible.length, 1);
+  assert.equal(feed.visible[0].at, '2026-12-19T00:30:00.000Z');
+  assert.match(feed.visible[0].noticeHref, /precise#time/);
+  assert.equal(
+    schedule.noticeReminderFeed(
+      [contest],
+      new Date('2026-12-19T09:00:00+08:00')
+    ).visible.length,
+    0,
+    '节点开始后不再提示已经结束的比赛'
+  );
+  assert.equal(
+    schedule.noticeReminderFeed(
+      [contest],
+      new Date('2026-11-30T12:00:00+08:00')
+    ).visible.some((item) => /2027/.test(item.title)),
+    false
+  );
+});
+
 test('notice index documents phases, exact anchors and route contracts', () => {
   const contests = loadCatalog();
   const allowedPhases = new Set([

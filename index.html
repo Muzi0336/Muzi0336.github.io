@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="assets/css/warm-theme.css">
 </head>
 
-<body class="portal-page">
+<body class="portal-page editorial-home">
     <header class="topbar">
         <a class="brand" href="index.html" title="朝云暮辞首页">
             <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
@@ -36,37 +36,28 @@
     <main class="portal-main">
         <section class="portal-heading" aria-labelledby="homeTitle">
             <div class="portal-heading-copy">
-                <p class="portal-context">
-                    <span>竞赛 · 算法 · 学习文档</span>
-                    <span aria-hidden="true">/</span>
-                    <span>按资料核验赛事节点</span>
-                </p>
                 <h1 id="homeTitle">朝云暮辞</h1>
-                <p class="portal-statement">从一场竞赛，到每一次学有所获。</p>
-                <p>汇集竞赛通知与真题、算法训练和学习文档，串联提示、AI 追问与错题复习。校内课程资料也会在这里逐步整理。</p>
+                <p class="portal-statement">竞赛、算法与学习笔记。</p>
+                <nav class="portal-heading-links" aria-label="首页快捷入口">
+                    <a class="portal-button" href="#recent">查看赛事</a>
+                    <a class="text-link" href="knowledge.html">进入研习录</a>
+                </nav>
             </div>
-            <div class="portal-heading-links" aria-label="首页快捷入口">
-                <a href="#recent">查看通知</a>
-                <a href="contests.html#practice">查看赛事目录</a>
-                <a href="contests.html#notice-archive">通知档案</a>
-            </div>
-            <span class="portal-heading-art" aria-hidden="true"></span>
         </section>
 
         <section class="portal-section workbench" id="recent" aria-labelledby="recentTitle">
             <div class="workbench-head">
                 <div>
-                    <h2 id="recentTitle">近期通知与赛事</h2>
-                    <p>报名、提交与比赛安排，按赛道分别查看。</p>
+                    <h2 id="recentTitle">近期赛事</h2>
                 </div>
                 <div class="workbench-head-actions">
                     <span class="workbench-stamp">状态按设备时间计算 · 北京时间</span>
                     <span class="source-label" data-notices-status>通知索引载入中</span>
-                    <a class="text-link" data-all-notices-link href="#all-notices">查看全部近期通知</a>
+                    <a class="text-link" data-all-notices-link href="#all-notices">查看全部近期赛事</a>
                 </div>
             </div>
 
-            <div class="workbench-grid">
+            <div class="workbench-grid is-reminders">
                 <div class="notice-stack" data-recent-events data-limit="2" aria-label="近期通知" data-empty="暂时没有可显示的近期赛程。赛事目录、真题和本地复习仍可继续使用。">
                     <div class="portal-empty">
                         <b>近期通知载入中</b>
@@ -74,21 +65,9 @@
                     </div>
                 </div>
 
-                <aside class="next-action" data-next-actions aria-labelledby="nextActionTitle">
-                    <p class="next-action-kicker">下一步</p>
-                    <strong data-next-relative>待读取</strong>
-                    <h2 id="nextActionTitle">赛事目录</h2>
-                    <time datetime="">按当前时间更新</time>
-                    <p>通知载入后可查看最紧要节点；也可以先按赛事目录核对已有资料与来源。</p>
-                    <div class="next-action-links">
-                        <a href="contests.html#practice">查看赛事目录</a>
-                        <a href="tools/mistakes/index.html">复习本地错题</a>
-                        <a href="contests.html#notice-archive">查看通知档案</a>
-                    </div>
-                </aside>
             </div>
             <details class="all-notices" id="all-notices">
-                <summary>全部近期通知</summary>
+                <summary>展开全部关注项</summary>
                 <div class="notice-stack" data-all-recent-events aria-label="全部近期通知" data-empty="暂时没有可显示的通知。赛事目录、真题和本地复习仍可继续使用。">
                     <div class="portal-empty">
                         <b>全部通知载入中</b>
@@ -234,7 +213,7 @@
                         </div>
                         <span class="home-archive-status" data-archive-status>加载中</span>
                     </div>
-                    <p class="home-archive-profile">按比赛月份归档 · <a href="contests.html#contest">查看赛事目录</a></p>
+                    <p class="home-archive-profile"><span data-contest-months>月份待更新</span> · 具体比赛看<a href="contests.html#contest">竞赛志</a></p>
                     <div class="home-archive-filters" data-archive-filters hidden></div>
                     <div class="home-archive-preview" data-archive-preview>
                         <div class="home-archive-empty">
@@ -262,7 +241,7 @@
                 <div>
                     <b>朝云暮辞</b>
                     <p class="portal-footer-motto">Daybreak Voyage · 朝云赴远，暮辞从容。</p>
-                    <p>真题、教程、错题与 AI 入口集中在这里。题目版权归原命题方，学习记录与 AI 配置只保存在当前浏览器。</p>
+                    <p>题目版权归原命题方。学习记录与 AI 配置仅保存在当前浏览器。</p>
                 </div>
             </div>
             <nav class="portal-footer-links" aria-label="页脚链接">

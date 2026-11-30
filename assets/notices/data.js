@@ -590,6 +590,66 @@
     });
   }
 
+  function timelineGroups() {
+    var entries = historyEntries();
+    var groups = [];
+    var contestIndex = {};
+    var contestOrder = {};
+    state.contests.forEach(function (contest, index) {
+      contestOrder[text(contest && contest.id)] = index;
+    });
+    entries.forEach(function (entry) {
+      var contestId = text(entry.contestId || 'unmatched');
+      var contest = entry.contest || contestById(contestId);
+      var contestName = text(entry.contestName ||
+        contest && contest.name || contestId || '未匹配赛事');
+      if (!contestIndex[contestId]) {
+        contestIndex[contestId] = {
+          contestId: contestId,
+          contestName: contestName,
+          contest: contest || null,
+          tracks: [],
+          trackIndex: {}
+        };
+        groups.push(contestIndex[contestId]);
+      }
+      var trackId = text(entry.trackId || 'unmatched');
+      var track = entry.track || trackFor(contestId, trackId);
+      var trackName = text(entry.trackName ||
+        track && track.name || trackId || '未匹配赛道');
+      var group = contestIndex[contestId];
+      if (!group.trackIndex[trackId]) {
+        group.trackIndex[trackId] = {
+          trackId: trackId,
+          trackName: trackName,
+          track: track || null,
+          entries: []
+        };
+        group.tracks.push(group.trackIndex[trackId]);
+      }
+      group.trackIndex[trackId].entries.push(entry);
+    });
+    groups.forEach(function (group) {
+      group.tracks.forEach(function (track) {
+        track.entries.sort(function (left, right) {
+          if (left.timestamp !== right.timestamp) return left.timestamp - right.timestamp;
+          return String(left.key).localeCompare(String(right.key), 'zh-CN');
+        });
+      });
+      group.tracks.sort(function (left, right) {
+        return left.trackName.localeCompare(right.trackName, 'zh-CN');
+      });
+    });
+    return groups.sort(function (left, right) {
+      var leftOrder = contestOrder[left.contestId];
+      var rightOrder = contestOrder[right.contestId];
+      leftOrder = leftOrder == null ? Number.MAX_SAFE_INTEGER : leftOrder;
+      rightOrder = rightOrder == null ? Number.MAX_SAFE_INTEGER : rightOrder;
+      if (leftOrder !== rightOrder) return leftOrder - rightOrder;
+      return left.contestName.localeCompare(right.contestName, 'zh-CN');
+    });
+  }
+
   function start() {
     if (started) return;
     started = true;
@@ -624,6 +684,7 @@
     contestById: contestById,
     trackFor: trackFor,
     historyEntries: historyEntries,
+    timelineGroups: timelineGroups,
     detailHref: detailHref,
     safeHref: safeHref,
     resolveHref: resolveHref,

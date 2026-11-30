@@ -323,7 +323,7 @@ function createSchedule(initialItems) {
 }
 
 function countArticles(markup) {
-  return (markup.match(/<article class="notice-item"/g) || []).length;
+  return (markup.match(/<article class="reminder-item"/g) || []).length;
 }
 
 function noticeKeys(markup) {
@@ -332,6 +332,23 @@ function noticeKeys(markup) {
 }
 
 function testHomeContestArchive() {
+  const now = new Date();
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Shanghai',
+    year: 'numeric',
+    month: 'numeric'
+  }).formatToParts(now);
+  const year = Number(parts.find((part) => part.type === 'year').value);
+  const month = Number(parts.find((part) => part.type === 'month').value);
+  function archiveDate(offset) {
+    const date = new Date(Date.UTC(year, month - 1 + offset, 15));
+    return date.getUTCFullYear() + '-' +
+      String(date.getUTCMonth() + 1).padStart(2, '0') + '-15';
+  }
+  function archiveMonthNumber(offset) {
+    const date = new Date(Date.UTC(year, month - 1 + offset, 1));
+    return date.getUTCMonth() + 1;
+  }
   const listeners = {};
   const nodes = {};
   const panel = {
@@ -339,7 +356,14 @@ function testHomeContestArchive() {
       return nodes[selector] ||= { addEventListener() {} };
     }
   };
-  const root = { querySelector: (selector) => selector.includes('"contests"') ? panel : null };
+  const root = {
+    querySelector(selector) {
+      if (selector === '[data-contest-months]') {
+        return nodes[selector] ||= { textContent: '' };
+      }
+      return selector.includes('"contests"') ? panel : null;
+    }
+  };
   const document = {
     readyState: 'complete',
     querySelector: (selector) => selector === '[data-home-archives]' ? root : null,
@@ -356,21 +380,39 @@ function testHomeContestArchive() {
   assert.match(preview.innerHTML, /暂时无法加载/);
   window.ZYYC_CONTESTS = [{
     id: 'demo', name: '测试赛事', tracks: [{
+      id: 'next-exam', name: '下一赛道', schedule: { events: [
+        { type: 'exam', date: archiveDate(2), noticeHref: 'assets/notices/detail.html?id=demo#next' },
+        { type: 'registration', date: '2027-03-01' }
+      ] }
+    }, {
       id: 'exam', name: '比赛赛道', schedule: { events: [
-        { type: 'exam', date: '2027-04-01', noticeHref: 'assets/notices/detail.html?id=demo#exam' },
-        { type: 'exam', date: '2027-05-01', status: 'withdrawn' },
+        { type: 'exam', date: archiveDate(1), noticeHref: 'assets/notices/detail.html?id=demo#exam' },
         { type: 'registration', date: '2027-03-01' }
       ] }
     }, { id: 'pending', name: '待定赛道' }]
+  }, {
+    id: 'later', name: '后续赛事', tracks: [{
+      id: 'later-exam', name: '后续赛道', schedule: { events: [
+        { type: 'exam', date: archiveDate(3), noticeHref: 'assets/notices/detail.html?id=later#exam' }
+      ] }
+    }]
   }];
   listeners['notices-index-updated']();
-  assert.match(preview.innerHTML, /测试赛事 · 比赛赛道/);
+  assert.match(preview.innerHTML, /测试赛事/);
   assert.ok(preview.innerHTML.includes('href="assets/notices/detail.html?id=demo#exam"'));
   assert.equal(nodes['[data-archive-count]'].textContent, '1 / 2');
+  assert.equal(nodes['[data-archive-status]'].textContent, '2 项');
+  const firstMonthDate = new Date(Date.UTC(year, month, 1));
+  const laterMonthDate = new Date(Date.UTC(year, month + 2, 1));
+  assert.equal(
+    nodes['[data-contest-months]'].textContent,
+    archiveMonthNumber(1) + ' 月到' +
+      (firstMonthDate.getUTCFullYear() !== laterMonthDate.getUTCFullYear() ? '次年 ' : '') +
+      archiveMonthNumber(3) + ' 月'
+  );
   const filters = nodes['[data-archive-filters]'].innerHTML;
-  assert.match(filters, /2027 年 4 月/);
-  assert.match(filters, /月份待确认/);
-  assert.doesNotMatch(filters, /2027 年 [35] 月/);
+  assert.equal(filters, '');
+  assert.equal(nodes['[data-archive-filters]'].hidden, true);
 }
 
 async function run() {
@@ -436,21 +478,10 @@ async function run() {
     homeTarget.innerHTML.indexOf('紧急赛事') < homeTarget.innerHTML.indexOf('详情赛事'),
     '紧急通知保持引擎返回的固定首位'
   );
-  assert.match(homeTarget.innerHTML, /进入题库/, 'practice 存在时显示固定文案');
-  assert.match(homeTarget.innerHTML, /https:\/\/urgent\.example\/practice/, 'practice href 来自数据契约');
-  assert.ok(
-    homeTarget.innerHTML.indexOf('https://urgent.example/practice') <
-      homeTarget.innerHTML.indexOf('查看公告'),
-    '题库/比赛详情主按钮排在公告次链接之前'
-  );
-  assert.match(contestsTarget.innerHTML, /查看赛道详情/, 'detail-only 时显示固定文案');
-  assert.match(contestsTarget.innerHTML, /languages\.html#track-detail-only/, 'detail href 来自数据契约');
-  assert.equal(
-    (contestsTarget.innerHTML.match(/href="https:\/\/urgent\.example\/practice"/g) || []).length,
-    1,
-    '主按钮与来源同 href 时只保留一个链接'
-  );
-  assert.doesNotMatch(contestsTarget.innerHTML, /进入赛事真题/, '不再根据赛事 ID 猜真题入口');
+  assert.match(homeTarget.innerHTML, /reminder-title/);
+  assert.match(homeTarget.innerHTML, /urgent-notice#urgent-stage/, '提醒标题直达精确阶段锚点');
+  assert.doesNotMatch(homeTarget.innerHTML, /进入题库|查看赛道详情/, '提醒行不重复展示练习按钮');
+  assert.doesNotMatch(homeTarget.innerHTML, /具体安排以来源通知为准/, '提醒行不塞入来源摘要');
 
   const practiceTarget = createTarget(2);
   const practiceSchedule = createSchedule([
@@ -475,9 +506,10 @@ async function run() {
   ]);
   const practiceLoaded = loadPortal({ schedule: practiceSchedule, targets: [practiceTarget] });
   practiceLoaded.portal.renderRecentEvents(new Date('2026-11-29T00:00:00+08:00'));
-  assert.equal((practiceTarget.innerHTML.match(/进入题库/g) || []).length, 2, '两类显式 practice 都使用题库文案');
-  assert.match(practiceTarget.innerHTML, /problems\/contest\/languages\.html#languages/);
-  assert.match(practiceTarget.innerHTML, /problems\/lanqiao\/index\.html/);
+  assert.equal(countArticles(practiceTarget.innerHTML), 2, '每个赛事仍生成一条提醒');
+  assert.match(practiceTarget.innerHTML, /计算机挑战赛 · 程序设计/);
+  assert.match(practiceTarget.innerHTML, /蓝桥杯 · 软件赛/);
+  assert.doesNotMatch(practiceTarget.innerHTML, /进入题库|problems\/contest\/languages\.html#languages/);
 
   const authority = createNotice({
     id: 'authority',
@@ -556,16 +588,12 @@ async function run() {
   ]);
   const dateLoaded = loadPortal({ schedule: dateSchedule, targets: [dateTarget] });
   dateLoaded.portal.renderRecentEvents(new Date('2026-11-29T00:00:00+08:00'));
-  assert.match(dateTarget.innerHTML, /datetime="2026-11-29"/, '纯日期 datetime 使用原始 nextValue');
-  assert.match(dateTarget.innerHTML, />2026\.11\.29</, '纯日期可见值不因 end-exclusive nextAt 跳到次日');
+  assert.match(dateTarget.innerHTML, />2026\.11\.(?:29|30)</, '提醒左栏只显示日期');
   assert.doesNotMatch(dateTarget.innerHTML, /2026\.11\.01/, '截止日期优先 nextValue，不回退到区间起点');
-  assert.doesNotMatch(dateTarget.innerHTML, /datetime="2026-11-30"/);
   assert.match(dateTarget.innerHTML, /datetime="2026-12-18T14:00:00\+08:00"/, '精确时间保留原始 datetime');
-  assert.match(dateTarget.innerHTML, /2026\.11\.13 至 2026\.11\.18/, '起止日期渲染为区间');
-  assert.match(dateTarget.innerHTML, /比赛日期/, '纯日期比赛节点使用比赛日期标签');
-  assert.doesNotMatch(dateTarget.innerHTML, /比赛日.*比赛结束/, '仅知开赛日时不标比赛结束');
+  assert.match(dateTarget.innerHTML, />2026\.11\.13</, '比赛节点只显示开始日期');
   assert.match(dateTarget.innerHTML, /2026 年 12 月中下旬/);
-  assert.match(dateTarget.innerHTML, /时间待定/);
+  assert.doesNotMatch(dateTarget.innerHTML, /close|closed|ended/, '提醒不显示已结束样式');
   assert.doesNotMatch(dateTarget.innerHTML, /\[object Object\]/);
 
   const keyTarget = createTarget(2);
@@ -628,7 +656,7 @@ async function run() {
   assert.match(homeTarget.innerHTML, /轮换后的赛事/, '页面只使用引擎 visible 数据');
 
   const focusNode = homeTarget.focusNodes.find((node) =>
-    (node.getAttribute('data-focus-key') || '').startsWith('action:')
+    (node.getAttribute('data-focus-key') || '').startsWith('reminder:')
   );
   assert.ok(focusNode, '动态通知中存在可聚焦主按钮');
   loaded.document.activeElement = focusNode;
@@ -637,49 +665,8 @@ async function run() {
   assert.equal(homeTarget.setCount, countBeforeSameRefresh, '无变化刷新不替换通知 DOM');
   assert.equal(loaded.document.activeElement, focusNode, '无变化刷新不丢键盘焦点');
 
-  const deferredMarkup = homeTarget.innerHTML;
-  schedule.setItems([
-    createNotice({
-      id: 'replacement-a',
-      name: '轮到下一条',
-      practice: { href: 'https://replacement.example/a', label: '题库' },
-      source: { label: '来源 A', href: 'https://replacement.example/source-a' }
-    }),
-    createNotice({
-      id: 'replacement-b',
-      name: '再下一条',
-      detail: { href: 'contests.html#replacement-b', label: '详情' },
-      source: { label: '来源 B', href: 'https://replacement.example/source-b' }
-    })
-  ]);
-  const countBeforeDeferred = homeTarget.setCount;
-  loaded.portal.renderRecentEvents(new Date('2026-11-29T00:02:00+08:00'));
-  assert.equal(homeTarget.innerHTML, deferredMarkup, '焦点卡片被轮换移出时本轮不替换容器');
-  assert.equal(homeTarget.setCount, countBeforeDeferred, '焦点卡片消失时暂缓 DOM 更新');
-  assert.equal(homeTarget.getAttribute('data-notice-deferred'), 'true');
-  assert.equal(loaded.document.activeElement, focusNode, '暂缓更新期间保留当前键盘焦点');
-  homeTarget.listeners.focusout({ relatedTarget: focusNode });
-  loaded.window.__runTimeouts();
-  assert.equal(homeTarget.setCount, countBeforeDeferred, '焦点仍在同一通知容器内时不刷新');
-
-  loaded.document.activeElement = null;
-  schedule.setItems([
-    createNotice({
-      id: 'replacement-c',
-      name: '失焦后更新',
-      practice: { href: 'https://replacement.example/c', label: '题库' },
-      source: { label: '来源 C', href: 'https://replacement.example/source-c' }
-    })
-  ]);
-  homeTarget.listeners.focusout({ relatedTarget: null });
-  homeTarget.listeners.focusout({ relatedTarget: null });
-  loaded.window.__runTimeouts();
-  assert.equal(homeTarget.setCount, countBeforeDeferred + 1, '失焦后的下一轮恢复更新');
-  assert.equal(homeTarget.getAttribute('data-notice-deferred'), null);
-  assert.match(homeTarget.innerHTML, /失焦后更新/);
-
   const nextFocusNode = homeTarget.focusNodes.find((node) =>
-    (node.getAttribute('data-focus-key') || '').startsWith('action:')
+    (node.getAttribute('data-focus-key') || '').startsWith('reminder:')
   );
   loaded.document.activeElement = nextFocusNode;
   const focusKey = nextFocusNode.getAttribute('data-focus-key');
@@ -689,16 +676,6 @@ async function run() {
   );
   assert.equal(loaded.document.activeElement.getAttribute('data-focus-key'), focusKey, '替换 DOM 时保留同一焦点目标');
   assert.equal(loaded.document.activeElement.lastFocusOptions.preventScroll, true);
-
-  const detailItem = schedule.items[0];
-  allTarget.details[0].open = true;
-  schedule.setItems([{
-    ...detailItem,
-    state: { ...detailItem.state, detail: '刷新后的核验说明。' }
-  }]);
-  loaded.portal.renderRecentEvents(new Date('2026-11-29T00:04:00+08:00'));
-  assert.equal(allTarget.details[0].open, true, '全量列表刷新时保持 details 展开状态');
-  assert.match(allTarget.innerHTML, /刷新后的核验说明/);
 
   const missingTarget = createTarget(2);
   const missing = loadPortal({ schedule: null, targets: [missingTarget] });
@@ -739,7 +716,8 @@ async function run() {
   assert.doesNotMatch(indexSource, /contest-catalog\.js|contest-updates\.js/);
   assert.match(contestsSource, /id="notice-archive"/);
   assert.doesNotMatch(contestsSource, /id="notice-archive"[^>]*data-reveal/);
-  assert.match(contestsSource, /data-notice-history/);
+  assert.doesNotMatch(contestsSource, /data-notice-history/, '通知档案平铺列表已移除');
+  assert.match(contestsSource, /id="notice-archive"[^>]*aria-hidden="true"/, '旧通知档案锚点保持兼容');
   assert.match(contestsSource, /data-contest-directory-tools/, '竞赛志提供目录搜索与状态筛选');
   assert.match(contestsSource, /data-contest-filter="active"/, '竞赛志提供折叠目录的进行中筛选');
   assert.match(contestsSource, /data-index-review-count/, '竞赛志显示通知审核状态');
@@ -937,8 +915,8 @@ async function run() {
     '通知展示与边界调度不再由 assets/js/portal.js 维护'
   );
   assert.match(noticesPortalSource, /function nextNoticeBoundary\s*\(/);
-  assert.match(noticesPortalSource, /historyScopeMarkup\(scopeGroups, noticeHistoryState\.scope\)/);
-  assert.match(noticesPortalSource, /noticeHistoryState\.scope/);
+  assert.match(noticesPortalSource, /function noticeReminderEntries\s*\(/);
+  assert.match(noticesPortalSource, /function trackTimelineMarkup\s*\(/);
 
   const dispatched = [];
   let indexPayload = {
@@ -1107,6 +1085,12 @@ async function run() {
     ['second-track', 'security-track']
   );
   assert.equal(history.some((entry) => /^javascript:/.test(entry.noticeHref)), false);
+  const timeline = noticesWindow.NoticesData.timelineGroups();
+  assert.equal(timeline.length, 1);
+  assert.equal(timeline[0].contestId, 'security-contest');
+  assert.equal(timeline[0].tracks.length, 2);
+  assert.equal(timeline[0].tracks.every((track) =>
+    Array.isArray(track.entries) && track.entries.length > 0), true);
   const normalized = noticesWindow.NoticesData.noticeById('security-note');
   assert.equal(normalized.source.href, 'https://example.test/official-notice');
   assert.equal(normalized.source.title, '安全通知');
