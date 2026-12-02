@@ -535,6 +535,91 @@ a.reminder-title {
     line-height: 1.45;
 }
 
+/* === 首页近期赛事：日式余白 + 几何书签打样（仅作用于 editorial-home #recent） === */
+.editorial-home #recent .notice-stack[data-recent-events] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    border-top: 3px solid var(--portal-ink);
+}
+
+.editorial-home #recent .notice-stack[data-recent-events] .reminder-item {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        "date"
+        "copy";
+    row-gap: 14px;
+    align-items: start;
+    min-height: 220px;
+    padding: 28px 28px 32px;
+    border-bottom: none;
+    position: relative;
+}
+
+.editorial-home #recent .notice-stack[data-recent-events] .reminder-item:first-child {
+    border-right: 1px solid var(--portal-line-strong);
+}
+
+.editorial-home #recent .notice-stack[data-recent-events] .reminder-item::before {
+    content: "";
+    position: absolute;
+    top: 28px;
+    right: 28px;
+    width: 34px;
+    height: 34px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Ccircle cx='17' cy='17' r='15' fill='none' stroke='%23294F88' stroke-width='1.4' stroke-dasharray='3 4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    opacity: .55;
+    pointer-events: none;
+}
+
+.editorial-home #recent .notice-stack[data-recent-events] .reminder-date {
+    grid-area: date;
+    position: relative;
+    display: inline-grid;
+    gap: 4px;
+    justify-content: start;
+    padding: 10px 16px 12px;
+    background: var(--portal-paper, #E8E5DC);
+    clip-path: polygon(0 0, 100% 0, 100% 78%, 82% 100%, 0 100%);
+    width: fit-content;
+}
+
+.editorial-home #recent .notice-stack[data-recent-events] .reminder-date time,
+.editorial-home #recent .notice-stack[data-recent-events] .reminder-date > span {
+    font-size: 30px;
+    font-weight: 750;
+    line-height: 1.1;
+}
+
+.editorial-home #recent .notice-stack[data-recent-events] .reminder-date small {
+    font-size: 11px;
+}
+
+.editorial-home #recent .notice-stack[data-recent-events] .reminder-copy {
+    grid-area: copy;
+}
+
+.editorial-home #recent .notice-stack[data-recent-events] .reminder-title {
+    font-size: 21px;
+}
+
+@media (max-width: 768px) {
+    .editorial-home #recent .notice-stack[data-recent-events] {
+        grid-template-columns: 1fr;
+    }
+
+    .editorial-home #recent .notice-stack[data-recent-events] .reminder-item {
+        min-height: auto;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--portal-line-strong);
+    }
+
+    .editorial-home #recent .notice-stack[data-recent-events] .reminder-item:first-child {
+        border-right: none;
+    }
+}
+
 .notice-item {
     display: grid;
     grid-template-columns: 142px minmax(0, 1fr);
