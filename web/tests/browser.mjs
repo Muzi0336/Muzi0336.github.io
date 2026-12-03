@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { mkdirSync, readFileSync, mkdtempSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { chromium } from "playwright-core";
+import { chromiumLaunchOptions } from "./browser-launch.mjs";
 const baseURL = process.env.PREVIEW_URL ?? "http://127.0.0.1:4423";
 const cache = resolve("../.cache");
 const screenshot = join(cache, "screenshots");
@@ -17,6 +18,7 @@ const ctx = await chromium.launchPersistentContext(
     headless: true,
     viewport: { width: 1366, height: 850 },
     downloadsPath: profiles,
+    ...chromiumLaunchOptions,
   },
 );
 try {

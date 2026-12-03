@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, readFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { chromium } from 'playwright-core';
+import { chromiumLaunchOptions } from './browser-launch.mjs';
 
 const profiles = resolve('../.cache/playwright');
 mkdirSync(profiles, { recursive: true });
@@ -10,6 +11,7 @@ const context = await chromium.launchPersistentContext(mkdtempSync(join(profiles
   executablePath: process.env.BROWSER_PATH, headless: true,
   baseURL: process.env.PREVIEW_URL ?? 'http://127.0.0.1:4423',
   downloadsPath: profiles, serviceWorkers: 'block',
+  ...chromiumLaunchOptions,
 });
 const errors = [];
 context.on('page', (page) => page.on('pageerror', (error) => errors.push(String(error))));
