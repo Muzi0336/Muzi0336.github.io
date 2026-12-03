@@ -35,6 +35,11 @@ test('unified contest report combines review, catalog, source status and retains
         status: 'candidate', selected: { url: 'https://nuedc.example.edu.cn/', title: '官网', score: 80 }
       }]
     }));
+    fs.writeFileSync(path.join(cache, 'source-schedule.json'), JSON.stringify({
+      generatedAt: '2026-12-02T15:05:00.000Z', shanghaiDate: '2026-12-03', weekdayLabel: '周四',
+      counts: { total: 7, daily: 2, warm: 1, weekly: 4, todayWarm: 1, todayWeekly: 1, todayTotal: 4 },
+      weeklyByDay: [['a'], ['b'], ['c'], ['d'], [], ['e'], []]
+    }));
 
     const report = reportApi.buildReport(cache, new Date('2026-12-03T00:00:00+08:00'));
     assert.equal(report.retentionDays, 60);
@@ -48,12 +53,17 @@ test('unified contest report combines review, catalog, source status and retains
       disabledContests: 1,
       unconfiguredContests: 5,
       discoveredSources: 2,
-      unresolvedSources: 3
+      unresolvedSources: 3,
+      scheduledSources: 4,
+      dailySources: 2,
+      warmSources: 1,
+      weeklySources: 4
     });
     assert.equal(report.review.changes[0].id, 'change-1');
     assert.equal(report.catalog.summary.enabled, 3);
     assert.equal(report.sourceStatus.sources[0].id, 'source-1');
     assert.equal(report.sourceDiscovery.discovered, 2);
+    assert.equal(report.sourceSchedule.counts.todayTotal, 4);
     assert.equal(report.review.sources, undefined);
     assert.equal(report.review.failures, undefined);
     assert.equal(report.sourceStatus.failures[0].message, 'offline');

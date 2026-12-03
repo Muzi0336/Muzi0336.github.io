@@ -11,6 +11,7 @@ const {
 const { persistCapture, noticeIdForItem } = require('./persist.cjs');
 const { loadSourceConfig } = require('./source-config.cjs');
 const crossCheck = require('./cross-check.cjs');
+const sourceSchedule = require('./source-schedule.cjs');
 
 function loadArchive() {
   const modulePath = process.env.NOTICES_ARCHIVE_MODULE || path.join(__dirname, 'archive.cjs');
@@ -222,7 +223,11 @@ async function sync(options) {
   const opts = options || {};
   const root = path.resolve(opts.root || path.resolve(__dirname, '..', '..', '..'));
   const archive = opts.archive || loadArchive();
-  const config = opts.sourceConfig || loadSourceConfig();
+  const loadedConfig = opts.sourceConfig || loadSourceConfig();
+  const schedule = opts.sourceSchedule || sourceSchedule.readSchedule(
+    opts.sourceSchedulePath || process.env.NOTICE_SOURCE_SCHEDULE
+  );
+  const config = sourceSchedule.filterSourceConfig(loadedConfig, schedule);
   const documentDigests = opts.documentDigests ||
     documentDigestIndex(archive, root);
   const collected = await collectAll({

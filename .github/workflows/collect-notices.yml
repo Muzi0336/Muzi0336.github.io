@@ -60,6 +60,10 @@ jobs:
             --write --limit 18 --offset "$OFFSET" --engine "$ENGINE" \
             --delay-ms 800 --search-attempts 1
 
+      - name: Select today's notice source batch
+        id: source-schedule
+        run: node .github/scripts/source-schedule.cjs --output .cache/notices/source-schedule.json
+
       - name: Collect and validate official notices
         id: sync
         env:
@@ -70,6 +74,7 @@ jobs:
           NOTICE_AI_API_KEY: ${{ secrets.NOTICE_AI_API_KEY }}
           NOTICE_AI_MODEL: ${{ secrets.NOTICE_AI_MODEL }}
           NOTICE_AI_ALLOWED_HOSTS: ${{ secrets.NOTICE_AI_ALLOWED_HOSTS }}
+          NOTICE_SOURCE_SCHEDULE: .cache/notices/source-schedule.json
         run: node assets/notices/_build/sync.cjs
 
       - name: Resolve review changes
@@ -120,6 +125,7 @@ jobs:
             .cache/notices/notice-sync.patch
             .cache/notices/contest-report.json
             .cache/notices/source-discovery.json
+            .cache/notices/source-schedule.json
           if-no-files-found: error
           retention-days: 60
 

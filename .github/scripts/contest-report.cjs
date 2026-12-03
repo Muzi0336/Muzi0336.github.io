@@ -47,6 +47,18 @@ function compactDiscovery(value) {
   };
 }
 
+function compactSourceSchedule(value) {
+  if (!value) return null;
+  return {
+    generatedAt: value.generatedAt || '',
+    shanghaiDate: value.shanghaiDate || '',
+    weekday: value.weekdayLabel || '',
+    counts: value.counts || {},
+    warmByDay: value.warmByDay || [],
+    weeklyByDay: value.weeklyByDay || []
+  };
+}
+
 function argument(name, fallback) {
   const index = process.argv.indexOf(name);
   return index >= 0 ? process.argv[index + 1] : fallback;
@@ -58,6 +70,7 @@ function buildReport(cache, now) {
   const catalog = readJson('catalog-gaps.json', cache, issues) || { summary: {} };
   const sourceStatus = readJson('source-status.json', cache, issues) || { sources: [] };
   const sourceDiscovery = compactDiscovery(readOptionalJson('source-discovery.json', cache));
+  const sourceSchedule = compactSourceSchedule(readOptionalJson('source-schedule.json', cache));
   // Source state is shared by the audit and PR; keep one canonical copy in the bundle.
   const { sources, failures, ...reviewDetails } = review;
   if (!Array.isArray(sourceStatus.failures)) sourceStatus.failures = failures || [];
@@ -82,12 +95,17 @@ function buildReport(cache, now) {
         catalog.summary && catalog.summary['not-configured'] || 0
       ),
       discoveredSources: Number(sourceDiscovery && sourceDiscovery.discovered || 0),
-      unresolvedSources: Number(sourceDiscovery && sourceDiscovery.unresolved || 0)
+      unresolvedSources: Number(sourceDiscovery && sourceDiscovery.unresolved || 0),
+      scheduledSources: Number(sourceSchedule && sourceSchedule.counts.todayTotal || 0),
+      dailySources: Number(sourceSchedule && sourceSchedule.counts.daily || 0),
+      warmSources: Number(sourceSchedule && sourceSchedule.counts.warm || 0),
+      weeklySources: Number(sourceSchedule && sourceSchedule.counts.weekly || 0)
     },
     review: reviewDetails,
     catalog,
     sourceStatus,
-    sourceDiscovery
+    sourceDiscovery,
+    sourceSchedule
   };
 }
 

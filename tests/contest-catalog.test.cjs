@@ -131,6 +131,8 @@ test('collect workflow always publishes one unified report with 60-day retention
   );
   assert.match(workflow, /node assets\/notices\/_build\/catalog-audit\.cjs/);
   assert.match(workflow, /node \.github\/scripts\/contest-report\.cjs/);
+  assert.match(workflow, /node \.github\/scripts\/source-schedule\.cjs/);
+  assert.match(workflow, /NOTICE_SOURCE_SCHEDULE: \.cache\/notices\/source-schedule\.json/);
   assert.match(workflow, /name: contest-sync-report/);
   assert.match(workflow, /retention-days: 60/);
   assert.doesNotMatch(workflow, /name: contest-catalog-gaps/);
