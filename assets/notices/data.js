@@ -218,16 +218,6 @@
       updatedAt: notice.updatedAt || notice.modifiedAt || '',
       recordedAt: notice.recordedAt || '',
       archivedAt: notice.archivedAt || '',
-      revision: Number(notice.revision || notice.currentRevision) || 0,
-      revisions: Array.isArray(notice.revisions) ? notice.revisions.map(function (revision) {
-        return {
-          revision: Number(revision.revision) || 0,
-          recordedAt: revision.recordedAt || '',
-          archivedAt: revision.archivedAt || '',
-          status: text(revision.status),
-          contentHash: text(revision.contentHash)
-        };
-      }) : [],
       contestId: text(notice.contestId || notice.contest && notice.contest.id),
       trackId: text(notice.trackId || notice.track && notice.track.id),
       contestName: text(notice.contestName || notice.contest && notice.contest.name),
@@ -244,7 +234,6 @@
       noticeHref: safeHref(notice.noticeHref || notice.href) ||
         detailHref(id, stages[0] && stages[0].id),
       stages: stages,
-      history: Array.isArray(notice.history) ? notice.history : [],
       raw: notice
     };
   }
@@ -530,8 +519,6 @@
           noticeContestName: notice.contestName || '',
           noticeTrackName: notice.trackName || '',
           label: stage.label,
-          revision: notice.revision,
-          revisions: notice.revisions,
           recordedAt: notice.recordedAt,
           sourceUrl: notice.url,
           evidence: stage.evidence,

@@ -1,5 +1,4 @@
 {
-  "revision": 1,
   "recordedAt": "2026-12-02T18:20:46.099Z",
   "archivedAt": "2026-12-02",
   "status": "needs-review",
@@ -44,70 +43,5 @@
     "family": "catalog-analysis-2023-main-050-official",
     "tier": "primary"
   },
-  "revisions": [
-    {
-      "revision": 1,
-      "recordedAt": "2026-12-02T18:20:46.099Z",
-      "archivedAt": "2026-12-02",
-      "status": "needs-review",
-      "contentHash": "3d0074cf2d1af0f33b3347d61a5a4e4be832f08ad824d29ffd946056d9bd1093",
-      "summary": "数字应用新场景是指在数字化时代，通过数字技术与社会、经济、生活等各领域的深度融合，创造出具有创新性、高效性和互动性的新型应用场景。它强调以数字技术为支撑，对传统场景进行重构或创造全新的应用场景，以满足人们在不同领域的需求，推动社会经济、文化和生活方式的变革。 以用户为中心，围绕用户在生活、生产、服务等方面的需求，提供个性化、智能化的解决方案。通过竞赛激发创新思维，推动数字技术在制造业、农业、能源领域、文旅产业、数字生活等新场景的应用。为数字经济发展提供示范性应用场景，助力数字技术与新场景深度融合。 静态作品要求： 提交格式为JPG、GIF或PNG。色彩模式RGB、分辨率300dpi，每张图片大小不超过10M，提交张数不超过30张。如需做成展板，标准竖版A3尺寸 （297mm x 420mm）； 动态作品要求： 视频长度不超过10分钟，视频大小不超过2G，清晰度不低于1080P，横屏竖屏均可。视频编码:H.264、H.265，视频格式:MP4，并提交作品宣传图4张。 ★★重要参赛须知： 1. 所有投稿作品 严禁在中国好创意大赛所有赛项（包括常规赛、专项赛、计时赛）中进行一稿多投 。获得奖"
-    }
-  ],
-  "stages": [],
-  "history": [
-    {
-      "revision": 1,
-      "recordedAt": "2026-12-02T18:20:46.099Z",
-      "archivedAt": "2026-12-02",
-      "status": "needs-review",
-      "changes": [
-        {
-          "field": "attachments",
-          "from": null,
-          "to": "[]"
-        },
-        {
-          "field": "publishedAt",
-          "from": null,
-          "to": "2026-06-24"
-        },
-        {
-          "field": "relations",
-          "from": null,
-          "to": "[]"
-        },
-        {
-          "field": "reviewReason",
-          "from": null,
-          "to": "metadata-only-not-student-schedule, official-document-without-confirmed-schedule, track-and-information-review-required"
-        },
-        {
-          "field": "scope",
-          "from": null,
-          "to": "{\"season\":\"\",\"region\":\"\",\"group\":\"常规赛\",\"stage\":\"\"}"
-        },
-        {
-          "field": "status",
-          "from": null,
-          "to": "needs-review"
-        },
-        {
-          "field": "summary",
-          "from": null,
-          "to": "数字应用新场景是指在数字化时代，通过数字技术与社会、经济、生活等各领域的深度融合，创造出具有创新性、高效性和互动性的新型应用场景。它强调以数字技术为支撑，对传统场景进行重构或创造全新的应用场景，以满足人们在不同领域的需求，推动社会经济、文化和生活方式的变革。 以用户为中心，围绕用户在生活、生产、服务等方面的需求，提供个性化、智能化的解决方案。通过竞赛激发创新思维，推动数字技术在制造业、农业、能源领域、文旅产业、数字生活等新场景的应用。为数字经济发展提供示范性应用场景，助力数字技术与新场景深度融合。 静态作品要求： 提交格式为JPG、GIF或PNG。色彩模式RGB、分辨率300dpi，每张图片大小不超过10M，提交张数不超过30张。如需做成展板，标准竖版A3尺寸 （297mm x 420mm）； 动态作品要求： 视频长度不超过10分钟，视频大小不超过2G，清晰度不低于1080P，横屏竖屏均可。视频编码:H.264、H.265，视频格式:MP4，并提交作品宣传图4张。 ★★重要参赛须知： 1. 所有投稿作品 严禁在中国好创意大赛所有赛项（包括常规赛、专项赛、计时赛）中进行一稿多投 。获得奖"
-        },
-        {
-          "field": "title",
-          "from": null,
-          "to": "数字应用新场景类"
-        },
-        {
-          "field": "url",
-          "from": null,
-          "to": "https://www.cdec.org.cn/articleDetail/2387"
-        }
-      ]
-    }
-  ]
+  "stages": []
 }

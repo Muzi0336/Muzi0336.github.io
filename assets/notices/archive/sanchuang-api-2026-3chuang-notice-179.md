@@ -5,7 +5,6 @@
 - 公告 ID：`sanchuang-api-2026-3chuang-notice-179`
 - 来源：[sanchuang-api-2026](https://www.3chuang.net/#/news-notice-detail/179)
 - 状态：`needs-review`
-- 当前修订：`5`
 - 发布时间：`2026-11-03`
 - 本站收录/迁入时间：`2026-12-02`
 - 原文：https://www.3chuang.net/
@@ -19,16 +18,9 @@
 - 类型：`registration`
 - 时间：📑第十七届三创赛报名通知.pdf 📑第十七届三创赛竞赛规则.pdf 📑第十七届三创赛商务大数据分析实战赛实施方案和指南.pdf 📑第十七届三创赛跨境电商实战赛实施方案和指南.pdf 📑第十七届三创赛AI电商实战赛实施方案和指南.pdf 📑第十七届三创赛3D智造电商实战赛实施方案和指南.pdf
 - 状态：`needs-review`；倒计时：`禁止`
-- 依据：官方公告原文（`official-notice`，`notice:3chuang-notice-179#body`）
+- 依据：官方公告原文（`official-notice`，`https://www.3chuang.net/#/news-notice-detail/179`）
 - 原文摘录：📑第十七届三创赛报名通知.pdf 📑第十七届三创赛竞赛规则.pdf 📑第十七届三创赛商务大数据分析实战赛实施方案和指南.pdf 📑第十七届三创赛跨境电商实战赛实施方案和指南.pdf 📑第十七届三创赛AI电商实战赛实施方案和指南.pdf 📑第十七届三创赛3D智造电商实战赛实施方案和指南.pdf
 
-## 依据与修订
-
-- 修订 `1`：状态 `needs-review`，记录时间 2026-12-02T15:36:13.924Z，内容摘要 `43b94c079a0b`
-- 修订 `2`：状态 `needs-review`，记录时间 2026-12-02T16:43:39.116Z，内容摘要 `73417c771ec5`
-- 修订 `3`：状态 `needs-review`，记录时间 2026-12-02T17:11:47.265Z，内容摘要 `e53c42c809a6`
-- 修订 `4`：状态 `needs-review`，记录时间 2026-12-02T17:40:40.451Z，内容摘要 `cd1b6c7d81a9`
-- 修订 `5`：状态 `needs-review`，记录时间 2026-12-02T18:00:55.076Z，内容摘要 `a53fda017db4`
 
 ## 结构化元数据
 

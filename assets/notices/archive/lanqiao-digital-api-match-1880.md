@@ -5,7 +5,6 @@
 - 公告 ID：`lanqiao-digital-api-match-1880`
 - 来源：[lanqiao-digital-api](https://dasai.lanqiao.cn/core/apply/web/findIsOpenMatchByMatchId?matchIds=1880%2C1881&matchId=1880)
 - 状态：`active`
-- 当前修订：`3`
 - 发布时间：`2026-10-08`
 - 本站收录/迁入时间：`2026-12-02`
 - 原文：https://dasai.lanqiao.cn/core/apply/web/findIsOpenMatchByMatchId?matchId=1880&matchIds=1880%2C1881
@@ -22,11 +21,6 @@
 - 依据：蓝桥杯官网 · 数字科技创新赛报名接口（`official-structured`，`https://dasai.lanqiao.cn/core/apply/web/findIsOpenMatchByMatchId?matchIds=1880%2C1881#match-1880`）
 - 原文摘录：第十八届数字科技应用创新选拔赛; itemApplyStartDate=2026-10-08 09:49:00; itemApplyEndDate=2027-04-26 14:00:00
 
-## 依据与修订
-
-- 修订 `1`：状态 `active`，记录时间 2026-12-02T16:43:39.116Z，内容摘要 `af5077f0e90a`
-- 修订 `2`：状态 `active`，记录时间 2026-12-02T17:11:47.265Z，内容摘要 `74a0b127c0b5`
-- 修订 `3`：状态 `active`，记录时间 2026-12-02T18:00:55.076Z，内容摘要 `1a78ac136fdd`
 
 ## 结构化元数据
 

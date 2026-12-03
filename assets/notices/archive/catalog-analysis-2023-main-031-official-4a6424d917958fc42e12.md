@@ -5,16 +5,12 @@
 - 公告 ID：`catalog-analysis-2023-main-031-official-4a6424d917958fc42e12`
 - 来源：[catalog-analysis-2023-main-031-official](https://univ.ciciec.com/h-nd-1094.html)
 - 状态：`needs-review`
-- 当前修订：`1`
 - 发布时间：未提供
 - 本站收录/迁入时间：`2026-12-02`
 - 原文：https://univ.ciciec.com/h-nd-1094.html
 
 ## 阶段
 
-## 依据与修订
-
-- 修订 `1`：状态 `needs-review`，记录时间 2026-12-02T18:00:55.076Z，内容摘要 `7798117f8d74`
 
 ## 结构化元数据
 

@@ -977,9 +977,6 @@
             if (notice.updatedAt) {
                 metaParts.push('<span>更新 ' + escapeHtml(formatDateTime(notice.updatedAt)) + '</span>');
             }
-            if (notice.revision) {
-                metaParts.push('<span>修订 ' + escapeHtml(String(notice.revision)) + '</span>');
-            }
             noticeMeta = '<div class="notice-meta"><span class="portal-state ' +
                 escapeHtml(noticeStatusTone(notice.status)) + '">' +
                 escapeHtml(noticeStatusText(notice.status)) + '</span>' +
@@ -1078,7 +1075,11 @@
     function noticeEmptyMarkup(target, unavailable) {
         var emptyText = target.getAttribute('data-empty') ||
             '暂时没有可显示的近期赛程。赛事目录、真题和本地复习仍可继续使用。';
-        return '<div class="portal-empty" role="status"><b>' +
+        return '<div class="portal-empty portal-empty--empty" role="status">' +
+            '<span class="portal-empty-icon" aria-hidden="true">' +
+            '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">' +
+            '<path d="M6 8.5h20M8.5 8.5v17h15v-17M12 5.5v6M20 5.5v6M12 15h8M12 20h5"/>' +
+            '</svg></span><b>' +
             (unavailable ? '近期通知暂不可用' : '暂无近期通知') + '</b><span>' +
             escapeHtml(unavailable
                 ? '通知数据暂时无法更新，仍可前往赛事目录核对来源与安排。'
@@ -1089,6 +1090,13 @@
     }
 
     function noticeLoadingMarkup() {
+        if (document.body && document.body.classList.contains('editorial-home')) {
+            return '<div class="portal-empty portal-loading" role="status">' +
+                '<span class="portal-loading-label">READING NOTICE INDEX</span>' +
+                '<span class="portal-skeleton" aria-hidden="true"><i></i><i></i><i></i></span>' +
+                '<b>近期通知载入中</b>' +
+                '<span>正在读取通知索引；刷新失败时会保留上一份成功数据。</span></div>';
+        }
         return '<div class="portal-empty" role="status"><b>近期通知载入中</b>' +
             '<span>正在读取通知索引；刷新失败时会保留上一份成功数据。</span></div>';
     }

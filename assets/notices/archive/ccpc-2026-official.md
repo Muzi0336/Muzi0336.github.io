@@ -5,7 +5,6 @@
 - 公告 ID：`ccpc-2026-official`
 - 来源：[CCPC 官网](https://ccpc.io/)
 - 状态：`active`
-- 当前修订：`1`
 - 发布时间：未提供
 - 本站收录/迁入时间：`2026-11-29`
 - 原文：https://ccpc.io/a/376.html
@@ -84,9 +83,6 @@
 - 状态：`needs-review`；倒计时：`禁止`
 - 依据：2026 CCPC 基本规则与网络赛参赛手册（`official-notice`，`https://ccpc.io/a/376.html`）
 
-## 依据与修订
-
-- 修订 `1`：状态 `active`，记录时间 未提供，内容摘要 `121b08088594`
 
 ## 结构化元数据
 

@@ -5,7 +5,6 @@
 - 公告 ID：`c4-mobile-2026-official`
 - 来源：[移动应用创新赛官网](https://www.appcontest.net/)
 - 状态：`active`
-- 当前修订：`1`
 - 发布时间：未提供
 - 本站收录/迁入时间：`2026-11-29`
 - 原文：https://www.appcontest.net/home/newsDetails?newsId=123346
@@ -39,9 +38,6 @@
 - 状态：`needs-review`；倒计时：`禁止`
 - 依据：2026 年移动应用创新赛章程（`official-notice`，`https://www.appcontest.net/home/newsDetails?newsId=123346`）
 
-## 依据与修订
-
-- 修订 `1`：状态 `active`，记录时间 未提供，内容摘要 `91b7034f4c1f`
 
 ## 结构化元数据
 

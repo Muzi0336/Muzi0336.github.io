@@ -1,5 +1,4 @@
 {
-  "revision": 2,
   "recordedAt": "2026-12-02T18:38:32.734Z",
   "archivedAt": "2026-12-02",
   "status": "needs-review",
@@ -84,96 +83,5 @@
     "family": "catalog-analysis-2023-observation-019-official",
     "tier": "primary"
   },
-  "revisions": [
-    {
-      "revision": 1,
-      "recordedAt": "2026-12-02T18:20:46.099Z",
-      "archivedAt": "2026-12-02",
-      "status": "needs-review",
-      "contentHash": "90420b263defca487f09816000783c525f52e6c061fbcae943eb00dffc3f53ac",
-      "summary": "盖章版-关于公布第十五届全国大学生数学竞赛初赛获奖名单的通知.pdf 各赛区初赛获奖名单.zip"
-    },
-    {
-      "revision": 2,
-      "recordedAt": "2026-12-02T18:38:32.734Z",
-      "archivedAt": "2026-12-02",
-      "status": "needs-review",
-      "contentHash": "af7c1de94ed1a0c1f379c656339606296740a0a45c5d092cabadf180536abd12",
-      "summary": "盖章版-关于公布第十五届全国大学生数学竞赛初赛获奖名单的通知.pdf 各赛区初赛获奖名单.zip"
-    }
-  ],
-  "stages": [],
-  "history": [
-    {
-      "revision": 1,
-      "recordedAt": "2026-12-02T18:20:46.099Z",
-      "archivedAt": "2026-12-02",
-      "status": "needs-review",
-      "changes": [
-        {
-          "field": "attachments",
-          "from": null,
-          "to": "[{\"label\":\"盖章版-关于公布第十五届全国大学生数学竞赛初赛获奖名单的通知.pdf\",\"href\":\"https://www.cms.org.cn/ueditor/php/upload/file/20231227/1703643963376208.pdf\",\"kind\":\"pdf\",\"contentType\":\"application/pdf\",\"digest\":\"a93c073a69b6652242dfa3068ac59d135d817e49da989f8d8903f3faa6d6725a\",\"size\":102450,\"extraction\":\"failed\"},{\"label\":\"各赛区初赛获奖名单.zip\",\"href\":\"https://www.cms.org.cn/ueditor/php/upload/file/20231227/1703643984334834.zip\",\"kind\":\"file\"},{\"label\":\"1703643891323684.png\",\"href\":\"https://www.cms.org.cn/ueditor/php/upload/image/20231227/1703643891323684.png\",\"kind\":\"image\",\"contentType\":\"image/png\",\"digest\":\"0eb957f885c0ee96d66281565dea35a18432bc3e478076b65494757a90ab91ad\",\"size\":257238,\"extraction\":\"failed\"}]"
-        },
-        {
-          "field": "publishedAt",
-          "from": null,
-          "to": "2023-12-27"
-        },
-        {
-          "field": "relations",
-          "from": null,
-          "to": "[]"
-        },
-        {
-          "field": "reviewReason",
-          "from": null,
-          "to": "document-parse-failed, metadata-only-not-student-schedule, official-document-without-confirmed-schedule, track-and-information-review-required"
-        },
-        {
-          "field": "scope",
-          "from": null,
-          "to": "{\"season\":\"\",\"region\":\"全国\",\"group\":\"\",\"stage\":\"初赛\"}"
-        },
-        {
-          "field": "status",
-          "from": null,
-          "to": "needs-review"
-        },
-        {
-          "field": "summary",
-          "from": null,
-          "to": "盖章版-关于公布第十五届全国大学生数学竞赛初赛获奖名单的通知.pdf 各赛区初赛获奖名单.zip"
-        },
-        {
-          "field": "title",
-          "from": null,
-          "to": "关于公布第十五届全国大学生数学竞赛初赛获奖名单的通知"
-        },
-        {
-          "field": "url",
-          "from": null,
-          "to": "https://www.cms.org.cn/article/1160.html"
-        }
-      ]
-    },
-    {
-      "revision": 2,
-      "recordedAt": "2026-12-02T18:38:32.734Z",
-      "archivedAt": "2026-12-02",
-      "status": "needs-review",
-      "changes": [
-        {
-          "field": "attachments",
-          "from": "[{\"label\":\"盖章版-关于公布第十五届全国大学生数学竞赛初赛获奖名单的通知.pdf\",\"href\":\"https://www.cms.org.cn/ueditor/php/upload/file/20231227/1703643963376208.pdf\",\"kind\":\"pdf\",\"contentType\":\"application/pdf\",\"digest\":\"a93c073a69b6652242dfa3068ac59d135d817e49da989f8d8903f3faa6d6725a\",\"size\":102450,\"extraction\":\"failed\"},{\"label\":\"各赛区初赛获奖名单.zip\",\"href\":\"https://www.cms.org.cn/ueditor/php/upload/file/20231227/1703643984334834.zip\",\"kind\":\"file\"},{\"label\":\"1703643891323684.png\",\"href\":\"https://www.cms.org.cn/ueditor/php/upload/image/20231227/1703643891323684.png\",\"kind\":\"image\",\"contentType\":\"image/png\",\"digest\":\"0eb957f885c0ee96d66281565dea35a18432bc3e478076b65494757a90ab91ad\",\"size\":257238,\"extraction\":\"failed\"}]",
-          "to": "[{\"label\":\"盖章版-关于公布第十五届全国大学生数学竞赛初赛获奖名单的通知.pdf\",\"href\":\"https://www.cms.org.cn/ueditor/php/upload/file/20231227/1703643963376208.pdf\",\"kind\":\"pdf\",\"contentType\":\"application/pdf\",\"digest\":\"a93c073a69b6652242dfa3068ac59d135d817e49da989f8d8903f3faa6d6725a\",\"size\":102450,\"extraction\":\"poppler\"},{\"label\":\"各赛区初赛获奖名单.zip\",\"href\":\"https://www.cms.org.cn/ueditor/php/upload/file/20231227/1703643984334834.zip\",\"kind\":\"file\"},{\"label\":\"1703643891323684.png\",\"href\":\"https://www.cms.org.cn/ueditor/php/upload/image/20231227/1703643891323684.png\",\"kind\":\"image\",\"contentType\":\"image/png\",\"digest\":\"0eb957f885c0ee96d66281565dea35a18432bc3e478076b65494757a90ab91ad\",\"size\":257238,\"extraction\":\"ocr\"}]"
-        },
-        {
-          "field": "reviewReason",
-          "from": "document-parse-failed, metadata-only-not-student-schedule, official-document-without-confirmed-schedule, track-and-information-review-required",
-          "to": "metadata-only-not-student-schedule, official-document-without-confirmed-schedule, track-and-information-review-required"
-        }
-      ]
-    }
-  ]
+  "stages": []
 }

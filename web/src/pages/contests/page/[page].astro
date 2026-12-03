@@ -1,0 +1,12 @@
+---
+import ContestDirectory from "../../../components/ContestDirectory.astro";
+import { directory } from "../../../data/contests";
+export function getStaticPaths() {
+  return Array.from(
+    { length: Math.ceil(directory.length / 20) - 1 },
+    (_, i) => ({ params: { page: String(i + 2) } }),
+  );
+}
+---
+
+<ContestDirectory page={Number(Astro.params.page)} />

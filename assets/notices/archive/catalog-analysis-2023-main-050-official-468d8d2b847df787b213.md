@@ -5,17 +5,12 @@
 - 公告 ID：`catalog-analysis-2023-main-050-official-468d8d2b847df787b213`
 - 来源：[catalog-analysis-2023-main-050-official](https://www.cdec.org.cn/articleDetail/2360)
 - 状态：`needs-review`
-- 当前修订：`2`
 - 发布时间：`2026-07-01`
 - 本站收录/迁入时间：`2026-12-02`
 - 原文：https://www.cdec.org.cn/articleDetail/2360
 
 ## 阶段
 
-## 依据与修订
-
-- 修订 `1`：状态 `needs-review`，记录时间 2026-12-02T18:20:46.099Z，内容摘要 `5f997553d59b`
-- 修订 `2`：状态 `needs-review`，记录时间 2026-12-02T18:46:39.620Z，内容摘要 `ac3d0dc3d07c`
 
 ## 结构化元数据
 

@@ -1,5 +1,4 @@
 {
-  "revision": 1,
   "recordedAt": "2026-12-02T18:20:46.099Z",
   "archivedAt": "2026-12-02",
   "status": "needs-review",
@@ -44,70 +43,5 @@
     "family": "catalog-analysis-2023-main-050-official",
     "tier": "primary"
   },
-  "revisions": [
-    {
-      "revision": 1,
-      "recordedAt": "2026-12-02T18:20:46.099Z",
-      "archivedAt": "2026-12-02",
-      "status": "needs-review",
-      "contentHash": "03ebf95c5d5c93ec934a29481d264398cc0de22dd2e050a7633bbcb5d41bec4c",
-      "summary": "好创意暨数字艺术设计大赛，英文名称： Creative Challenges Contest ， 简称好创意大赛、3C大赛或创意挑战大赛 ，是 入选教育部中国高等教育学会发布的《全国普通高校大学生竞赛分析报告》 赛项 ，是我国 第一个 以数字艺术、数字设计、数字创意、数字媒体以及数字技术创新领域各专业综合类规模大、跨学科、多专业、参与院校多、影响广泛的权威赛事，更是国内 第一个 将赛事理念上升至哲学高度的赛事，同时是 第一个 免费为参赛作品提供版权保护与存证的赛事，也是 第一个 对投稿数量作出明确限制的赛事。 第19届大赛共有3950所院校（以二级学院为投稿单位）参赛，常规赛道报名投稿量为358601件作品，专项赛和计时赛共计66470件作品，总计425071件。 在科技快速迭代的时代，好创意大赛希望大学生，以创意为笔，以匠心为墨，创作出内涵丰富，具有积极价值导向的优质作品，普及大众的审美能力，提升全民的文明程度，拓展民众的认知境界，倡导民众的大爱精神，促进全民的内心向善。 大赛冠名的政府与企业有：江阴市、三亚市、海南省（连续冠名三届）、北京市东城区政府、葫芦岛市、新余市政府、赣南南康"
-    }
-  ],
-  "stages": [],
-  "history": [
-    {
-      "revision": 1,
-      "recordedAt": "2026-12-02T18:20:46.099Z",
-      "archivedAt": "2026-12-02",
-      "status": "needs-review",
-      "changes": [
-        {
-          "field": "attachments",
-          "from": null,
-          "to": "[]"
-        },
-        {
-          "field": "publishedAt",
-          "from": null,
-          "to": "2023-07-18"
-        },
-        {
-          "field": "relations",
-          "from": null,
-          "to": "[]"
-        },
-        {
-          "field": "reviewReason",
-          "from": null,
-          "to": "metadata-only-not-student-schedule, official-document-without-confirmed-schedule, track-and-information-review-required"
-        },
-        {
-          "field": "scope",
-          "from": null,
-          "to": "{\"season\":\"\",\"region\":\"全国\",\"group\":\"常规赛\",\"stage\":\"\"}"
-        },
-        {
-          "field": "status",
-          "from": null,
-          "to": "needs-review"
-        },
-        {
-          "field": "summary",
-          "from": null,
-          "to": "好创意暨数字艺术设计大赛，英文名称： Creative Challenges Contest ， 简称好创意大赛、3C大赛或创意挑战大赛 ，是 入选教育部中国高等教育学会发布的《全国普通高校大学生竞赛分析报告》 赛项 ，是我国 第一个 以数字艺术、数字设计、数字创意、数字媒体以及数字技术创新领域各专业综合类规模大、跨学科、多专业、参与院校多、影响广泛的权威赛事，更是国内 第一个 将赛事理念上升至哲学高度的赛事，同时是 第一个 免费为参赛作品提供版权保护与存证的赛事，也是 第一个 对投稿数量作出明确限制的赛事。 第19届大赛共有3950所院校（以二级学院为投稿单位）参赛，常规赛道报名投稿量为358601件作品，专项赛和计时赛共计66470件作品，总计425071件。 在科技快速迭代的时代，好创意大赛希望大学生，以创意为笔，以匠心为墨，创作出内涵丰富，具有积极价值导向的优质作品，普及大众的审美能力，提升全民的文明程度，拓展民众的认知境界，倡导民众的大爱精神，促进全民的内心向善。 大赛冠名的政府与企业有：江阴市、三亚市、海南省（连续冠名三届）、北京市东城区政府、葫芦岛市、新余市政府、赣南南康"
-        },
-        {
-          "field": "title",
-          "from": null,
-          "to": "大赛简介"
-        },
-        {
-          "field": "url",
-          "from": null,
-          "to": "https://www.cdec.org.cn/articleDetail/1435"
-        }
-      ]
-    }
-  ]
+  "stages": []
 }

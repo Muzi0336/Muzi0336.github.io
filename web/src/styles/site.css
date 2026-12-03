@@ -1,0 +1,73 @@
+@import "./base/fonts.css";
+@import "./base/site.css";
+@import "./base/portal.css";
+@import "./base/warm-theme.css";
+@import "./base/study-directory.css";
+
+/* Candidate-only compatibility for Vue islands and static Astro routes. */
+.portal-page .candidate-island {
+  min-width: 0;
+}
+.portal-page .candidate-island .row {
+  min-width: 0;
+}
+.portal-page .candidate-island .controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.portal-page .candidate-island .icon {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--portal-line-strong);
+  border-radius: 3px;
+  background: var(--portal-surface);
+}
+.portal-page .candidate-island .icon:hover:not(:disabled) {
+  color: var(--portal-accent);
+  border-color: var(--portal-accent);
+}
+.portal-page .candidate-island .icon:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+.portal-page .candidate-island input,
+.portal-page .candidate-island select,
+.portal-page .candidate-island button:not(.icon) {
+  border: 1px solid var(--portal-line-strong);
+  border-radius: 3px;
+  background: var(--portal-surface);
+  color: var(--portal-ink);
+}
+.portal-page .candidate-island a {
+  color: var(--portal-ink);
+}
+.portal-page .candidate-island a:hover {
+  color: var(--portal-accent);
+}
+
+/* Astro wraps each Vue island twice; keep grid/flex children in place. */
+.portal-page .notice-stack > astro-island,
+.portal-page .notice-stack > astro-island > div,
+.portal-page .candidate-island > astro-island,
+.portal-page .candidate-island > astro-island > div {
+  display: contents;
+}
+
+/* Astro renders the shared shell on every candidate route. */
+.portal-page .candidate-page-section {
+  scroll-margin-top: 88px;
+}
+.portal-page .candidate-page-section + .candidate-page-section {
+  border-top: 1px solid var(--portal-line);
+}
+
+@media (max-width: 720px) {
+  .portal-page .portal-main {
+    padding-inline: 16px;
+  }
+}

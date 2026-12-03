@@ -1,0 +1,188 @@
+---
+import Site from "../layouts/Site.astro";
+import KnowledgeDirectory from "../components/KnowledgeDirectory.vue";
+import { courses, practice } from "../data/articles";
+const chapterCount = courses.reduce((total, course) => total + course.chapters.length, 0);
+---
+
+<Site title="研习录" section="研习录" footer="knowledge">
+  <section class="portal-heading" aria-labelledby="knowledgeTitle">
+    <div class="portal-heading-copy">
+      <p class="portal-context">
+        <span>练习</span>
+        <b>算法与数据结构</b>
+        <span aria-hidden="true">/</span>
+        <span>阅读与开发教程</span>
+      </p>
+      <h1 id="knowledgeTitle">研习录</h1>
+      <p>从算法题、课程文档和动画演示开始训练；需要补概念时，再进入数据结构、算法竞赛、前端或全栈教程。</p>
+    </div>
+    <div class="portal-heading-links" aria-label="研习录快捷入口">
+      <a href="#algorithm">算法训练</a>
+      <a href="#tutorials">教程与文档</a>
+      <a href="#courses">校内课程</a>
+    </div>
+  </section>
+
+  <section class="portal-section study-section" id="algorithm" aria-labelledby="algorithmTitle">
+    <div class="section-heading">
+      <div>
+        <h2 id="algorithmTitle">算法学习与训练</h2>
+        <p>先做题查找薄弱点，再读课程文档补概念；卡在过程变化时打开算法动画，需要系统拓展时查看算法竞赛教程、全部题目或路径总览。</p>
+      </div>
+    </div>
+    <div class="algorithm-entry-grid">
+      <a class="algorithm-entry" href="/problems/algorithm/index.html">
+        <span class="algorithm-entry-index" aria-hidden="true">01</span>
+        <span class="algorithm-entry-copy">
+          <b>算法题库</b>
+          <span>按知识分类练习，逐题查看题面、推导与参考代码。</span>
+        </span>
+        <em>进入题库 <span aria-hidden="true">→</span></em>
+      </a>
+      <a class="algorithm-entry" href="/problems/algorithm/learn.html">
+        <span class="algorithm-entry-index" aria-hidden="true">02</span>
+        <span class="algorithm-entry-copy">
+          <b>算法文档</b>
+          <span>基础语法与算法课程，按章节阅读与复习。</span>
+        </span>
+        <em>阅读文档 <span aria-hidden="true">→</span></em>
+      </a>
+      <a class="algorithm-entry" href="/problems/algorithm/lab.html">
+        <span class="algorithm-entry-index" aria-hidden="true">03</span>
+        <span class="algorithm-entry-copy">
+          <b>算法动画</b>
+          <span>用逐帧演示检查排序、搜索、树与图的状态变化。</span>
+        </span>
+        <em>打开演示 <span aria-hidden="true">→</span></em>
+      </a>
+    </div>
+    <div class="algorithm-secondary-links" aria-label="算法题库、课程与路径补充入口">
+      <span>继续浏览</span>
+      {practice.map((item) => <a href={item.href}>{item.name}</a>)}
+      <a href="/articles/algorithm-competition/index.html">算法竞赛教程</a>
+      <a href="/problems/algorithm/paths.html">路径总览</a>
+    </div>
+  </section>
+
+  <section class="portal-section study-section" id="tutorials" aria-labelledby="tutorialsTitle">
+    <div class="section-heading">
+      <div>
+        <h2 id="tutorialsTitle">教程与文档</h2>
+        <p>数据结构、算法竞赛与 Web 开发教程按主题组织；搜索和筛选只在本机完成。</p>
+      </div>
+    </div>
+    <KnowledgeDirectory client:load courses={courses} />
+  </section>
+
+  <section class="portal-section study-section study-courses" id="courses" aria-labelledby="courseTitle">
+    <div class="section-heading">
+      <div>
+        <h2 id="courseTitle">校内课程</h2>
+        <p>课程资料在课程名、适用学期与可公开范围确认后，按学期和课程逐层展开。</p>
+      </div>
+    </div>
+    <div class="course-placeholder">
+      <div class="course-placeholder-copy">
+        <b>还没有公开的课程资料</b>
+        <p>开放后从学期进入课程，再按复习提纲、章节笔记和练习资料逐层查看。</p>
+      </div>
+      <details class="course-outline">
+        <summary>查看资料层级</summary>
+        <ol class="course-levels">
+          <li>
+            <span>学期</span>
+            <small>按开课学期收拢课程</small>
+            <ol>
+              <li>
+                <span>课程</span>
+                <small>每门课程独立归档</small>
+                <ol>
+                  <li><span>复习提纲</span><small>先看范围与重点</small></li>
+                  <li><span>章节笔记</span><small>按章节回顾课堂内容</small></li>
+                  <li><span>练习资料</span><small>配合复习完成练习</small></li>
+                </ol>
+              </li>
+            </ol>
+          </li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <details class="study-chapter-index" data-course>
+    <summary>全部章节索引 · {chapterCount} 篇</summary>
+    <div class="study-chapter-groups">
+      {courses.map((course) => (
+        <section>
+          <h3>{course.name}</h3>
+          <ul>
+            {course.chapters.map((chapter) => (
+              <li><a href={chapter.href}>{chapter.title}</a></li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </details>
+</Site>
+
+<style is:global>
+  .study-chapter-index {
+    width: min(1280px, calc(100% - 48px));
+    margin: 0 auto 64px;
+    border-top: 1px solid var(--portal-line-strong);
+    border-bottom: 1px solid var(--portal-line-strong);
+  }
+
+  .study-chapter-index summary {
+    padding: 18px 0;
+    cursor: pointer;
+    font-family: var(--portal-display);
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .study-chapter-groups {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+    padding: 8px 0 28px;
+  }
+
+  .study-chapter-groups h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+  }
+
+  .study-chapter-groups ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+
+  .study-chapter-groups li + li {
+    margin-top: 6px;
+  }
+
+  .study-chapter-groups a {
+    color: var(--portal-ink);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 900px) {
+    .study-chapter-groups {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .study-chapter-index {
+      width: calc(100% - 32px);
+    }
+
+    .study-chapter-groups {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

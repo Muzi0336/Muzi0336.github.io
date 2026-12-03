@@ -1,0 +1,109 @@
+---
+import Site from "../../../layouts/Site.astro";
+import AiSettings from "../../../components/AiSettings.vue";
+import Backup from "../../../components/Backup.vue";
+import ProfileSettings from "../../../components/ProfileSettings.vue";
+import SettingsBackLink from "../../../components/SettingsBackLink.vue";
+import "../../../styles/settings.css";
+---
+
+<Site title="设置" bodyClass="settings-page" section="设置">
+  <div class="set-wrap">
+    <header class="set-head">
+      <div class="eyebrow">— SETTINGS / LOCAL ONLY</div>
+      <h1>设置</h1>
+      <p>学习偏好与站点配置只保存在当前浏览器，不会同步、不会提交到仓库。打开或保存设置页不会自动发送 AI 请求；只有主动测试连接或在题目页发起 AI 操作时，才会把请求发给你选择的供应商。免登录不等于无需配置，请使用单独的限额子 Key。</p>
+      <SettingsBackLink client:load />
+    </header>
+
+    <div class="set-layout">
+      <aside class="set-side">
+        <span class="set-side-label">SETTINGS</span>
+        <a href="#ai" class="active">AI 助教</a>
+        <a href="#profile">学习偏好</a>
+        <a href="#data">数据与隐私</a>
+        <a href="#about">关于本站</a>
+        <div class="set-future">后续的显示、阅读与数据设置会继续加在这里。</div>
+      </aside>
+
+      <div class="set-content">
+        <section class="set-sec" id="ai">
+          <header class="set-sec-head"><span class="set-sec-no">01 / AI</span><h2>AI 助教</h2></header>
+          <p class="set-sec-desc">用于题目详情页的「问 AI」「AI 解析」「AI 核对代码」。目前已接入计挑赛、蓝桥杯题目页与算法题页；未配置时不影响找题、练习和错题复习。接口须为 OpenAI 兼容格式，API 请求会由浏览器直接发给你填写的供应商，可能产生用量费用。</p>
+          <AiSettings client:load />
+        </section>
+
+        <section class="set-sec" id="profile">
+          <header class="set-sec-head"><span class="set-sec-no">02 / PROFILE</span><h2>学习偏好</h2></header>
+          <p class="set-sec-desc">记录专业，便于后续学习资料按你的方向整理。专业由你自由填写，不上传、不登录，也不会同步到其他设备。首页赛事、课程和练习入口是否轮换也在本机保存。</p>
+          <ProfileSettings client:load />
+        </section>
+
+        <section class="set-sec" id="data">
+          <header class="set-sec-head"><span class="set-sec-no">03 / DATA</span><h2>数据与隐私</h2></header>
+          <p class="set-sec-desc">这个站点没有账号系统，也不提供付费内容、上传或登录服务。学习偏好、做题进度和代码草稿只存在当前浏览器；清理站点数据或切换浏览器后会丢失。你可以把学习记录导出为 JSON 备份，再通过导入合并到另一份浏览器数据中。AI 配置和 API Key 不包含在备份内。</p>
+          <div class="set-data-list">
+            <div class="set-data-row"><b>学习偏好</b><span>专业与 AI 配置、错题记录分开保存；清除专业不会影响其他资料。</span></div>
+            <div class="set-data-row"><b>做题进度</b><span>保存在当前浏览器；清理站点数据或换浏览器后会丢失，可通过下方 JSON 备份或合并。</span></div>
+            <div class="set-data-row"><b>AI 配置</b><span>只保存在当前浏览器；出于安全考虑，AI 配置和 API Key 永远不导出、不导入。</span></div>
+            <div class="set-data-row"><b>代码草稿</b><span>编程题草稿默认留在本机，不会提交在线评测。</span></div>
+            <div class="set-data-row"><b>站点统计</b><span>不接入账号、不主动上传做题记录。</span></div>
+          </div>
+          <div class="set-card">
+            <div class="set-card-head">
+              <span>LOCAL RECORDS / 备份与合并</span>
+              <span class="set-state">v1 / v2</span>
+            </div>
+            <div class="set-form candidate-backup">
+              <Backup client:load />
+            </div>
+          </div>
+        </section>
+
+        <section class="set-sec" id="about">
+          <header class="set-sec-head"><span class="set-sec-no">04 / ABOUT</span><h2>关于本站</h2></header>
+          <p class="set-sec-desc">我是朝云暮辞的维护者，喜欢把竞赛备战、算法练习和学习笔记整理成可以随时查阅的资料。希望这里能帮助同学更快找到题目，在遇到卡点时得到启发，也让每一次复习有迹可循。站点仍在持续整理中，欢迎分享使用建议、指出内容问题或补充资料线索。</p>
+          <p class="set-about-contact">有任何建议，欢迎通过邮箱联系我。</p>
+          <dl class="set-about-facts">
+            <div>
+              <dt>英文品牌</dt>
+              <dd>Daybreak Voyage</dd>
+            </div>
+            <div>
+              <dt>座右铭</dt>
+              <dd>朝云赴远，暮辞从容。</dd>
+            </div>
+            <div>
+              <dt>联系邮箱</dt>
+              <dd><a href="mailto:zyyc0336@163.com">zyyc0336@163.com</a></dd>
+            </div>
+          </dl>
+          <p class="set-about-source">题库与教程来源：算法题库、路径与部分课程整理自 ARENA LAB，相关页面会在页脚保留来源说明。</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</Site>
+
+<style is:global>
+  .settings-page .portal-main {
+    max-width: none;
+    padding: 0;
+  }
+
+  .settings-page .candidate-backup > p:first-child {
+    margin-top: 0;
+  }
+
+  .settings-page .candidate-backup .controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 14px 0;
+  }
+
+  .settings-page .candidate-backup input[type="file"] {
+    max-width: 100%;
+  }
+</style>

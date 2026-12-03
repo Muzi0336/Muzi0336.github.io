@@ -1,5 +1,4 @@
 {
-  "revision": 1,
   "recordedAt": "2026-12-02T18:00:55.076Z",
   "archivedAt": "2026-12-02",
   "status": "needs-review",
@@ -102,65 +101,5 @@
     "family": "catalog-analysis-2023-main-051-official",
     "tier": "primary"
   },
-  "revisions": [
-    {
-      "revision": 1,
-      "recordedAt": "2026-12-02T18:00:55.076Z",
-      "archivedAt": "2026-12-02",
-      "status": "needs-review",
-      "contentHash": "719d3d968c677fba7142c384042779e9518f3e62b897c15a0a2ec8c19f94d31e",
-      "summary": "关于第二十八届中国机器人及人工智能大赛人形机器人专项赛全国决赛的通知 中国机器人及人工智能大赛 首页 通知公告 赛事资讯 比赛报名 中国机器人及人工智能大赛报名系统 证书系统 关于我们 关于第二十八届中国机器人及人工智能大赛人形机器人专项赛全国决赛的通知 所属栏目： 通知公告 发布时间：2026-06-13 通知原文：https://pan.baidu.com/s/1xI29dh2_Sk_yRxTHMPXjsg 提取码：wfvr 官方公众号（CRAIC） 机器人研究与发展 联系方式 邮箱: info#caairobot.com，请将#替换为@ &copy; 1997-2026 中国机器人及人工智能大赛组委会 版权所有"
-    }
-  ],
-  "stages": [],
-  "history": [
-    {
-      "revision": 1,
-      "recordedAt": "2026-12-02T18:00:55.076Z",
-      "archivedAt": "2026-12-02",
-      "status": "needs-review",
-      "changes": [
-        {
-          "field": "attachments",
-          "from": null,
-          "to": "[{\"label\":\"中国机器人及人工智能大赛官方公众号CRAIC\",\"href\":\"https://www.caairobot.com/images/craic.jpg\",\"kind\":\"image\",\"contentType\":\"image/jpeg\",\"digest\":\"62a67cdfb007a98914ad0959c763eb839fa3efec7d68f60575207a41862e53c2\",\"size\":27714,\"extraction\":\"failed\"},{\"label\":\"CRAICLOGO480270.png\",\"href\":\"https://www.caairobot.com/images/CRAICLOGO480270.png\",\"kind\":\"image\",\"contentType\":\"image/png\",\"digest\":\"0023c751c5e49b08e94086f34dd55eb61e7ec68d46a6b0d35ee2faff9d803ecf\",\"size\":18858,\"extraction\":\"failed\"},{\"label\":\"机器人研究与发展\",\"href\":\"https://www.caairobot.com/images/ir.jpg\",\"kind\":\"image\",\"contentType\":\"image/jpeg\",\"digest\":\"34b855a5ebc13e622285854e769c56cd3680a8fc3200df7d0d728153c0f08190\",\"size\":27725,\"extraction\":\"failed\"},{\"label\":\"1781344307883.jpg\",\"href\":\"https://www.caairobot.com/post-images/1781344307883.jpg\",\"kind\":\"image\"},{\"label\":\"1781344316513.jpg\",\"href\":\"https://www.caairobot.com/post-images/1781344316513.jpg\",\"kind\":\"image\"},{\"label\":\"1781344320535.jpg\",\"href\":\"https://www.caairobot.com/post-images/1781344320535.jpg\",\"kind\":\"image\"},{\"label\":\"1781344324106.jpg\",\"href\":\"https://www.caairobot.com/post-images/1781344324106.jpg\",\"kind\":\"image\"},{\"label\":\"1781344327447.jpg\",\"href\":\"https://www.caairobot.com/post-images/1781344327447.jpg\",\"kind\":\"image\"},{\"label\":\"1781344330908.jpg\",\"href\":\"https://www.caairobot.com/post-images/1781344330908.jpg\",\"kind\":\"image\"}]"
-        },
-        {
-          "field": "relations",
-          "from": null,
-          "to": "[]"
-        },
-        {
-          "field": "reviewReason",
-          "from": null,
-          "to": "document-parse-failed, metadata-only-not-student-schedule, official-document-without-confirmed-schedule, track-and-information-review-required"
-        },
-        {
-          "field": "scope",
-          "from": null,
-          "to": "{\"season\":\"2026\",\"region\":\"全国\",\"group\":\"专项赛\",\"stage\":\"决赛\"}"
-        },
-        {
-          "field": "status",
-          "from": null,
-          "to": "needs-review"
-        },
-        {
-          "field": "summary",
-          "from": null,
-          "to": "关于第二十八届中国机器人及人工智能大赛人形机器人专项赛全国决赛的通知 中国机器人及人工智能大赛 首页 通知公告 赛事资讯 比赛报名 中国机器人及人工智能大赛报名系统 证书系统 关于我们 关于第二十八届中国机器人及人工智能大赛人形机器人专项赛全国决赛的通知 所属栏目： 通知公告 发布时间：2026-06-13 通知原文：https://pan.baidu.com/s/1xI29dh2_Sk_yRxTHMPXjsg 提取码：wfvr 官方公众号（CRAIC） 机器人研究与发展 联系方式 邮箱: info#caairobot.com，请将#替换为@ &copy; 1997-2026 中国机器人及人工智能大赛组委会 版权所有"
-        },
-        {
-          "field": "title",
-          "from": null,
-          "to": "关于第二十八届中国机器人及人工智能大赛人形机器人专项赛全国决赛的通知"
-        },
-        {
-          "field": "url",
-          "from": null,
-          "to": "https://www.caairobot.com/post/notification-humanoid-craic2026"
-        }
-      ]
-    }
-  ]
+  "stages": []
 }

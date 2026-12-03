@@ -1,0 +1,116 @@
+---
+import "../styles/site.css";
+import SiteHeader from "../components/SiteHeader.vue";
+import GithubStars from "../components/GithubStars.vue";
+interface Props {
+  title: string;
+  section?: string;
+  bodyClass?: string;
+  footer?: "home" | "contests" | "knowledge" | "ai";
+}
+const { title, section = title, bodyClass = "", footer } = Astro.props;
+const footers = {
+  home: {
+    description: "题目版权归原命题方。学习记录与 AI 配置仅保存在当前浏览器。",
+    motto: "Daybreak Voyage · 朝云赴远，暮辞从容。",
+    links: [
+      ["竞赛志", "/contests.html"],
+      ["研习录", "/knowledge.html"],
+      ["温故集", "/tools/mistakes/index.html"],
+      ["AI问学", "/ai.html"],
+      ["设置", "/tools/settings/index.html#ai"],
+      ["关于", "/tools/settings/index.html#about"],
+    ],
+    bottom: "赛程以来源通知为准。",
+  },
+  contests: {
+    description: "赛事时间以各赛事官网和官方通知来源为准。",
+    links: [
+      ["按语言备战", "/problems/contest/languages.html#languages"],
+      ["研习录", "/knowledge.html"],
+      ["温故集", "/tools/mistakes/index.html"],
+      ["AI问学", "/ai.html"],
+    ],
+    bottom: "先看来源，再安排练习。",
+  },
+  knowledge: {
+    description: "算法题库与部分课程整理自 ARENA LAB，数据结构与竞赛教程整理自 dotcpp；原文与授权说明保留在对应页面。",
+    links: [
+      ["按语言备战", "/problems/contest/languages.html#languages"],
+      ["通知档案", "/contests.html#notice-archive"],
+      ["竞赛志", "/contests.html"],
+      ["温故集", "/tools/mistakes/index.html"],
+      ["AI问学", "/ai.html"],
+    ],
+    bottom: "先读原文，再做归纳。",
+  },
+  ai: {
+    description: "AI 在这里更像随叫随到的助教：帮你解释、追问和比较思路。它依赖你自行配置的第三方接口，回答仍要回到题面与样例核对。",
+    links: [
+      ["首页", "/"],
+      ["竞赛志", "/contests.html"],
+      ["研习录", "/knowledge.html"],
+      ["温故集", "/tools/mistakes/index.html"],
+    ],
+    bottom: "先自己做，再有针对性地问。",
+  },
+};
+const selectedFooter = footer
+  ? (footers[footer] as { description: string; motto?: string; links: string[][]; bottom: string })
+  : null;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · 朝云暮辞</title>
+  </head>
+  <body class={`portal-page ${bodyClass}`.trim()}>
+    <a class="skip" href="#main">跳到正文</a>
+    <SiteHeader client:load section={section} />
+    <main id="main" class="portal-main">
+      <slot />
+    </main>
+    <footer class="portal-footer">
+      <div class="portal-footer-inner">
+        <div class="portal-footer-brand">
+          <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M10 4H4v22h6M20 4h6v22h-6" />
+            <path d="M17.5 9.5 12.5 20.5" stroke-width="1.6" />
+          </svg>
+          <div>
+            <b>朝云暮辞</b>
+            {selectedFooter?.motto && <p class="portal-footer-motto">{selectedFooter.motto}</p>}
+            <p>{selectedFooter?.description ?? "竞赛、算法与学习笔记。记录只保存在当前浏览器。"}</p>
+          </div>
+        </div>
+        <nav class="portal-footer-links" aria-label="页脚链接">
+          {(selectedFooter?.links ?? [
+            ["按语言备战", "/problems/algorithm/index.html"],
+            ["通知档案", "/contests/archive.html"],
+            ["竞赛志", "/contests.html"],
+            ["温故集", "/tools/mistakes/index.html"],
+            ["AI问学", "/ai.html"],
+          ]).map(([name, href]) => <a href={href}>{name}</a>)}
+        </nav>
+        <div class="portal-footer-bottom">
+          <span>© 2026 朝云暮辞</span>
+          {footer === "home" ? (
+            <GithubStars client:visible />
+          ) : (
+            <span>{selectedFooter?.bottom ?? "先读原文，再做归纳。"}</span>
+          )}
+          {footer === "home" && <span>{selectedFooter?.bottom}</span>}
+        </div>
+      </div>
+    </footer>
+    <script>
+      if ("serviceWorker" in navigator)
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("/sw.js").catch(() => {});
+        });
+    </script>
+  </body>
+</html>

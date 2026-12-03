@@ -1,5 +1,4 @@
 {
-  "revision": 1,
   "recordedAt": null,
   "archivedAt": "2026-11-29",
   "status": "active",
@@ -76,16 +75,6 @@
     "href": "https://www.appcontest.net/",
     "season": "2026"
   },
-  "revisions": [
-    {
-      "revision": 1,
-      "recordedAt": null,
-      "archivedAt": "2026-11-29",
-      "status": "active",
-      "contentHash": "91b7034f4c1f08d631a1ff417b916df52c2734e441b3e714689e55aa98994644",
-      "summary": "2026 年移动应用创新赛设启明、启迪、启航三赛道。启明与启迪初赛作品截止 6 月 30 日 23:59，启航截止 7 月 31 日 23:59。"
-    }
-  ],
   "stages": [
     {
       "id": "c4-mobile--submission--qiming-qidi",
@@ -134,136 +123,6 @@
       "noticeHref": "assets/notices/detail.html?id=c4-mobile-2026-official#c4-mobile--announcement--rules",
       "countdownEligible": false,
       "text": "启明最多 2 人，启迪、启航最多 3 人；每队 1—2 名本校正式教师；鼓励使用 Swift，启明提交原型，启迪与启航提交可运行原创 App"
-    }
-  ],
-  "history": [
-    {
-      "revision": 1,
-      "recordedAt": null,
-      "archivedAt": "2026-11-29",
-      "status": "active",
-      "changes": [
-        {
-          "field": "attachments",
-          "from": null,
-          "to": "[]"
-        },
-        {
-          "field": "phase:c4-mobile--announcement--rules.countdownEligible",
-          "from": null,
-          "to": false
-        },
-        {
-          "field": "phase:c4-mobile--announcement--rules.evidence",
-          "from": null,
-          "to": "{\"kind\":\"official-notice\",\"locator\":\"https://www.appcontest.net/home/newsDetails?newsId=123346\",\"label\":\"2026 年移动应用创新赛章程\"}"
-        },
-        {
-          "field": "phase:c4-mobile--announcement--rules.label",
-          "from": null,
-          "to": "赛道与组队"
-        },
-        {
-          "field": "phase:c4-mobile--announcement--rules.phase",
-          "from": null,
-          "to": "announcement"
-        },
-        {
-          "field": "phase:c4-mobile--announcement--rules.status",
-          "from": null,
-          "to": "needs-review"
-        },
-        {
-          "field": "phase:c4-mobile--announcement--rules.text",
-          "from": null,
-          "to": "启明最多 2 人，启迪、启航最多 3 人；每队 1—2 名本校正式教师；鼓励使用 Swift，启明提交原型，启迪与启航提交可运行原创 App"
-        },
-        {
-          "field": "phase:c4-mobile--submission--qihang.at",
-          "from": null,
-          "to": "2026-07-31T23:59:59+08:00"
-        },
-        {
-          "field": "phase:c4-mobile--submission--qihang.countdownEligible",
-          "from": null,
-          "to": false
-        },
-        {
-          "field": "phase:c4-mobile--submission--qihang.evidence",
-          "from": null,
-          "to": "{\"kind\":\"official-notice\",\"locator\":\"https://www.appcontest.net/home/newsDetails?newsId=123346\",\"label\":\"2026 年移动应用创新赛通知\"}"
-        },
-        {
-          "field": "phase:c4-mobile--submission--qihang.label",
-          "from": null,
-          "to": "启航初赛作品截止"
-        },
-        {
-          "field": "phase:c4-mobile--submission--qihang.phase",
-          "from": null,
-          "to": "submission"
-        },
-        {
-          "field": "phase:c4-mobile--submission--qihang.status",
-          "from": null,
-          "to": "active"
-        },
-        {
-          "field": "phase:c4-mobile--submission--qiming-qidi.at",
-          "from": null,
-          "to": "2026-06-30T23:59:59+08:00"
-        },
-        {
-          "field": "phase:c4-mobile--submission--qiming-qidi.countdownEligible",
-          "from": null,
-          "to": false
-        },
-        {
-          "field": "phase:c4-mobile--submission--qiming-qidi.evidence",
-          "from": null,
-          "to": "{\"kind\":\"official-notice\",\"locator\":\"https://www.appcontest.net/home/newsDetails?newsId=123346\",\"label\":\"2026 年移动应用创新赛通知\"}"
-        },
-        {
-          "field": "phase:c4-mobile--submission--qiming-qidi.label",
-          "from": null,
-          "to": "启明 / 启迪初赛作品截止"
-        },
-        {
-          "field": "phase:c4-mobile--submission--qiming-qidi.phase",
-          "from": null,
-          "to": "submission"
-        },
-        {
-          "field": "phase:c4-mobile--submission--qiming-qidi.status",
-          "from": null,
-          "to": "active"
-        },
-        {
-          "field": "relations",
-          "from": null,
-          "to": "[]"
-        },
-        {
-          "field": "status",
-          "from": null,
-          "to": "active"
-        },
-        {
-          "field": "summary",
-          "from": null,
-          "to": "2026 年移动应用创新赛设启明、启迪、启航三赛道。启明与启迪初赛作品截止 6 月 30 日 23:59，启航截止 7 月 31 日 23:59。"
-        },
-        {
-          "field": "title",
-          "from": null,
-          "to": "2026 年中国高校计算机大赛-移动应用创新赛"
-        },
-        {
-          "field": "url",
-          "from": null,
-          "to": "https://www.appcontest.net/home/newsDetails?newsId=123346"
-        }
-      ]
     }
   ]
 }

@@ -5,16 +5,12 @@
 - 公告 ID：`catalog-analysis-2023-observation-019-official-edfd6da3b06f55f66f7f`
 - 来源：[catalog-analysis-2023-observation-019-official](https://www.cms.org.cn/article/149.html)
 - 状态：`needs-review`
-- 当前修订：`1`
 - 发布时间：`2021-05-20`
 - 本站收录/迁入时间：`2026-12-02`
 - 原文：https://www.cms.org.cn/article/149.html
 
 ## 阶段
 
-## 依据与修订
-
-- 修订 `1`：状态 `needs-review`，记录时间 2026-12-02T18:20:46.099Z，内容摘要 `92fd3577a0fd`
 
 ## 结构化元数据
 

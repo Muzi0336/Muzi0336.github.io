@@ -5,19 +5,12 @@
 - 公告 ID：`cmit-2026-special-spec-official`
 - 来源：[cmit-2026-special-spec](https://www.cmit.cn/html/tongzhigonggao/show-144-45835-1.html)
 - 状态：`needs-review`
-- 当前修订：`4`
 - 发布时间：未提供
 - 本站收录/迁入时间：`2026-12-02`
 - 原文：https://www.cmit.cn/html/tongzhigonggao/show-144-45835-1.html
 
 ## 阶段
 
-## 依据与修订
-
-- 修订 `1`：状态 `active`，记录时间 2026-12-02T16:43:39.116Z，内容摘要 `e8dadd8bf127`
-- 修订 `2`：状态 `active`，记录时间 2026-12-02T16:57:33.751Z，内容摘要 `10628831e183`
-- 修订 `3`：状态 `needs-review`，记录时间 2026-12-02T17:11:47.265Z，内容摘要 `e016bf66ac9f`
-- 修订 `4`：状态 `needs-review`，记录时间 2026-12-02T18:00:55.076Z，内容摘要 `6898fb78d91b`
 
 ## 结构化元数据
 

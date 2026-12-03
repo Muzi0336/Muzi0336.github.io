@@ -5,7 +5,6 @@
 - 公告 ID：`sanchuang-17-official`
 - 来源：[三创赛官网 · 竞赛规则](https://www.3chuang.net/#/rules)
 - 状态：`active`
-- 当前修订：`1`
 - 发布时间：未提供
 - 本站收录/迁入时间：`2026-11-29`
 - 原文：https://www.3chuang.net/#/rules
@@ -48,9 +47,6 @@
 - 状态：`active`；倒计时：`允许`
 - 依据：三创赛官网赛事流程（`official-notice`，`https://www.3chuang.net/#/rules#schedule`）
 
-## 依据与修订
-
-- 修订 `1`：状态 `active`，记录时间 未提供，内容摘要 `fe7f12c23c5f`
 
 ## 结构化元数据
 

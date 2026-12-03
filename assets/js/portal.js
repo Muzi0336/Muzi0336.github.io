@@ -444,18 +444,31 @@
 
         function emptyMarkup(kind) {
             if (kind === 'courses') {
-                return '<div class="home-archive-empty"><p>当前没有已核实的课程资料。</p><dl>' +
-                    '<div><dt>课程名称</dt><dd>待补充</dd></div>' +
-                    '<div><dt>学期</dt><dd>上学期 / 下学期</dd></div>' +
-                    '<div><dt>复习提纲</dt><dd>待补充</dd></div>' +
-                    '<div><dt>章节与练习</dt><dd>资料待补充</dd></div></dl></div>';
+                return '<div class="home-archive-empty home-archive-empty--invite">' +
+                    '<span class="home-archive-symbol" aria-hidden="true">' +
+                    '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">' +
+                    '<path d="M7 5.5h14l4 4V26.5H7z"/>' +
+                    '<path d="M21 5.5v4h4M11 14h10M11 18h10M11 22h6"/></svg></span>' +
+                    '<div><p>课程资料暂未归档。</p>' +
+                    '<span>填写专业后，整理进度会显示在这里。</span></div>' +
+                    '<a class="home-archive-link" href="tools/settings/index.html#profile">设置专业</a></div>';
             }
+            var isLoaded = Array.isArray(window.ZYYC_CONTESTS);
             var message = Array.isArray(window.ZYYC_CONTESTS)
                 ? '暂无已核实比赛，完整赛事请查看竞赛志。'
                 :
                 (contestIndexFailed ? '暂时无法加载赛事档案。' : '正在加载赛事档案…');
-            return '<div class="home-archive-empty"><p>' + message + '</p>' +
-                '<a class="home-archive-link" href="contests.html#contest">查看赛事目录</a></div>';
+            var stateClass = contestIndexFailed ? ' is-error' : (isLoaded ? ' is-empty' : ' is-loading');
+            return '<div class="home-archive-empty home-archive-empty--contest' + stateClass + '" role="status">' +
+                '<span class="home-archive-symbol" aria-hidden="true">' +
+                '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">' +
+                '<path d="M6 8.5h20M8.5 8.5v17h15v-17M12 5.5v6M20 5.5v6M12 15h8M12 20h5"/></svg></span>' +
+                '<div><p>' + message + '</p>' +
+                (isLoaded || contestIndexFailed
+                    ? ''
+                    : '<span class="home-archive-skeleton" aria-hidden="true"><i></i><i></i></span>') +
+                '</div><a class="home-archive-link" href="contests.html#contest">' +
+                (contestIndexFailed ? '查看赛事目录' : '先看赛事目录') + '</a></div>';
         }
 
         function createPanel(kind, categoryOf) {
@@ -654,6 +667,15 @@
         return { refresh: refresh };
     }
 
+    function renderHomeCode(target, source) {
+        if (!target) return;
+        target.innerHTML = String(source || '').split('\n').map(function (line, index) {
+            return '<span class="home-ai-code-line">' +
+                '<span class="home-ai-line-number" aria-hidden="true">' + (index + 1) + '</span>' +
+                '<span class="home-ai-code-text">' + escapeHtml(line) + '</span></span>';
+        }).join('');
+    }
+
     function setupHomeAiLoop() {
         var root = document.querySelector('[data-home-ai-stage]');
         if (!root) return;
@@ -704,7 +726,7 @@
             count.textContent = (index + 1) + ' / ' + HOME_AI_SCENES.length;
             label.textContent = scene.label;
             sample.textContent = scene.sample;
-            code.textContent = scene.code;
+            renderHomeCode(code, scene.code);
             question.textContent = scene.question;
             answer.textContent = '';
             if (answerFull) answerFull.textContent = scene.answer;

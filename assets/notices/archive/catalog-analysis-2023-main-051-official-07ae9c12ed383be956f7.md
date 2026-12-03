@@ -5,17 +5,12 @@
 - 公告 ID：`catalog-analysis-2023-main-051-official-07ae9c12ed383be956f7`
 - 来源：[catalog-analysis-2023-main-051-official](https://www.caairobot.com/post/notification-online-craic2026/)
 - 状态：`needs-review`
-- 当前修订：`2`
 - 发布时间：未提供
 - 本站收录/迁入时间：`2026-12-02`
 - 原文：https://www.caairobot.com/post/notification-online-craic2026
 
 ## 阶段
 
-## 依据与修订
-
-- 修订 `1`：状态 `needs-review`，记录时间 2026-12-02T18:00:55.076Z，内容摘要 `47e9185bae32`
-- 修订 `2`：状态 `needs-review`，记录时间 2026-12-02T18:46:39.620Z，内容摘要 `669d9b4761f7`
 
 ## 结构化元数据
 

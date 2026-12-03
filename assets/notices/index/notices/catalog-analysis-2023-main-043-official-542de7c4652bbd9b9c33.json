@@ -1,5 +1,4 @@
 {
-  "revision": 2,
   "recordedAt": "2026-12-02T18:38:32.734Z",
   "archivedAt": "2026-12-02",
   "status": "needs-review",
@@ -71,91 +70,5 @@
     "family": "catalog-analysis-2023-main-043-official",
     "tier": "primary"
   },
-  "revisions": [
-    {
-      "revision": 1,
-      "recordedAt": "2026-12-02T18:20:46.099Z",
-      "archivedAt": "2026-12-02",
-      "status": "needs-review",
-      "contentHash": "6bb770b448f5ed33ae2bbb03d8e83da38cea76af63f4aef31adb3c5b1d13a0d1",
-      "summary": "首页 > 通知公告 第九届（2026）全国大学生嵌入式芯片与系统设计竞赛芯片应用赛道分赛区获奖名单公布 10553 2026-08-24 --> --> 第九届（2026）全国大学生嵌入式芯片与系统设计竞赛芯片应用赛道分赛区获奖名单公布_扫描版（含附件）.pdf"
-    },
-    {
-      "revision": 2,
-      "recordedAt": "2026-12-02T18:38:32.734Z",
-      "archivedAt": "2026-12-02",
-      "status": "needs-review",
-      "contentHash": "726b90e72d1c0e9ae6b5bdee721e732758320a8f10af1675c0c2598cdf4758d4",
-      "summary": "--> --> 第九届（2026）全国大学生嵌入式芯片与系统设计竞赛芯片应用赛道分赛区获奖名单公布_扫描版（含附件）.pdf"
-    }
-  ],
-  "stages": [],
-  "history": [
-    {
-      "revision": 1,
-      "recordedAt": "2026-12-02T18:20:46.099Z",
-      "archivedAt": "2026-12-02",
-      "status": "needs-review",
-      "changes": [
-        {
-          "field": "attachments",
-          "from": null,
-          "to": "[{\"label\":\"image9.png\",\"href\":\"https://socoss.socchina.net/file/ueditor/image/20260824/3dcdea2912d043cb867d8d47b6f65b51.png\",\"kind\":\"image\",\"contentType\":\"image/png\",\"digest\":\"09c9cedf308102a14aba52c34a40ab7c6bbc36b6c65d63686c482e4e139787fb\",\"size\":137803,\"extraction\":\"failed\"},{\"label\":\"第九届（2026）全国大学生嵌入式芯片与系统设计竞赛芯片应用赛道分赛区获奖名单公布_扫描版（含附件）.pdf\",\"href\":\"https://socoss.socchina.net/file/ueditor/image/20260824/f12bbd74166445ac8bd7628ad46830ab.pdf\",\"kind\":\"pdf\",\"contentType\":\"application/pdf\",\"digest\":\"206e2693902c3e6693e8e71efcde6a1794ea06a747827d90e5208299c6b886df\",\"size\":3561171,\"extraction\":\"failed\"},{\"label\":\"shouy.png\",\"href\":\"https://www.socchina.net/images/shouy.png\",\"kind\":\"image\",\"contentType\":\"image/png\",\"digest\":\"89734695016edb563dcd53600e3833d97610a58117d56c5e5b45ca80d1eb1dbb\",\"size\":377,\"extraction\":\"failed\"},{\"label\":\"time.png\",\"href\":\"https://www.socchina.net/images/time.png\",\"kind\":\"image\",\"contentType\":\"image/png\",\"digest\":\"790a2e9fd0f480d40f49ce06446cc3759d6f680e77f951c648d2788e449f5f16\",\"size\":359,\"extraction\":\"failed\"}]"
-        },
-        {
-          "field": "relations",
-          "from": null,
-          "to": "[]"
-        },
-        {
-          "field": "reviewReason",
-          "from": null,
-          "to": "document-parse-failed, metadata-only-not-student-schedule, official-document-without-confirmed-schedule, track-and-information-review-required"
-        },
-        {
-          "field": "scope",
-          "from": null,
-          "to": "{\"season\":\"2026\",\"region\":\"全国\",\"group\":\"\",\"stage\":\"\"}"
-        },
-        {
-          "field": "status",
-          "from": null,
-          "to": "needs-review"
-        },
-        {
-          "field": "summary",
-          "from": null,
-          "to": "首页 > 通知公告 第九届（2026）全国大学生嵌入式芯片与系统设计竞赛芯片应用赛道分赛区获奖名单公布 10553 2026-08-24 --> --> 第九届（2026）全国大学生嵌入式芯片与系统设计竞赛芯片应用赛道分赛区获奖名单公布_扫描版（含附件）.pdf"
-        },
-        {
-          "field": "title",
-          "from": null,
-          "to": "第九届（2026）全国大学生嵌入式芯片与系统设计竞赛芯片应用赛道分赛区获奖名单公布"
-        },
-        {
-          "field": "url",
-          "from": null,
-          "to": "https://www.socchina.net/details?id=719820b444d04247914b0757007028dc"
-        }
-      ]
-    },
-    {
-      "revision": 2,
-      "recordedAt": "2026-12-02T18:38:32.734Z",
-      "archivedAt": "2026-12-02",
-      "status": "needs-review",
-      "changes": [
-        {
-          "field": "attachments",
-          "from": "[{\"label\":\"image9.png\",\"href\":\"https://socoss.socchina.net/file/ueditor/image/20260824/3dcdea2912d043cb867d8d47b6f65b51.png\",\"kind\":\"image\",\"contentType\":\"image/png\",\"digest\":\"09c9cedf308102a14aba52c34a40ab7c6bbc36b6c65d63686c482e4e139787fb\",\"size\":137803,\"extraction\":\"failed\"},{\"label\":\"第九届（2026）全国大学生嵌入式芯片与系统设计竞赛芯片应用赛道分赛区获奖名单公布_扫描版（含附件）.pdf\",\"href\":\"https://socoss.socchina.net/file/ueditor/image/20260824/f12bbd74166445ac8bd7628ad46830ab.pdf\",\"kind\":\"pdf\",\"contentType\":\"application/pdf\",\"digest\":\"206e2693902c3e6693e8e71efcde6a1794ea06a747827d90e5208299c6b886df\",\"size\":3561171,\"extraction\":\"failed\"},{\"label\":\"shouy.png\",\"href\":\"https://www.socchina.net/images/shouy.png\",\"kind\":\"image\",\"contentType\":\"image/png\",\"digest\":\"89734695016edb563dcd53600e3833d97610a58117d56c5e5b45ca80d1eb1dbb\",\"size\":377,\"extraction\":\"failed\"},{\"label\":\"time.png\",\"href\":\"https://www.socchina.net/images/time.png\",\"kind\":\"image\",\"contentType\":\"image/png\",\"digest\":\"790a2e9fd0f480d40f49ce06446cc3759d6f680e77f951c648d2788e449f5f16\",\"size\":359,\"extraction\":\"failed\"}]",
-          "to": "[{\"label\":\"image9.png\",\"href\":\"https://socoss.socchina.net/file/ueditor/image/20260824/3dcdea2912d043cb867d8d47b6f65b51.png\",\"kind\":\"image\",\"contentType\":\"image/png\",\"digest\":\"09c9cedf308102a14aba52c34a40ab7c6bbc36b6c65d63686c482e4e139787fb\",\"size\":137803,\"extraction\":\"ocr\"},{\"label\":\"第九届（2026）全国大学生嵌入式芯片与系统设计竞赛芯片应用赛道分赛区获奖名单公布_扫描版（含附件）.pdf\",\"href\":\"https://socoss.socchina.net/file/ueditor/image/20260824/f12bbd74166445ac8bd7628ad46830ab.pdf\",\"kind\":\"pdf\",\"contentType\":\"application/pdf\",\"digest\":\"206e2693902c3e6693e8e71efcde6a1794ea06a747827d90e5208299c6b886df\",\"size\":3561171,\"extraction\":\"failed\"}]"
-        },
-        {
-          "field": "summary",
-          "from": "首页 > 通知公告 第九届（2026）全国大学生嵌入式芯片与系统设计竞赛芯片应用赛道分赛区获奖名单公布 10553 2026-08-24 --> --> 第九届（2026）全国大学生嵌入式芯片与系统设计竞赛芯片应用赛道分赛区获奖名单公布_扫描版（含附件）.pdf",
-          "to": "--> --> 第九届（2026）全国大学生嵌入式芯片与系统设计竞赛芯片应用赛道分赛区获奖名单公布_扫描版（含附件）.pdf"
-        }
-      ]
-    }
-  ]
+  "stages": []
 }

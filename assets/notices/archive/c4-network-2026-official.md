@@ -5,7 +5,6 @@
 - 公告 ID：`c4-network-2026-official`
 - 来源：[网络技术挑战赛官网](http://net.c4best.cn/)
 - 状态：`active`
-- 当前修订：`1`
 - 发布时间：未提供
 - 本站收录/迁入时间：`2026-11-29`
 - 原文：http://net.c4best.cn/
@@ -93,9 +92,6 @@
 - 状态：`needs-review`；倒计时：`禁止`
 - 依据：2026 年竞赛规程（`official-notice`，`https://oss.moocollege.com/competition-platform/news/file/0/qC7qzdBR_1772807923359.pdf`）
 
-## 依据与修订
-
-- 修订 `1`：状态 `active`，记录时间 未提供，内容摘要 `5b23a9502e05`
 
 ## 结构化元数据
 

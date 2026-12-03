@@ -1,0 +1,88 @@
+// Only public, same-origin GET resources enter this cache. No install-time crawl.
+const CACHE = "zyyc-web-public-2";
+const MAX_ENTRIES = 160;
+const SLOW_NETWORK_MS = 3000;
+self.addEventListener("activate", (event) =>
+  event.waitUntil((async () => {
+    for (const name of await caches.keys())
+      if (name.startsWith('zyyc-web-public-') && name !== CACHE) await caches.delete(name);
+    await self.clients.claim();
+  })()),
+);
+self.addEventListener("fetch", (event) => {
+  const req = event.request,
+    url = new URL(req.url);
+  if (
+    req.method !== "GET" ||
+    url.origin !== self.location.origin ||
+    req.headers.has("authorization") ||
+    req.headers.has("range")
+  )
+    return;
+  if (!(
+    url.pathname === "/" ||
+    /\.(html|css|js|mjs|json|webp|svg|woff2|png|jpg|md)$/.test(url.pathname)
+  ))
+    return;
+  if (
+    [...url.searchParams.keys()].some(
+      (k) => !["id", "v", "review", "return"].includes(k),
+    )
+  )
+    return;
+  event.respondWith(
+    (async () => {
+      let cache, saved;
+      try {
+        cache = await caches.open(CACHE);
+        saved = await cache.match(req);
+      } catch {
+        return fetch(req);
+      }
+      if (saved && url.pathname.startsWith("/_astro/")) return saved;
+      const network = (async () => { try {
+        const response = await fetch(req);
+        if (response.status >= 500 && saved) return saved;
+        if (
+          response.ok &&
+          response.type === "basic" &&
+          !response.redirected &&
+          !/private|no-store/i.test(response.headers.get("Cache-Control") || "")
+        ) {
+          if (url.pathname.endsWith('.json')) {
+            try {
+              if (!/application\/(?:[\w.+-]*\+)?json/i.test(response.headers.get('Content-Type') || '')) throw Error('unexpected content type');
+              await response.clone().json();
+            } catch { return saved || response; }
+          }
+          const copy = response.clone();
+          event.waitUntil(
+            (async () => {
+              await cache.put(req, copy);
+              const keys = await cache.keys();
+              await Promise.all(
+                keys
+                  .slice(0, Math.max(0, keys.length - MAX_ENTRIES))
+                  .map((k) => cache.delete(k)),
+              );
+            })().catch(() => {}),
+          );
+        }
+        return response;
+      } catch (error) {
+        if (saved) return saved;
+        throw error;
+      } })();
+      if (!saved) return network;
+      // Return an already visited page on a stalled connection, while the
+      // successful late response can still refresh the public cache.
+      event.waitUntil(network.then(() => {}).catch(() => {}));
+      let timeout;
+      try {
+        return await Promise.race([network, new Promise((resolve) => {
+          timeout = setTimeout(() => resolve(saved), SLOW_NETWORK_MS);
+        })]);
+      } finally { clearTimeout(timeout); }
+    })(),
+  );
+});

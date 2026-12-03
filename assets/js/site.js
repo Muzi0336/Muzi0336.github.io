@@ -437,12 +437,57 @@
     }, true);
   }
 
+  function setupGithubStars() {
+    var link = document.querySelector('[data-github-repo]');
+    if (!link) return;
+    var target = link.querySelector('[data-github-star-count]');
+    var repo = (link.getAttribute('data-github-repo') || '').trim();
+    if (!target || !repo) return;
+
+    function renderCount(value) {
+      var count = Number(value);
+      if (!Number.isFinite(count) || count < 0) return;
+      var label = new Intl.NumberFormat('zh-CN', {
+        notation: 'compact',
+        maximumFractionDigits: 1
+      }).format(count);
+      target.textContent = label;
+      link.setAttribute('aria-label', 'GitHub 仓库，当前 Star 数 ' + count);
+      link.title = 'GitHub 仓库 · Star ' + count;
+    }
+
+    var cacheKey = 'zyyc.github-stars.' + repo;
+    try {
+      var cached = JSON.parse(sessionStorage.getItem(cacheKey) || 'null');
+      if (cached && Number.isFinite(cached.value) && Date.now() - cached.time < 15 * 60 * 1000) {
+        renderCount(cached.value);
+      }
+    } catch (error) { }
+
+    fetch('https://api.github.com/repos/' + repo, {
+      headers: { Accept: 'application/vnd.github+json' }
+    }).then(function (response) {
+      if (!response.ok) throw new Error('GitHub API ' + response.status);
+      return response.json();
+    }).then(function (data) {
+      if (!data || !Number.isFinite(data.stargazers_count)) return;
+      renderCount(data.stargazers_count);
+      try {
+        sessionStorage.setItem(cacheKey, JSON.stringify({
+          value: data.stargazers_count,
+          time: Date.now()
+        }));
+      } catch (error) { }
+    }).catch(function () { });
+  }
+
   var nav = renderNav();
   repairLogo();
   if (nav) setupMobileNav(nav);
   setupSectionNavigation();
   var portalMotion = setupPortalMotion();
   setupLinkTitles();
+  setupGithubStars();
 
   window.addEventListener('pageshow', function (event) {
     if (event.persisted && portalMotion) portalMotion.restore();

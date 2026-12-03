@@ -5,17 +5,12 @@
 - 公告 ID：`catalog-analysis-2023-main-015-official-b2dfe0cc0775aac2562b`
 - 来源：[catalog-analysis-2023-main-015-official](https://ucc.fltrp.com/c/2026-11-06/545130.shtml)
 - 状态：`needs-review`
-- 当前修订：`2`
 - 发布时间：未提供
 - 本站收录/迁入时间：`2026-12-03`
 - 原文：https://ucc.fltrp.com/c/2026-11-06/545130.shtml
 
 ## 阶段
 
-## 依据与修订
-
-- 修订 `1`：状态 `needs-review`，记录时间 2026-12-02T18:00:55.076Z，内容摘要 `3b2af0e58f10`
-- 修订 `2`：状态 `needs-review`，记录时间 2026-12-03T13:07:30.596Z，内容摘要 `87327108ba5a`
 
 ## 结构化元数据
 

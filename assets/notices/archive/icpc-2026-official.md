@@ -5,7 +5,6 @@
 - 公告 ID：`icpc-2026-official`
 - 来源：[ICPC 北京总部与全球官网](https://icpc.pku.edu.cn/)
 - 状态：`active`
-- 当前修订：`1`
 - 发布时间：未提供
 - 本站收录/迁入时间：`2026-11-29`
 - 原文：https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm
@@ -147,9 +146,6 @@
 - 状态：`needs-review`；倒计时：`禁止`
 - 依据：ICPC 西安站参赛指南（`official-notice`，`https://icpc.pku.edu.cn/tzgg/f5516ebbc85f414a89224a1adf91a380.htm`）
 
-## 依据与修订
-
-- 修订 `1`：状态 `active`，记录时间 未提供，内容摘要 `0f89eef09600`
 
 ## 结构化元数据
 

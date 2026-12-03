@@ -5,7 +5,6 @@
 - 公告 ID：`challenge-cup-20-2027`
 - 来源：[挑战杯官网 · 竞赛章程与赛事通知](https://www.tiaozhanbei.net/rules)
 - 状态：`active`
-- 当前修订：`1`
 - 发布时间：未提供
 - 本站收录/迁入时间：`2026-11-29`
 - 原文：https://www.tiaozhanbei.net/rules
@@ -48,9 +47,6 @@
 - 状态：`needs-review`；倒计时：`禁止`
 - 依据：挑战杯竞赛章程与高校第二十届通知（`official-notice`，`https://www.tiaozhanbei.net/rules`）
 
-## 依据与修订
-
-- 修订 `1`：状态 `active`，记录时间 未提供，内容摘要 `c4ed7b5b68db`
 
 ## 结构化元数据
 

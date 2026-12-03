@@ -1,0 +1,67 @@
+---
+import Site from "../layouts/Site.astro";
+import AiDemo from "../components/AiDemo.vue";
+---
+
+<Site title="AI问学" section="AI问学" footer="ai">
+  <section class="portal-heading" aria-labelledby="aiTitle">
+    <div class="portal-heading-copy">
+      <p class="portal-context">
+        <span>先试提示</span>
+        <b>再追问</b>
+        <span aria-hidden="true">/</span>
+        <span>回答需回到原题核对</span>
+      </p>
+      <h1 id="aiTitle">AI问学</h1>
+      <p>用真实题目演示怎样把“我不会”拆成可回答的卡点。下方示例是预置内容，不会调用接口。</p>
+    </div>
+    <div class="portal-heading-links" aria-label="AI问学快捷入口">
+      <a href="#demo">交互示例</a>
+      <a href="#setup">配置说明</a>
+    </div>
+  </section>
+
+  <section class="portal-section demo-section" id="demo" aria-labelledby="demoTitle">
+    <div class="section-heading">
+      <div>
+        <h2 id="demoTitle">从《数据加密》的一次卡点开始</h2>
+        <p>左侧是一次真实错误尝试，右侧切换三层回答。每次切换只改变本地预置内容。</p>
+      </div>
+    </div>
+    <AiDemo client:load />
+  </section>
+
+  <section class="portal-section" aria-labelledby="usesTitle">
+    <div class="section-heading">
+      <div>
+        <h2 id="usesTitle">适合询问的卡点</h2>
+        <p>带上你的推导、样例结果和具体看不懂的位置，回答更容易落到当前题目。</p>
+      </div>
+    </div>
+    <div class="ask-ledger">
+      <div><b>解释错因</b><span>“第 2 位应该减 2，我的代码为什么只减了 1？”</span></div>
+      <div><b>核对状态定义</b><span>“我的 DP 状态表示前 i 个元素，是否漏掉必须记录的限制？”</span></div>
+      <div><b>比较两种写法</b><span>“这段循环与参考代码等价吗？边界条件差在哪里？”</span></div>
+      <div><b>确定下一步</b><span>“我已经想到前缀和，但不会处理重复区间，下一步检查什么？”</span></div>
+    </div>
+  </section>
+
+  <section class="portal-section" id="setup" aria-labelledby="setupTitle">
+    <div class="section-heading">
+      <div>
+        <h2 id="setupTitle">在原题里使用 AI</h2>
+        <p>真正需要追问时，先打开题目页，在已配置接口的帮助下继续讨论；静态提示和代码始终可离线阅读。</p>
+      </div>
+    </div>
+    <div class="setup-ledger">
+      <div class="setup-copy">
+        <b>需要准备</b>
+        <p>服务商提供的 Base URL、模型名和 API Key。保存后可返回刚才的题目；配置只存在当前浏览器。</p>
+        <p>只在题目页主动追问时发送请求，费用与额度按你选择的服务商规则结算。</p>
+      </div>
+      <div class="setup-actions">
+        <a class="portal-button" href="/tools/settings/index.html?return=/problems/algorithm/q.html%3Fid%3D269#ai">配置后返回《数据加密》</a>
+      </div>
+    </div>
+  </section>
+</Site>

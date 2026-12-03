@@ -5,17 +5,12 @@
 - 公告 ID：`mcm-2026-pdf-backup-official`
 - 来源：[mcm-2026-pdf-backup](https://www.mcm.edu.cn/upload_cn/node/779/D3txF20S95f4041e22b41b4a1f9e0e22ac8a1389.pdf)
 - 状态：`needs-review`
-- 当前修订：`2`
 - 发布时间：未提供
 - 本站收录/迁入时间：`2026-12-02`
 - 原文：https://www.mcm.edu.cn/upload_cn/node/779/D3txF20S95f4041e22b41b4a1f9e0e22ac8a1389.pdf
 
 ## 阶段
 
-## 依据与修订
-
-- 修订 `1`：状态 `needs-review`，记录时间 2026-12-02T17:40:40.451Z，内容摘要 `91e86cb608e1`
-- 修订 `2`：状态 `needs-review`，记录时间 2026-12-02T18:00:55.076Z，内容摘要 `74adbc8e8f0a`
 
 ## 结构化元数据
 

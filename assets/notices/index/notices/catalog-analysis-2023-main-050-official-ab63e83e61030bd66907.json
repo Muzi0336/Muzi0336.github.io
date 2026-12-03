@@ -1,5 +1,4 @@
 {
-  "revision": 1,
   "recordedAt": "2026-12-02T18:20:46.099Z",
   "archivedAt": "2026-12-02",
   "status": "needs-review",
@@ -44,70 +43,5 @@
     "family": "catalog-analysis-2023-main-050-official",
     "tier": "primary"
   },
-  "revisions": [
-    {
-      "revision": 1,
-      "recordedAt": "2026-12-02T18:20:46.099Z",
-      "archivedAt": "2026-12-02",
-      "status": "needs-review",
-      "contentHash": "c83a9f0cdbe39bb32d618d7ebd3dacea0e8f6262ca53166546cfdf054eb806e8",
-      "summary": "！！请详细阅读这个投稿类别的诠释，不符合类别主题要求的一律不能获奖。 本类别鼓励围绕原创角色形象、视觉符号或故事设定，开发具备市场转化价值的IP产品。 作品应兼具视觉辨识度与延展潜力，既可量产、又具收藏和使用价值的文创衍生品，也可以是融合情感关怀与实用功能的创意设计，赋予IP更多社会意义与日常陪伴力。我们鼓励参赛者以创意驱动原创IP的孵化与转化，探索高校原创内容的实践落地之路。 学生参赛创造符号型 IP，可从定位符号内核、设计互动机制、适配传播场景、赋予情感价值及优化迭代运营等方面入手，符号型 IP 通常没有复杂的故事背景，可以凭借独特的符号特征和强大的社交互动能力占领市场。以 &ldquo;轻叙事、重符号、强互动&rdquo; 的模式，在碎片化传播语境下拓展了情感消费的新业态，让产品在与消费者的互动中，提供更多的情感体验和社交属性。 静态作品要求： 提交格式为JPG、GIF或PNG。色彩模式RGB、分辨率300dpi，每张图片大小不超过10M，提交张数不超过30张。如需做成展板，标准竖版A3尺寸 （297mm x 420mm） ★★重要参赛须知： 1. 所有投稿作品 严禁在中国好创意"
-    }
-  ],
-  "stages": [],
-  "history": [
-    {
-      "revision": 1,
-      "recordedAt": "2026-12-02T18:20:46.099Z",
-      "archivedAt": "2026-12-02",
-      "status": "needs-review",
-      "changes": [
-        {
-          "field": "attachments",
-          "from": null,
-          "to": "[]"
-        },
-        {
-          "field": "publishedAt",
-          "from": null,
-          "to": "2026-06-24"
-        },
-        {
-          "field": "relations",
-          "from": null,
-          "to": "[]"
-        },
-        {
-          "field": "reviewReason",
-          "from": null,
-          "to": "metadata-only-not-student-schedule, official-document-without-confirmed-schedule, track-and-information-review-required"
-        },
-        {
-          "field": "scope",
-          "from": null,
-          "to": "{\"season\":\"\",\"region\":\"\",\"group\":\"常规赛\",\"stage\":\"\"}"
-        },
-        {
-          "field": "status",
-          "from": null,
-          "to": "needs-review"
-        },
-        {
-          "field": "summary",
-          "from": null,
-          "to": "！！请详细阅读这个投稿类别的诠释，不符合类别主题要求的一律不能获奖。 本类别鼓励围绕原创角色形象、视觉符号或故事设定，开发具备市场转化价值的IP产品。 作品应兼具视觉辨识度与延展潜力，既可量产、又具收藏和使用价值的文创衍生品，也可以是融合情感关怀与实用功能的创意设计，赋予IP更多社会意义与日常陪伴力。我们鼓励参赛者以创意驱动原创IP的孵化与转化，探索高校原创内容的实践落地之路。 学生参赛创造符号型 IP，可从定位符号内核、设计互动机制、适配传播场景、赋予情感价值及优化迭代运营等方面入手，符号型 IP 通常没有复杂的故事背景，可以凭借独特的符号特征和强大的社交互动能力占领市场。以 &ldquo;轻叙事、重符号、强互动&rdquo; 的模式，在碎片化传播语境下拓展了情感消费的新业态，让产品在与消费者的互动中，提供更多的情感体验和社交属性。 静态作品要求： 提交格式为JPG、GIF或PNG。色彩模式RGB、分辨率300dpi，每张图片大小不超过10M，提交张数不超过30张。如需做成展板，标准竖版A3尺寸 （297mm x 420mm） ★★重要参赛须知： 1. 所有投稿作品 严禁在中国好创意"
-        },
-        {
-          "field": "title",
-          "from": null,
-          "to": "符号化IP产品类"
-        },
-        {
-          "field": "url",
-          "from": null,
-          "to": "https://www.cdec.org.cn/articleDetail/2382"
-        }
-      ]
-    }
-  ]
+  "stages": []
 }

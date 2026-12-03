@@ -5,16 +5,12 @@
 - 公告 ID：`catalog-analysis-2023-main-051-official-d03e1add2188fd30b747`
 - 来源：[catalog-analysis-2023-main-051-official](https://www.caairobot.com/post/notification-guangdong-craic2026/)
 - 状态：`needs-review`
-- 当前修订：`1`
 - 发布时间：未提供
 - 本站收录/迁入时间：`2026-12-02`
 - 原文：https://www.caairobot.com/post/notification-guangdong-craic2026
 
 ## 阶段
 
-## 依据与修订
-
-- 修订 `1`：状态 `needs-review`，记录时间 2026-12-02T18:00:55.076Z，内容摘要 `cb46a5d38be0`
 
 ## 结构化元数据
 

@@ -155,9 +155,9 @@
     return labels[String(type || '')] || '关联';
   }
 
-  function evidenceMarkup(evidence) {
+  function evidenceMarkup(evidence, fallbackUrl) {
     if (!evidence || typeof evidence !== 'object') return '';
-    var locator = href(evidence.locator);
+    var evidenceUrl = href(evidence.locator) || href(fallbackUrl);
     var location = [];
     if (evidence.page) location.push('第 ' + escapeHtml(String(evidence.page)) + ' 页');
     if (evidence.paragraph) location.push('第 ' + escapeHtml(String(evidence.paragraph)) + ' 段');
@@ -169,10 +169,10 @@
       '<p>' + escapeHtml(evidence.label || evidence.kind || '官方来源') +
       (location.length ? ' · ' + location.join(' · ') : '') + '</p>' +
       (evidence.excerpt ? '<blockquote>' + escapeHtml(evidence.excerpt) + '</blockquote>' : '') +
-      '<p>' + (locator
-        ? '<a href="' + escapeHtml(locator) + '" target="_blank" rel="noopener noreferrer">' +
-          escapeHtml(evidence.locator) + '</a>'
-        : escapeHtml(evidence.locator || '未提供定位')) + verification + '</p></details>';
+      '<p>' + (evidenceUrl
+        ? '<a href="' + escapeHtml(evidenceUrl) + '" target="_blank" rel="noopener noreferrer">' +
+          escapeHtml(evidenceUrl) + '</a>'
+        : '来源网址待补充') + verification + '</p></details>';
   }
 
   function stageMarkup(notice, stage, activeId) {
@@ -196,7 +196,7 @@
       (detailLink ? '<a href="' + escapeHtml(detailLink) + '">本节点链接</a>' : '') +
       (practice ? '<a href="' + escapeHtml(practice.href) + '">' +
         escapeHtml(practice.label) + '</a>' : '') + '</div>' +
-      evidenceMarkup(stage.evidence) + '</section>';
+      evidenceMarkup(stage.evidence, notice.url || notice.source && notice.source.href) + '</section>';
   }
 
   function renderError(message) {
@@ -274,20 +274,12 @@
     var track = notice.track || (dataApi && dataApi.trackFor &&
       dataApi.trackFor(notice.contestId, notice.trackId));
     var source = notice.source;
-    var sourceMarkup = '';
-    if (source && source.label) {
-      sourceMarkup = source.href
-        ? '<a href="' + escapeHtml(href(source.href)) + '" target="_blank" ' +
-          'rel="noopener noreferrer">' + escapeHtml(source.label) + '</a>'
-        : escapeHtml(source.label);
-    }
     var officialUrl = href(notice.url);
-    if (officialUrl && (!source || !source.href ||
-        href(source.href) !== officialUrl)) {
-      sourceMarkup += (sourceMarkup ? ' · ' : '') + '<a href="' +
-        escapeHtml(officialUrl) + '" target="_blank" rel="noopener noreferrer">官方原文</a>';
-    }
-    var archiveHref = href('assets/notices/archive/' + encodeURIComponent(id) + '.md');
+    var sourceUrl = officialUrl || href(source && source.href);
+    var sourceMarkup = sourceUrl
+      ? '<a href="' + escapeHtml(sourceUrl) + '" target="_blank" rel="noopener noreferrer">' +
+        escapeHtml(sourceUrl) + '</a>'
+      : '';
     var attachments = Array.isArray(notice.attachments) ? notice.attachments : [];
     var attachmentMarkup = attachments.map(function (attachment) {
       var attachmentHref = href(attachment.href);
@@ -312,32 +304,6 @@
           escapeHtml(relationLabel(relation.type) + ' · ' + label) + '</a>'
         : '';
     }).join('');
-    var revisions = Array.isArray(notice.revisions) ? notice.revisions : [];
-    var history = Array.isArray(notice.history) ? notice.history : [];
-    var historyByRevision = {};
-    history.forEach(function (entry) {
-      historyByRevision[String(entry.revision)] = Array.isArray(entry.changes)
-        ? entry.changes
-        : [];
-    });
-    function historyValue(value) {
-      return value === null || value === undefined || value === ''
-        ? '未设置'
-        : String(value);
-    }
-    var revisionMarkup = revisions.map(function (revision) {
-      var changes = historyByRevision[String(revision.revision)] || [];
-      return '<li><b>修订 ' + escapeHtml(String(revision.revision)) + '</b>' +
-        '<span>' + escapeHtml(statusLabel(revision.status)) + '</span>' +
-        (revision.recordedAt ? '<time>' + escapeHtml(formatDate(revision.recordedAt)) +
-          '</time>' : revision.archivedAt ? '<time>本站收录/迁入 · ' +
-          escapeHtml(formatDate(revision.archivedAt)) + '</time>' : '') +
-        (changes.length ? '<ul class="notice-detail-history">' + changes.map(function (change) {
-          return '<li><code>' + escapeHtml(change.field) + '</code><del>' +
-            escapeHtml(historyValue(change.from)) + '</del><ins>' +
-            escapeHtml(historyValue(change.to)) + '</ins></li>';
-        }).join('') + '</ul>' : '') + '</li>';
-    }).join('');
     var stages = Array.isArray(notice.stages) ? notice.stages : [];
     main.innerHTML = '<article class="notice-detail-article"><header class="notice-detail-head">' +
       '<p class="notice-detail-kicker">' + escapeHtml(notice.contestName || contest && contest.name ||
@@ -345,14 +311,12 @@
         ? ' · ' + escapeHtml(notice.trackName || track.name)
         : '') + '</p><h1>' + escapeHtml(notice.title || '赛事通知') + '</h1>' +
       (notice.summary ? '<p class="notice-detail-summary">' + escapeHtml(notice.summary) + '</p>' : '') +
-      '<p class="notice-detail-revision">修订 ' + escapeHtml(String(notice.revision || 1)) +
-      ' · ' + escapeHtml(statusLabel(notice.status)) + '</p>' +
+      '<p class="notice-detail-status">' + escapeHtml(statusLabel(notice.status)) + '</p>' +
       '<div class="notice-detail-actions"><a class="portal-button secondary" href="' +
       escapeHtml(href('contests.html#notice-archive')) + '">返回通知档案</a>' +
       (officialUrl ? '<a class="text-link" href="' +
         escapeHtml(officialUrl) + '" target="_blank" rel="noopener noreferrer">官方原文</a>' : '') +
-      (archiveHref ? '<a class="text-link" href="' +
-        escapeHtml(archiveHref) + '">本站归档 Markdown</a>' : '') + '</div>' +
+      '</div>' +
       '<p class="notice-detail-source">来源：' + (sourceMarkup || '待补充') +
       (notice.archivedAt ? ' · 本站收录/迁入：' +
         escapeHtml(formatDate(notice.archivedAt)) + '（非官方发布时间）' : '') +
@@ -360,8 +324,6 @@
       (attachmentMarkup ? '<div class="notice-detail-attachments"><b>附件</b>' +
         attachmentMarkup + '</div>' : '') +
       materialMarkup(notice) +
-      (revisionMarkup ? '<section class="notice-detail-revisions"><h2>修订记录</h2><ol>' +
-        revisionMarkup + '</ol></section>' : '') +
       '<nav class="notice-detail-stage-nav" aria-label="通知阶段">' +
       stages.map(function (stage) {
         return '<a href="#' + escapeHtml(encodeURIComponent(stage.id)) + '">' +

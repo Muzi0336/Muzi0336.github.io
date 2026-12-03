@@ -5,7 +5,6 @@
 - 公告 ID：`cmit-2026-official`
 - 来源：[cmit-2026](https://www.cmit.cn/html/tongzhigonggao/show-144-45826-1.html)
 - 状态：`needs-review`
-- 当前修订：`4`
 - 发布时间：未提供
 - 本站收录/迁入时间：`2026-12-02`
 - 原文：https://www.cmit.cn/html/tongzhigonggao/show-144-45826-1.html
@@ -94,12 +93,6 @@
 - 状态：`needs-review`；倒计时：`禁止`
 - 依据：专项赛指南规定 11 月 6 日，但赛后公告称主系统已于 10 月 23 日锁定（`official-notice`，`https://www.cmit.cn/html/tongzhigonggao/show-144-45835-1.html`）
 
-## 依据与修订
-
-- 修订 `1`：状态 `active`，记录时间 未提供，内容摘要 `8087c0f35dae`
-- 修订 `2`：状态 `needs-review`，记录时间 2026-12-02T15:36:13.924Z，内容摘要 `ad4ef8e23715`
-- 修订 `3`：状态 `needs-review`，记录时间 2026-12-02T17:11:47.265Z，内容摘要 `0b870888e13e`
-- 修订 `4`：状态 `needs-review`，记录时间 2026-12-02T18:00:55.076Z，内容摘要 `e31e8c85a0a5`
 
 ## 结构化元数据
 

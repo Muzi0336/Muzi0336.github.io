@@ -5,7 +5,6 @@
 - 公告 ID：`lanqiao-design-source-official-timeline`
 - 来源：[lanqiao-design-source](https://design.lanqiao.cn/lanqiaobei-fe/assets/index-d315846f.js)
 - 状态：`needs-review`
-- 当前修订：`3`
 - 发布时间：未提供
 - 本站收录/迁入时间：`2026-12-02`
 - 原文：https://design.lanqiao.cn/lanqiaobei-fe/assets/index-d315846f.js
@@ -19,14 +18,9 @@
 - 类型：`announcement`
 - 时间：18届赛事日程：2026年10月-2027年4月；2027年5月；2027年5月-6月；2027年6月
 - 状态：`needs-review`；倒计时：`禁止`
-- 依据：官方公告原文（`official-notice`，`notice:official-timeline#body`）
+- 依据：官方公告原文（`official-notice`，`https://design.lanqiao.cn/lanqiaobei-fe/assets/index-d315846f.js`）
 - 原文摘录：18届赛事日程：2026年10月-2027年4月；2027年5月；2027年5月-6月；2027年6月
 
-## 依据与修订
-
-- 修订 `1`：状态 `needs-review`，记录时间 2026-12-02T16:43:39.116Z，内容摘要 `ff43f7deb6c4`
-- 修订 `2`：状态 `needs-review`，记录时间 2026-12-02T17:11:47.265Z，内容摘要 `6fc68e2f83b4`
-- 修订 `3`：状态 `needs-review`，记录时间 2026-12-02T18:00:55.076Z，内容摘要 `b53968b6e941`
 
 ## 结构化元数据
 

@@ -5,16 +5,12 @@
 - 公告 ID：`catalog-analysis-2023-main-041-official-4be8d00f9d6e629d083a`
 - 来源：[catalog-analysis-2023-main-041-official](https://www.ksup.cn/prod-api/content/noticeInfo/public/16)
 - 状态：`needs-review`
-- 当前修订：`1`
 - 发布时间：`2026-07-20`
 - 本站收录/迁入时间：`2026-12-02`
 - 原文：https://www.ksup.cn/prod-api/content/noticeInfo/public/16
 
 ## 阶段
 
-## 依据与修订
-
-- 修订 `1`：状态 `needs-review`，记录时间 2026-12-02T18:38:32.734Z，内容摘要 `7ab2873bd2f5`
 
 ## 结构化元数据
 

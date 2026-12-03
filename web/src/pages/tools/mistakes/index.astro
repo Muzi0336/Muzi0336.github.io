@@ -1,0 +1,41 @@
+---
+import Site from "../../../layouts/Site.astro";
+import Review from '../../../components/Review.vue';
+import "../../../styles/mistakes.css";
+---
+
+<Site title="温故集" bodyClass="review-page" section="温故集">
+  <div class="wrap review-native">
+    <Review client:load />
+    <noscript>需要启用 JavaScript 才能读取本机错题。</noscript>
+  </div>
+</Site>
+<style is:global>
+  .review-page .portal-main {
+    max-width: none;
+    padding: 0;
+  }
+
+  .review-page .review-native {
+    padding-bottom: 76px;
+  }
+
+  .review-page .review-native .hero,
+  .review-page .review-native .cat-grid,
+  .review-page .review-native .detail {
+    width: min(1280px, calc(100% - 48px));
+    margin-inline: auto;
+  }
+
+  .review-page .review-native .cat-grid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+
+  @media (max-width: 820px) {
+    .review-page .review-native .hero,
+    .review-page .review-native .cat-grid,
+    .review-page .review-native .detail {
+      width: min(100% - 32px, 1280px);
+    }
+  }
+</style>

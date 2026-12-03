@@ -1,0 +1,39 @@
+import { resolve } from "node:path";
+import { cpSync, mkdirSync, renameSync, readFileSync, writeFileSync, readdirSync } from "node:fs";
+import ts from "typescript";
+import pack from "../../.github/scripts/package-site.cjs";
+
+const source = resolve("../.cache/web-compat");
+const out = resolve("../.cache/web-site");
+pack.packageSite({ output: source });
+for (const tool of ["mistakes", "settings"]) {
+  mkdirSync(resolve(out, "tools", tool), { recursive: true });
+  renameSync(
+    resolve(out, "tools", tool + ".html"),
+    resolve(out, "tools", tool, "index.html"),
+  );
+}
+// The generator owns new routes; the public allowlist supplies only missing legacy resources.
+cpSync(source, out, { recursive: true, force: false, errorOnExist: false });
+cpSync(
+  resolve(source, "tools/mistakes/index.html"),
+  resolve(out, "tools/mistakes/classic.html"),
+);
+const runtimePath = resolve(out, 'assets/records/study-store.js');
+mkdirSync(resolve(out, 'assets/records'), { recursive: true });
+writeFileSync(runtimePath, ts.transpileModule(readFileSync('src/records/runtime.ts', 'utf8'), {
+  compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
+}).outputText);
+// Inject before any legacy script without editing the live source or changing
+// its script execution order, query parameters, anchors, or public URLs.
+function attachRuntime(directory) {
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    const path = resolve(directory, entry.name);
+    if (entry.isDirectory()) attachRuntime(path);
+    else if (entry.name.endsWith('.html')) {
+      const html = readFileSync(path, 'utf8');
+      if (/<head\b[^>]*>/i.test(html)) writeFileSync(path, html.replace(/<head\b[^>]*>/i, '$&<script src="/assets/records/study-store.js"></script>'));
+    }
+  }
+}
+attachRuntime(out);

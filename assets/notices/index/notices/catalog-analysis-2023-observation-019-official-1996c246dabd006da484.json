@@ -1,5 +1,4 @@
 {
-  "revision": 2,
   "recordedAt": "2026-12-02T18:38:32.734Z",
   "archivedAt": "2026-12-02",
   "status": "needs-review",
@@ -130,96 +129,5 @@
     "family": "catalog-analysis-2023-observation-019-official",
     "tier": "primary"
   },
-  "revisions": [
-    {
-      "revision": 1,
-      "recordedAt": "2026-12-02T18:20:46.099Z",
-      "archivedAt": "2026-12-02",
-      "status": "needs-review",
-      "contentHash": "466a05ddb2372cf2083fd81147d2275150e8d01d388563ab910e3b560ac92026",
-      "summary": "附件1：第十七届全国大学生数学竞赛决赛数学类高年级获奖名单.pdf 附件2：第十七届全国大学生数学竞赛决赛数学类低年级获奖名单.pdf 附件3：第十七届全国大学生数学竞赛决赛非数学A类获奖名单.pdf 附件4：第十七届全国大学生数学竞赛决赛非数学B类获奖名单.pdf"
-    },
-    {
-      "revision": 2,
-      "recordedAt": "2026-12-02T18:38:32.734Z",
-      "archivedAt": "2026-12-02",
-      "status": "needs-review",
-      "contentHash": "affb208c05d8d25ba6e8ebb19cbd9304a535e1b8a5ebb011ae6c835962de62fe",
-      "summary": "附件1：第十七届全国大学生数学竞赛决赛数学类高年级获奖名单.pdf 附件2：第十七届全国大学生数学竞赛决赛数学类低年级获奖名单.pdf 附件3：第十七届全国大学生数学竞赛决赛非数学A类获奖名单.pdf 附件4：第十七届全国大学生数学竞赛决赛非数学B类获奖名单.pdf"
-    }
-  ],
-  "stages": [],
-  "history": [
-    {
-      "revision": 1,
-      "recordedAt": "2026-12-02T18:20:46.099Z",
-      "archivedAt": "2026-12-02",
-      "status": "needs-review",
-      "changes": [
-        {
-          "field": "attachments",
-          "from": null,
-          "to": "[{\"label\":\"附件1：第十七届全国大学生数学竞赛决赛数学类高年级获奖名单.pdf\",\"href\":\"https://www.cms.org.cn/upload/file/20260422/1776842409699322.pdf\",\"kind\":\"pdf\",\"contentType\":\"application/octet-stream\",\"digest\":\"c8600ebdf4e4409ebe57605e1522b5af7f258d896a6d2400ee6b50416ebd7109\",\"size\":342287,\"extraction\":\"poppler\"},{\"label\":\"附件2：第十七届全国大学生数学竞赛决赛数学类低年级获奖名单.pdf\",\"href\":\"https://www.cms.org.cn/upload/file/20260422/1776842417483857.pdf\",\"kind\":\"pdf\",\"contentType\":\"application/octet-stream\",\"digest\":\"4adbef67f9fb0f43724f6b83633edbbd8d90c5149bf98fad4fdf159ab5d7c4fe\",\"size\":305071,\"extraction\":\"poppler\"},{\"label\":\"附件3：第十七届全国大学生数学竞赛决赛非数学A类获奖名单.pdf\",\"href\":\"https://www.cms.org.cn/upload/file/20260422/1776842425221754.pdf\",\"kind\":\"pdf\",\"contentType\":\"application/octet-stream\",\"digest\":\"afd98c769b0bcfd0cb63d7f010918c6f7f7721a15532badeb70723d7198a7a2f\",\"size\":366919,\"extraction\":\"poppler\"},{\"label\":\"附件4：第十七届全国大学生数学竞赛决赛非数学B类获奖名单.pdf\",\"href\":\"https://www.cms.org.cn/upload/file/20260422/1776842432445172.pdf\",\"kind\":\"pdf\",\"contentType\":\"application/octet-stream\",\"digest\":\"630acebc30ec92470db77bab74ab13523de6a26c23974e3b011a4dd7a71bcc7e\",\"size\":246024,\"extraction\":\"poppler\"},{\"label\":\"1776842442100027.jpg\",\"href\":\"https://www.cms.org.cn/upload/image/20260422/1776842442100027.jpg\",\"kind\":\"image\",\"contentType\":\"image/jpeg\",\"digest\":\"e961d2a0362ee126e4975b217f1249d1c3ac5a3a96993e22845d83a91c106247\",\"size\":281122,\"extraction\":\"failed\"}]"
-        },
-        {
-          "field": "publishedAt",
-          "from": null,
-          "to": "2026-04-22"
-        },
-        {
-          "field": "relations",
-          "from": null,
-          "to": "[]"
-        },
-        {
-          "field": "reviewReason",
-          "from": null,
-          "to": "document-parse-failed, metadata-only-not-student-schedule, official-document-without-confirmed-schedule, track-and-information-review-required"
-        },
-        {
-          "field": "scope",
-          "from": null,
-          "to": "{\"season\":\"\",\"region\":\"全国\",\"group\":\"\",\"stage\":\"决赛\"}"
-        },
-        {
-          "field": "status",
-          "from": null,
-          "to": "needs-review"
-        },
-        {
-          "field": "summary",
-          "from": null,
-          "to": "附件1：第十七届全国大学生数学竞赛决赛数学类高年级获奖名单.pdf 附件2：第十七届全国大学生数学竞赛决赛数学类低年级获奖名单.pdf 附件3：第十七届全国大学生数学竞赛决赛非数学A类获奖名单.pdf 附件4：第十七届全国大学生数学竞赛决赛非数学B类获奖名单.pdf"
-        },
-        {
-          "field": "title",
-          "from": null,
-          "to": "第十七届全国大学生数学竞赛决赛获奖名单"
-        },
-        {
-          "field": "url",
-          "from": null,
-          "to": "https://www.cms.org.cn/article/1434.html"
-        }
-      ]
-    },
-    {
-      "revision": 2,
-      "recordedAt": "2026-12-02T18:38:32.734Z",
-      "archivedAt": "2026-12-02",
-      "status": "needs-review",
-      "changes": [
-        {
-          "field": "attachments",
-          "from": "[{\"label\":\"附件1：第十七届全国大学生数学竞赛决赛数学类高年级获奖名单.pdf\",\"href\":\"https://www.cms.org.cn/upload/file/20260422/1776842409699322.pdf\",\"kind\":\"pdf\",\"contentType\":\"application/octet-stream\",\"digest\":\"c8600ebdf4e4409ebe57605e1522b5af7f258d896a6d2400ee6b50416ebd7109\",\"size\":342287,\"extraction\":\"poppler\"},{\"label\":\"附件2：第十七届全国大学生数学竞赛决赛数学类低年级获奖名单.pdf\",\"href\":\"https://www.cms.org.cn/upload/file/20260422/1776842417483857.pdf\",\"kind\":\"pdf\",\"contentType\":\"application/octet-stream\",\"digest\":\"4adbef67f9fb0f43724f6b83633edbbd8d90c5149bf98fad4fdf159ab5d7c4fe\",\"size\":305071,\"extraction\":\"poppler\"},{\"label\":\"附件3：第十七届全国大学生数学竞赛决赛非数学A类获奖名单.pdf\",\"href\":\"https://www.cms.org.cn/upload/file/20260422/1776842425221754.pdf\",\"kind\":\"pdf\",\"contentType\":\"application/octet-stream\",\"digest\":\"afd98c769b0bcfd0cb63d7f010918c6f7f7721a15532badeb70723d7198a7a2f\",\"size\":366919,\"extraction\":\"poppler\"},{\"label\":\"附件4：第十七届全国大学生数学竞赛决赛非数学B类获奖名单.pdf\",\"href\":\"https://www.cms.org.cn/upload/file/20260422/1776842432445172.pdf\",\"kind\":\"pdf\",\"contentType\":\"application/octet-stream\",\"digest\":\"630acebc30ec92470db77bab74ab13523de6a26c23974e3b011a4dd7a71bcc7e\",\"size\":246024,\"extraction\":\"poppler\"},{\"label\":\"1776842442100027.jpg\",\"href\":\"https://www.cms.org.cn/upload/image/20260422/1776842442100027.jpg\",\"kind\":\"image\",\"contentType\":\"image/jpeg\",\"digest\":\"e961d2a0362ee126e4975b217f1249d1c3ac5a3a96993e22845d83a91c106247\",\"size\":281122,\"extraction\":\"failed\"}]",
-          "to": "[{\"label\":\"附件1：第十七届全国大学生数学竞赛决赛数学类高年级获奖名单.pdf\",\"href\":\"https://www.cms.org.cn/upload/file/20260422/1776842409699322.pdf\",\"kind\":\"pdf\",\"contentType\":\"application/octet-stream\",\"digest\":\"c8600ebdf4e4409ebe57605e1522b5af7f258d896a6d2400ee6b50416ebd7109\",\"size\":342287,\"extraction\":\"poppler\"},{\"label\":\"附件2：第十七届全国大学生数学竞赛决赛数学类低年级获奖名单.pdf\",\"href\":\"https://www.cms.org.cn/upload/file/20260422/1776842417483857.pdf\",\"kind\":\"pdf\",\"contentType\":\"application/octet-stream\",\"digest\":\"4adbef67f9fb0f43724f6b83633edbbd8d90c5149bf98fad4fdf159ab5d7c4fe\",\"size\":305071,\"extraction\":\"poppler\"},{\"label\":\"附件3：第十七届全国大学生数学竞赛决赛非数学A类获奖名单.pdf\",\"href\":\"https://www.cms.org.cn/upload/file/20260422/1776842425221754.pdf\",\"kind\":\"pdf\",\"contentType\":\"application/octet-stream\",\"digest\":\"afd98c769b0bcfd0cb63d7f010918c6f7f7721a15532badeb70723d7198a7a2f\",\"size\":366919,\"extraction\":\"poppler\"},{\"label\":\"附件4：第十七届全国大学生数学竞赛决赛非数学B类获奖名单.pdf\",\"href\":\"https://www.cms.org.cn/upload/file/20260422/1776842432445172.pdf\",\"kind\":\"pdf\",\"contentType\":\"application/octet-stream\",\"digest\":\"630acebc30ec92470db77bab74ab13523de6a26c23974e3b011a4dd7a71bcc7e\",\"size\":246024,\"extraction\":\"poppler\"},{\"label\":\"1776842442100027.jpg\",\"href\":\"https://www.cms.org.cn/upload/image/20260422/1776842442100027.jpg\",\"kind\":\"image\",\"contentType\":\"image/jpeg\",\"digest\":\"e961d2a0362ee126e4975b217f1249d1c3ac5a3a96993e22845d83a91c106247\",\"size\":281122,\"extraction\":\"ocr\"}]"
-        },
-        {
-          "field": "reviewReason",
-          "from": "document-parse-failed, metadata-only-not-student-schedule, official-document-without-confirmed-schedule, track-and-information-review-required",
-          "to": "metadata-only-not-student-schedule, official-document-without-confirmed-schedule, track-and-information-review-required"
-        }
-      ]
-    }
-  ]
+  "stages": []
 }

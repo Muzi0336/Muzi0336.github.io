@@ -1,5 +1,4 @@
 {
-  "revision": 1,
   "recordedAt": "2026-12-02T18:20:46.099Z",
   "archivedAt": "2026-12-02",
   "status": "needs-review",
@@ -69,70 +68,5 @@
     "family": "catalog-analysis-2023-observation-019-official",
     "tier": "primary"
   },
-  "revisions": [
-    {
-      "revision": 1,
-      "recordedAt": "2026-12-02T18:20:46.099Z",
-      "archivedAt": "2026-12-02",
-      "status": "needs-review",
-      "contentHash": "92fd3577a0fd3a63c3b5c3d435eccf723ff7b2ac5275509e7a6414a7a85b2b7f",
-      "summary": "第十二届全国大学生数学竞赛决赛获奖名单 附件 1：第十二届全国大学生数学竞赛决赛数学专业组（高年级）获奖名单 附件 2：第十二届全国大学生数学竞赛决赛数学专业组（低年级）获奖名单 附件 3：第十二届全国 大学生数学竞赛决赛非数学专业组获奖名单"
-    }
-  ],
-  "stages": [],
-  "history": [
-    {
-      "revision": 1,
-      "recordedAt": "2026-12-02T18:20:46.099Z",
-      "archivedAt": "2026-12-02",
-      "status": "needs-review",
-      "changes": [
-        {
-          "field": "attachments",
-          "from": null,
-          "to": "[{\"label\":\"附件 1：第十二届全国大学生数学竞赛决赛数学专业组（高年级）获奖名单\",\"href\":\"https://www.cms.org.cn/upload/editor/file/20210520/20151146574.xlsx\",\"kind\":\"file\",\"contentType\":\"application/octet-stream\",\"digest\":\"3fb48b2308c7349f87ea4df4b74aca24857a0282f8cc2d284d57f0ae9fdb17b0\",\"size\":21388},{\"label\":\"附件 2：第十二届全国大学生数学竞赛决赛数学专业组（低年级）获奖名单\",\"href\":\"https://www.cms.org.cn/upload/editor/file/20210520/20151210325.xls\",\"kind\":\"file\",\"contentType\":\"application/octet-stream\",\"digest\":\"8e7e069099155c39e43b4fa853bb7d2107ea226c32e2dda240985d2fa1ebf31d\",\"size\":35328},{\"label\":\"附件 3：第十二届全国 大学生数学竞赛决赛非数学专业组获奖名单\",\"href\":\"https://www.cms.org.cn/upload/editor/file/20210520/20151233731.xlsx\",\"kind\":\"file\",\"contentType\":\"application/octet-stream\",\"digest\":\"88b7a1cab7f5ea4a653df94f9e7743035dd8e124ed569dd02fcf098e0a56c20d\",\"size\":24181}]"
-        },
-        {
-          "field": "publishedAt",
-          "from": null,
-          "to": "2021-05-20"
-        },
-        {
-          "field": "relations",
-          "from": null,
-          "to": "[]"
-        },
-        {
-          "field": "reviewReason",
-          "from": null,
-          "to": "metadata-only-not-student-schedule, official-document-without-confirmed-schedule, track-and-information-review-required"
-        },
-        {
-          "field": "scope",
-          "from": null,
-          "to": "{\"season\":\"\",\"region\":\"全国\",\"group\":\"\",\"stage\":\"决赛\"}"
-        },
-        {
-          "field": "status",
-          "from": null,
-          "to": "needs-review"
-        },
-        {
-          "field": "summary",
-          "from": null,
-          "to": "第十二届全国大学生数学竞赛决赛获奖名单 附件 1：第十二届全国大学生数学竞赛决赛数学专业组（高年级）获奖名单 附件 2：第十二届全国大学生数学竞赛决赛数学专业组（低年级）获奖名单 附件 3：第十二届全国 大学生数学竞赛决赛非数学专业组获奖名单"
-        },
-        {
-          "field": "title",
-          "from": null,
-          "to": "第十二届全国大学生数学竞赛决赛获奖名单"
-        },
-        {
-          "field": "url",
-          "from": null,
-          "to": "https://www.cms.org.cn/article/149.html"
-        }
-      ]
-    }
-  ]
+  "stages": []
 }

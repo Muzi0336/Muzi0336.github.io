@@ -1,5 +1,4 @@
 {
-  "revision": 3,
   "recordedAt": "2026-12-02T18:00:55.076Z",
   "archivedAt": "2026-12-02",
   "status": "active",
@@ -78,32 +77,6 @@
     "family": "lanqiao-ai",
     "tier": "primary"
   },
-  "revisions": [
-    {
-      "revision": 1,
-      "recordedAt": "2026-12-02T16:43:39.116Z",
-      "archivedAt": "2026-12-02",
-      "status": "active",
-      "contentHash": "4d83421c15e874ee3b11e64816126f79ab4667d27836dc405479ff220ce58710",
-      "summary": "第十八届人工智能赛-AI模型应用开发选拔赛；报名及作品提交时间：2026-10-08 10:00:18—2026-12-18 14:00:00"
-    },
-    {
-      "revision": 2,
-      "recordedAt": "2026-12-02T17:11:47.265Z",
-      "archivedAt": "2026-12-02",
-      "status": "active",
-      "contentHash": "6f27c0de0bf43643c2f05f8df130073188e87fa31b32ce949a59772bb380ae84",
-      "summary": "第十八届人工智能赛-AI模型应用开发选拔赛; itemApplyStartDate=2026-10-08 10:00:18; itemApplyEndDate=2026-12-18 14:00:00"
-    },
-    {
-      "revision": 3,
-      "recordedAt": "2026-12-02T18:00:55.076Z",
-      "archivedAt": "2026-12-02",
-      "status": "active",
-      "contentHash": "a0c9e8b086fd269439c61f3800aa6f4a64df273cf7d59430a698bac7ca06b0ad",
-      "summary": "第十八届人工智能赛-AI模型应用开发选拔赛; itemApplyStartDate=2026-10-08 10:00:18; itemApplyEndDate=2026-12-18 14:00:00"
-    }
-  ],
   "stages": [
     {
       "id": "lanqiao-ai-api-match-1870--lanqiao-ai--registration",
@@ -138,121 +111,6 @@
       },
       "start": "2026-10-08T10:00:18+08:00",
       "end": "2026-12-18T14:00:00+08:00"
-    }
-  ],
-  "history": [
-    {
-      "revision": 1,
-      "recordedAt": "2026-12-02T16:43:39.116Z",
-      "archivedAt": "2026-12-02",
-      "status": "active",
-      "changes": [
-        {
-          "field": "attachments",
-          "from": null,
-          "to": "[]"
-        },
-        {
-          "field": "phase:lanqiao-ai-api-match-1870--lanqiao-ai--registration.countdownEligible",
-          "from": null,
-          "to": true
-        },
-        {
-          "field": "phase:lanqiao-ai-api-match-1870--lanqiao-ai--registration.end",
-          "from": null,
-          "to": "2026-12-18T14:00:00+08:00"
-        },
-        {
-          "field": "phase:lanqiao-ai-api-match-1870--lanqiao-ai--registration.evidence",
-          "from": null,
-          "to": "{\"kind\":\"official-structured\",\"locator\":\"source:match-1870#registration\",\"label\":\"蓝桥杯官网 · 人工智能赛报名接口\",\"excerpt\":\"第十八届人工智能赛-AI模型应用开发选拔赛；报名及作品提交时间：2026-10-08 10:00:18—2026-12-18 14:00:00\",\"verification\":{\"status\":\"single-source\",\"sourceIds\":[\"lanqiao-ai-api\"],\"families\":[\"lanqiao-ai\"]},\"value\":\"2026-10-08T10:00:18+08:00\"}"
-        },
-        {
-          "field": "phase:lanqiao-ai-api-match-1870--lanqiao-ai--registration.label",
-          "from": null,
-          "to": "报名"
-        },
-        {
-          "field": "phase:lanqiao-ai-api-match-1870--lanqiao-ai--registration.phase",
-          "from": null,
-          "to": "registration"
-        },
-        {
-          "field": "phase:lanqiao-ai-api-match-1870--lanqiao-ai--registration.start",
-          "from": null,
-          "to": "2026-10-08T10:00:18+08:00"
-        },
-        {
-          "field": "phase:lanqiao-ai-api-match-1870--lanqiao-ai--registration.status",
-          "from": null,
-          "to": "active"
-        },
-        {
-          "field": "publishedAt",
-          "from": null,
-          "to": "2026-10-08"
-        },
-        {
-          "field": "relations",
-          "from": null,
-          "to": "[]"
-        },
-        {
-          "field": "scope",
-          "from": null,
-          "to": "{\"season\":\"2026–2027\",\"region\":\"全国\",\"group\":\"\",\"stage\":\"省赛\"}"
-        },
-        {
-          "field": "status",
-          "from": null,
-          "to": "active"
-        },
-        {
-          "field": "summary",
-          "from": null,
-          "to": "第十八届人工智能赛-AI模型应用开发选拔赛；报名及作品提交时间：2026-10-08 10:00:18—2026-12-18 14:00:00"
-        },
-        {
-          "field": "title",
-          "from": null,
-          "to": "第十八届人工智能赛-AI模型应用开发选拔赛"
-        },
-        {
-          "field": "url",
-          "from": null,
-          "to": "https://dasai.lanqiao.cn/core/apply/web/findIsOpenMatchByMatchId?matchId=1870&matchIds=1874%2C1870%2C1872"
-        }
-      ]
-    },
-    {
-      "revision": 2,
-      "recordedAt": "2026-12-02T17:11:47.265Z",
-      "archivedAt": "2026-12-02",
-      "status": "active",
-      "changes": [
-        {
-          "field": "phase:lanqiao-ai-api-match-1870--lanqiao-ai--registration.evidence",
-          "from": "{\"kind\":\"official-structured\",\"locator\":\"source:match-1870#registration\",\"label\":\"蓝桥杯官网 · 人工智能赛报名接口\",\"excerpt\":\"第十八届人工智能赛-AI模型应用开发选拔赛；报名及作品提交时间：2026-10-08 10:00:18—2026-12-18 14:00:00\",\"verification\":{\"status\":\"single-source\",\"sourceIds\":[\"lanqiao-ai-api\"],\"families\":[\"lanqiao-ai\"]},\"value\":\"2026-10-08T10:00:18+08:00\"}",
-          "to": "{\"kind\":\"official-structured\",\"locator\":\"https://dasai.lanqiao.cn/core/apply/web/findIsOpenMatchByMatchId?matchIds=1874%2C1870%2C1872#match-1870\",\"label\":\"蓝桥杯官网 · 人工智能赛报名接口\",\"excerpt\":\"第十八届人工智能赛-AI模型应用开发选拔赛; itemApplyStartDate=2026-10-08 10:00:18; itemApplyEndDate=2026-12-18 14:00:00\",\"verification\":{\"status\":\"single-source\",\"sourceIds\":[\"lanqiao-ai-api\"],\"families\":[\"lanqiao-ai\"]},\"value\":\"2026-10-08T10:00:18+08:00\"}"
-        },
-        {
-          "field": "scope",
-          "from": "{\"season\":\"2026–2027\",\"region\":\"全国\",\"group\":\"\",\"stage\":\"省赛\"}",
-          "to": "{\"season\":\"2026–2027\",\"region\":\"全国\",\"group\":\"AI模型应用开发\",\"stage\":\"省赛\"}"
-        },
-        {
-          "field": "summary",
-          "from": "第十八届人工智能赛-AI模型应用开发选拔赛；报名及作品提交时间：2026-10-08 10:00:18—2026-12-18 14:00:00",
-          "to": "第十八届人工智能赛-AI模型应用开发选拔赛; itemApplyStartDate=2026-10-08 10:00:18; itemApplyEndDate=2026-12-18 14:00:00"
-        }
-      ]
-    },
-    {
-      "revision": 3,
-      "recordedAt": "2026-12-02T18:00:55.076Z",
-      "archivedAt": "2026-12-02",
-      "status": "active",
-      "changes": []
     }
   ]
 }

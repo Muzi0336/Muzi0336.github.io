@@ -5,16 +5,12 @@ ISCC2026线上挑战赛题目WriteUP提交时间说明 | 信息系统及安全�
 - 公告 ID：`catalog-analysis-2023-main-066-official-554f6fe960cbd652cf14`
 - 来源：[catalog-analysis-2023-main-066-official](https://www.isclab.org.cn/2026/05/18/iscc2026%e7%ba%bf%e4%b8%8a%e6%8c%91%e6%88%98%e8%b5%9b%e9%a2%98%e7%9b%aewriteup%e6%8f%90%e4%ba%a4%e6%97%b6%e9%97%b4%e8%af%b4%e6%98%8e/)
 - 状态：`needs-review`
-- 当前修订：`1`
 - 发布时间：未提供
 - 本站收录/迁入时间：`2026-12-02`
 - 原文：https://www.isclab.org.cn/2026/05/18/iscc2026%e7%ba%bf%e4%b8%8a%e6%8c%91%e6%88%98%e8%b5%9b%e9%a2%98%e7%9b%aewriteup%e6%8f%90%e4%ba%a4%e6%97%b6%e9%97%b4%e8%af%b4%e6%98%8e
 
 ## 阶段
 
-## 依据与修订
-
-- 修订 `1`：状态 `needs-review`，记录时间 2026-12-02T18:00:55.076Z，内容摘要 `1a76c36c18a8`
 
 ## 结构化元数据
 

@@ -5,7 +5,6 @@
 - 公告 ID：`ncccu-2026-official`
 - 来源：[全国高校计算机能力挑战赛官网](https://www.ncccu.org.cn/)
 - 状态：`needs-review`
-- 当前修订：`5`
 - 发布时间：未提供
 - 本站收录/迁入时间：`2026-12-02`
 - 原文：https://www.ncccu.org.cn/
@@ -19,7 +18,7 @@
 - 类型：`announcement`
 - 时间：2026 年 12 月中下旬
 - 状态：`needs-review`；倒计时：`禁止`
-- 依据：原目录未给出精确阶段日期（`unknown`，`contest-catalog.js#computer-challenge/computer-challenge-ai/schedule/events/3`）
+- 依据：原目录未给出精确阶段日期（`unknown`，`https://www.ncccu.org.cn/`）
 
 ### 报名截止
 
@@ -28,7 +27,7 @@
 - 类型：`registration`
 - 时间：at=2026-11-13
 - 状态：`active`；倒计时：`禁止`
-- 依据：原目录参考资料（`legacy-reference`，`contest-catalog.js#computer-challenge/computer-challenge-ai/schedule/events/0`）
+- 依据：原目录参考资料（`legacy-reference`，`https://www.ncccu.org.cn/`）
 
 ### 区域赛 / 省赛作品提交截止
 
@@ -37,7 +36,7 @@
 - 类型：`submission`
 - 时间：at=2026-11-13T23:59:00+08:00
 - 状态：`needs-review`；倒计时：`禁止`
-- 依据：原目录参考资料（`legacy-reference`，`contest-catalog.js#computer-challenge/computer-challenge-ai/schedule/events/1`）
+- 依据：原目录参考资料（`legacy-reference`，`https://www.ncccu.org.cn/`）
 
 ### 国赛公示
 
@@ -46,7 +45,7 @@
 - 类型：`announcement`
 - 时间：2026 年 12 月中下旬
 - 状态：`needs-review`；倒计时：`禁止`
-- 依据：原目录未给出精确阶段日期（`unknown`，`contest-catalog.js#computer-challenge/computer-challenge-big-data/schedule/events/3`）
+- 依据：原目录未给出精确阶段日期（`unknown`，`https://www.ncccu.org.cn/`）
 
 ### 报名截止
 
@@ -55,7 +54,7 @@
 - 类型：`registration`
 - 时间：at=2026-11-06
 - 状态：`active`；倒计时：`禁止`
-- 依据：原目录参考资料（`legacy-reference`，`contest-catalog.js#computer-challenge/computer-challenge-big-data/schedule/events/0`）
+- 依据：原目录参考资料（`legacy-reference`，`https://www.ncccu.org.cn/`）
 
 ### 区域赛 / 省赛作品提交截止
 
@@ -64,7 +63,7 @@
 - 类型：`submission`
 - 时间：at=2026-11-06
 - 状态：`needs-review`；倒计时：`禁止`
-- 依据：原目录参考资料（`legacy-reference`，`contest-catalog.js#computer-challenge/computer-challenge-big-data/schedule/events/1`）
+- 依据：原目录参考资料（`legacy-reference`，`https://www.ncccu.org.cn/`）
 
 ### 报名
 
@@ -93,7 +92,7 @@
 - 类型：`announcement`
 - 时间：2026 年 12 月底
 - 状态：`needs-review`；倒计时：`禁止`
-- 依据：原目录未给出精确阶段日期（`unknown`，`contest-catalog.js#computer-challenge/computer-challenge-office/schedule/events/4`）
+- 依据：原目录未给出精确阶段日期（`unknown`，`https://www.ncccu.org.cn/`）
 
 ### 国赛晋级公示
 
@@ -102,7 +101,7 @@
 - 类型：`announcement`
 - 时间：at=2026-12-14T16:00:00+08:00
 - 状态：`needs-review`；倒计时：`禁止`
-- 依据：原目录参考资料（`legacy-reference`，`contest-catalog.js#computer-challenge/computer-challenge-office/schedule/events/2`）
+- 依据：原目录参考资料（`legacy-reference`，`https://www.ncccu.org.cn/`）
 
 ### 区域赛 / 省赛
 
@@ -121,7 +120,7 @@
 - 类型：`national`
 - 时间：date=2026-12-19
 - 状态：`needs-review`；倒计时：`禁止`
-- 依据：原目录参考资料（`legacy-reference`，`contest-catalog.js#computer-challenge/computer-challenge-office/schedule/events/3`）
+- 依据：原目录参考资料（`legacy-reference`，`https://www.ncccu.org.cn/`）
 
 ### 报名
 
@@ -140,7 +139,7 @@
 - 类型：`announcement`
 - 时间：2026 年 12 月底
 - 状态：`needs-review`；倒计时：`禁止`
-- 依据：原目录未给出精确阶段日期（`unknown`，`contest-catalog.js#computer-challenge/computer-challenge-programming/schedule/events/4`）
+- 依据：原目录未给出精确阶段日期（`unknown`，`https://www.ncccu.org.cn/`）
 
 ### 国赛晋级公示
 
@@ -149,7 +148,7 @@
 - 类型：`announcement`
 - 时间：at=2026-12-15T16:00:00+08:00
 - 状态：`needs-review`；倒计时：`禁止`
-- 依据：原目录参考资料（`legacy-reference`，`contest-catalog.js#computer-challenge/computer-challenge-programming/schedule/events/2`）
+- 依据：原目录参考资料（`legacy-reference`，`https://www.ncccu.org.cn/`）
 
 ### 区域赛 / 省赛
 
@@ -168,7 +167,7 @@
 - 类型：`national`
 - 时间：date=2026-12-20
 - 状态：`needs-review`；倒计时：`禁止`
-- 依据：原目录参考资料（`legacy-reference`，`contest-catalog.js#computer-challenge/computer-challenge-programming/schedule/events/3`）
+- 依据：原目录参考资料（`legacy-reference`，`https://www.ncccu.org.cn/`）
 
 ### 报名
 
@@ -187,15 +186,8 @@
 - 类型：`registration`
 - 时间：数字媒体创新设计赛报名及作品提交截止 2026-11-19；Office高级应用赛及程序设计挑战赛报名截止 2026-11-25；Office高级应用赛区域赛省赛 2026-11-28；程序设计挑战赛区域赛省赛 2026-11-29
 - 状态：`active`；倒计时：`禁止`
-- 依据：官方公告原文（`official-notice`，`notice:official#body`）
+- 依据：官方公告原文（`official-notice`，`https://www.ncccu.org.cn/`）
 
-## 依据与修订
-
-- 修订 `1`：状态 `needs-review`，记录时间 未提供，内容摘要 `dc843e3d726c`
-- 修订 `2`：状态 `active`，记录时间 2026-11-29T09:55:37.117Z，内容摘要 `a68ad9bd9de8`
-- 修订 `3`：状态 `needs-review`，记录时间 2026-12-02T15:36:13.924Z，内容摘要 `bf50c904ad22`
-- 修订 `4`：状态 `needs-review`，记录时间 2026-12-02T17:11:47.265Z，内容摘要 `bd8f2e00159d`
-- 修订 `5`：状态 `needs-review`，记录时间 2026-12-02T18:00:55.076Z，内容摘要 `d40966eecd15`
 
 ## 结构化元数据
 

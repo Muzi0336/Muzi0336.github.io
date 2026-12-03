@@ -1,5 +1,4 @@
 {
-  "revision": 1,
   "recordedAt": "2026-12-02T18:46:39.620Z",
   "archivedAt": "2026-12-02",
   "status": "needs-review",
@@ -43,70 +42,5 @@
     "family": "catalog-analysis-2023-main-044-official",
     "tier": "primary"
   },
-  "revisions": [
-    {
-      "revision": 1,
-      "recordedAt": "2026-12-02T18:46:39.620Z",
-      "archivedAt": "2026-12-02",
-      "status": "needs-review",
-      "contentHash": "8e3f695d5b447f5279c023d0662a10b58035de72cf03742cf34b4d65ddfb1550",
-      "summary": "第八届全国大学生生命科学竞赛（创新创业类） 比赛结果公示"
-    }
-  ],
-  "stages": [],
-  "history": [
-    {
-      "revision": 1,
-      "recordedAt": "2026-12-02T18:46:39.620Z",
-      "archivedAt": "2026-12-02",
-      "status": "needs-review",
-      "changes": [
-        {
-          "field": "attachments",
-          "from": null,
-          "to": "[{\"label\":\"2023X0731P160013.pdf\",\"href\":\"https://culsc.cn/media/upload/202307/2023X0731P160013.pdf\",\"kind\":\"pdf\"}]"
-        },
-        {
-          "field": "publishedAt",
-          "from": null,
-          "to": "2023-07-31"
-        },
-        {
-          "field": "relations",
-          "from": null,
-          "to": "[]"
-        },
-        {
-          "field": "reviewReason",
-          "from": null,
-          "to": "document-download-failed, metadata-only-not-student-schedule, official-document-without-confirmed-schedule, track-and-information-review-required"
-        },
-        {
-          "field": "scope",
-          "from": null,
-          "to": "{\"season\":\"\",\"region\":\"全国\",\"group\":\"\",\"stage\":\"\"}"
-        },
-        {
-          "field": "status",
-          "from": null,
-          "to": "needs-review"
-        },
-        {
-          "field": "summary",
-          "from": null,
-          "to": "第八届全国大学生生命科学竞赛（创新创业类） 比赛结果公示"
-        },
-        {
-          "field": "title",
-          "from": null,
-          "to": "第八届全国大学生生命科学竞赛（创新创业类） 比赛结果公示"
-        },
-        {
-          "field": "url",
-          "from": null,
-          "to": "https://culsc.cn/website/api/admin/document/one?id=295"
-        }
-      ]
-    }
-  ]
+  "stages": []
 }
