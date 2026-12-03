@@ -1,0 +1,15 @@
+name: Collect unknown contest notices
+
+on:
+  workflow_dispatch:
+
+jobs:
+  unknown:
+    uses: ./.github/workflows/collect-notices-run.yml
+    with:
+      batch: unknown
+      event_name: ${{ github.event_name }}
+    secrets: inherit
+    permissions:
+      contents: write
+      pull-requests: write

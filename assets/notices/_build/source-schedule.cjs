@@ -11,7 +11,7 @@ const SEASON_WARM_DAYS = 30;
 const SEASON_START_GRACE_DAYS = 30;
 const ACTIVE_STATE_RE = /(?:报名中|比赛中|提交中|公示中|进行中)$/;
 const WEEKDAYS = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
-const BATCHES = ['active-morning', 'active-evening', 'dormant'];
+const BATCHES = ['active-morning', 'active-evening', 'dormant', 'unknown'];
 
 function shanghaiDate(value) {
   const date = value instanceof Date ? value : new Date(value);
@@ -152,7 +152,8 @@ function buildSourceSchedule(config, index, options) {
   const selectedByBatch = {
     'active-morning': activeMorning.map((row) => row.id),
     'active-evening': activeEvening.map((row) => row.id),
-    dormant: dormant.map((row) => row.id)
+    dormant: dormant.map((row) => row.id),
+    unknown: rows.filter((row) => row.cadence === 'unknown').map((row) => row.id)
   };
   const selected = new Set(selectedByBatch[opts.batch || 'active-morning'] || []);
   rows.forEach((row) => { row.selected = selected.has(row.id); });
@@ -172,7 +173,8 @@ function buildSourceSchedule(config, index, options) {
     batches: {
       activeMorning: selectedByBatch['active-morning'],
       activeEvening: selectedByBatch['active-evening'],
-      dormant: selectedByBatch.dormant
+      dormant: selectedByBatch.dormant,
+      unknown: selectedByBatch.unknown
     },
     hot: byCadence('hot'),
     warm: byCadence('warm'),

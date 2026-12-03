@@ -141,6 +141,10 @@ test('collect workflow always publishes one unified report with 60-day retention
     path.join(root, '.github', 'workflows', 'collect-dormant-notices.yml'),
     'utf8'
   );
+  const unknown = fs.readFileSync(
+    path.join(root, '.github', 'workflows', 'collect-unknown-notices.yml'),
+    'utf8'
+  );
   assert.match(workflow, /node assets\/notices\/_build\/catalog-audit\.cjs/);
   assert.match(workflow, /node \.github\/scripts\/contest-report\.cjs/);
   assert.match(workflow, /node \.github\/scripts\/source-schedule\.cjs/);
@@ -151,6 +155,8 @@ test('collect workflow always publishes one unified report with 60-day retention
   assert.match(activeEvening, /batch: active-evening/);
   assert.match(dormant, /cron: '0 18 \* \* \*'/);
   assert.match(dormant, /batch: dormant/);
+  assert.match(unknown, /workflow_dispatch:/);
+  assert.match(unknown, /batch: unknown/);
   assert.match(workflow, /name: contest-sync-report/);
   assert.match(workflow, /retention-days: 60/);
   assert.doesNotMatch(workflow, /name: contest-catalog-gaps/);

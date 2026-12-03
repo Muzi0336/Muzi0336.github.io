@@ -114,3 +114,12 @@ test('source filtering keeps only the selected batch', () => {
   assert.ok(report.selectedSourceIds.includes('source-2'));
   assert.equal(report.selectedSourceIds.includes('source-0'), false);
 });
+
+test('manual unknown batch selects all sources without usable dates', () => {
+  const report = schedule.buildSourceSchedule(config(3), indexFor(() => ({ events: [] }), 3), {
+    now: '2026-08-01T04:00:00.000Z', batch: 'unknown'
+  });
+  assert.deepEqual(report.batches.unknown, ['source-0', 'source-1', 'source-2']);
+  assert.equal(report.counts.todayTotal, 3);
+  assert.equal(report.counts.cold, 0);
+});
