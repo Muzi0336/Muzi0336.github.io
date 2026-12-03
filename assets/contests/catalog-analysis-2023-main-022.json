@@ -31,13 +31,13 @@
         "tier": "secondary",
         "enabled": true,
         "noticeFilter": {
-          "includeTitleRegex": "(?:2026|2027).*(?:全国三维数字化|3D大赛)|(?:全国三维数字化|3D大赛).*(?:2026|2027)",
+          "includeTitleRegex": "(?:{{CURRENT_YEAR}}|{{NEXT_YEAR}}).*(?:全国三维数字化|3D大赛)|(?:全国三维数字化|3D大赛).*(?:{{CURRENT_YEAR}}|{{NEXT_YEAR}})",
           "excludeTitleRegex": "获奖|作品|新闻|回顾|龙鼎"
         },
         "listing": {
           "includeSourceUrl": true,
           "sourceTitle": "全国三维数字化创新设计大赛",
-          "titleRegex": "(?:2026|2027).*(?:通知|公告|规则)|(?:通知|公告|规则).*(?:2026|2027)"
+          "titleRegex": "(?:{{CURRENT_YEAR}}|{{NEXT_YEAR}}).*(?:通知|公告|规则)|(?:通知|公告|规则).*(?:{{CURRENT_YEAR}}|{{NEXT_YEAR}})"
         },
         "extract": {
           "documentOnly": true,

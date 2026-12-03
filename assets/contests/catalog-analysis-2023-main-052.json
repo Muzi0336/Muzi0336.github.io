@@ -31,12 +31,12 @@
         "tier": "primary",
         "enabled": true,
         "noticeFilter": {
-          "includeTitleRegex": "(?:2026|2027).*(?:节能减排|沈鼓杯)|(?:节能减排|沈鼓杯).*(?:2026|2027)",
+          "includeTitleRegex": "(?:{{CURRENT_YEAR}}|{{NEXT_YEAR}}).*(?:节能减排|沈鼓杯)|(?:节能减排|沈鼓杯).*(?:{{CURRENT_YEAR}}|{{NEXT_YEAR}})",
           "excludeTitleRegex": "新闻|广播|荔枝网|南京晨报|交点汇|媒体|开幕|开赛|直击|聚焦"
         },
         "listing": {
           "detailUrlRegex": "/(?:sys-nd/\\d+|h-nd-\\d+)\\.html",
-          "titleRegex": "(?:2026|2027).*(?:节能减排|沈鼓杯)|(?:节能减排|沈鼓杯).*(?:2026|2027)",
+          "titleRegex": "(?:{{CURRENT_YEAR}}|{{NEXT_YEAR}}).*(?:节能减排|沈鼓杯)|(?:节能减排|沈鼓杯).*(?:{{CURRENT_YEAR}}|{{NEXT_YEAR}})",
           "contentPattern": "<div class=\"news_detail_content\">([\\s\\S]*?)<div class=\"news_detail_divice_line"
         },
         "extract": {

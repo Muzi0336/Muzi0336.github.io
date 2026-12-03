@@ -15,6 +15,34 @@ function clone(value) {
   return JSON.parse(JSON.stringify(value));
 }
 
+function shanghaiYear(now) {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Shanghai', year: 'numeric'
+  }).formatToParts(now instanceof Date ? now : new Date(now || Date.now()));
+  return Number(parts.find((part) => part.type === 'year').value);
+}
+
+function expandYearTokens(value, now) {
+  const year = shanghaiYear(now);
+  const replacements = {
+    '{{YEAR}}': String(year),
+    '{{CURRENT_YEAR}}': String(year),
+    '{{NEXT_YEAR}}': String(year + 1),
+    '{{PREVIOUS_YEAR}}': String(year - 1)
+  };
+  if (typeof value === 'string') {
+    return Object.entries(replacements).reduce((text, [token, replacement]) =>
+      text.split(token).join(replacement), value);
+  }
+  if (Array.isArray(value)) return value.map((item) => expandYearTokens(item, now));
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [
+      key, expandYearTokens(item, now)
+    ]));
+  }
+  return value;
+}
+
 function normalizeHost(value) {
   return String(value || '').trim().toLowerCase();
 }
@@ -255,7 +283,7 @@ function validateContestAutomation(contest, filename) {
   });
 }
 
-function readContestAutomation(directory) {
+function readContestAutomation(directory, options) {
   assert(fs.existsSync(directory), 'Contest config directory is missing: ' + directory);
   const files = fs.readdirSync(directory)
     .filter((name) => name.endsWith('.json'))
@@ -274,6 +302,7 @@ function readContestAutomation(directory) {
     } catch (error) {
       throw new Error(filename + ' is not valid JSON: ' + error.message);
     }
+    contest = expandYearTokens(contest, options && options.now);
     assert(contest && typeof contest === 'object' && !Array.isArray(contest),
       filename + ' must contain a contest object.');
     assert(typeof contest.id === 'string' && contest.id,
@@ -383,7 +412,8 @@ function loadSourceConfig(options) {
     'Per-contest automation must live in assets/contests/*.json, not source-config.json: ' +
     legacyFields.join(', '));
   const contestAutomation = readContestAutomation(
-    opts.contestDir || path.resolve(path.dirname(file), '..', '..', 'contests'));
+    opts.contestDir || path.resolve(path.dirname(file), '..', '..', 'contests'),
+    { now: opts.now });
   const merged = Object.assign({}, globalConfig, contestAutomation);
   return validateConfig(merged);
 }
@@ -420,6 +450,8 @@ module.exports = {
   AUTOMATION_FIELDS,
   validateConfig,
   validateContestAutomation,
+  expandYearTokens,
+  shanghaiYear,
   readContestAutomation,
   loadSourceConfig,
   sourceById,
