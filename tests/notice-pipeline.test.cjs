@@ -2230,6 +2230,7 @@ test('review PR body contains field diffs and source evidence, never a timestamp
   assert.match(body, /报名截止 2026-12-18/);
   assert.match(body, /approved/);
   assert.ok(body.length <= noticePr.MAX_BODY_CHARS);
+  assert.ok(Buffer.byteLength(body, 'utf8') <= noticePr.MAX_BODY_BYTES);
   assert.throws(() => noticePr.validateReport({ changes: [] }), /no field changes/);
   const large = noticePr.bodyFor({
     changes: Array.from({ length: 120 }, (_, index) => ({
@@ -2239,6 +2240,7 @@ test('review PR body contains field diffs and source evidence, never a timestamp
     failures: []
   }, { sources: [] });
   assert.ok(large.length <= noticePr.MAX_BODY_CHARS);
+  assert.ok(Buffer.byteLength(large, 'utf8') <= noticePr.MAX_BODY_BYTES);
   assert.match(large, /artifact/);
 });
 

@@ -9,6 +9,7 @@ const REPORT = path.join(ROOT, '.cache', 'notices', 'review-report.json');
 const STATE = path.join(ROOT, '.cache', 'notices', 'source-status.json');
 const ALLOWED = require('./notice-patch.cjs').ALLOWED;
 const MAX_BODY_CHARS = 50000;
+const MAX_BODY_BYTES = 50000;
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -161,10 +162,20 @@ function bodyFor(report, state) {
   }
   lines.push('', '> 合并前请确认：日期均有原文证据，AI/OCR 结果未被文档指令影响，冲突项保持待审核。');
   const body = lines.join('\n') + '\n';
-  if (body.length <= MAX_BODY_CHARS) return body;
+  if (Buffer.byteLength(body, 'utf8') <= MAX_BODY_BYTES) return body;
   const suffix = '\n\n> PR 正文已截断；完整审核报告见 `contest-sync-report` artifact。\n';
-  const cut = body.lastIndexOf('\n', MAX_BODY_CHARS - suffix.length - 1);
-  return body.slice(0, cut > 0 ? cut : MAX_BODY_CHARS - suffix.length) + suffix;
+  const chars = Array.from(body);
+  const available = MAX_BODY_BYTES - Buffer.byteLength(suffix, 'utf8');
+  let low = 0;
+  let high = chars.length;
+  while (low < high) {
+    const middle = Math.ceil((low + high) / 2);
+    if (Buffer.byteLength(chars.slice(0, middle).join(''), 'utf8') <= available) low = middle;
+    else high = middle - 1;
+  }
+  const partial = chars.slice(0, low).join('');
+  const cut = partial.lastIndexOf('\n');
+  return (cut > 0 ? partial.slice(0, cut) : partial) + suffix;
 }
 
 function main() {
@@ -206,6 +217,7 @@ if (require.main === module) {
 module.exports = {
   ALLOWED,
   MAX_BODY_CHARS,
+  MAX_BODY_BYTES,
   reportBundle,
   validateReport,
   bodyFor
