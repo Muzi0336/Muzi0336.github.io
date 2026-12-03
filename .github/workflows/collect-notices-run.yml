@@ -130,6 +130,7 @@ jobs:
             .cache/notices/contest-report.json
             .cache/notices/source-discovery.json
             .cache/notices/source-schedule.json
+            .cache/notices/content-gate.json
           if-no-files-found: error
           retention-days: 60
 
@@ -178,6 +179,10 @@ jobs:
           fi
           node .github/scripts/notice-pr.cjs --check-report --report .cache/notices/contest-report.json
           node .github/scripts/notice-pr.cjs --output .cache/notices/pr-body.md --report .cache/notices/contest-report.json
+          if ! node .github/scripts/content-gate.cjs --output .cache/notices/content-gate.json; then
+            echo "CONTENT_GATE_FAILED=true" >> "$GITHUB_ENV"
+            echo "::warning::Content gate blocked automatic merge; review the PR manually."
+          fi
 
       - name: Commit review branch and open or update PR
         env:
@@ -214,4 +219,8 @@ jobs:
             echo "Unable to resolve the review pull request number." >&2
             exit 1
           fi
-          gh pr merge "$PR_NUMBER" --squash --auto
+          if [ "${CONTENT_GATE_FAILED:-false}" = "true" ]; then
+            echo "Content gate failed. PR created or updated without auto-merge." >&2
+          else
+            gh pr merge "$PR_NUMBER" --squash --auto
+          fi

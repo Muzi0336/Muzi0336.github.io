@@ -30,7 +30,7 @@
         "family": "catalog-analysis-2023-observation-015-official",
         "tier": "primary",
         "allowInsecureHttp": false,
-        "enabled": true,
+        "enabled": false,
         "listing": {
           "includeSourceUrl": true,
           "sourceTitle": "全国大学生软件测试大赛 - CCF中国软件大会2023"
@@ -60,14 +60,14 @@
       {
         "contestId": "catalog-analysis-2023-observation-015",
         "trackId": "catalog-analysis-2023-observation-015-status",
-        "status": "enabled",
+        "status": "disabled",
         "sourceIds": [
           "catalog-analysis-2023-observation-015-official"
         ],
         "urls": [
           "https://chinasoft.ccf.org.cn/2023/notice/ruanjianceshi.html"
         ],
-        "reason": "Official organizer source discovered from an exact-name search and verified by page title/content; dates and tracks remain under review."
+        "reason": "Historical CCF ChinaSoft 2023 page disabled because it also indexes journal calls and papers; replace with the current competition notice."
       }
     ]
   },

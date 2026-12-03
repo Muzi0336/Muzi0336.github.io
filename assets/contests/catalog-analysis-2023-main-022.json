@@ -30,9 +30,14 @@
         "family": "catalog-analysis-2023-main-022-official",
         "tier": "secondary",
         "enabled": true,
+        "noticeFilter": {
+          "includeTitleRegex": "(?:2026|2027).*(?:全国三维数字化|3D大赛)|(?:全国三维数字化|3D大赛).*(?:2026|2027)",
+          "excludeTitleRegex": "获奖|作品|新闻|回顾|龙鼎"
+        },
         "listing": {
           "includeSourceUrl": true,
-          "sourceTitle": "全国三维数字化创新设计大赛"
+          "sourceTitle": "全国三维数字化创新设计大赛",
+          "titleRegex": "(?:2026|2027).*(?:通知|公告|规则)|(?:通知|公告|规则).*(?:2026|2027)"
         },
         "extract": {
           "documentOnly": true,
@@ -66,7 +71,7 @@
         "urls": [
           "https://jx.gcut.edu.cn/gysj/qgswszhcxsjds/list.htm"
         ],
-        "reason": "Official institutional notice used as a backup source while an organizer primary source is pending; dates and tracks remain under review."
+        "reason": "Only current 2026-2027 notices are accepted from the institutional listing; historical awards are excluded."
       }
     ]
   },

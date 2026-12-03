@@ -29,7 +29,7 @@
         ],
         "family": "catalog-analysis-2023-main-007-official",
         "tier": "secondary",
-        "enabled": true,
+        "enabled": false,
         "listing": {
           "includeSourceUrl": true,
           "sourceTitle": "关于举办第十届中国大学生医学技术技能大赛护理学专业赛道华中华南区赛的通知(第一轮)-中南大学湘雅护理学院"
@@ -59,14 +59,14 @@
       {
         "contestId": "catalog-analysis-2023-main-007",
         "trackId": "catalog-analysis-2023-main-007-status",
-        "status": "enabled",
+        "status": "disabled",
         "sourceIds": [
           "catalog-analysis-2023-main-007-official"
         ],
         "urls": [
           "https://xynursing.csu.edu.cn/info/1461/3641.htm"
         ],
-        "reason": "Official institutional notice used as a backup source while an organizer primary source is pending; dates and tracks remain under review."
+        "reason": "Historical 2021 regional notice disabled; replace with a current organizer or host announcement before re-enabling."
       }
     ]
   },
