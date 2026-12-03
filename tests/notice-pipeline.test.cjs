@@ -2229,7 +2229,17 @@ test('review PR body contains field diffs and source evidence, never a timestamp
   assert.match(body, /phase:registration\.end/);
   assert.match(body, /报名截止 2026-12-18/);
   assert.match(body, /approved/);
+  assert.ok(body.length <= noticePr.MAX_BODY_CHARS);
   assert.throws(() => noticePr.validateReport({ changes: [] }), /no field changes/);
+  const large = noticePr.bodyFor({
+    changes: Array.from({ length: 120 }, (_, index) => ({
+      id: 'large-' + index, title: 'Notice ' + index, url: 'https://example.test/' + index,
+      fields: [{ field: 'registration.end', from: '', to: '2026-12-31' }]
+    })),
+    failures: []
+  }, { sources: [] });
+  assert.ok(large.length <= noticePr.MAX_BODY_CHARS);
+  assert.match(large, /artifact/);
 });
 
 test('workflow permissions isolate collection from PR writes and pin every action', () => {

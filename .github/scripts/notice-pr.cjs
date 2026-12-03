@@ -8,6 +8,7 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const REPORT = path.join(ROOT, '.cache', 'notices', 'review-report.json');
 const STATE = path.join(ROOT, '.cache', 'notices', 'source-status.json');
 const ALLOWED = require('./notice-patch.cjs').ALLOWED;
+const MAX_BODY_CHARS = 50000;
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -75,6 +76,11 @@ function validateReport(report) {
 }
 
 function bodyFor(report, state) {
+  const changes = (report.changes || []).slice(0, 80);
+  const failures = (report.failures || []).slice(0, 40);
+  const discoveryRows = (report.sourceDiscovery && report.sourceDiscovery.results || [])
+    .filter((item) => item.selected).slice(0, 80);
+  const sourceRows = (state.sources || []).slice(0, 80);
   const lines = [
     '## 赛事通知数据审核',
     '',
@@ -94,20 +100,20 @@ function bodyFor(report, state) {
     '',
     '| 来源 | 来源状态 | 抓取状态 | 条目 |',
     '| --- | --- | --- | ---: |',
-    ...(state.sources || []).map((source) =>
+    ...sourceRows.map((source) =>
       '| ' + cell(source.id) + ' | ' + cell(source.sourceStatus) +
       ' | ' + cell(source.captureStatus) + ' | ' + Number(source.items || 0) + ' |'),
     '',
     '### 官网发现',
     '',
-    ...(report.sourceDiscovery && report.sourceDiscovery.results || [])
-      .filter((item) => item.selected)
-      .map((item) => '- ' + cell(item.name) + '：' + item.selected.url +
+    ...discoveryRows.map((item) => '- ' + cell(item.name) + '：' + item.selected.url +
         '（' + Number(item.selected.score || 0) + '）'),
+    ...((report.sourceDiscovery && report.sourceDiscovery.results || []).filter((item) => item.selected).length > 80
+      ? ['- 其余官网发现明细见 60 天 artifact。'] : []),
     '',
     '### 字段变更'
   ];
-  for (const change of report.changes) {
+  for (const change of changes) {
     lines.push('', '#### ' + (change.title || change.id), '');
     lines.push('原文：' + change.url);
     if (change.reviewReasons && change.reviewReasons.length) {
@@ -139,16 +145,26 @@ function bodyFor(report, state) {
       }
     }
   }
-  if (report.failures && report.failures.length) {
+  if (changes.length < (report.changes || []).length) {
+    lines.push('', '> 字段变更仅展示前 80 条；完整审核报告见 `contest-sync-report` artifact。');
+  }
+  if (failures.length) {
     lines.push('', '### 抓取失败（未写入归档）', '');
     lines.push('| 来源 | 范围 | 官方 ID | 说明 |', '| --- | --- | --- | --- |');
-    for (const failure of report.failures) {
+    for (const failure of failures) {
       lines.push('| ' + cell(failure.sourceId) + ' | ' + cell(failure.scope) +
         ' | ' + cell(failure.officialId || '-') + ' | ' + cell(failure.message) + ' |');
     }
+    if (failures.length < (report.failures || []).length) {
+      lines.push('', '> 抓取失败仅展示前 40 条；完整列表见 60 天 artifact。');
+    }
   }
   lines.push('', '> 合并前请确认：日期均有原文证据，AI/OCR 结果未被文档指令影响，冲突项保持待审核。');
-  return lines.join('\n') + '\n';
+  const body = lines.join('\n') + '\n';
+  if (body.length <= MAX_BODY_CHARS) return body;
+  const suffix = '\n\n> PR 正文已截断；完整审核报告见 `contest-sync-report` artifact。\n';
+  const cut = body.lastIndexOf('\n', MAX_BODY_CHARS - suffix.length - 1);
+  return body.slice(0, cut > 0 ? cut : MAX_BODY_CHARS - suffix.length) + suffix;
 }
 
 function main() {
@@ -189,6 +205,7 @@ if (require.main === module) {
 
 module.exports = {
   ALLOWED,
+  MAX_BODY_CHARS,
   reportBundle,
   validateReport,
   bodyFor
