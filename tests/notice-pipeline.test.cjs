@@ -2271,6 +2271,8 @@ test('workflow permissions isolate collection from PR writes and pin every actio
   assert.match(collect, /gh pr create/);
   assert.match(collect, /gh pr edit/);
   assert.match(collect, /gh pr merge "\$PR_NUMBER" --squash --auto/);
+  assert.match(collect, /content-gate\.cjs/);
+  assert.match(collect, /CONTENT_GATE_FAILED/);
   assert.match(collect, /notice-patch\.cjs/);
   assert.doesNotMatch(collect, /HEAD:main/);
   assert.doesNotMatch(deploy, /schedule:/);

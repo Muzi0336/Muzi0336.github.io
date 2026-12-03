@@ -93,3 +93,20 @@ test('index regeneration removes only obsolete shards owned by the preceding man
   assert.equal(fs.existsSync(path.join(directory, 'new.json')), true);
   assert.equal(fs.existsSync(path.join(directory, 'unrelated.json')), true);
 });
+
+test('material pruning removes only unreferenced content-addressed materials', (t) => {
+  const root = fixture(t);
+  const directory = path.join(root, 'assets', 'notices', 'materials');
+  fs.mkdirSync(directory, { recursive: true });
+  const keep = path.join(directory, 'a'.repeat(64) + '.json');
+  const remove = path.join(directory, 'b'.repeat(64) + '.json');
+  fs.writeFileSync(keep, '{}\n');
+  fs.writeFileSync(remove, '{}\n');
+  const store = require('../assets/notices/_build/materials.cjs');
+  const removed = store.pruneMaterials(root, {
+    records: [{ revisions: [{ materials: [{ path: 'materials/' + path.basename(keep) }] }] }]
+  });
+  assert.deepEqual(removed, ['materials/' + path.basename(remove)]);
+  assert.equal(fs.existsSync(keep), true);
+  assert.equal(fs.existsSync(remove), false);
+});

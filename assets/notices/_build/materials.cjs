@@ -80,4 +80,51 @@ function validateMaterials(root, records) {
   return checked;
 }
 
-module.exports = { MATERIAL_RE, saveMaterial, storeMaterials, validateMaterials, materialLookup };
+function referencedMaterialPaths(source) {
+  const paths = new Set();
+  if (source && Array.isArray(source.records)) {
+    for (const record of source.records) for (const revision of record.revisions || []) {
+      for (const ref of revision.materials || []) {
+        if (ref && MATERIAL_RE.test(ref.path)) paths.add(ref.path);
+      }
+    }
+    return paths;
+  }
+  const index = source;
+  for (const notice of index && index.notices || []) {
+    const revisions = Array.isArray(notice.revisions) && notice.revisions[0] && notice.revisions[0].materials
+      ? notice.revisions : [notice];
+    for (const revision of revisions) {
+      for (const ref of revision && revision.materials || []) {
+        if (ref && MATERIAL_RE.test(ref.path)) paths.add(ref.path);
+      }
+    }
+  }
+  return paths;
+}
+
+function pruneMaterials(root, source) {
+  const directory = path.join(root, 'assets', 'notices', 'materials');
+  if (!fs.existsSync(directory)) return [];
+  const referenced = referencedMaterialPaths(source);
+  const removed = [];
+  for (const name of fs.readdirSync(directory)) {
+    const relative = 'materials/' + name;
+    if (!MATERIAL_RE.test(relative) || referenced.has(relative)) continue;
+    const file = path.join(directory, name);
+    if (!fs.lstatSync(file).isFile()) continue;
+    fs.unlinkSync(file);
+    removed.push(relative);
+  }
+  return removed.sort();
+}
+
+module.exports = {
+  MATERIAL_RE,
+  saveMaterial,
+  storeMaterials,
+  validateMaterials,
+  materialLookup,
+  referencedMaterialPaths,
+  pruneMaterials
+};

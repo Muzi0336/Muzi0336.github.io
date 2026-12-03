@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const contestCatalog = require('./catalog.cjs');
 const indexStorage = require('./index-files.cjs');
+const materialStorage = require('./materials.cjs');
 
 const ROOT = path.resolve(__dirname, '..', '..', '..');
 const SCHEMA_VERSION = 1;
@@ -1070,6 +1071,8 @@ function writeIndex(indexOrOptions, options) {
       if (fs.existsSync(stale) && fs.lstatSync(stale).isFile()) fs.unlinkSync(stale);
     }
   }
+  const records = listNoticeFiles(root).map(readNoticeArchive);
+  materialStorage.pruneMaterials(root, { records });
   return index;
 }
 
