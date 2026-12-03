@@ -84,6 +84,22 @@ test('hot sources run in both active batches while warm sources are split evenly
   assert.equal(warmReport.counts.warmEvening, 4);
 });
 
+test('season-start becomes warm during the final 30 days before historical registration', () => {
+  const historical = { events: [{ type: 'registration', start: '2025-09-15', end: '2025-10-01' }] };
+  const sourceConfig = config(1);
+  const index = indexFor(() => historical, 1);
+  const early = schedule.buildSourceSchedule(sourceConfig, index, {
+    now: '2026-08-01T04:00:00.000Z', batch: 'dormant'
+  });
+  assert.equal(early.sources[0].cadence, 'season-start');
+  const warm = schedule.buildSourceSchedule(sourceConfig, index, {
+    now: '2026-08-20T04:00:00.000Z', batch: 'active-morning'
+  });
+  assert.equal(warm.sources[0].cadence, 'warm');
+  assert.equal(warm.sources[0].reason, 'season-start-warm-30d');
+  assert.deepEqual(warm.batches.activeMorning, ['source-0']);
+});
+
 test('source filtering keeps only the selected batch', () => {
   const sourceConfig = config(5);
   const report = schedule.buildSourceSchedule(sourceConfig, indexFor((index) => {

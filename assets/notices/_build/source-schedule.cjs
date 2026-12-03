@@ -7,11 +7,9 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const HOT_HORIZON_DAYS = 14;
 const WARM_HORIZON_DAYS = 90;
 const SEASON_LEAD_DAYS = 60;
+const SEASON_WARM_DAYS = 30;
 const SEASON_START_GRACE_DAYS = 30;
-const ACTIVE_KEYS = new Set([
-  'registration', 'competition', 'submission', 'announcement', 'national',
-  'registering', 'competing', 'submitting'
-]);
+const ACTIVE_STATE_RE = /(?:报名中|比赛中|提交中|公示中|进行中)$/;
 const WEEKDAYS = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
 const BATCHES = ['active-morning', 'active-evening', 'dormant'];
 
@@ -74,8 +72,9 @@ function seasonStartWindow(track, now) {
     const candidate = new Date(earliest);
     candidate.setUTCFullYear(year);
     const start = new Date(candidate.getTime() - SEASON_LEAD_DAYS * DAY_MS);
+    const warmAt = new Date(candidate.getTime() - SEASON_WARM_DAYS * DAY_MS);
     const end = new Date(candidate.getTime() + SEASON_START_GRACE_DAYS * DAY_MS);
-    if (now >= start && now <= end) return { start, end, candidate };
+    if (now >= start && now <= end) return { start, warmAt, end, candidate };
   }
   return null;
 }
@@ -87,13 +86,16 @@ function trackCadence(track, now) {
     ? { cadence: 'warm', reason: 'date-pending-events' }
     : { cadence: 'unknown', reason: 'no-dated-events' };
   const state = scheduleApi.getState(track, now);
-  if (ACTIVE_KEYS.has(state.key)) return { cadence: 'hot', reason: 'active-' + state.key };
+  if (ACTIVE_STATE_RE.test(String(state.label || ''))) {
+    return { cadence: 'hot', reason: 'active-' + state.key };
+  }
   if (state.nextAt) {
     const days = (state.nextAt.getTime() - now.getTime()) / DAY_MS;
     if (days <= HOT_HORIZON_DAYS) return { cadence: 'hot', reason: 'upcoming-' + Math.max(0, Math.ceil(days)) + 'd' };
     if (days <= WARM_HORIZON_DAYS) return { cadence: 'warm', reason: 'upcoming-' + Math.max(0, Math.ceil(days)) + 'd' };
   }
   const season = seasonStartWindow(track, now);
+  if (season && now >= season.warmAt) return { cadence: 'warm', reason: 'season-start-warm-30d' };
   if (season) return { cadence: 'season-start', reason: 'historical-start-window' };
   if (state.ended) return { cadence: 'cold', reason: 'cycle-ended' };
   return { cadence: 'cold', reason: 'outside-active-horizon' };
@@ -219,6 +221,7 @@ module.exports = {
   HOT_HORIZON_DAYS,
   WARM_HORIZON_DAYS,
   SEASON_LEAD_DAYS,
+  SEASON_WARM_DAYS,
   SEASON_START_GRACE_DAYS,
   WEEKDAYS,
   BATCHES,
