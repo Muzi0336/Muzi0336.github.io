@@ -6,6 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
+fs.mkdirSync(path.join(root, '.cache'), { recursive: true });
 const reportApi = require(path.join(root, '.github', 'scripts', 'contest-report.cjs'));
 
 test('unified contest report combines review, catalog, source status and retains 60 days', () => {

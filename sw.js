@@ -1,5 +1,5 @@
 /* 站点静态资源缓存：页面与通知索引网络优先，普通静态资源缓存后后台更新。 */
-const CACHE = 'zyyc-static-v23';
+const CACHE = 'zyyc-static-v24';
 const NETWORK_TIMEOUT = 2500;
 const PRECACHE = [
   './',
@@ -93,12 +93,16 @@ function isNoticeIndexUrl(url) {
 }
 
 function validNoticeIndexPayload(value) {
-  return Boolean(value) &&
-    typeof value === 'object' &&
-    !Array.isArray(value) &&
-    Object.keys(value).length === 2 &&
-    Array.isArray(value.contests) &&
-    Array.isArray(value.notices);
+  if (!value || typeof value !== 'object' || Array.isArray(value) ||
+      !Array.isArray(value.contests) || !Array.isArray(value.notices)) return false;
+  if (value.schemaVersion === undefined) return Object.keys(value).length === 2;
+  if (value.schemaVersion !== 2 || Object.keys(value).length !== 3) return false;
+  return ['contests', 'notices'].every((kind) => value[kind].every((ref) => {
+    if (!ref || typeof ref !== 'object' || typeof ref.id !== 'string' ||
+        !/^[a-z0-9][a-z0-9._-]*$/.test(ref.id)) return false;
+    return ref.path === 'index/' + kind + '/' + ref.id + '.json' &&
+      /^[a-f0-9]{64}$/.test(ref.sha256);
+  }));
 }
 
 async function isNoticeIndexResponse(response) {

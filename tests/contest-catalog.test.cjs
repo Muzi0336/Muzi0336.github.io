@@ -203,6 +203,7 @@ test('inferred matches never span unrelated contest families', () => {
 });
 
 test('dry-run sync does not overwrite the live workflow review report', async () => {
+  fs.mkdirSync(path.join(root, '.cache'), { recursive: true });
   const cache = fs.mkdtempSync(path.join(root, '.cache', 'catalog-sync-dry-run-'));
   const report = path.join(cache, '.cache', 'notices', 'review-report.json');
   fs.mkdirSync(path.dirname(report), { recursive: true });
@@ -222,6 +223,7 @@ test('dry-run sync does not overwrite the live workflow review report', async ()
   try {
     await syncApi.sync({
       root: cache,
+      eventName: 'workflow_dispatch',
       persist: false,
       crossCheck: false,
       collectors: [collector],
@@ -229,6 +231,7 @@ test('dry-run sync does not overwrite the live workflow review report', async ()
     });
     await syncApi.sync({
       root: cache,
+      eventName: 'workflow_dispatch',
       persist: false,
       crossCheck: false,
       collectors: [emptyCollector],

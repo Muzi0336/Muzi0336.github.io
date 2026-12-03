@@ -171,6 +171,41 @@ test('network-first replaces the notice cache only with a valid public index', a
   assert.equal(worker.puts.includes(indexUrl), true);
 });
 
+test('install and network-first accept the generated sharded notice manifest', async () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'assets/notices/index.json'), 'utf8'));
+  assert.equal(manifest.schemaVersion, 2);
+  for (const entries of [[], [[indexUrl, jsonResponse({ contests: [], notices: [] })]]]) {
+    const worker = loadServiceWorker(() => Promise.resolve(jsonResponse(manifest)), entries);
+    const response = await emitFetch(worker.listeners.get('fetch'), new Request(indexUrl));
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), manifest);
+    assert.equal(worker.puts.includes(indexUrl), true);
+  }
+  const worker = loadServiceWorker(() => Promise.resolve(jsonResponse(manifest)));
+  await emitWaitUntil(worker.listeners.get('install'));
+  assert.equal(worker.puts.includes(indexUrl), true);
+});
+
+test('invalid shard manifests cannot replace a verified cached index', async () => {
+  const valid = { schemaVersion: 2, contests: [{
+    id: 'contest', path: 'index/contests/contest.json', sha256: 'a'.repeat(64)
+  }], notices: [] };
+  const invalid = [
+    { ...valid, schemaVersion: 3 },
+    { ...valid, contests: [{ ...valid.contests[0], path: '../contest.json' }] },
+    { ...valid, contests: [{ ...valid.contests[0], path: 'index/notices/contest.json' }] },
+    { ...valid, contests: [{ ...valid.contests[0], sha256: 'invalid' }] },
+    { ...valid, contests: [{ ...valid.contests[0], id: 'other' }] }
+  ];
+  for (const payload of invalid) {
+    const worker = loadServiceWorker(() => Promise.resolve(jsonResponse(payload)),
+      [[indexUrl, jsonResponse(valid)]]);
+    const response = await emitFetch(worker.listeners.get('fetch'), new Request(indexUrl));
+    assert.deepEqual(await response.json(), valid);
+    assert.equal(worker.puts.includes(indexUrl), false);
+  }
+});
+
 test('question pages reference the versioned hint ladder included in precache', () => {
   const pages = [
     'problems/contest/q.html',

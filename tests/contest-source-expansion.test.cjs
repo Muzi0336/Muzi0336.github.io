@@ -6,6 +6,7 @@ const path = require('node:path');
 const fs = require('node:fs');
 
 const root = path.resolve(__dirname, '..');
+fs.mkdirSync(path.join(root, '.cache'), { recursive: true });
 const collector = require(path.join(root, 'assets', 'notices', '_build', 'collector.cjs'));
 const sources = require(path.join(root, 'assets', 'notices', '_build', 'source-config.cjs'));
 const archive = require(path.join(root, 'assets', 'notices', '_build', 'archive.cjs'));

@@ -6,6 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { storeMaterials } = require('../assets/notices/_build/materials.cjs');
 const { auditInformation } = require('../assets/notices/_build/information-audit.cjs');
+fs.mkdirSync(path.resolve(__dirname, '../.cache'), { recursive: true });
 
 test('material audits distinguish missing bodies, unparsed attachments, undefined tracks and section mentions', t => {
   const cache = path.resolve(__dirname, '../.cache');
