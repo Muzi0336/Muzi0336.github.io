@@ -361,6 +361,25 @@ test('source config keeps approved source state separate and rejects unsafe endp
   }), 'http://example.test/notice');
 });
 
+test('source config expands rolling year tokens for future seasons', () => {
+  assert.equal(sources.expandYearTokens(
+    '{{PREVIOUS_YEAR}}/{{CURRENT_YEAR}}/{{NEXT_YEAR}}',
+    new Date('2027-01-02T00:00:00+08:00')
+  ), '2026/2027/2028');
+  const config = sources.loadSourceConfig({
+    now: new Date('2027-01-02T00:00:00+08:00')
+  });
+  const threeD = config.sources.find((source) =>
+    source.id === 'catalog-analysis-2023-main-022-official');
+  const energy = config.sources.find((source) =>
+    source.id === 'catalog-analysis-2023-main-052-official');
+  assert.match(threeD.noticeFilter.includeTitleRegex, /2027/);
+  assert.match(threeD.noticeFilter.includeTitleRegex, /2028/);
+  assert.doesNotMatch(threeD.noticeFilter.includeTitleRegex, /2026/);
+  assert.match(energy.listing.titleRegex, /2027/);
+  assert.match(energy.listing.titleRegex, /2028/);
+});
+
 test('configured daily sources keep conditional official backups and no overlay files', () => {
   const config = sources.loadSourceConfig();
   const backups = config.sources.filter((source) => source.tier !== 'primary');
