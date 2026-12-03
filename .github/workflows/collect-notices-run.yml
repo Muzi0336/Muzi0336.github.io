@@ -208,4 +208,10 @@ jobs:
               --head "$BRANCH" \
               --title "chore: review official contest sources and notices" \
               --body-file .cache/notices/pr-body.md
+            PR_NUMBER="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
           fi
+          if [ -z "$PR_NUMBER" ]; then
+            echo "Unable to resolve the review pull request number." >&2
+            exit 1
+          fi
+          gh pr merge "$PR_NUMBER" --squash --auto
