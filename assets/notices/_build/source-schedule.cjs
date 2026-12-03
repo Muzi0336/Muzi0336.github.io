@@ -13,7 +13,7 @@ const ACTIVE_KEYS = new Set([
   'registering', 'competing', 'submitting'
 ]);
 const WEEKDAYS = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
-const BATCHES = ['active', 'dormant'];
+const BATCHES = ['active-morning', 'active-evening', 'dormant'];
 
 function shanghaiDate(value) {
   const date = value instanceof Date ? value : new Date(value);
@@ -139,14 +139,20 @@ function buildSourceSchedule(config, index, options) {
   const weekly = rows.filter((row) => row.cadence === 'cold' || row.cadence === 'unknown');
   weekly.forEach((row, indexValue) => { row.weekday = indexValue % 7; });
   const today = weekdayIndex(now);
-  const active = rows.filter((row) => row.cadence === 'hot' || row.cadence === 'warm');
+  const hot = rows.filter((row) => row.cadence === 'hot');
+  const warm = rows.filter((row) => row.cadence === 'warm');
+  const warmMorning = warm.filter((_, indexValue) => indexValue % 2 === 0);
+  const warmEvening = warm.filter((_, indexValue) => indexValue % 2 === 1);
+  const activeMorning = hot.concat(warmMorning);
+  const activeEvening = hot.concat(warmEvening);
   const seasonStart = rows.filter((row) => row.cadence === 'season-start');
   const dormant = seasonStart.concat(weekly.filter((row) => row.weekday === today));
   const selectedByBatch = {
-    active: active.map((row) => row.id),
+    'active-morning': activeMorning.map((row) => row.id),
+    'active-evening': activeEvening.map((row) => row.id),
     dormant: dormant.map((row) => row.id)
   };
-  const selected = new Set(selectedByBatch[opts.batch || 'active'] || []);
+  const selected = new Set(selectedByBatch[opts.batch || 'active-morning'] || []);
   rows.forEach((row) => { row.selected = selected.has(row.id); });
   const weeklyByDay = WEEKDAYS.map((_, day) =>
     weekly.filter((row) => row.weekday === day).map((row) => row.id));
@@ -157,12 +163,13 @@ function buildSourceSchedule(config, index, options) {
     shanghaiDate: shanghaiDate(now),
     weekday: today,
     weekdayLabel: WEEKDAYS[today],
-    batch: opts.batch || 'active',
+    batch: opts.batch || 'active-morning',
     hotHorizonDays: HOT_HORIZON_DAYS,
     warmHorizonDays: WARM_HORIZON_DAYS,
     seasonLeadDays: SEASON_LEAD_DAYS,
     batches: {
-      active: selectedByBatch.active,
+      activeMorning: selectedByBatch['active-morning'],
+      activeEvening: selectedByBatch['active-evening'],
       dormant: selectedByBatch.dormant
     },
     hot: byCadence('hot'),
@@ -181,7 +188,10 @@ function buildSourceSchedule(config, index, options) {
       unknown: byCadence('unknown').length,
       weekly: weekly.length,
       todayWeekly: weeklyByDay[today].length,
-      activeToday: selectedByBatch.active.length,
+      activeMorning: selectedByBatch['active-morning'].length,
+      activeEvening: selectedByBatch['active-evening'].length,
+      warmMorning: warmMorning.length,
+      warmEvening: warmEvening.length,
       dormantToday: selectedByBatch.dormant.length,
       todayTotal: selected.size
     },

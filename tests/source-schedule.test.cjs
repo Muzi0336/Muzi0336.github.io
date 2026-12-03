@@ -32,7 +32,8 @@ test('cold sources are distributed across all seven dormant days', () => {
   assert.equal(report.counts.weekly, 9);
   assert.deepEqual(report.weeklyByDay.map((day) => day.length), [2, 2, 1, 1, 1, 1, 1]);
   assert.equal(report.counts.dormantToday, report.weeklyByDay[report.weekday].length);
-  assert.deepEqual(report.batches.active, []);
+  assert.deepEqual(report.batches.activeMorning, []);
+  assert.deepEqual(report.batches.activeEvening, []);
 });
 
 test('hot, warm, season-start, unknown and cold stay in the requested batches', () => {
@@ -42,24 +43,45 @@ test('hot, warm, season-start, unknown and cold stay in the requested batches', 
     if (index === 2) return { events: [{ type: 'registration', start: '2025-09-15', end: '2025-10-01' }] };
     if (index === 3) return { events: [] };
     return { events: [{ start: '2025-01-01', end: '2025-02-01' }] };
-  }, 5), { now: '2026-08-01T04:00:00.000Z', batch: 'active' });
+  }, 5), { now: '2026-08-01T04:00:00.000Z', batch: 'active-morning' });
   assert.equal(report.counts.hot, 1);
   assert.equal(report.counts.warm, 1);
   assert.equal(report.counts.seasonStart, 1);
   assert.equal(report.counts.unknown, 1);
   assert.equal(report.counts.cold, 1);
-  assert.deepEqual(new Set(report.batches.active), new Set(['source-0', 'source-1']));
+  assert.deepEqual(new Set(report.batches.activeMorning.concat(report.batches.activeEvening)),
+    new Set(['source-0', 'source-1']));
+  assert.deepEqual(report.batches.activeMorning, ['source-0', 'source-1']);
+  assert.deepEqual(report.batches.activeEvening, ['source-0']);
   assert.ok(report.batches.dormant.includes('source-2'));
-  assert.equal(report.batches.active.includes('source-2'), false);
+  assert.equal(report.batches.activeMorning.includes('source-2'), false);
 });
 
 test('tracks with content but no parsed dates are warm instead of unknown', () => {
   const report = schedule.buildSourceSchedule(config(1), indexFor(() => ({
     events: [{ type: 'registration', label: '报名时间待公布', text: '具体时间另行通知' }]
-  }), 1), { now: '2026-08-01T04:00:00.000Z', batch: 'active' });
+  }), 1), { now: '2026-08-01T04:00:00.000Z', batch: 'active-morning' });
   assert.equal(report.sources[0].cadence, 'warm');
   assert.equal(report.sources[0].reason, 'date-pending-events');
-  assert.deepEqual(report.batches.active, ['source-0']);
+  assert.deepEqual(report.batches.activeMorning, ['source-0']);
+});
+
+test('hot sources run in both active batches while warm sources are split evenly', () => {
+  const active = { events: [{ type: 'registration', start: '2026-07-20', end: '2027-08-20' }] };
+  const report = schedule.buildSourceSchedule(config(9), indexFor(() => active), {
+    now: '2026-08-01T04:00:00.000Z', batch: 'active-morning'
+  });
+  assert.equal(report.counts.activeMorning, 9);
+  assert.equal(report.counts.activeEvening, 9);
+  assert.equal(report.counts.todayTotal, 9);
+  const warm = { events: [{ type: 'exam', start: '2026-09-01', end: '2026-09-02' }] };
+  const warmReport = schedule.buildSourceSchedule(config(9), indexFor(() => warm), {
+    now: '2026-08-01T04:00:00.000Z', batch: 'active-morning'
+  });
+  assert.equal(warmReport.counts.hot, 0);
+  assert.equal(warmReport.counts.warm, 9);
+  assert.equal(warmReport.counts.warmMorning, 5);
+  assert.equal(warmReport.counts.warmEvening, 4);
 });
 
 test('source filtering keeps only the selected batch', () => {

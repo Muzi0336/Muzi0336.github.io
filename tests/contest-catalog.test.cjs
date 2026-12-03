@@ -129,8 +129,12 @@ test('collect workflow always publishes one unified report with 60-day retention
     path.join(root, '.github', 'workflows', 'collect-notices-run.yml'),
     'utf8'
   );
-  const active = fs.readFileSync(
-    path.join(root, '.github', 'workflows', 'collect-active-notices.yml'),
+  const activeMorning = fs.readFileSync(
+    path.join(root, '.github', 'workflows', 'collect-active-morning-notices.yml'),
+    'utf8'
+  );
+  const activeEvening = fs.readFileSync(
+    path.join(root, '.github', 'workflows', 'collect-active-evening-notices.yml'),
     'utf8'
   );
   const dormant = fs.readFileSync(
@@ -141,8 +145,10 @@ test('collect workflow always publishes one unified report with 60-day retention
   assert.match(workflow, /node \.github\/scripts\/contest-report\.cjs/);
   assert.match(workflow, /node \.github\/scripts\/source-schedule\.cjs/);
   assert.match(workflow, /NOTICE_SOURCE_SCHEDULE: \.cache\/notices\/source-schedule\.json/);
-  assert.match(active, /cron: '0 6 \* \* \*'/);
-  assert.match(active, /batch: active/);
+  assert.match(activeMorning, /cron: '45 0 \* \* \*'/);
+  assert.match(activeMorning, /batch: active-morning/);
+  assert.match(activeEvening, /cron: '15 7 \* \* \*'/);
+  assert.match(activeEvening, /batch: active-evening/);
   assert.match(dormant, /cron: '0 18 \* \* \*'/);
   assert.match(dormant, /batch: dormant/);
   assert.match(workflow, /name: contest-sync-report/);

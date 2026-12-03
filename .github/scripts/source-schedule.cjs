@@ -24,7 +24,7 @@ function safeOutput(value) {
 
 function main() {
   const nowValue = argument('--now', new Date().toISOString());
-  const batch = argument('--batch', 'active');
+  const batch = argument('--batch', 'active-morning');
   if (!sourceSchedule.BATCHES.includes(batch)) throw new Error('Unknown source schedule batch: ' + batch);
   const report = sourceSchedule.buildSourceSchedule(
     loadSourceConfig(),

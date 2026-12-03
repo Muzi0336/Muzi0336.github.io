@@ -1,16 +1,16 @@
-name: Collect active contest notices
+name: Collect active contest notices morning
 
 on:
   schedule:
-    # 06:00 UTC = 14:00 Asia/Shanghai
-    - cron: '0 6 * * *'
+    # 00:45 UTC = 08:45 Asia/Shanghai
+    - cron: '45 0 * * *'
   workflow_dispatch:
 
 jobs:
-  active:
+  active-morning:
     uses: ./.github/workflows/collect-notices-run.yml
     with:
-      batch: active
+      batch: active-morning
       event_name: ${{ github.event_name }}
     secrets: inherit
     permissions:
