@@ -2,10 +2,9 @@ import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, readFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { chromium } from 'playwright-core';
-import { chromiumLaunchOptions } from './browser-launch.mjs';
+import { browserProfileRoot, chromiumLaunchOptions } from './browser-launch.mjs';
 
-const profiles = resolve('../.cache/playwright');
-mkdirSync(profiles, { recursive: true });
+const profiles = browserProfileRoot();
 process.env.TMPDIR = process.env.TMP = process.env.TEMP = profiles;
 const context = await chromium.launchPersistentContext(mkdtempSync(join(profiles, 'records-')), {
   executablePath: process.env.BROWSER_PATH, headless: true,
