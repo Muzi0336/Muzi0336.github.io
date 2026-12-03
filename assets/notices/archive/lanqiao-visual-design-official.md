@@ -5,7 +5,6 @@
 - 公告 ID：`lanqiao-visual-design-official`
 - 来源：[蓝桥杯设计赛官网](https://design.lanqiao.cn)
 - 状态：`active`
-- 当前修订：`1`
 - 发布时间：未提供
 - 本站收录/迁入时间：`2026-11-29`
 - 原文：https://design.lanqiao.cn
@@ -19,7 +18,7 @@
 - 类型：`registration`
 - 时间：2026 年 10 月—2027 年 4 月
 - 状态：`needs-review`；倒计时：`禁止`
-- 依据：原目录未给出精确阶段日期（`unknown`，`contest-catalog.js#lanqiao/lanqiao-visual-design/schedule/events/0`）
+- 依据：原目录未给出精确阶段日期（`unknown`，`https://design.lanqiao.cn`）
 
 ### 选拔赛奖项发布
 
@@ -28,7 +27,7 @@
 - 类型：`announcement`
 - 时间：2027 年 5 月—6 月
 - 状态：`needs-review`；倒计时：`禁止`
-- 依据：原目录未给出精确阶段日期（`unknown`，`contest-catalog.js#lanqiao/lanqiao-visual-design/schedule/events/2`）
+- 依据：原目录未给出精确阶段日期（`unknown`，`https://design.lanqiao.cn`）
 
 ### 决赛奖项发布
 
@@ -37,7 +36,7 @@
 - 类型：`announcement`
 - 时间：2027 年 6 月
 - 状态：`needs-review`；倒计时：`禁止`
-- 依据：原目录未给出精确阶段日期（`unknown`，`contest-catalog.js#lanqiao/lanqiao-visual-design/schedule/events/3`）
+- 依据：原目录未给出精确阶段日期（`unknown`，`https://design.lanqiao.cn`）
 
 ### 奖项评审
 
@@ -46,11 +45,8 @@
 - 类型：`announcement`
 - 时间：2027 年 5 月
 - 状态：`needs-review`；倒计时：`禁止`
-- 依据：原目录未给出精确阶段日期（`unknown`，`contest-catalog.js#lanqiao/lanqiao-visual-design/schedule/events/1`）
+- 依据：原目录未给出精确阶段日期（`unknown`，`https://design.lanqiao.cn`）
 
-## 依据与修订
-
-- 修订 `1`：状态 `active`，记录时间 未提供，内容摘要 `41d393d23a23`
 
 ## 结构化元数据
 

@@ -1,0 +1,169 @@
+---
+import Site from "../layouts/Site.astro";
+import Reminders from "../components/Reminders.vue";
+import HomeReview from "../components/HomeReview.vue";
+import HomeAiLoop from "../components/HomeAiLoop.vue";
+import { timeline } from "../data/timeline";
+import { contests } from "../data/contests";
+const archiveContest = contests[0];
+---
+
+<Site title="首页" bodyClass="editorial-home" section="首页" footer="home">
+  <section class="portal-heading" aria-labelledby="homeTitle">
+    <div class="portal-heading-copy">
+      <h1 id="homeTitle">朝云暮辞</h1>
+      <p class="portal-statement">竞赛、算法与学习笔记。</p>
+      <nav class="portal-heading-links" aria-label="首页快捷入口">
+        <a class="portal-button" href="#recent">查看赛事</a>
+        <a class="text-link" href="/knowledge.html">进入研习录</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="portal-section workbench" id="recent" aria-labelledby="recentTitle">
+    <div class="workbench-head">
+      <div>
+        <h2 id="recentTitle">近期赛事</h2>
+      </div>
+      <div class="workbench-head-actions">
+        <span class="workbench-stamp">状态按设备时间计算 · 北京时间</span>
+        <span class="source-label" data-notices-status>官网索引已载入 · 每日采集</span>
+        <a class="text-link" data-all-notices-link href="#all-notices">查看全部近期赛事</a>
+      </div>
+    </div>
+
+    <div class="workbench-grid is-reminders">
+      <div class="notice-stack" data-recent-events data-limit="2" aria-label="近期通知">
+        <Reminders client:idle initial={timeline[0].items} next={timeline[1]?.from ?? 0} limit={2} />
+      </div>
+    </div>
+    <details class="all-notices" id="all-notices">
+      <summary>展开全部关注项</summary>
+      <div class="notice-stack" data-all-recent-events aria-label="全部近期通知">
+        <Reminders client:visible deferInitial initial={timeline[0].items} next={timeline[1]?.from ?? 0} limit={6} />
+      </div>
+    </details>
+    <div class="registration-strip" aria-hidden="true"></div>
+  </section>
+
+  <span class="route-anchor" id="sections" aria-hidden="true"></span>
+  <span class="route-anchor" id="contest" aria-hidden="true"></span>
+
+  <section class="portal-section ai-review-section" id="ai" data-reveal aria-labelledby="aiTitle">
+    <div class="section-heading">
+      <div>
+        <h2 id="aiTitle">把卡点问清楚，把错题留下来</h2>
+        <p>从真实题目里的预置问答看懂追问方式，再用当前浏览器的错题记录安排下一轮复习。</p>
+      </div>
+      <a class="text-link" href="/ai.html">完整交互示例</a>
+    </div>
+
+    <div class="home-ai-review">
+      <section class="home-ai-showcase" aria-labelledby="homeAiSceneTitle">
+        <div class="home-ai-showcase-head">
+          <div>
+            <p class="home-ai-kicker">算法题库 #269 · 字符与序列</p>
+            <h3 id="homeAiSceneTitle">数据加密 · 卡点演示</h3>
+          </div>
+          <span class="home-ai-badge">预置演示 · 不调用 AI</span>
+        </div>
+        <HomeAiLoop client:visible />
+        <div class="home-ai-actions">
+          <a class="portal-button" href="/problems/algorithm/q.html?id=269">打开原题</a>
+        </div>
+      </section>
+
+      <aside class="home-review-panel" id="review" aria-labelledby="reviewTitle">
+        <div class="home-review-head">
+          <div>
+            <p class="home-review-kicker">本地错题 · 记录保存在当前浏览器</p>
+            <h3 id="reviewTitle">本地复习</h3>
+          </div>
+          <a class="text-link" href="/tools/mistakes/index.html">进入温故集</a>
+        </div>
+        <HomeReview client:visible />
+      </aside>
+    </div>
+  </section>
+
+  <section class="portal-section" id="study" data-reveal aria-labelledby="studyTitle">
+    <div class="section-heading">
+      <h2 id="studyTitle">算法训练、知识与文档</h2>
+    </div>
+
+    <div class="study-group home-study-entry" id="algorithm-entry">
+      <a class="algorithm-entry" href="/knowledge.html">
+        <span class="algorithm-entry-copy">
+          <b>研习录</b>
+          <span>算法练习、知识教程与学习文档</span>
+        </span>
+        <em>进入研习录 <span aria-hidden="true">→</span></em>
+      </a>
+    </div>
+
+    <div class="home-archives" id="archive" data-home-archives>
+      <section class="home-archive-panel" data-archive-panel="courses" aria-labelledby="courseArchiveTitle">
+        <div class="home-archive-head">
+          <div>
+            <p>COURSES</p>
+            <h3 id="courseArchiveTitle">校内课程</h3>
+          </div>
+          <span class="home-archive-status" data-archive-status>待补充</span>
+        </div>
+        <p class="home-archive-profile" data-course-major>专业待设置 · <a href="/tools/settings/index.html#profile">前往设置</a></p>
+        <div class="home-archive-filters" data-archive-filters hidden></div>
+        <div class="home-archive-preview" data-archive-preview>
+          <div class="home-archive-empty home-archive-empty--invite">
+            <span class="home-archive-symbol" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+                <path d="M7 5.5h14l4 4V26.5H7z" />
+                <path d="M21 5.5v4h4M11 14h10M11 18h10M11 22h6" />
+              </svg>
+            </span>
+            <div>
+              <p>课程资料暂未归档。</p>
+              <span>填写专业后，整理进度会显示在这里。</span>
+            </div>
+            <a class="home-archive-link" href="/tools/settings/index.html#profile">设置专业</a>
+          </div>
+        </div>
+        <span class="home-archive-announcer" data-archive-announcer aria-live="polite"></span>
+        <div class="home-archive-controls" data-archive-controls hidden>
+          <button type="button" data-archive-prev aria-label="上一个课程预览">←</button>
+          <span data-archive-count>1 / 1</span>
+          <button type="button" data-archive-next aria-label="下一个课程预览">→</button>
+        </div>
+      </section>
+
+      <section class="home-archive-panel" data-archive-panel="contests" aria-labelledby="contestArchiveTitle">
+        <div class="home-archive-head">
+          <div>
+            <p>CONTESTS</p>
+            <h3 id="contestArchiveTitle">赛事档案</h3>
+          </div>
+          <span class="home-archive-status" data-archive-status>{contests.length} 项</span>
+        </div>
+        <p class="home-archive-profile"><span data-contest-months>3 月到次年 3 月</span> · 具体比赛看<a href="/contests.html#contest">竞赛志</a></p>
+        <div class="home-archive-filters" data-archive-filters hidden></div>
+        <div class="home-archive-preview" data-archive-preview>
+          {archiveContest ? (
+            <article class="home-archive-item" data-archive-item-id={archiveContest.id}>
+              <p class="home-archive-meta">{archiveContest.domain}</p>
+              <h4><a href={`/contests/${archiveContest.id}.html`}>{archiveContest.name}</a></h4>
+              <p>{archiveContest.summary}</p>
+              <a class="home-archive-link" href={`/contests/${archiveContest.id}.html`}>查看赛事公告</a>
+            </article>
+          ) : (
+            <div class="home-archive-empty">赛事档案待补充。</div>
+          )}
+        </div>
+        <span class="home-archive-announcer" data-archive-announcer aria-live="polite"></span>
+        <div class="home-archive-controls" data-archive-controls hidden>
+          <button type="button" data-archive-prev aria-label="上一个赛事预览">←</button>
+          <span data-archive-count>1 / 1</span>
+          <button type="button" data-archive-next aria-label="下一个赛事预览">→</button>
+        </div>
+      </section>
+    </div>
+  </section>
+</Site>

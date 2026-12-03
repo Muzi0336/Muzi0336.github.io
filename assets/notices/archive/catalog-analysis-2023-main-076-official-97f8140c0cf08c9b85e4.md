@@ -5,16 +5,12 @@
 - 公告 ID：`catalog-analysis-2023-main-076-official-97f8140c0cf08c9b85e4`
 - 来源：[catalog-analysis-2023-main-076-official](https://www.aicomp.cn/notice/notice-2/6011.html)
 - 状态：`needs-review`
-- 当前修订：`1`
 - 发布时间：未提供
 - 本站收录/迁入时间：`2026-12-02`
 - 原文：https://www.aicomp.cn/notice/notice-2/6011.html
 
 ## 阶段
 
-## 依据与修订
-
-- 修订 `1`：状态 `needs-review`，记录时间 2026-12-02T18:00:55.076Z，内容摘要 `9bdbdb6e29d4`
 
 ## 结构化元数据
 

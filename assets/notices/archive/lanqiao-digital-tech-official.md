@@ -5,7 +5,6 @@
 - 公告 ID：`lanqiao-digital-tech-official`
 - 来源：[蓝桥杯官网 · 数字科技创新赛](https://dasai.lanqiao.cn/match/innovation/sign-up/matchdetail)
 - 状态：`needs-review`
-- 当前修订：`2`
 - 发布时间：未提供
 - 本站收录/迁入时间：`2026-11-29`
 - 原文：https://dasai.lanqiao.cn/match/innovation/sign-up/matchdetail
@@ -19,7 +18,7 @@
 - 类型：`submission`
 - 时间：at=2027-04-26T14:00:00+08:00
 - 状态：`needs-review`；倒计时：`禁止`
-- 依据：原目录参考资料（`legacy-reference`，`contest-catalog.js#lanqiao/lanqiao-digital-tech/schedule/events/0`）
+- 依据：原目录参考资料（`legacy-reference`，`https://dasai.lanqiao.cn/match/innovation/sign-up/matchdetail`）
 
 ### 智能装备数字化建模总决赛
 
@@ -28,12 +27,8 @@
 - 类型：`national`
 - 时间：2027 年 5 月下旬或 6 月上旬，具体时间地点待官网通知
 - 状态：`needs-review`；倒计时：`禁止`
-- 依据：原目录未给出精确阶段日期（`unknown`，`contest-catalog.js#lanqiao/lanqiao-digital-tech/schedule/events/1`）
+- 依据：原目录未给出精确阶段日期（`unknown`，`https://dasai.lanqiao.cn/match/innovation/sign-up/matchdetail`）
 
-## 依据与修订
-
-- 修订 `1`：状态 `needs-review`，记录时间 未提供，内容摘要 `a2da932a5388`
-- 修订 `2`：状态 `needs-review`，记录时间 2026-11-29T15:30:00.000Z，内容摘要 `a2da932a5388`
 
 ## 结构化元数据
 

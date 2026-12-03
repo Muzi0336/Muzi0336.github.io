@@ -1,0 +1,22 @@
+---
+import Site from "../../layouts/Site.astro";
+import { notices } from "../../data/contests";
+---
+
+<Site title="公告档案" section="竞赛志">
+  <p>
+    <a href="/contests.html">返回竞赛志</a>
+  </p>
+  <h1>公告档案</h1>
+  <p>按归档日期排列</p>
+  {[...notices]
+    .sort((a, b) => b.archivedAt.localeCompare(a.archivedAt))
+    .map((n) => (
+      <div class="row">
+        <a href={"/assets/notices/detail.html?id=" + encodeURIComponent(n.id)}>
+          {n.title}
+        </a>
+        <small>{n.archivedAt}</small>
+      </div>
+    ))}
+</Site>

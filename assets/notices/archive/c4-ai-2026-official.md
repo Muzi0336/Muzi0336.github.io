@@ -5,7 +5,6 @@
 - 公告 ID：`c4-ai-2026-official`
 - 来源：[华为开发者 · C4-AI](https://developer.huawei.com/home/C4-AI)
 - 状态：`active`
-- 当前修订：`1`
 - 发布时间：未提供
 - 本站收录/迁入时间：`2026-11-29`
 - 原文：https://developer.huawei.com/home/C4-AI
@@ -48,9 +47,6 @@
 - 状态：`needs-review`；倒计时：`禁止`
 - 依据：华为官方 C4-AI 页面（`official-notice`，`https://developer.huawei.com/home/C4-AI`）
 
-## 依据与修订
-
-- 修订 `1`：状态 `active`，记录时间 未提供，内容摘要 `5f6d8c2b49c4`
 
 ## 结构化元数据
 

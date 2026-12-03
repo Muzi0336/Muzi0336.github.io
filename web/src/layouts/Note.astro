@@ -1,0 +1,20 @@
+---
+import Site from "./Site.astro";
+interface Props {
+  frontmatter: { title: string; type: string; topic: string; course: string };
+}
+const { title, type, topic, course } = Astro.props.frontmatter;
+---
+
+<Site title={title} section="研习录">
+  <p>
+    <a href="/knowledge.html#notes">研习录 / {type}</a>
+  </p>
+  <article>
+    <h1>{title}</h1>
+    <p class="muted">
+      {topic} · {course}
+    </p>
+    <slot />
+  </article>
+</Site>

@@ -59,9 +59,13 @@
 
             <div class="workbench-grid is-reminders">
                 <div class="notice-stack" data-recent-events data-limit="2" aria-label="近期通知" data-empty="暂时没有可显示的近期赛程。赛事目录、真题和本地复习仍可继续使用。">
-                    <div class="portal-empty">
+                    <div class="portal-empty portal-loading" role="status">
+                        <span class="portal-loading-label">READING NOTICE INDEX</span>
+                        <span class="portal-skeleton" aria-hidden="true">
+                            <i></i><i></i><i></i>
+                        </span>
                         <b>近期通知载入中</b>
-                        <span>启用脚本后会按当前时间轮换通知；也可以直接查看<a href="contests.html#practice">赛事目录</a>并核对来源。</span>
+                        <span>正在读取通知索引；也可以直接查看<a href="contests.html#practice">赛事目录</a>并核对来源。</span>
                     </div>
                 </div>
 
@@ -69,9 +73,13 @@
             <details class="all-notices" id="all-notices">
                 <summary>展开全部关注项</summary>
                 <div class="notice-stack" data-all-recent-events aria-label="全部近期通知" data-empty="暂时没有可显示的通知。赛事目录、真题和本地复习仍可继续使用。">
-                    <div class="portal-empty">
+                    <div class="portal-empty portal-loading" role="status">
+                        <span class="portal-loading-label">READING NOTICE INDEX</span>
+                        <span class="portal-skeleton" aria-hidden="true">
+                            <i></i><i></i>
+                        </span>
                         <b>全部通知载入中</b>
-                        <span>启用脚本后会读取完整通知列表；也可以直接查看<a href="contests.html#practice">赛事目录</a>并核对来源。</span>
+                        <span>正在读取完整通知列表；也可以直接查看<a href="contests.html#practice">赛事目录</a>并核对来源。</span>
                     </div>
                 </div>
             </details>
@@ -187,14 +195,18 @@
                     <p class="home-archive-profile" data-course-major>专业待设置 · <a href="tools/settings/index.html#profile">前往设置</a></p>
                     <div class="home-archive-filters" data-archive-filters hidden></div>
                     <div class="home-archive-preview" data-archive-preview>
-                        <div class="home-archive-empty">
-                            <p>当前没有已核实的课程资料。</p>
-                            <dl>
-                                <div><dt>课程名称</dt><dd>待补充</dd></div>
-                                <div><dt>学期</dt><dd>上学期 / 下学期</dd></div>
-                                <div><dt>复习提纲</dt><dd>待补充</dd></div>
-                                <div><dt>章节与练习</dt><dd>资料待补充</dd></div>
-                            </dl>
+                        <div class="home-archive-empty home-archive-empty--invite">
+                            <span class="home-archive-symbol" aria-hidden="true">
+                                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+                                    <path d="M7 5.5h14l4 4V26.5H7z"/>
+                                    <path d="M21 5.5v4h4M11 14h10M11 18h10M11 22h6"/>
+                                </svg>
+                            </span>
+                            <div>
+                                <p>课程资料暂未归档。</p>
+                                <span>填写专业后，整理进度会显示在这里。</span>
+                            </div>
+                            <a class="home-archive-link" href="tools/settings/index.html#profile">设置专业</a>
                         </div>
                     </div>
                     <span class="home-archive-announcer" data-archive-announcer aria-live="polite"></span>
@@ -216,8 +228,17 @@
                     <p class="home-archive-profile"><span data-contest-months>月份待更新</span> · 具体比赛看<a href="contests.html#contest">竞赛志</a></p>
                     <div class="home-archive-filters" data-archive-filters hidden></div>
                     <div class="home-archive-preview" data-archive-preview>
-                        <div class="home-archive-empty">
-                            <p>正在加载赛事档案…</p>
+                        <div class="home-archive-empty home-archive-empty--loading" role="status">
+                            <span class="home-archive-symbol" aria-hidden="true">
+                                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+                                    <path d="M6 8.5h20M8.5 8.5v17h15v-17M12 5.5v6M20 5.5v6M12 15h8M12 20h5"/>
+                                </svg>
+                            </span>
+                            <div>
+                                <p>正在加载赛事档案…</p>
+                                <span class="home-archive-skeleton" aria-hidden="true"><i></i><i></i></span>
+                            </div>
+                            <a class="home-archive-link" href="contests.html#contest">先看赛事目录</a>
                         </div>
                     </div>
                     <span class="home-archive-announcer" data-archive-announcer aria-live="polite"></span>
@@ -254,6 +275,15 @@
             </nav>
             <div class="portal-footer-bottom">
                 <span>© 2026 朝云暮辞</span>
+                <a class="portal-footer-github" href="https://github.com/Muzi0336/Muzi0336.github.io" target="_blank" rel="noopener noreferrer" data-github-repo="Muzi0336/Muzi0336.github.io" aria-label="GitHub 仓库，当前 Star 数 0">
+                    <span class="portal-footer-stars">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                            <path d="m12 3 2.7 5.47 6.03.88-4.36 4.25 1.03 6-5.4-2.84-5.4 2.84 1.03-6-4.36-4.25 6.03-.88L12 3Z"/>
+                        </svg>
+                        <span data-github-star-count>0</span>
+                    </span>
+                    <span>Muzi0336/Muzi0336.github.io</span>
+                </a>
                 <span>赛程以来源通知为准。</span>
             </div>
         </div>

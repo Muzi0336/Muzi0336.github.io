@@ -1,5 +1,4 @@
 {
-  "revision": 1,
   "recordedAt": "2026-12-02T18:38:32.734Z",
   "archivedAt": "2026-12-02",
   "status": "needs-review",
@@ -50,70 +49,5 @@
     "family": "catalog-analysis-2023-main-041-official",
     "tier": "primary"
   },
-  "revisions": [
-    {
-      "revision": 1,
-      "recordedAt": "2026-12-02T18:38:32.734Z",
-      "archivedAt": "2026-12-02",
-      "status": "needs-review",
-      "contentHash": "d4dfb6fab1f50f2bd1ae1470edc3d2929c65a14311c2f8ccaee4d9d37428364e",
-      "summary": "为规范赛事申诉通道，保障工作有序、高效开展，申诉流程及相关要求指引如下： 一、申诉流程 1. 使用报名时对应的手机号注册并登录大赛官网，点击页面右上角【头像】，在下拉菜单中选择【我的文件】板块。 2. 根据具体的申诉事由、申诉类型，对应下载申诉模板。 3. 对照模板填写规范及赛事相关要求，完整、真实、清晰地填写申诉内容，确保信息无误。 4. 填写完成后，将申诉材料上传至官网对应的专属申诉通道，提交等待审核。 5. 申诉提交后，将由组委会核实并答复。 二、规范说明 1. 建议联系给自己报名的带队教师说明情况，由老师协助完成相关佐证材料梳理，基本情况核实等工作，提高申诉效率。 2. 申诉严格按照要求模板规范填写，保证内容真实完整、要素齐全。申诉材料需加盖所属学院或教务处公章，无盖章即为无效材料，不予受理。请务必按照申诉要求提供合规有效材料，凡未使用官方模板、填写不规范、信息缺失、内容不实的申请，将不予受理。 3.对于不遵守申诉流程，公开发表未经复议和官方证实言论的，组委会有权根据所造成的不良影响采取合理措施。 三、图示指引"
-    }
-  ],
-  "stages": [],
-  "history": [
-    {
-      "revision": 1,
-      "recordedAt": "2026-12-02T18:38:32.734Z",
-      "archivedAt": "2026-12-02",
-      "status": "needs-review",
-      "changes": [
-        {
-          "field": "attachments",
-          "from": null,
-          "to": "[{\"label\":\"ScreenShot_2026-05-21_173452_497_20260522125802A014.png\",\"href\":\"https://dtcup.dtxiaotangren.com/statics/2026/05/22/ScreenShot_2026-05-21_173452_497_20260522125802A014.png\",\"kind\":\"image\"}]"
-        },
-        {
-          "field": "publishedAt",
-          "from": null,
-          "to": "2026-04-10"
-        },
-        {
-          "field": "relations",
-          "from": null,
-          "to": "[]"
-        },
-        {
-          "field": "reviewReason",
-          "from": null,
-          "to": "document-download-failed, metadata-only-not-student-schedule, official-document-without-confirmed-schedule, track-and-information-review-required"
-        },
-        {
-          "field": "scope",
-          "from": null,
-          "to": "{\"season\":\"\",\"region\":\"\",\"group\":\"\",\"stage\":\"\"}"
-        },
-        {
-          "field": "status",
-          "from": null,
-          "to": "needs-review"
-        },
-        {
-          "field": "summary",
-          "from": null,
-          "to": "为规范赛事申诉通道，保障工作有序、高效开展，申诉流程及相关要求指引如下： 一、申诉流程 1. 使用报名时对应的手机号注册并登录大赛官网，点击页面右上角【头像】，在下拉菜单中选择【我的文件】板块。 2. 根据具体的申诉事由、申诉类型，对应下载申诉模板。 3. 对照模板填写规范及赛事相关要求，完整、真实、清晰地填写申诉内容，确保信息无误。 4. 填写完成后，将申诉材料上传至官网对应的专属申诉通道，提交等待审核。 5. 申诉提交后，将由组委会核实并答复。 二、规范说明 1. 建议联系给自己报名的带队教师说明情况，由老师协助完成相关佐证材料梳理，基本情况核实等工作，提高申诉效率。 2. 申诉严格按照要求模板规范填写，保证内容真实完整、要素齐全。申诉材料需加盖所属学院或教务处公章，无盖章即为无效材料，不予受理。请务必按照申诉要求提供合规有效材料，凡未使用官方模板、填写不规范、信息缺失、内容不实的申请，将不予受理。 3.对于不遵守申诉流程，公开发表未经复议和官方证实言论的，组委会有权根据所造成的不良影响采取合理措施。 三、图示指引"
-        },
-        {
-          "field": "title",
-          "from": null,
-          "to": "申诉流程指引"
-        },
-        {
-          "field": "url",
-          "from": null,
-          "to": "https://www.ksup.cn/prod-api/content/noticeInfo/public/13"
-        }
-      ]
-    }
-  ]
+  "stages": []
 }

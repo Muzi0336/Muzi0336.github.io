@@ -5,7 +5,6 @@
 - 公告 ID：`cnsoftbei-2026-official`
 - 来源：[cnsoftbei-2026](https://www.cnsoftbei.com/content-1-1250-1.html)
 - 状态：`needs-review`
-- 当前修订：`4`
 - 发布时间：未提供
 - 本站收录/迁入时间：`2026-12-02`
 - 原文：https://www.cnsoftbei.com/content-1-1250-1.html
@@ -57,12 +56,6 @@
 - 状态：`active`；倒计时：`禁止`
 - 依据：全国总决赛通知（`official-notice`，`https://www.cnsoftbei.com/content-1-1357-1.html`）
 
-## 依据与修订
-
-- 修订 `1`：状态 `active`，记录时间 未提供，内容摘要 `dac6da8332be`
-- 修订 `2`：状态 `needs-review`，记录时间 2026-12-02T15:36:13.924Z，内容摘要 `fa6e19825ce6`
-- 修订 `3`：状态 `needs-review`，记录时间 2026-12-02T17:11:47.265Z，内容摘要 `9fb884a447df`
-- 修订 `4`：状态 `needs-review`，记录时间 2026-12-02T18:00:55.076Z，内容摘要 `13a80acb8a92`
 
 ## 结构化元数据
 

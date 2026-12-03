@@ -1,5 +1,4 @@
 {
-  "revision": 2,
   "recordedAt": "2026-12-02T18:38:32.734Z",
   "archivedAt": "2026-12-02",
   "status": "needs-review",
@@ -84,96 +83,5 @@
     "family": "catalog-analysis-2023-observation-019-official",
     "tier": "primary"
   },
-  "revisions": [
-    {
-      "revision": 1,
-      "recordedAt": "2026-12-02T18:20:46.099Z",
-      "archivedAt": "2026-12-02",
-      "status": "needs-review",
-      "contentHash": "051f895e98d09160abe95a1ab01606c9e56bbfc7cb2c88c8263d8ef5f6db22a4",
-      "summary": "关于公布第16届全国大学生数学竞赛初赛获奖名单的通知.pdf 第十六届初赛获奖名单.zip"
-    },
-    {
-      "revision": 2,
-      "recordedAt": "2026-12-02T18:38:32.734Z",
-      "archivedAt": "2026-12-02",
-      "status": "needs-review",
-      "contentHash": "900f3fa39c4e51c2c968a3d2f3972c881582821f79ed7994c40742e6aa7bc956",
-      "summary": "关于公布第16届全国大学生数学竞赛初赛获奖名单的通知.pdf 第十六届初赛获奖名单.zip"
-    }
-  ],
-  "stages": [],
-  "history": [
-    {
-      "revision": 1,
-      "recordedAt": "2026-12-02T18:20:46.099Z",
-      "archivedAt": "2026-12-02",
-      "status": "needs-review",
-      "changes": [
-        {
-          "field": "attachments",
-          "from": null,
-          "to": "[{\"label\":\"第十六届初赛获奖名单.zip\",\"href\":\"https://www.cms.org.cn/ueditor/php/upload/file/20241212/1733991611483361.zip\",\"kind\":\"file\"},{\"label\":\"关于公布第16届全国大学生数学竞赛初赛获奖名单的通知.pdf\",\"href\":\"https://www.cms.org.cn/ueditor/php/upload/file/20241212/1733991947983529.pdf\",\"kind\":\"pdf\",\"contentType\":\"application/pdf\",\"digest\":\"b054c3c027e67f0dfd297bd3cdb2358cd2eaf4a8edd94451b1c24520ad19970c\",\"size\":115769,\"extraction\":\"failed\"},{\"label\":\"1733991871383925.jpg\",\"href\":\"https://www.cms.org.cn/ueditor/php/upload/image/20241212/1733991871383925.jpg\",\"kind\":\"image\",\"contentType\":\"image/jpeg\",\"digest\":\"ecb013476f117f405081d9c509dcd85825b438d1559cd1e09a8c0e2b44206277\",\"size\":638774,\"extraction\":\"failed\"}]"
-        },
-        {
-          "field": "publishedAt",
-          "from": null,
-          "to": "2024-12-12"
-        },
-        {
-          "field": "relations",
-          "from": null,
-          "to": "[]"
-        },
-        {
-          "field": "reviewReason",
-          "from": null,
-          "to": "document-parse-failed, metadata-only-not-student-schedule, official-document-without-confirmed-schedule, track-and-information-review-required"
-        },
-        {
-          "field": "scope",
-          "from": null,
-          "to": "{\"season\":\"\",\"region\":\"全国\",\"group\":\"\",\"stage\":\"初赛\"}"
-        },
-        {
-          "field": "status",
-          "from": null,
-          "to": "needs-review"
-        },
-        {
-          "field": "summary",
-          "from": null,
-          "to": "关于公布第16届全国大学生数学竞赛初赛获奖名单的通知.pdf 第十六届初赛获奖名单.zip"
-        },
-        {
-          "field": "title",
-          "from": null,
-          "to": "关于公布第16届全国大学生数学竞赛初赛获奖名单的通知"
-        },
-        {
-          "field": "url",
-          "from": null,
-          "to": "https://www.cms.org.cn/article/1276.html"
-        }
-      ]
-    },
-    {
-      "revision": 2,
-      "recordedAt": "2026-12-02T18:38:32.734Z",
-      "archivedAt": "2026-12-02",
-      "status": "needs-review",
-      "changes": [
-        {
-          "field": "attachments",
-          "from": "[{\"label\":\"第十六届初赛获奖名单.zip\",\"href\":\"https://www.cms.org.cn/ueditor/php/upload/file/20241212/1733991611483361.zip\",\"kind\":\"file\"},{\"label\":\"关于公布第16届全国大学生数学竞赛初赛获奖名单的通知.pdf\",\"href\":\"https://www.cms.org.cn/ueditor/php/upload/file/20241212/1733991947983529.pdf\",\"kind\":\"pdf\",\"contentType\":\"application/pdf\",\"digest\":\"b054c3c027e67f0dfd297bd3cdb2358cd2eaf4a8edd94451b1c24520ad19970c\",\"size\":115769,\"extraction\":\"failed\"},{\"label\":\"1733991871383925.jpg\",\"href\":\"https://www.cms.org.cn/ueditor/php/upload/image/20241212/1733991871383925.jpg\",\"kind\":\"image\",\"contentType\":\"image/jpeg\",\"digest\":\"ecb013476f117f405081d9c509dcd85825b438d1559cd1e09a8c0e2b44206277\",\"size\":638774,\"extraction\":\"failed\"}]",
-          "to": "[{\"label\":\"第十六届初赛获奖名单.zip\",\"href\":\"https://www.cms.org.cn/ueditor/php/upload/file/20241212/1733991611483361.zip\",\"kind\":\"file\"},{\"label\":\"关于公布第16届全国大学生数学竞赛初赛获奖名单的通知.pdf\",\"href\":\"https://www.cms.org.cn/ueditor/php/upload/file/20241212/1733991947983529.pdf\",\"kind\":\"pdf\",\"contentType\":\"application/pdf\",\"digest\":\"b054c3c027e67f0dfd297bd3cdb2358cd2eaf4a8edd94451b1c24520ad19970c\",\"size\":115769,\"extraction\":\"poppler\"},{\"label\":\"1733991871383925.jpg\",\"href\":\"https://www.cms.org.cn/ueditor/php/upload/image/20241212/1733991871383925.jpg\",\"kind\":\"image\",\"contentType\":\"image/jpeg\",\"digest\":\"ecb013476f117f405081d9c509dcd85825b438d1559cd1e09a8c0e2b44206277\",\"size\":638774,\"extraction\":\"ocr\"}]"
-        },
-        {
-          "field": "reviewReason",
-          "from": "document-parse-failed, metadata-only-not-student-schedule, official-document-without-confirmed-schedule, track-and-information-review-required",
-          "to": "metadata-only-not-student-schedule, official-document-without-confirmed-schedule, track-and-information-review-required"
-        }
-      ]
-    }
-  ]
+  "stages": []
 }

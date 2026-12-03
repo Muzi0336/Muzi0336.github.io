@@ -5,20 +5,12 @@
 - 公告 ID：`huawei-ict-manual-official`
 - 来源：[huawei-ict-manual](https://e.huawei.com/cn/documents/others/d669576d54064e609b5b87924aa24be2)
 - 状态：`needs-review`
-- 当前修订：`5`
 - 发布时间：未提供
 - 本站收录/迁入时间：`2026-12-02`
 - 原文：https://e.huawei.com/cn/documents/others/d669576d54064e609b5b87924aa24be2
 
 ## 阶段
 
-## 依据与修订
-
-- 修订 `1`：状态 `needs-review`，记录时间 2026-12-02T16:43:39.116Z，内容摘要 `21789f2aab56`
-- 修订 `2`：状态 `active`，记录时间 2026-12-02T16:57:33.751Z，内容摘要 `17d1367cc543`
-- 修订 `3`：状态 `needs-review`，记录时间 2026-12-02T17:11:47.265Z，内容摘要 `a3466c6185e4`
-- 修订 `4`：状态 `needs-review`，记录时间 2026-12-02T17:40:40.451Z，内容摘要 `cdf7fe6056cd`
-- 修订 `5`：状态 `needs-review`，记录时间 2026-12-02T18:00:55.076Z，内容摘要 `ab600dfe07a7`
 
 ## 结构化元数据
 

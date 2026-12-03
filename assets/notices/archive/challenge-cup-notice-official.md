@@ -5,19 +5,12 @@
 - 公告 ID：`challenge-cup-notice-official`
 - 来源：[challenge-cup-notice](https://www.tiaozhanbei.net/tzb/notice)
 - 状态：`needs-review`
-- 当前修订：`4`
 - 发布时间：未提供
 - 本站收录/迁入时间：`2026-12-02`
 - 原文：https://www.tiaozhanbei.net/tzb/notice
 
 ## 阶段
 
-## 依据与修订
-
-- 修订 `1`：状态 `active`，记录时间 2026-12-02T16:43:39.116Z，内容摘要 `403e4a2e8be0`
-- 修订 `2`：状态 `active`，记录时间 2026-12-02T16:57:33.751Z，内容摘要 `33b20681db18`
-- 修订 `3`：状态 `needs-review`，记录时间 2026-12-02T17:11:47.265Z，内容摘要 `283da5dd3cf3`
-- 修订 `4`：状态 `needs-review`，记录时间 2026-12-02T18:00:55.076Z，内容摘要 `9d011ced0d00`
 
 ## 结构化元数据
 

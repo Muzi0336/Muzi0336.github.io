@@ -5,7 +5,6 @@
 - 公告 ID：`lanqiao-ai-api-match-1874`
 - 来源：[lanqiao-ai-api](https://dasai.lanqiao.cn/core/apply/web/findIsOpenMatchByMatchId?matchIds=1874%2C1870%2C1872&matchId=1874)
 - 状态：`active`
-- 当前修订：`3`
 - 发布时间：`2026-10-08`
 - 本站收录/迁入时间：`2026-12-02`
 - 原文：https://dasai.lanqiao.cn/core/apply/web/findIsOpenMatchByMatchId?matchId=1874&matchIds=1874%2C1870%2C1872
@@ -22,11 +21,6 @@
 - 依据：蓝桥杯官网 · 人工智能赛报名接口（`official-structured`，`https://dasai.lanqiao.cn/core/apply/web/findIsOpenMatchByMatchId?matchIds=1874%2C1870%2C1872#match-1874`）
 - 原文摘录：第十八届人工智能赛-智能体开发省赛; itemApplyStartDate=2026-10-08 10:00:08; itemApplyEndDate=2026-12-18 14:00:00
 
-## 依据与修订
-
-- 修订 `1`：状态 `active`，记录时间 2026-12-02T16:43:39.116Z，内容摘要 `118ab7086885`
-- 修订 `2`：状态 `active`，记录时间 2026-12-02T17:11:47.265Z，内容摘要 `f849908e7c2d`
-- 修订 `3`：状态 `active`，记录时间 2026-12-02T18:00:55.076Z，内容摘要 `fe59e54b1704`
 
 ## 结构化元数据
 

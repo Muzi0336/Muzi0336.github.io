@@ -5,16 +5,12 @@
 - 公告 ID：`catalog-analysis-2023-main-025-official-8405a885e6c5e4b12d30`
 - 来源：[catalog-analysis-2023-main-025-official](https://jsjds.blcu.edu.cn/info/1043/2424.htm)
 - 状态：`needs-review`
-- 当前修订：`1`
 - 发布时间：未提供
 - 本站收录/迁入时间：`2026-12-02`
 - 原文：https://jsjds.blcu.edu.cn/info/1043/2424.htm
 
 ## 阶段
 
-## 依据与修订
-
-- 修订 `1`：状态 `needs-review`，记录时间 2026-12-02T18:00:55.076Z，内容摘要 `f7cefa40de97`
 
 ## 结构化元数据
 

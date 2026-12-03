@@ -1,0 +1,74 @@
+---
+import Site from "../../layouts/Site.astro";
+import { contests, notices, href } from "../../data/contests";
+export function getStaticPaths() {
+  return contests.map((c) => ({ params: { id: c.id }, props: { c } }));
+}
+const { c } = Astro.props;
+---
+
+<Site title={c.name} section="竞赛志">
+  <p>
+    <a href="/contests.html#practice">竞赛志 / 赛事目录</a>
+  </p>
+  <h1>{c.name}</h1>
+  <small>{c.domain}</small>
+  <p>{c.summary}</p>
+  {href(c.entry?.href) && <a href={href(c.entry?.href)}>{c.entry?.label}</a>}
+  <section>
+    <div class="section-head">
+      <h2>赛道与赛程</h2>
+    </div>
+    {(c.tracks ?? []).map((t) => (
+      <details id={t.id}>
+        <summary>{t.name}</summary>
+        <p>{t.task}</p>
+        {[t.entry, t.practice].map(
+          (link) =>
+            link &&
+            href(link.href) && (
+              <p>
+                <a href={href(link.href)}>{link.label}</a>
+              </p>
+            ),
+        )}
+        {t.schedule?.events?.length ? (
+          <ul>
+            {t.schedule.events.map((e) => (
+              <li>
+                <b>{e.label}</b> ·{" "}
+                {e.status === "withdrawn"
+                  ? "已撤回"
+                  : e.countdownEligible === false
+                    ? "不纳入倒计时"
+                    : null}{" "}
+                {[e.start || e.at, e.end].filter(Boolean).join(" 至 ")}{" "}
+                {href(e.noticeHref) && (
+                  <a href={href(e.noticeHref)}>核对公告</a>
+                )}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>暂无已归档的赛程节点。</p>
+        )}
+      </details>
+    ))}
+  </section>
+  <section>
+    <div class="section-head">
+      <h2>相关公告</h2>
+    </div>
+    {notices
+      .filter((n) => n.contestId === c.id)
+      .map((n) => (
+        <div class="row">
+          <a
+            href={"/assets/notices/detail.html?id=" + encodeURIComponent(n.id)}
+          >
+            {n.title}
+          </a>
+        </div>
+      ))}
+  </section>
+</Site>

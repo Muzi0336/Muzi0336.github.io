@@ -354,13 +354,8 @@ test('archive directory contains one readable Markdown file per notice and no su
       const text = fs.readFileSync(path.join(directory, record.id + '.md'), 'utf8');
       assert.match(text, /^# /);
       assert.match(text, /^## 阶段$/m);
-      assert.match(text, /^## 依据与修订$/m);
       assert.match(text, /本站收录\/迁入时间：`2026-11-29`/);
       assert.match(text, /```json notice-archive/);
-      record.revisions.forEach((revision) => {
-        assert.equal(revision.archivedAt, '2026-11-29');
-        assert.notEqual(revision.archivedAt, revision.publishedAt);
-      });
     });
   } finally {
     removeTemp(fixture);
@@ -540,16 +535,6 @@ test('readable body is generated from metadata and contradictions are rejected b
       office.schedule.events.find((event) => event.phase === 'competition').date,
       '2026-11-30'
     );
-    const history = index.notices.find((notice) =>
-      notice.id === 'ncccu-2026-official').history;
-    const latest = history.at(-1);
-    assert.equal(latest.recordedAt, '2026-12-01T09:00:00.000Z');
-    assert.equal(latest.archivedAt, '2026-11-29');
-    assert.ok(latest.changes.some((change) =>
-      change.field.includes('phase:') &&
-      change.field.endsWith('.date') &&
-      change.from === oldDate &&
-      change.to === '2026-11-30'));
   } finally {
     removeTemp(directory);
   }
@@ -711,8 +696,6 @@ test('only confirmed relations may deactivate targeted phases and history remain
     targetPhase = target.phases.find((phase) => phase.id === targetPhaseId.id);
     assert.equal(targetPhase.status, 'withdrawn');
     assert.equal(targetPhase.countdownEligible, false);
-    assert.equal(target.revisions.length, baselineRevisionCount);
-    assert.equal(target.history.length, baselineRevisionCount);
     office = index.contests.find((contest) => contest.id === 'computer-challenge')
       .tracks.find((track) => track.id === 'computer-challenge-office');
     assert.equal(office.schedule.events.some((event) => event.phaseId === targetPhase.id), false);
@@ -774,9 +757,6 @@ test('relation projection preserves existing CI-synced revisions and history', (
     const target = index.notices.find((notice) => notice.id === official.id);
     const projected = target.phases.find((phase) => phase.id === targetPhase.id);
     assert.equal(projected.status, 'withdrawn');
-    assert.equal(target.revisions.length, 2);
-    assert.equal(target.history.length, 2);
-    assert.equal(target.revision, 2);
   } finally {
     removeTemp(directory);
   }
@@ -870,7 +850,7 @@ test('withdrawal chains are independent of archive filename order and cycles are
   }
 });
 
-test('runtime archive code has no legacy catalog or overlay input and UI exposes revision value changes', () => {
+test('runtime archive code has no legacy catalog or overlay input and UI hides revision history', () => {
   const source = fs.readFileSync(
     path.join(root, 'assets', 'notices', '_build', 'archive.cjs'),
     'utf8'
@@ -881,14 +861,13 @@ test('runtime archive code has no legacy catalog or overlay input and UI exposes
 
   const data = fs.readFileSync(path.join(root, 'assets', 'notices', 'data.js'), 'utf8');
   const detail = fs.readFileSync(path.join(root, 'assets', 'notices', 'detail.js'), 'utf8');
-  assert.match(data, /history: Array\.isArray\(notice\.history\)/);
-  assert.match(detail, /notice-detail-history/);
+  assert.doesNotMatch(data, /history: Array\.isArray\(notice\.history\)/);
+  assert.doesNotMatch(detail, /notice-detail-history|修订记录/);
   assert.match(detail, /evidence\.excerpt/);
   assert.match(detail, /字段依据/);
   assert.match(detail, /本站收录\/迁入/);
   assert.match(detail, /非官方发布时间/);
-  assert.match(detail, /escapeHtml\(historyValue\(change\.from\)\)/);
-  assert.match(detail, /escapeHtml\(historyValue\(change\.to\)\)/);
+  assert.match(detail, /evidenceUrl/);
 });
 
 test('real archive includes verified historical contests and keeps uncertain schedules out of current state', () => {

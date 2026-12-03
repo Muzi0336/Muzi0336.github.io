@@ -5,16 +5,12 @@
 - 公告 ID：`catalog-analysis-2023-main-066-official-ab8f92f1135f3e5c1d76`
 - 来源：[catalog-analysis-2023-main-066-official](https://www.isclab.org.cn/2026/11/30/2026%e5%b9%b4%e7%ac%ac23%e5%b1%8a%e4%bf%a1%e6%81%af%e5%ae%89%e5%85%a8%e4%b8%8e%e5%af%b9%e6%8a%97%e6%8a%80%e6%9c%af%e7%ab%9e%e8%b5%9b%e6%99%ba%e8%83%bd%e5%ae%89%e5%85%a8%e8%b5%9b-2/)
 - 状态：`needs-review`
-- 当前修订：`1`
 - 发布时间：未提供
 - 本站收录/迁入时间：`2026-12-02`
 - 原文：https://www.isclab.org.cn/2026/11/30/2026%e5%b9%b4%e7%ac%ac23%e5%b1%8a%e4%bf%a1%e6%81%af%e5%ae%89%e5%85%a8%e4%b8%8e%e5%af%b9%e6%8a%97%e6%8a%80%e6%9c%af%e7%ab%9e%e8%b5%9b%e6%99%ba%e8%83%bd%e5%ae%89%e5%85%a8%e8%b5%9b-2
 
 ## 阶段
 
-## 依据与修订
-
-- 修订 `1`：状态 `needs-review`，记录时间 2026-12-02T18:00:55.076Z，内容摘要 `f8a0c603dde7`
 
 ## 结构化元数据
 

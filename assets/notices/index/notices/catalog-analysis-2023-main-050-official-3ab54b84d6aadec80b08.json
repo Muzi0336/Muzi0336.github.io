@@ -1,5 +1,4 @@
 {
-  "revision": 2,
   "recordedAt": "2026-12-02T18:46:39.620Z",
   "archivedAt": "2026-12-02",
   "status": "needs-review",
@@ -62,96 +61,5 @@
     "family": "catalog-analysis-2023-main-050-official",
     "tier": "primary"
   },
-  "revisions": [
-    {
-      "revision": 1,
-      "recordedAt": "2026-12-02T18:20:46.099Z",
-      "archivedAt": "2026-12-02",
-      "status": "needs-review",
-      "contentHash": "488530c8ca33e7f1e20bef025aa3199c4268343e51cedf5bcaae486e4178d0cc",
-      "summary": "点击观看视频&uarr; 当算法把每个人都照顾得舒舒服服，谁来守护那点&ldquo;不舒服&rdquo;？教指委专家王晓予教授在点评国赛一等奖短片作品《算法饲养的我们》时指出：片中红衣女孩被信息气泡和替她按下&ldquo;不喜欢&rdquo;的巨手包围，结尾&ldquo;真正的自由，是敢于自己选择&rdquo;完成升华。生成式AI让技术门槛消失，大赛不能再只比谁做得漂亮，评判应转向问题意识、思想深度、转化能力、媒介表现四维标准。&ldquo;认知境界&rdquo;赛道以思想表达重构标准，该片获奖正是&ldquo;以赛促教&rdquo;的注脚。&ldquo;设计教育的使命，就是守护那份不舒适的勇气。&rdquo;"
-    },
-    {
-      "revision": 2,
-      "recordedAt": "2026-12-02T18:46:39.620Z",
-      "archivedAt": "2026-12-02",
-      "status": "needs-review",
-      "contentHash": "61ae9425dc1960f6eee862ecb9bd8bcf284bc1e7ab9e05382483400ce8b04d41",
-      "summary": "点击观看视频&uarr; 当算法把每个人都照顾得舒舒服服，谁来守护那点&ldquo;不舒服&rdquo;？教指委专家王晓予教授在点评国赛一等奖短片作品《算法饲养的我们》时指出：片中红衣女孩被信息气泡和替她按下&ldquo;不喜欢&rdquo;的巨手包围，结尾&ldquo;真正的自由，是敢于自己选择&rdquo;完成升华。生成式AI让技术门槛消失，大赛不能再只比谁做得漂亮，评判应转向问题意识、思想深度、转化能力、媒介表现四维标准。&ldquo;认知境界&rdquo;赛道以思想表达重构标准，该片获奖正是&ldquo;以赛促教&rdquo;的注脚。&ldquo;设计教育的使命，就是守护那份不舒适的勇气。&rdquo;"
-    }
-  ],
-  "stages": [],
-  "history": [
-    {
-      "revision": 1,
-      "recordedAt": "2026-12-02T18:20:46.099Z",
-      "archivedAt": "2026-12-02",
-      "status": "needs-review",
-      "changes": [
-        {
-          "field": "attachments",
-          "from": null,
-          "to": "[{\"label\":\"20261124120346037-3ed537c5.png\",\"href\":\"https://storage.cdec.org.cn/hcy/2026/11/20261124120346037-3ed537c5.png\",\"kind\":\"image\",\"contentType\":\"image/png\",\"digest\":\"1dd119cf6dc3dd40ee2398e7241a76eeb013652dde226e36b3231b09e451fc1a\",\"size\":482087,\"extraction\":\"failed\"}]"
-        },
-        {
-          "field": "publishedAt",
-          "from": null,
-          "to": "2026-11-24"
-        },
-        {
-          "field": "relations",
-          "from": null,
-          "to": "[]"
-        },
-        {
-          "field": "reviewReason",
-          "from": null,
-          "to": "document-parse-failed, metadata-only-not-student-schedule, official-document-without-confirmed-schedule, track-and-information-review-required"
-        },
-        {
-          "field": "scope",
-          "from": null,
-          "to": "{\"season\":\"\",\"region\":\"\",\"group\":\"\",\"stage\":\"国赛\"}"
-        },
-        {
-          "field": "status",
-          "from": null,
-          "to": "needs-review"
-        },
-        {
-          "field": "summary",
-          "from": null,
-          "to": "点击观看视频&uarr; 当算法把每个人都照顾得舒舒服服，谁来守护那点&ldquo;不舒服&rdquo;？教指委专家王晓予教授在点评国赛一等奖短片作品《算法饲养的我们》时指出：片中红衣女孩被信息气泡和替她按下&ldquo;不喜欢&rdquo;的巨手包围，结尾&ldquo;真正的自由，是敢于自己选择&rdquo;完成升华。生成式AI让技术门槛消失，大赛不能再只比谁做得漂亮，评判应转向问题意识、思想深度、转化能力、媒介表现四维标准。&ldquo;认知境界&rdquo;赛道以思想表达重构标准，该片获奖正是&ldquo;以赛促教&rdquo;的注脚。&ldquo;设计教育的使命，就是守护那份不舒适的勇气。&rdquo;"
-        },
-        {
-          "field": "title",
-          "from": null,
-          "to": "王晓予教授（教指委专家）对大赛获奖作品的点评与思考"
-        },
-        {
-          "field": "url",
-          "from": null,
-          "to": "https://www.cdec.org.cn/articleDetail/2555"
-        }
-      ]
-    },
-    {
-      "revision": 2,
-      "recordedAt": "2026-12-02T18:46:39.620Z",
-      "archivedAt": "2026-12-02",
-      "status": "needs-review",
-      "changes": [
-        {
-          "field": "attachments",
-          "from": "[{\"label\":\"20261124120346037-3ed537c5.png\",\"href\":\"https://storage.cdec.org.cn/hcy/2026/11/20261124120346037-3ed537c5.png\",\"kind\":\"image\",\"contentType\":\"image/png\",\"digest\":\"1dd119cf6dc3dd40ee2398e7241a76eeb013652dde226e36b3231b09e451fc1a\",\"size\":482087,\"extraction\":\"failed\"}]",
-          "to": "[{\"label\":\"20261124120346037-3ed537c5.png\",\"href\":\"https://storage.cdec.org.cn/hcy/2026/11/20261124120346037-3ed537c5.png\",\"kind\":\"image\",\"contentType\":\"image/png\",\"digest\":\"1dd119cf6dc3dd40ee2398e7241a76eeb013652dde226e36b3231b09e451fc1a\",\"size\":482087,\"extraction\":\"ocr\"}]"
-        },
-        {
-          "field": "reviewReason",
-          "from": "document-parse-failed, metadata-only-not-student-schedule, official-document-without-confirmed-schedule, track-and-information-review-required",
-          "to": "metadata-only-not-student-schedule, official-document-without-confirmed-schedule, track-and-information-review-required"
-        }
-      ]
-    }
-  ]
+  "stages": []
 }

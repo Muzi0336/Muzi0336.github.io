@@ -1,0 +1,31 @@
+name: Check candidate website
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.cache/browsers
+      npm_config_cache: ${{ github.workspace }}/.cache/npm
+      TMPDIR: ${{ github.workspace }}/.cache/playwright
+      TMP: ${{ github.workspace }}/.cache/playwright
+      TEMP: ${{ github.workspace }}/.cache/playwright
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - run: mkdir -p .cache/playwright
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: '24'
+      - run: node assets/notices/_build/archive.cjs --check
+      - run: node --test tests/*.test.cjs
+      - run: npm ci && npm run check && npm run build && npm test
+        working-directory: web
+      - run: node node_modules/playwright-core/cli.js install chromium
+        working-directory: web
+      - run: npm run test:browser
+        working-directory: web

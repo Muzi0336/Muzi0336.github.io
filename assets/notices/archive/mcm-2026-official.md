@@ -5,7 +5,6 @@
 - 公告 ID：`mcm-2026-official`
 - 来源：[全国大学生数学建模竞赛官网](https://www.mcm.edu.cn/)
 - 状态：`active`
-- 当前修订：`1`
 - 发布时间：未提供
 - 本站收录/迁入时间：`2026-11-29`
 - 原文：https://www.mcm.edu.cn/html_cn/node/d6fd7a0ee8f3a3d525e30af1c365fcec.html
@@ -39,9 +38,6 @@
 - 状态：`needs-review`；倒计时：`禁止`
 - 依据：2026 年参赛规则与官方赛题包（`official-notice`，`https://www.mcm.edu.cn/html_cn/node/9d8e511fe7a1447b35f53a82c908e2e0.html`）
 
-## 依据与修订
-
-- 修订 `1`：状态 `active`，记录时间 未提供，内容摘要 `c607293cecfa`
 
 ## 结构化元数据
 

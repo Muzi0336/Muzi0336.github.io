@@ -5,7 +5,6 @@
 - 公告 ID：`c4-gplt-2026-official`
 - 来源：[C4 官网 · 天梯赛通知](https://www.c4best.cn/home/newsContain/detail?newsId=124131)
 - 状态：`active`
-- 当前修订：`1`
 - 发布时间：`2026-01-20`
 - 本站收录/迁入时间：`2026-11-29`
 - 原文：https://www.c4best.cn/home/newsContain/detail?newsId=124131
@@ -39,9 +38,6 @@
 - 状态：`needs-review`；倒计时：`禁止`
 - 依据：天梯赛竞赛规程（`official-notice`，`https://gplt.patest.cn/regulation`）
 
-## 依据与修订
-
-- 修订 `1`：状态 `active`，记录时间 未提供，内容摘要 `3083139f034e`
 
 ## 结构化元数据
 

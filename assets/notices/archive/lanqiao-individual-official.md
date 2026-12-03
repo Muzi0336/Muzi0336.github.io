@@ -5,7 +5,6 @@
 - 公告 ID：`lanqiao-individual-official`
 - 来源：[蓝桥杯官网 · 个人赛](https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html)
 - 状态：`active`
-- 当前修订：`5`
 - 发布时间：未提供
 - 本站收录/迁入时间：`2026-12-02`
 - 原文：https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html
@@ -19,7 +18,7 @@
 - 类型：`competition`
 - 时间：start=2027-04-24T09:00:00+08:00；end=2027-04-24T14:00:00+08:00
 - 状态：`needs-review`；倒计时：`禁止`
-- 依据：原目录参考资料（`legacy-reference`，`contest-catalog.js#lanqiao/lanqiao-electronics/schedule/events/2`）
+- 依据：原目录参考资料（`legacy-reference`，`https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html`）
 
 ### 省赛：单片机、嵌入式、EDA、FPGA
 
@@ -28,7 +27,7 @@
 - 类型：`competition`
 - 时间：start=2027-04-11T09:00:00+08:00；end=2027-04-11T14:00:00+08:00
 - 状态：`needs-review`；倒计时：`禁止`
-- 依据：原目录参考资料（`legacy-reference`，`contest-catalog.js#lanqiao/lanqiao-electronics/schedule/events/1`）
+- 依据：原目录参考资料（`legacy-reference`，`https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html`）
 
 ### 5G 全国总决赛
 
@@ -37,7 +36,7 @@
 - 类型：`national`
 - 时间：时间待官网后续通知
 - 状态：`needs-review`；倒计时：`禁止`
-- 依据：原目录未给出精确阶段日期（`unknown`，`contest-catalog.js#lanqiao/lanqiao-electronics/schedule/events/4`）
+- 依据：原目录未给出精确阶段日期（`unknown`，`https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html`）
 
 ### 全国总决赛（多数电子科目）
 
@@ -46,7 +45,7 @@
 - 类型：`national`
 - 时间：date=2027-06-12
 - 状态：`needs-review`；倒计时：`禁止`
-- 依据：原目录参考资料（`legacy-reference`，`contest-catalog.js#lanqiao/lanqiao-electronics/schedule/events/3`）
+- 依据：原目录参考资料（`legacy-reference`，`https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html`）
 
 ### 报名
 
@@ -55,7 +54,7 @@
 - 类型：`registration`
 - 时间：start=2026-10-08T10:00:00+08:00；end=2026-12-18T14:00:00+08:00
 - 状态：`active`；倒计时：`允许`
-- 依据：蓝桥杯官网报名时间（`official-structured`，`source:official#registration`）
+- 依据：蓝桥杯官网报名时间（`official-structured`，`https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html`）
 - 原文摘录：报名时间：2026年10月8日10:00—2026年12月18日14:00
 
 ### 省赛：C/C++、Java、Python、Web
@@ -65,7 +64,7 @@
 - 类型：`competition`
 - 时间：start=2027-04-10T09:00:00+08:00；end=2027-04-10T13:00:00+08:00
 - 状态：`needs-review`；倒计时：`禁止`
-- 依据：原目录参考资料（`legacy-reference`，`contest-catalog.js#lanqiao/lanqiao-software/schedule/events/1`）
+- 依据：原目录参考资料（`legacy-reference`，`https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html`）
 
 ### 省赛：软件测试、网络安全
 
@@ -74,7 +73,7 @@
 - 类型：`competition`
 - 时间：start=2027-04-24T09:00:00+08:00；end=2027-04-24T13:00:00+08:00
 - 状态：`needs-review`；倒计时：`禁止`
-- 依据：原目录参考资料（`legacy-reference`，`contest-catalog.js#lanqiao/lanqiao-software/schedule/events/2`）
+- 依据：原目录参考资料（`legacy-reference`，`https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html`）
 
 ### 其他软件科目决赛
 
@@ -83,7 +82,7 @@
 - 类型：`national`
 - 时间：软件测试、网络安全总决赛时间待官网后续通知
 - 状态：`needs-review`；倒计时：`禁止`
-- 依据：原目录未给出精确阶段日期（`unknown`，`contest-catalog.js#lanqiao/lanqiao-software/schedule/events/4`）
+- 依据：原目录未给出精确阶段日期（`unknown`，`https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html`）
 
 ### 全国总决赛（多数软件科目）
 
@@ -92,7 +91,7 @@
 - 类型：`national`
 - 时间：date=2027-06-12
 - 状态：`needs-review`；倒计时：`禁止`
-- 依据：原目录参考资料（`legacy-reference`，`contest-catalog.js#lanqiao/lanqiao-software/schedule/events/3`）
+- 依据：原目录参考资料（`legacy-reference`，`https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html`）
 
 ### 报名
 
@@ -101,7 +100,7 @@
 - 类型：`registration`
 - 时间：start=2026-10-08T10:00:00+08:00；end=2026-12-18T14:00:00+08:00
 - 状态：`active`；倒计时：`允许`
-- 依据：蓝桥杯官网报名时间（`official-structured`，`source:official#registration`）
+- 依据：蓝桥杯官网报名时间（`official-structured`，`https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html`）
 - 原文摘录：报名时间：2026年10月8日10:00—2026年12月18日14:00
 
 ### 省赛 / 全国选拔赛：鸿蒙应用开发
@@ -111,7 +110,7 @@
 - 类型：`competition`
 - 时间：start=2027-04-24T09:00:00+08:00；end=2027-04-24T13:00:00+08:00
 - 状态：`needs-review`；倒计时：`禁止`
-- 依据：原目录参考资料（`legacy-reference`，`contest-catalog.js#lanqiao/lanqiao-special/schedule/events/1`）
+- 依据：原目录参考资料（`legacy-reference`，`https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html`）
 
 ### 全国总决赛
 
@@ -120,7 +119,7 @@
 - 类型：`national`
 - 时间：时间待官网后续通知
 - 状态：`needs-review`；倒计时：`禁止`
-- 依据：原目录未给出精确阶段日期（`unknown`，`contest-catalog.js#lanqiao/lanqiao-special/schedule/events/2`）
+- 依据：原目录未给出精确阶段日期（`unknown`，`https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html`）
 
 ### 报名
 
@@ -129,16 +128,9 @@
 - 类型：`registration`
 - 时间：start=2026-10-08T10:00:00+08:00；end=2026-12-18T14:00:00+08:00
 - 状态：`active`；倒计时：`允许`
-- 依据：蓝桥杯官网报名时间（`official-structured`，`source:official#registration`）
+- 依据：蓝桥杯官网报名时间（`official-structured`，`https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html`）
 - 原文摘录：报名时间：2026年10月8日10:00—2026年12月18日14:00
 
-## 依据与修订
-
-- 修订 `1`：状态 `needs-review`，记录时间 未提供，内容摘要 `713a99fac260`
-- 修订 `2`：状态 `active`，记录时间 2026-11-29T09:55:37.117Z，内容摘要 `8a8ff78e54ca`
-- 修订 `3`：状态 `active`，记录时间 2026-12-02T15:36:13.924Z，内容摘要 `6088ce4c2ce6`
-- 修订 `4`：状态 `active`，记录时间 2026-12-02T17:11:47.265Z，内容摘要 `16eb71c67198`
-- 修订 `5`：状态 `active`，记录时间 2026-12-02T18:00:55.076Z，内容摘要 `edd5a9b1118c`
 
 ## 结构化元数据
 

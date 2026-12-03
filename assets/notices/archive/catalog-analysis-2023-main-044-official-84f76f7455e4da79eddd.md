@@ -5,16 +5,12 @@
 - 公告 ID：`catalog-analysis-2023-main-044-official-84f76f7455e4da79eddd`
 - 来源：[catalog-analysis-2023-main-044-official](https://culsc.cn/website/api/admin/document/one/?id=420)
 - 状态：`needs-review`
-- 当前修订：`1`
 - 发布时间：`2023-12-29`
 - 本站收录/迁入时间：`2026-12-02`
 - 原文：https://culsc.cn/website/api/admin/document/one?id=420
 
 ## 阶段
 
-## 依据与修订
-
-- 修订 `1`：状态 `needs-review`，记录时间 2026-12-02T18:46:39.620Z，内容摘要 `86df5d445d38`
 
 ## 结构化元数据
 

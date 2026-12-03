@@ -5,7 +5,6 @@
 - 公告 ID：`c4-bdc-2026-official`
 - 来源：[c4-bdc-2026](https://nercbds.tsinghua.edu.cn/bdc/szsm.html)
 - 状态：`active`
-- 当前修订：`4`
 - 发布时间：未提供
 - 本站收录/迁入时间：`2026-12-02`
 - 原文：https://nercbds.tsinghua.edu.cn/bdc/szsm.html
@@ -50,12 +49,6 @@
 - 依据：C4 大数据挑战赛 · 清华官方赛制说明（`official-notice`，`https://nercbds.tsinghua.edu.cn/bdc/szsm.html#generic-rule-1`）
 - 原文摘录：报名系统开放时间为北京时间2026年3月26日10:00
 
-## 依据与修订
-
-- 修订 `1`：状态 `active`，记录时间 未提供，内容摘要 `32acb8848b39`
-- 修订 `2`：状态 `active`，记录时间 2026-12-02T15:36:13.924Z，内容摘要 `adedb97fd9a9`
-- 修订 `3`：状态 `active`，记录时间 2026-12-02T17:11:47.265Z，内容摘要 `2ce120834a3d`
-- 修订 `4`：状态 `active`，记录时间 2026-12-02T18:00:55.076Z，内容摘要 `ec9a9dbea54a`
 
 ## 结构化元数据
 

@@ -5,16 +5,12 @@
 - 公告 ID：`catalog-analysis-2023-main-040-official-196a4e7d44edb0501c48`
 - 来源：[catalog-analysis-2023-main-040-official](https://service.raicom.com.cn/contentDetail?cid=1965)
 - 状态：`needs-review`
-- 当前修订：`1`
 - 发布时间：`2026-11-25`
 - 本站收录/迁入时间：`2026-12-03`
 - 原文：https://service.raicom.com.cn/contentDetail?cid=1965
 
 ## 阶段
 
-## 依据与修订
-
-- 修订 `1`：状态 `needs-review`，记录时间 2026-12-03T13:07:30.596Z，内容摘要 `4def70354ba7`
 
 ## 结构化元数据
 

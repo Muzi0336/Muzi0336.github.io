@@ -5,7 +5,6 @@
 - 公告 ID：`lanqiao-ai-official`
 - 来源：[蓝桥杯官网 · 人工智能赛](https://dasai.lanqiao.cn/match/ai/sign-up)
 - 状态：`needs-review`
-- 当前修订：`2`
 - 发布时间：未提供
 - 本站收录/迁入时间：`2026-11-29`
 - 原文：https://dasai.lanqiao.cn/match/ai/sign-up
@@ -19,7 +18,7 @@
 - 类型：`competition`
 - 时间：start=2027-04-24T09:00:00+08:00；end=2027-04-24T13:00:00+08:00
 - 状态：`needs-review`；倒计时：`禁止`
-- 依据：原目录参考资料（`legacy-reference`，`contest-catalog.js#lanqiao/lanqiao-ai/schedule/events/1`）
+- 依据：原目录参考资料（`legacy-reference`，`https://dasai.lanqiao.cn/match/ai/sign-up`）
 
 ### 报名截止
 
@@ -28,7 +27,7 @@
 - 类型：`registration`
 - 时间：at=2026-12-18T14:00:00+08:00
 - 状态：`needs-review`；倒计时：`禁止`
-- 依据：原目录参考资料（`legacy-reference`，`contest-catalog.js#lanqiao/lanqiao-ai/schedule/events/0`）
+- 依据：原目录参考资料（`legacy-reference`，`https://dasai.lanqiao.cn/match/ai/sign-up`）
 
 ### 全国总决赛
 
@@ -37,12 +36,8 @@
 - 类型：`national`
 - 时间：时间待官网后续通知
 - 状态：`needs-review`；倒计时：`禁止`
-- 依据：原目录未给出精确阶段日期（`unknown`，`contest-catalog.js#lanqiao/lanqiao-ai/schedule/events/2`）
+- 依据：原目录未给出精确阶段日期（`unknown`，`https://dasai.lanqiao.cn/match/ai/sign-up`）
 
-## 依据与修订
-
-- 修订 `1`：状态 `needs-review`，记录时间 未提供，内容摘要 `fc05fb4c3892`
-- 修订 `2`：状态 `needs-review`，记录时间 2026-11-29T15:30:00.000Z，内容摘要 `fc05fb4c3892`
 
 ## 结构化元数据
 

@@ -422,7 +422,6 @@ function renderNoticeMarkdown(record) {
     '- 公告 ID：`' + record.id + '`',
     '- 来源：[' + markdownText(record.source.title) + '](' + record.source.url + ')',
     '- 状态：`' + revision.status + '`',
-    '- 当前修订：`' + record.currentRevision + '`',
     revision.publishedAt ? '- 发布时间：`' + revision.publishedAt + '`' : '- 发布时间：未提供',
     '- 本站收录/迁入时间：`' + revision.archivedAt + '`',
     revision.url ? '- 原文：' + revision.url : '- 原文：未提供',
@@ -431,6 +430,7 @@ function renderNoticeMarkdown(record) {
     ''
   ];
   for (const phase of revision.phases) {
+    const evidence = publicEvidence(phase.evidence, record.source.url);
     lines.push('### ' + phase.label);
     lines.push('');
     lines.push('- 阶段 ID：`' + phase.id + '`');
@@ -439,27 +439,20 @@ function renderNoticeMarkdown(record) {
     lines.push('- 时间：' + readableTime(phase));
     lines.push('- 状态：`' + phase.status + '`；倒计时：`' +
       (phase.countdownEligible ? '允许' : '禁止') + '`');
-    lines.push('- 依据：' + phase.evidence.label + '（`' + phase.evidence.kind +
-      '`，`' + phase.evidence.locator + '`）');
-    if (phase.evidence.excerpt) {
-      lines.push('- 原文摘录：' + markdownText(phase.evidence.excerpt));
+    lines.push('- 依据：' + evidence.label + '（`' + evidence.kind +
+      '`，`' + evidence.locator + '`）');
+    if (evidence.excerpt) {
+      lines.push('- 原文摘录：' + markdownText(evidence.excerpt));
     }
-    if (phase.evidence.page || phase.evidence.paragraph || phase.evidence.image) {
+    if (evidence.page || evidence.paragraph || evidence.image) {
       lines.push('- 证据位置：' +
-        (phase.evidence.page ? '第 ' + phase.evidence.page + ' 页' : '') +
-        (phase.evidence.paragraph ? '第 ' + phase.evidence.paragraph + ' 段' : '') +
-        ((phase.evidence.page || phase.evidence.paragraph) && phase.evidence.image ? '；' : '') +
-        (phase.evidence.image ? '图片 ' + markdownText(phase.evidence.image) : ''));
+        (evidence.page ? '第 ' + evidence.page + ' 页' : '') +
+        (evidence.paragraph ? '第 ' + evidence.paragraph + ' 段' : '') +
+        ((evidence.page || evidence.paragraph) && evidence.image ? '；' : '') +
+        (evidence.image ? '图片 ' + markdownText(evidence.image) : ''));
     }
     lines.push('');
   }
-  lines.push('## 依据与修订');
-  lines.push('');
-  record.revisions.forEach((item) => {
-    lines.push('- 修订 `' + item.revision + '`：状态 `' + item.status +
-      '`，记录时间 ' + (item.recordedAt || '未提供') +
-      '，内容摘要 `' + item.contentHash.slice(0, 12) + '`');
-  });
   if (revision.relations.length) {
     lines.push('');
     lines.push('## 关联');
@@ -521,20 +514,21 @@ function parseReadableNotice(markdown, record, filename) {
       (phase.countdownEligible ? '允许' : '禁止') + '`'),
     'Notice Markdown status/countdown does not match metadata: ' +
       filename + '#' + phase.id);
-    assert(body.includes('- 依据：' + phase.evidence.label + '（`' +
-      phase.evidence.kind + '`，`' + phase.evidence.locator + '`）'),
+    const evidence = publicEvidence(phase.evidence, record.source.url);
+    assert(body.includes('- 依据：' + evidence.label + '（`' +
+      evidence.kind + '`，`' + evidence.locator + '`）'),
     'Notice Markdown evidence does not match metadata: ' + filename + '#' + phase.id);
-    if (phase.evidence.excerpt) {
-      assert(body.includes('- 原文摘录：' + markdownText(phase.evidence.excerpt)),
+    if (evidence.excerpt) {
+      assert(body.includes('- 原文摘录：' + markdownText(evidence.excerpt)),
         'Notice Markdown evidence excerpt does not match metadata: ' +
         filename + '#' + phase.id);
     }
-    if (phase.evidence.page || phase.evidence.paragraph || phase.evidence.image) {
+    if (evidence.page || evidence.paragraph || evidence.image) {
       assert(body.includes('- 证据位置：' +
-        (phase.evidence.page ? '第 ' + phase.evidence.page + ' 页' : '') +
-        (phase.evidence.paragraph ? '第 ' + phase.evidence.paragraph + ' 段' : '') +
-        ((phase.evidence.page || phase.evidence.paragraph) && phase.evidence.image ? '；' : '') +
-        (phase.evidence.image ? '图片 ' + markdownText(phase.evidence.image) : '')),
+        (evidence.page ? '第 ' + evidence.page + ' 页' : '') +
+        (evidence.paragraph ? '第 ' + evidence.paragraph + ' 段' : '') +
+        ((evidence.page || evidence.paragraph) && evidence.image ? '；' : '') +
+        (evidence.image ? '图片 ' + markdownText(evidence.image) : '')),
       'Notice Markdown evidence location does not match metadata: ' +
       filename + '#' + phase.id);
     }
@@ -688,6 +682,7 @@ function buildIndex(options) {
   require('./materials.cjs').validateMaterials(root, records);
   const notices = records.map((record) => flattenNotice(record));
   applyWithdrawalRelations(notices);
+  notices.forEach((notice) => delete notice._revision);
   notices.sort((left, right) => left.id.localeCompare(right.id));
   const index = {
     contests: synthesizeContests(contestConfigs, notices),
@@ -723,67 +718,6 @@ function loadContestDocs(root) {
     left.id.localeCompare(right.id));
 }
 
-function displayValue(value) {
-  if (value === null || value === undefined || value === '') return null;
-  if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {
-    return value;
-  }
-  return JSON.stringify(value);
-}
-
-function revisionFields(revision) {
-  const fields = {
-    title: revision.title,
-    url: revision.url,
-    publishedAt: revision.publishedAt,
-    summary: revision.summary,
-    reviewReason: revision.reviewReason,
-    scope: revision.scope,
-    status: revision.status,
-    relations: revision.relations,
-    attachments: revision.attachments
-  };
-  for (const phase of revision.phases || []) {
-    const prefix = 'phase:' + phase.id;
-    fields[prefix + '.label'] = phase.label;
-    fields[prefix + '.phase'] = phase.phase;
-    fields[prefix + '.status'] = phase.status;
-    fields[prefix + '.at'] = phase.at;
-    fields[prefix + '.start'] = phase.start;
-    fields[prefix + '.end'] = phase.end;
-    fields[prefix + '.date'] = phase.date;
-    fields[prefix + '.text'] = phase.text;
-    fields[prefix + '.countdownEligible'] = phase.countdownEligible;
-    fields[prefix + '.evidence'] = phase.evidence;
-  }
-  return fields;
-}
-
-function historyForRecord(record) {
-  const history = [];
-  let previous = {};
-  for (const revision of record.revisions) {
-    const current = revisionFields(revision);
-    const keys = new Set(Object.keys(current).concat(Object.keys(previous)));
-    const changes = [];
-    for (const field of Array.from(keys).sort()) {
-      const before = displayValue(previous[field]);
-      const after = displayValue(current[field]);
-      if (before === after) continue;
-      changes.push({ field, from: before, to: after });
-    }
-    history.push({
-      revision: revision.revision,
-      recordedAt: revision.recordedAt,
-      archivedAt: revision.archivedAt,
-      status: revision.status,
-      changes
-    });
-    previous = current;
-  }
-  return history;
-}
-
 function validateContestDoc(contest, filename) {
   assert(contest && typeof contest === 'object', 'Contest file must be an object: ' + filename);
   assert(typeof contest.id === 'string' && contest.id,
@@ -804,6 +738,16 @@ function validateContestDoc(contest, filename) {
   }
 }
 
+function publicEvidence(evidence, sourceUrl) {
+  if (!evidence || typeof evidence !== 'object') return evidence;
+  const locator = String(evidence.locator || '').trim();
+  const url = /^https?:\/\//i.test(locator) ? locator : sourceUrl;
+  return Object.assign({}, evidence, {
+    locator: url || '',
+    label: url ? (evidence.label || '官方来源') : '来源网址待补充'
+  });
+}
+
 function flattenNotice(record) {
   const revision = latestRevision(record);
   const source = sourceObject(record.source);
@@ -811,18 +755,22 @@ function flattenNotice(record) {
   notice.id = record.id;
   notice.sourceId = record.sourceId;
   notice.source = source;
-  notice.revision = record.currentRevision;
-  notice.revisions = record.revisions.map((item) => ({
-    revision: item.revision,
-    recordedAt: item.recordedAt,
-    archivedAt: item.archivedAt,
-    status: item.status,
-    contentHash: item.contentHash,
-    summary: item.summary
-  }));
-  notice.phases = notice.phases.map((phase) => normalizePhase(phase, notice.id));
+  notice._revision = record.currentRevision;
+  delete notice.revision;
+  delete notice.revisions;
+  delete notice.history;
+  notice.phases = notice.phases.map((phase) => {
+    const normalized = normalizePhase(phase, notice.id);
+    normalized.evidence = publicEvidence(normalized.evidence, source && source.url);
+    if (normalized.sourceConflict && normalized.sourceConflict.incomingEvidence) {
+      normalized.sourceConflict.incomingEvidence = publicEvidence(
+        normalized.sourceConflict.incomingEvidence,
+        source && source.url
+      );
+    }
+    return normalized;
+  });
   notice.stages = clone(notice.phases);
-  notice.history = historyForRecord(record);
   return notice;
 }
 
@@ -844,7 +792,7 @@ function applyWithdrawalRelations(notices) {
           relation.noticeId === source.id) continue;
       const target = byId.get(relation.noticeId);
       if (!target) continue;
-      if (relation.revision && target.revision !== relation.revision) continue;
+      if (relation.revision && target._revision !== relation.revision) continue;
       const targetedIds = new Set(
         [].concat(
           relation.phaseId ? [relation.phaseId] : [],

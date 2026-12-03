@@ -5,16 +5,12 @@
 - 公告 ID：`catalog-analysis-2023-main-075-official-efdf8abe1d5792018212`
 - 来源：[catalog-analysis-2023-main-075-official](https://static-cdn.glodonedu.com/dasai/xs/2026-xs/match-notice.static)
 - 状态：`needs-review`
-- 当前修订：`1`
 - 发布时间：未提供
 - 本站收录/迁入时间：`2026-12-02`
 - 原文：https://static-cdn.glodonedu.com/dasai/xs/2026-xs/match-notice.static
 
 ## 阶段
 
-## 依据与修订
-
-- 修订 `1`：状态 `needs-review`，记录时间 2026-12-02T18:52:41.610Z，内容摘要 `02196ce736ec`
 
 ## 结构化元数据
 

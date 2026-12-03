@@ -1,5 +1,4 @@
 {
-  "revision": 1,
   "recordedAt": null,
   "archivedAt": "2026-11-29",
   "status": "active",
@@ -92,16 +91,6 @@
     "href": "https://www.tiaozhanbei.net/rules",
     "season": "第二十届"
   },
-  "revisions": [
-    {
-      "revision": 1,
-      "recordedAt": null,
-      "archivedAt": "2026-11-29",
-      "status": "active",
-      "contentHash": "c4ed7b5b68db7ca9841bd5888a87256bd3f3ddbb3f13adff8afe026df1a2d6c5",
-      "summary": "第二十届“大挑”于 2027 年举办。主体赛分自然科学类学术论文、哲学社会科学类社会调查报告、科技发明制作三类；全国统一赛程尚未完整发布。"
-    }
-  ],
   "stages": [
     {
       "id": "challenge-cup-20--announcement--school-planning",
@@ -166,166 +155,6 @@
       "noticeHref": "assets/notices/detail.html?id=challenge-cup-20-2027#challenge-cup-20--announcement--eligibility",
       "countdownEligible": false,
       "text": "作品须为 2025-06-01 后至 2027-06-01 前完成；个人作品第一作者承担 60% 以上工作，集体作品作者均须为学生"
-    }
-  ],
-  "history": [
-    {
-      "revision": 1,
-      "recordedAt": null,
-      "archivedAt": "2026-11-29",
-      "status": "active",
-      "changes": [
-        {
-          "field": "attachments",
-          "from": null,
-          "to": "[]"
-        },
-        {
-          "field": "phase:challenge-cup-20--announcement--eligibility.countdownEligible",
-          "from": null,
-          "to": false
-        },
-        {
-          "field": "phase:challenge-cup-20--announcement--eligibility.evidence",
-          "from": null,
-          "to": "{\"kind\":\"official-notice\",\"locator\":\"https://www.tiaozhanbei.net/rules\",\"label\":\"挑战杯竞赛章程与高校第二十届通知\"}"
-        },
-        {
-          "field": "phase:challenge-cup-20--announcement--eligibility.label",
-          "from": null,
-          "to": "作品与署名规则"
-        },
-        {
-          "field": "phase:challenge-cup-20--announcement--eligibility.phase",
-          "from": null,
-          "to": "announcement"
-        },
-        {
-          "field": "phase:challenge-cup-20--announcement--eligibility.status",
-          "from": null,
-          "to": "needs-review"
-        },
-        {
-          "field": "phase:challenge-cup-20--announcement--eligibility.text",
-          "from": null,
-          "to": "作品须为 2025-06-01 后至 2027-06-01 前完成；个人作品第一作者承担 60% 以上工作，集体作品作者均须为学生"
-        },
-        {
-          "field": "phase:challenge-cup-20--announcement--provincial-planning.countdownEligible",
-          "from": null,
-          "to": false
-        },
-        {
-          "field": "phase:challenge-cup-20--announcement--provincial-planning.evidence",
-          "from": null,
-          "to": "{\"kind\":\"official-notice\",\"locator\":\"https://www.tiaozhanbei.net/tzb/notice\",\"label\":\"挑战杯官网赛事通知与高校第二十届通知\"}"
-        },
-        {
-          "field": "phase:challenge-cup-20--announcement--provincial-planning.label",
-          "from": null,
-          "to": "省级赛"
-        },
-        {
-          "field": "phase:challenge-cup-20--announcement--provincial-planning.phase",
-          "from": null,
-          "to": "announcement"
-        },
-        {
-          "field": "phase:challenge-cup-20--announcement--provincial-planning.status",
-          "from": null,
-          "to": "needs-review"
-        },
-        {
-          "field": "phase:challenge-cup-20--announcement--provincial-planning.text",
-          "from": null,
-          "to": "各省独立安排，全国无统一日期；部分高校备考规划写至 2027 年 3—6 月"
-        },
-        {
-          "field": "phase:challenge-cup-20--announcement--school-planning.countdownEligible",
-          "from": null,
-          "to": false
-        },
-        {
-          "field": "phase:challenge-cup-20--announcement--school-planning.evidence",
-          "from": null,
-          "to": "{\"kind\":\"official-notice\",\"locator\":\"https://www.tiaozhanbei.net/tzb/notice\",\"label\":\"挑战杯官网赛事通知与高校第二十届通知\"}"
-        },
-        {
-          "field": "phase:challenge-cup-20--announcement--school-planning.label",
-          "from": null,
-          "to": "院赛 / 校赛"
-        },
-        {
-          "field": "phase:challenge-cup-20--announcement--school-planning.phase",
-          "from": null,
-          "to": "announcement"
-        },
-        {
-          "field": "phase:challenge-cup-20--announcement--school-planning.status",
-          "from": null,
-          "to": "needs-review"
-        },
-        {
-          "field": "phase:challenge-cup-20--announcement--school-planning.text",
-          "from": null,
-          "to": "各校独立安排；部分高校从 2026 年 10—12 月启动，延续至 2027 年 3—4 月"
-        },
-        {
-          "field": "phase:challenge-cup-20--national--pending.countdownEligible",
-          "from": null,
-          "to": false
-        },
-        {
-          "field": "phase:challenge-cup-20--national--pending.evidence",
-          "from": null,
-          "to": "{\"kind\":\"official-notice\",\"locator\":\"https://www.tiaozhanbei.net/tzb/notice\",\"label\":\"挑战杯官网赛事通知\"}"
-        },
-        {
-          "field": "phase:challenge-cup-20--national--pending.label",
-          "from": null,
-          "to": "全国终审决赛"
-        },
-        {
-          "field": "phase:challenge-cup-20--national--pending.phase",
-          "from": null,
-          "to": "national"
-        },
-        {
-          "field": "phase:challenge-cup-20--national--pending.status",
-          "from": null,
-          "to": "needs-review"
-        },
-        {
-          "field": "phase:challenge-cup-20--national--pending.text",
-          "from": null,
-          "to": "全国组委会尚未发布精确日期；部分高校备考规划为 2027 年 6—11 月"
-        },
-        {
-          "field": "relations",
-          "from": null,
-          "to": "[]"
-        },
-        {
-          "field": "status",
-          "from": null,
-          "to": "active"
-        },
-        {
-          "field": "summary",
-          "from": null,
-          "to": "第二十届“大挑”于 2027 年举办。主体赛分自然科学类学术论文、哲学社会科学类社会调查报告、科技发明制作三类；全国统一赛程尚未完整发布。"
-        },
-        {
-          "field": "title",
-          "from": null,
-          "to": "第二十届“挑战杯”全国大学生课外学术科技作品竞赛"
-        },
-        {
-          "field": "url",
-          "from": null,
-          "to": "https://www.tiaozhanbei.net/rules"
-        }
-      ]
     }
   ]
 }

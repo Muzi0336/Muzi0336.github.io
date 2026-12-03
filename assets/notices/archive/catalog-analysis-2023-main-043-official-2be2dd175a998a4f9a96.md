@@ -5,17 +5,12 @@
 - 公告 ID：`catalog-analysis-2023-main-043-official-2be2dd175a998a4f9a96`
 - 来源：[catalog-analysis-2023-main-043-official](https://www.socchina.net/details?id=9e287fdec96946ecb378ebe4297db8bb)
 - 状态：`needs-review`
-- 当前修订：`2`
 - 发布时间：未提供
 - 本站收录/迁入时间：`2026-12-02`
 - 原文：https://www.socchina.net/details?id=9e287fdec96946ecb378ebe4297db8bb
 
 ## 阶段
 
-## 依据与修订
-
-- 修订 `1`：状态 `needs-review`，记录时间 2026-12-02T18:20:46.099Z，内容摘要 `569b4cb05296`
-- 修订 `2`：状态 `needs-review`，记录时间 2026-12-02T18:38:32.734Z，内容摘要 `21ac90a6ced6`
 
 ## 结构化元数据
 

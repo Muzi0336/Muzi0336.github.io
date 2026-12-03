@@ -5,16 +5,12 @@
 - 公告 ID：`catalog-analysis-2023-main-052-official-124c60a93cd75797dd3d`
 - 来源：[catalog-analysis-2023-main-052-official](https://www.jienengjianpai.org/sys-nd/420.html)
 - 状态：`needs-review`
-- 当前修订：`1`
 - 发布时间：未提供
 - 本站收录/迁入时间：`2026-12-02`
 - 原文：https://www.jienengjianpai.org/sys-nd/420.html
 
 ## 阶段
 
-## 依据与修订
-
-- 修订 `1`：状态 `needs-review`，记录时间 2026-12-02T18:00:55.076Z，内容摘要 `aaef5b43a06d`
 
 ## 结构化元数据
 

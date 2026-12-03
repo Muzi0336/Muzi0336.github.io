@@ -736,7 +736,7 @@ async function run() {
   assert.match(detailSource, /src="data\.js"/);
   assert.match(detailSource, /src="contest-schedule\.js"/);
   assert.match(detailRuntimeSource, /官方原文/);
-  assert.match(detailRuntimeSource, /本站归档 Markdown/);
+  assert.doesNotMatch(detailRuntimeSource, /本站归档 Markdown|修订记录/);
   assert.doesNotMatch(detailRuntimeSource, /打开通知链接/);
   assert.match(languagesSource, /assets\/notices\/data\.js/);
   assert.match(languagesSource, /assets\/notices\/contest-schedule\.js/);
@@ -1100,7 +1100,6 @@ async function run() {
   assert.equal(normalized.source.title, '安全通知');
   assert.deepEqual(Array.from(normalized.attachments), []);
   assert.deepEqual(Array.from(normalized.related), []);
-  assert.equal(normalized.revision, 2);
   assert.equal(normalized.status, 'needs-review');
   assert.equal(normalized.relations[0].type, 'amends');
   assert.match(normalized.relations[0].href, /detail\.html\?id=related-note/);

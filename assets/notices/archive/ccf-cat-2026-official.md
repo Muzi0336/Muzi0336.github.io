@@ -5,7 +5,6 @@
 - 公告 ID：`ccf-cat-2026-official`
 - 来源：[CCF CAT 官网](https://ccf.org.cn/cat2026)
 - 状态：`active`
-- 当前修订：`1`
 - 发布时间：未提供
 - 本站收录/迁入时间：`2026-11-29`
 - 原文：https://ccf.org.cn/cat2026
@@ -66,9 +65,6 @@
 - 状态：`active`；倒计时：`禁止`
 - 依据：CCF CAT 全国总决赛赛事说明（`official-notice`，`https://ccf.org.cn/cat2026/news_d_3013`）
 
-## 依据与修订
-
-- 修订 `1`：状态 `active`，记录时间 未提供，内容摘要 `6100eebd51a5`
 
 ## 结构化元数据
 
