@@ -3,6 +3,7 @@ import { createServer, request } from 'node:http';
 import { readFileSync, mkdirSync, mkdtempSync } from 'node:fs';
 import { resolve, join, sep, extname } from 'node:path';
 import { chromium } from 'playwright-core';
+import { chromiumLaunchOptions } from './browser-launch.mjs';
 
 const profiles = resolve('../.cache/playwright');
 mkdirSync(profiles, { recursive: true });
@@ -60,6 +61,7 @@ try {
   context = await chromium.launchPersistentContext(mkdtempSync(join(profiles, 'cache-migration-')), {
     executablePath: process.env.BROWSER_PATH, headless: true,
     baseURL: `http://127.0.0.1:${server.address().port}`, downloadsPath: profiles,
+    ...chromiumLaunchOptions,
   });
   let page = await context.newPage();
   await page.goto('/__cache_probe.html');
