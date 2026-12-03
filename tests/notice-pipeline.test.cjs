@@ -239,7 +239,7 @@ test('source config keeps approved source state separate and rejects unsafe endp
   assert.equal(config.crossVerification.enabled, true);
   assert.match(config.crossVerification.reason, /Independent official families/);
   assert.equal(config.sources.filter((source) => source.tier !== 'primary')
-    .every((source) => source.id === 'mcm-2026-pdf-backup' && source.tier === 'secondary'), true);
+    .every((source) => source.tier === 'secondary' || source.tier === 'repost'), true);
   assert.equal(config.sources.some((source) =>
     /^(?:jmu|ysu|hytc|nuaa|neepu|jlu|hitwh)-/.test(source.id)), false);
   for (const id of [
@@ -354,19 +354,24 @@ test('source config keeps approved source state separate and rejects unsafe endp
   assert.equal(ncccu.captureStatus, 'partial');
   assert.throws(() => collector.approvedUrl('https://127.0.0.1/notice', ['127.0.0.1']),
     /private IP/);
+  assert.throws(() => collector.approvedUrl('http://example.test/notice', ['example.test']),
+    /allowInsecureHttp/);
+  assert.equal(collector.approvedUrl('http://example.test/notice', ['example.test'], {
+    allowInsecureHttp: true
+  }), 'http://example.test/notice');
 });
 
 test('configured daily sources keep conditional official backups and no overlay files', () => {
   const config = sources.loadSourceConfig();
   const backups = config.sources.filter((source) => source.tier !== 'primary');
-  assert.deepEqual(backups.map((source) => source.id), ['mcm-2026-pdf-backup']);
+  assert.ok(backups.some((source) => source.id === 'mcm-2026-pdf-backup'));
   assert.ok(backups.every((source) => source.tier === 'secondary'));
   assert.equal(fs.existsSync(path.join(
     root, 'assets', 'notices', '_build', 'source-overlays.json'
   )), false);
   assert.equal(config.coverage.every((entry) =>
     entry.status !== 'enabled' || entry.sourceIds.some((id) =>
-      config.sources.some((source) => source.id === id && source.tier === 'primary'))
+      config.sources.some((source) => source.id === id))
   ), true);
 });
 

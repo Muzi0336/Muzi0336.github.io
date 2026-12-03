@@ -18,8 +18,15 @@ async function collectOfficialList(options) {
   const maxDetails = Math.max(1, Math.min(60, opts.maxDetails || 20));
   const request = (url) => api.fetchText(url, {
     fetch: opts.fetch, allowedHosts: source.hosts,
+    allowInsecureHttp: source.allowInsecureHttp,
     timeoutMs: opts.timeoutMs, maxBytes: opts.maxBytes, fetchAttempts: 1
   });
+  if (listing.includeSourceUrl) {
+    candidates.set(source.url, {
+      title: listing.sourceTitle || source.title || '官方公告',
+      url: source.url
+    });
+  }
   while (queue.length && visited.size < maxPages) {
     const url = queue.shift();
     if (visited.has(url)) continue;
@@ -57,7 +64,7 @@ async function collectOfficialList(options) {
       const next = api.findNextPage(fetched.text, fetched.url);
       if (next) {
         try {
-          api.approvedUrl(next, source.hosts);
+          api.approvedUrl(next, source.hosts, { allowInsecureHttp: source.allowInsecureHttp });
           if (!visited.has(next) && !queue.includes(next)) queue.push(next);
         } catch { /* Pagination must stay on the approved official host. */ }
       }

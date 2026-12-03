@@ -94,8 +94,8 @@ test('catalog merge reuses configured contests and reports missing official sour
   assert.ok(report.integrity.schedules.tracks > 0);
   assert.equal(report.integrity.evidence.phasesMissingLocator, 0,
     'every notice phase must keep a source locator');
-  assert.equal(report.integrity.sources.secondary, 1,
-    'the official MCM PDF provides a conditional backup entry');
+  assert.ok(report.integrity.sources.secondary >= 1,
+    'official institutional sources provide conditional backup entries');
   assert.equal(report.integrity.sources.repost, 0,
     'current approved sources have no configured repost family');
 });

@@ -28,6 +28,13 @@ test('unified contest report combines review, catalog, source status and retains
     fs.writeFileSync(path.join(cache, 'source-status.json'), JSON.stringify({
       sources: [{ id: 'source-1', captureStatus: 'error' }]
     }));
+    fs.writeFileSync(path.join(cache, 'source-discovery.json'), JSON.stringify({
+      generatedAt: '2026-12-02T15:00:00.000Z', totalMissing: 5, attempted: 5,
+      discovered: 2, unresolved: 3, results: [{
+        contest: { documentId: 'analysis-2023-main', no: 6, name: '全国大学生电子设计竞赛' },
+        status: 'candidate', selected: { url: 'https://nuedc.example.edu.cn/', title: '官网', score: 80 }
+      }]
+    }));
 
     const report = reportApi.buildReport(cache, new Date('2026-12-03T00:00:00+08:00'));
     assert.equal(report.retentionDays, 60);
@@ -39,11 +46,14 @@ test('unified contest report combines review, catalog, source status and retains
       configuredSources: 1,
       enabledContests: 3,
       disabledContests: 1,
-      unconfiguredContests: 5
+      unconfiguredContests: 5,
+      discoveredSources: 2,
+      unresolvedSources: 3
     });
     assert.equal(report.review.changes[0].id, 'change-1');
     assert.equal(report.catalog.summary.enabled, 3);
     assert.equal(report.sourceStatus.sources[0].id, 'source-1');
+    assert.equal(report.sourceDiscovery.discovered, 2);
     assert.equal(report.review.sources, undefined);
     assert.equal(report.review.failures, undefined);
     assert.equal(report.sourceStatus.failures[0].message, 'offline');

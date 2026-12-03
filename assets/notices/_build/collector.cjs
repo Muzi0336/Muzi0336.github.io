@@ -1303,7 +1303,7 @@ function extractAttachments(bodyHtml, options) {
     });
   }
   for (const image of parseImages(body)) {
-    if (/fileTypeImages|static\/index\/images|\/theme\/[^/]+\/image\/|(?:^|[/_.-])(?:logo|loading|icon|dot|spacer|arrow|beian)(?:[/_.-]|$)/i.test(image.src)) continue;
+    if (/fileTypeImages|static\/index\/images|\/theme\/[^/]+\/image\/|\/(?:tpl|template)\/|footer|header|banner|qrcode|weixin|weibo|xiaohongshu|(?:^|[/_.-])(?:logo|loading|icon|dot|spacer|arrow|beian)(?:[/_.-]|$)/i.test(image.src)) continue;
     const url = absoluteHttpUrl(image.src, opts.url || 'https://www.ncccu.org.cn/');
     if (!url) continue;
     values.push({
@@ -1444,14 +1444,16 @@ function headerValue(response, name) {
   return headers[name] || headers[name.toLowerCase()] || '';
 }
 
-function approvedUrl(value, allowedHosts) {
+function approvedUrl(value, allowedHosts, options) {
+  const opts = options || {};
   let url;
   try {
     url = new URL(value);
   } catch (error) {
     throw new Error('Invalid source URL: ' + value);
   }
-  assert(url.protocol === 'https:', 'Source URL must use HTTPS: ' + url.href);
+  assert(url.protocol === 'https:' || (url.protocol === 'http:' && opts.allowInsecureHttp === true),
+    'Source URL must use HTTPS unless allowInsecureHttp is enabled: ' + url.href);
   assert(!url.username && !url.password, 'Source URL must not contain credentials.');
   const hostname = url.hostname.replace(/^\[|\]$/g, '').toLowerCase();
   assert(allowedHosts.map((host) => String(host).toLowerCase()).includes(hostname),
@@ -1524,7 +1526,9 @@ async function fetchBinary(url, options) {
   const timeoutMs = opts.timeoutMs || REQUEST_TIMEOUT_MS;
   const maxAttempts = Math.max(1, Number(opts.fetchAttempts) || 2);
   const retryDelayMs = Math.max(0, Number(opts.retryDelayMs) || 250);
-  let currentUrl = approvedUrl(url, allowedHosts);
+  const allowInsecureHttp = opts.allowInsecureHttp === true ||
+    Boolean(opts.sourceDefinition && opts.sourceDefinition.allowInsecureHttp === true);
+  let currentUrl = approvedUrl(url, allowedHosts, { allowInsecureHttp });
   for (let redirects = 0; redirects <= MAX_REDIRECTS; redirects += 1) {
     for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
       const controller = new AbortController();
@@ -1543,12 +1547,12 @@ async function fetchBinary(url, options) {
         if (status >= 300 && status < 400) {
           const location = headerValue(response, 'location');
           assert(location, 'Redirect has no location: ' + currentUrl);
-          currentUrl = approvedUrl(new URL(location, currentUrl).href, allowedHosts);
+          currentUrl = approvedUrl(new URL(location, currentUrl).href, allowedHosts, { allowInsecureHttp });
           break;
         }
         assert(response.ok !== false && status >= 200 && status < 300,
           'Request failed for ' + currentUrl + ': HTTP ' + status);
-        const finalUrl = response.url ? approvedUrl(response.url, allowedHosts) : currentUrl;
+        const finalUrl = response.url ? approvedUrl(response.url, allowedHosts, { allowInsecureHttp }) : currentUrl;
         const data = await responseBuffer(response, finalUrl, maxBytes);
         return {
           url: finalUrl,
@@ -1917,7 +1921,9 @@ async function fetchText(url, options) {
   const timeoutMs = opts.timeoutMs || REQUEST_TIMEOUT_MS;
   const maxAttempts = Math.max(1, Number(opts.fetchAttempts) || 2);
   const retryDelayMs = Math.max(0, Number(opts.retryDelayMs) || 250);
-  let currentUrl = approvedUrl(url, allowedHosts);
+  const allowInsecureHttp = opts.allowInsecureHttp === true ||
+    Boolean(opts.sourceDefinition && opts.sourceDefinition.allowInsecureHttp === true);
+  let currentUrl = approvedUrl(url, allowedHosts, { allowInsecureHttp });
 
   for (let redirects = 0; redirects <= MAX_REDIRECTS; redirects += 1) {
     for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
@@ -1937,12 +1943,12 @@ async function fetchText(url, options) {
         if (status >= 300 && status < 400) {
           const location = headerValue(response, 'location');
           assert(location, 'Redirect has no location: ' + currentUrl);
-          currentUrl = approvedUrl(new URL(location, currentUrl).href, allowedHosts);
+          currentUrl = approvedUrl(new URL(location, currentUrl).href, allowedHosts, { allowInsecureHttp });
           break;
         }
         assert(response.ok !== false && status >= 200 && status < 300,
           'Request failed for ' + currentUrl + ': HTTP ' + status);
-        const finalUrl = response.url ? approvedUrl(response.url, allowedHosts) : currentUrl;
+        const finalUrl = response.url ? approvedUrl(response.url, allowedHosts, { allowInsecureHttp }) : currentUrl;
         const text = await responseText(response, finalUrl, maxBytes);
         return { url: finalUrl, status, text, headers: response.headers };
       } catch (error) {
@@ -2676,6 +2682,7 @@ async function collectAll(options) {
         noticeIndexUrl: source.noticeIndexUrl,
         allowedHosts: source.hosts,
         attachmentHosts: source.attachmentHosts,
+        allowInsecureHttp: source.allowInsecureHttp,
         season: opts.season || source.season,
         maxPages: limits.maxPages,
         maxDetails: limits.maxDetails,

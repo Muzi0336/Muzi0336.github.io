@@ -1,0 +1,74 @@
+{
+  "id": "catalog-analysis-2023-main-007",
+  "catalogRef": {
+    "documentId": "analysis-2023-main",
+    "no": 7
+  },
+  "status": "官网公告已配置，赛道与赛程待审核",
+  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "entry": {
+    "href": "https://xynursing.csu.edu.cn/info/1461/3641.htm",
+    "label": "官方公告"
+  },
+  "source": {
+    "label": "关于举办第十届中国大学生医学技术技能大赛护理学专业赛道华中华南区赛的通知(第一轮)-中南大学湘雅护理学院",
+    "href": "https://xynursing.csu.edu.cn/info/1461/3641.htm"
+  },
+  "automation": {
+    "sources": [
+      {
+        "id": "catalog-analysis-2023-main-007-official",
+        "parser": "official-list",
+        "title": "中国大学生医学技术技能大赛官方公告",
+        "url": "https://xynursing.csu.edu.cn/info/1461/3641.htm",
+        "hosts": [
+          "xynursing.csu.edu.cn"
+        ],
+        "attachmentHosts": [
+          "xynursing.csu.edu.cn"
+        ],
+        "family": "catalog-analysis-2023-main-007-official",
+        "tier": "secondary",
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "关于举办第十届中国大学生医学技术技能大赛护理学专业赛道华中华南区赛的通知(第一轮)-中南大学湘雅护理学院"
+        },
+        "extract": {
+          "documentOnly": true,
+          "metadataOnly": true,
+          "contestId": "catalog-analysis-2023-main-007",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 8,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 3,
+          "maxPdfPages": 20,
+          "maxOcrPages": 6
+        }
+      }
+    ],
+    "trackTargets": [],
+    "coverage": [
+      {
+        "contestId": "catalog-analysis-2023-main-007",
+        "trackId": "catalog-analysis-2023-main-007-status",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-007-official"
+        ],
+        "urls": [
+          "https://xynursing.csu.edu.cn/info/1461/3641.htm"
+        ],
+        "reason": "Official institutional notice used as a backup source while an organizer primary source is pending; dates and tracks remain under review."
+      }
+    ]
+  },
+  "domain": "xynursing.csu.edu.cn"
+}

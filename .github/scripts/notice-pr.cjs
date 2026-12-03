@@ -63,7 +63,8 @@ function changedFiles() {
 function validateReport(report) {
   assert(report && typeof report === 'object', 'Review report must be an object.');
   assert(Array.isArray(report.changes), 'Review report changes must be an array.');
-  assert(report.changes.length > 0, 'Review report has no field changes.');
+  assert(report.changes.length > 0 || report.sourceDiscovery && report.sourceDiscovery.discovered > 0,
+    'Review report has no field changes or discovered sources.');
   for (const change of report.changes) {
     assert(Array.isArray(change.fields) && change.fields.length,
       'Review change has no field diffs: ' + (change.id || 'unknown'));
@@ -77,13 +78,17 @@ function bodyFor(report, state) {
   const lines = [
     '## 赛事通知数据审核',
     '',
-    '本 PR 仅包含采集生成的通知归档和派生索引。请核对字段变化、原文摘录、页码/图片位置及跨源冲突；合并后由部署工作流发布。',
+    '本 PR 仅包含官网发现生成的赛事配置、采集生成的通知归档和派生索引。请核对官网域名、字段变化、原文摘录、页码/图片位置及跨源冲突；合并后由部署工作流发布。',
     '',
     '跨源核验：`' + cell(report.crossVerification && report.crossVerification.enabled
       ? 'enabled' : 'not-enabled') + '`' +
       (report.crossVerification && report.crossVerification.reason
         ? '；' + cell(report.crossVerification.reason)
         : ''),
+    '',
+    '官网发现：`' + cell(report.sourceDiscovery
+      ? report.sourceDiscovery.discovered + ' 个候选，' + report.sourceDiscovery.unresolved + ' 个待处理'
+      : '未运行') + '`',
     '',
     '### 来源状态',
     '',
@@ -92,6 +97,13 @@ function bodyFor(report, state) {
     ...(state.sources || []).map((source) =>
       '| ' + cell(source.id) + ' | ' + cell(source.sourceStatus) +
       ' | ' + cell(source.captureStatus) + ' | ' + Number(source.items || 0) + ' |'),
+    '',
+    '### 官网发现',
+    '',
+    ...(report.sourceDiscovery && report.sourceDiscovery.results || [])
+      .filter((item) => item.selected)
+      .map((item) => '- ' + cell(item.name) + '：' + item.selected.url +
+        '（' + Number(item.selected.score || 0) + '）'),
     '',
     '### 字段变更'
   ];

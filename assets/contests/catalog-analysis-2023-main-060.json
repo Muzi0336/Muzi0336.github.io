@@ -1,0 +1,75 @@
+{
+  "id": "catalog-analysis-2023-main-060",
+  "catalogRef": {
+    "documentId": "analysis-2023-main",
+    "no": 60
+  },
+  "status": "官网公告已配置，赛道与赛程待审核",
+  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "entry": {
+    "href": "https://sljzw.hhu.edu.cn/11822/list.psp",
+    "label": "官方公告"
+  },
+  "source": {
+    "label": "全国大学生水利创新设计大赛",
+    "href": "https://sljzw.hhu.edu.cn/11822/list.psp"
+  },
+  "automation": {
+    "sources": [
+      {
+        "id": "catalog-analysis-2023-main-060-official",
+        "parser": "official-list",
+        "title": "全国大学生水利创新设计大赛官方公告",
+        "url": "https://sljzw.hhu.edu.cn/11822/list.psp",
+        "hosts": [
+          "sljzw.hhu.edu.cn"
+        ],
+        "attachmentHosts": [
+          "sljzw.hhu.edu.cn"
+        ],
+        "family": "catalog-analysis-2023-main-060-official",
+        "tier": "secondary",
+        "allowInsecureHttp": false,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "全国大学生水利创新设计大赛"
+        },
+        "extract": {
+          "documentOnly": true,
+          "metadataOnly": true,
+          "contestId": "catalog-analysis-2023-main-060",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 8,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 3,
+          "maxPdfPages": 20,
+          "maxOcrPages": 6
+        }
+      }
+    ],
+    "trackTargets": [],
+    "coverage": [
+      {
+        "contestId": "catalog-analysis-2023-main-060",
+        "trackId": "catalog-analysis-2023-main-060-status",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-060-official"
+        ],
+        "urls": [
+          "https://sljzw.hhu.edu.cn/11822/list.psp"
+        ],
+        "reason": "Official institutional notice used as a backup source while an organizer primary source is pending; dates and tracks remain under review."
+      }
+    ]
+  },
+  "domain": "sljzw.hhu.edu.cn"
+}

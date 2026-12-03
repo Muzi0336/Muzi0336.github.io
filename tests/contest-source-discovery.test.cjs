@@ -1,0 +1,108 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const discovery = require('../assets/notices/_build/source-discovery.cjs');
+
+const contest = {
+  documentId: 'analysis-2023-main', no: 6, name: '全国大学生电子设计竞赛',
+  contestId: '', domain: '全国赛事', category: 'national'
+};
+
+function searchPage(results) {
+  return '<ol id="b_results">' + results.map((result, index) =>
+    '<li class="b_algo"><h2><a href="' + result.url + '">' + result.title + '</a></h2>' +
+    '<div class="b_caption"><p>' + (result.snippet || '') + '</p></div></li>').join('') + '</ol>';
+}
+
+test('exact-name discovery accepts an official page and generates a small contest config', async () => {
+  const fetched = [];
+  const fetchText = async (url) => {
+    fetched.push(url);
+    if (url.startsWith('https://www.bing.com/search')) return {
+      url,
+      text: searchPage([
+        { url: 'https://baike.baidu.com/item/test', title: '全国大学生电子设计竞赛_百度百科', snippet: '百科' },
+        { url: 'https://nuedc.example.edu.cn/', title: '全国大学生电子设计竞赛官方网站', snippet: '竞赛组委会通知公告' }
+      ])
+    };
+    return { url, text: '<title>全国大学生电子设计竞赛官方网站</title><main>竞赛组委会 通知公告 报名 赛程</main>' };
+  };
+  const result = await discovery.discoverContestSource(contest, { fetchText, threshold: 60, searchEngine: 'bing' });
+  assert.equal(result.status, 'candidate');
+  assert.equal(result.config.source.href, 'https://nuedc.example.edu.cn/');
+  assert.equal(result.config.automation.sources[0].parser, 'official-list');
+  assert.equal(result.config.automation.sources[0].extract.metadataOnly, true);
+  assert.deepEqual(result.config.automation.sources[0].extract.attachmentKinds, ['pdf', 'file']);
+  assert.equal(result.config.automation.sources[0].tier, 'secondary');
+  assert.deepEqual(result.config.automation.sources[0].hosts, ['nuedc.example.edu.cn']);
+  assert.ok(fetched.length >= 2);
+});
+
+test('discovery rejects aggregators and mismatched page content', async () => {
+  const fetchText = async (url) => {
+    if (url.startsWith('https://www.bing.com/search')) return {
+      url,
+      text: searchPage([
+        { url: 'https://baike.baidu.com/item/test', title: '全国大学生电子设计竞赛培训课程', snippet: '培训班 推荐' },
+        { url: 'https://contest.example.test/', title: '欢迎访问', snippet: '另一项活动' }
+      ])
+    };
+    return { url, text: '<title>欢迎访问</title><main>另一项活动</main>' };
+  };
+  const result = await discovery.discoverContestSource(contest, { fetchText, threshold: 30, searchEngine: 'bing' });
+  assert.equal(result.status, 'unresolved');
+  assert.equal(result.candidates.find((item) => item.url.includes('baike')).rejected,
+    'non-official-host');
+});
+
+test('search result parsing decodes direct links and markup safely', () => {
+  const results = discovery.parseSearchResults(searchPage([
+    { url: 'https://example.edu.cn/a?x=1&amp;y=2', title: '<strong>赛事</strong>官网', snippet: '通知公告' }
+  ]));
+  assert.equal(results.length, 1);
+  assert.equal(results[0].url, 'https://example.edu.cn/a?x=1&y=2');
+  assert.equal(results[0].title, '赛事官网');
+});
+
+test('360 result parsing uses the direct published URL and rejects school-level pages', async () => {
+  const fetchText = async (url) => {
+    if (url.startsWith('https://m.so.com/s')) return {
+      url,
+      text: '<li class="res-list"><h3><a data-mdurl="https://structure.example.edu.cn/" href="/link">全国大学生结构设计竞赛</a></h3><p class="res-desc">竞赛通知与赛题</p></li>'
+    };
+    return { url, text: '<title>全国大学生结构设计竞赛</title><main>竞赛通知 赛题</main>' };
+  };
+  const result = await discovery.discoverContestSource({ ...contest, name: '全国大学生结构设计竞赛' },
+    { fetchText, threshold: 60, searchEngine: '360' });
+  assert.equal(result.status, 'candidate');
+  assert.equal(result.config.source.href, 'https://structure.example.edu.cn/');
+  const school = await discovery.discoverContestSource(contest, {
+    searchEngine: 'bing', threshold: 30,
+    fetchText: async (url) => url.includes('bing.com/search') ? { url, text: searchPage([
+      { url: 'https://school.example.edu.cn/notice', title: '全国大学生电子设计竞赛校赛通知', snippet: '校内选拔' }
+    ]) } : { url, text: '<title>全国大学生电子设计竞赛校赛通知</title><main>校内选拔</main>' }
+  });
+  assert.equal(school.status, 'unresolved');
+});
+
+test('mobile 360 parsing uses data-pcurl instead of redirect links', () => {
+  const results = discovery.parseSearchResults360(
+    '<div class="g-card res-list og" data-pcurl="https://structure.example.edu.cn/">' +
+    '<a><h3 class="res-title">全国大学生结构设计竞赛</h3></a>' +
+    '<p class="g-main summary">赛事通知与赛题</p><div class="res-supplement"></div></div>'
+  );
+  assert.deepEqual(results, [{
+    url: 'https://structure.example.edu.cn/', title: '全国大学生结构设计竞赛', snippet: '赛事通知与赛题'
+  }]);
+});
+
+test('sogou parsing uses the direct linkurl published by the result page', () => {
+  const results = discovery.parseSearchResultsSogou(
+    '<h3 class="vr-title"><a linkurl="https://structure.example.edu.cn/" href="/link">' +
+    '<em>全国大学生结构设计竞赛</em></a></h3><div class="str_info">竞赛通知与赛题</div>'
+  );
+  assert.deepEqual(results, [{
+    url: 'https://structure.example.edu.cn/', title: '全国大学生结构设计竞赛', snippet: '竞赛通知与赛题'
+  }]);
+});

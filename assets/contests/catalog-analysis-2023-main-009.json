@@ -1,0 +1,74 @@
+{
+  "id": "catalog-analysis-2023-main-009",
+  "catalogRef": {
+    "documentId": "analysis-2023-main",
+    "no": 9
+  },
+  "status": "官网公告已配置，赛道与赛程待审核",
+  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "entry": {
+    "href": "https://www.ahjzu.edu.cn/jwc/2022/1020/c13414a203319/page.htm",
+    "label": "官方公告"
+  },
+  "source": {
+    "label": "全国大学生结构设计竞赛",
+    "href": "https://www.ahjzu.edu.cn/jwc/2022/1020/c13414a203319/page.htm"
+  },
+  "automation": {
+    "sources": [
+      {
+        "id": "catalog-analysis-2023-main-009-official",
+        "parser": "official-list",
+        "title": "全国大学生结构设计竞赛官方公告",
+        "url": "https://www.ahjzu.edu.cn/jwc/2022/1020/c13414a203319/page.htm",
+        "hosts": [
+          "www.ahjzu.edu.cn"
+        ],
+        "attachmentHosts": [
+          "www.ahjzu.edu.cn"
+        ],
+        "family": "catalog-analysis-2023-main-009-official",
+        "tier": "secondary",
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "全国大学生结构设计竞赛"
+        },
+        "extract": {
+          "documentOnly": true,
+          "metadataOnly": true,
+          "contestId": "catalog-analysis-2023-main-009",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 8,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 3,
+          "maxPdfPages": 20,
+          "maxOcrPages": 6
+        }
+      }
+    ],
+    "trackTargets": [],
+    "coverage": [
+      {
+        "contestId": "catalog-analysis-2023-main-009",
+        "trackId": "catalog-analysis-2023-main-009-status",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-009-official"
+        ],
+        "urls": [
+          "https://www.ahjzu.edu.cn/jwc/2022/1020/c13414a203319/page.htm"
+        ],
+        "reason": "Official institutional notice used as a backup source while an organizer primary source is pending; dates and tracks remain under review."
+      }
+    ]
+  },
+  "domain": "www.ahjzu.edu.cn"
+}

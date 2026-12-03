@@ -5,8 +5,10 @@ const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const DATA_PATHS = ['assets/notices/archive', 'assets/notices/index.json', 'assets/notices/index', 'assets/notices/materials'];
-const ALLOWED = /^assets\/notices\/(?:archive\/[^/]+\.md|index\.json|index\/(?:contests|notices)\/[a-z0-9][a-z0-9._-]*\.json|materials\/[a-f0-9]{64}\.json)$/;
+const NOTICE_PATHS = ['assets/notices/archive', 'assets/notices/index.json', 'assets/notices/index', 'assets/notices/materials'];
+const CONTEST_PATH = 'assets/contests';
+const DATA_PATHS = [...NOTICE_PATHS, CONTEST_PATH];
+const ALLOWED = /^(?:assets\/notices\/(?:archive\/[^/]+\.md|index\.json|index\/(?:contests|notices)\/[a-z0-9][a-z0-9._-]*\.json|materials\/[a-f0-9]{64}\.json)|assets\/contests\/[a-z0-9][a-z0-9._-]*\.json)$/;
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -46,6 +48,7 @@ function createPatch(options) {
     ...DATA_PATHS
   ]).split(/\r?\n/).filter(Boolean);
   const newFiles = untracked.filter((file) => ALLOWED.test(file));
+  const newContestFiles = newFiles.filter((file) => file.startsWith(CONTEST_PATH + '/'));
   for (const file of newFiles) {
     const absolute = path.join(root, file);
     const stat = fs.lstatSync(absolute);
@@ -58,7 +61,8 @@ function createPatch(options) {
     '--binary',
     '--no-ext-diff',
     '--',
-    ...DATA_PATHS
+    ...NOTICE_PATHS,
+    ...newContestFiles
   ]);
   assert(patch.trim(), 'No notice data changes were found for the review patch.');
   fs.mkdirSync(path.dirname(output), { recursive: true });

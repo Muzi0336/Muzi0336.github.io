@@ -20,6 +20,33 @@ function readJson(name, cache, issues) {
   }
 }
 
+function readOptionalJson(name, cache) {
+  try { return JSON.parse(fs.readFileSync(path.join(cache || CACHE, name), 'utf8')); }
+  catch { return null; }
+}
+
+function compactDiscovery(value) {
+  if (!value) return null;
+  return {
+    generatedAt: value.generatedAt || '',
+    totalMissing: Number(value.totalMissing || 0),
+    attempted: Number(value.attempted || 0),
+    discovered: Number(value.discovered || 0),
+    unresolved: Number(value.unresolved || 0),
+    results: (value.results || []).map((result) => ({
+      contestId: result.contest && (result.contest.contestId || result.contest.documentId + ':' + result.contest.no) || '',
+      name: result.contest && result.contest.name || '',
+      status: result.status,
+      selected: result.selected ? {
+        url: result.selected.url || '', title: result.selected.title || '',
+        score: Number(result.selected.score || 0)
+      } : null,
+      error: result.error || '',
+      duplicateOf: result.duplicateOf || ''
+    }))
+  };
+}
+
 function argument(name, fallback) {
   const index = process.argv.indexOf(name);
   return index >= 0 ? process.argv[index + 1] : fallback;
@@ -30,6 +57,7 @@ function buildReport(cache, now) {
   const review = readJson('review-report.json', cache, issues) || { changes: [], failures: [] };
   const catalog = readJson('catalog-gaps.json', cache, issues) || { summary: {} };
   const sourceStatus = readJson('source-status.json', cache, issues) || { sources: [] };
+  const sourceDiscovery = compactDiscovery(readOptionalJson('source-discovery.json', cache));
   // Source state is shared by the audit and PR; keep one canonical copy in the bundle.
   const { sources, failures, ...reviewDetails } = review;
   if (!Array.isArray(sourceStatus.failures)) sourceStatus.failures = failures || [];
@@ -52,11 +80,14 @@ function buildReport(cache, now) {
       disabledContests: Number(catalog.summary && catalog.summary.disabled || 0),
       unconfiguredContests: Number(
         catalog.summary && catalog.summary['not-configured'] || 0
-      )
+      ),
+      discoveredSources: Number(sourceDiscovery && sourceDiscovery.discovered || 0),
+      unresolvedSources: Number(sourceDiscovery && sourceDiscovery.unresolved || 0)
     },
     review: reviewDetails,
     catalog,
-    sourceStatus
+    sourceStatus,
+    sourceDiscovery
   };
 }
 

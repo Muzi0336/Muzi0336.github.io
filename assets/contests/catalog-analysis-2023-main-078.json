@@ -1,0 +1,75 @@
+{
+  "id": "catalog-analysis-2023-main-078",
+  "catalogRef": {
+    "documentId": "analysis-2023-main",
+    "no": 78
+  },
+  "status": "官网公告已配置，赛道与赛程待审核",
+  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "entry": {
+    "href": "http://jgsyzx.wfust.edu.cn/info/1047/1122.htm",
+    "label": "官方公告"
+  },
+  "source": {
+    "label": "第五届“科云杯”全国大学生财会职业能力大赛-经管实验教学示范中心",
+    "href": "http://jgsyzx.wfust.edu.cn/info/1047/1122.htm"
+  },
+  "automation": {
+    "sources": [
+      {
+        "id": "catalog-analysis-2023-main-078-official",
+        "parser": "official-list",
+        "title": "“科云杯”全国大学生财会职业能力大赛官方公告",
+        "url": "http://jgsyzx.wfust.edu.cn/info/1047/1122.htm",
+        "hosts": [
+          "jgsyzx.wfust.edu.cn"
+        ],
+        "attachmentHosts": [
+          "jgsyzx.wfust.edu.cn"
+        ],
+        "family": "catalog-analysis-2023-main-078-official",
+        "tier": "secondary",
+        "allowInsecureHttp": true,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "第五届“科云杯”全国大学生财会职业能力大赛-经管实验教学示范中心"
+        },
+        "extract": {
+          "documentOnly": true,
+          "metadataOnly": true,
+          "contestId": "catalog-analysis-2023-main-078",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 8,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 3,
+          "maxPdfPages": 20,
+          "maxOcrPages": 6
+        }
+      }
+    ],
+    "trackTargets": [],
+    "coverage": [
+      {
+        "contestId": "catalog-analysis-2023-main-078",
+        "trackId": "catalog-analysis-2023-main-078-status",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-078-official"
+        ],
+        "urls": [
+          "http://jgsyzx.wfust.edu.cn/info/1047/1122.htm"
+        ],
+        "reason": "Official institutional notice used as a backup source while an organizer primary source is pending; dates and tracks remain under review."
+      }
+    ]
+  },
+  "domain": "jgsyzx.wfust.edu.cn"
+}

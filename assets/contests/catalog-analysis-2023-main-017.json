@@ -1,0 +1,74 @@
+{
+  "id": "catalog-analysis-2023-main-017",
+  "catalogRef": {
+    "documentId": "analysis-2023-main",
+    "no": 17
+  },
+  "status": "官网公告已配置，赛道与赛程待审核",
+  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "entry": {
+    "href": "https://jwch.xsyu.edu.cn/info/1093/3487.htm",
+    "label": "官方公告"
+  },
+  "source": {
+    "label": "大学生创新创业训练计划年会展示-西安石油大学教务处",
+    "href": "https://jwch.xsyu.edu.cn/info/1093/3487.htm"
+  },
+  "automation": {
+    "sources": [
+      {
+        "id": "catalog-analysis-2023-main-017-official",
+        "parser": "official-list",
+        "title": "全国大学生创新创业训练计划年会展示官方公告",
+        "url": "https://jwch.xsyu.edu.cn/info/1093/3487.htm",
+        "hosts": [
+          "jwch.xsyu.edu.cn"
+        ],
+        "attachmentHosts": [
+          "jwch.xsyu.edu.cn"
+        ],
+        "family": "catalog-analysis-2023-main-017-official",
+        "tier": "secondary",
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "大学生创新创业训练计划年会展示-西安石油大学教务处"
+        },
+        "extract": {
+          "documentOnly": true,
+          "metadataOnly": true,
+          "contestId": "catalog-analysis-2023-main-017",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 8,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 3,
+          "maxPdfPages": 20,
+          "maxOcrPages": 6
+        }
+      }
+    ],
+    "trackTargets": [],
+    "coverage": [
+      {
+        "contestId": "catalog-analysis-2023-main-017",
+        "trackId": "catalog-analysis-2023-main-017-status",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-017-official"
+        ],
+        "urls": [
+          "https://jwch.xsyu.edu.cn/info/1093/3487.htm"
+        ],
+        "reason": "Official institutional notice used as a backup source while an organizer primary source is pending; dates and tracks remain under review."
+      }
+    ]
+  },
+  "domain": "jwch.xsyu.edu.cn"
+}

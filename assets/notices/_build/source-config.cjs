@@ -187,11 +187,14 @@ function validateSource(source, index) {
   }
   try {
     const url = new URL(source.url);
-    assert(url.protocol === 'https:', label + '.url must use HTTPS.');
+    assert(url.protocol === 'https:' ||
+      (url.protocol === 'http:' && source.allowInsecureHttp === true),
+      label + '.url must use HTTPS unless allowInsecureHttp is explicitly enabled.');
+    assert(!url.username && !url.password, label + '.url must not contain credentials.');
     assert(source.hosts.map(normalizeHost).includes(url.hostname),
       label + '.url host is not allowlisted.');
   } catch (error) {
-    if (/must use|allowlisted/.test(error.message)) throw error;
+    if (/must use|allowlisted|credentials/.test(error.message)) throw error;
     throw new Error(label + '.url is invalid.');
   }
   const limits = source.limits || {};

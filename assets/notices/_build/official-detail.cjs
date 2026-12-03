@@ -52,6 +52,7 @@ async function collectDetail(stub, options) {
   let attachmentUrls = [];
   if (!directDocument) {
     const fetched = await api.fetchText(url, { fetch: opts.fetch, allowedHosts: source.hosts,
+      allowInsecureHttp: source.allowInsecureHttp,
       timeoutMs: opts.timeoutMs, maxBytes: opts.maxBytes, fetchAttempts: 1,
       accept: listing.contentJsonPath && !listing.contentPattern ? 'application/json' : undefined });
     url = fetched.url;

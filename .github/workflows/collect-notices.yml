@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     outputs:
-      changed: ${{ steps.sync.outputs.changed }}
+      changed: ${{ steps.review.outputs.changed }}
     permissions:
       contents: read
     steps:
@@ -39,6 +39,27 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-chi-sim
 
+      - name: Restore official source discovery cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .cache/notices/discovery/search
+          key: official-source-discovery-${{ github.run_id }}
+          restore-keys: |
+            official-source-discovery-
+
+      - name: Discover missing official contest sources
+        id: discovery
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          OFFSET=$(( (${GITHUB_RUN_NUMBER:-1} * 17) % 99 ))
+          ENGINES=(sogou 360 bing)
+          ENGINE=${ENGINES[$(( ${GITHUB_RUN_NUMBER:-1} % 3 ))]}
+          node .github/scripts/discover-contest-sources.cjs \
+            --write --limit 18 --offset "$OFFSET" --engine "$ENGINE" \
+            --delay-ms 800 --search-attempts 1
+
       - name: Collect and validate official notices
         id: sync
         env:
@@ -51,6 +72,17 @@ jobs:
           NOTICE_AI_ALLOWED_HOSTS: ${{ secrets.NOTICE_AI_ALLOWED_HOSTS }}
         run: node assets/notices/_build/sync.cjs
 
+      - name: Resolve review changes
+        id: review
+        if: always()
+        env:
+          SYNC_CHANGED: ${{ steps.sync.outputs.changed }}
+          DISCOVERY_CHANGED: ${{ steps.discovery.outputs.changed }}
+        run: |
+          changed=false
+          if [ "$SYNC_CHANGED" = "true" ] || [ "$DISCOVERY_CHANGED" = "true" ]; then changed=true; fi
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+
       - name: Rebuild derived notice index
         if: steps.sync.outputs.changed == 'true'
         run: node assets/notices/_build/archive.cjs
@@ -60,11 +92,11 @@ jobs:
         run: node assets/notices/_build/catalog-audit.cjs --output .cache/notices/catalog-gaps.json --summary "$GITHUB_STEP_SUMMARY"
 
       - name: Run tests before publishing a review PR
-        if: steps.sync.outputs.changed == 'true'
+        if: steps.review.outputs.changed == 'true'
         run: node --test tests/*.test.cjs
 
       - name: Build review patch
-        if: steps.sync.outputs.changed == 'true'
+        if: steps.review.outputs.changed == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -76,7 +108,7 @@ jobs:
         run: node .github/scripts/contest-report.cjs --output .cache/notices/contest-report.json
 
       - name: Verify unified contest report
-        if: steps.sync.outputs.changed == 'true'
+        if: steps.review.outputs.changed == 'true'
         run: node .github/scripts/notice-pr.cjs --check-report --report .cache/notices/contest-report.json
 
       - name: Upload unified contest report
@@ -87,6 +119,7 @@ jobs:
           path: |
             .cache/notices/notice-sync.patch
             .cache/notices/contest-report.json
+            .cache/notices/source-discovery.json
           if-no-files-found: error
           retention-days: 60
 
@@ -121,8 +154,12 @@ jobs:
         run: |
           set -euo pipefail
           git apply --index .cache/notices/notice-sync.patch
-          if git diff --cached --name-only | grep -Ev '^assets/notices/(archive/[^/]+\.md|index\.json|index/(contests|notices)/[a-z0-9][a-z0-9._-]*\.json|materials/[a-f0-9]{64}\.json)$'; then
+          if git diff --cached --name-only | grep -Ev '^(assets/notices/(archive/[^/]+\.md|index\.json|index/(contests|notices)/[a-z0-9][a-z0-9._-]*\.json|materials/[a-f0-9]{64}\.json)|assets/contests/[a-z0-9][a-z0-9._-]*\.json)$'; then
             echo "Review patch contains files outside notice data." >&2
+            exit 1
+          fi
+          if git diff --cached --diff-filter=M --name-only | grep '^assets/contests/'; then
+            echo "Review patch must not overwrite existing contest configs." >&2
             exit 1
           fi
           if git diff --cached --summary | grep -E 'mode 120000|create mode 160000'; then
@@ -142,7 +179,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -C "$BRANCH"
-          git commit -m "chore: prepare official notice data review"
+          git commit -m "chore: prepare official contest source review"
           EXPECTED="$(git ls-remote --heads origin "refs/heads/$BRANCH" | awk '{print $1}')"
           if [ -n "$EXPECTED" ]; then
             git push --force-with-lease="refs/heads/$BRANCH:$EXPECTED" \
@@ -153,12 +190,12 @@ jobs:
           PR_NUMBER="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
           if [ -n "$PR_NUMBER" ]; then
             gh pr edit "$PR_NUMBER" \
-              --title "chore: review official notice data" \
+              --title "chore: review official contest sources and notices" \
               --body-file .cache/notices/pr-body.md
           else
             gh pr create \
               --base main \
               --head "$BRANCH" \
-              --title "chore: review official notice data" \
+              --title "chore: review official contest sources and notices" \
               --body-file .cache/notices/pr-body.md
           fi

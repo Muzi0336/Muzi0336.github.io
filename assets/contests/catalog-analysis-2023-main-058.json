@@ -1,0 +1,75 @@
+{
+  "id": "catalog-analysis-2023-main-058",
+  "catalogRef": {
+    "documentId": "analysis-2023-main",
+    "no": 58
+  },
+  "status": "官网公告已配置，赛道与赛程待审核",
+  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "entry": {
+    "href": "http://cst.hitwh.edu.cn/2025/0424/c371a194869/page.htm",
+    "label": "官方公告"
+  },
+  "source": {
+    "label": "【校长杯专项赛|榜单赛事】2025年百度之星•程序设计大赛举办通知",
+    "href": "http://cst.hitwh.edu.cn/2025/0424/c371a194869/page.htm"
+  },
+  "automation": {
+    "sources": [
+      {
+        "id": "catalog-analysis-2023-main-058-official",
+        "parser": "official-list",
+        "title": "百度之星·程序设计大赛官方公告",
+        "url": "http://cst.hitwh.edu.cn/2025/0424/c371a194869/page.htm",
+        "hosts": [
+          "cst.hitwh.edu.cn"
+        ],
+        "attachmentHosts": [
+          "cst.hitwh.edu.cn"
+        ],
+        "family": "catalog-analysis-2023-main-058-official",
+        "tier": "secondary",
+        "allowInsecureHttp": true,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "【校长杯专项赛|榜单赛事】2025年百度之星•程序设计大赛举办通知"
+        },
+        "extract": {
+          "documentOnly": true,
+          "metadataOnly": true,
+          "contestId": "catalog-analysis-2023-main-058",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 8,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 3,
+          "maxPdfPages": 20,
+          "maxOcrPages": 6
+        }
+      }
+    ],
+    "trackTargets": [],
+    "coverage": [
+      {
+        "contestId": "catalog-analysis-2023-main-058",
+        "trackId": "catalog-analysis-2023-main-058-status",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-058-official"
+        ],
+        "urls": [
+          "http://cst.hitwh.edu.cn/2025/0424/c371a194869/page.htm"
+        ],
+        "reason": "Official institutional notice used as a backup source while an organizer primary source is pending; dates and tracks remain under review."
+      }
+    ]
+  },
+  "domain": "cst.hitwh.edu.cn"
+}

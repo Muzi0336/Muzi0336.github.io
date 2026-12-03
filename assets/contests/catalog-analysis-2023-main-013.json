@@ -1,0 +1,75 @@
+{
+  "id": "catalog-analysis-2023-main-013",
+  "catalogRef": {
+    "documentId": "analysis-2023-main",
+    "no": 13
+  },
+  "status": "官网公告已配置，赛道与赛程待审核",
+  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "entry": {
+    "href": "http://gcxl.dlut.edu.cn/new/index.html",
+    "label": "官方公告"
+  },
+  "source": {
+    "label": "2027年中国大学生工程实践与创新能力大赛",
+    "href": "http://gcxl.dlut.edu.cn/new/index.html"
+  },
+  "automation": {
+    "sources": [
+      {
+        "id": "catalog-analysis-2023-main-013-official",
+        "parser": "official-list",
+        "title": "中国大学生工程实践与创新能力大赛官方公告",
+        "url": "http://gcxl.dlut.edu.cn/new/index.html",
+        "hosts": [
+          "gcxl.dlut.edu.cn"
+        ],
+        "attachmentHosts": [
+          "gcxl.dlut.edu.cn"
+        ],
+        "family": "catalog-analysis-2023-main-013-official",
+        "tier": "primary",
+        "allowInsecureHttp": true,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "2027年中国大学生工程实践与创新能力大赛"
+        },
+        "extract": {
+          "documentOnly": true,
+          "metadataOnly": true,
+          "contestId": "catalog-analysis-2023-main-013",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 8,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 3,
+          "maxPdfPages": 20,
+          "maxOcrPages": 6
+        }
+      }
+    ],
+    "trackTargets": [],
+    "coverage": [
+      {
+        "contestId": "catalog-analysis-2023-main-013",
+        "trackId": "catalog-analysis-2023-main-013-status",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-013-official"
+        ],
+        "urls": [
+          "http://gcxl.dlut.edu.cn/new/index.html"
+        ],
+        "reason": "Official organizer site is HTTP-only and explicitly allowlisted; dates and tracks remain under review."
+      }
+    ]
+  },
+  "domain": "gcxl.dlut.edu.cn"
+}

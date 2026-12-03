@@ -1,0 +1,75 @@
+{
+  "id": "catalog-analysis-2023-observation-010",
+  "catalogRef": {
+    "documentId": "analysis-2023-observation",
+    "no": 10
+  },
+  "status": "官网公告已配置，赛道与赛程待审核",
+  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "entry": {
+    "href": "https://art.neepu.edu.cn/info/1088/3701.htm",
+    "label": "官方公告"
+  },
+  "source": {
+    "label": "关于2024东方设计奖·全国高校创新设计大赛的通知-东北电力大学艺术学院",
+    "href": "https://art.neepu.edu.cn/info/1088/3701.htm"
+  },
+  "automation": {
+    "sources": [
+      {
+        "id": "catalog-analysis-2023-observation-010-official",
+        "parser": "official-list",
+        "title": "东方设计奖·全国高校创新设计大赛官方公告",
+        "url": "https://art.neepu.edu.cn/info/1088/3701.htm",
+        "hosts": [
+          "art.neepu.edu.cn"
+        ],
+        "attachmentHosts": [
+          "art.neepu.edu.cn"
+        ],
+        "family": "catalog-analysis-2023-observation-010-official",
+        "tier": "secondary",
+        "allowInsecureHttp": false,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "关于2024东方设计奖·全国高校创新设计大赛的通知-东北电力大学艺术学院"
+        },
+        "extract": {
+          "documentOnly": true,
+          "metadataOnly": true,
+          "contestId": "catalog-analysis-2023-observation-010",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 8,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 3,
+          "maxPdfPages": 20,
+          "maxOcrPages": 6
+        }
+      }
+    ],
+    "trackTargets": [],
+    "coverage": [
+      {
+        "contestId": "catalog-analysis-2023-observation-010",
+        "trackId": "catalog-analysis-2023-observation-010-status",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-010-official"
+        ],
+        "urls": [
+          "https://art.neepu.edu.cn/info/1088/3701.htm"
+        ],
+        "reason": "Official institutional notice used as a backup source while an organizer primary source is pending; dates and tracks remain under review."
+      }
+    ]
+  },
+  "domain": "art.neepu.edu.cn"
+}
