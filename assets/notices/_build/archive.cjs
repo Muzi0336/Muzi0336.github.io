@@ -3,6 +3,8 @@
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
+const contestCatalog = require('./catalog.cjs');
+const indexStorage = require('./index-files.cjs');
 
 const ROOT = path.resolve(__dirname, '..', '..', '..');
 const SCHEMA_VERSION = 1;
@@ -331,8 +333,12 @@ function validateRevision(revision, record, label) {
   label + '.scope must be an object.');
   assert(Array.isArray(revision.relations), label + '.relations must be an array.');
   assert(Array.isArray(revision.attachments), label + '.attachments must be an array.');
-  assert(Array.isArray(revision.phases) && revision.phases.length,
-    label + '.phases must be a non-empty array.');
+  assert(Array.isArray(revision.phases) &&
+    (revision.metadataOnly === true ? revision.phases.length === 0 : revision.phases.length > 0),
+    label + '.phases must be empty for metadata-only notices and non-empty otherwise.');
+  if (revision.metadataOnly === true) {
+    assert(revision.status === 'needs-review', label + ' metadata must remain pending review.');
+  }
   const phaseIds = new Set();
   revision.relations.forEach((relation, index) =>
     validateRelation(relation, label + '.relations[' + index + ']'));
@@ -394,7 +400,7 @@ function contentHashForRevision(revision) {
 }
 
 function readableSummary(revision) {
-  return revision.summary || revision.reviewReason || '暂无摘要。';
+  return markdownText(revision.summary || revision.reviewReason || '暂无摘要。');
 }
 
 function readableTime(phase) {
@@ -669,8 +675,16 @@ function writeNoticeArchive(rootOrFile, record, options) {
 
 function buildIndex(options) {
   const root = rootOf(options);
-  const contestConfigs = loadContestDocs(root).map(displayContest);
+  const configuredContests = loadContestDocs(root);
+  const catalogFile = path.join(root, 'assets', 'contests', '_catalog', 'catalog.json');
+  const contestConfigs = (fs.existsSync(catalogFile)
+    ? contestCatalog.mergeCatalogContests(
+      configuredContests,
+      contestCatalog.loadCatalog({ file: catalogFile })
+    )
+    : configuredContests).map(displayContest);
   const records = loadNoticeRecords({ root });
+  require('./materials.cjs').validateMaterials(root, records);
   const notices = records.map((record) => flattenNotice(record));
   applyWithdrawalRelations(notices);
   notices.sort((left, right) => left.id.localeCompare(right.id));
@@ -693,7 +707,7 @@ function loadContestDocs(root) {
   const files = fs.readdirSync(directory).filter((name) => name.endsWith('.json')).sort();
   assert(files.length, 'Contest archive directory has no JSON files.');
   const contests = files.map((name) => {
-    const contest = JSON.parse(fs.readFileSync(path.join(directory, name), 'utf8'));
+    const contest = contestCatalog.resolveContestConfig(JSON.parse(fs.readFileSync(path.join(directory, name), 'utf8')));
     validateContestDoc(contest, name);
     return contest;
   });
@@ -988,9 +1002,9 @@ function validateIndex(index) {
     assert(typeof notice.id === 'string' && NOTICE_ID_RE.test(notice.id),
       'Index notice id is invalid.');
     assert(!notices.has(notice.id), 'Duplicate index notice id: ' + notice.id);
-    assert(Array.isArray(notice.phases) && notice.phases.length,
+    assert(Array.isArray(notice.phases) && (notice.phases.length || notice.metadataOnly === true),
       'Index notice has no phases: ' + notice.id);
-    assert(Array.isArray(notice.stages) && notice.stages.length,
+    assert(Array.isArray(notice.stages) && (notice.stages.length || notice.metadataOnly === true),
       'Index notice has no UI stages: ' + notice.id);
     const phaseIds = new Set(notice.phases.map((phase) => phase.id));
     assert(phaseIds.size === notice.phases.length,
@@ -1044,7 +1058,18 @@ function writeIndex(indexOrOptions, options) {
   const index = indexOrOptions && indexOrOptions.contests
     ? indexOrOptions
     : buildIndex({ root });
-  writeFileIfChanged(indexPath(root), serializeIndex(index));
+  const files = indexStorage.indexFiles(index);
+  const manifestFile = path.join(root, 'assets', 'notices', 'index.json');
+  const previous = fs.existsSync(manifestFile) ? JSON.parse(fs.readFileSync(manifestFile, 'utf8')) : {};
+  for (const [relative, text] of files) {
+    writeFileIfChanged(path.join(root, 'assets', 'notices', relative), text);
+  }
+  if (previous.schemaVersion === 2) for (const ref of [...previous.contests, ...previous.notices]) {
+    if (indexStorage.SHARD_RE.test(ref.path) && !files.has(ref.path)) {
+      const stale = path.join(root, 'assets', 'notices', ref.path);
+      if (fs.existsSync(stale) && fs.lstatSync(stale).isFile()) fs.unlinkSync(stale);
+    }
+  }
   return index;
 }
 
@@ -1056,7 +1081,7 @@ function main() {
       changed: renderNoticeArchiveFile(file).changed
     }));
     const index = buildIndex();
-    writeFileIfChanged(indexPath(ROOT), serializeIndex(index));
+    writeIndex(index);
     console.log(JSON.stringify({
       rendered: rendered.length,
       changed: rendered.filter((item) => item.changed).length,
@@ -1067,14 +1092,14 @@ function main() {
   }
   const check = process.argv.includes('--check');
   const index = buildIndex();
-  const expected = serializeIndex(index);
-  const file = indexPath(ROOT);
   if (check) {
-    assert(fs.existsSync(file), 'Notice index is missing.');
-    assert(sameText(fs.readFileSync(file, 'utf8'), expected),
-      'Notice index is stale. Run node assets/notices/_build/archive.cjs.');
+    for (const [relative, expected] of indexStorage.indexFiles(index)) {
+      const file = path.join(ROOT, 'assets', 'notices', relative);
+      assert(fs.existsSync(file) && sameText(fs.readFileSync(file, 'utf8'), expected),
+        'Notice index is missing or stale: ' + relative);
+    }
   } else {
-    writeFileIfChanged(file, expected);
+    writeIndex(index);
   }
   console.log(JSON.stringify({
     contests: index.contests.length,

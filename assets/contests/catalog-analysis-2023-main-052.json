@@ -1,0 +1,70 @@
+{
+  "id": "catalog-analysis-2023-main-052",
+  "catalogRef": {
+    "documentId": "analysis-2023-main",
+    "no": 52
+  },
+  "status": "官方公告采集中，赛道与赛程待审核",
+  "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
+  "entry": {
+    "href": "https://www.jienengjianpai.org/",
+    "label": "官方公告"
+  },
+  "source": {
+    "label": "全国大学生节能减排社会实践与科技竞赛官网",
+    "href": "https://www.jienengjianpai.org/"
+  },
+  "automation": {
+    "sources": [
+      {
+        "id": "catalog-analysis-2023-main-052-official",
+        "parser": "official-list",
+        "title": "全国大学生节能减排社会实践与科技竞赛官方公告",
+        "url": "https://www.jienengjianpai.org/",
+        "hosts": [
+          "www.jienengjianpai.org"
+        ],
+        "attachmentHosts": [
+          "www.jienengjianpai.org"
+        ],
+        "family": "catalog-analysis-2023-main-052-official",
+        "tier": "primary",
+        "enabled": true,
+        "listing": {
+          "detailUrlRegex": "/(?:sys-nd/\\d+|h-nd-\\d+)\\.html",
+          "titleRegex": "节能减排|沈鼓杯",
+          "contentPattern": "<div class=\"news_detail_content\">([\\s\\S]*?)<div class=\"news_detail_divice_line"
+        },
+        "extract": {
+          "documentOnly": true,
+          "metadataOnly": true,
+          "contestId": "catalog-analysis-2023-main-052"
+        },
+        "limits": {
+          "maxPages": 3,
+          "maxDetails": 12,
+          "timeoutMs": 12000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 3,
+          "maxPdfPages": 20,
+          "maxOcrPages": 6
+        }
+      }
+    ],
+    "trackTargets": [],
+    "coverage": [
+      {
+        "contestId": "catalog-analysis-2023-main-052",
+        "trackId": "catalog-analysis-2023-main-052-status",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-052-official"
+        ],
+        "urls": [
+          "https://www.jienengjianpai.org/"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      }
+    ]
+  }
+}

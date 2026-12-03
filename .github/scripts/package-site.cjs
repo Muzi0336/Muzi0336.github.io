@@ -24,7 +24,9 @@ const EXPLICIT_GENERATED_FILES = [
   'assets/notices/index.json'
 ];
 const GENERATED_DIRECTORIES = [
-  'assets/notices/archive/'
+  'assets/notices/archive/',
+  'assets/notices/index/',
+  'assets/notices/materials/'
 ];
 const REQUIRED_SITE_FILES = [
   'index.html',
@@ -144,7 +146,7 @@ function generatedFiles(root) {
     fs.existsSync(path.join(root, file)));
   for (const directory of GENERATED_DIRECTORIES) {
     result.push(...walkFiles(root, directory, (file) =>
-      path.extname(file).toLowerCase() === '.md'));
+      /\.(?:md|json)$/.test(file)));
   }
   return result;
 }

@@ -238,7 +238,8 @@ test('source config keeps approved source state separate and rejects unsafe endp
   assert.equal(config.sources.length >= 2, true);
   assert.equal(config.crossVerification.enabled, true);
   assert.match(config.crossVerification.reason, /Independent official families/);
-  assert.equal(config.sources.every((source) => source.tier === 'primary'), true);
+  assert.equal(config.sources.filter((source) => source.tier !== 'primary')
+    .every((source) => source.id === 'mcm-2026-pdf-backup' && source.tier === 'secondary'), true);
   assert.equal(config.sources.some((source) =>
     /^(?:jmu|ysu|hytc|nuaa|neepu|jlu|hitwh)-/.test(source.id)), false);
   for (const id of [
@@ -253,14 +254,22 @@ test('source config keeps approved source state separate and rejects unsafe endp
     source.id === 'hitwh-cnsoftbei-2026-repost'), false);
   assert.equal(config.sources.some((source) =>
     source.id === 'sanchuang-spa' || source.id === 'challenge-cup-spa'), false);
-  assert.deepEqual(config.sources.map((source) => source.id), [
+  assert.deepEqual(config.sources.filter((source) => source.collectionOrder ||
+    !source.id.startsWith('catalog-')).map((source) => source.id), [
     'lanqiao-individual',
+    'lanqiao-ai-api',
+    'lanqiao-design-source',
+    'lanqiao-digital-api',
     'ncccu-2026',
     'c4-bdc-2026',
     'cmit-2026',
+    'cmit-2026-special-spec',
     'cnsoftbei-2026',
     'sanchuang-api-2026',
+    'challenge-cup-notice',
     'mcm-2026',
+    'huawei-ict-manual',
+    'mcm-2026-pdf-backup',
   ]);
   const ncccuSource = config.sources.find((source) => source.id === 'ncccu-2026');
   assert.match(ncccuSource.noticeFilter.excludeTitleRegex, /承办单位/);
@@ -307,10 +316,13 @@ test('source config keeps approved source state separate and rejects unsafe endp
     'icpc-2026:icpc-2026-network',
     'icpc-2026:icpc-2026-regionals',
     'icpc-2026:icpc-2026-ec-final',
-    'icpc-2026:icpc-2026-world-finals'
+    'icpc-2026:icpc-2026-world-finals',
+    ...require(path.join(root, 'assets', 'contests', 'huawei-ict-2026.json')).tracks
+      .map((track) => 'huawei-ict-2026:' + track.id)
   ];
   assert.deepEqual(
-    config.coverage.map((entry) => entry.contestId + ':' + entry.trackId).sort(),
+    config.coverage.filter((entry) => !entry.contestId.startsWith('catalog-'))
+      .map((entry) => entry.contestId + ':' + entry.trackId).sort(),
     expectedTracks.slice().sort()
   );
   assert.equal(config.coverage.every((entry) =>
@@ -344,14 +356,16 @@ test('source config keeps approved source state separate and rejects unsafe endp
     /private IP/);
 });
 
-test('configured daily sources stay primary-only and do not rely on overlay files', () => {
+test('configured daily sources keep conditional official backups and no overlay files', () => {
   const config = sources.loadSourceConfig();
-  assert.equal(config.sources.every((source) => source.tier === 'primary'), true);
+  const backups = config.sources.filter((source) => source.tier !== 'primary');
+  assert.deepEqual(backups.map((source) => source.id), ['mcm-2026-pdf-backup']);
+  assert.ok(backups.every((source) => source.tier === 'secondary'));
   assert.equal(fs.existsSync(path.join(
     root, 'assets', 'notices', '_build', 'source-overlays.json'
   )), false);
   assert.equal(config.coverage.every((entry) =>
-    entry.status !== 'enabled' || entry.sourceIds.every((id) =>
+    entry.status !== 'enabled' || entry.sourceIds.some((id) =>
       config.sources.some((source) => source.id === id && source.tier === 'primary'))
   ), true);
 });
@@ -360,7 +374,7 @@ test('sanchuang JSON API rules keep organizer and student schedules separate', (
   const config = sources.loadSourceConfig();
   const source = config.sources.find((entry) => entry.id === 'sanchuang-api-2026');
   assert.equal(source.parser, 'sanchuang-api');
-  assert.equal(source.extract.recentLimit, 10);
+  assert.equal(source.extract.recentLimit, 50);
   assert.equal(config.coverage.find((entry) =>
     entry.contestId === 'sanchuang' &&
     entry.trackId === 'sanchuang-domestic').status, 'enabled');
@@ -468,6 +482,42 @@ test('sanchuang JSON API collector bounds list size and validates records', asyn
   assert.equal(captured.items.length, 2);
   assert.equal(captured.items.some((item) => item.officialId === '3chuang-notice-180'),
     false);
+});
+
+test('direct document fallback downloads and parses a real DOCX before declaring field coverage', async () => {
+  const cache = tempCache('direct-document-');
+  try {
+    const config = sources.loadSourceConfig();
+    const source = JSON.parse(JSON.stringify(config.sources.find(entry =>
+      entry.id === 'mcm-2026-pdf-backup')));
+    source.url = 'https://www.mcm.edu.cn/fixture.docx';
+    const bytes = zip([{ name: 'word/document.xml', data:
+      '<w:document><w:body><w:p><w:r><w:t>全国大学生数学建模竞赛比赛时间：' +
+      '2026年9月10日至2026年9月13日。</w:t></w:r></w:p></w:body></w:document>' }]);
+    const requests = [];
+    const result = await collector.collectGenericHtml({
+      sourceDefinition: source,
+      targets: config.trackTargets,
+      artifactRoot: cache,
+      fetch: async url => {
+        requests.push(url);
+        return new Response(bytes, { status: 200, headers: {
+          'content-type': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+        } });
+      }
+    });
+    assert.deepEqual(requests, [source.url]);
+    assert.equal(result.source.status, 'ok');
+    const item = result.items[0];
+    assert.equal(item.attachments[0].downloaded, true);
+    assert.equal(item.factRecords.find(record => record.field === 'examStart').value, '2026-09-10');
+    assert.equal(item.factRecords.find(record => record.field === 'examEnd').value, '2026-09-13');
+    assert.ok(item.factRecords.every(record => record.contestId === 'mcm-2026' &&
+      record.trackId === 'mcm-2026-main' && record.evidence.paragraph === 1));
+    assert.ok(item.documents[0].text.includes('比赛时间'));
+  } finally {
+    removeTemp(cache);
+  }
 });
 
 test('generic source reports partial when its configured rules produce no facts', async () => {

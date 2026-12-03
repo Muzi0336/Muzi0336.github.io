@@ -1,0 +1,70 @@
+{
+  "id": "catalog-analysis-2023-main-076",
+  "catalogRef": {
+    "documentId": "analysis-2023-main",
+    "no": 76
+  },
+  "status": "官方公告采集中，赛道与赛程待审核",
+  "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
+  "entry": {
+    "href": "https://www.aicomp.cn/",
+    "label": "官方公告"
+  },
+  "source": {
+    "label": "全球校园人工智能算法精英大赛官网",
+    "href": "https://www.aicomp.cn/"
+  },
+  "automation": {
+    "sources": [
+      {
+        "id": "catalog-analysis-2023-main-076-official",
+        "parser": "official-list",
+        "title": "全球校园人工智能算法精英大赛官方公告",
+        "url": "https://www.aicomp.cn/",
+        "hosts": [
+          "www.aicomp.cn"
+        ],
+        "attachmentHosts": [
+          "www.aicomp.cn"
+        ],
+        "family": "catalog-analysis-2023-main-076-official",
+        "tier": "primary",
+        "enabled": true,
+        "listing": {
+          "detailUrlRegex": "/notice/notice-\\d+/\\d+\\.html",
+          "titleRegex": "全球校园人工智能算法精英大赛|全智赛",
+          "contentPattern": "<div class=\"article-content\">([\\s\\S]*?)<div class=\"redBottom\""
+        },
+        "extract": {
+          "documentOnly": true,
+          "metadataOnly": true,
+          "contestId": "catalog-analysis-2023-main-076"
+        },
+        "limits": {
+          "maxPages": 3,
+          "maxDetails": 12,
+          "timeoutMs": 12000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 3,
+          "maxPdfPages": 20,
+          "maxOcrPages": 6
+        }
+      }
+    ],
+    "trackTargets": [],
+    "coverage": [
+      {
+        "contestId": "catalog-analysis-2023-main-076",
+        "trackId": "catalog-analysis-2023-main-076-status",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-076-official"
+        ],
+        "urls": [
+          "https://www.aicomp.cn/"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      }
+    ]
+  }
+}

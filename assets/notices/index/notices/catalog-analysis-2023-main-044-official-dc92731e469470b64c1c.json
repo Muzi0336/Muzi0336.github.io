@@ -1,0 +1,112 @@
+{
+  "revision": 1,
+  "recordedAt": "2026-12-02T18:46:39.620Z",
+  "archivedAt": "2026-12-02",
+  "status": "needs-review",
+  "kind": "official",
+  "title": "第八届全国大学生生命科学竞赛（科学探究类）获奖名单",
+  "url": "https://culsc.cn/website/api/admin/document/one?id=374",
+  "publishedAt": "2023-08-27",
+  "summary": "第八届全国大学生生命科学竞赛（科学探究类）获奖名单",
+  "reviewReason": "document-download-failed, metadata-only-not-student-schedule, official-document-without-confirmed-schedule, track-and-information-review-required",
+  "contestId": "catalog-analysis-2023-main-044",
+  "trackId": "",
+  "contestName": "",
+  "trackName": "",
+  "attachments": [
+    {
+      "label": "2023J1010E145758.pdf",
+      "href": "https://culsc.cn/media/upload/202310/2023J1010E145758.pdf",
+      "kind": "pdf"
+    }
+  ],
+  "materials": [],
+  "scope": {
+    "season": "",
+    "region": "全国",
+    "group": "",
+    "stage": ""
+  },
+  "relations": [],
+  "phases": [],
+  "contentHash": "fa03286c94f10f104a42e23890b008cb8323750dd0b1a1c7d020b4eb04f06d65",
+  "metadataOnly": true,
+  "id": "catalog-analysis-2023-main-044-official-dc92731e469470b64c1c",
+  "sourceId": "catalog-analysis-2023-main-044-official",
+  "source": {
+    "id": "catalog-analysis-2023-main-044-official",
+    "title": "catalog-analysis-2023-main-044-official",
+    "label": "catalog-analysis-2023-main-044-official",
+    "url": "https://culsc.cn/website/api/admin/document/one/?id=374",
+    "href": "https://culsc.cn/website/api/admin/document/one/?id=374",
+    "season": "",
+    "family": "catalog-analysis-2023-main-044-official",
+    "tier": "primary"
+  },
+  "revisions": [
+    {
+      "revision": 1,
+      "recordedAt": "2026-12-02T18:46:39.620Z",
+      "archivedAt": "2026-12-02",
+      "status": "needs-review",
+      "contentHash": "fa03286c94f10f104a42e23890b008cb8323750dd0b1a1c7d020b4eb04f06d65",
+      "summary": "第八届全国大学生生命科学竞赛（科学探究类）获奖名单"
+    }
+  ],
+  "stages": [],
+  "history": [
+    {
+      "revision": 1,
+      "recordedAt": "2026-12-02T18:46:39.620Z",
+      "archivedAt": "2026-12-02",
+      "status": "needs-review",
+      "changes": [
+        {
+          "field": "attachments",
+          "from": null,
+          "to": "[{\"label\":\"2023J1010E145758.pdf\",\"href\":\"https://culsc.cn/media/upload/202310/2023J1010E145758.pdf\",\"kind\":\"pdf\"}]"
+        },
+        {
+          "field": "publishedAt",
+          "from": null,
+          "to": "2023-08-27"
+        },
+        {
+          "field": "relations",
+          "from": null,
+          "to": "[]"
+        },
+        {
+          "field": "reviewReason",
+          "from": null,
+          "to": "document-download-failed, metadata-only-not-student-schedule, official-document-without-confirmed-schedule, track-and-information-review-required"
+        },
+        {
+          "field": "scope",
+          "from": null,
+          "to": "{\"season\":\"\",\"region\":\"全国\",\"group\":\"\",\"stage\":\"\"}"
+        },
+        {
+          "field": "status",
+          "from": null,
+          "to": "needs-review"
+        },
+        {
+          "field": "summary",
+          "from": null,
+          "to": "第八届全国大学生生命科学竞赛（科学探究类）获奖名单"
+        },
+        {
+          "field": "title",
+          "from": null,
+          "to": "第八届全国大学生生命科学竞赛（科学探究类）获奖名单"
+        },
+        {
+          "field": "url",
+          "from": null,
+          "to": "https://culsc.cn/website/api/admin/document/one?id=374"
+        }
+      ]
+    }
+  ]
+}

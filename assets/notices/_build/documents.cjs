@@ -172,13 +172,23 @@ function xmlText(xml) {
     .trim();
 }
 
-function contentKind(contentType, filename, url) {
+function contentKind(contentType, filename, url, bytes) {
   const type = String(contentType || '').toLowerCase();
   const extension = extensionOf(filename) || extensionOf(url);
   if (type.includes('pdf') || extension === 'pdf') return 'pdf';
   if (type.includes('wordprocessingml') || extension === 'docx') return 'docx';
   if (type.startsWith('image/') || IMAGE_EXTENSIONS.has(extension)) return 'image';
   if (type.startsWith('text/') || TEXT_EXTENSIONS.has(extension)) return 'text';
+  if (Buffer.isBuffer(bytes)) {
+    const header = bytes.subarray(0, 12);
+    if (header.subarray(0, 5).toString('ascii') === '%PDF-') return 'pdf';
+    if (header.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex')) ||
+      header.subarray(0, 3).equals(Buffer.from('ffd8ff', 'hex')) ||
+      /^GIF8[79]a/.test(header.toString('ascii')) ||
+      header.subarray(0, 4).toString('ascii') === 'RIFF' && header.subarray(8).toString('ascii') === 'WEBP') {
+      return 'image';
+    }
+  }
   return 'file';
 }
 
@@ -555,7 +565,7 @@ async function extractPdfWithPoppler(file, options) {
 
 function inspectDocument(buffer, options) {
   const opts = options || {};
-  const kind = contentKind(opts.contentType, opts.filename, opts.url);
+  const kind = contentKind(opts.contentType, opts.filename, opts.url, buffer);
   if (kind === 'pdf') {
     throw new Error('PDF inspection requires extractPdfWithPoppler for verified page numbers.');
   }

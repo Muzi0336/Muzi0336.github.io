@@ -719,7 +719,11 @@ async function run() {
   assert.doesNotMatch(contestsSource, /data-notice-history/, '通知档案平铺列表已移除');
   assert.match(contestsSource, /id="notice-archive"[^>]*aria-hidden="true"/, '旧通知档案锚点保持兼容');
   assert.match(contestsSource, /data-contest-directory-tools/, '竞赛志提供目录搜索与状态筛选');
-  assert.match(contestsSource, /data-contest-filter="active"/, '竞赛志提供折叠目录的进行中筛选');
+  assert.match(contestsSource, /data-contest-category="national"/, '竞赛志提供全国榜分类');
+  assert.match(contestsSource, /data-contest-category="observation"/, '竞赛志提供观察目录分类');
+  assert.match(contestsSource, /data-contest-category="provincial"/, '竞赛志提供河北省级分类');
+  assert.match(contestsSource, /data-contest-filter="active"/, '竞赛志提供折叠目录的当前赛事筛选');
+  assert.match(contestsSource, /data-extended-events/, '竞赛志提供 7–30 天右侧滚动卡片');
   assert.match(contestsSource, /data-index-review-count/, '竞赛志显示通知审核状态');
   assert.match(noticesPortalSource, /<details class="contest-entry"/, '赛事目录按赛事折叠');
   assert.match(noticesPortalSource, /contestNoticesMarkup\(notices\)/, '分组详情关联最近公告');

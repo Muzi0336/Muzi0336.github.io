@@ -1,0 +1,73 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.resolve(__dirname, '..');
+const reportApi = require(path.join(root, '.github', 'scripts', 'contest-report.cjs'));
+
+test('unified contest report combines review, catalog, source status and retains 60 days', () => {
+  const cache = fs.mkdtempSync(path.join(root, '.cache', 'contest-report-'));
+  try {
+    fs.writeFileSync(path.join(cache, 'review-report.json'), JSON.stringify({
+      changes: [{
+        id: 'change-1',
+        title: 'Official notice',
+        url: 'https://example.test/notice',
+        fields: [{ field: 'status', from: 'old', to: 'new' }]
+      }],
+      failures: [{ sourceId: 'source-1', scope: 'source', message: 'offline' }]
+    }));
+    fs.writeFileSync(path.join(cache, 'catalog-gaps.json'), JSON.stringify({
+      summary: { enabled: 3, disabled: 1, 'not-configured': 5 },
+      integrity: { schedules: { ranged: 2 } }
+    }));
+    fs.writeFileSync(path.join(cache, 'source-status.json'), JSON.stringify({
+      sources: [{ id: 'source-1', captureStatus: 'error' }]
+    }));
+
+    const report = reportApi.buildReport(cache, new Date('2026-12-03T00:00:00+08:00'));
+    assert.equal(report.retentionDays, 60);
+    assert.equal(report.generatedAt, '2026-12-02T16:00:00.000Z');
+    assert.deepEqual(report.summary, {
+      changes: 1,
+      fieldChanges: 1,
+      failures: 1,
+      configuredSources: 1,
+      enabledContests: 3,
+      disabledContests: 1,
+      unconfiguredContests: 5
+    });
+    assert.equal(report.review.changes[0].id, 'change-1');
+    assert.equal(report.catalog.summary.enabled, 3);
+    assert.equal(report.sourceStatus.sources[0].id, 'source-1');
+    assert.equal(report.review.sources, undefined);
+    assert.equal(report.review.failures, undefined);
+    assert.equal(report.sourceStatus.failures[0].message, 'offline');
+    fs.writeFileSync(path.join(cache, 'contest-report.json'), JSON.stringify(report));
+    const restored = require('../.github/scripts/notice-pr.cjs').reportBundle(path.join(cache, 'contest-report.json'));
+    assert.equal(restored.report.failures[0].message, 'offline');
+  } finally {
+    fs.rmSync(cache, { recursive: true, force: true });
+  }
+});
+
+test('a failed collection still produces a unified report explaining missing inputs', () => {
+  const cache = fs.mkdtempSync(path.join(root, '.cache', 'contest-report-failed-'));
+  try {
+    fs.writeFileSync(path.join(cache, 'review-report.json'), '{broken');
+    const report = reportApi.buildReport(cache);
+    assert.equal(report.inputStatus, 'incomplete');
+    assert.deepEqual(report.inputIssues, [
+      { input: 'review-report.json', reason: 'unreadable' },
+      { input: 'catalog-gaps.json', reason: 'missing' },
+      { input: 'source-status.json', reason: 'missing' }
+    ]);
+    assert.equal(report.retentionDays, 60);
+    assert.deepEqual(report.review.changes, []);
+  } finally {
+    fs.rmSync(cache, { recursive: true, force: true });
+  }
+});

@@ -51,7 +51,7 @@
 ### 西安区域赛（拟定）
 
 - 阶段 ID：`icpc-2026-regionals--competition--xian`
-- 赛事/赛道：`icpc-2026` / `icpc-2026-network`
+- 赛事/赛道：`icpc-2026` / `icpc-2026-regionals`
 - 类型：`competition`
 - 时间：start=2026-10-17T00:00:00+08:00；end=2026-10-18T23:59:59+08:00
 - 状态：`active`；倒计时：`禁止`
@@ -60,7 +60,7 @@
 ### 成都区域赛（拟定）
 
 - 阶段 ID：`icpc-2026-regionals--competition--chengdu`
-- 赛事/赛道：`icpc-2026` / `icpc-2026-network`
+- 赛事/赛道：`icpc-2026` / `icpc-2026-regionals`
 - 类型：`competition`
 - 时间：start=2026-10-24T00:00:00+08:00；end=2026-10-25T23:59:59+08:00
 - 状态：`active`；倒计时：`禁止`
@@ -69,7 +69,7 @@
 ### 武汉区域赛（拟定）
 
 - 阶段 ID：`icpc-2026-regionals--competition--wuhan`
-- 赛事/赛道：`icpc-2026` / `icpc-2026-network`
+- 赛事/赛道：`icpc-2026` / `icpc-2026-regionals`
 - 类型：`competition`
 - 时间：start=2026-10-31T00:00:00+08:00；end=2026-11-01T23:59:59+08:00
 - 状态：`active`；倒计时：`禁止`
@@ -78,7 +78,7 @@
 ### 南京区域赛（拟定）
 
 - 阶段 ID：`icpc-2026-regionals--competition--nanjing`
-- 赛事/赛道：`icpc-2026` / `icpc-2026-network`
+- 赛事/赛道：`icpc-2026` / `icpc-2026-regionals`
 - 类型：`competition`
 - 时间：start=2026-11-07T00:00:00+08:00；end=2026-11-08T23:59:59+08:00
 - 状态：`active`；倒计时：`禁止`
@@ -87,7 +87,7 @@
 ### 沈阳区域赛（拟定）
 
 - 阶段 ID：`icpc-2026-regionals--competition--shenyang`
-- 赛事/赛道：`icpc-2026` / `icpc-2026-network`
+- 赛事/赛道：`icpc-2026` / `icpc-2026-regionals`
 - 类型：`competition`
 - 时间：start=2026-11-14T00:00:00+08:00；end=2026-11-15T23:59:59+08:00
 - 状态：`active`；倒计时：`禁止`
@@ -96,7 +96,7 @@
 ### 上海区域赛（拟定）
 
 - 阶段 ID：`icpc-2026-regionals--competition--shanghai`
-- 赛事/赛道：`icpc-2026` / `icpc-2026-network`
+- 赛事/赛道：`icpc-2026` / `icpc-2026-regionals`
 - 类型：`competition`
 - 时间：start=2026-12-05T00:00:00+08:00；end=2026-12-06T23:59:59+08:00
 - 状态：`active`；倒计时：`禁止`
@@ -105,7 +105,7 @@
 ### 南昌区域赛（拟定）
 
 - 阶段 ID：`icpc-2026-regionals--competition--nanchang`
-- 赛事/赛道：`icpc-2026` / `icpc-2026-network`
+- 赛事/赛道：`icpc-2026` / `icpc-2026-regionals`
 - 类型：`competition`
 - 时间：start=2026-12-19T00:00:00+08:00；end=2026-12-20T23:59:59+08:00
 - 状态：`active`；倒计时：`禁止`
@@ -114,7 +114,7 @@
 ### 香港区域赛（拟定）
 
 - 阶段 ID：`icpc-2026-regionals--competition--hong-kong`
-- 赛事/赛道：`icpc-2026` / `icpc-2026-network`
+- 赛事/赛道：`icpc-2026` / `icpc-2026-regionals`
 - 类型：`competition`
 - 时间：start=2027-01-09T00:00:00+08:00；end=2027-01-10T23:59:59+08:00
 - 状态：`active`；倒计时：`禁止`
@@ -123,7 +123,7 @@
 ### EC Final · 杭州（拟定）
 
 - 阶段 ID：`icpc-2026-ec-final--competition--hangzhou`
-- 赛事/赛道：`icpc-2026` / `icpc-2026-network`
+- 赛事/赛道：`icpc-2026` / `icpc-2026-ec-final`
 - 类型：`national`
 - 时间：start=2027-01-26T00:00:00+08:00；end=2027-01-28T23:59:59+08:00
 - 状态：`active`；倒计时：`禁止`
@@ -132,7 +132,7 @@
 ### 2026 ICPC World Finals Dubai
 
 - 阶段 ID：`icpc-2026-world-finals--competition--dubai`
-- 赛事/赛道：`icpc-2026` / `icpc-2026-network`
+- 赛事/赛道：`icpc-2026` / `icpc-2026-world-finals`
 - 类型：`national`
 - 时间：start=2027-04-04T00:00:00+08:00；end=2027-04-09T23:59:59+08:00
 - 状态：`active`；倒计时：`禁止`
@@ -149,7 +149,7 @@
 
 ## 依据与修订
 
-- 修订 `1`：状态 `active`，记录时间 未提供，内容摘要 `d6961cab65eb`
+- 修订 `1`：状态 `active`，记录时间 未提供，内容摘要 `0f89eef09600`
 
 ## 结构化元数据
 
@@ -255,7 +255,7 @@
         {
           "id": "icpc-2026-regionals--competition--xian",
           "contestId": "icpc-2026",
-          "trackId": "icpc-2026-network",
+          "trackId": "icpc-2026-regionals",
           "phase": "competition",
           "label": "西安区域赛（拟定）",
           "status": "active",
@@ -272,7 +272,7 @@
         {
           "id": "icpc-2026-regionals--competition--chengdu",
           "contestId": "icpc-2026",
-          "trackId": "icpc-2026-network",
+          "trackId": "icpc-2026-regionals",
           "phase": "competition",
           "label": "成都区域赛（拟定）",
           "status": "active",
@@ -289,7 +289,7 @@
         {
           "id": "icpc-2026-regionals--competition--wuhan",
           "contestId": "icpc-2026",
-          "trackId": "icpc-2026-network",
+          "trackId": "icpc-2026-regionals",
           "phase": "competition",
           "label": "武汉区域赛（拟定）",
           "status": "active",
@@ -306,7 +306,7 @@
         {
           "id": "icpc-2026-regionals--competition--nanjing",
           "contestId": "icpc-2026",
-          "trackId": "icpc-2026-network",
+          "trackId": "icpc-2026-regionals",
           "phase": "competition",
           "label": "南京区域赛（拟定）",
           "status": "active",
@@ -323,7 +323,7 @@
         {
           "id": "icpc-2026-regionals--competition--shenyang",
           "contestId": "icpc-2026",
-          "trackId": "icpc-2026-network",
+          "trackId": "icpc-2026-regionals",
           "phase": "competition",
           "label": "沈阳区域赛（拟定）",
           "status": "active",
@@ -340,7 +340,7 @@
         {
           "id": "icpc-2026-regionals--competition--shanghai",
           "contestId": "icpc-2026",
-          "trackId": "icpc-2026-network",
+          "trackId": "icpc-2026-regionals",
           "phase": "competition",
           "label": "上海区域赛（拟定）",
           "status": "active",
@@ -357,7 +357,7 @@
         {
           "id": "icpc-2026-regionals--competition--nanchang",
           "contestId": "icpc-2026",
-          "trackId": "icpc-2026-network",
+          "trackId": "icpc-2026-regionals",
           "phase": "competition",
           "label": "南昌区域赛（拟定）",
           "status": "active",
@@ -374,7 +374,7 @@
         {
           "id": "icpc-2026-regionals--competition--hong-kong",
           "contestId": "icpc-2026",
-          "trackId": "icpc-2026-network",
+          "trackId": "icpc-2026-regionals",
           "phase": "competition",
           "label": "香港区域赛（拟定）",
           "status": "active",
@@ -391,7 +391,7 @@
         {
           "id": "icpc-2026-ec-final--competition--hangzhou",
           "contestId": "icpc-2026",
-          "trackId": "icpc-2026-network",
+          "trackId": "icpc-2026-ec-final",
           "phase": "national",
           "label": "EC Final · 杭州（拟定）",
           "status": "active",
@@ -408,7 +408,7 @@
         {
           "id": "icpc-2026-world-finals--competition--dubai",
           "contestId": "icpc-2026",
-          "trackId": "icpc-2026-network",
+          "trackId": "icpc-2026-world-finals",
           "phase": "national",
           "label": "2026 ICPC World Finals Dubai",
           "status": "active",
@@ -439,7 +439,7 @@
           "text": "三人一队、共用一台计算机，比赛 5 小时，官方西安赛站规则写 10—13 题；队员须为正式注册学生，教练须为在职教师"
         }
       ],
-      "contentHash": "d6961cab65ebd888ec5d12b06a2d2dbb2b71f8a4d3c6fd8d2cdadca3df828229"
+      "contentHash": "0f89eef09600989581cc9f7492ca6d37988760df38797219a5a2e9d4f153ead4"
     }
   ]
 }

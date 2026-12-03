@@ -1,0 +1,300 @@
+{
+  "revision": 5,
+  "recordedAt": "2026-12-02T18:00:55.076Z",
+  "archivedAt": "2026-12-02",
+  "status": "needs-review",
+  "kind": "official",
+  "title": "【国赛（决赛）通知】数字媒体创新设计赛",
+  "url": "https://www.ncccu.org.cn/index/Cms/content.html?id=439",
+  "publishedAt": "2026-11-29",
+  "summary": "【国赛（决赛）通知】数字媒体创新设计赛.pdf",
+  "reviewReason": "document-date-invalid-context, document-parse-failed, official-attachment, schedule-date-unknown",
+  "contestId": "computer-challenge",
+  "trackId": "computer-challenge-digital-media",
+  "contestName": "",
+  "trackName": "",
+  "attachments": [
+    {
+      "label": "【国赛（决赛）通知】数字媒体创新设计赛.pdf",
+      "href": "https://ncccu2026.oss-cn-zhangjiakou.aliyuncs.com/ueditor/20261130/ab3af1b4bb623132d47ce60ec318bbc0.pdf",
+      "kind": "pdf",
+      "contentType": "application/pdf",
+      "digest": "c76e120be3cc38dc9c55f9ea514009971aee5211dfbcced3138292228defdff5",
+      "size": 321727,
+      "extraction": "poppler"
+    },
+    {
+      "label": "bdf9b2eb8989f12d03f5f63d0b112ead.png",
+      "href": "https://ncccu2026.oss-cn-zhangjiakou.aliyuncs.com/ueditor/20261130/bdf9b2eb8989f12d03f5f63d0b112ead.png",
+      "kind": "image",
+      "contentType": "image/png",
+      "digest": "7fac47dc059554580a6f3cb629747b46e70d0fe16428de7a32acfc35685b429e",
+      "size": 3671597,
+      "extraction": "failed"
+    }
+  ],
+  "materials": [
+    {
+      "label": "公告正文",
+      "locator": "https://www.ncccu.org.cn/index/Cms/content.html?id=439",
+      "path": "materials/ad9b26da1d4777a635746cec2270dc5db90fa4d67e82c252d0f48ff861cf5e7f.json",
+      "sha256": "ad9b26da1d4777a635746cec2270dc5db90fa4d67e82c252d0f48ff861cf5e7f"
+    },
+    {
+      "label": "pdf",
+      "locator": "https://ncccu2026.oss-cn-zhangjiakou.aliyuncs.com/ueditor/20261130/ab3af1b4bb623132d47ce60ec318bbc0.pdf",
+      "documentDigest": "c76e120be3cc38dc9c55f9ea514009971aee5211dfbcced3138292228defdff5",
+      "extraction": "poppler",
+      "path": "materials/20cf74e7303a70fd5cee002c296d1b596c4e7040ca0f6d5140d37970b0011b48.json",
+      "sha256": "20cf74e7303a70fd5cee002c296d1b596c4e7040ca0f6d5140d37970b0011b48"
+    }
+  ],
+  "scope": {
+    "season": "",
+    "region": "",
+    "group": "",
+    "stage": "国赛"
+  },
+  "relations": [],
+  "phases": [
+    {
+      "id": "ncccu-2026-439--computer-challenge-digital-media--national",
+      "contestId": "computer-challenge",
+      "trackId": "computer-challenge-digital-media",
+      "phase": "national",
+      "label": "【国赛（决赛）通知】数字媒体创新设计赛",
+      "status": "needs-review",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "notice:439#body",
+        "label": "官方公告原文",
+        "excerpt": "【国赛（决赛）通知】数字媒体创新设计赛.pdf"
+      },
+      "text": "【国赛（决赛）通知】数字媒体创新设计赛.pdf",
+      "noticeHref": "assets/notices/detail.html?id=ncccu-2026-439#ncccu-2026-439--computer-challenge-digital-media--national",
+      "countdownEligible": false,
+      "scope": {
+        "season": "",
+        "region": "",
+        "group": "",
+        "stage": "国赛"
+      }
+    }
+  ],
+  "contentHash": "86c7bb1c5efcb31296d8f265a033c304922f35d7fd4d733f43ba42dce77af2ba",
+  "id": "ncccu-2026-439",
+  "sourceId": "ncccu-2026",
+  "source": {
+    "id": "ncccu-2026",
+    "title": "全国高校计算机能力挑战赛官网",
+    "label": "全国高校计算机能力挑战赛官网",
+    "url": "https://www.ncccu.org.cn/",
+    "href": "https://www.ncccu.org.cn/",
+    "season": "",
+    "family": "ncccu",
+    "tier": "primary"
+  },
+  "revisions": [
+    {
+      "revision": 1,
+      "recordedAt": "2026-12-02T15:36:13.924Z",
+      "archivedAt": "2026-12-02",
+      "status": "needs-review",
+      "contentHash": "b8b19f069cdc29c41f670f621d0dee37109387ebe451883be629ba7769b388af",
+      "summary": "【国赛（决赛）通知】数字媒体创新设计赛.pdf"
+    },
+    {
+      "revision": 2,
+      "recordedAt": "2026-12-02T16:43:39.116Z",
+      "archivedAt": "2026-12-02",
+      "status": "needs-review",
+      "contentHash": "f37f595369c5f2aface7972bdb32cca38739b97f1e99a68d89e704c70606088d",
+      "summary": "【国赛（决赛）通知】数字媒体创新设计赛.pdf"
+    },
+    {
+      "revision": 3,
+      "recordedAt": "2026-12-02T17:11:47.265Z",
+      "archivedAt": "2026-12-02",
+      "status": "needs-review",
+      "contentHash": "5660f835f417b500a696c6ae326ec82a14b433113de0d47014e2f4910e16f442",
+      "summary": "【国赛（决赛）通知】数字媒体创新设计赛.pdf"
+    },
+    {
+      "revision": 4,
+      "recordedAt": "2026-12-02T17:40:40.451Z",
+      "archivedAt": "2026-12-02",
+      "status": "needs-review",
+      "contentHash": "42bd99f89f69b7f88d8904ca698135318fa2cf0b9a5753304dfde58f66c7fbe5",
+      "summary": "【国赛（决赛）通知】数字媒体创新设计赛.pdf"
+    },
+    {
+      "revision": 5,
+      "recordedAt": "2026-12-02T18:00:55.076Z",
+      "archivedAt": "2026-12-02",
+      "status": "needs-review",
+      "contentHash": "86c7bb1c5efcb31296d8f265a033c304922f35d7fd4d733f43ba42dce77af2ba",
+      "summary": "【国赛（决赛）通知】数字媒体创新设计赛.pdf"
+    }
+  ],
+  "stages": [
+    {
+      "id": "ncccu-2026-439--computer-challenge-digital-media--national",
+      "contestId": "computer-challenge",
+      "trackId": "computer-challenge-digital-media",
+      "phase": "national",
+      "label": "【国赛（决赛）通知】数字媒体创新设计赛",
+      "status": "needs-review",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "notice:439#body",
+        "label": "官方公告原文",
+        "excerpt": "【国赛（决赛）通知】数字媒体创新设计赛.pdf"
+      },
+      "text": "【国赛（决赛）通知】数字媒体创新设计赛.pdf",
+      "noticeHref": "assets/notices/detail.html?id=ncccu-2026-439#ncccu-2026-439--computer-challenge-digital-media--national",
+      "countdownEligible": false,
+      "scope": {
+        "season": "",
+        "region": "",
+        "group": "",
+        "stage": "国赛"
+      }
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "recordedAt": "2026-12-02T15:36:13.924Z",
+      "archivedAt": "2026-12-02",
+      "status": "needs-review",
+      "changes": [
+        {
+          "field": "attachments",
+          "from": null,
+          "to": "[{\"label\":\"【国赛（决赛）通知】数字媒体创新设计赛.pdf\",\"href\":\"https://ncccu2026.oss-cn-zhangjiakou.aliyuncs.com/ueditor/20261130/ab3af1b4bb623132d47ce60ec318bbc0.pdf\",\"kind\":\"pdf\",\"contentType\":\"application/pdf\",\"digest\":\"c76e120be3cc38dc9c55f9ea514009971aee5211dfbcced3138292228defdff5\",\"size\":321727,\"extraction\":\"pdf\"},{\"label\":\"bdf9b2eb8989f12d03f5f63d0b112ead.png\",\"href\":\"https://ncccu2026.oss-cn-zhangjiakou.aliyuncs.com/ueditor/20261130/bdf9b2eb8989f12d03f5f63d0b112ead.png\",\"kind\":\"image\",\"contentType\":\"image/png\",\"digest\":\"7fac47dc059554580a6f3cb629747b46e70d0fe16428de7a32acfc35685b429e\",\"size\":3671597,\"extraction\":\"image\"}]"
+        },
+        {
+          "field": "phase:ncccu-2026-439--computer-challenge-digital-media--national.countdownEligible",
+          "from": null,
+          "to": false
+        },
+        {
+          "field": "phase:ncccu-2026-439--computer-challenge-digital-media--national.evidence",
+          "from": null,
+          "to": "{\"kind\":\"official-notice\",\"locator\":\"notice:439#body\",\"label\":\"官方公告原文\",\"excerpt\":\"【国赛（决赛）通知】数字媒体创新设计赛.pdf\"}"
+        },
+        {
+          "field": "phase:ncccu-2026-439--computer-challenge-digital-media--national.label",
+          "from": null,
+          "to": "【国赛（决赛）通知】数字媒体创新设计赛"
+        },
+        {
+          "field": "phase:ncccu-2026-439--computer-challenge-digital-media--national.phase",
+          "from": null,
+          "to": "national"
+        },
+        {
+          "field": "phase:ncccu-2026-439--computer-challenge-digital-media--national.status",
+          "from": null,
+          "to": "needs-review"
+        },
+        {
+          "field": "phase:ncccu-2026-439--computer-challenge-digital-media--national.text",
+          "from": null,
+          "to": "【国赛（决赛）通知】数字媒体创新设计赛.pdf"
+        },
+        {
+          "field": "publishedAt",
+          "from": null,
+          "to": "2026-11-29"
+        },
+        {
+          "field": "relations",
+          "from": null,
+          "to": "[]"
+        },
+        {
+          "field": "reviewReason",
+          "from": null,
+          "to": "document-parse-failed, official-attachment, schedule-date-unknown"
+        },
+        {
+          "field": "scope",
+          "from": null,
+          "to": "{\"season\":\"\",\"region\":\"\",\"group\":\"\",\"stage\":\"国赛\"}"
+        },
+        {
+          "field": "status",
+          "from": null,
+          "to": "needs-review"
+        },
+        {
+          "field": "summary",
+          "from": null,
+          "to": "【国赛（决赛）通知】数字媒体创新设计赛.pdf"
+        },
+        {
+          "field": "title",
+          "from": null,
+          "to": "【国赛（决赛）通知】数字媒体创新设计赛"
+        },
+        {
+          "field": "url",
+          "from": null,
+          "to": "https://www.ncccu.org.cn/index/Cms/content.html?id=439"
+        }
+      ]
+    },
+    {
+      "revision": 2,
+      "recordedAt": "2026-12-02T16:43:39.116Z",
+      "archivedAt": "2026-12-02",
+      "status": "needs-review",
+      "changes": [
+        {
+          "field": "attachments",
+          "from": "[{\"label\":\"【国赛（决赛）通知】数字媒体创新设计赛.pdf\",\"href\":\"https://ncccu2026.oss-cn-zhangjiakou.aliyuncs.com/ueditor/20261130/ab3af1b4bb623132d47ce60ec318bbc0.pdf\",\"kind\":\"pdf\",\"contentType\":\"application/pdf\",\"digest\":\"c76e120be3cc38dc9c55f9ea514009971aee5211dfbcced3138292228defdff5\",\"size\":321727,\"extraction\":\"pdf\"},{\"label\":\"bdf9b2eb8989f12d03f5f63d0b112ead.png\",\"href\":\"https://ncccu2026.oss-cn-zhangjiakou.aliyuncs.com/ueditor/20261130/bdf9b2eb8989f12d03f5f63d0b112ead.png\",\"kind\":\"image\",\"contentType\":\"image/png\",\"digest\":\"7fac47dc059554580a6f3cb629747b46e70d0fe16428de7a32acfc35685b429e\",\"size\":3671597,\"extraction\":\"image\"}]",
+          "to": "[{\"label\":\"【国赛（决赛）通知】数字媒体创新设计赛.pdf\",\"href\":\"https://ncccu2026.oss-cn-zhangjiakou.aliyuncs.com/ueditor/20261130/ab3af1b4bb623132d47ce60ec318bbc0.pdf\",\"kind\":\"pdf\",\"contentType\":\"application/pdf\",\"digest\":\"c76e120be3cc38dc9c55f9ea514009971aee5211dfbcced3138292228defdff5\",\"size\":321727,\"extraction\":\"unchanged\"},{\"label\":\"bdf9b2eb8989f12d03f5f63d0b112ead.png\",\"href\":\"https://ncccu2026.oss-cn-zhangjiakou.aliyuncs.com/ueditor/20261130/bdf9b2eb8989f12d03f5f63d0b112ead.png\",\"kind\":\"image\",\"contentType\":\"image/png\",\"digest\":\"7fac47dc059554580a6f3cb629747b46e70d0fe16428de7a32acfc35685b429e\",\"size\":3671597,\"extraction\":\"image\"}]"
+        }
+      ]
+    },
+    {
+      "revision": 3,
+      "recordedAt": "2026-12-02T17:11:47.265Z",
+      "archivedAt": "2026-12-02",
+      "status": "needs-review",
+      "changes": [
+        {
+          "field": "attachments",
+          "from": "[{\"label\":\"【国赛（决赛）通知】数字媒体创新设计赛.pdf\",\"href\":\"https://ncccu2026.oss-cn-zhangjiakou.aliyuncs.com/ueditor/20261130/ab3af1b4bb623132d47ce60ec318bbc0.pdf\",\"kind\":\"pdf\",\"contentType\":\"application/pdf\",\"digest\":\"c76e120be3cc38dc9c55f9ea514009971aee5211dfbcced3138292228defdff5\",\"size\":321727,\"extraction\":\"unchanged\"},{\"label\":\"bdf9b2eb8989f12d03f5f63d0b112ead.png\",\"href\":\"https://ncccu2026.oss-cn-zhangjiakou.aliyuncs.com/ueditor/20261130/bdf9b2eb8989f12d03f5f63d0b112ead.png\",\"kind\":\"image\",\"contentType\":\"image/png\",\"digest\":\"7fac47dc059554580a6f3cb629747b46e70d0fe16428de7a32acfc35685b429e\",\"size\":3671597,\"extraction\":\"image\"}]",
+          "to": "[{\"label\":\"【国赛（决赛）通知】数字媒体创新设计赛.pdf\",\"href\":\"https://ncccu2026.oss-cn-zhangjiakou.aliyuncs.com/ueditor/20261130/ab3af1b4bb623132d47ce60ec318bbc0.pdf\",\"kind\":\"pdf\",\"contentType\":\"application/pdf\",\"digest\":\"c76e120be3cc38dc9c55f9ea514009971aee5211dfbcced3138292228defdff5\",\"size\":321727,\"extraction\":\"failed\"},{\"label\":\"bdf9b2eb8989f12d03f5f63d0b112ead.png\",\"href\":\"https://ncccu2026.oss-cn-zhangjiakou.aliyuncs.com/ueditor/20261130/bdf9b2eb8989f12d03f5f63d0b112ead.png\",\"kind\":\"image\",\"contentType\":\"image/png\",\"digest\":\"7fac47dc059554580a6f3cb629747b46e70d0fe16428de7a32acfc35685b429e\",\"size\":3671597,\"extraction\":\"failed\"}]"
+        }
+      ]
+    },
+    {
+      "revision": 4,
+      "recordedAt": "2026-12-02T17:40:40.451Z",
+      "archivedAt": "2026-12-02",
+      "status": "needs-review",
+      "changes": [
+        {
+          "field": "attachments",
+          "from": "[{\"label\":\"【国赛（决赛）通知】数字媒体创新设计赛.pdf\",\"href\":\"https://ncccu2026.oss-cn-zhangjiakou.aliyuncs.com/ueditor/20261130/ab3af1b4bb623132d47ce60ec318bbc0.pdf\",\"kind\":\"pdf\",\"contentType\":\"application/pdf\",\"digest\":\"c76e120be3cc38dc9c55f9ea514009971aee5211dfbcced3138292228defdff5\",\"size\":321727,\"extraction\":\"failed\"},{\"label\":\"bdf9b2eb8989f12d03f5f63d0b112ead.png\",\"href\":\"https://ncccu2026.oss-cn-zhangjiakou.aliyuncs.com/ueditor/20261130/bdf9b2eb8989f12d03f5f63d0b112ead.png\",\"kind\":\"image\",\"contentType\":\"image/png\",\"digest\":\"7fac47dc059554580a6f3cb629747b46e70d0fe16428de7a32acfc35685b429e\",\"size\":3671597,\"extraction\":\"failed\"}]",
+          "to": "[{\"label\":\"【国赛（决赛）通知】数字媒体创新设计赛.pdf\",\"href\":\"https://ncccu2026.oss-cn-zhangjiakou.aliyuncs.com/ueditor/20261130/ab3af1b4bb623132d47ce60ec318bbc0.pdf\",\"kind\":\"pdf\",\"contentType\":\"application/pdf\",\"digest\":\"c76e120be3cc38dc9c55f9ea514009971aee5211dfbcced3138292228defdff5\",\"size\":321727,\"extraction\":\"poppler\"},{\"label\":\"bdf9b2eb8989f12d03f5f63d0b112ead.png\",\"href\":\"https://ncccu2026.oss-cn-zhangjiakou.aliyuncs.com/ueditor/20261130/bdf9b2eb8989f12d03f5f63d0b112ead.png\",\"kind\":\"image\",\"contentType\":\"image/png\",\"digest\":\"7fac47dc059554580a6f3cb629747b46e70d0fe16428de7a32acfc35685b429e\",\"size\":3671597,\"extraction\":\"failed\"}]"
+        },
+        {
+          "field": "reviewReason",
+          "from": "document-parse-failed, official-attachment, schedule-date-unknown",
+          "to": "document-date-invalid-context, document-parse-failed, official-attachment, schedule-date-unknown"
+        }
+      ]
+    },
+    {
+      "revision": 5,
+      "recordedAt": "2026-12-02T18:00:55.076Z",
+      "archivedAt": "2026-12-02",
+      "status": "needs-review",
+      "changes": []
+    }
+  ]
+}

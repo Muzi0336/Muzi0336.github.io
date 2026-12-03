@@ -21,7 +21,7 @@ const indexPath = path.resolve(
 );
 
 function loadCatalog() {
-  return JSON.parse(fs.readFileSync(indexPath, 'utf8')).contests;
+  return require('../assets/notices/_build/index-files.cjs').readIndex(indexPath).contests;
 }
 
 function track(id, phase, date, extra) {
@@ -816,6 +816,70 @@ test('reminder feed keeps registration opening and deadline warnings short-lived
   );
 });
 
+test('reminder feed includes ongoing competitions and schedule nodes within 30 days in date order', () => {
+  const contest = parent('schedule-feed', [{
+    id: 'active-competition',
+    name: '比赛赛道',
+    schedule: {
+      events: [{
+        type: 'exam',
+        phase: 'national',
+        label: '全国总决赛',
+        start: '2026-12-01T09:00:00+08:00',
+        end: '2026-12-07T18:00:00+08:00',
+        status: 'active',
+        countdownEligible: true
+      }]
+    }
+  }, {
+    id: 'registration-window',
+    name: '报名赛道',
+    schedule: {
+      events: [{
+        type: 'registration',
+        phase: 'registration',
+        label: '报名',
+        start: '2026-11-01T09:00:00+08:00',
+        end: '2026-12-18T14:00:00+08:00',
+        status: 'active',
+        countdownEligible: true
+      }]
+    }
+  }, {
+    id: 'upcoming-competition',
+    name: '备赛赛道',
+    schedule: {
+      events: [{
+        type: 'exam',
+        phase: 'national',
+        label: '全国总决赛',
+        start: '2026-12-19T08:30:00+08:00',
+        end: '2026-12-20T18:00:00+08:00',
+        status: 'active',
+        countdownEligible: true
+      }]
+    }
+  }]);
+  const feed = schedule.noticeReminderFeed(
+    [contest],
+    new Date('2026-12-02T12:00:00+08:00'),
+    10
+  );
+  assert.deepEqual(feed.all.map((item) => item.trackName), [
+    '比赛赛道',
+    '报名赛道',
+    '备赛赛道'
+  ]);
+  assert.deepEqual(feed.visible.map((item) => item.trackName), [
+    '比赛赛道',
+    '报名赛道'
+  ]);
+  assert.deepEqual(feed.extended.map((item) => item.trackName), ['备赛赛道']);
+  assert.match(feed.visible[0].title, /比赛中/);
+  assert.equal(feed.visible[1].kind, 'ongoing');
+  assert.equal(feed.extended[0].kind, 'scheduled');
+});
+
 test('reminder feed prefers the precise same-day event and ignores far-future text', () => {
   const contest = parent('precise-reminder', [{
     id: 'precise-track',
@@ -859,8 +923,16 @@ test('reminder feed prefers the precise same-day event and ignores far-future te
       [contest],
       new Date('2026-12-19T09:00:00+08:00')
     ).visible.length,
+    1,
+    '只有开始时刻的节点在比赛日当天继续显示'
+  );
+  assert.equal(
+    schedule.noticeReminderFeed(
+      [contest],
+      new Date('2026-12-20T00:00:00+08:00')
+    ).visible.length,
     0,
-    '节点开始后不再提示已经结束的比赛'
+    '比赛日结束后不再提示'
   );
   assert.equal(
     schedule.noticeReminderFeed(

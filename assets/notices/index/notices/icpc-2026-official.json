@@ -1,0 +1,1097 @@
+{
+  "revision": 1,
+  "recordedAt": null,
+  "archivedAt": "2026-11-29",
+  "status": "active",
+  "kind": "official",
+  "title": "2026–2027 ICPC 亚洲赛季与全球总决赛",
+  "url": "https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm",
+  "publishedAt": null,
+  "summary": "2026 亚洲网络预选赛于 9 月 6 日、12 日举行；区域赛与 EC Final 按官方拟定日程分站进行，2026 ICPC World Finals Dubai 于 2027 年 4 月 4—9 日举行。",
+  "reviewReason": "",
+  "contestId": "icpc-2026",
+  "trackId": "icpc-2026-network",
+  "contestName": "国际大学生程序设计竞赛（ICPC）",
+  "trackName": "亚洲网络预选赛",
+  "attachments": [],
+  "relations": [],
+  "phases": [
+    {
+      "id": "icpc-2026-network--registration--first",
+      "contestId": "icpc-2026",
+      "trackId": "icpc-2026-network",
+      "phase": "registration",
+      "label": "第一场网络预选报名与缴费截止",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://icpc.pku.edu.cn/tzgg/12450f30353743ccaa302be16a7a1d85.htm",
+        "label": "ICPC 网络预选赛报名通知"
+      },
+      "noticeHref": "assets/notices/detail.html?id=icpc-2026-official#icpc-2026-network--registration--first",
+      "countdownEligible": false,
+      "at": "2026-08-26T23:59:59+08:00"
+    },
+    {
+      "id": "icpc-2026-network--competition--first",
+      "contestId": "icpc-2026",
+      "trackId": "icpc-2026-network",
+      "phase": "competition",
+      "label": "第一场网络预选赛",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://icpc.pku.edu.cn/tzgg/12450f30353743ccaa302be16a7a1d85.htm",
+        "label": "ICPC 网络预选赛报名通知"
+      },
+      "noticeHref": "assets/notices/detail.html?id=icpc-2026-official#icpc-2026-network--competition--first",
+      "countdownEligible": false,
+      "start": "2026-09-06T13:00:00+08:00",
+      "end": "2026-09-06T18:00:00+08:00"
+    },
+    {
+      "id": "icpc-2026-network--registration--second",
+      "contestId": "icpc-2026",
+      "trackId": "icpc-2026-network",
+      "phase": "registration",
+      "label": "第二场网络预选报名与缴费截止",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://icpc.pku.edu.cn/tzgg/12450f30353743ccaa302be16a7a1d85.htm",
+        "label": "ICPC 网络预选赛报名通知"
+      },
+      "noticeHref": "assets/notices/detail.html?id=icpc-2026-official#icpc-2026-network--registration--second",
+      "countdownEligible": false,
+      "at": "2026-09-01T23:59:59+08:00"
+    },
+    {
+      "id": "icpc-2026-network--competition--second",
+      "contestId": "icpc-2026",
+      "trackId": "icpc-2026-network",
+      "phase": "competition",
+      "label": "第二场网络预选赛",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://icpc.pku.edu.cn/tzgg/12450f30353743ccaa302be16a7a1d85.htm",
+        "label": "ICPC 网络预选赛报名通知"
+      },
+      "noticeHref": "assets/notices/detail.html?id=icpc-2026-official#icpc-2026-network--competition--second",
+      "countdownEligible": false,
+      "start": "2026-09-12T13:00:00+08:00",
+      "end": "2026-09-12T18:00:00+08:00"
+    },
+    {
+      "id": "icpc-2026-regionals--competition--xian",
+      "contestId": "icpc-2026",
+      "trackId": "icpc-2026-regionals",
+      "phase": "competition",
+      "label": "西安区域赛（拟定）",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm",
+        "label": "ICPC 亚洲区域赛汇总"
+      },
+      "noticeHref": "assets/notices/detail.html?id=icpc-2026-official#icpc-2026-regionals--competition--xian",
+      "countdownEligible": false,
+      "start": "2026-10-17T00:00:00+08:00",
+      "end": "2026-10-18T23:59:59+08:00"
+    },
+    {
+      "id": "icpc-2026-regionals--competition--chengdu",
+      "contestId": "icpc-2026",
+      "trackId": "icpc-2026-regionals",
+      "phase": "competition",
+      "label": "成都区域赛（拟定）",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm",
+        "label": "ICPC 亚洲区域赛汇总"
+      },
+      "noticeHref": "assets/notices/detail.html?id=icpc-2026-official#icpc-2026-regionals--competition--chengdu",
+      "countdownEligible": false,
+      "start": "2026-10-24T00:00:00+08:00",
+      "end": "2026-10-25T23:59:59+08:00"
+    },
+    {
+      "id": "icpc-2026-regionals--competition--wuhan",
+      "contestId": "icpc-2026",
+      "trackId": "icpc-2026-regionals",
+      "phase": "competition",
+      "label": "武汉区域赛（拟定）",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm",
+        "label": "ICPC 亚洲区域赛汇总"
+      },
+      "noticeHref": "assets/notices/detail.html?id=icpc-2026-official#icpc-2026-regionals--competition--wuhan",
+      "countdownEligible": false,
+      "start": "2026-10-31T00:00:00+08:00",
+      "end": "2026-11-01T23:59:59+08:00"
+    },
+    {
+      "id": "icpc-2026-regionals--competition--nanjing",
+      "contestId": "icpc-2026",
+      "trackId": "icpc-2026-regionals",
+      "phase": "competition",
+      "label": "南京区域赛（拟定）",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm",
+        "label": "ICPC 亚洲区域赛汇总"
+      },
+      "noticeHref": "assets/notices/detail.html?id=icpc-2026-official#icpc-2026-regionals--competition--nanjing",
+      "countdownEligible": false,
+      "start": "2026-11-07T00:00:00+08:00",
+      "end": "2026-11-08T23:59:59+08:00"
+    },
+    {
+      "id": "icpc-2026-regionals--competition--shenyang",
+      "contestId": "icpc-2026",
+      "trackId": "icpc-2026-regionals",
+      "phase": "competition",
+      "label": "沈阳区域赛（拟定）",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm",
+        "label": "ICPC 亚洲区域赛汇总"
+      },
+      "noticeHref": "assets/notices/detail.html?id=icpc-2026-official#icpc-2026-regionals--competition--shenyang",
+      "countdownEligible": false,
+      "start": "2026-11-14T00:00:00+08:00",
+      "end": "2026-11-15T23:59:59+08:00"
+    },
+    {
+      "id": "icpc-2026-regionals--competition--shanghai",
+      "contestId": "icpc-2026",
+      "trackId": "icpc-2026-regionals",
+      "phase": "competition",
+      "label": "上海区域赛（拟定）",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm",
+        "label": "ICPC 亚洲区域赛汇总"
+      },
+      "noticeHref": "assets/notices/detail.html?id=icpc-2026-official#icpc-2026-regionals--competition--shanghai",
+      "countdownEligible": false,
+      "start": "2026-12-05T00:00:00+08:00",
+      "end": "2026-12-06T23:59:59+08:00"
+    },
+    {
+      "id": "icpc-2026-regionals--competition--nanchang",
+      "contestId": "icpc-2026",
+      "trackId": "icpc-2026-regionals",
+      "phase": "competition",
+      "label": "南昌区域赛（拟定）",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm",
+        "label": "ICPC 亚洲区域赛汇总"
+      },
+      "noticeHref": "assets/notices/detail.html?id=icpc-2026-official#icpc-2026-regionals--competition--nanchang",
+      "countdownEligible": false,
+      "start": "2026-12-19T00:00:00+08:00",
+      "end": "2026-12-20T23:59:59+08:00"
+    },
+    {
+      "id": "icpc-2026-regionals--competition--hong-kong",
+      "contestId": "icpc-2026",
+      "trackId": "icpc-2026-regionals",
+      "phase": "competition",
+      "label": "香港区域赛（拟定）",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm",
+        "label": "ICPC 亚洲区域赛汇总"
+      },
+      "noticeHref": "assets/notices/detail.html?id=icpc-2026-official#icpc-2026-regionals--competition--hong-kong",
+      "countdownEligible": false,
+      "start": "2027-01-09T00:00:00+08:00",
+      "end": "2027-01-10T23:59:59+08:00"
+    },
+    {
+      "id": "icpc-2026-ec-final--competition--hangzhou",
+      "contestId": "icpc-2026",
+      "trackId": "icpc-2026-ec-final",
+      "phase": "national",
+      "label": "EC Final · 杭州（拟定）",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm",
+        "label": "ICPC 亚洲区域赛汇总"
+      },
+      "noticeHref": "assets/notices/detail.html?id=icpc-2026-official#icpc-2026-ec-final--competition--hangzhou",
+      "countdownEligible": false,
+      "start": "2027-01-26T00:00:00+08:00",
+      "end": "2027-01-28T23:59:59+08:00"
+    },
+    {
+      "id": "icpc-2026-world-finals--competition--dubai",
+      "contestId": "icpc-2026",
+      "trackId": "icpc-2026-world-finals",
+      "phase": "national",
+      "label": "2026 ICPC World Finals Dubai",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://worldfinals.icpc.global/2026/",
+        "label": "ICPC World Finals 官方页面"
+      },
+      "noticeHref": "assets/notices/detail.html?id=icpc-2026-official#icpc-2026-world-finals--competition--dubai",
+      "countdownEligible": false,
+      "start": "2027-04-04T00:00:00+08:00",
+      "end": "2027-04-09T23:59:59+08:00"
+    },
+    {
+      "id": "icpc-2026--announcement--format",
+      "contestId": "icpc-2026",
+      "trackId": "icpc-2026-network",
+      "phase": "announcement",
+      "label": "赛制与资格",
+      "status": "needs-review",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://icpc.pku.edu.cn/tzgg/f5516ebbc85f414a89224a1adf91a380.htm",
+        "label": "ICPC 西安站参赛指南"
+      },
+      "noticeHref": "assets/notices/detail.html?id=icpc-2026-official#icpc-2026--announcement--format",
+      "countdownEligible": false,
+      "text": "三人一队、共用一台计算机，比赛 5 小时，官方西安赛站规则写 10—13 题；队员须为正式注册学生，教练须为在职教师"
+    }
+  ],
+  "contentHash": "0f89eef09600989581cc9f7492ca6d37988760df38797219a5a2e9d4f153ead4",
+  "id": "icpc-2026-official",
+  "sourceId": "icpc-official",
+  "source": {
+    "id": "icpc-official",
+    "title": "ICPC 北京总部与全球官网",
+    "label": "ICPC 北京总部",
+    "url": "https://icpc.pku.edu.cn/",
+    "href": "https://icpc.pku.edu.cn/",
+    "season": "2026–2027"
+  },
+  "revisions": [
+    {
+      "revision": 1,
+      "recordedAt": null,
+      "archivedAt": "2026-11-29",
+      "status": "active",
+      "contentHash": "0f89eef09600989581cc9f7492ca6d37988760df38797219a5a2e9d4f153ead4",
+      "summary": "2026 亚洲网络预选赛于 9 月 6 日、12 日举行；区域赛与 EC Final 按官方拟定日程分站进行，2026 ICPC World Finals Dubai 于 2027 年 4 月 4—9 日举行。"
+    }
+  ],
+  "stages": [
+    {
+      "id": "icpc-2026-network--registration--first",
+      "contestId": "icpc-2026",
+      "trackId": "icpc-2026-network",
+      "phase": "registration",
+      "label": "第一场网络预选报名与缴费截止",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://icpc.pku.edu.cn/tzgg/12450f30353743ccaa302be16a7a1d85.htm",
+        "label": "ICPC 网络预选赛报名通知"
+      },
+      "noticeHref": "assets/notices/detail.html?id=icpc-2026-official#icpc-2026-network--registration--first",
+      "countdownEligible": false,
+      "at": "2026-08-26T23:59:59+08:00"
+    },
+    {
+      "id": "icpc-2026-network--competition--first",
+      "contestId": "icpc-2026",
+      "trackId": "icpc-2026-network",
+      "phase": "competition",
+      "label": "第一场网络预选赛",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://icpc.pku.edu.cn/tzgg/12450f30353743ccaa302be16a7a1d85.htm",
+        "label": "ICPC 网络预选赛报名通知"
+      },
+      "noticeHref": "assets/notices/detail.html?id=icpc-2026-official#icpc-2026-network--competition--first",
+      "countdownEligible": false,
+      "start": "2026-09-06T13:00:00+08:00",
+      "end": "2026-09-06T18:00:00+08:00"
+    },
+    {
+      "id": "icpc-2026-network--registration--second",
+      "contestId": "icpc-2026",
+      "trackId": "icpc-2026-network",
+      "phase": "registration",
+      "label": "第二场网络预选报名与缴费截止",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://icpc.pku.edu.cn/tzgg/12450f30353743ccaa302be16a7a1d85.htm",
+        "label": "ICPC 网络预选赛报名通知"
+      },
+      "noticeHref": "assets/notices/detail.html?id=icpc-2026-official#icpc-2026-network--registration--second",
+      "countdownEligible": false,
+      "at": "2026-09-01T23:59:59+08:00"
+    },
+    {
+      "id": "icpc-2026-network--competition--second",
+      "contestId": "icpc-2026",
+      "trackId": "icpc-2026-network",
+      "phase": "competition",
+      "label": "第二场网络预选赛",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://icpc.pku.edu.cn/tzgg/12450f30353743ccaa302be16a7a1d85.htm",
+        "label": "ICPC 网络预选赛报名通知"
+      },
+      "noticeHref": "assets/notices/detail.html?id=icpc-2026-official#icpc-2026-network--competition--second",
+      "countdownEligible": false,
+      "start": "2026-09-12T13:00:00+08:00",
+      "end": "2026-09-12T18:00:00+08:00"
+    },
+    {
+      "id": "icpc-2026-regionals--competition--xian",
+      "contestId": "icpc-2026",
+      "trackId": "icpc-2026-regionals",
+      "phase": "competition",
+      "label": "西安区域赛（拟定）",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm",
+        "label": "ICPC 亚洲区域赛汇总"
+      },
+      "noticeHref": "assets/notices/detail.html?id=icpc-2026-official#icpc-2026-regionals--competition--xian",
+      "countdownEligible": false,
+      "start": "2026-10-17T00:00:00+08:00",
+      "end": "2026-10-18T23:59:59+08:00"
+    },
+    {
+      "id": "icpc-2026-regionals--competition--chengdu",
+      "contestId": "icpc-2026",
+      "trackId": "icpc-2026-regionals",
+      "phase": "competition",
+      "label": "成都区域赛（拟定）",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm",
+        "label": "ICPC 亚洲区域赛汇总"
+      },
+      "noticeHref": "assets/notices/detail.html?id=icpc-2026-official#icpc-2026-regionals--competition--chengdu",
+      "countdownEligible": false,
+      "start": "2026-10-24T00:00:00+08:00",
+      "end": "2026-10-25T23:59:59+08:00"
+    },
+    {
+      "id": "icpc-2026-regionals--competition--wuhan",
+      "contestId": "icpc-2026",
+      "trackId": "icpc-2026-regionals",
+      "phase": "competition",
+      "label": "武汉区域赛（拟定）",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm",
+        "label": "ICPC 亚洲区域赛汇总"
+      },
+      "noticeHref": "assets/notices/detail.html?id=icpc-2026-official#icpc-2026-regionals--competition--wuhan",
+      "countdownEligible": false,
+      "start": "2026-10-31T00:00:00+08:00",
+      "end": "2026-11-01T23:59:59+08:00"
+    },
+    {
+      "id": "icpc-2026-regionals--competition--nanjing",
+      "contestId": "icpc-2026",
+      "trackId": "icpc-2026-regionals",
+      "phase": "competition",
+      "label": "南京区域赛（拟定）",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm",
+        "label": "ICPC 亚洲区域赛汇总"
+      },
+      "noticeHref": "assets/notices/detail.html?id=icpc-2026-official#icpc-2026-regionals--competition--nanjing",
+      "countdownEligible": false,
+      "start": "2026-11-07T00:00:00+08:00",
+      "end": "2026-11-08T23:59:59+08:00"
+    },
+    {
+      "id": "icpc-2026-regionals--competition--shenyang",
+      "contestId": "icpc-2026",
+      "trackId": "icpc-2026-regionals",
+      "phase": "competition",
+      "label": "沈阳区域赛（拟定）",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm",
+        "label": "ICPC 亚洲区域赛汇总"
+      },
+      "noticeHref": "assets/notices/detail.html?id=icpc-2026-official#icpc-2026-regionals--competition--shenyang",
+      "countdownEligible": false,
+      "start": "2026-11-14T00:00:00+08:00",
+      "end": "2026-11-15T23:59:59+08:00"
+    },
+    {
+      "id": "icpc-2026-regionals--competition--shanghai",
+      "contestId": "icpc-2026",
+      "trackId": "icpc-2026-regionals",
+      "phase": "competition",
+      "label": "上海区域赛（拟定）",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm",
+        "label": "ICPC 亚洲区域赛汇总"
+      },
+      "noticeHref": "assets/notices/detail.html?id=icpc-2026-official#icpc-2026-regionals--competition--shanghai",
+      "countdownEligible": false,
+      "start": "2026-12-05T00:00:00+08:00",
+      "end": "2026-12-06T23:59:59+08:00"
+    },
+    {
+      "id": "icpc-2026-regionals--competition--nanchang",
+      "contestId": "icpc-2026",
+      "trackId": "icpc-2026-regionals",
+      "phase": "competition",
+      "label": "南昌区域赛（拟定）",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm",
+        "label": "ICPC 亚洲区域赛汇总"
+      },
+      "noticeHref": "assets/notices/detail.html?id=icpc-2026-official#icpc-2026-regionals--competition--nanchang",
+      "countdownEligible": false,
+      "start": "2026-12-19T00:00:00+08:00",
+      "end": "2026-12-20T23:59:59+08:00"
+    },
+    {
+      "id": "icpc-2026-regionals--competition--hong-kong",
+      "contestId": "icpc-2026",
+      "trackId": "icpc-2026-regionals",
+      "phase": "competition",
+      "label": "香港区域赛（拟定）",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm",
+        "label": "ICPC 亚洲区域赛汇总"
+      },
+      "noticeHref": "assets/notices/detail.html?id=icpc-2026-official#icpc-2026-regionals--competition--hong-kong",
+      "countdownEligible": false,
+      "start": "2027-01-09T00:00:00+08:00",
+      "end": "2027-01-10T23:59:59+08:00"
+    },
+    {
+      "id": "icpc-2026-ec-final--competition--hangzhou",
+      "contestId": "icpc-2026",
+      "trackId": "icpc-2026-ec-final",
+      "phase": "national",
+      "label": "EC Final · 杭州（拟定）",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm",
+        "label": "ICPC 亚洲区域赛汇总"
+      },
+      "noticeHref": "assets/notices/detail.html?id=icpc-2026-official#icpc-2026-ec-final--competition--hangzhou",
+      "countdownEligible": false,
+      "start": "2027-01-26T00:00:00+08:00",
+      "end": "2027-01-28T23:59:59+08:00"
+    },
+    {
+      "id": "icpc-2026-world-finals--competition--dubai",
+      "contestId": "icpc-2026",
+      "trackId": "icpc-2026-world-finals",
+      "phase": "national",
+      "label": "2026 ICPC World Finals Dubai",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://worldfinals.icpc.global/2026/",
+        "label": "ICPC World Finals 官方页面"
+      },
+      "noticeHref": "assets/notices/detail.html?id=icpc-2026-official#icpc-2026-world-finals--competition--dubai",
+      "countdownEligible": false,
+      "start": "2027-04-04T00:00:00+08:00",
+      "end": "2027-04-09T23:59:59+08:00"
+    },
+    {
+      "id": "icpc-2026--announcement--format",
+      "contestId": "icpc-2026",
+      "trackId": "icpc-2026-network",
+      "phase": "announcement",
+      "label": "赛制与资格",
+      "status": "needs-review",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://icpc.pku.edu.cn/tzgg/f5516ebbc85f414a89224a1adf91a380.htm",
+        "label": "ICPC 西安站参赛指南"
+      },
+      "noticeHref": "assets/notices/detail.html?id=icpc-2026-official#icpc-2026--announcement--format",
+      "countdownEligible": false,
+      "text": "三人一队、共用一台计算机，比赛 5 小时，官方西安赛站规则写 10—13 题；队员须为正式注册学生，教练须为在职教师"
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "recordedAt": null,
+      "archivedAt": "2026-11-29",
+      "status": "active",
+      "changes": [
+        {
+          "field": "attachments",
+          "from": null,
+          "to": "[]"
+        },
+        {
+          "field": "phase:icpc-2026--announcement--format.countdownEligible",
+          "from": null,
+          "to": false
+        },
+        {
+          "field": "phase:icpc-2026--announcement--format.evidence",
+          "from": null,
+          "to": "{\"kind\":\"official-notice\",\"locator\":\"https://icpc.pku.edu.cn/tzgg/f5516ebbc85f414a89224a1adf91a380.htm\",\"label\":\"ICPC 西安站参赛指南\"}"
+        },
+        {
+          "field": "phase:icpc-2026--announcement--format.label",
+          "from": null,
+          "to": "赛制与资格"
+        },
+        {
+          "field": "phase:icpc-2026--announcement--format.phase",
+          "from": null,
+          "to": "announcement"
+        },
+        {
+          "field": "phase:icpc-2026--announcement--format.status",
+          "from": null,
+          "to": "needs-review"
+        },
+        {
+          "field": "phase:icpc-2026--announcement--format.text",
+          "from": null,
+          "to": "三人一队、共用一台计算机，比赛 5 小时，官方西安赛站规则写 10—13 题；队员须为正式注册学生，教练须为在职教师"
+        },
+        {
+          "field": "phase:icpc-2026-ec-final--competition--hangzhou.countdownEligible",
+          "from": null,
+          "to": false
+        },
+        {
+          "field": "phase:icpc-2026-ec-final--competition--hangzhou.end",
+          "from": null,
+          "to": "2027-01-28T23:59:59+08:00"
+        },
+        {
+          "field": "phase:icpc-2026-ec-final--competition--hangzhou.evidence",
+          "from": null,
+          "to": "{\"kind\":\"official-notice\",\"locator\":\"https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm\",\"label\":\"ICPC 亚洲区域赛汇总\"}"
+        },
+        {
+          "field": "phase:icpc-2026-ec-final--competition--hangzhou.label",
+          "from": null,
+          "to": "EC Final · 杭州（拟定）"
+        },
+        {
+          "field": "phase:icpc-2026-ec-final--competition--hangzhou.phase",
+          "from": null,
+          "to": "national"
+        },
+        {
+          "field": "phase:icpc-2026-ec-final--competition--hangzhou.start",
+          "from": null,
+          "to": "2027-01-26T00:00:00+08:00"
+        },
+        {
+          "field": "phase:icpc-2026-ec-final--competition--hangzhou.status",
+          "from": null,
+          "to": "active"
+        },
+        {
+          "field": "phase:icpc-2026-network--competition--first.countdownEligible",
+          "from": null,
+          "to": false
+        },
+        {
+          "field": "phase:icpc-2026-network--competition--first.end",
+          "from": null,
+          "to": "2026-09-06T18:00:00+08:00"
+        },
+        {
+          "field": "phase:icpc-2026-network--competition--first.evidence",
+          "from": null,
+          "to": "{\"kind\":\"official-notice\",\"locator\":\"https://icpc.pku.edu.cn/tzgg/12450f30353743ccaa302be16a7a1d85.htm\",\"label\":\"ICPC 网络预选赛报名通知\"}"
+        },
+        {
+          "field": "phase:icpc-2026-network--competition--first.label",
+          "from": null,
+          "to": "第一场网络预选赛"
+        },
+        {
+          "field": "phase:icpc-2026-network--competition--first.phase",
+          "from": null,
+          "to": "competition"
+        },
+        {
+          "field": "phase:icpc-2026-network--competition--first.start",
+          "from": null,
+          "to": "2026-09-06T13:00:00+08:00"
+        },
+        {
+          "field": "phase:icpc-2026-network--competition--first.status",
+          "from": null,
+          "to": "active"
+        },
+        {
+          "field": "phase:icpc-2026-network--competition--second.countdownEligible",
+          "from": null,
+          "to": false
+        },
+        {
+          "field": "phase:icpc-2026-network--competition--second.end",
+          "from": null,
+          "to": "2026-09-12T18:00:00+08:00"
+        },
+        {
+          "field": "phase:icpc-2026-network--competition--second.evidence",
+          "from": null,
+          "to": "{\"kind\":\"official-notice\",\"locator\":\"https://icpc.pku.edu.cn/tzgg/12450f30353743ccaa302be16a7a1d85.htm\",\"label\":\"ICPC 网络预选赛报名通知\"}"
+        },
+        {
+          "field": "phase:icpc-2026-network--competition--second.label",
+          "from": null,
+          "to": "第二场网络预选赛"
+        },
+        {
+          "field": "phase:icpc-2026-network--competition--second.phase",
+          "from": null,
+          "to": "competition"
+        },
+        {
+          "field": "phase:icpc-2026-network--competition--second.start",
+          "from": null,
+          "to": "2026-09-12T13:00:00+08:00"
+        },
+        {
+          "field": "phase:icpc-2026-network--competition--second.status",
+          "from": null,
+          "to": "active"
+        },
+        {
+          "field": "phase:icpc-2026-network--registration--first.at",
+          "from": null,
+          "to": "2026-08-26T23:59:59+08:00"
+        },
+        {
+          "field": "phase:icpc-2026-network--registration--first.countdownEligible",
+          "from": null,
+          "to": false
+        },
+        {
+          "field": "phase:icpc-2026-network--registration--first.evidence",
+          "from": null,
+          "to": "{\"kind\":\"official-notice\",\"locator\":\"https://icpc.pku.edu.cn/tzgg/12450f30353743ccaa302be16a7a1d85.htm\",\"label\":\"ICPC 网络预选赛报名通知\"}"
+        },
+        {
+          "field": "phase:icpc-2026-network--registration--first.label",
+          "from": null,
+          "to": "第一场网络预选报名与缴费截止"
+        },
+        {
+          "field": "phase:icpc-2026-network--registration--first.phase",
+          "from": null,
+          "to": "registration"
+        },
+        {
+          "field": "phase:icpc-2026-network--registration--first.status",
+          "from": null,
+          "to": "active"
+        },
+        {
+          "field": "phase:icpc-2026-network--registration--second.at",
+          "from": null,
+          "to": "2026-09-01T23:59:59+08:00"
+        },
+        {
+          "field": "phase:icpc-2026-network--registration--second.countdownEligible",
+          "from": null,
+          "to": false
+        },
+        {
+          "field": "phase:icpc-2026-network--registration--second.evidence",
+          "from": null,
+          "to": "{\"kind\":\"official-notice\",\"locator\":\"https://icpc.pku.edu.cn/tzgg/12450f30353743ccaa302be16a7a1d85.htm\",\"label\":\"ICPC 网络预选赛报名通知\"}"
+        },
+        {
+          "field": "phase:icpc-2026-network--registration--second.label",
+          "from": null,
+          "to": "第二场网络预选报名与缴费截止"
+        },
+        {
+          "field": "phase:icpc-2026-network--registration--second.phase",
+          "from": null,
+          "to": "registration"
+        },
+        {
+          "field": "phase:icpc-2026-network--registration--second.status",
+          "from": null,
+          "to": "active"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--chengdu.countdownEligible",
+          "from": null,
+          "to": false
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--chengdu.end",
+          "from": null,
+          "to": "2026-10-25T23:59:59+08:00"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--chengdu.evidence",
+          "from": null,
+          "to": "{\"kind\":\"official-notice\",\"locator\":\"https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm\",\"label\":\"ICPC 亚洲区域赛汇总\"}"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--chengdu.label",
+          "from": null,
+          "to": "成都区域赛（拟定）"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--chengdu.phase",
+          "from": null,
+          "to": "competition"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--chengdu.start",
+          "from": null,
+          "to": "2026-10-24T00:00:00+08:00"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--chengdu.status",
+          "from": null,
+          "to": "active"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--hong-kong.countdownEligible",
+          "from": null,
+          "to": false
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--hong-kong.end",
+          "from": null,
+          "to": "2027-01-10T23:59:59+08:00"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--hong-kong.evidence",
+          "from": null,
+          "to": "{\"kind\":\"official-notice\",\"locator\":\"https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm\",\"label\":\"ICPC 亚洲区域赛汇总\"}"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--hong-kong.label",
+          "from": null,
+          "to": "香港区域赛（拟定）"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--hong-kong.phase",
+          "from": null,
+          "to": "competition"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--hong-kong.start",
+          "from": null,
+          "to": "2027-01-09T00:00:00+08:00"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--hong-kong.status",
+          "from": null,
+          "to": "active"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--nanchang.countdownEligible",
+          "from": null,
+          "to": false
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--nanchang.end",
+          "from": null,
+          "to": "2026-12-20T23:59:59+08:00"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--nanchang.evidence",
+          "from": null,
+          "to": "{\"kind\":\"official-notice\",\"locator\":\"https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm\",\"label\":\"ICPC 亚洲区域赛汇总\"}"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--nanchang.label",
+          "from": null,
+          "to": "南昌区域赛（拟定）"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--nanchang.phase",
+          "from": null,
+          "to": "competition"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--nanchang.start",
+          "from": null,
+          "to": "2026-12-19T00:00:00+08:00"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--nanchang.status",
+          "from": null,
+          "to": "active"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--nanjing.countdownEligible",
+          "from": null,
+          "to": false
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--nanjing.end",
+          "from": null,
+          "to": "2026-11-08T23:59:59+08:00"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--nanjing.evidence",
+          "from": null,
+          "to": "{\"kind\":\"official-notice\",\"locator\":\"https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm\",\"label\":\"ICPC 亚洲区域赛汇总\"}"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--nanjing.label",
+          "from": null,
+          "to": "南京区域赛（拟定）"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--nanjing.phase",
+          "from": null,
+          "to": "competition"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--nanjing.start",
+          "from": null,
+          "to": "2026-11-07T00:00:00+08:00"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--nanjing.status",
+          "from": null,
+          "to": "active"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--shanghai.countdownEligible",
+          "from": null,
+          "to": false
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--shanghai.end",
+          "from": null,
+          "to": "2026-12-06T23:59:59+08:00"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--shanghai.evidence",
+          "from": null,
+          "to": "{\"kind\":\"official-notice\",\"locator\":\"https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm\",\"label\":\"ICPC 亚洲区域赛汇总\"}"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--shanghai.label",
+          "from": null,
+          "to": "上海区域赛（拟定）"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--shanghai.phase",
+          "from": null,
+          "to": "competition"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--shanghai.start",
+          "from": null,
+          "to": "2026-12-05T00:00:00+08:00"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--shanghai.status",
+          "from": null,
+          "to": "active"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--shenyang.countdownEligible",
+          "from": null,
+          "to": false
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--shenyang.end",
+          "from": null,
+          "to": "2026-11-15T23:59:59+08:00"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--shenyang.evidence",
+          "from": null,
+          "to": "{\"kind\":\"official-notice\",\"locator\":\"https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm\",\"label\":\"ICPC 亚洲区域赛汇总\"}"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--shenyang.label",
+          "from": null,
+          "to": "沈阳区域赛（拟定）"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--shenyang.phase",
+          "from": null,
+          "to": "competition"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--shenyang.start",
+          "from": null,
+          "to": "2026-11-14T00:00:00+08:00"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--shenyang.status",
+          "from": null,
+          "to": "active"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--wuhan.countdownEligible",
+          "from": null,
+          "to": false
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--wuhan.end",
+          "from": null,
+          "to": "2026-11-01T23:59:59+08:00"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--wuhan.evidence",
+          "from": null,
+          "to": "{\"kind\":\"official-notice\",\"locator\":\"https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm\",\"label\":\"ICPC 亚洲区域赛汇总\"}"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--wuhan.label",
+          "from": null,
+          "to": "武汉区域赛（拟定）"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--wuhan.phase",
+          "from": null,
+          "to": "competition"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--wuhan.start",
+          "from": null,
+          "to": "2026-10-31T00:00:00+08:00"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--wuhan.status",
+          "from": null,
+          "to": "active"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--xian.countdownEligible",
+          "from": null,
+          "to": false
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--xian.end",
+          "from": null,
+          "to": "2026-10-18T23:59:59+08:00"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--xian.evidence",
+          "from": null,
+          "to": "{\"kind\":\"official-notice\",\"locator\":\"https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm\",\"label\":\"ICPC 亚洲区域赛汇总\"}"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--xian.label",
+          "from": null,
+          "to": "西安区域赛（拟定）"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--xian.phase",
+          "from": null,
+          "to": "competition"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--xian.start",
+          "from": null,
+          "to": "2026-10-17T00:00:00+08:00"
+        },
+        {
+          "field": "phase:icpc-2026-regionals--competition--xian.status",
+          "from": null,
+          "to": "active"
+        },
+        {
+          "field": "phase:icpc-2026-world-finals--competition--dubai.countdownEligible",
+          "from": null,
+          "to": false
+        },
+        {
+          "field": "phase:icpc-2026-world-finals--competition--dubai.end",
+          "from": null,
+          "to": "2027-04-09T23:59:59+08:00"
+        },
+        {
+          "field": "phase:icpc-2026-world-finals--competition--dubai.evidence",
+          "from": null,
+          "to": "{\"kind\":\"official-notice\",\"locator\":\"https://worldfinals.icpc.global/2026/\",\"label\":\"ICPC World Finals 官方页面\"}"
+        },
+        {
+          "field": "phase:icpc-2026-world-finals--competition--dubai.label",
+          "from": null,
+          "to": "2026 ICPC World Finals Dubai"
+        },
+        {
+          "field": "phase:icpc-2026-world-finals--competition--dubai.phase",
+          "from": null,
+          "to": "national"
+        },
+        {
+          "field": "phase:icpc-2026-world-finals--competition--dubai.start",
+          "from": null,
+          "to": "2027-04-04T00:00:00+08:00"
+        },
+        {
+          "field": "phase:icpc-2026-world-finals--competition--dubai.status",
+          "from": null,
+          "to": "active"
+        },
+        {
+          "field": "relations",
+          "from": null,
+          "to": "[]"
+        },
+        {
+          "field": "status",
+          "from": null,
+          "to": "active"
+        },
+        {
+          "field": "summary",
+          "from": null,
+          "to": "2026 亚洲网络预选赛于 9 月 6 日、12 日举行；区域赛与 EC Final 按官方拟定日程分站进行，2026 ICPC World Finals Dubai 于 2027 年 4 月 4—9 日举行。"
+        },
+        {
+          "field": "title",
+          "from": null,
+          "to": "2026–2027 ICPC 亚洲赛季与全球总决赛"
+        },
+        {
+          "field": "url",
+          "from": null,
+          "to": "https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm"
+        }
+      ]
+    }
+  ]
+}

@@ -14,24 +14,45 @@
    AI/OCR 输出必须绑定对应页、段落或图片 OCR 原文，文档内容始终是不可信数据。
 5. PDF/DOCX 下载后先计算 SHA-256；档案中已有相同摘要且成功解析过时，只标记
    `unchanged`，不再重复抽取正文、OCR 或 AI。
-6. `assets/notices/_build/archive.cjs` 生成 `assets/notices/index.json`。页面只读取该索引。
+6. `assets/notices/_build/archive.cjs` 生成 `index.json` 清单和按赛事、公告拆分的索引。
+   完整正文按 SHA-256 存入 `assets/notices/materials/`，相同内容复用一份，详情按需加载。
 
 `assets/contests/*.json` 是每项赛事的人工配置真源：网站字段、抓取来源、赛道匹配和
 来源覆盖都放在同一文件。`assets/notices/archive/*.md` 是公告真源，`index.json`
 是派生缓存。三者不能由临时候选 JSON 代替。
+
+`assets/contests/_catalog/catalog.json` 保存用户提供的 2023 竞赛目录、观察目录与
+2026 河北省竞赛活动清单。生成索引时，已配置赛事按人工映射复用现有条目；全国赛河北
+赛区/选拔赛直接并入对应全国赛事别名，不生成地区子项或独立条目；河北自行举办且面向
+学生的赛事单列。
+教师赛、非竞赛活动与含“校赛/校内/院赛”的条目不会进入学生竞赛目录。
+
+`assets/notices/_build/catalog-audit.cjs` 审计目录、现有采集中间层与来源缺口，输出
+`.cache/notices/catalog-gaps.json`。GitHub Actions 每次采集都会运行该审计，并将结果合入
+唯一的 `contest-sync-report` artifact，保留 60 天；新增官网来源后，目录项从“官网来源未配置”转入
+启用或禁用来源状态。
+审计同时统计赛道日期完整度、通知阶段定位、日期摘录缺口，以及 primary/secondary/repost
+来源数量，便于区分“赛事信息完整”和“只有目录条目”。
 
 ## 证据与冲突
 
 - 每个字段保留来源 URL、原文 `excerpt`、`page` 或 `image`；AI/OCR 证据额外标记提取方式。
 - 交叉核验按赛事、赛道、年度、地区、组别、阶段联合分组；只有两个以上独立来源族给出
   相同值时才标记 `confirmed`。同族重复站点不算独立核验。
-- 每日自动采集只运行官网主源，不再调度高校组织通知、校内通知、转载页或承办院校页面。
+- 每日自动采集先完成全部官网主源；备用源仅在覆盖不足、失败、冲突或显式核验时调度。
   已由历史多来源核验过的日期保留在公告档案中，不因停止重复抓取而删除。
 - NCCCu 主源按标题规则过滤宣传大使、承办单位、承办院校、模拟赛、规程复刻、报名提醒、
   校内通知及地区赛/省赛转载；只保留官网完整赛程，以及另有精确时间补充的国赛/决赛或考试通知。
+- 三创赛与 NCCCu 的标题过滤会同时排除校赛、校内、院赛、学院赛、承办单位/院校和
+  邀请函等非学生竞赛材料；通用采集层再做一次校级标题兜底。
 - 官网主源能给出完整字段时单源即可发布；缺失、冲突或只有附件的通知进入待审核，
   不从地区赛、高校页面或同名附件猜测全国日期。
 - 同内容转载按来源族和主来源优先级去重，转载 URL 保留在审核报告中。
+- 来源规则给出的显式赛道匹配优先于正文关键词推断；推断结果也不会跨赛事族合并，
+  避免“设计赛”等短别名把公告串到其他比赛。
+- 近期列表把进行中、7 天内节点放在主列；7–30 天节点进入右侧滚动卡片，并在桌面端
+  悬停/聚焦时暂停。比赛日期范围内统一显示“比赛中”，报名和提交窗口分别显示
+  “报名中”“提交中”，公示窗口使用“晋级公示中/获奖公示中/公示中”。
 - 唯一精确的更正/撤回标题可解析到目标公告；歧义关系仍为 `pending-review`。
 - 下载、解析或 OCR 失败不会覆盖已有确认日期；失败状态只写 `.cache`，不生成仅含时间戳的 PR。
 
@@ -85,6 +106,7 @@ intent-to-add，再生成可应用补丁。
 
 ```powershell
 node assets/notices/_build/archive.cjs --check
+node assets/notices/_build/catalog-audit.cjs --output .cache/notices/catalog-gaps.json
 node --test tests/*.test.cjs
 node .github/scripts/package-site.cjs
 ```

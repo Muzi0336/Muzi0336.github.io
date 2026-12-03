@@ -696,7 +696,9 @@
             if (!result || !Array.isArray(result.visible)) return null;
             return {
                 visible: result.visible.slice(0, limit),
-                all: Array.isArray(result.all) ? result.all.slice() : result.visible.slice()
+                all: Array.isArray(result.all) ? result.all.slice() : result.visible.slice(),
+                immediate: Array.isArray(result.immediate) ? result.immediate.slice() : null,
+                extended: Array.isArray(result.extended) ? result.extended.slice() : []
             };
         } catch (error) {
             return null;
@@ -739,7 +741,9 @@
                 if (result && Array.isArray(result.visible)) {
                     return {
                         visible: result.visible.slice(0, limit),
-                        all: Array.isArray(result.all) ? result.all.slice() : result.visible.slice()
+                        all: Array.isArray(result.all) ? result.all.slice() : result.visible.slice(),
+                        immediate: Array.isArray(result.immediate) ? result.immediate.slice() : null,
+                        extended: Array.isArray(result.extended) ? result.extended.slice() : []
                     };
                 }
             } catch (error) {
@@ -750,7 +754,9 @@
         if (!legacy) return null;
         return {
             visible: legacy.visible.map(legacyReminder),
-            all: legacy.all.map(legacyReminder)
+            all: legacy.all.map(legacyReminder),
+            immediate: null,
+            extended: []
         };
     }
 
@@ -994,7 +1000,20 @@
             escapeHtml(verifiedText(entry)) + '具体安排以来源通知为准。</p></details></div></article>';
     }
 
-    function reminderStatusLabel(kind) {
+    function reminderStatusLabel(kind, phase, explicit) {
+        if (explicit) return explicit;
+        var competition = phase === 'competition' || phase === 'national';
+        if (kind === 'ongoing') {
+            if (phase === 'registration') return '报名中';
+            if (phase === 'submission') return '提交中';
+            if (competition) return '比赛中';
+            if (phase === 'announcement') return '公示中';
+        }
+        if (kind === 'opening') {
+            if (phase === 'registration') return '报名已开始';
+            if (phase === 'submission') return '提交已开始';
+            if (competition) return '比赛已开始';
+        }
         return {
             opening: '已开始',
             ongoing: '进行中',
@@ -1024,7 +1043,11 @@
             );
         }
         var date = rawDateText(reminder && (reminder.displayAt || reminder.at));
-        var status = reminderStatusLabel(reminder && reminder.kind);
+        var status = reminderStatusLabel(
+            reminder && reminder.kind,
+            reminder && reminder.phase,
+            reminder && reminder.statusLabel
+        );
         var tone = reminderStatusTone(reminder && reminder.severity);
         var trackName = String(reminder && reminder.trackName || '').trim();
         return '<article class="reminder-item" data-tone="' + escapeHtml(tone) +
@@ -1148,10 +1171,24 @@
         });
     }
 
+    function extendedEventsMarkup(items) {
+        var rows = items.map(function (item) {
+            return reminderItemMarkup(item, 'extended');
+        }).join('');
+        var loops = ['<div class="extended-events-loop">' + rows + '</div>'];
+        for (var index = 1; index < 4; index += 1) {
+            loops.push('<div class="extended-events-loop" aria-hidden="true" inert>' +
+                rows + '</div>');
+        }
+        return '<div class="extended-events-track">' + loops.join('') + '</div>';
+    }
+
     function renderRecentEvents(now) {
         var targets = document.querySelectorAll('[data-recent-events]');
         var allTargets = document.querySelectorAll('[data-all-recent-events]');
-        if (!targets.length && !allTargets.length) return;
+        var extendedTargets = document.querySelectorAll('[data-extended-events]');
+        var extendedCountNodes = document.querySelectorAll('[data-extended-events-count]');
+        if (!targets.length && !allTargets.length && !extendedTargets.length) return;
         var contests = window.ZYYC_CONTESTS || [];
         var indexState = noticeIndexState();
 
@@ -1192,6 +1229,30 @@
                 )));
         allTargets.forEach(function (target) {
             setNoticeHtmlIfChanged(target, allMarkup);
+        });
+
+        if (!extendedTargets.length && !extendedCountNodes.length) return;
+        var extendedResult = noticeReminderEntries(
+            contests,
+            now,
+            Number.MAX_SAFE_INTEGER
+        );
+        var extended = extendedResult && Array.isArray(extendedResult.extended)
+            ? extendedResult.extended
+            : [];
+        extendedCountNodes.forEach(function (node) {
+            setTextIfChanged(node, extended.length ? extended.length + ' 个节点' : '暂无节点');
+        });
+        var extendedMarkup = extended.length
+            ? extendedEventsMarkup(extended)
+            : (!extendedResult
+                ? noticeLoadingMarkup()
+                : (!indexState.loaded && !indexState.error
+                    ? noticeLoadingMarkup()
+                    : '<div class="portal-empty" role="status"><b>未来 7–30 天暂无节点</b>' +
+                        '<span>新公告通过审核后会自动进入这里。</span></div>'));
+        extendedTargets.forEach(function (target) {
+            setNoticeHtmlIfChanged(target, extendedMarkup);
         });
     }
 
@@ -1518,7 +1579,31 @@
                 renderContestModules(new Date());
             });
         }
+        tools.querySelectorAll('[data-contest-category]').forEach(function (node) {
+            node.setAttribute(
+                'aria-pressed',
+                node.getAttribute('data-contest-category') === contestDirectoryState.category
+                    ? 'true'
+                    : 'false'
+            );
+        });
         tools.addEventListener('click', function (event) {
+            var categoryButton = event && event.target && event.target.closest
+                ? event.target.closest('[data-contest-category]')
+                : null;
+            if (categoryButton) {
+                contestDirectoryState.category =
+                    categoryButton.getAttribute('data-contest-category') || 'all';
+                tools.querySelectorAll('[data-contest-category]').forEach(function (node) {
+                    node.setAttribute(
+                        'aria-pressed',
+                        node.getAttribute('data-contest-category') ===
+                            contestDirectoryState.category ? 'true' : 'false'
+                    );
+                });
+                renderContestModules(new Date());
+                return;
+            }
             var button = event && event.target && event.target.closest
                 ? event.target.closest('[data-contest-filter]')
                 : null;
@@ -1700,6 +1785,7 @@
 
     var contestDirectoryState = {
         query: '',
+        category: 'all',
         filter: 'all',
         open: {},
         initialized: false
@@ -1708,6 +1794,47 @@
     function contestGroupKey(group) {
         var contest = group && group.contest || {};
         return String(contest.id || contest.name || 'contest');
+    }
+
+    function contestCategoryKey(contest) {
+        var domain = String(contest && contest.domain || '');
+        if (contest && contest.catalog && contest.catalog.category === 'regional') return 'regional';
+        if (/河北/.test(domain)) return 'provincial';
+        if (/观察目录/.test(domain)) return 'observation';
+        if (/国际/.test(domain)) return 'international';
+        if (/全国赛事/.test(domain)) return 'national';
+        return 'other';
+    }
+
+    function contestCategoryText(category) {
+        var labels = {
+            all: '全部',
+            national: '全国榜',
+            observation: '观察目录',
+            international: '国际赛事',
+            provincial: '河北省级',
+            regional: '区域赛事'
+        };
+        return labels[category] || '赛事';
+    }
+
+    function renderContestCategoryCounts(groups) {
+        var counts = {
+            all: groups.length,
+            national: 0,
+            observation: 0,
+            international: 0,
+            provincial: 0,
+            regional: 0,
+            other: 0
+        };
+        groups.forEach(function (group) {
+            counts[contestCategoryKey(group.contest)] += 1;
+        });
+        document.querySelectorAll('[data-contest-category-count]').forEach(function (node) {
+            var category = node.getAttribute('data-contest-category-count') || 'all';
+            setTextIfChanged(node, String(counts[category] || 0));
+        });
     }
 
     function contestNotices(contestId) {
@@ -1731,7 +1858,9 @@
 
     function contestGroupMatches(group, now) {
         var query = contestDirectoryState.query.trim().toLowerCase();
+        var category = contestDirectoryState.category;
         var filter = contestDirectoryState.filter;
+        if (category !== 'all' && contestCategoryKey(group.contest) !== category) return false;
         if (filter !== 'all' && contestGroupBucket(group, now) !== filter) return false;
         if (!query) return true;
         var contest = group.contest || {};
@@ -1748,6 +1877,21 @@
             ].join(' ');
         })).join(' ').toLowerCase();
         return text.indexOf(query) >= 0;
+    }
+
+    function entryHasDatedSchedule(entry) {
+        var schedule = entry && entry.schedule && typeof entry.schedule === 'object'
+            ? entry.schedule
+            : {};
+        if (schedule.registrationStart || schedule.registrationEnd ||
+            schedule.submissionStart || schedule.submissionEnd ||
+            schedule.examStart || schedule.examEnd || schedule.examDate) {
+            return true;
+        }
+        return (Array.isArray(schedule.events) ? schedule.events : []).some(function (event) {
+            return event && event.status !== 'withdrawn' &&
+                (event.start || event.end || event.at || event.date || event.text);
+        });
     }
 
     function contestNoticesMarkup(notices) {
@@ -1867,6 +2011,7 @@
         var allGroups = groupEntries(entries).filter(function (group) {
             return group.contest && !group.contest.placeholder;
         });
+        renderContestCategoryCounts(allGroups);
         allGroups.sort(function (left, right) {
             var leftState = statusForGroup(left, now).state;
             var rightState = statusForGroup(right, now).state;
@@ -1881,7 +2026,7 @@
         if (!groups.length) {
             setHtmlIfChanged(target,
                 '<div class="portal-empty"><b>没有符合条件的赛事</b>' +
-                '<span>调整关键词或状态筛选后重试。</span></div>');
+                '<span>调整关键词、分类或状态筛选后重试。</span></div>');
             return;
         }
 
@@ -1971,6 +2116,15 @@
             var latestText = latestNotice && noticeMetadataDate(latestNotice)
                 ? '最近公告 ' + formatDateTime(noticeMetadataDate(latestNotice))
                 : '尚无已采集公告';
+            var datedTrackCount = group.entries.filter(function (entry) {
+                return entry.track && !entry.placeholder && entryHasDatedSchedule(entry);
+            }).length;
+            var trackCount = group.entries.filter(function (entry) {
+                return entry.track && !entry.placeholder;
+            }).length;
+            var trackTimeText = trackCount
+                ? datedTrackCount + '/' + trackCount + ' 有赛程'
+                : '赛道时间待补';
             var groupKey = contestGroupKey(group);
             var openKey = 'contest:' + groupKey;
             var isOpen = Object.prototype.hasOwnProperty.call(contestDirectoryState.open, openKey)
@@ -1984,7 +2138,8 @@
                 '" data-contest-key="' + escapeHtml(groupKey) + '"' + (isOpen ? ' open' : '') + '>' +
                 '<summary class="contest-entry-summary"><span class="contest-entry-name"><h3>' +
                 headTitle + '</h3><small>' + escapeHtml(contest.domain || '赛事') + ' · ' +
-                group.entries.length + ' 个赛道 · ' + notices.length + ' 条公告</small></span>' +
+                group.entries.length + ' 个赛道 · ' + trackTimeText +
+                ' · ' + notices.length + ' 条公告</small></span>' +
                 '<span class="contest-entry-now"><small>最近节点</small><b>' +
                 escapeHtml(stateTime) + '</b></span>' +
                 '<span class="portal-state ' + escapeHtml(groupState.tone || 'done') + '">' +

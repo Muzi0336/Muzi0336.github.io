@@ -1,0 +1,69 @@
+{
+  "id": "catalog-analysis-2023-main-024",
+  "catalogRef": {
+    "documentId": "analysis-2023-main",
+    "no": 24
+  },
+  "status": "官方公告采集中，赛道与赛程待审核",
+  "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
+  "entry": {
+    "href": "https://www.fwwb.org.cn/public/index",
+    "label": "官方公告"
+  },
+  "source": {
+    "label": "中国大学生服务外包创新创业大赛官网",
+    "href": "https://www.fwwb.org.cn/public/index"
+  },
+  "automation": {
+    "sources": [
+      {
+        "id": "catalog-analysis-2023-main-024-official",
+        "parser": "official-list",
+        "title": "中国大学生服务外包创新创业大赛官方公告",
+        "url": "https://www.fwwb.org.cn/public/index",
+        "hosts": [
+          "www.fwwb.org.cn"
+        ],
+        "attachmentHosts": [
+          "www.fwwb.org.cn"
+        ],
+        "family": "catalog-analysis-2023-main-024-official",
+        "tier": "primary",
+        "enabled": true,
+        "listing": {
+          "detailUrlRegex": "/news/show/\\d+",
+          "contentPattern": "<div class=\"show-content\">([\\s\\S]*?)<div class=\"content\">\\s*<div class=\"copy\">"
+        },
+        "extract": {
+          "documentOnly": true,
+          "metadataOnly": true,
+          "contestId": "catalog-analysis-2023-main-024"
+        },
+        "limits": {
+          "maxPages": 3,
+          "maxDetails": 12,
+          "timeoutMs": 12000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 3,
+          "maxPdfPages": 20,
+          "maxOcrPages": 6
+        }
+      }
+    ],
+    "trackTargets": [],
+    "coverage": [
+      {
+        "contestId": "catalog-analysis-2023-main-024",
+        "trackId": "catalog-analysis-2023-main-024-status",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-024-official"
+        ],
+        "urls": [
+          "https://www.fwwb.org.cn/public/index"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      }
+    ]
+  }
+}

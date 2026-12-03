@@ -34,8 +34,16 @@ function documentDigestIndex(archive, root) {
     const revision = record.revisions && record.revisions[record.currentRevision - 1];
     if (!revision || !Array.isArray(revision.attachments)) continue;
     for (const attachment of revision.attachments) {
+      const verifiedOrigin = attachment.extraction !== 'unchanged' ||
+        (record.revisions || []).slice(0, record.currentRevision).some((previous) =>
+          !/document-parse-failed|pdf-text-unreadable|pdf-page-unreadable/.test(previous.reviewReason || '') &&
+          (previous.attachments || []).some((candidate) =>
+            candidate.digest === attachment.digest &&
+            ['poppler', 'docx', 'mixed', 'ocr'].includes(candidate.extraction)));
       if (!attachment.digest || !attachment.extraction ||
-          /failed|unreadable/.test(attachment.extraction)) continue;
+          !verifiedOrigin ||
+          /document-parse-failed|pdf-text-unreadable|pdf-page-unreadable/.test(revision.reviewReason || '') ||
+          !['poppler', 'docx', 'mixed', 'ocr', 'unchanged'].includes(attachment.extraction)) continue;
       index.byUrl.set(documentUrlKey(attachment.href), attachment.digest);
       index.digests.add(attachment.digest);
     }
@@ -134,8 +142,35 @@ function reviewReport(capture, archiveResult, config) {
       sourceId: failure.sourceId,
       scope: failure.scope,
       officialId: failure.officialId || '',
+      url: failure.url || '',
       message: failure.message
     })),
+    pendingReview: (capture.items || [])
+      .filter((item) => item.metadataOnly === true || item.review && item.review.required)
+      .map((item) => ({
+        id: noticeIdForItem(item),
+        sourceId: item.sourceId,
+        title: item.title,
+        url: item.canonicalUrl,
+        metadataOnly: item.metadataOnly === true,
+        scope: item.scope || {},
+        reasons: item.review && item.review.reasons || [],
+        attachments: (item.attachments || []).map((attachment) => ({
+          url: attachment.url,
+          filename: attachment.filename,
+          kind: attachment.kind,
+          downloaded: attachment.downloaded === true,
+          extraction: attachment.extraction || '',
+          error: attachment.downloadError || ''
+        })),
+        documents: (item.documents || []).map((document) => ({
+          locator: document.locator,
+          kind: document.kind,
+          extraction: document.extraction,
+          reviewReason: document.reviewReason || '',
+          error: document.extractionError || ''
+        }))
+      })),
     changes: (archiveResult && archiveResult.changes || []).map((change) => {
       const item = itemById.get(change.id) || {};
       return Object.assign({}, change, {
@@ -199,6 +234,10 @@ async function sync(options) {
     maxPages: opts.maxPages,
     maxDetails: opts.maxDetails,
     concurrency: opts.concurrency,
+    sourceConcurrency: opts.sourceConcurrency,
+    sourceTimeoutMs: opts.sourceTimeoutMs,
+    maxTotalMs: opts.maxTotalMs,
+    onProgress: opts.onProgress,
     timeoutMs: opts.timeoutMs,
     maxBytes: opts.maxBytes,
     homepageUrl: opts.homepageUrl,
@@ -216,6 +255,8 @@ async function sync(options) {
     aiAllowedHosts: opts.aiAllowedHosts,
     maxAiItems: opts.maxAiItems,
     ocr: opts.ocr,
+    runOcr: opts.runOcr,
+    ocrOptions: opts.ocrOptions,
     documentDigests
   });
   const capture = opts.crossCheck === false
@@ -229,11 +270,13 @@ async function sync(options) {
     };
     writeGithubOutput(false);
     writeSummary(capture, false, archiveResult);
-    writeReviewArtifacts(capture, archiveResult, config, {
-      root: opts.root,
-      reportPath: opts.reportPath,
-      statePath: opts.statePath
-    });
+    if (opts.persist !== false || opts.reportPath || opts.statePath) {
+      writeReviewArtifacts(capture, archiveResult, config, {
+        root: opts.root,
+        reportPath: opts.reportPath,
+        statePath: opts.statePath
+      });
+    }
     if ((opts.eventName || process.env.GITHUB_EVENT_NAME) === 'schedule') {
       throw new Error('No official notice could be collected; scheduled sync has no fallback update.');
     }
@@ -255,12 +298,16 @@ async function sync(options) {
       now: opts.now,
       writeIndex: opts.writeIndex === true
     });
-  const changed = changedFrom(archiveResult);
-  writeReviewArtifacts(capture, archiveResult, config, {
-    root: opts.root,
-    reportPath: opts.reportPath,
-    statePath: opts.statePath
-  });
+  let artifacts = null;
+  if (opts.persist !== false || opts.reportPath || opts.statePath) {
+    artifacts = writeReviewArtifacts(capture, archiveResult, config, {
+      root: opts.root,
+      reportPath: opts.reportPath,
+      statePath: opts.statePath
+    });
+  }
+  const changed = changedFrom(archiveResult) &&
+    Boolean(artifacts && artifacts.report && artifacts.report.changes.length);
   writeGithubOutput(changed);
   writeSummary(capture, changed, archiveResult);
   return {
@@ -276,6 +323,8 @@ async function main() {
   const aiAllowedHosts = String(process.env.NOTICE_AI_ALLOWED_HOSTS || '')
     .split(',').map((value) => value.trim()).filter(Boolean);
   const result = await sync({
+    sourceConcurrency: 4,
+    onProgress: (event) => console.error('[notice-source] ' + JSON.stringify(event)),
     downloadDocuments: process.env.NOTICE_DOWNLOAD_DOCUMENTS === '1',
     artifactRoot: path.join(process.cwd(), '.cache', 'notices', 'raw'),
     ocr: process.env.NOTICE_OCR === '1',

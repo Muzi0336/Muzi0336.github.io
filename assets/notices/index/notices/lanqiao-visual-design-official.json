@@ -1,0 +1,333 @@
+{
+  "revision": 1,
+  "recordedAt": null,
+  "archivedAt": "2026-11-29",
+  "status": "active",
+  "kind": "official",
+  "title": "蓝桥杯设计赛官网",
+  "url": "https://design.lanqiao.cn",
+  "publishedAt": null,
+  "summary": "官网当前只公布阶段月份，未给出具体截止日或考试日，因此不显示精确倒计时。",
+  "reviewReason": "",
+  "contestId": "lanqiao",
+  "trackId": "lanqiao-visual-design",
+  "contestName": "蓝桥杯",
+  "trackName": "视觉艺术设计赛",
+  "attachments": [],
+  "relations": [],
+  "phases": [
+    {
+      "id": "lanqiao-visual-design--registration--registration-registration-item",
+      "contestId": "lanqiao",
+      "trackId": "lanqiao-visual-design",
+      "phase": "registration",
+      "label": "报名时间",
+      "status": "needs-review",
+      "evidence": {
+        "kind": "unknown",
+        "locator": "contest-catalog.js#lanqiao/lanqiao-visual-design/schedule/events/0",
+        "label": "原目录未给出精确阶段日期"
+      },
+      "noticeHref": "assets/notices/detail.html?id=lanqiao-visual-design-official#lanqiao-visual-design--registration--registration-registration-item",
+      "countdownEligible": false,
+      "text": "2026 年 10 月—2027 年 4 月",
+      "pendingLabel": "报名中"
+    },
+    {
+      "id": "lanqiao-visual-design--announcement--announcement-announcement-item",
+      "contestId": "lanqiao",
+      "trackId": "lanqiao-visual-design",
+      "phase": "announcement",
+      "label": "选拔赛奖项发布",
+      "status": "needs-review",
+      "evidence": {
+        "kind": "unknown",
+        "locator": "contest-catalog.js#lanqiao/lanqiao-visual-design/schedule/events/2",
+        "label": "原目录未给出精确阶段日期"
+      },
+      "noticeHref": "assets/notices/detail.html?id=lanqiao-visual-design-official#lanqiao-visual-design--announcement--announcement-announcement-item",
+      "countdownEligible": false,
+      "text": "2027 年 5 月—6 月"
+    },
+    {
+      "id": "lanqiao-visual-design--announcement--award-announcement-item",
+      "contestId": "lanqiao",
+      "trackId": "lanqiao-visual-design",
+      "phase": "announcement",
+      "label": "决赛奖项发布",
+      "status": "needs-review",
+      "evidence": {
+        "kind": "unknown",
+        "locator": "contest-catalog.js#lanqiao/lanqiao-visual-design/schedule/events/3",
+        "label": "原目录未给出精确阶段日期"
+      },
+      "noticeHref": "assets/notices/detail.html?id=lanqiao-visual-design-official#lanqiao-visual-design--announcement--award-announcement-item",
+      "countdownEligible": false,
+      "text": "2027 年 6 月"
+    },
+    {
+      "id": "lanqiao-visual-design--announcement--qualification-announcement-item",
+      "contestId": "lanqiao",
+      "trackId": "lanqiao-visual-design",
+      "phase": "announcement",
+      "label": "奖项评审",
+      "status": "needs-review",
+      "evidence": {
+        "kind": "unknown",
+        "locator": "contest-catalog.js#lanqiao/lanqiao-visual-design/schedule/events/1",
+        "label": "原目录未给出精确阶段日期"
+      },
+      "noticeHref": "assets/notices/detail.html?id=lanqiao-visual-design-official#lanqiao-visual-design--announcement--qualification-announcement-item",
+      "countdownEligible": false,
+      "text": "2027 年 5 月"
+    }
+  ],
+  "contentHash": "41d393d23a2377cbaccec09bd847239f857ad6440011cdc6052ba1c521edee15",
+  "id": "lanqiao-visual-design-official",
+  "sourceId": "lanqiao-visual-design",
+  "source": {
+    "id": "lanqiao-visual-design",
+    "title": "蓝桥杯设计赛官网",
+    "label": "蓝桥杯设计赛官网",
+    "url": "https://design.lanqiao.cn",
+    "href": "https://design.lanqiao.cn",
+    "season": "2026–2027"
+  },
+  "revisions": [
+    {
+      "revision": 1,
+      "recordedAt": null,
+      "archivedAt": "2026-11-29",
+      "status": "active",
+      "contentHash": "41d393d23a2377cbaccec09bd847239f857ad6440011cdc6052ba1c521edee15",
+      "summary": "官网当前只公布阶段月份，未给出具体截止日或考试日，因此不显示精确倒计时。"
+    }
+  ],
+  "stages": [
+    {
+      "id": "lanqiao-visual-design--registration--registration-registration-item",
+      "contestId": "lanqiao",
+      "trackId": "lanqiao-visual-design",
+      "phase": "registration",
+      "label": "报名时间",
+      "status": "needs-review",
+      "evidence": {
+        "kind": "unknown",
+        "locator": "contest-catalog.js#lanqiao/lanqiao-visual-design/schedule/events/0",
+        "label": "原目录未给出精确阶段日期"
+      },
+      "noticeHref": "assets/notices/detail.html?id=lanqiao-visual-design-official#lanqiao-visual-design--registration--registration-registration-item",
+      "countdownEligible": false,
+      "text": "2026 年 10 月—2027 年 4 月",
+      "pendingLabel": "报名中"
+    },
+    {
+      "id": "lanqiao-visual-design--announcement--announcement-announcement-item",
+      "contestId": "lanqiao",
+      "trackId": "lanqiao-visual-design",
+      "phase": "announcement",
+      "label": "选拔赛奖项发布",
+      "status": "needs-review",
+      "evidence": {
+        "kind": "unknown",
+        "locator": "contest-catalog.js#lanqiao/lanqiao-visual-design/schedule/events/2",
+        "label": "原目录未给出精确阶段日期"
+      },
+      "noticeHref": "assets/notices/detail.html?id=lanqiao-visual-design-official#lanqiao-visual-design--announcement--announcement-announcement-item",
+      "countdownEligible": false,
+      "text": "2027 年 5 月—6 月"
+    },
+    {
+      "id": "lanqiao-visual-design--announcement--award-announcement-item",
+      "contestId": "lanqiao",
+      "trackId": "lanqiao-visual-design",
+      "phase": "announcement",
+      "label": "决赛奖项发布",
+      "status": "needs-review",
+      "evidence": {
+        "kind": "unknown",
+        "locator": "contest-catalog.js#lanqiao/lanqiao-visual-design/schedule/events/3",
+        "label": "原目录未给出精确阶段日期"
+      },
+      "noticeHref": "assets/notices/detail.html?id=lanqiao-visual-design-official#lanqiao-visual-design--announcement--award-announcement-item",
+      "countdownEligible": false,
+      "text": "2027 年 6 月"
+    },
+    {
+      "id": "lanqiao-visual-design--announcement--qualification-announcement-item",
+      "contestId": "lanqiao",
+      "trackId": "lanqiao-visual-design",
+      "phase": "announcement",
+      "label": "奖项评审",
+      "status": "needs-review",
+      "evidence": {
+        "kind": "unknown",
+        "locator": "contest-catalog.js#lanqiao/lanqiao-visual-design/schedule/events/1",
+        "label": "原目录未给出精确阶段日期"
+      },
+      "noticeHref": "assets/notices/detail.html?id=lanqiao-visual-design-official#lanqiao-visual-design--announcement--qualification-announcement-item",
+      "countdownEligible": false,
+      "text": "2027 年 5 月"
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "recordedAt": null,
+      "archivedAt": "2026-11-29",
+      "status": "active",
+      "changes": [
+        {
+          "field": "attachments",
+          "from": null,
+          "to": "[]"
+        },
+        {
+          "field": "phase:lanqiao-visual-design--announcement--announcement-announcement-item.countdownEligible",
+          "from": null,
+          "to": false
+        },
+        {
+          "field": "phase:lanqiao-visual-design--announcement--announcement-announcement-item.evidence",
+          "from": null,
+          "to": "{\"kind\":\"unknown\",\"locator\":\"contest-catalog.js#lanqiao/lanqiao-visual-design/schedule/events/2\",\"label\":\"原目录未给出精确阶段日期\"}"
+        },
+        {
+          "field": "phase:lanqiao-visual-design--announcement--announcement-announcement-item.label",
+          "from": null,
+          "to": "选拔赛奖项发布"
+        },
+        {
+          "field": "phase:lanqiao-visual-design--announcement--announcement-announcement-item.phase",
+          "from": null,
+          "to": "announcement"
+        },
+        {
+          "field": "phase:lanqiao-visual-design--announcement--announcement-announcement-item.status",
+          "from": null,
+          "to": "needs-review"
+        },
+        {
+          "field": "phase:lanqiao-visual-design--announcement--announcement-announcement-item.text",
+          "from": null,
+          "to": "2027 年 5 月—6 月"
+        },
+        {
+          "field": "phase:lanqiao-visual-design--announcement--award-announcement-item.countdownEligible",
+          "from": null,
+          "to": false
+        },
+        {
+          "field": "phase:lanqiao-visual-design--announcement--award-announcement-item.evidence",
+          "from": null,
+          "to": "{\"kind\":\"unknown\",\"locator\":\"contest-catalog.js#lanqiao/lanqiao-visual-design/schedule/events/3\",\"label\":\"原目录未给出精确阶段日期\"}"
+        },
+        {
+          "field": "phase:lanqiao-visual-design--announcement--award-announcement-item.label",
+          "from": null,
+          "to": "决赛奖项发布"
+        },
+        {
+          "field": "phase:lanqiao-visual-design--announcement--award-announcement-item.phase",
+          "from": null,
+          "to": "announcement"
+        },
+        {
+          "field": "phase:lanqiao-visual-design--announcement--award-announcement-item.status",
+          "from": null,
+          "to": "needs-review"
+        },
+        {
+          "field": "phase:lanqiao-visual-design--announcement--award-announcement-item.text",
+          "from": null,
+          "to": "2027 年 6 月"
+        },
+        {
+          "field": "phase:lanqiao-visual-design--announcement--qualification-announcement-item.countdownEligible",
+          "from": null,
+          "to": false
+        },
+        {
+          "field": "phase:lanqiao-visual-design--announcement--qualification-announcement-item.evidence",
+          "from": null,
+          "to": "{\"kind\":\"unknown\",\"locator\":\"contest-catalog.js#lanqiao/lanqiao-visual-design/schedule/events/1\",\"label\":\"原目录未给出精确阶段日期\"}"
+        },
+        {
+          "field": "phase:lanqiao-visual-design--announcement--qualification-announcement-item.label",
+          "from": null,
+          "to": "奖项评审"
+        },
+        {
+          "field": "phase:lanqiao-visual-design--announcement--qualification-announcement-item.phase",
+          "from": null,
+          "to": "announcement"
+        },
+        {
+          "field": "phase:lanqiao-visual-design--announcement--qualification-announcement-item.status",
+          "from": null,
+          "to": "needs-review"
+        },
+        {
+          "field": "phase:lanqiao-visual-design--announcement--qualification-announcement-item.text",
+          "from": null,
+          "to": "2027 年 5 月"
+        },
+        {
+          "field": "phase:lanqiao-visual-design--registration--registration-registration-item.countdownEligible",
+          "from": null,
+          "to": false
+        },
+        {
+          "field": "phase:lanqiao-visual-design--registration--registration-registration-item.evidence",
+          "from": null,
+          "to": "{\"kind\":\"unknown\",\"locator\":\"contest-catalog.js#lanqiao/lanqiao-visual-design/schedule/events/0\",\"label\":\"原目录未给出精确阶段日期\"}"
+        },
+        {
+          "field": "phase:lanqiao-visual-design--registration--registration-registration-item.label",
+          "from": null,
+          "to": "报名时间"
+        },
+        {
+          "field": "phase:lanqiao-visual-design--registration--registration-registration-item.phase",
+          "from": null,
+          "to": "registration"
+        },
+        {
+          "field": "phase:lanqiao-visual-design--registration--registration-registration-item.status",
+          "from": null,
+          "to": "needs-review"
+        },
+        {
+          "field": "phase:lanqiao-visual-design--registration--registration-registration-item.text",
+          "from": null,
+          "to": "2026 年 10 月—2027 年 4 月"
+        },
+        {
+          "field": "relations",
+          "from": null,
+          "to": "[]"
+        },
+        {
+          "field": "status",
+          "from": null,
+          "to": "active"
+        },
+        {
+          "field": "summary",
+          "from": null,
+          "to": "官网当前只公布阶段月份，未给出具体截止日或考试日，因此不显示精确倒计时。"
+        },
+        {
+          "field": "title",
+          "from": null,
+          "to": "蓝桥杯设计赛官网"
+        },
+        {
+          "field": "url",
+          "from": null,
+          "to": "https://design.lanqiao.cn"
+        }
+      ]
+    }
+  ]
+}

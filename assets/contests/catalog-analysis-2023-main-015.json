@@ -1,0 +1,69 @@
+{
+  "id": "catalog-analysis-2023-main-015",
+  "catalogRef": {
+    "documentId": "analysis-2023-main",
+    "no": 15
+  },
+  "status": "官方公告采集中，赛道与赛程待审核",
+  "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
+  "entry": {
+    "href": "https://ucc.fltrp.com/",
+    "label": "官方公告"
+  },
+  "source": {
+    "label": "外研社全国大学生英语系列赛（英语演讲、英语辩论、英语写作、英语阅读）官网",
+    "href": "https://ucc.fltrp.com/"
+  },
+  "automation": {
+    "sources": [
+      {
+        "id": "catalog-analysis-2023-main-015-official",
+        "parser": "official-list",
+        "title": "外研社全国大学生英语系列赛（英语演讲、英语辩论、英语写作、英语阅读）官方公告",
+        "url": "https://ucc.fltrp.com/",
+        "hosts": [
+          "ucc.fltrp.com"
+        ],
+        "attachmentHosts": [
+          "ucc.fltrp.com"
+        ],
+        "family": "catalog-analysis-2023-main-015-official",
+        "tier": "primary",
+        "enabled": true,
+        "listing": {
+          "detailUrlRegex": "/c/\\d{4}-\\d{2}-\\d{2}/\\d+\\.shtml",
+          "contentPattern": "<div class=\"cons-content-2\">([\\s\\S]*?)<div class=\"section_14"
+        },
+        "extract": {
+          "documentOnly": true,
+          "metadataOnly": true,
+          "contestId": "catalog-analysis-2023-main-015"
+        },
+        "limits": {
+          "maxPages": 3,
+          "maxDetails": 12,
+          "timeoutMs": 12000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 3,
+          "maxPdfPages": 20,
+          "maxOcrPages": 6
+        }
+      }
+    ],
+    "trackTargets": [],
+    "coverage": [
+      {
+        "contestId": "catalog-analysis-2023-main-015",
+        "trackId": "catalog-analysis-2023-main-015-status",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-015-official"
+        ],
+        "urls": [
+          "https://ucc.fltrp.com/"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      }
+    ]
+  }
+}

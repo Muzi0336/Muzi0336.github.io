@@ -103,6 +103,32 @@
           },
           "rules": []
         }
+      },
+      {
+        "id": "mcm-2026-pdf-backup",
+        "parser": "document",
+        "family": "mcm",
+        "tier": "secondary",
+        "title": "全国大学生数学建模竞赛官网 · 第一次通知 PDF 备用入口",
+        "url": "https://www.mcm.edu.cn/upload_cn/node/779/D3txF20S95f4041e22b41b4a1f9e0e22ac8a1389.pdf",
+        "hosts": ["www.mcm.edu.cn"],
+        "attachmentHosts": ["www.mcm.edu.cn"],
+        "documentAttachments": true,
+        "limits": {
+          "maxPages": 1,
+          "maxDetails": 1,
+          "timeoutMs": 20000,
+          "maxAttachmentsPerNotice": 1,
+          "maxAttachmentBytes": 20971520,
+          "maxPdfPages": 30,
+          "maxOcrPages": 4
+        },
+        "extract": {
+          "documentOnly": true,
+          "matchTargets": [{"contestId": "mcm-2026", "trackId": "mcm-2026-main"}],
+          "scope": {"season": "2026", "region": "全国", "group": "", "stage": "全部阶段"},
+          "rules": []
+        }
       }
     ],
     "trackTargets": [
@@ -122,12 +148,15 @@
         "trackId": "mcm-2026-main",
         "status": "enabled",
         "sourceIds": [
-          "mcm-2026"
+          "mcm-2026",
+          "mcm-2026-pdf-backup"
         ],
         "urls": [
-          "https://www.mcm.edu.cn/html_cn/node/d6fd7a0ee8f3a3d525e30af1c365fcec.html"
+          "https://www.mcm.edu.cn/html_cn/node/d6fd7a0ee8f3a3d525e30af1c365fcec.html",
+          "https://www.mcm.edu.cn/upload_cn/node/779/D3txF20S95f4041e22b41b4a1f9e0e22ac8a1389.pdf"
         ],
-        "reason": "official PDF attachment discovery enabled; date extraction requires poppler/OCR and remains unverified until parsed"
+        "requiredFields": ["examStart", "examEnd"],
+        "reason": "official notice page first; direct official PDF is a conditional fallback when extraction fails or competition boundaries are missing"
       }
     ]
   },

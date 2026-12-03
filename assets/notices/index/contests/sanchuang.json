@@ -1,0 +1,179 @@
+{
+  "id": "sanchuang",
+  "name": "全国大学生电子商务“创新、创意及创业”挑战赛",
+  "domain": "全国赛事",
+  "status": "第十七届报名中",
+  "summary": "第十七届三创赛设常规赛、实战赛和国际赛。团队 3—5 人，可跨校组队；每人最多参加两类，同类不能重复报名。",
+  "stats": [
+    "第十七届",
+    "2026–2027",
+    "校赛 / 省赛 / 国赛"
+  ],
+  "entry": {
+    "href": "https://www.3chuang.net/",
+    "label": "打开三创赛官网"
+  },
+  "tracks": [
+    {
+      "id": "sanchuang-domestic",
+      "name": "常规赛 / 实战赛",
+      "task": "3—5 人团队，可跨校；常规赛按官网主题，实战赛含跨境电商、商务大数据、AI 电商、3D 智造",
+      "entry": {
+        "href": "https://www.3chuang.net/",
+        "label": "查看三创赛官网"
+      },
+      "detail": {
+        "href": "https://www.3chuang.net/#/rules",
+        "label": "查看第十七届竞赛规则"
+      },
+      "source": {
+        "label": "三创赛官网 · 竞赛规则",
+        "href": "https://www.3chuang.net/#/rules"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名",
+            "phaseId": "sanchuang-api-2026-3chuang-notice-178--sanchuang-domestic--registration",
+            "noticeId": "sanchuang-api-2026-3chuang-notice-178",
+            "noticeHref": "assets/notices/detail.html?id=sanchuang-api-2026-3chuang-notice-178#sanchuang-api-2026-3chuang-notice-178--sanchuang-domestic--registration",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.3chuang.net/#/news-notice-detail/178",
+              "label": "三创赛官网 · 新闻公告 API",
+              "excerpt": "第十七届全国大学生电子商务“创新、创意及创业”挑战赛，标志着这场创新创业的年度盛会全面开启。 第十七届三创赛将于11月1日开启团队参赛报名",
+              "verification": {
+                "status": "single-source",
+                "sourceIds": [
+                  "sanchuang-api-2026"
+                ],
+                "families": [
+                  "sanchuang"
+                ]
+              },
+              "value": "2026-11-01"
+            },
+            "start": "2026-11-01"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "团队注册报名",
+            "phaseId": "sanchuang-domestic--registration--2026-2027",
+            "noticeId": "sanchuang-17-official",
+            "noticeHref": "assets/notices/detail.html?id=sanchuang-17-official#sanchuang-domestic--registration--2026-2027",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.3chuang.net/#/rules#registration",
+              "label": "三创赛官网赛程与竞赛规则"
+            },
+            "start": "2026-11-01T00:00:00+08:00",
+            "end": "2027-01-20T23:59:59+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "校级赛",
+            "phaseId": "sanchuang-domestic--competition--campus",
+            "noticeId": "sanchuang-17-official",
+            "noticeHref": "assets/notices/detail.html?id=sanchuang-17-official#sanchuang-domestic--competition--campus",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.3chuang.net/#/rules#schedule",
+              "label": "三创赛官网赛事流程"
+            },
+            "start": "2027-03-01T00:00:00+08:00",
+            "end": "2027-04-10T23:59:59+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省级赛",
+            "phaseId": "sanchuang-domestic--competition--provincial",
+            "noticeId": "sanchuang-17-official",
+            "noticeHref": "assets/notices/detail.html?id=sanchuang-17-official#sanchuang-domestic--competition--provincial",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.3chuang.net/#/rules#schedule",
+              "label": "三创赛官网赛事流程"
+            },
+            "start": "2027-04-20T00:00:00+08:00",
+            "end": "2027-06-20T23:59:59+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛",
+            "phaseId": "sanchuang-domestic--national--2027",
+            "noticeId": "sanchuang-17-official",
+            "noticeHref": "assets/notices/detail.html?id=sanchuang-17-official#sanchuang-domestic--national--2027",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.3chuang.net/#/rules#schedule",
+              "label": "三创赛官网赛事流程"
+            },
+            "start": "2027-07-10T00:00:00+08:00",
+            "end": "2027-08-10T23:59:59+08:00"
+          }
+        ],
+        "noticeId": "sanchuang-api-2026-3chuang-notice-178",
+        "noticeHref": "assets/notices/detail.html?id=sanchuang-api-2026-3chuang-notice-178#sanchuang-api-2026-3chuang-notice-178--sanchuang-domestic--registration",
+        "noticeIds": [
+          "sanchuang-api-2026-3chuang-notice-178",
+          "sanchuang-17-official"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "sanchuang-international",
+      "name": "国际赛",
+      "task": "面向国内外高校在校生，采用中文与英语或参赛国官方用语双语举行；报名截止以国际赛指南为准",
+      "entry": {
+        "href": "https://www.3chuang.net/",
+        "label": "查看国际赛指南"
+      },
+      "detail": {
+        "href": "https://www.3chuang.net/#/rules",
+        "label": "查看国际赛规则"
+      },
+      "source": {
+        "label": "三创赛官网 · 竞赛规则",
+        "href": "https://www.3chuang.net/#/rules"
+      },
+      "modules": [],
+      "override": ""
+    }
+  ],
+  "modules": [
+    {
+      "href": "https://www.3chuang.net/#/rules",
+      "label": "竞赛规则",
+      "note": "三类赛事、组队限制与三级赛制"
+    },
+    {
+      "href": "https://www.3chuang.net/#/resource-download",
+      "label": "资料下载",
+      "note": "项目报告书、承诺书与各级赛表格"
+    }
+  ],
+  "source": {
+    "label": "三创赛官网",
+    "href": "https://www.3chuang.net/"
+  },
+  "archiveOrder": 10
+}

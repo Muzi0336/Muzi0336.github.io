@@ -1,0 +1,45 @@
+{
+  "id": "catalog-analysis-2023-main-079",
+  "name": "全国职业院校技能大赛",
+  "domain": "全国赛事",
+  "status": "目录已收录，待补官网来源",
+  "summary": "来源：附件1 · 2023 竞赛目录第 79 项。高职赛。尚未配置可验证的官方采集来源，先保留目录、分类与去重关系。",
+  "stats": [
+    "附件1 · 2023 竞赛目录",
+    "全国目录",
+    "第 79 项"
+  ],
+  "entry": {
+    "href": "",
+    "label": "查看赛事来源"
+  },
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-main-079-status",
+      "name": "赛事信息",
+      "task": "官网来源、赛道与赛程待补充。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ],
+  "modules": [
+    {
+      "href": "",
+      "label": "附件1 · 2023 竞赛目录",
+      "note": "《2023全国普通高校大学生竞赛分析报告》竞赛目录"
+    }
+  ],
+  "source": {
+    "label": "附件1 · 2023 竞赛目录",
+    "href": ""
+  },
+  "catalog": {
+    "documentId": "analysis-2023-main",
+    "documentTitle": "《2023全国普通高校大学生竞赛分析报告》竞赛目录",
+    "no": 79,
+    "category": "national",
+    "sourceLabel": "附件1 · 2023 竞赛目录"
+  },
+  "archiveOrder": 8079
+}

@@ -136,5 +136,82 @@
     "label": "华为 ICT 大赛官网",
     "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132004"
   },
+  "automation": {
+    "collectionOrder": 90,
+    "sources": [
+      {
+        "id": "huawei-ict-manual",
+        "collectionOrder": 90,
+        "parser": "html",
+        "family": "huawei-ict",
+        "tier": "primary",
+        "title": "华为 ICT 大赛 · 2026–2027 官方手册",
+        "url": "https://e.huawei.com/cn/documents/others/d669576d54064e609b5b87924aa24be2",
+        "hosts": [
+          "e.huawei.com"
+        ],
+        "attachmentHosts": [
+          "e-file.huawei.com"
+        ],
+        "documentAttachments": true,
+        "limits": {
+          "maxPages": 1,
+          "maxDetails": 1,
+          "maxBytes": 2097152,
+          "timeoutMs": 60000,
+          "maxAttachmentsPerNotice": 1,
+          "maxAttachmentBytes": 20971520,
+          "maxPdfPages": 18,
+          "maxOcrPages": 4,
+          "ocrDpi": 150
+        },
+        "extract": {
+          "attachments": true,
+          "attachmentKinds": [
+            "pdf",
+            "doc",
+            "docx"
+          ],
+          "contentStartRegex": "下载 \\(15\\.7MB\\)",
+          "contentEndRegex": "单页模式",
+          "documentOnly": true,
+          "matchTargets": [
+            { "contestId": "huawei-ict-2026", "trackId": "huawei-ict-2026-practice" },
+            { "contestId": "huawei-ict-2026", "trackId": "huawei-ict-2026-innovation" },
+            { "contestId": "huawei-ict-2026", "trackId": "huawei-ict-2026-programming" },
+            { "contestId": "huawei-ict-2026", "trackId": "huawei-ict-2026-challenge" },
+            { "contestId": "huawei-ict-2026", "trackId": "huawei-ict-2026-operator" },
+            { "contestId": "huawei-ict-2026", "trackId": "huawei-ict-2026-elite" },
+            { "contestId": "huawei-ict-2026", "trackId": "huawei-ict-2026-teaching" }
+          ],
+          "scope": {
+            "season": "2026–2027",
+            "region": "全球",
+            "group": "",
+            "stage": "全部阶段"
+          },
+          "rules": []
+        }
+      }
+    ],
+    "trackTargets": [
+      { "contestId": "huawei-ict-2026", "trackId": "huawei-ict-2026-practice", "aliases": ["实践赛"] },
+      { "contestId": "huawei-ict-2026", "trackId": "huawei-ict-2026-innovation", "aliases": ["创新赛"] },
+      { "contestId": "huawei-ict-2026", "trackId": "huawei-ict-2026-programming", "aliases": ["编程赛"] },
+      { "contestId": "huawei-ict-2026", "trackId": "huawei-ict-2026-challenge", "aliases": ["挑战赛"] },
+      { "contestId": "huawei-ict-2026", "trackId": "huawei-ict-2026-operator", "aliases": ["算子赛"] },
+      { "contestId": "huawei-ict-2026", "trackId": "huawei-ict-2026-elite", "aliases": ["精英赛"] },
+      { "contestId": "huawei-ict-2026", "trackId": "huawei-ict-2026-teaching", "aliases": ["教学赛"] }
+    ],
+    "coverage": [
+      { "contestId": "huawei-ict-2026", "trackId": "huawei-ict-2026-practice", "status": "enabled", "sourceIds": ["huawei-ict-manual"], "urls": ["https://e.huawei.com/cn/documents/others/d669576d54064e609b5b87924aa24be2"], "reason": "official manual enabled" },
+      { "contestId": "huawei-ict-2026", "trackId": "huawei-ict-2026-innovation", "status": "enabled", "sourceIds": ["huawei-ict-manual"], "urls": ["https://e.huawei.com/cn/documents/others/d669576d54064e609b5b87924aa24be2"], "reason": "official manual enabled" },
+      { "contestId": "huawei-ict-2026", "trackId": "huawei-ict-2026-programming", "status": "enabled", "sourceIds": ["huawei-ict-manual"], "urls": ["https://e.huawei.com/cn/documents/others/d669576d54064e609b5b87924aa24be2"], "reason": "official manual enabled" },
+      { "contestId": "huawei-ict-2026", "trackId": "huawei-ict-2026-challenge", "status": "enabled", "sourceIds": ["huawei-ict-manual"], "urls": ["https://e.huawei.com/cn/documents/others/d669576d54064e609b5b87924aa24be2"], "reason": "official manual enabled" },
+      { "contestId": "huawei-ict-2026", "trackId": "huawei-ict-2026-operator", "status": "enabled", "sourceIds": ["huawei-ict-manual"], "urls": ["https://e.huawei.com/cn/documents/others/d669576d54064e609b5b87924aa24be2"], "reason": "official manual enabled" },
+      { "contestId": "huawei-ict-2026", "trackId": "huawei-ict-2026-elite", "status": "enabled", "sourceIds": ["huawei-ict-manual"], "urls": ["https://e.huawei.com/cn/documents/others/d669576d54064e609b5b87924aa24be2"], "reason": "official manual enabled" },
+      { "contestId": "huawei-ict-2026", "trackId": "huawei-ict-2026-teaching", "status": "enabled", "sourceIds": ["huawei-ict-manual"], "urls": ["https://e.huawei.com/cn/documents/others/d669576d54064e609b5b87924aa24be2"], "reason": "official manual enabled" }
+    ]
+  },
   "archiveOrder": 90
 }

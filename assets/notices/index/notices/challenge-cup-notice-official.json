@@ -1,0 +1,225 @@
+{
+  "revision": 4,
+  "recordedAt": "2026-12-02T18:00:55.076Z",
+  "archivedAt": "2026-12-02",
+  "status": "needs-review",
+  "kind": "official",
+  "title": "挑战杯官网 · 第二十届赛事通知",
+  "url": "https://www.tiaozhanbei.net/tzb/notice",
+  "publishedAt": null,
+  "summary": "第二十届“挑战杯”全国大学生课外学术科技作品竞赛联合发起高校名单 2025.11.15",
+  "reviewReason": "metadata-only-not-student-schedule, official-document-without-confirmed-schedule",
+  "contestId": "challenge-cup",
+  "trackId": "",
+  "contestName": "",
+  "trackName": "",
+  "attachments": [],
+  "materials": [
+    {
+      "label": "公告正文",
+      "locator": "https://www.tiaozhanbei.net/tzb/notice",
+      "path": "materials/95cbaab8084c10dd8602fdd3f875527592c9b55809953b919b21f9247b61a183.json",
+      "sha256": "95cbaab8084c10dd8602fdd3f875527592c9b55809953b919b21f9247b61a183"
+    }
+  ],
+  "scope": {
+    "season": "2027",
+    "region": "全国",
+    "group": "",
+    "stage": "全部阶段"
+  },
+  "relations": [],
+  "phases": [],
+  "contentHash": "9d011ced0d0059d9dee6237e27979a58d27c65f119d1c39b60f31ab3ac019e8b",
+  "metadataOnly": true,
+  "id": "challenge-cup-notice-official",
+  "sourceId": "challenge-cup-notice",
+  "source": {
+    "id": "challenge-cup-notice",
+    "title": "challenge-cup-notice",
+    "label": "challenge-cup-notice",
+    "url": "https://www.tiaozhanbei.net/tzb/notice",
+    "href": "https://www.tiaozhanbei.net/tzb/notice",
+    "season": "",
+    "family": "challenge-cup",
+    "tier": "primary"
+  },
+  "revisions": [
+    {
+      "revision": 1,
+      "recordedAt": "2026-12-02T16:43:39.116Z",
+      "archivedAt": "2026-12-02",
+      "status": "active",
+      "contentHash": "403e4a2e8be031ded7303bb8cd415a30e52104f0bb7a158c03ba1e330971d8f8",
+      "summary": "第二十届“挑战杯”全国大学生课外学术科技作品竞赛联合发起高校名单 2025.11.15"
+    },
+    {
+      "revision": 2,
+      "recordedAt": "2026-12-02T16:57:33.751Z",
+      "archivedAt": "2026-12-02",
+      "status": "active",
+      "contentHash": "33b20681db18b59281124e66021ad5622f36bbd8793eeb3d4e12aabf7f708297",
+      "summary": "第二十届“挑战杯”全国大学生课外学术科技作品竞赛联合发起高校名单 2025.11.15"
+    },
+    {
+      "revision": 3,
+      "recordedAt": "2026-12-02T17:11:47.265Z",
+      "archivedAt": "2026-12-02",
+      "status": "needs-review",
+      "contentHash": "283da5dd3cf3d61733e81be5b7b435efdcb8761e6b070cc34d3ed99b140fdce1",
+      "summary": "第二十届“挑战杯”全国大学生课外学术科技作品竞赛联合发起高校名单 2025.11.15"
+    },
+    {
+      "revision": 4,
+      "recordedAt": "2026-12-02T18:00:55.076Z",
+      "archivedAt": "2026-12-02",
+      "status": "needs-review",
+      "contentHash": "9d011ced0d0059d9dee6237e27979a58d27c65f119d1c39b60f31ab3ac019e8b",
+      "summary": "第二十届“挑战杯”全国大学生课外学术科技作品竞赛联合发起高校名单 2025.11.15"
+    }
+  ],
+  "stages": [],
+  "history": [
+    {
+      "revision": 1,
+      "recordedAt": "2026-12-02T16:43:39.116Z",
+      "archivedAt": "2026-12-02",
+      "status": "active",
+      "changes": [
+        {
+          "field": "attachments",
+          "from": null,
+          "to": "[{\"label\":\"抖音\",\"href\":\"https://www.tiaozhanbei.net/static/images/icons/bottom-social-dy.svg\",\"kind\":\"image\"},{\"label\":\"朋友圈\",\"href\":\"https://www.tiaozhanbei.net/static/images/icons/bottom-social-pyq.svg\",\"kind\":\"image\"},{\"label\":\"微博\",\"href\":\"https://www.tiaozhanbei.net/static/images/icons/bottom-social-wb.svg\",\"kind\":\"image\"},{\"label\":\"微信\",\"href\":\"https://www.tiaozhanbei.net/static/images/icons/bottom-social-wx.svg\",\"kind\":\"image\"},{\"label\":\"小红书\",\"href\":\"https://www.tiaozhanbei.net/static/images/icons/bottom-social-xhs.svg\",\"kind\":\"image\"},{\"label\":\">\",\"href\":\"https://www.tiaozhanbei.net/static/images/icons/bread-divide.svg\",\"kind\":\"image\"},{\"label\":\"event-notice.svg\",\"href\":\"https://www.tiaozhanbei.net/static/images/icons/event-notice.svg\",\"kind\":\"image\"},{\"label\":\"hot.svg\",\"href\":\"https://www.tiaozhanbei.net/static/images/icons/hot.svg\",\"kind\":\"image\"},{\"label\":\"new.svg\",\"href\":\"https://www.tiaozhanbei.net/static/images/icons/new.svg\",\"kind\":\"image\"},{\"label\":\"police\",\"href\":\"https://www.tiaozhanbei.net/static/images/mobile/police.png\",\"kind\":\"image\"},{\"label\":\"微信小程序\",\"href\":\"https://www.tiaozhanbei.net/static/images/pc/miniprogram-code.png\",\"kind\":\"image\"}]"
+        },
+        {
+          "field": "phase:challenge-cup-notice-official--challenge-cup-20--competition.countdownEligible",
+          "from": null,
+          "to": false
+        },
+        {
+          "field": "phase:challenge-cup-notice-official--challenge-cup-20--competition.evidence",
+          "from": null,
+          "to": "{\"kind\":\"official-notice\",\"locator\":\"notice:official#body\",\"label\":\"官方公告原文\",\"excerpt\":\"第二十届“挑战杯”全国大学生课外学术科技作品竞赛联合发起高校名单 2025.11.15\"}"
+        },
+        {
+          "field": "phase:challenge-cup-notice-official--challenge-cup-20--competition.label",
+          "from": null,
+          "to": "挑战杯官网 · 第二十届赛事通知"
+        },
+        {
+          "field": "phase:challenge-cup-notice-official--challenge-cup-20--competition.phase",
+          "from": null,
+          "to": "competition"
+        },
+        {
+          "field": "phase:challenge-cup-notice-official--challenge-cup-20--competition.status",
+          "from": null,
+          "to": "active"
+        },
+        {
+          "field": "phase:challenge-cup-notice-official--challenge-cup-20--competition.text",
+          "from": null,
+          "to": "第二十届“挑战杯”全国大学生课外学术科技作品竞赛联合发起高校名单 2025.11.15"
+        },
+        {
+          "field": "relations",
+          "from": null,
+          "to": "[]"
+        },
+        {
+          "field": "scope",
+          "from": null,
+          "to": "{\"season\":\"2027\",\"region\":\"全国\",\"group\":\"\",\"stage\":\"全部阶段\"}"
+        },
+        {
+          "field": "status",
+          "from": null,
+          "to": "active"
+        },
+        {
+          "field": "summary",
+          "from": null,
+          "to": "第二十届“挑战杯”全国大学生课外学术科技作品竞赛联合发起高校名单 2025.11.15"
+        },
+        {
+          "field": "title",
+          "from": null,
+          "to": "挑战杯官网 · 第二十届赛事通知"
+        },
+        {
+          "field": "url",
+          "from": null,
+          "to": "https://www.tiaozhanbei.net/tzb/notice"
+        }
+      ]
+    },
+    {
+      "revision": 2,
+      "recordedAt": "2026-12-02T16:57:33.751Z",
+      "archivedAt": "2026-12-02",
+      "status": "active",
+      "changes": [
+        {
+          "field": "attachments",
+          "from": "[{\"label\":\"抖音\",\"href\":\"https://www.tiaozhanbei.net/static/images/icons/bottom-social-dy.svg\",\"kind\":\"image\"},{\"label\":\"朋友圈\",\"href\":\"https://www.tiaozhanbei.net/static/images/icons/bottom-social-pyq.svg\",\"kind\":\"image\"},{\"label\":\"微博\",\"href\":\"https://www.tiaozhanbei.net/static/images/icons/bottom-social-wb.svg\",\"kind\":\"image\"},{\"label\":\"微信\",\"href\":\"https://www.tiaozhanbei.net/static/images/icons/bottom-social-wx.svg\",\"kind\":\"image\"},{\"label\":\"小红书\",\"href\":\"https://www.tiaozhanbei.net/static/images/icons/bottom-social-xhs.svg\",\"kind\":\"image\"},{\"label\":\">\",\"href\":\"https://www.tiaozhanbei.net/static/images/icons/bread-divide.svg\",\"kind\":\"image\"},{\"label\":\"event-notice.svg\",\"href\":\"https://www.tiaozhanbei.net/static/images/icons/event-notice.svg\",\"kind\":\"image\"},{\"label\":\"hot.svg\",\"href\":\"https://www.tiaozhanbei.net/static/images/icons/hot.svg\",\"kind\":\"image\"},{\"label\":\"new.svg\",\"href\":\"https://www.tiaozhanbei.net/static/images/icons/new.svg\",\"kind\":\"image\"},{\"label\":\"police\",\"href\":\"https://www.tiaozhanbei.net/static/images/mobile/police.png\",\"kind\":\"image\"},{\"label\":\"微信小程序\",\"href\":\"https://www.tiaozhanbei.net/static/images/pc/miniprogram-code.png\",\"kind\":\"image\"}]",
+          "to": "[]"
+        }
+      ]
+    },
+    {
+      "revision": 3,
+      "recordedAt": "2026-12-02T17:11:47.265Z",
+      "archivedAt": "2026-12-02",
+      "status": "needs-review",
+      "changes": [
+        {
+          "field": "phase:challenge-cup-notice-official--challenge-cup-20--competition.countdownEligible",
+          "from": false,
+          "to": null
+        },
+        {
+          "field": "phase:challenge-cup-notice-official--challenge-cup-20--competition.evidence",
+          "from": "{\"kind\":\"official-notice\",\"locator\":\"notice:official#body\",\"label\":\"官方公告原文\",\"excerpt\":\"第二十届“挑战杯”全国大学生课外学术科技作品竞赛联合发起高校名单 2025.11.15\"}",
+          "to": null
+        },
+        {
+          "field": "phase:challenge-cup-notice-official--challenge-cup-20--competition.label",
+          "from": "挑战杯官网 · 第二十届赛事通知",
+          "to": null
+        },
+        {
+          "field": "phase:challenge-cup-notice-official--challenge-cup-20--competition.phase",
+          "from": "competition",
+          "to": null
+        },
+        {
+          "field": "phase:challenge-cup-notice-official--challenge-cup-20--competition.status",
+          "from": "active",
+          "to": null
+        },
+        {
+          "field": "phase:challenge-cup-notice-official--challenge-cup-20--competition.text",
+          "from": "第二十届“挑战杯”全国大学生课外学术科技作品竞赛联合发起高校名单 2025.11.15",
+          "to": null
+        },
+        {
+          "field": "reviewReason",
+          "from": null,
+          "to": "metadata-only-not-student-schedule, official-document-without-confirmed-schedule"
+        },
+        {
+          "field": "status",
+          "from": "active",
+          "to": "needs-review"
+        }
+      ]
+    },
+    {
+      "revision": 4,
+      "recordedAt": "2026-12-02T18:00:55.076Z",
+      "archivedAt": "2026-12-02",
+      "status": "needs-review",
+      "changes": []
+    }
+  ]
+}

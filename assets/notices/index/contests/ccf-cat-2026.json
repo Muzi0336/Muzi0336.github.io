@@ -1,0 +1,224 @@
+{
+  "id": "ccf-cat-2026",
+  "name": "第七届 CCF 中国计算机应用技术大赛",
+  "domain": "全国赛事",
+  "status": "2026 全国总决赛已收录",
+  "summary": "2026 年全国总决赛在武汉华中科技大学举行，设算法精英、测试开发、网络安全运维三个个人赛道；总决赛为邀请制并免收参赛费。",
+  "stats": [
+    "第七届",
+    "3 个个人赛道",
+    "2026"
+  ],
+  "entry": {
+    "href": "https://ccf.org.cn/cat2026",
+    "label": "打开 CCF CAT 官网"
+  },
+  "tracks": [
+    {
+      "id": "ccf-cat-2026-algorithm",
+      "name": "算法精英",
+      "task": "个人赛；总决赛比赛内容、赛制与联赛保持一致",
+      "entry": {
+        "href": "https://ccf.org.cn/cat2026",
+        "label": "查看 CCF CAT 官网"
+      },
+      "source": {
+        "label": "CCF CAT 官网",
+        "href": "https://ccf.org.cn/cat2026"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "算法精英总决赛报名确认",
+            "phaseId": "ccf-cat-2026-algorithm--registration--confirmation",
+            "noticeId": "ccf-cat-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=ccf-cat-2026-official#ccf-cat-2026-algorithm--registration--confirmation",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ccf.org.cn/cat2026/news_d_3016",
+              "label": "CCF CAT 全国总决赛通知"
+            },
+            "start": "2026-07-15T00:00:00+08:00",
+            "end": "2026-07-24T23:59:59+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "算法精英全国总决赛",
+            "phaseId": "ccf-cat-2026-algorithm--national--final",
+            "noticeId": "ccf-cat-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=ccf-cat-2026-official#ccf-cat-2026-algorithm--national--final",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ccf.org.cn/cat2026/news_d_3013",
+              "label": "CCF CAT 全国总决赛赛事说明"
+            },
+            "start": "2026-08-07T13:00:00+08:00",
+            "end": "2026-08-07T17:00:00+08:00"
+          }
+        ],
+        "registrationStart": "2026-07-15T00:00:00+08:00",
+        "registrationEnd": "2026-07-24T23:59:59+08:00",
+        "examStart": "2026-08-07T13:00:00+08:00",
+        "examEnd": "2026-08-07T17:00:00+08:00",
+        "noticeId": "ccf-cat-2026-official",
+        "noticeHref": "assets/notices/detail.html?id=ccf-cat-2026-official#ccf-cat-2026-algorithm--registration--confirmation",
+        "noticeIds": [
+          "ccf-cat-2026-official"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "ccf-cat-2026-testing",
+      "name": "测试开发",
+      "task": "个人赛；总决赛统一使用承办院校电脑与指定编程环境",
+      "entry": {
+        "href": "https://ccf.org.cn/cat2026",
+        "label": "查看 CCF CAT 官网"
+      },
+      "source": {
+        "label": "CCF CAT 官网",
+        "href": "https://ccf.org.cn/cat2026"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "测试开发总决赛报名确认",
+            "phaseId": "ccf-cat-2026-testing--registration--confirmation",
+            "noticeId": "ccf-cat-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=ccf-cat-2026-official#ccf-cat-2026-testing--registration--confirmation",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ccf.org.cn/cat2026/news_d_3016",
+              "label": "CCF CAT 全国总决赛通知"
+            },
+            "start": "2026-07-15T00:00:00+08:00",
+            "end": "2026-07-24T23:59:59+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "测试开发全国总决赛",
+            "phaseId": "ccf-cat-2026-testing--national--final",
+            "noticeId": "ccf-cat-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=ccf-cat-2026-official#ccf-cat-2026-testing--national--final",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ccf.org.cn/cat2026/news_d_3013",
+              "label": "CCF CAT 全国总决赛赛事说明"
+            },
+            "start": "2026-08-07T13:00:00+08:00",
+            "end": "2026-08-07T17:00:00+08:00"
+          }
+        ],
+        "registrationStart": "2026-07-15T00:00:00+08:00",
+        "registrationEnd": "2026-07-24T23:59:59+08:00",
+        "examStart": "2026-08-07T13:00:00+08:00",
+        "examEnd": "2026-08-07T17:00:00+08:00",
+        "noticeId": "ccf-cat-2026-official",
+        "noticeHref": "assets/notices/detail.html?id=ccf-cat-2026-official#ccf-cat-2026-testing--registration--confirmation",
+        "noticeIds": [
+          "ccf-cat-2026-official"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "ccf-cat-2026-security",
+      "name": "网络安全运维",
+      "task": "个人赛；总决赛含虚拟实操环境，统一使用承办院校电脑",
+      "entry": {
+        "href": "https://ccf.org.cn/cat2026",
+        "label": "查看 CCF CAT 官网"
+      },
+      "source": {
+        "label": "CCF CAT 官网",
+        "href": "https://ccf.org.cn/cat2026"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "网络安全运维总决赛报名确认",
+            "phaseId": "ccf-cat-2026-security--registration--confirmation",
+            "noticeId": "ccf-cat-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=ccf-cat-2026-official#ccf-cat-2026-security--registration--confirmation",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ccf.org.cn/cat2026/news_d_3016",
+              "label": "CCF CAT 全国总决赛通知"
+            },
+            "start": "2026-07-15T00:00:00+08:00",
+            "end": "2026-07-24T23:59:59+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "网络安全运维全国总决赛",
+            "phaseId": "ccf-cat-2026-security--national--final",
+            "noticeId": "ccf-cat-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=ccf-cat-2026-official#ccf-cat-2026-security--national--final",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ccf.org.cn/cat2026/news_d_3013",
+              "label": "CCF CAT 全国总决赛赛事说明"
+            },
+            "start": "2026-08-07T13:00:00+08:00",
+            "end": "2026-08-07T17:00:00+08:00"
+          }
+        ],
+        "registrationStart": "2026-07-15T00:00:00+08:00",
+        "registrationEnd": "2026-07-24T23:59:59+08:00",
+        "examStart": "2026-08-07T13:00:00+08:00",
+        "examEnd": "2026-08-07T17:00:00+08:00",
+        "noticeId": "ccf-cat-2026-official",
+        "noticeHref": "assets/notices/detail.html?id=ccf-cat-2026-official#ccf-cat-2026-security--registration--confirmation",
+        "noticeIds": [
+          "ccf-cat-2026-official"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    }
+  ],
+  "modules": [
+    {
+      "href": "https://ccf.org.cn/cat2026/news_d_3016",
+      "label": "全国总决赛通知",
+      "note": "报名确认、时间地点与费用"
+    },
+    {
+      "href": "https://ccf.org.cn/cat2026/news_d_3013",
+      "label": "赛事详细说明",
+      "note": "三赛道、比赛方式与设备要求"
+    }
+  ],
+  "source": {
+    "label": "CCF CAT 官网",
+    "href": "https://ccf.org.cn/cat2026"
+  },
+  "archiveOrder": 65
+}

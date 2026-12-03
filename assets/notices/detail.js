@@ -205,6 +205,55 @@
       '<a href="' + escapeHtml(href('contests.html#notice-archive')) + '">返回通知档案</a></div>';
   }
 
+  function materialMarkup(notice) {
+    return (notice.materials || []).map(function (ref, index) {
+      return '<details class="notice-detail-material" data-material-index="' + index + '">' +
+        '<summary>' + escapeHtml(ref.label || '采集正文') + '</summary>' +
+        '<div data-material-body></div></details>';
+    }).join('');
+  }
+
+  function bindMaterials(notice) {
+    if (!(notice.materials || []).length) return;
+    main.querySelectorAll('[data-material-index]').forEach(function (element) {
+      element.addEventListener('toggle', function () {
+        if (!element.open || element.dataset.loading === '1') return;
+        element.dataset.loading = '1';
+        var target = element.querySelector('[data-material-body]');
+        var ref = notice.materials[Number(element.dataset.materialIndex)];
+        var controller = new AbortController();
+        var timer = setTimeout(function () { controller.abort(); }, 15000);
+        target.textContent = '正在读取正文…';
+        fetch(new URL(ref.path, window.location.href).href, { signal: controller.signal, cache: 'no-store' })
+          .then(function (response) {
+            if (!response.ok) throw new Error('正文读取失败');
+            return response.text();
+          }).then(function (text) {
+            return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text.replace(/\r\n?/g, '\n')))
+              .then(function (bytes) {
+                var hash = Array.from(new Uint8Array(bytes)).map(function (value) {
+                  return value.toString(16).padStart(2, '0');
+                }).join('');
+                if (hash !== ref.sha256) throw new Error('正文校验失败');
+                return JSON.parse(text);
+              });
+          }).then(function (material) {
+            if (material.schemaVersion !== 1 || !Array.isArray(material.blocks)) throw new Error('正文格式无效');
+            target.replaceChildren();
+            material.blocks.forEach(function (block) {
+              var paragraph = document.createElement('p');
+              paragraph.style.whiteSpace = 'pre-wrap';
+              paragraph.textContent = (block.page ? '第 ' + block.page + ' 页\n' : '') + block.text;
+              target.appendChild(paragraph);
+            });
+          }).catch(function (error) {
+            target.textContent = error.message + '，可重新展开重试或查看官方原文。';
+            element.dataset.loading = '0';
+          }).finally(function () { clearTimeout(timer); });
+      });
+    });
+  }
+
   function render() {
     var id = queryNoticeId();
     if (!id) {
@@ -310,6 +359,7 @@
       '</p></header>' +
       (attachmentMarkup ? '<div class="notice-detail-attachments"><b>附件</b>' +
         attachmentMarkup + '</div>' : '') +
+      materialMarkup(notice) +
       (revisionMarkup ? '<section class="notice-detail-revisions"><h2>修订记录</h2><ol>' +
         revisionMarkup + '</ol></section>' : '') +
       '<nav class="notice-detail-stage-nav" aria-label="通知阶段">' +
@@ -328,6 +378,7 @@
           escapeHtml(contest.entry.label || '赛事主页') + '</a>'
         : '') + relationMarkup + relatedMarkup + '</div></aside></article>';
     document.title = notice.title + '｜朝云暮辞';
+    bindMaterials(notice);
     var current = activeId ? document.getElementById(activeId) : null;
     if (current && typeof current.scrollIntoView === 'function') {
       current.scrollIntoView({ block: 'start' });

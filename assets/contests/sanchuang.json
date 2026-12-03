@@ -87,9 +87,12 @@
           "sanchuang-bodao.oss-cn-hangzhou.aliyuncs.com"
         ],
         "season": "2026–2027",
+        "noticeFilter": {
+          "excludeTitleRegex": "校赛|校内|院赛|学院赛|承办单位|承办院校|承办申请|宣传大使|模拟赛|双研会|邀请函|证书|特别行动|第十六届"
+        },
         "limits": {
           "maxPages": 1,
-          "maxDetails": 10,
+          "maxDetails": 50,
           "maxBytes": 2097152,
           "timeoutMs": 20000,
           "maxAttachmentsPerNotice": 20,
@@ -99,7 +102,7 @@
         },
         "extract": {
           "season": "2026–2027",
-          "recentLimit": 10,
+          "recentLimit": 50,
           "scope": {
             "season": "2026–2027",
             "region": "全国",

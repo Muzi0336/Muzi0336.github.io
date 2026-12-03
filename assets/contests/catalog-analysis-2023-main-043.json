@@ -1,0 +1,74 @@
+{
+  "id": "catalog-analysis-2023-main-043",
+  "catalogRef": {
+    "documentId": "analysis-2023-main",
+    "no": 43
+  },
+  "status": "官方公告采集中，赛道与赛程待审核",
+  "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
+  "entry": {
+    "href": "https://www.socchina.net/home?trackType=2",
+    "label": "官方公告"
+  },
+  "source": {
+    "label": "全国大学生嵌入式芯片与系统设计竞赛官网",
+    "href": "https://www.socchina.net/home?trackType=2"
+  },
+  "automation": {
+    "sources": [
+      {
+        "id": "catalog-analysis-2023-main-043-official",
+        "parser": "official-list",
+        "title": "全国大学生嵌入式芯片与系统设计竞赛官方公告",
+        "url": "https://www.socchina.net/home?trackType=2",
+        "hosts": [
+          "www.socchina.net"
+        ],
+        "attachmentHosts": [
+          "www.socchina.net",
+          "socoss.socchina.net"
+        ],
+        "family": "catalog-analysis-2023-main-043-official",
+        "tier": "primary",
+        "enabled": true,
+        "listing": {
+          "detailUrlRegex": "/details\\?id=[a-f0-9]+",
+          "titleRegex": "嵌入式.*(?:赛|竞赛)",
+          "identityQueryParams": [
+            "id"
+          ],
+          "contentPattern": "<div class=\"time\"[^>]*>[\\s\\S]*?</div>([\\s\\S]*?)<div class=\"other\""
+        },
+        "extract": {
+          "documentOnly": true,
+          "metadataOnly": true,
+          "contestId": "catalog-analysis-2023-main-043"
+        },
+        "limits": {
+          "maxPages": 3,
+          "maxDetails": 30,
+          "timeoutMs": 12000,
+          "sourceTimeoutMs": 120000,
+          "maxAttachmentsPerNotice": 6,
+          "maxPdfPages": 30,
+          "maxOcrPages": 10
+        }
+      }
+    ],
+    "trackTargets": [],
+    "coverage": [
+      {
+        "contestId": "catalog-analysis-2023-main-043",
+        "trackId": "catalog-analysis-2023-main-043-status",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-043-official"
+        ],
+        "urls": [
+          "https://www.socchina.net/home?trackType=2"
+        ],
+        "reason": "Official content collector enabled; full information and all track coverage remain subject to audit."
+      }
+    ]
+  }
+}

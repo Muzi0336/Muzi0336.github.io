@@ -8,6 +8,37 @@ const root = path.resolve(__dirname, '..');
 const collector = require(path.join(root, 'assets', 'notices', '_build', 'collector.cjs'));
 const sources = require(path.join(root, 'assets', 'notices', '_build', 'source-config.cjs'));
 
+test('live expanded Lanqiao sources preserve API windows and uncertain month precision',
+  { skip: process.env.NOTICE_LIVE_SOURCES !== '1' },
+  async () => {
+    const config = sources.loadSourceConfig();
+    for (const id of ['lanqiao-ai-api', 'lanqiao-digital-api']) {
+      const source = config.sources.find((entry) => entry.id === id);
+      const result = await collector.collectAll({
+        sourceConfig: { ...config, sources: [source] },
+        maxTotalMs: 25000, sourceTimeoutMs: 20000, downloadDocuments: false
+      });
+      assert.equal(result.failures.length, 0, JSON.stringify(result.failures));
+      assert.deepEqual(result.items.map((item) => Number(item.officialId.replace('match-', ''))).sort(),
+        source.extract.matchIds.slice().sort());
+      for (const item of result.items) {
+        assert.equal(item.factRecords.length, 2);
+        assert.ok(item.factRecords.every((fact) => fact.phase === 'registration'));
+        assert.ok(item.factRecords.every((fact) => fact.evidence.excerpt.includes('itemApply')));
+        assert.equal(item.factRecords[0].trackId, source.extract.trackId);
+      }
+    }
+    const source = config.sources.find((entry) => entry.id === 'lanqiao-design-source');
+    const result = await collector.collectAll({
+      sourceConfig: { ...config, sources: [source] },
+      maxTotalMs: 25000, sourceTimeoutMs: 20000
+    });
+    assert.equal(result.failures.length, 0, JSON.stringify(result.failures));
+    assert.equal(result.items.length, 1);
+    assert.equal(result.items[0].factRecords.length, 0);
+    assert.ok(result.items[0].review.reasons.includes('official-month-range-needs-review'));
+  });
+
 test('live official HTML sources report bounded extraction availability',
   { skip: process.env.NOTICE_LIVE_SOURCES !== '1' },
   async (t) => {
@@ -79,9 +110,7 @@ test('live Sanchuang official JSON API extracts registration start only',
       item.officialId === '3chuang-notice-180');
     assert.equal(start.factRecords.find((record) =>
       record.field === 'registrationStart').value, '2026-11-01');
-    assert.equal(organizer.factRecords.length, 0);
-    assert.equal(organizer.review.reasons.includes(
-      'organizer-application-not-student-registration'), true);
+    assert.equal(organizer, undefined, 'organizer notices are excluded before enrichment');
     assert.ok(registrationNotice.attachments.some((attachment) =>
       attachment.downloaded === true));
     assert.ok(registrationNotice.documents.length > 0);

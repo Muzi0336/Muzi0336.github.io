@@ -1,0 +1,82 @@
+{
+  "id": "catalog-analysis-2023-observation-019",
+  "catalogRef": {
+    "documentId": "analysis-2023-observation",
+    "no": 19
+  },
+  "status": "官方公告采集中，赛道与赛程待审核",
+  "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
+  "entry": {
+    "href": "https://www.cms.org.cn/article/getlist.html?cid=34&page=1&pageSize=12",
+    "label": "官方公告"
+  },
+  "source": {
+    "label": "全国大学生数学竞赛官网",
+    "href": "https://www.cms.org.cn/article/getlist.html?cid=34&page=1&pageSize=12"
+  },
+  "automation": {
+    "sources": [
+      {
+        "id": "catalog-analysis-2023-observation-019-official",
+        "parser": "official-json",
+        "title": "全国大学生数学竞赛官方公告",
+        "url": "https://www.cms.org.cn/article/getlist.html?cid=34&page=1&pageSize=12",
+        "hosts": [
+          "www.cms.org.cn"
+        ],
+        "attachmentHosts": [
+          "www.cms.org.cn"
+        ],
+        "family": "catalog-analysis-2023-observation-019-official",
+        "tier": "primary",
+        "enabled": true,
+        "listing": {
+          "titleRegex": "全国大学生数学竞赛|第十六全国大学生数学竞赛",
+          "json": {
+            "pageParam": "page",
+            "itemsPath": "data.list",
+            "pageCountPath": "data.pageCount",
+            "titlePath": "title",
+            "urlPath": "link",
+            "datePath": "date",
+            "successPath": "code",
+            "successValue": 200
+          },
+          "contentPattern": "<div[^>]+id=\"article\"[^>]*>([\\s\\S]*?)<div class=\"article_bottom_btn\""
+        },
+        "extract": {
+          "documentOnly": true,
+          "metadataOnly": true,
+          "contestId": "catalog-analysis-2023-observation-019"
+        },
+        "noticeFilter": {
+          "excludeTitleRegex": "教师|组织奖|贡献奖|培训|校内|校赛"
+        },
+        "limits": {
+          "maxPages": 3,
+          "maxDetails": 30,
+          "timeoutMs": 12000,
+          "sourceTimeoutMs": 120000,
+          "maxAttachmentsPerNotice": 6,
+          "maxPdfPages": 30,
+          "maxOcrPages": 10
+        }
+      }
+    ],
+    "trackTargets": [],
+    "coverage": [
+      {
+        "contestId": "catalog-analysis-2023-observation-019",
+        "trackId": "catalog-analysis-2023-observation-019-status",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-019-official"
+        ],
+        "urls": [
+          "https://www.cms.org.cn/article/getlist.html?cid=34&page=1&pageSize=12"
+        ],
+        "reason": "Official content collector enabled; full information and all track coverage remain subject to audit."
+      }
+    ]
+  }
+}

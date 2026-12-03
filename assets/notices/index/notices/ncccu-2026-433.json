@@ -1,0 +1,341 @@
+{
+  "revision": 3,
+  "recordedAt": "2026-11-29T15:30:00.000Z",
+  "archivedAt": "2026-11-29",
+  "status": "active",
+  "kind": "official",
+  "title": "【国赛/决赛通知】大数据挑战赛",
+  "url": "https://www.ncccu.org.cn/index/Cms/content.html?id=433",
+  "publishedAt": "2026-11-11",
+  "summary": "大数据挑战赛国赛/决赛为 2026-11-13 17:00 至 11-18，公示时间为 12 月中下旬。",
+  "reviewReason": "",
+  "contestId": "computer-challenge",
+  "trackId": "computer-challenge-big-data",
+  "contestName": "",
+  "trackName": "",
+  "attachments": [
+    {
+      "label": "【国赛（决赛）通知】大数据挑战赛 .pdf",
+      "href": "https://ncccu2026.oss-cn-zhangjiakou.aliyuncs.com/ueditor/20261111/05d6bf08b48e6ccb4c963dfcbab45b52.pdf",
+      "kind": "pdf",
+      "digest": "e4b8509e14b445ae386ce3dd0277fcedbfa2a2513b7fbed780524212e3255e03",
+      "extraction": "manual-review"
+    },
+    {
+      "label": "a38115d59c7d8d8d7196dbfdf7f6d85f.png",
+      "href": "https://ncccu2026.oss-cn-zhangjiakou.aliyuncs.com/ueditor/20261111/a38115d59c7d8d8d7196dbfdf7f6d85f.png",
+      "kind": "image"
+    }
+  ],
+  "relations": [],
+  "phases": [
+    {
+      "contestId": "computer-challenge",
+      "trackId": "computer-challenge-big-data",
+      "phase": "national",
+      "status": "active",
+      "evidence": {
+        "kind": "official-document",
+        "locator": "https://ncccu2026.oss-cn-zhangjiakou.aliyuncs.com/ueditor/20261111/05d6bf08b48e6ccb4c963dfcbab45b52.pdf#page=1",
+        "label": "官方 PDF 通知第 1 页",
+        "excerpt": "大数据挑战赛国赛/决赛将于2026年11月13日17点—11月18日在全国举行"
+      },
+      "noticeHref": "assets/notices/detail.html?id=ncccu-2026-433#ncccu-2026-433--computer-challenge-big-data--national",
+      "countdownEligible": true,
+      "id": "ncccu-2026-433--computer-challenge-big-data--national",
+      "label": "国赛 / 决赛",
+      "start": "2026-11-13T17:00:00+08:00",
+      "end": "2026-11-18",
+      "excerpt": "大数据挑战赛国赛/决赛将于2026年11月13日17点—11月18日在全国举行"
+    }
+  ],
+  "contentHash": "abe82f0274d62952749d1cbbd39ba454d5e0552dcbd24ac665d3261c0e6ce0d3",
+  "id": "ncccu-2026-433",
+  "sourceId": "ncccu-2026",
+  "source": {
+    "id": "ncccu-2026",
+    "title": "全国高校计算机能力挑战赛官网",
+    "label": "全国高校计算机能力挑战赛官网",
+    "url": "https://www.ncccu.org.cn/",
+    "href": "https://www.ncccu.org.cn/",
+    "season": ""
+  },
+  "revisions": [
+    {
+      "revision": 1,
+      "recordedAt": null,
+      "archivedAt": "2026-11-29",
+      "status": "needs-review",
+      "contentHash": "a4a5ad8aa57aebf2f4bdcdd0af5cb5e9ab303cbb6f253cf6f77ff232b585f59c",
+      "summary": "公告正文仅提供附件，附件中的阶段日期尚未核实"
+    },
+    {
+      "revision": 2,
+      "recordedAt": "2026-11-29T09:55:37.117Z",
+      "archivedAt": "2026-11-29",
+      "status": "needs-review",
+      "contentHash": "b3a2701b5ad7a59ca1ae0cadb1a8e2319abdc4b291300e27083ef851ef0297ea",
+      "summary": "点击下载文件： 【国赛（决赛）通知】大数据挑战赛 .pdf"
+    },
+    {
+      "revision": 3,
+      "recordedAt": "2026-11-29T15:30:00.000Z",
+      "archivedAt": "2026-11-29",
+      "status": "active",
+      "contentHash": "abe82f0274d62952749d1cbbd39ba454d5e0552dcbd24ac665d3261c0e6ce0d3",
+      "summary": "大数据挑战赛国赛/决赛为 2026-11-13 17:00 至 11-18，公示时间为 12 月中下旬。"
+    }
+  ],
+  "stages": [
+    {
+      "contestId": "computer-challenge",
+      "trackId": "computer-challenge-big-data",
+      "phase": "national",
+      "status": "active",
+      "evidence": {
+        "kind": "official-document",
+        "locator": "https://ncccu2026.oss-cn-zhangjiakou.aliyuncs.com/ueditor/20261111/05d6bf08b48e6ccb4c963dfcbab45b52.pdf#page=1",
+        "label": "官方 PDF 通知第 1 页",
+        "excerpt": "大数据挑战赛国赛/决赛将于2026年11月13日17点—11月18日在全国举行"
+      },
+      "noticeHref": "assets/notices/detail.html?id=ncccu-2026-433#ncccu-2026-433--computer-challenge-big-data--national",
+      "countdownEligible": true,
+      "id": "ncccu-2026-433--computer-challenge-big-data--national",
+      "label": "国赛 / 决赛",
+      "start": "2026-11-13T17:00:00+08:00",
+      "end": "2026-11-18",
+      "excerpt": "大数据挑战赛国赛/决赛将于2026年11月13日17点—11月18日在全国举行"
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "recordedAt": null,
+      "archivedAt": "2026-11-29",
+      "status": "needs-review",
+      "changes": [
+        {
+          "field": "attachments",
+          "from": null,
+          "to": "[]"
+        },
+        {
+          "field": "phase:ncccu-2026-433--annex--computer-challenge-big-data.countdownEligible",
+          "from": null,
+          "to": false
+        },
+        {
+          "field": "phase:ncccu-2026-433--annex--computer-challenge-big-data.evidence",
+          "from": null,
+          "to": "{\"kind\":\"notice-metadata\",\"locator\":\"archive:ncccu-2026-433#published-metadata\",\"label\":\"公告附件元数据；未从正文提取阶段日期\"}"
+        },
+        {
+          "field": "phase:ncccu-2026-433--annex--computer-challenge-big-data.label",
+          "from": null,
+          "to": "附件公告（阶段待核查）"
+        },
+        {
+          "field": "phase:ncccu-2026-433--annex--computer-challenge-big-data.phase",
+          "from": null,
+          "to": "announcement"
+        },
+        {
+          "field": "phase:ncccu-2026-433--annex--computer-challenge-big-data.status",
+          "from": null,
+          "to": "needs-review"
+        },
+        {
+          "field": "phase:ncccu-2026-433--annex--computer-challenge-big-data.text",
+          "from": null,
+          "to": "附件内容尚未核实，本公告不进入有效赛程或倒计时。"
+        },
+        {
+          "field": "publishedAt",
+          "from": null,
+          "to": "2026-11-11"
+        },
+        {
+          "field": "relations",
+          "from": null,
+          "to": "[{\"type\":\"relates-to\",\"noticeId\":\"ncccu-2026-official\",\"revision\":1,\"status\":\"resolved\"}]"
+        },
+        {
+          "field": "reviewReason",
+          "from": null,
+          "to": "公告正文仅提供附件，附件中的阶段日期尚未核实"
+        },
+        {
+          "field": "status",
+          "from": null,
+          "to": "needs-review"
+        },
+        {
+          "field": "summary",
+          "from": null,
+          "to": "公告正文仅提供附件，附件中的阶段日期尚未核实"
+        },
+        {
+          "field": "title",
+          "from": null,
+          "to": "【国赛/决赛通知】大数据挑战赛"
+        },
+        {
+          "field": "url",
+          "from": null,
+          "to": "https://www.ncccu.org.cn/index/Cms/content.html?id=433"
+        }
+      ]
+    },
+    {
+      "revision": 2,
+      "recordedAt": "2026-11-29T09:55:37.117Z",
+      "archivedAt": "2026-11-29",
+      "status": "needs-review",
+      "changes": [
+        {
+          "field": "attachments",
+          "from": "[]",
+          "to": "[{\"label\":\"【国赛（决赛）通知】大数据挑战赛 .pdf\",\"href\":\"https://ncccu2026.oss-cn-zhangjiakou.aliyuncs.com/ueditor/20261111/05d6bf08b48e6ccb4c963dfcbab45b52.pdf\",\"kind\":\"pdf\"},{\"label\":\"a38115d59c7d8d8d7196dbfdf7f6d85f.png\",\"href\":\"https://ncccu2026.oss-cn-zhangjiakou.aliyuncs.com/ueditor/20261111/a38115d59c7d8d8d7196dbfdf7f6d85f.png\",\"kind\":\"image\"}]"
+        },
+        {
+          "field": "phase:ncccu-2026-433--computer-challenge-big-data--national.countdownEligible",
+          "from": null,
+          "to": false
+        },
+        {
+          "field": "phase:ncccu-2026-433--computer-challenge-big-data--national.evidence",
+          "from": null,
+          "to": "{\"kind\":\"official-notice\",\"locator\":\"notice:433#body\",\"label\":\"官方公告原文\"}"
+        },
+        {
+          "field": "phase:ncccu-2026-433--computer-challenge-big-data--national.label",
+          "from": null,
+          "to": "【国赛/决赛通知】大数据挑战赛"
+        },
+        {
+          "field": "phase:ncccu-2026-433--computer-challenge-big-data--national.phase",
+          "from": null,
+          "to": "national"
+        },
+        {
+          "field": "phase:ncccu-2026-433--computer-challenge-big-data--national.status",
+          "from": null,
+          "to": "needs-review"
+        },
+        {
+          "field": "phase:ncccu-2026-433--computer-challenge-big-data--national.text",
+          "from": null,
+          "to": "点击下载文件： 【国赛（决赛）通知】大数据挑战赛 .pdf"
+        },
+        {
+          "field": "relations",
+          "from": "[{\"type\":\"relates-to\",\"noticeId\":\"ncccu-2026-official\",\"revision\":1,\"status\":\"resolved\"}]",
+          "to": "[]"
+        },
+        {
+          "field": "reviewReason",
+          "from": "公告正文仅提供附件，附件中的阶段日期尚未核实",
+          "to": "official-attachment, schedule-date-unknown"
+        },
+        {
+          "field": "summary",
+          "from": "公告正文仅提供附件，附件中的阶段日期尚未核实",
+          "to": "点击下载文件： 【国赛（决赛）通知】大数据挑战赛 .pdf"
+        }
+      ]
+    },
+    {
+      "revision": 3,
+      "recordedAt": "2026-11-29T15:30:00.000Z",
+      "archivedAt": "2026-11-29",
+      "status": "active",
+      "changes": [
+        {
+          "field": "attachments",
+          "from": "[{\"label\":\"【国赛（决赛）通知】大数据挑战赛 .pdf\",\"href\":\"https://ncccu2026.oss-cn-zhangjiakou.aliyuncs.com/ueditor/20261111/05d6bf08b48e6ccb4c963dfcbab45b52.pdf\",\"kind\":\"pdf\"},{\"label\":\"a38115d59c7d8d8d7196dbfdf7f6d85f.png\",\"href\":\"https://ncccu2026.oss-cn-zhangjiakou.aliyuncs.com/ueditor/20261111/a38115d59c7d8d8d7196dbfdf7f6d85f.png\",\"kind\":\"image\"}]",
+          "to": "[{\"label\":\"【国赛（决赛）通知】大数据挑战赛 .pdf\",\"href\":\"https://ncccu2026.oss-cn-zhangjiakou.aliyuncs.com/ueditor/20261111/05d6bf08b48e6ccb4c963dfcbab45b52.pdf\",\"kind\":\"pdf\",\"digest\":\"e4b8509e14b445ae386ce3dd0277fcedbfa2a2513b7fbed780524212e3255e03\",\"extraction\":\"manual-review\"},{\"label\":\"a38115d59c7d8d8d7196dbfdf7f6d85f.png\",\"href\":\"https://ncccu2026.oss-cn-zhangjiakou.aliyuncs.com/ueditor/20261111/a38115d59c7d8d8d7196dbfdf7f6d85f.png\",\"kind\":\"image\"}]"
+        },
+        {
+          "field": "phase:ncccu-2026-433--annex--computer-challenge-big-data.countdownEligible",
+          "from": false,
+          "to": null
+        },
+        {
+          "field": "phase:ncccu-2026-433--annex--computer-challenge-big-data.evidence",
+          "from": "{\"kind\":\"notice-metadata\",\"locator\":\"archive:ncccu-2026-433#published-metadata\",\"label\":\"公告附件元数据；未从正文提取阶段日期\"}",
+          "to": null
+        },
+        {
+          "field": "phase:ncccu-2026-433--annex--computer-challenge-big-data.label",
+          "from": "附件公告（阶段待核查）",
+          "to": null
+        },
+        {
+          "field": "phase:ncccu-2026-433--annex--computer-challenge-big-data.phase",
+          "from": "announcement",
+          "to": null
+        },
+        {
+          "field": "phase:ncccu-2026-433--annex--computer-challenge-big-data.status",
+          "from": "needs-review",
+          "to": null
+        },
+        {
+          "field": "phase:ncccu-2026-433--annex--computer-challenge-big-data.text",
+          "from": "附件内容尚未核实，本公告不进入有效赛程或倒计时。",
+          "to": null
+        },
+        {
+          "field": "phase:ncccu-2026-433--computer-challenge-big-data--national.countdownEligible",
+          "from": false,
+          "to": true
+        },
+        {
+          "field": "phase:ncccu-2026-433--computer-challenge-big-data--national.end",
+          "from": null,
+          "to": "2026-11-18"
+        },
+        {
+          "field": "phase:ncccu-2026-433--computer-challenge-big-data--national.evidence",
+          "from": "{\"kind\":\"official-notice\",\"locator\":\"notice:433#body\",\"label\":\"官方公告原文\"}",
+          "to": "{\"kind\":\"official-document\",\"locator\":\"https://ncccu2026.oss-cn-zhangjiakou.aliyuncs.com/ueditor/20261111/05d6bf08b48e6ccb4c963dfcbab45b52.pdf#page=1\",\"label\":\"官方 PDF 通知第 1 页\",\"excerpt\":\"大数据挑战赛国赛/决赛将于2026年11月13日17点—11月18日在全国举行\"}"
+        },
+        {
+          "field": "phase:ncccu-2026-433--computer-challenge-big-data--national.label",
+          "from": "【国赛/决赛通知】大数据挑战赛",
+          "to": "国赛 / 决赛"
+        },
+        {
+          "field": "phase:ncccu-2026-433--computer-challenge-big-data--national.start",
+          "from": null,
+          "to": "2026-11-13T17:00:00+08:00"
+        },
+        {
+          "field": "phase:ncccu-2026-433--computer-challenge-big-data--national.status",
+          "from": "needs-review",
+          "to": "active"
+        },
+        {
+          "field": "phase:ncccu-2026-433--computer-challenge-big-data--national.text",
+          "from": "点击下载文件： 【国赛（决赛）通知】大数据挑战赛 .pdf",
+          "to": null
+        },
+        {
+          "field": "reviewReason",
+          "from": "official-attachment, schedule-date-unknown",
+          "to": null
+        },
+        {
+          "field": "status",
+          "from": "needs-review",
+          "to": "active"
+        },
+        {
+          "field": "summary",
+          "from": "点击下载文件： 【国赛（决赛）通知】大数据挑战赛 .pdf",
+          "to": "大数据挑战赛国赛/决赛为 2026-11-13 17:00 至 11-18，公示时间为 12 月中下旬。"
+        }
+      ]
+    }
+  ]
+}

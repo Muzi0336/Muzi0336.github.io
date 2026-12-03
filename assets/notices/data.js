@@ -4,7 +4,7 @@
 
   var REFRESH_MS = 5 * 60 * 1000;
   var RETRY_MS = 60 * 1000;
-  var FETCH_TIMEOUT_MS = 8000;
+  var FETCH_TIMEOUT_MS = 60000;
   var currentScript = typeof document !== 'undefined'
     ? (document.currentScript || document.querySelector('script[src*="assets/notices/data.js"]'))
     : null;
@@ -235,6 +235,10 @@
       source: sourceFor(notice),
       url: safeHref(notice.url),
       attachments: linkList(notice.attachments || notice.files),
+      materials: Array.isArray(notice.materials) ? notice.materials.filter(function (ref) {
+        return ref && /^materials\/[a-f0-9]{64}\.json$/.test(ref.path) &&
+          ref.path === 'materials/' + ref.sha256 + '.json';
+      }) : [],
       related: linkList(notice.related || notice.relatedLinks),
       relations: normalizeRelations(notice.relations),
       noticeHref: safeHref(notice.noticeHref || notice.href) ||
@@ -365,7 +369,7 @@
         fail('通知索引读取失败' + (response && response.status ? '（HTTP ' + response.status + '）' : '') + '。');
       }
       return response.json();
-    }).then(function (payload) {
+    }).then(function (payload) { return expandIndex(payload, controller && controller.signal); }).then(function (payload) {
       return applyIndex(validateIndex(payload), { status: responseStatus });
     }).catch(function (error) {
       scheduleRetry();
@@ -375,6 +379,50 @@
       state.loading = null;
     });
     return state.loading;
+  }
+
+  function expandIndex(payload, signal) {
+    if (!payload || payload.schemaVersion !== 2) return Promise.resolve(payload);
+    validateIndex(payload);
+    var jobs = [];
+    var expanded = { contests: [], notices: [] };
+    ['contests', 'notices'].forEach(function (kind) {
+      payload[kind].forEach(function (ref, position) {
+        if (!ref || !new RegExp('^index/' + kind + '/[a-z0-9][a-z0-9._-]*\\.json$').test(ref.path) ||
+            !/^[a-f0-9]{64}$/.test(ref.sha256)) fail('通知索引分片地址无效。');
+        jobs.push(function () {
+          if (signal && signal.aborted) fail('通知索引读取超时。');
+          var url = new URL(ref.path, new URL(indexUrl, window.location.href));
+          url.searchParams.set('v', ref.sha256);
+          return fetch(url.href, { cache: 'no-store', credentials: 'same-origin', signal: signal }).then(function (response) {
+            if (!response.ok) fail('通知数据分片读取失败。');
+            return response.text();
+          }).then(function (source) {
+            var normalized = source.replace(/\r\n?/g, '\n');
+            var verified = window.crypto && window.crypto.subtle
+              ? window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(normalized)).then(function (bytes) {
+                var hash = Array.from(new Uint8Array(bytes)).map(function (value) {
+                  return value.toString(16).padStart(2, '0');
+                }).join('');
+                if (hash !== ref.sha256) fail('通知数据正在更新，请稍后重试。');
+              }) : Promise.resolve();
+            return verified.then(function () {
+              var item = JSON.parse(source);
+              if (item.id !== ref.id) fail('通知分片与目录不匹配。');
+              expanded[kind][position] = item;
+            });
+          });
+        });
+      });
+    });
+    var cursor = 0;
+    function worker() {
+      var job = jobs[cursor++];
+      return job ? job().then(worker) : Promise.resolve();
+    }
+    return Promise.all(Array.from({ length: Math.min(6, jobs.length) }, worker)).then(function () {
+      return expanded;
+    });
   }
 
   function contests() {

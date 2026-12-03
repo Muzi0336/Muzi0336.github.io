@@ -1,0 +1,497 @@
+{
+  "revision": 1,
+  "recordedAt": null,
+  "archivedAt": "2026-11-29",
+  "status": "active",
+  "kind": "official",
+  "title": "第七届 CCF 中国计算机应用技术大赛全国总决赛",
+  "url": "https://ccf.org.cn/cat2026",
+  "publishedAt": null,
+  "summary": "第七届 CCF CAT 全国总决赛于 2026 年 8 月 7 日在武汉华中科技大学举行；设算法精英、测试开发、网络安全运维三个个人赛道，总决赛邀请制、免收参赛费。",
+  "reviewReason": "",
+  "contestId": "ccf-cat-2026",
+  "trackId": "ccf-cat-2026-algorithm",
+  "contestName": "第七届 CCF 中国计算机应用技术大赛",
+  "trackName": "算法精英",
+  "attachments": [],
+  "relations": [],
+  "phases": [
+    {
+      "id": "ccf-cat-2026-algorithm--registration--confirmation",
+      "contestId": "ccf-cat-2026",
+      "trackId": "ccf-cat-2026-algorithm",
+      "phase": "registration",
+      "label": "算法精英总决赛报名确认",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://ccf.org.cn/cat2026/news_d_3016",
+        "label": "CCF CAT 全国总决赛通知"
+      },
+      "noticeHref": "assets/notices/detail.html?id=ccf-cat-2026-official#ccf-cat-2026-algorithm--registration--confirmation",
+      "countdownEligible": false,
+      "start": "2026-07-15T00:00:00+08:00",
+      "end": "2026-07-24T23:59:59+08:00"
+    },
+    {
+      "id": "ccf-cat-2026-algorithm--national--final",
+      "contestId": "ccf-cat-2026",
+      "trackId": "ccf-cat-2026-algorithm",
+      "phase": "national",
+      "label": "算法精英全国总决赛",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://ccf.org.cn/cat2026/news_d_3013",
+        "label": "CCF CAT 全国总决赛赛事说明"
+      },
+      "noticeHref": "assets/notices/detail.html?id=ccf-cat-2026-official#ccf-cat-2026-algorithm--national--final",
+      "countdownEligible": false,
+      "start": "2026-08-07T13:00:00+08:00",
+      "end": "2026-08-07T17:00:00+08:00"
+    },
+    {
+      "id": "ccf-cat-2026-testing--registration--confirmation",
+      "contestId": "ccf-cat-2026",
+      "trackId": "ccf-cat-2026-testing",
+      "phase": "registration",
+      "label": "测试开发总决赛报名确认",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://ccf.org.cn/cat2026/news_d_3016",
+        "label": "CCF CAT 全国总决赛通知"
+      },
+      "noticeHref": "assets/notices/detail.html?id=ccf-cat-2026-official#ccf-cat-2026-testing--registration--confirmation",
+      "countdownEligible": false,
+      "start": "2026-07-15T00:00:00+08:00",
+      "end": "2026-07-24T23:59:59+08:00"
+    },
+    {
+      "id": "ccf-cat-2026-testing--national--final",
+      "contestId": "ccf-cat-2026",
+      "trackId": "ccf-cat-2026-testing",
+      "phase": "national",
+      "label": "测试开发全国总决赛",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://ccf.org.cn/cat2026/news_d_3013",
+        "label": "CCF CAT 全国总决赛赛事说明"
+      },
+      "noticeHref": "assets/notices/detail.html?id=ccf-cat-2026-official#ccf-cat-2026-testing--national--final",
+      "countdownEligible": false,
+      "start": "2026-08-07T13:00:00+08:00",
+      "end": "2026-08-07T17:00:00+08:00"
+    },
+    {
+      "id": "ccf-cat-2026-security--registration--confirmation",
+      "contestId": "ccf-cat-2026",
+      "trackId": "ccf-cat-2026-security",
+      "phase": "registration",
+      "label": "网络安全运维总决赛报名确认",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://ccf.org.cn/cat2026/news_d_3016",
+        "label": "CCF CAT 全国总决赛通知"
+      },
+      "noticeHref": "assets/notices/detail.html?id=ccf-cat-2026-official#ccf-cat-2026-security--registration--confirmation",
+      "countdownEligible": false,
+      "start": "2026-07-15T00:00:00+08:00",
+      "end": "2026-07-24T23:59:59+08:00"
+    },
+    {
+      "id": "ccf-cat-2026-security--national--final",
+      "contestId": "ccf-cat-2026",
+      "trackId": "ccf-cat-2026-security",
+      "phase": "national",
+      "label": "网络安全运维全国总决赛",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://ccf.org.cn/cat2026/news_d_3013",
+        "label": "CCF CAT 全国总决赛赛事说明"
+      },
+      "noticeHref": "assets/notices/detail.html?id=ccf-cat-2026-official#ccf-cat-2026-security--national--final",
+      "countdownEligible": false,
+      "start": "2026-08-07T13:00:00+08:00",
+      "end": "2026-08-07T17:00:00+08:00"
+    }
+  ],
+  "contentHash": "6100eebd51a536079da5f7c6189a0e8c40e53f65b42dfd4f6a34519d1c2023c1",
+  "id": "ccf-cat-2026-official",
+  "sourceId": "ccf-cat-official",
+  "source": {
+    "id": "ccf-cat-official",
+    "title": "CCF CAT 官网",
+    "label": "CCF CAT 官网",
+    "url": "https://ccf.org.cn/cat2026",
+    "href": "https://ccf.org.cn/cat2026",
+    "season": "2026"
+  },
+  "revisions": [
+    {
+      "revision": 1,
+      "recordedAt": null,
+      "archivedAt": "2026-11-29",
+      "status": "active",
+      "contentHash": "6100eebd51a536079da5f7c6189a0e8c40e53f65b42dfd4f6a34519d1c2023c1",
+      "summary": "第七届 CCF CAT 全国总决赛于 2026 年 8 月 7 日在武汉华中科技大学举行；设算法精英、测试开发、网络安全运维三个个人赛道，总决赛邀请制、免收参赛费。"
+    }
+  ],
+  "stages": [
+    {
+      "id": "ccf-cat-2026-algorithm--registration--confirmation",
+      "contestId": "ccf-cat-2026",
+      "trackId": "ccf-cat-2026-algorithm",
+      "phase": "registration",
+      "label": "算法精英总决赛报名确认",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://ccf.org.cn/cat2026/news_d_3016",
+        "label": "CCF CAT 全国总决赛通知"
+      },
+      "noticeHref": "assets/notices/detail.html?id=ccf-cat-2026-official#ccf-cat-2026-algorithm--registration--confirmation",
+      "countdownEligible": false,
+      "start": "2026-07-15T00:00:00+08:00",
+      "end": "2026-07-24T23:59:59+08:00"
+    },
+    {
+      "id": "ccf-cat-2026-algorithm--national--final",
+      "contestId": "ccf-cat-2026",
+      "trackId": "ccf-cat-2026-algorithm",
+      "phase": "national",
+      "label": "算法精英全国总决赛",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://ccf.org.cn/cat2026/news_d_3013",
+        "label": "CCF CAT 全国总决赛赛事说明"
+      },
+      "noticeHref": "assets/notices/detail.html?id=ccf-cat-2026-official#ccf-cat-2026-algorithm--national--final",
+      "countdownEligible": false,
+      "start": "2026-08-07T13:00:00+08:00",
+      "end": "2026-08-07T17:00:00+08:00"
+    },
+    {
+      "id": "ccf-cat-2026-testing--registration--confirmation",
+      "contestId": "ccf-cat-2026",
+      "trackId": "ccf-cat-2026-testing",
+      "phase": "registration",
+      "label": "测试开发总决赛报名确认",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://ccf.org.cn/cat2026/news_d_3016",
+        "label": "CCF CAT 全国总决赛通知"
+      },
+      "noticeHref": "assets/notices/detail.html?id=ccf-cat-2026-official#ccf-cat-2026-testing--registration--confirmation",
+      "countdownEligible": false,
+      "start": "2026-07-15T00:00:00+08:00",
+      "end": "2026-07-24T23:59:59+08:00"
+    },
+    {
+      "id": "ccf-cat-2026-testing--national--final",
+      "contestId": "ccf-cat-2026",
+      "trackId": "ccf-cat-2026-testing",
+      "phase": "national",
+      "label": "测试开发全国总决赛",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://ccf.org.cn/cat2026/news_d_3013",
+        "label": "CCF CAT 全国总决赛赛事说明"
+      },
+      "noticeHref": "assets/notices/detail.html?id=ccf-cat-2026-official#ccf-cat-2026-testing--national--final",
+      "countdownEligible": false,
+      "start": "2026-08-07T13:00:00+08:00",
+      "end": "2026-08-07T17:00:00+08:00"
+    },
+    {
+      "id": "ccf-cat-2026-security--registration--confirmation",
+      "contestId": "ccf-cat-2026",
+      "trackId": "ccf-cat-2026-security",
+      "phase": "registration",
+      "label": "网络安全运维总决赛报名确认",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://ccf.org.cn/cat2026/news_d_3016",
+        "label": "CCF CAT 全国总决赛通知"
+      },
+      "noticeHref": "assets/notices/detail.html?id=ccf-cat-2026-official#ccf-cat-2026-security--registration--confirmation",
+      "countdownEligible": false,
+      "start": "2026-07-15T00:00:00+08:00",
+      "end": "2026-07-24T23:59:59+08:00"
+    },
+    {
+      "id": "ccf-cat-2026-security--national--final",
+      "contestId": "ccf-cat-2026",
+      "trackId": "ccf-cat-2026-security",
+      "phase": "national",
+      "label": "网络安全运维全国总决赛",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://ccf.org.cn/cat2026/news_d_3013",
+        "label": "CCF CAT 全国总决赛赛事说明"
+      },
+      "noticeHref": "assets/notices/detail.html?id=ccf-cat-2026-official#ccf-cat-2026-security--national--final",
+      "countdownEligible": false,
+      "start": "2026-08-07T13:00:00+08:00",
+      "end": "2026-08-07T17:00:00+08:00"
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "recordedAt": null,
+      "archivedAt": "2026-11-29",
+      "status": "active",
+      "changes": [
+        {
+          "field": "attachments",
+          "from": null,
+          "to": "[]"
+        },
+        {
+          "field": "phase:ccf-cat-2026-algorithm--national--final.countdownEligible",
+          "from": null,
+          "to": false
+        },
+        {
+          "field": "phase:ccf-cat-2026-algorithm--national--final.end",
+          "from": null,
+          "to": "2026-08-07T17:00:00+08:00"
+        },
+        {
+          "field": "phase:ccf-cat-2026-algorithm--national--final.evidence",
+          "from": null,
+          "to": "{\"kind\":\"official-notice\",\"locator\":\"https://ccf.org.cn/cat2026/news_d_3013\",\"label\":\"CCF CAT 全国总决赛赛事说明\"}"
+        },
+        {
+          "field": "phase:ccf-cat-2026-algorithm--national--final.label",
+          "from": null,
+          "to": "算法精英全国总决赛"
+        },
+        {
+          "field": "phase:ccf-cat-2026-algorithm--national--final.phase",
+          "from": null,
+          "to": "national"
+        },
+        {
+          "field": "phase:ccf-cat-2026-algorithm--national--final.start",
+          "from": null,
+          "to": "2026-08-07T13:00:00+08:00"
+        },
+        {
+          "field": "phase:ccf-cat-2026-algorithm--national--final.status",
+          "from": null,
+          "to": "active"
+        },
+        {
+          "field": "phase:ccf-cat-2026-algorithm--registration--confirmation.countdownEligible",
+          "from": null,
+          "to": false
+        },
+        {
+          "field": "phase:ccf-cat-2026-algorithm--registration--confirmation.end",
+          "from": null,
+          "to": "2026-07-24T23:59:59+08:00"
+        },
+        {
+          "field": "phase:ccf-cat-2026-algorithm--registration--confirmation.evidence",
+          "from": null,
+          "to": "{\"kind\":\"official-notice\",\"locator\":\"https://ccf.org.cn/cat2026/news_d_3016\",\"label\":\"CCF CAT 全国总决赛通知\"}"
+        },
+        {
+          "field": "phase:ccf-cat-2026-algorithm--registration--confirmation.label",
+          "from": null,
+          "to": "算法精英总决赛报名确认"
+        },
+        {
+          "field": "phase:ccf-cat-2026-algorithm--registration--confirmation.phase",
+          "from": null,
+          "to": "registration"
+        },
+        {
+          "field": "phase:ccf-cat-2026-algorithm--registration--confirmation.start",
+          "from": null,
+          "to": "2026-07-15T00:00:00+08:00"
+        },
+        {
+          "field": "phase:ccf-cat-2026-algorithm--registration--confirmation.status",
+          "from": null,
+          "to": "active"
+        },
+        {
+          "field": "phase:ccf-cat-2026-security--national--final.countdownEligible",
+          "from": null,
+          "to": false
+        },
+        {
+          "field": "phase:ccf-cat-2026-security--national--final.end",
+          "from": null,
+          "to": "2026-08-07T17:00:00+08:00"
+        },
+        {
+          "field": "phase:ccf-cat-2026-security--national--final.evidence",
+          "from": null,
+          "to": "{\"kind\":\"official-notice\",\"locator\":\"https://ccf.org.cn/cat2026/news_d_3013\",\"label\":\"CCF CAT 全国总决赛赛事说明\"}"
+        },
+        {
+          "field": "phase:ccf-cat-2026-security--national--final.label",
+          "from": null,
+          "to": "网络安全运维全国总决赛"
+        },
+        {
+          "field": "phase:ccf-cat-2026-security--national--final.phase",
+          "from": null,
+          "to": "national"
+        },
+        {
+          "field": "phase:ccf-cat-2026-security--national--final.start",
+          "from": null,
+          "to": "2026-08-07T13:00:00+08:00"
+        },
+        {
+          "field": "phase:ccf-cat-2026-security--national--final.status",
+          "from": null,
+          "to": "active"
+        },
+        {
+          "field": "phase:ccf-cat-2026-security--registration--confirmation.countdownEligible",
+          "from": null,
+          "to": false
+        },
+        {
+          "field": "phase:ccf-cat-2026-security--registration--confirmation.end",
+          "from": null,
+          "to": "2026-07-24T23:59:59+08:00"
+        },
+        {
+          "field": "phase:ccf-cat-2026-security--registration--confirmation.evidence",
+          "from": null,
+          "to": "{\"kind\":\"official-notice\",\"locator\":\"https://ccf.org.cn/cat2026/news_d_3016\",\"label\":\"CCF CAT 全国总决赛通知\"}"
+        },
+        {
+          "field": "phase:ccf-cat-2026-security--registration--confirmation.label",
+          "from": null,
+          "to": "网络安全运维总决赛报名确认"
+        },
+        {
+          "field": "phase:ccf-cat-2026-security--registration--confirmation.phase",
+          "from": null,
+          "to": "registration"
+        },
+        {
+          "field": "phase:ccf-cat-2026-security--registration--confirmation.start",
+          "from": null,
+          "to": "2026-07-15T00:00:00+08:00"
+        },
+        {
+          "field": "phase:ccf-cat-2026-security--registration--confirmation.status",
+          "from": null,
+          "to": "active"
+        },
+        {
+          "field": "phase:ccf-cat-2026-testing--national--final.countdownEligible",
+          "from": null,
+          "to": false
+        },
+        {
+          "field": "phase:ccf-cat-2026-testing--national--final.end",
+          "from": null,
+          "to": "2026-08-07T17:00:00+08:00"
+        },
+        {
+          "field": "phase:ccf-cat-2026-testing--national--final.evidence",
+          "from": null,
+          "to": "{\"kind\":\"official-notice\",\"locator\":\"https://ccf.org.cn/cat2026/news_d_3013\",\"label\":\"CCF CAT 全国总决赛赛事说明\"}"
+        },
+        {
+          "field": "phase:ccf-cat-2026-testing--national--final.label",
+          "from": null,
+          "to": "测试开发全国总决赛"
+        },
+        {
+          "field": "phase:ccf-cat-2026-testing--national--final.phase",
+          "from": null,
+          "to": "national"
+        },
+        {
+          "field": "phase:ccf-cat-2026-testing--national--final.start",
+          "from": null,
+          "to": "2026-08-07T13:00:00+08:00"
+        },
+        {
+          "field": "phase:ccf-cat-2026-testing--national--final.status",
+          "from": null,
+          "to": "active"
+        },
+        {
+          "field": "phase:ccf-cat-2026-testing--registration--confirmation.countdownEligible",
+          "from": null,
+          "to": false
+        },
+        {
+          "field": "phase:ccf-cat-2026-testing--registration--confirmation.end",
+          "from": null,
+          "to": "2026-07-24T23:59:59+08:00"
+        },
+        {
+          "field": "phase:ccf-cat-2026-testing--registration--confirmation.evidence",
+          "from": null,
+          "to": "{\"kind\":\"official-notice\",\"locator\":\"https://ccf.org.cn/cat2026/news_d_3016\",\"label\":\"CCF CAT 全国总决赛通知\"}"
+        },
+        {
+          "field": "phase:ccf-cat-2026-testing--registration--confirmation.label",
+          "from": null,
+          "to": "测试开发总决赛报名确认"
+        },
+        {
+          "field": "phase:ccf-cat-2026-testing--registration--confirmation.phase",
+          "from": null,
+          "to": "registration"
+        },
+        {
+          "field": "phase:ccf-cat-2026-testing--registration--confirmation.start",
+          "from": null,
+          "to": "2026-07-15T00:00:00+08:00"
+        },
+        {
+          "field": "phase:ccf-cat-2026-testing--registration--confirmation.status",
+          "from": null,
+          "to": "active"
+        },
+        {
+          "field": "relations",
+          "from": null,
+          "to": "[]"
+        },
+        {
+          "field": "status",
+          "from": null,
+          "to": "active"
+        },
+        {
+          "field": "summary",
+          "from": null,
+          "to": "第七届 CCF CAT 全国总决赛于 2026 年 8 月 7 日在武汉华中科技大学举行；设算法精英、测试开发、网络安全运维三个个人赛道，总决赛邀请制、免收参赛费。"
+        },
+        {
+          "field": "title",
+          "from": null,
+          "to": "第七届 CCF 中国计算机应用技术大赛全国总决赛"
+        },
+        {
+          "field": "url",
+          "from": null,
+          "to": "https://ccf.org.cn/cat2026"
+        }
+      ]
+    }
+  ]
+}

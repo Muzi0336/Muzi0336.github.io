@@ -5,8 +5,8 @@ const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const DATA_PATHS = ['assets/notices/archive', 'assets/notices/index.json'];
-const ALLOWED = /^assets\/notices\/(?:archive\/[^/]+\.md|index\.json)$/;
+const DATA_PATHS = ['assets/notices/archive', 'assets/notices/index.json', 'assets/notices/index', 'assets/notices/materials'];
+const ALLOWED = /^assets\/notices\/(?:archive\/[^/]+\.md|index\.json|index\/(?:contests|notices)\/[a-z0-9][a-z0-9._-]*\.json|materials\/[a-f0-9]{64}\.json)$/;
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);

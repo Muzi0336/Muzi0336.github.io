@@ -7,7 +7,7 @@ const { execFileSync } = require('node:child_process');
 const ROOT = path.resolve(__dirname, '..', '..');
 const REPORT = path.join(ROOT, '.cache', 'notices', 'review-report.json');
 const STATE = path.join(ROOT, '.cache', 'notices', 'source-status.json');
-const ALLOWED = /^assets\/notices\/(?:archive\/[^/]+\.md|index\.json)$/;
+const ALLOWED = require('./notice-patch.cjs').ALLOWED;
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -33,6 +33,24 @@ function cell(value) {
 function readJson(file, label) {
   assert(fs.existsSync(file), label + ' is missing.');
   return JSON.parse(fs.readFileSync(file, 'utf8'));
+}
+
+function argument(name) {
+  const index = process.argv.indexOf(name);
+  return index >= 0 ? process.argv[index + 1] : '';
+}
+
+function reportBundle(file) {
+  const raw = readJson(file, 'Contest report');
+  if (raw && raw.review && Array.isArray(raw.review.changes)) {
+    return {
+      report: Object.assign({}, raw.review, {
+        failures: raw.sourceStatus && raw.sourceStatus.failures || raw.review.failures || []
+      }),
+      state: raw.sourceStatus || null
+    };
+  }
+  return { report: raw, state: null };
 }
 
 function changedFiles() {
@@ -122,8 +140,10 @@ function bodyFor(report, state) {
 }
 
 function main() {
-  const report = validateReport(readJson(REPORT, 'Review report'));
-  const state = readJson(STATE, 'Source status');
+  const reportPath = argument('--report') || REPORT;
+  const bundle = reportBundle(path.resolve(ROOT, reportPath));
+  const report = validateReport(bundle.report);
+  const state = bundle.state || readJson(STATE, 'Source status');
   if (process.argv.includes('--check-report')) {
     const files = changedFiles();
     if (files.length) {
@@ -157,6 +177,7 @@ if (require.main === module) {
 
 module.exports = {
   ALLOWED,
+  reportBundle,
   validateReport,
   bodyFor
 };

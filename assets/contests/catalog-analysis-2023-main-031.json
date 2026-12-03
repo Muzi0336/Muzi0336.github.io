@@ -1,0 +1,70 @@
+{
+  "id": "catalog-analysis-2023-main-031",
+  "catalogRef": {
+    "documentId": "analysis-2023-main",
+    "no": 31
+  },
+  "status": "官方公告采集中，赛道与赛程待审核",
+  "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
+  "entry": {
+    "href": "https://univ.ciciec.com/col.jsp?id=265",
+    "label": "官方公告"
+  },
+  "source": {
+    "label": "全国大学生集成电路创新创业大赛官网",
+    "href": "https://univ.ciciec.com/col.jsp?id=265"
+  },
+  "automation": {
+    "sources": [
+      {
+        "id": "catalog-analysis-2023-main-031-official",
+        "parser": "official-list",
+        "title": "全国大学生集成电路创新创业大赛官方公告",
+        "url": "https://univ.ciciec.com/col.jsp?id=265",
+        "hosts": [
+          "univ.ciciec.com"
+        ],
+        "attachmentHosts": [
+          "univ.ciciec.com"
+        ],
+        "family": "catalog-analysis-2023-main-031-official",
+        "tier": "primary",
+        "enabled": true,
+        "listing": {
+          "detailUrlRegex": "/(?:h-nd-\\d+|[^/]*campus[^/]*)\\.html",
+          "titleRegex": "集创赛",
+          "contentPattern": "<div class=\"news_detail_content\">([\\s\\S]*?)<div class=\"news_detail_divice_line"
+        },
+        "extract": {
+          "documentOnly": true,
+          "metadataOnly": true,
+          "contestId": "catalog-analysis-2023-main-031"
+        },
+        "limits": {
+          "maxPages": 3,
+          "maxDetails": 12,
+          "timeoutMs": 12000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 3,
+          "maxPdfPages": 20,
+          "maxOcrPages": 6
+        }
+      }
+    ],
+    "trackTargets": [],
+    "coverage": [
+      {
+        "contestId": "catalog-analysis-2023-main-031",
+        "trackId": "catalog-analysis-2023-main-031-status",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-031-official"
+        ],
+        "urls": [
+          "https://univ.ciciec.com/col.jsp?id=265"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      }
+    ]
+  }
+}

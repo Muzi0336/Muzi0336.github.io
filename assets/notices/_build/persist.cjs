@@ -443,6 +443,7 @@ function noticeIdFromPhase(phase) {
 }
 
 function buildPhases(noticeId, item, existingRevision) {
+  if (item.metadataOnly === true || item.nonStudent === true) return [];
   const incoming = [];
   for (const match of fallbackMatches(item)) {
     incoming.push(...phasesForMatch(noticeId, item, match));
@@ -533,6 +534,8 @@ function revisionHash(revision) {
     publishedAt: revision.publishedAt,
     summary: revision.summary,
     reviewReason: revision.reviewReason,
+    metadataOnly: revision.metadataOnly === true,
+    materials: revision.materials || [],
     scope: revision.scope,
     attachments: revision.attachments,
     relations: revision.relations,
@@ -581,13 +584,20 @@ function buildRevision(item, capture, existingRecord, recordMap, existingRecords
       page: attachment.page || undefined,
       extraction: attachment.extraction || undefined
     })),
+    materials: item.materials || [],
     scope: item.scope && typeof item.scope === 'object' ? clone(item.scope) : {},
     relations,
     phases,
     contentHash: ''
   };
-  revision.contestId = revision.phases[0].contestId;
-  revision.trackId = revision.phases[0].trackId;
+  if (item.metadataOnly === true || item.nonStudent === true) {
+    revision.metadataOnly = true;
+    revision.status = 'needs-review';
+    revision.contestId = String(item.contestId || '');
+  } else {
+    revision.contestId = revision.phases[0].contestId;
+    revision.trackId = revision.phases[0].trackId;
+  }
   revision.contentHash = revisionHash(revision);
   return revision;
 }
@@ -628,6 +638,8 @@ function changeFields(revision) {
     summary: revision.summary,
     status: revision.status,
     reviewReason: revision.reviewReason,
+    metadataOnly: revision.metadataOnly === true,
+    materials: revision.materials || [],
     scope: revision.scope,
     relations: revision.relations,
     attachments: revision.attachments
@@ -705,6 +717,8 @@ function persistCapture(capture, options) {
     archive.loadNoticeRecords({ root }).map((record) => [record.id, record])
   );
   const recordMap = new Map();
+  const materialsApi = require('./materials.cjs');
+  const materialLookup = materialsApi.materialLookup(existingRecords.values());
   for (const item of capture.items) {
     const id = noticeIdForItem(item);
     recordMap.set(id, existingRecords.get(id) || null);
@@ -721,6 +735,8 @@ function persistCapture(capture, options) {
       preserved += 1;
       continue;
     }
+    item.materials = materialsApi.storeMaterials(root, item,
+      previous && latestRevision(previous), materialLookup);
     const record = buildRecord(
       item,
       capture,

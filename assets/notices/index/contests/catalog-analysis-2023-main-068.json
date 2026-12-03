@@ -1,0 +1,49 @@
+{
+  "id": "catalog-analysis-2023-main-068",
+  "name": "全国大学生统计建模大赛",
+  "domain": "全国赛事",
+  "status": "官方公告采集中，赛道与赛程待审核",
+  "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
+  "stats": [
+    "附件1 · 2023 竞赛目录",
+    "全国目录",
+    "第 68 项"
+  ],
+  "entry": {
+    "href": "https://www.cmathc.org.cn/tjjmds/",
+    "label": "官方公告"
+  },
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-main-068-status",
+      "name": "赛事信息",
+      "task": "官网来源、赛道与赛程待补充。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ],
+  "modules": [
+    {
+      "href": "",
+      "label": "附件1 · 2023 竞赛目录",
+      "note": "《2023全国普通高校大学生竞赛分析报告》竞赛目录"
+    }
+  ],
+  "source": {
+    "label": "全国大学生统计建模大赛官网",
+    "href": "https://www.cmathc.org.cn/tjjmds/"
+  },
+  "catalog": {
+    "documentId": "analysis-2023-main",
+    "documentTitle": "《2023全国普通高校大学生竞赛分析报告》竞赛目录",
+    "no": 68,
+    "category": "national",
+    "sourceLabel": "附件1 · 2023 竞赛目录"
+  },
+  "archiveOrder": 8068,
+  "catalogRef": {
+    "documentId": "analysis-2023-main",
+    "no": 68
+  }
+}

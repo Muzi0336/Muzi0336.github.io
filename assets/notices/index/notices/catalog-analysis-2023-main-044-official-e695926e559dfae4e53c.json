@@ -1,0 +1,112 @@
+{
+  "revision": 1,
+  "recordedAt": "2026-12-02T18:46:39.620Z",
+  "archivedAt": "2026-12-02",
+  "status": "needs-review",
+  "kind": "official",
+  "title": "🔥 关于举办“第九届全国大学生生命科学竞赛（科学探究类）”的通知",
+  "url": "https://culsc.cn/website/api/admin/document/one?id=237",
+  "publishedAt": "2023-07-08",
+  "summary": "🔥 关于举办“第九届全国大学生生命科学竞赛（科学探究类）”的通知",
+  "reviewReason": "document-download-failed, metadata-only-not-student-schedule, official-document-without-confirmed-schedule, track-and-information-review-required",
+  "contestId": "catalog-analysis-2023-main-044",
+  "trackId": "",
+  "contestName": "",
+  "trackName": "",
+  "attachments": [
+    {
+      "label": "2023I0719D155054.pdf",
+      "href": "https://culsc.cn/media/upload/202307/2023I0719D155054.pdf",
+      "kind": "pdf"
+    }
+  ],
+  "materials": [],
+  "scope": {
+    "season": "",
+    "region": "全国",
+    "group": "",
+    "stage": ""
+  },
+  "relations": [],
+  "phases": [],
+  "contentHash": "86a1588045ee17c2c827c2154f5e03fa2ef58876c37e104542963a19bba8bef5",
+  "metadataOnly": true,
+  "id": "catalog-analysis-2023-main-044-official-e695926e559dfae4e53c",
+  "sourceId": "catalog-analysis-2023-main-044-official",
+  "source": {
+    "id": "catalog-analysis-2023-main-044-official",
+    "title": "catalog-analysis-2023-main-044-official",
+    "label": "catalog-analysis-2023-main-044-official",
+    "url": "https://culsc.cn/website/api/admin/document/one/?id=237",
+    "href": "https://culsc.cn/website/api/admin/document/one/?id=237",
+    "season": "",
+    "family": "catalog-analysis-2023-main-044-official",
+    "tier": "primary"
+  },
+  "revisions": [
+    {
+      "revision": 1,
+      "recordedAt": "2026-12-02T18:46:39.620Z",
+      "archivedAt": "2026-12-02",
+      "status": "needs-review",
+      "contentHash": "86a1588045ee17c2c827c2154f5e03fa2ef58876c37e104542963a19bba8bef5",
+      "summary": "🔥 关于举办“第九届全国大学生生命科学竞赛（科学探究类）”的通知"
+    }
+  ],
+  "stages": [],
+  "history": [
+    {
+      "revision": 1,
+      "recordedAt": "2026-12-02T18:46:39.620Z",
+      "archivedAt": "2026-12-02",
+      "status": "needs-review",
+      "changes": [
+        {
+          "field": "attachments",
+          "from": null,
+          "to": "[{\"label\":\"2023I0719D155054.pdf\",\"href\":\"https://culsc.cn/media/upload/202307/2023I0719D155054.pdf\",\"kind\":\"pdf\"}]"
+        },
+        {
+          "field": "publishedAt",
+          "from": null,
+          "to": "2023-07-08"
+        },
+        {
+          "field": "relations",
+          "from": null,
+          "to": "[]"
+        },
+        {
+          "field": "reviewReason",
+          "from": null,
+          "to": "document-download-failed, metadata-only-not-student-schedule, official-document-without-confirmed-schedule, track-and-information-review-required"
+        },
+        {
+          "field": "scope",
+          "from": null,
+          "to": "{\"season\":\"\",\"region\":\"全国\",\"group\":\"\",\"stage\":\"\"}"
+        },
+        {
+          "field": "status",
+          "from": null,
+          "to": "needs-review"
+        },
+        {
+          "field": "summary",
+          "from": null,
+          "to": "🔥 关于举办“第九届全国大学生生命科学竞赛（科学探究类）”的通知"
+        },
+        {
+          "field": "title",
+          "from": null,
+          "to": "🔥 关于举办“第九届全国大学生生命科学竞赛（科学探究类）”的通知"
+        },
+        {
+          "field": "url",
+          "from": null,
+          "to": "https://culsc.cn/website/api/admin/document/one?id=237"
+        }
+      ]
+    }
+  ]
+}

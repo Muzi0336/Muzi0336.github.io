@@ -1,0 +1,463 @@
+{
+  "id": "c4",
+  "name": "中国高校计算机大赛（C4）",
+  "domain": "全国赛事",
+  "status": "2026 核心赛道已收录",
+  "summary": "C4 是系列竞赛，不是一场统一比赛。天梯赛、大数据、移动应用、网络技术和人工智能创意赛分别由不同官网与规则组织。",
+  "stats": [
+    "2026",
+    "系列赛事",
+    "5 个核心赛道"
+  ],
+  "entry": {
+    "href": "https://www.c4best.cn/",
+    "label": "打开 C4 官网"
+  },
+  "tracks": [
+    {
+      "id": "c4-gplt",
+      "name": "团体程序设计天梯赛",
+      "task": "15 题、基础总分 290；每队最多 10 人，高校管理员统一报名，每队至少 1 名本校正式教师教练",
+      "entry": {
+        "href": "https://gplt.patest.cn/",
+        "label": "查看天梯赛官网"
+      },
+      "source": {
+        "label": "GPLT 官网",
+        "href": "https://gplt.patest.cn/"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "高校报名截止",
+            "phaseId": "c4-gplt--registration--deadline",
+            "noticeId": "c4-gplt-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=c4-gplt-2026-official#c4-gplt--registration--deadline",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.c4best.cn/home/newsContain/detail?newsId=124131",
+              "label": "2026 年天梯赛官方通知"
+            },
+            "at": "2026-03-22T23:59:59+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "正式比赛",
+            "phaseId": "c4-gplt--competition--final",
+            "noticeId": "c4-gplt-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=c4-gplt-2026-official#c4-gplt--competition--final",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.c4best.cn/home/newsContain/detail?newsId=124131",
+              "label": "2026 年天梯赛官方通知"
+            },
+            "start": "2026-04-18T13:30:00+08:00",
+            "end": "2026-04-18T16:30:00+08:00"
+          }
+        ],
+        "registrationEnd": "2026-03-22T23:59:59+08:00",
+        "examStart": "2026-04-18T13:30:00+08:00",
+        "examEnd": "2026-04-18T16:30:00+08:00",
+        "noticeId": "c4-gplt-2026-official",
+        "noticeHref": "assets/notices/detail.html?id=c4-gplt-2026-official#c4-gplt--registration--deadline",
+        "noticeIds": [
+          "c4-gplt-2026-official"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "c4-big-data",
+      "name": "大数据挑战赛",
+      "task": "基于沪深 300 历史数据预测未来一周股票组合；可单人，或 2—3 人组队",
+      "entry": {
+        "href": "https://nercbds.tsinghua.edu.cn/bdc.html",
+        "label": "查看大数据挑战赛官网"
+      },
+      "source": {
+        "label": "清华官方大数据挑战赛",
+        "href": "https://nercbds.tsinghua.edu.cn/bdc.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名",
+            "phaseId": "c4-bdc--registration--window",
+            "noticeId": "c4-bdc-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=c4-bdc-2026-official#c4-bdc--registration--window",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://nercbds.tsinghua.edu.cn/bdc/szsm.html#generic-rule-1",
+              "label": "C4 大数据挑战赛 · 清华官方赛制说明",
+              "excerpt": "报名系统开放时间为北京时间2026年3月26日10:00",
+              "verification": {
+                "status": "single-source",
+                "sourceIds": [
+                  "c4-bdc-2026"
+                ],
+                "families": [
+                  "c4-bdc"
+                ]
+              },
+              "value": "2026-03-26T10:00:00+08:00"
+            },
+            "start": "2026-03-26T10:00:00+08:00",
+            "end": "2026-07-15T12:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "线上赛",
+            "phaseId": "c4-bdc--competition--online",
+            "noticeId": "c4-bdc-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=c4-bdc-2026-official#c4-bdc--competition--online",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://nercbds.tsinghua.edu.cn/bdc/szsm.html",
+              "label": "清华官方赛制说明"
+            },
+            "start": "2026-03-26T10:00:00+08:00",
+            "end": "2026-08-02T23:59:59+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛",
+            "phaseId": "c4-bdc--national--final",
+            "noticeId": "c4-bdc-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=c4-bdc-2026-official#c4-bdc--national--final",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://nercbds.tsinghua.edu.cn/bdc/szsm.html#generic-rule-3",
+              "label": "C4 大数据挑战赛 · 清华官方赛制说明",
+              "excerpt": "决赛（8月29日）",
+              "verification": {
+                "status": "single-source",
+                "sourceIds": [
+                  "c4-bdc-2026"
+                ],
+                "families": [
+                  "c4-bdc"
+                ]
+              },
+              "value": "2026-08-29"
+            },
+            "date": "2026-08-29"
+          }
+        ],
+        "registrationStart": "2026-03-26T10:00:00+08:00",
+        "registrationEnd": "2026-07-15T12:00:00+08:00",
+        "noticeId": "c4-bdc-2026-official",
+        "noticeHref": "assets/notices/detail.html?id=c4-bdc-2026-official#c4-bdc--registration--window",
+        "noticeIds": [
+          "c4-bdc-2026-official"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "c4-mobile",
+      "name": "移动应用创新赛",
+      "task": "启明、启迪、启航三赛道；iOS/iPadOS/visionOS 应用，鼓励使用 Swift；队内 1—2 名指导教师",
+      "entry": {
+        "href": "https://www.appcontest.net/",
+        "label": "查看移动应用创新赛官网"
+      },
+      "source": {
+        "label": "移动应用创新赛官网",
+        "href": "https://www.appcontest.net/"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "启明 / 启迪初赛作品截止",
+            "phaseId": "c4-mobile--submission--qiming-qidi",
+            "noticeId": "c4-mobile-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=c4-mobile-2026-official#c4-mobile--submission--qiming-qidi",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.appcontest.net/home/newsDetails?newsId=123346",
+              "label": "2026 年移动应用创新赛通知"
+            },
+            "at": "2026-06-30T23:59:59+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "启航初赛作品截止",
+            "phaseId": "c4-mobile--submission--qihang",
+            "noticeId": "c4-mobile-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=c4-mobile-2026-official#c4-mobile--submission--qihang",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.appcontest.net/home/newsDetails?newsId=123346",
+              "label": "2026 年移动应用创新赛通知"
+            },
+            "at": "2026-07-31T23:59:59+08:00"
+          }
+        ],
+        "noticeId": "c4-mobile-2026-official",
+        "noticeHref": "assets/notices/detail.html?id=c4-mobile-2026-official#c4-mobile--submission--qiming-qidi",
+        "noticeIds": [
+          "c4-mobile-2026-official"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "c4-network",
+      "name": "网络技术挑战赛",
+      "task": "创意 A、攻关 B；A-ST 网络安全、A-ICV 车联网；每队 2—6 人，可跨校，分本科与研究生组",
+      "entry": {
+        "href": "http://net.c4best.cn/",
+        "label": "查看网络技术挑战赛官网"
+      },
+      "source": {
+        "label": "网络技术挑战赛官网",
+        "href": "http://net.c4best.cn/"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名截止（延期后）",
+            "phaseId": "c4-network--registration--final-deadline",
+            "noticeId": "c4-network-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=c4-network-2026-official#c4-network--registration--final-deadline",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://net.c4best.cn/home/newsDetails?newsId=123205",
+              "label": "官方报名延期通知"
+            },
+            "start": "2026-03-04T00:00:00+08:00",
+            "end": "2026-04-20T23:59:59+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "资格赛作品 / 测试提交",
+            "phaseId": "c4-network--competition--qualification",
+            "noticeId": "c4-network-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=c4-network-2026-official#c4-network--competition--qualification",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://net.c4best.cn/home/newsDetails?newsId=123205",
+              "label": "官方延期通知"
+            },
+            "start": "2026-04-21T00:00:00+08:00",
+            "end": "2026-04-23T23:59:59+08:00"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "资格赛结果公示",
+            "phaseId": "c4-network--announcement--qualification-results",
+            "noticeId": "c4-network-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=c4-network-2026-official#c4-network--announcement--qualification-results",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://oss.moocollege.com/competition-platform/default/0/qCfAFoc1_1775111930218.png",
+              "label": "官方更新赛程图"
+            },
+            "date": "2026-04-27"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "选拔赛作品提交",
+            "phaseId": "c4-network--competition--selection",
+            "noticeId": "c4-network-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=c4-network-2026-official#c4-network--competition--selection",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://net.c4best.cn/home/newsDetails?newsId=123619",
+              "label": "官方选拔赛作品提交通知"
+            },
+            "start": "2026-06-15T00:00:00+08:00",
+            "end": "2026-06-18T23:59:59+08:00"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "选拔赛结果公示",
+            "phaseId": "c4-network--announcement--selection-results",
+            "noticeId": "c4-network-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=c4-network-2026-official#c4-network--announcement--selection-results",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://oss.moocollege.com/competition-platform/default/0/qCfAFoc1_1775111930218.png",
+              "label": "官方更新赛程图"
+            },
+            "date": "2026-06-26"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "挑战赛作品申报",
+            "phaseId": "c4-network--competition--challenge-submission",
+            "noticeId": "c4-network-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=c4-network-2026-official#c4-network--competition--challenge-submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://net.c4best.cn/home/newsDetails?newsId=131244",
+              "label": "官方全国总决赛通知"
+            },
+            "start": "2026-08-10T00:00:00+08:00",
+            "end": "2026-08-12T23:59:59+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（线上）",
+            "phaseId": "c4-network--national--online-final",
+            "noticeId": "c4-network-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=c4-network-2026-official#c4-network--national--online-final",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://net.c4best.cn/home/newsDetails?newsId=131358",
+              "label": "官方线上收官报道"
+            },
+            "date": "2026-08-29"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "挑战赛结果公示",
+            "phaseId": "c4-network--announcement--challenge-results",
+            "noticeId": "c4-network-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=c4-network-2026-official#c4-network--announcement--challenge-results",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://oss.moocollege.com/competition-platform/default/0/qCfAFoc1_1775111930218.png",
+              "label": "官方更新赛程图"
+            },
+            "date": "2026-09-01"
+          }
+        ],
+        "registrationStart": "2026-03-04T00:00:00+08:00",
+        "registrationEnd": "2026-04-20T23:59:59+08:00",
+        "noticeId": "c4-network-2026-official",
+        "noticeHref": "assets/notices/detail.html?id=c4-network-2026-official#c4-network--registration--final-deadline",
+        "noticeIds": [
+          "c4-network-2026-official"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "c4-ai",
+      "name": "人工智能创意赛",
+      "task": "鸿蒙赛道按应用、Agent、体验、系统智能自由创作；昇腾赛道指定模型优化赛题；最多 3 人，允许跨校",
+      "entry": {
+        "href": "https://developer.huawei.com/home/C4-AI",
+        "label": "查看人工智能创意赛"
+      },
+      "source": {
+        "label": "华为开发者 · C4-AI",
+        "href": "https://developer.huawei.com/home/C4-AI"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "初赛报名 / 作品提交截止",
+            "phaseId": "c4-ai--submission--preliminary",
+            "noticeId": "c4-ai-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=c4-ai-2026-official#c4-ai--submission--preliminary",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.chaspark.com/#/hotspots/1278220247359049728",
+              "label": "C4-AI 官方通知与规程"
+            },
+            "at": "2026-07-26T23:59:59+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "复赛作品提交截止",
+            "phaseId": "c4-ai--submission--semifinal",
+            "noticeId": "c4-ai-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=c4-ai-2026-official#c4-ai--submission--semifinal",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.chaspark.com/#/hotspots/1278220247359049728",
+              "label": "C4-AI 官方通知与规程"
+            },
+            "at": "2026-09-30T23:59:59+08:00"
+          }
+        ],
+        "noticeId": "c4-ai-2026-official",
+        "noticeHref": "assets/notices/detail.html?id=c4-ai-2026-official#c4-ai--submission--preliminary",
+        "noticeIds": [
+          "c4-ai-2026-official"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    }
+  ],
+  "modules": [
+    {
+      "href": "https://www.c4best.cn/",
+      "label": "C4 官网",
+      "note": "系列赛事与官方竞赛规程"
+    }
+  ],
+  "source": {
+    "label": "中国高校计算机大赛官网",
+    "href": "https://www.c4best.cn/"
+  },
+  "archiveOrder": 50
+}

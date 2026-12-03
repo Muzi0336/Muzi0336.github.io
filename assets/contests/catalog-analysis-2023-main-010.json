@@ -1,0 +1,69 @@
+{
+  "id": "catalog-analysis-2023-main-010",
+  "catalogRef": {
+    "documentId": "analysis-2023-main",
+    "no": 10
+  },
+  "status": "官方公告采集中，赛道与赛程待审核",
+  "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
+  "entry": {
+    "href": "https://www.sun-ada.net/",
+    "label": "官方公告"
+  },
+  "source": {
+    "label": "全国大学生广告艺术大赛官网",
+    "href": "https://www.sun-ada.net/"
+  },
+  "automation": {
+    "sources": [
+      {
+        "id": "catalog-analysis-2023-main-010-official",
+        "parser": "official-list",
+        "title": "全国大学生广告艺术大赛官方公告",
+        "url": "https://www.sun-ada.net/",
+        "hosts": [
+          "www.sun-ada.net"
+        ],
+        "attachmentHosts": [
+          "www.sun-ada.net"
+        ],
+        "family": "catalog-analysis-2023-main-010-official",
+        "tier": "primary",
+        "enabled": true,
+        "listing": {
+          "detailUrlRegex": "/home/(?:about_intrs[234]|news_detail)[^/]*\\.html",
+          "contentPattern": "<div class=\"ins_xq\">([\\s\\S]*?)<!-- col_r end"
+        },
+        "extract": {
+          "documentOnly": true,
+          "metadataOnly": true,
+          "contestId": "catalog-analysis-2023-main-010"
+        },
+        "limits": {
+          "maxPages": 3,
+          "maxDetails": 12,
+          "timeoutMs": 12000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 3,
+          "maxPdfPages": 20,
+          "maxOcrPages": 6
+        }
+      }
+    ],
+    "trackTargets": [],
+    "coverage": [
+      {
+        "contestId": "catalog-analysis-2023-main-010",
+        "trackId": "catalog-analysis-2023-main-010-status",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-010-official"
+        ],
+        "urls": [
+          "https://www.sun-ada.net/"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      }
+    ]
+  }
+}

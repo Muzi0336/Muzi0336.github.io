@@ -1,0 +1,138 @@
+{
+  "id": "cnsoftbei-2026",
+  "name": "第十五届“中国软件杯”大学生软件设计大赛",
+  "domain": "全国赛事",
+  "status": "2026 赛季已结束",
+  "summary": "2026 年第十五届中国软件杯设 A/B 组和信创专项，按官方企业命题参赛。报名与作品提交最终均延至 2026-07-20 15:00。",
+  "stats": [
+    "第十五届",
+    "2026",
+    "A/B 组 + 信创专项"
+  ],
+  "entry": {
+    "href": "https://www.cnsoftbei.com/",
+    "label": "打开中国软件杯官网"
+  },
+  "tracks": [
+    {
+      "id": "cnsoftbei-2026-main",
+      "name": "A/B 组与信创专项",
+      "task": "A 组覆盖本科、研究生、中职、高职与职业本科；B 组面向中职、高职、职业本科；每队最多 4 人，含队长和指导教师各 1 名",
+      "entry": {
+        "href": "https://www.cnsoftbei.com/",
+        "label": "查看赛事官网"
+      },
+      "detail": {
+        "href": "https://www.cnsoftbei.com/content-1-1250-1.html",
+        "label": "查看第十五届大赛通知"
+      },
+      "source": {
+        "label": "中国软件杯官网",
+        "href": "https://www.cnsoftbei.com/"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名截止",
+            "phaseId": "cnsoftbei-2026-main--registration--deadline",
+            "noticeId": "cnsoftbei-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=cnsoftbei-2026-official#cnsoftbei-2026-main--registration--deadline",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.cnsoftbei.com/content-1-1349-1.html",
+              "label": "报名和作品提交截止时间通知"
+            },
+            "at": "2026-07-20T15:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "作品提交截止",
+            "phaseId": "cnsoftbei-2026-main--submission--deadline",
+            "noticeId": "cnsoftbei-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=cnsoftbei-2026-official#cnsoftbei-2026-main--submission--deadline",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.cnsoftbei.com/content-1-1350-1.html",
+              "label": "作品提交方式说明"
+            },
+            "at": "2026-07-20T15:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "决赛作品完善提交",
+            "phaseId": "cnsoftbei-2026-main--submission--final-update",
+            "noticeId": "cnsoftbei-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=cnsoftbei-2026-official#cnsoftbei-2026-main--submission--final-update",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.cnsoftbei.com/content-1-1357-1.html",
+              "label": "全国总决赛通知"
+            },
+            "start": "2026-08-15T09:00:00+08:00",
+            "end": "2026-08-18T23:59:59+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（线上）",
+            "phaseId": "cnsoftbei-2026-main--national--online-final",
+            "noticeId": "cnsoftbei-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=cnsoftbei-2026-official#cnsoftbei-2026-main--national--online-final",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.cnsoftbei.com/content-1-1357-1.html",
+              "label": "全国总决赛通知"
+            },
+            "start": "2026-08-21T00:00:00+08:00",
+            "end": "2026-08-23T23:59:59+08:00"
+          }
+        ],
+        "registrationEnd": "2026-07-20T15:00:00+08:00",
+        "examStart": "2026-08-21T00:00:00+08:00",
+        "examEnd": "2026-08-23T23:59:59+08:00",
+        "noticeId": "cnsoftbei-2026-official",
+        "noticeHref": "assets/notices/detail.html?id=cnsoftbei-2026-official#cnsoftbei-2026-main--registration--deadline",
+        "noticeIds": [
+          "cnsoftbei-2026-official"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    }
+  ],
+  "modules": [
+    {
+      "href": "https://www.cnsoftbei.com/content-1-1250-1.html",
+      "label": "大赛通知",
+      "note": "赛制、组别、队伍人数与费用说明"
+    },
+    {
+      "href": "https://www.cnsoftbei.com/content-1-1349-1.html",
+      "label": "截止时间通知",
+      "note": "报名与作品提交延至 7 月 20 日 15:00"
+    },
+    {
+      "href": "https://www.cnsoftbei.com/content-1-1357-1.html",
+      "label": "全国总决赛通知",
+      "note": "8 月 21—23 日线上举行"
+    }
+  ],
+  "source": {
+    "label": "中国软件杯官网",
+    "href": "https://www.cnsoftbei.com/"
+  },
+  "archiveOrder": 40
+}

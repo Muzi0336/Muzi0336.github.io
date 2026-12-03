@@ -245,7 +245,7 @@ test('sortContests returns a new array ordered by next node, then ended, then pl
 });
 
 test('notice index retains schedules and exact stage links', () => {
-  const index = JSON.parse(fs.readFileSync(indexPath, 'utf8'));
+  const index = require('../assets/notices/_build/index-files.cjs').readIndex(indexPath);
   const contests = index.contests;
   const lanqiao = contests.find((item) => item.id === 'lanqiao');
   const computer = contests.find((item) => item.id === 'computer-challenge');
@@ -419,6 +419,50 @@ test('event timelines expose exam, qualification, national exam and award milest
   assert.equal(award.awaiting, true);
   assert.equal(award.nextAt, null);
   assert.match(award.detail, /2026 年 12 月底/);
+});
+
+test('active date ranges use 比赛中 and phase-specific 公示中 labels', () => {
+  const competition = contest({
+    events: [{
+      type: 'exam',
+      phase: 'competition',
+      label: '决赛',
+      start: '2026-12-01T09:00:00+08:00',
+      end: '2026-12-07T18:00:00+08:00'
+    }]
+  });
+  assert.equal(
+    schedule.getState(competition, new Date('2026-12-03T12:00:00+08:00')).label,
+    '比赛中'
+  );
+
+  const qualifications = contest({
+    events: [{
+      type: 'qualification',
+      phase: 'announcement',
+      label: '晋级公示',
+      start: '2026-12-03T09:00:00+08:00',
+      end: '2026-12-05T18:00:00+08:00'
+    }]
+  });
+  assert.equal(
+    schedule.getState(qualifications, new Date('2026-12-04T12:00:00+08:00')).label,
+    '晋级公示中'
+  );
+
+  const awards = contest({
+    events: [{
+      type: 'award',
+      phase: 'announcement',
+      label: '获奖公示',
+      start: '2026-12-03T09:00:00+08:00',
+      end: '2026-12-05T18:00:00+08:00'
+    }]
+  });
+  assert.equal(
+    schedule.getState(awards, new Date('2026-12-04T12:00:00+08:00')).label,
+    '获奖公示中'
+  );
 });
 
 test('text-only announcement keeps a completed track out of ended state', () => {

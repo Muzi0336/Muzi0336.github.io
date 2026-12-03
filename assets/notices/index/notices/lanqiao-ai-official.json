@@ -1,0 +1,297 @@
+{
+  "revision": 2,
+  "recordedAt": "2026-11-29T15:30:00.000Z",
+  "archivedAt": "2026-11-29",
+  "status": "needs-review",
+  "kind": "official",
+  "title": "蓝桥杯官网 · 人工智能赛",
+  "url": "https://dasai.lanqiao.cn/match/ai/sign-up",
+  "publishedAt": null,
+  "summary": "三个科目均安排在 2027-04-24 09:00—13:00，按日期合并展示。",
+  "reviewReason": "legacy-reference-needs-official-confirmation",
+  "contestId": "lanqiao",
+  "trackId": "lanqiao-ai",
+  "contestName": "蓝桥杯",
+  "trackName": "人工智能赛",
+  "attachments": [],
+  "relations": [],
+  "phases": [
+    {
+      "id": "lanqiao-ai--competition--exam-competition-ai",
+      "contestId": "lanqiao",
+      "trackId": "lanqiao-ai",
+      "phase": "competition",
+      "label": "省赛 / 全国选拔赛：三个 AI 科目",
+      "status": "needs-review",
+      "evidence": {
+        "kind": "legacy-reference",
+        "locator": "contest-catalog.js#lanqiao/lanqiao-ai/schedule/events/1",
+        "label": "原目录参考资料"
+      },
+      "noticeHref": "assets/notices/detail.html?id=lanqiao-ai-official#lanqiao-ai--competition--exam-competition-ai",
+      "countdownEligible": false,
+      "start": "2027-04-24T09:00:00+08:00",
+      "end": "2027-04-24T13:00:00+08:00"
+    },
+    {
+      "id": "lanqiao-ai--registration--registration-registration-item",
+      "contestId": "lanqiao",
+      "trackId": "lanqiao-ai",
+      "phase": "registration",
+      "label": "报名截止",
+      "status": "needs-review",
+      "evidence": {
+        "kind": "legacy-reference",
+        "locator": "contest-catalog.js#lanqiao/lanqiao-ai/schedule/events/0",
+        "label": "原目录参考资料"
+      },
+      "noticeHref": "assets/notices/detail.html?id=lanqiao-ai-official#lanqiao-ai--registration--registration-registration-item",
+      "countdownEligible": false,
+      "at": "2026-12-18T14:00:00+08:00"
+    },
+    {
+      "id": "lanqiao-ai--national--announcement-national-item",
+      "contestId": "lanqiao",
+      "trackId": "lanqiao-ai",
+      "phase": "national",
+      "label": "全国总决赛",
+      "status": "needs-review",
+      "evidence": {
+        "kind": "unknown",
+        "locator": "contest-catalog.js#lanqiao/lanqiao-ai/schedule/events/2",
+        "label": "原目录未给出精确阶段日期"
+      },
+      "noticeHref": "assets/notices/detail.html?id=lanqiao-ai-official#lanqiao-ai--national--announcement-national-item",
+      "countdownEligible": false,
+      "text": "时间待官网后续通知"
+    }
+  ],
+  "contentHash": "fc05fb4c3892d326ecaa41aa18e21f269e24ba16c40805704842910bbb276b05",
+  "id": "lanqiao-ai-official",
+  "sourceId": "lanqiao-ai",
+  "source": {
+    "id": "lanqiao-ai",
+    "title": "蓝桥杯官网 · 人工智能赛",
+    "label": "蓝桥杯官网 · 人工智能赛",
+    "url": "https://dasai.lanqiao.cn/match/ai/sign-up",
+    "href": "https://dasai.lanqiao.cn/match/ai/sign-up",
+    "season": "2026–2027"
+  },
+  "revisions": [
+    {
+      "revision": 1,
+      "recordedAt": null,
+      "archivedAt": "2026-11-29",
+      "status": "needs-review",
+      "contentHash": "fc05fb4c3892d326ecaa41aa18e21f269e24ba16c40805704842910bbb276b05",
+      "summary": "三个科目均安排在 2027-04-24 09:00—13:00，按日期合并展示。"
+    },
+    {
+      "revision": 2,
+      "recordedAt": "2026-11-29T15:30:00.000Z",
+      "archivedAt": "2026-11-29",
+      "status": "needs-review",
+      "contentHash": "fc05fb4c3892d326ecaa41aa18e21f269e24ba16c40805704842910bbb276b05",
+      "summary": "三个科目均安排在 2027-04-24 09:00—13:00，按日期合并展示。"
+    }
+  ],
+  "stages": [
+    {
+      "id": "lanqiao-ai--competition--exam-competition-ai",
+      "contestId": "lanqiao",
+      "trackId": "lanqiao-ai",
+      "phase": "competition",
+      "label": "省赛 / 全国选拔赛：三个 AI 科目",
+      "status": "needs-review",
+      "evidence": {
+        "kind": "legacy-reference",
+        "locator": "contest-catalog.js#lanqiao/lanqiao-ai/schedule/events/1",
+        "label": "原目录参考资料"
+      },
+      "noticeHref": "assets/notices/detail.html?id=lanqiao-ai-official#lanqiao-ai--competition--exam-competition-ai",
+      "countdownEligible": false,
+      "start": "2027-04-24T09:00:00+08:00",
+      "end": "2027-04-24T13:00:00+08:00"
+    },
+    {
+      "id": "lanqiao-ai--registration--registration-registration-item",
+      "contestId": "lanqiao",
+      "trackId": "lanqiao-ai",
+      "phase": "registration",
+      "label": "报名截止",
+      "status": "needs-review",
+      "evidence": {
+        "kind": "legacy-reference",
+        "locator": "contest-catalog.js#lanqiao/lanqiao-ai/schedule/events/0",
+        "label": "原目录参考资料"
+      },
+      "noticeHref": "assets/notices/detail.html?id=lanqiao-ai-official#lanqiao-ai--registration--registration-registration-item",
+      "countdownEligible": false,
+      "at": "2026-12-18T14:00:00+08:00"
+    },
+    {
+      "id": "lanqiao-ai--national--announcement-national-item",
+      "contestId": "lanqiao",
+      "trackId": "lanqiao-ai",
+      "phase": "national",
+      "label": "全国总决赛",
+      "status": "needs-review",
+      "evidence": {
+        "kind": "unknown",
+        "locator": "contest-catalog.js#lanqiao/lanqiao-ai/schedule/events/2",
+        "label": "原目录未给出精确阶段日期"
+      },
+      "noticeHref": "assets/notices/detail.html?id=lanqiao-ai-official#lanqiao-ai--national--announcement-national-item",
+      "countdownEligible": false,
+      "text": "时间待官网后续通知"
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "recordedAt": null,
+      "archivedAt": "2026-11-29",
+      "status": "needs-review",
+      "changes": [
+        {
+          "field": "attachments",
+          "from": null,
+          "to": "[]"
+        },
+        {
+          "field": "phase:lanqiao-ai--competition--exam-competition-ai.countdownEligible",
+          "from": null,
+          "to": false
+        },
+        {
+          "field": "phase:lanqiao-ai--competition--exam-competition-ai.end",
+          "from": null,
+          "to": "2027-04-24T13:00:00+08:00"
+        },
+        {
+          "field": "phase:lanqiao-ai--competition--exam-competition-ai.evidence",
+          "from": null,
+          "to": "{\"kind\":\"legacy-reference\",\"locator\":\"contest-catalog.js#lanqiao/lanqiao-ai/schedule/events/1\",\"label\":\"原目录参考资料\"}"
+        },
+        {
+          "field": "phase:lanqiao-ai--competition--exam-competition-ai.label",
+          "from": null,
+          "to": "省赛 / 全国选拔赛：三个 AI 科目"
+        },
+        {
+          "field": "phase:lanqiao-ai--competition--exam-competition-ai.phase",
+          "from": null,
+          "to": "competition"
+        },
+        {
+          "field": "phase:lanqiao-ai--competition--exam-competition-ai.start",
+          "from": null,
+          "to": "2027-04-24T09:00:00+08:00"
+        },
+        {
+          "field": "phase:lanqiao-ai--competition--exam-competition-ai.status",
+          "from": null,
+          "to": "needs-review"
+        },
+        {
+          "field": "phase:lanqiao-ai--national--announcement-national-item.countdownEligible",
+          "from": null,
+          "to": false
+        },
+        {
+          "field": "phase:lanqiao-ai--national--announcement-national-item.evidence",
+          "from": null,
+          "to": "{\"kind\":\"unknown\",\"locator\":\"contest-catalog.js#lanqiao/lanqiao-ai/schedule/events/2\",\"label\":\"原目录未给出精确阶段日期\"}"
+        },
+        {
+          "field": "phase:lanqiao-ai--national--announcement-national-item.label",
+          "from": null,
+          "to": "全国总决赛"
+        },
+        {
+          "field": "phase:lanqiao-ai--national--announcement-national-item.phase",
+          "from": null,
+          "to": "national"
+        },
+        {
+          "field": "phase:lanqiao-ai--national--announcement-national-item.status",
+          "from": null,
+          "to": "needs-review"
+        },
+        {
+          "field": "phase:lanqiao-ai--national--announcement-national-item.text",
+          "from": null,
+          "to": "时间待官网后续通知"
+        },
+        {
+          "field": "phase:lanqiao-ai--registration--registration-registration-item.at",
+          "from": null,
+          "to": "2026-12-18T14:00:00+08:00"
+        },
+        {
+          "field": "phase:lanqiao-ai--registration--registration-registration-item.countdownEligible",
+          "from": null,
+          "to": false
+        },
+        {
+          "field": "phase:lanqiao-ai--registration--registration-registration-item.evidence",
+          "from": null,
+          "to": "{\"kind\":\"legacy-reference\",\"locator\":\"contest-catalog.js#lanqiao/lanqiao-ai/schedule/events/0\",\"label\":\"原目录参考资料\"}"
+        },
+        {
+          "field": "phase:lanqiao-ai--registration--registration-registration-item.label",
+          "from": null,
+          "to": "报名截止"
+        },
+        {
+          "field": "phase:lanqiao-ai--registration--registration-registration-item.phase",
+          "from": null,
+          "to": "registration"
+        },
+        {
+          "field": "phase:lanqiao-ai--registration--registration-registration-item.status",
+          "from": null,
+          "to": "needs-review"
+        },
+        {
+          "field": "relations",
+          "from": null,
+          "to": "[]"
+        },
+        {
+          "field": "status",
+          "from": null,
+          "to": "needs-review"
+        },
+        {
+          "field": "summary",
+          "from": null,
+          "to": "三个科目均安排在 2027-04-24 09:00—13:00，按日期合并展示。"
+        },
+        {
+          "field": "title",
+          "from": null,
+          "to": "蓝桥杯官网 · 人工智能赛"
+        },
+        {
+          "field": "url",
+          "from": null,
+          "to": "https://dasai.lanqiao.cn/match/ai/sign-up"
+        }
+      ]
+    },
+    {
+      "revision": 2,
+      "recordedAt": "2026-11-29T15:30:00.000Z",
+      "archivedAt": "2026-11-29",
+      "status": "needs-review",
+      "changes": [
+        {
+          "field": "reviewReason",
+          "from": null,
+          "to": "legacy-reference-needs-official-confirmation"
+        }
+      ]
+    }
+  ]
+}

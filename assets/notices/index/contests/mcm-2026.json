@@ -1,0 +1,105 @@
+{
+  "id": "mcm-2026",
+  "name": "全国大学生数学建模竞赛（高教社杯）",
+  "domain": "全国赛事",
+  "status": "2026 赛季已结束",
+  "summary": "2026 年竞赛于 9 月 10 日 18:00 至 9 月 13 日 20:00 举行。每队 1—3 名同校大学生，研究生不得参加。",
+  "stats": [
+    "2026",
+    "1—3 人",
+    "本科组 / 高职高专组"
+  ],
+  "entry": {
+    "href": "https://www.mcm.edu.cn/",
+    "label": "打开数学建模竞赛官网"
+  },
+  "tracks": [
+    {
+      "id": "mcm-2026-main",
+      "name": "本科组 / 高职高专组",
+      "task": "本科组选 A/B/C 题；高职高专组选 D/E 题，高职高专学生也可自愿参加本科组",
+      "entry": {
+        "href": "https://www.mcm.edu.cn/",
+        "label": "查看竞赛官网"
+      },
+      "detail": {
+        "href": "https://www.mcm.edu.cn/html_cn/node/9d8e511fe7a1447b35f53a82c908e2e0.html",
+        "label": "查看 2026 参赛规则"
+      },
+      "source": {
+        "label": "数学建模竞赛官网",
+        "href": "https://www.mcm.edu.cn/"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名截止",
+            "phaseId": "mcm-2026-main--registration--deadline",
+            "noticeId": "mcm-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=mcm-2026-official#mcm-2026-main--registration--deadline",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.mcm.edu.cn/html_cn/node/d6fd7a0ee8f3a3d525e30af1c365fcec.html",
+              "label": "2026 年第一次通知"
+            },
+            "at": "2026-09-07T20:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "正式比赛",
+            "phaseId": "mcm-2026-main--competition--window",
+            "noticeId": "mcm-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=mcm-2026-official#mcm-2026-main--competition--window",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.mcm.edu.cn/html_cn/node/d6fd7a0ee8f3a3d525e30af1c365fcec.html",
+              "label": "2026 年第一次通知"
+            },
+            "start": "2026-09-10T18:00:00+08:00",
+            "end": "2026-09-13T20:00:00+08:00"
+          }
+        ],
+        "registrationEnd": "2026-09-07T20:00:00+08:00",
+        "examStart": "2026-09-10T18:00:00+08:00",
+        "examEnd": "2026-09-13T20:00:00+08:00",
+        "noticeId": "mcm-2026-official",
+        "noticeHref": "assets/notices/detail.html?id=mcm-2026-official#mcm-2026-main--registration--deadline",
+        "noticeIds": [
+          "mcm-2026-official"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    }
+  ],
+  "modules": [
+    {
+      "href": "https://www.mcm.edu.cn/html_cn/node/d6fd7a0ee8f3a3d525e30af1c365fcec.html",
+      "label": "2026 第一次通知",
+      "note": "比赛时间、组队与报名安排"
+    },
+    {
+      "href": "https://www.mcm.edu.cn/html_cn/node/9d8e511fe7a1447b35f53a82c908e2e0.html",
+      "label": "2026 参赛规则",
+      "note": "组别、论文与提交要求"
+    },
+    {
+      "href": "https://www.mcm.edu.cn/html_cn/node/27b6e148f8113f09b0269f64a02629fb.html",
+      "label": "2026 赛题发布",
+      "note": "A/B/C/D/E 五题"
+    }
+  ],
+  "source": {
+    "label": "全国大学生数学建模竞赛官网",
+    "href": "https://www.mcm.edu.cn/"
+  },
+  "archiveOrder": 30
+}

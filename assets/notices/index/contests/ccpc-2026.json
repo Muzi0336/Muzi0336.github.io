@@ -1,0 +1,238 @@
+{
+  "id": "ccpc-2026",
+  "name": "中国大学生程序设计竞赛（CCPC）",
+  "domain": "全国赛事",
+  "status": "2026 赛季已收录",
+  "summary": "CCPC 为三人一队、一名教练的团队算法竞赛。现场赛每队共用一台计算机、比赛 5 小时；2026 设多场国赛/分站赛与南阳总决赛。",
+  "stats": [
+    "2026",
+    "3 人 + 1 教练",
+    "5 小时"
+  ],
+  "entry": {
+    "href": "https://ccpc.io/",
+    "label": "打开 CCPC 官网"
+  },
+  "tracks": [
+    {
+      "id": "ccpc-2026-network",
+      "name": "网络预选赛",
+      "task": "2026-09-19 13:00—18:00；不限名额；网络赛要求每位队员使用独立电脑",
+      "entry": {
+        "href": "https://ccpc.io/a/388.html",
+        "label": "查看网络赛通知"
+      },
+      "source": {
+        "label": "CCPC 官网",
+        "href": "https://ccpc.io/"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "网络预选赛",
+            "phaseId": "ccpc-2026-network--competition",
+            "noticeId": "ccpc-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=ccpc-2026-official#ccpc-2026-network--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ccpc.io/a/388.html",
+              "label": "2026 CCPC 网络赛通知"
+            },
+            "start": "2026-09-19T13:00:00+08:00",
+            "end": "2026-09-19T18:00:00+08:00"
+          }
+        ],
+        "examStart": "2026-09-19T13:00:00+08:00",
+        "examEnd": "2026-09-19T18:00:00+08:00",
+        "noticeId": "ccpc-2026-official",
+        "noticeHref": "assets/notices/detail.html?id=ccpc-2026-official#ccpc-2026-network--competition",
+        "noticeIds": [
+          "ccpc-2026-official"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "ccpc-2026-stations",
+      "name": "国赛 / 分站赛",
+      "task": "长春、女生赛、乐山、荆州、厦门分站；现场赛每队共用一台计算机",
+      "entry": {
+        "href": "https://ccpc.io/a/387.html",
+        "label": "查看分站安排"
+      },
+      "source": {
+        "label": "CCPC 官网 · 分站安排",
+        "href": "https://ccpc.io/a/387.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "长春国赛",
+            "phaseId": "ccpc-2026-stations--competition--changchun",
+            "noticeId": "ccpc-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=ccpc-2026-official#ccpc-2026-stations--competition--changchun",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ccpc.io/a/387.html",
+              "label": "2026 CCPC 各场比赛安排"
+            },
+            "start": "2026-10-17T00:00:00+08:00",
+            "end": "2026-10-18T23:59:59+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "女生赛",
+            "phaseId": "ccpc-2026-stations--competition--girls",
+            "noticeId": "ccpc-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=ccpc-2026-official#ccpc-2026-stations--competition--girls",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ccpc.io/a/387.html",
+              "label": "2026 CCPC 各场比赛安排"
+            },
+            "start": "2026-10-31T00:00:00+08:00",
+            "end": "2026-11-01T23:59:59+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "乐山国赛",
+            "phaseId": "ccpc-2026-stations--competition--leshan",
+            "noticeId": "ccpc-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=ccpc-2026-official#ccpc-2026-stations--competition--leshan",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ccpc.io/a/387.html",
+              "label": "2026 CCPC 各场比赛安排"
+            },
+            "start": "2026-11-07T00:00:00+08:00",
+            "end": "2026-11-08T23:59:59+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "荆州国赛",
+            "phaseId": "ccpc-2026-stations--competition--jingzhou",
+            "noticeId": "ccpc-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=ccpc-2026-official#ccpc-2026-stations--competition--jingzhou",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ccpc.io/a/387.html",
+              "label": "2026 CCPC 各场比赛安排"
+            },
+            "start": "2026-11-14T00:00:00+08:00",
+            "end": "2026-11-15T23:59:59+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "厦门国赛",
+            "phaseId": "ccpc-2026-stations--competition--xiamen",
+            "noticeId": "ccpc-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=ccpc-2026-official#ccpc-2026-stations--competition--xiamen",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ccpc.io/a/387.html",
+              "label": "2026 CCPC 各场比赛安排"
+            },
+            "start": "2026-11-21T00:00:00+08:00",
+            "end": "2026-11-22T23:59:59+08:00"
+          }
+        ],
+        "noticeId": "ccpc-2026-official",
+        "noticeHref": "assets/notices/detail.html?id=ccpc-2026-official#ccpc-2026-stations--competition--changchun",
+        "noticeIds": [
+          "ccpc-2026-official"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "ccpc-2026-finals",
+      "name": "总决赛",
+      "task": "南阳总决赛整体会期 2026-04-24—04-26，比赛概括日期为 04-25—04-26",
+      "entry": {
+        "href": "https://ccpc.io/a/377.html",
+        "label": "查看总决赛通知"
+      },
+      "source": {
+        "label": "CCPC 官网 · 总决赛",
+        "href": "https://ccpc.io/a/377.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "南阳总决赛",
+            "phaseId": "ccpc-2026-finals--national",
+            "noticeId": "ccpc-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=ccpc-2026-official#ccpc-2026-finals--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ccpc.io/a/377.html",
+              "label": "第 11 届 CCPC 总决赛通知"
+            },
+            "start": "2026-04-24T00:00:00+08:00",
+            "end": "2026-04-26T23:59:59+08:00"
+          }
+        ],
+        "examStart": "2026-04-24T00:00:00+08:00",
+        "examEnd": "2026-04-26T23:59:59+08:00",
+        "noticeId": "ccpc-2026-official",
+        "noticeHref": "assets/notices/detail.html?id=ccpc-2026-official#ccpc-2026-finals--national",
+        "noticeIds": [
+          "ccpc-2026-official"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    }
+  ],
+  "modules": [
+    {
+      "href": "https://ccpc.io/a/376.html",
+      "label": "2026 基本规则",
+      "note": "组队、资格与现场赛制"
+    },
+    {
+      "href": "https://ccpc.io/a/387.html",
+      "label": "2026 分站赛安排",
+      "note": "长春、女生赛、乐山、荆州、厦门"
+    },
+    {
+      "href": "https://ccpc.io/a/377.html",
+      "label": "第 11 届总决赛",
+      "note": "南阳总决赛"
+    }
+  ],
+  "source": {
+    "label": "CCPC 官网",
+    "href": "https://ccpc.io/"
+  },
+  "archiveOrder": 70
+}

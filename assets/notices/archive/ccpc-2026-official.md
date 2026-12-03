@@ -24,7 +24,7 @@
 ### 长春国赛
 
 - 阶段 ID：`ccpc-2026-stations--competition--changchun`
-- 赛事/赛道：`ccpc-2026` / `ccpc-2026-network`
+- 赛事/赛道：`ccpc-2026` / `ccpc-2026-stations`
 - 类型：`competition`
 - 时间：start=2026-10-17T00:00:00+08:00；end=2026-10-18T23:59:59+08:00
 - 状态：`active`；倒计时：`禁止`
@@ -33,7 +33,7 @@
 ### 女生赛
 
 - 阶段 ID：`ccpc-2026-stations--competition--girls`
-- 赛事/赛道：`ccpc-2026` / `ccpc-2026-network`
+- 赛事/赛道：`ccpc-2026` / `ccpc-2026-stations`
 - 类型：`competition`
 - 时间：start=2026-10-31T00:00:00+08:00；end=2026-11-01T23:59:59+08:00
 - 状态：`active`；倒计时：`禁止`
@@ -42,7 +42,7 @@
 ### 乐山国赛
 
 - 阶段 ID：`ccpc-2026-stations--competition--leshan`
-- 赛事/赛道：`ccpc-2026` / `ccpc-2026-network`
+- 赛事/赛道：`ccpc-2026` / `ccpc-2026-stations`
 - 类型：`competition`
 - 时间：start=2026-11-07T00:00:00+08:00；end=2026-11-08T23:59:59+08:00
 - 状态：`active`；倒计时：`禁止`
@@ -51,7 +51,7 @@
 ### 荆州国赛
 
 - 阶段 ID：`ccpc-2026-stations--competition--jingzhou`
-- 赛事/赛道：`ccpc-2026` / `ccpc-2026-network`
+- 赛事/赛道：`ccpc-2026` / `ccpc-2026-stations`
 - 类型：`competition`
 - 时间：start=2026-11-14T00:00:00+08:00；end=2026-11-15T23:59:59+08:00
 - 状态：`active`；倒计时：`禁止`
@@ -60,7 +60,7 @@
 ### 厦门国赛
 
 - 阶段 ID：`ccpc-2026-stations--competition--xiamen`
-- 赛事/赛道：`ccpc-2026` / `ccpc-2026-network`
+- 赛事/赛道：`ccpc-2026` / `ccpc-2026-stations`
 - 类型：`competition`
 - 时间：start=2026-11-21T00:00:00+08:00；end=2026-11-22T23:59:59+08:00
 - 状态：`active`；倒计时：`禁止`
@@ -69,7 +69,7 @@
 ### 南阳总决赛
 
 - 阶段 ID：`ccpc-2026-finals--national`
-- 赛事/赛道：`ccpc-2026` / `ccpc-2026-network`
+- 赛事/赛道：`ccpc-2026` / `ccpc-2026-finals`
 - 类型：`national`
 - 时间：start=2026-04-24T00:00:00+08:00；end=2026-04-26T23:59:59+08:00
 - 状态：`active`；倒计时：`禁止`
@@ -86,7 +86,7 @@
 
 ## 依据与修订
 
-- 修订 `1`：状态 `active`，记录时间 未提供，内容摘要 `79a85e51e621`
+- 修订 `1`：状态 `active`，记录时间 未提供，内容摘要 `121b08088594`
 
 ## 结构化元数据
 
@@ -143,7 +143,7 @@
         {
           "id": "ccpc-2026-stations--competition--changchun",
           "contestId": "ccpc-2026",
-          "trackId": "ccpc-2026-network",
+          "trackId": "ccpc-2026-stations",
           "phase": "competition",
           "label": "长春国赛",
           "status": "active",
@@ -160,7 +160,7 @@
         {
           "id": "ccpc-2026-stations--competition--girls",
           "contestId": "ccpc-2026",
-          "trackId": "ccpc-2026-network",
+          "trackId": "ccpc-2026-stations",
           "phase": "competition",
           "label": "女生赛",
           "status": "active",
@@ -177,7 +177,7 @@
         {
           "id": "ccpc-2026-stations--competition--leshan",
           "contestId": "ccpc-2026",
-          "trackId": "ccpc-2026-network",
+          "trackId": "ccpc-2026-stations",
           "phase": "competition",
           "label": "乐山国赛",
           "status": "active",
@@ -194,7 +194,7 @@
         {
           "id": "ccpc-2026-stations--competition--jingzhou",
           "contestId": "ccpc-2026",
-          "trackId": "ccpc-2026-network",
+          "trackId": "ccpc-2026-stations",
           "phase": "competition",
           "label": "荆州国赛",
           "status": "active",
@@ -211,7 +211,7 @@
         {
           "id": "ccpc-2026-stations--competition--xiamen",
           "contestId": "ccpc-2026",
-          "trackId": "ccpc-2026-network",
+          "trackId": "ccpc-2026-stations",
           "phase": "competition",
           "label": "厦门国赛",
           "status": "active",
@@ -228,7 +228,7 @@
         {
           "id": "ccpc-2026-finals--national",
           "contestId": "ccpc-2026",
-          "trackId": "ccpc-2026-network",
+          "trackId": "ccpc-2026-finals",
           "phase": "national",
           "label": "南阳总决赛",
           "status": "active",
@@ -259,7 +259,7 @@
           "text": "每队 3 名在籍本科生或专科生、1 名本校在职教师教练；现场赛共用一台电脑、比赛 5 小时、题目不少于 11 题；网络赛每位队员独立使用电脑"
         }
       ],
-      "contentHash": "79a85e51e62148e1a94d19169ba7e5e647ab4927afcd17b38cae1f5178df648a"
+      "contentHash": "121b0808859465a8eaac70dd2d22a700c561152aa4ddae25e29cd2aaa4552dd6"
     }
   ]
 }

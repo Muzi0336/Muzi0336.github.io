@@ -24,14 +24,109 @@ function validateSource(source, index) {
   assert(source && typeof source === 'object', label + ' must be an object.');
   assert(/^[a-z0-9][a-z0-9._-]+$/.test(source.id || ''),
     label + '.id is invalid.');
-  assert(['lanqiao', 'ncccu', 'html', 'sanchuang-api'].includes(source.parser),
+  assert([
+    'lanqiao',
+    'lanqiao-match-api',
+    'lanqiao-design',
+    'ncccu',
+    'html',
+    'document',
+    'official-list',
+    'official-json',
+    'official-embedded',
+    'sanchuang-api'
+  ].includes(source.parser),
     label + '.parser is unsupported.');
-  if (source.parser === 'html') {
+  if (source.parser === 'html' || source.parser === 'document' || source.parser.startsWith('official-')) {
     assert(source.extract && typeof source.extract === 'object',
       label + '.extract is required for html sources.');
     assert(source.extract.documentOnly === true ||
       Array.isArray(source.extract.rules) && source.extract.rules.length,
     label + '.extract.rules must be a non-empty array unless documentOnly is true.');
+    for (const flag of ['documentOnly', 'metadataOnly', 'nonStudent']) {
+      assert(source.extract[flag] === undefined || typeof source.extract[flag] === 'boolean',
+        label + '.extract.' + flag + ' must be a boolean.');
+    }
+    if (source.parser === 'document') {
+      assert(source.documentAttachments === true && source.extract.documentOnly === true,
+        label + ' document sources must download and parse the configured document.');
+      assert(/\.(?:pdf|docx)(?:[?#]|$)/i.test(source.url),
+        label + '.url must identify a PDF or DOCX document.');
+    }
+    if (source.parser.startsWith('official-')) {
+      assert(source.extract.metadataOnly === true && typeof source.extract.contestId === 'string' && source.extract.contestId,
+        label + ' discovery sources must preserve material for contest/track review.');
+      const listing = source.listing || {};
+      for (const field of ['detailUrlRegex', 'titleRegex', 'contentPattern']) {
+        if (listing[field] !== undefined) {
+          assert(typeof listing[field] === 'string' && listing[field].length < 1000,
+            label + '.listing.' + field + ' is invalid.');
+          new RegExp(listing[field], 'i');
+        }
+      }
+      for (const field of ['contentJsonPath', 'contentTitleJsonPath', 'contentDateJsonPath']) {
+        if (listing[field] !== undefined) assert(/^[a-zA-Z0-9_.]+$/.test(listing[field]),
+          label + '.listing.' + field + ' is invalid.');
+      }
+      if (listing.contentAttachmentJsonPaths !== undefined) assert(
+        Array.isArray(listing.contentAttachmentJsonPaths) && listing.contentAttachmentJsonPaths.length <= 20 &&
+        listing.contentAttachmentJsonPaths.every(key => /^[a-zA-Z0-9_.]+$/.test(key)),
+        label + '.listing.contentAttachmentJsonPaths is invalid.');
+      if (listing.contentAttachmentBaseUrl !== undefined) {
+        const base = new URL(listing.contentAttachmentBaseUrl);
+        assert(base.protocol === 'https:' && !base.username && !base.password &&
+          base.pathname.endsWith('/') && !base.search && !base.hash &&
+          (source.attachmentHosts || []).map(normalizeHost).includes(base.hostname),
+          label + '.listing.contentAttachmentBaseUrl must be an allowlisted HTTPS directory.');
+      }
+      if (listing.identityQueryParams !== undefined) assert(Array.isArray(listing.identityQueryParams) &&
+        listing.identityQueryParams.every((key) => /^[a-zA-Z0-9_]+$/.test(key)),
+        label + '.listing.identityQueryParams is invalid.');
+      if (source.parser === 'official-embedded') {
+        const mapping = listing.embedded;
+        assert(mapping && typeof mapping.pattern === 'string' && mapping.pattern.length < 1000 &&
+          Array.isArray(mapping.arrays) && mapping.arrays.length > 0 && mapping.arrays.length <= 10,
+          label + '.listing.embedded is invalid.');
+        new RegExp(mapping.pattern, 'i');
+        for (const group of mapping.arrays) {
+          for (const field of ['path', 'titlePath']) assert(/^[a-zA-Z0-9_.]+$/.test(group[field] || ''),
+            label + '.listing.embedded.' + field + ' is invalid.');
+          assert(group.urlPath && /^[a-zA-Z0-9_.]+$/.test(group.urlPath) ||
+            /^[a-zA-Z0-9_.]+$/.test(group.idPath || '') && typeof group.urlTemplate === 'string' &&
+            group.urlTemplate.includes('{id}'), label + '.listing.embedded URL mapping is invalid.');
+        }
+      }
+      if (source.parser === 'official-json') {
+        const mapping = listing.json;
+        assert(mapping && typeof mapping === 'object', label + '.listing.json is required.');
+        for (const field of ['pageParam', 'itemsPath', 'titlePath', 'datePath']) {
+          assert(typeof mapping[field] === 'string' && /^[a-zA-Z0-9_.]+$/.test(mapping[field]),
+            label + '.listing.json.' + field + ' is invalid.');
+        }
+        assert(mapping.pageCountPath && /^[a-zA-Z0-9_.]+$/.test(mapping.pageCountPath) ||
+          /^[a-zA-Z0-9_.]+$/.test(mapping.totalPath || '') && Number.isInteger(mapping.pageSize) &&
+          mapping.pageSize > 0 && mapping.pageSize <= 200,
+          label + '.listing.json pagination mapping is invalid.');
+        assert(mapping.urlPath && /^[a-zA-Z0-9_.]+$/.test(mapping.urlPath) ||
+          /^[a-zA-Z0-9_.]+$/.test(mapping.idPath || '') && typeof mapping.urlTemplate === 'string' &&
+          mapping.urlTemplate.includes('{id}'), label + '.listing.json URL mapping is invalid.');
+        if (mapping.successPath !== undefined) assert(/^[a-zA-Z0-9_.]+$/.test(mapping.successPath),
+          label + '.listing.json.successPath is invalid.');
+        if (mapping.countUrl !== undefined || mapping.countPath !== undefined) {
+          const count = new URL(mapping.countUrl);
+          assert(count.protocol === 'https:' && !count.username && !count.password && !count.hash &&
+            source.hosts.map(normalizeHost).includes(count.hostname) &&
+            /^[a-zA-Z0-9_.]+$/.test(mapping.countPath || '') && !mapping.pageCountPath,
+            label + '.listing.json count endpoint must be an allowlisted HTTPS total-count source.');
+        }
+      }
+    }
+    if (source.extract.attachmentKinds !== undefined) {
+      assert(Array.isArray(source.extract.attachmentKinds) &&
+        source.extract.attachmentKinds.every((kind) =>
+          typeof kind === 'string' && kind.trim()),
+      label + '.extract.attachmentKinds must be a string array.');
+    }
   }
   if (source.parser === 'sanchuang-api') {
     assert(source.extract && typeof source.extract === 'object',
@@ -42,6 +137,28 @@ function validateSource(source, index) {
     assert(Number.isInteger(source.extract.recentLimit) &&
       source.extract.recentLimit > 0 && source.extract.recentLimit <= 50,
     label + '.extract.recentLimit must be between 1 and 50.');
+  }
+  if (source.parser === 'lanqiao-match-api') {
+    assert(source.extract && typeof source.extract === 'object',
+      label + '.extract is required for lanqiao-match-api sources.');
+    assert(Array.isArray(source.extract.matchIds) && source.extract.matchIds.length,
+      label + '.extract.matchIds must be a non-empty array.');
+    source.extract.matchIds.forEach((matchId) => {
+      assert(Number.isInteger(matchId) && matchId > 0,
+        label + '.extract.matchIds contains an invalid id.');
+    });
+    assert(typeof source.extract.contestId === 'string' && source.extract.contestId,
+      label + '.extract.contestId is missing.');
+    assert(typeof source.extract.trackId === 'string' && source.extract.trackId,
+      label + '.extract.trackId is missing.');
+  }
+  if (source.parser === 'lanqiao-design') {
+    assert(source.extract && typeof source.extract === 'object',
+      label + '.extract is required for lanqiao-design sources.');
+    assert(source.extract.contestId === 'lanqiao',
+      label + '.extract.contestId must be lanqiao.');
+    assert(source.extract.trackId === 'lanqiao-visual-design',
+      label + '.extract.trackId must be lanqiao-visual-design.');
   }
   assert(/^[a-z0-9][a-z0-9._-]+$/.test(source.family || ''),
     label + '.family is invalid.');
@@ -83,6 +200,7 @@ function validateSource(source, index) {
     'maxDetails',
     'maxBytes',
     'timeoutMs',
+    'sourceTimeoutMs',
     'maxAttachmentsPerNotice',
     'maxAttachmentBytes',
     'maxPdfPages',

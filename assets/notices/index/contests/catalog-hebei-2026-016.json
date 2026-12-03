@@ -1,0 +1,45 @@
+{
+  "id": "catalog-hebei-2026-016",
+  "name": "河北省高校会计技能大赛",
+  "domain": "河北省级赛事",
+  "status": "河北省级赛事，待补官网来源",
+  "summary": "来源：附件3 · 河北省教育厅 2026 竞赛活动清单第 16 项。尚未配置可验证的官方采集来源，先保留目录、分类与去重关系。",
+  "stats": [
+    "附件3 · 河北省教育厅 2026 竞赛活动清单",
+    "河北省级",
+    "第 16 项"
+  ],
+  "entry": {
+    "href": "",
+    "label": "查看赛事来源"
+  },
+  "tracks": [
+    {
+      "id": "catalog-hebei-2026-016-status",
+      "name": "省级赛事信息",
+      "task": "官网来源、赛道与赛程待补充。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ],
+  "modules": [
+    {
+      "href": "",
+      "label": "附件3 · 河北省教育厅 2026 竞赛活动清单",
+      "note": "关于做好2026年全省普通本科高校学生竞赛活动工作的通知"
+    }
+  ],
+  "source": {
+    "label": "附件3 · 河北省教育厅 2026 竞赛活动清单",
+    "href": ""
+  },
+  "catalog": {
+    "documentId": "hebei-2026",
+    "documentTitle": "关于做好2026年全省普通本科高校学生竞赛活动工作的通知",
+    "no": 16,
+    "category": "provincial",
+    "sourceLabel": "附件3 · 河北省教育厅 2026 竞赛活动清单"
+  },
+  "archiveOrder": 9016
+}

@@ -52,19 +52,73 @@
   },
   "automation": {
     "collectionOrder": 80,
-    "sources": [],
-    "trackTargets": [],
+    "sources": [
+      {
+        "id": "challenge-cup-notice",
+        "collectionOrder": 80,
+        "parser": "html",
+        "family": "challenge-cup",
+        "tier": "primary",
+        "title": "挑战杯官网 · 第二十届赛事通知",
+        "url": "https://www.tiaozhanbei.net/tzb/notice",
+        "hosts": [
+          "www.tiaozhanbei.net"
+        ],
+        "attachmentHosts": [
+          "www.tiaozhanbei.net"
+        ],
+        "limits": {
+          "maxPages": 1,
+          "maxDetails": 1,
+          "maxBytes": 2097152,
+          "timeoutMs": 20000
+        },
+        "extract": {
+          "attachments": false,
+          "documentOnly": true,
+          "metadataOnly": true,
+          "titleRegex": "第二十届“挑战杯”全国大学生课外学术科技作品竞赛联合发起高校名单",
+          "contentStartRegex": "第二十届“挑战杯”全国大学生课外学术科技作品竞赛联合发起高校名单",
+          "contentEndRegex": "DAY1丨第十九届“挑战杯”竞赛终审决赛，开赛！",
+          "matchTargets": [
+            {
+              "contestId": "challenge-cup",
+              "trackId": "challenge-cup-20"
+            }
+          ],
+          "scope": {
+            "season": "2027",
+            "region": "全国",
+            "group": "",
+            "stage": "全部阶段"
+          },
+          "rules": []
+        }
+      }
+    ],
+    "trackTargets": [
+      {
+        "contestId": "challenge-cup",
+        "trackId": "challenge-cup-20",
+        "aliases": [
+          "挑战杯",
+          "第二十届挑战杯",
+          "课外学术科技作品竞赛"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "challenge-cup",
         "trackId": "challenge-cup-20",
-        "status": "disabled",
-        "sourceIds": [],
+        "status": "enabled",
+        "sourceIds": [
+          "challenge-cup-notice"
+        ],
         "urls": [
-          "https://www.tiaozhanbei.net/rules",
           "https://www.tiaozhanbei.net/tzb/notice"
         ],
-        "reason": "二十届全国精确赛程尚未发布"
+        "reason": "official notice list enabled; 20th national schedule not yet published"
       }
     ]
   },

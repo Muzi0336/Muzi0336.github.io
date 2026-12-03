@@ -1,0 +1,213 @@
+{
+  "id": "cmit-2026",
+  "name": "第十四届全国大学生数字媒体科技作品及创意竞赛（CMIT）",
+  "domain": "全国赛事",
+  "status": "2026 赛季已结束",
+  "summary": "2026 年 CMIT 主赛道报名及作品提交截止 10 月 23 日；总决赛 11 月 27—29 日。设指定命题、自主选题与专项赛道。",
+  "stats": [
+    "第十四届",
+    "2026",
+    "主赛道 + 专项"
+  ],
+  "entry": {
+    "href": "https://www.cmit.cn/",
+    "label": "打开 CMIT 官网"
+  },
+  "tracks": [
+    {
+      "id": "cmit-2026-main",
+      "name": "指定命题 / 自主选题",
+      "task": "7 个指定命题方向、8 个自主选题赛项；每队 1—5 人，可跨校，指导教师 1—2 名",
+      "entry": {
+        "href": "https://www.cmit.cn/",
+        "label": "查看 CMIT 官网"
+      },
+      "detail": {
+        "href": "https://www.cmit.cn/html/tongzhigonggao/show-144-45826-1.html",
+        "label": "查看 CMIT 主通知"
+      },
+      "source": {
+        "label": "CMIT 官网",
+        "href": "https://www.cmit.cn/"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名",
+            "phaseId": "cmit-2026-official--cmit-2026-main--registration",
+            "noticeId": "cmit-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=cmit-2026-official#cmit-2026-official--cmit-2026-main--registration",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.cmit.cn/html/tongzhigonggao/show-144-45826-1.html#generic-rule-1",
+              "label": "数媒竞赛网 · 2026 CMIT 主通知",
+              "excerpt": "报名及作品提交 赛程时间：截至2026年10月23日23:59:59",
+              "verification": {
+                "status": "single-source",
+                "sourceIds": [
+                  "cmit-2026"
+                ],
+                "families": [
+                  "cmit"
+                ]
+              },
+              "value": "2026-10-23T23:59:00+08:00"
+            },
+            "end": "2026-10-23T23:59:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "报名及作品提交截止",
+            "phaseId": "cmit-2026-main--submission--deadline",
+            "noticeId": "cmit-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=cmit-2026-official#cmit-2026-main--submission--deadline",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.cmit.cn/html/tongzhigonggao/show-144-45826-1.html",
+              "label": "2026 年 CMIT 主通知"
+            },
+            "at": "2026-10-23T23:59:59+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "校级初赛",
+            "phaseId": "cmit-2026-main--competition--campus",
+            "noticeId": "cmit-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=cmit-2026-official#cmit-2026-main--competition--campus",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.cmit.cn/html/tongzhigonggao/show-144-45826-1.html",
+              "label": "2026 年 CMIT 主通知"
+            },
+            "start": "2026-10-24T00:00:00+08:00",
+            "end": "2026-10-28T23:59:59+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "赛区选拔赛",
+            "phaseId": "cmit-2026-main--competition--regional",
+            "noticeId": "cmit-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=cmit-2026-official#cmit-2026-main--competition--regional",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.cmit.cn/html/tongzhigonggao/show-144-45826-1.html",
+              "label": "2026 年 CMIT 主通知"
+            },
+            "start": "2026-11-02T00:00:00+08:00",
+            "end": "2026-11-15T23:59:59+08:00"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "全国总决赛入围名单公布",
+            "phaseId": "cmit-2026-main--announcement--finalists",
+            "noticeId": "cmit-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=cmit-2026-official#cmit-2026-main--announcement--finalists",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.cmit.cn/html/tongzhigonggao/show-144-45826-1.html",
+              "label": "2026 年 CMIT 主通知"
+            },
+            "start": "2026-11-19T00:00:00+08:00",
+            "end": "2026-11-22T23:59:59+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛",
+            "phaseId": "cmit-2026-main--national--final",
+            "noticeId": "cmit-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=cmit-2026-official#cmit-2026-main--national--final",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.cmit.cn/html/tongzhigonggao/show-144-45899-1.html",
+              "label": "全国总决赛线上答辩通知"
+            },
+            "start": "2026-11-27T00:00:00+08:00",
+            "end": "2026-11-29T23:59:59+08:00"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "颁奖典礼、作品展（待定）",
+            "phaseId": "cmit-2026-main--award--ceremony",
+            "noticeId": "cmit-2026-official",
+            "noticeHref": "assets/notices/detail.html?id=cmit-2026-official#cmit-2026-main--award--ceremony",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.cmit.cn/html/tongzhigonggao/show-144-45826-1.html",
+              "label": "2026 年 CMIT 主通知"
+            },
+            "start": "2026-12-04T00:00:00+08:00",
+            "end": "2026-12-06T23:59:59+08:00"
+          }
+        ],
+        "registrationEnd": "2026-10-23T23:59:00+08:00",
+        "submissionEnd": "2026-10-23T23:59:59+08:00",
+        "noticeId": "cmit-2026-official",
+        "noticeHref": "assets/notices/detail.html?id=cmit-2026-official#cmit-2026-official--cmit-2026-main--registration",
+        "noticeIds": [
+          "cmit-2026-official"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "cmit-2026-special",
+      "name": "专项赛道",
+      "task": "超级个体（OPC）·数字新消费专项赛、国际专项赛；截止时间存在官网公告口径冲突",
+      "entry": {
+        "href": "https://www.cmit.cn/",
+        "label": "查看专项赛指南"
+      },
+      "detail": {
+        "href": "https://www.cmit.cn/html/tongzhigonggao/show-144-45835-1.html",
+        "label": "查看材料提交规范"
+      },
+      "source": {
+        "label": "CMIT 官网",
+        "href": "https://www.cmit.cn/"
+      },
+      "modules": [],
+      "override": ""
+    }
+  ],
+  "modules": [
+    {
+      "href": "https://www.cmit.cn/html/tongzhigonggao/show-144-45826-1.html",
+      "label": "赛事主通知",
+      "note": "赛道、时间与参赛要求"
+    },
+    {
+      "href": "https://www.cmit.cn/html/tongzhigonggao/show-144-45835-1.html",
+      "label": "材料提交规范",
+      "note": "视频、PPT、压缩包与匿名化要求"
+    }
+  ],
+  "source": {
+    "label": "CMIT 官网",
+    "href": "https://www.cmit.cn/"
+  },
+  "archiveOrder": 60
+}

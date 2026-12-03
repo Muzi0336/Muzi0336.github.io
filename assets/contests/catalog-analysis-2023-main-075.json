@@ -1,0 +1,44 @@
+{
+  "id": "catalog-analysis-2023-main-075",
+  "catalogRef": { "documentId": "analysis-2023-main", "no": 75 },
+  "status": "官方材料采集中，赛道与赛程待审核",
+  "summary": "工作流采集官网公开的年度通知及三项赛项规程，赛道与阶段日期由原文证据审核。",
+  "entry": { "href": "https://xs-bimjn.glodonedu.com/", "label": "竞赛官网" },
+  "source": { "href": "https://xs-bimjn.glodonedu.com/", "label": "全国数字建筑创新应用大赛官网" },
+  "automation": {
+    "sources": [{
+      "id": "catalog-analysis-2023-main-075-official",
+      "parser": "official-embedded",
+      "title": "2026全国数字建筑创新应用大赛官方通知与规程",
+      "url": "https://static-cdn.glodonedu.com/dasai/xs/2026-xs/web.json",
+      "hosts": ["static-cdn.glodonedu.com", "xs-bimjn.glodonedu.com"],
+      "attachmentHosts": ["static-cdn.glodonedu.com", "xs-bimjn.glodonedu.com"],
+      "family": "catalog-analysis-2023-main-075-official",
+      "tier": "primary",
+      "enabled": true,
+      "listing": {
+        "titleRegex": "大赛通知|赛项竞赛规程",
+        "embedded": {
+          "pattern": "^([\\s\\S]+)$",
+          "arrays": [
+            { "path": "pages.3.meta.sections", "titlePath": "label", "urlPath": "link" },
+            { "path": "pages.3.meta.sections.1.sections", "titlePath": "label", "urlPath": "link" }
+          ]
+        }
+      },
+      "extract": { "documentOnly": true, "metadataOnly": true,
+        "contestId": "catalog-analysis-2023-main-075", "scope": { "season": "2026", "region": "全国" } },
+      "noticeFilter": { "excludeTitleRegex": "校内|校赛|教师竞赛" },
+      "limits": { "maxPages": 1, "maxDetails": 10, "timeoutMs": 15000,
+        "sourceTimeoutMs": 300000, "maxAttachmentsPerNotice": 10, "maxPdfPages": 40, "maxOcrPages": 40,
+        "maxOcrTotalPixels": 200000000 }
+    }],
+    "trackTargets": [],
+    "coverage": [{
+      "contestId": "catalog-analysis-2023-main-075", "trackId": "catalog-analysis-2023-main-075-status",
+      "status": "enabled", "sourceIds": ["catalog-analysis-2023-main-075-official"],
+      "urls": ["https://xs-bimjn.glodonedu.com/"],
+      "reason": "Official 2026 configuration links the national notice and three event regulations; later seasons and additional announcements remain unverified."
+    }]
+  }
+}

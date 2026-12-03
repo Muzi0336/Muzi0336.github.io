@@ -11,6 +11,7 @@ const { loadSourceConfig } = require('./source-config.cjs');
 const MAX_SOURCE_BYTES = 2 * 1024 * 1024;
 const REQUEST_TIMEOUT_MS = 20000;
 const MAX_REDIRECTS = 5;
+const EXCLUDED_NOTICE_TITLE_RE = /校赛|校内|院赛|学院赛|承办(?:单位|院校|申请)|宣传大使|模拟赛/;
 
 const SOURCE_URLS = {
   lanqiao: 'https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html',
@@ -117,6 +118,7 @@ function noticeMatchesFilter(item, filter) {
   const options = filter || {};
   const title = String(item && (item.title || item.name) || '').trim();
   if (!title) return true;
+  if (EXCLUDED_NOTICE_TITLE_RE.test(title)) return false;
   if (options.includeTitleRegex &&
       !new RegExp(options.includeTitleRegex, 'i').test(title)) {
     return false;
@@ -126,6 +128,10 @@ function noticeMatchesFilter(item, filter) {
     return false;
   }
   return true;
+}
+
+function isExcludedNoticeTitle(value) {
+  return EXCLUDED_NOTICE_TITLE_RE.test(String(value || '').trim());
 }
 
 function documentUrlKey(value) {
@@ -522,7 +528,10 @@ function parseGenericHtml(html, options) {
   const fieldEvidence = {};
   const matches = new Map();
   const reasons = [];
-  for (const [index, rule] of (extract.rules || []).entries()) {
+  const metadataOnly = extract.metadataOnly === true;
+  const nonStudent = extract.nonStudent === true;
+  if (metadataOnly || nonStudent) reasons.push('metadata-only-not-student-schedule');
+  for (const [index, rule] of (metadataOnly || nonStudent ? [] : extract.rules || []).entries()) {
     const match = bodyText.match(new RegExp(rule.regex, rule.flags || 'i'));
     if (!match) {
       if (rule.required !== false) reasons.push('generic-rule-missing:' + index);
@@ -578,7 +587,7 @@ function parseGenericHtml(html, options) {
       reasons: ['configured-generic-rule']
     });
   }
-  for (const match of extract.matchTargets || []) {
+  for (const match of metadataOnly || nonStudent ? [] : extract.matchTargets || []) {
     matches.set(match.contestId + ':' + match.trackId, {
       contestId: match.contestId,
       trackId: match.trackId,
@@ -593,6 +602,10 @@ function parseGenericHtml(html, options) {
     title,
     publishedAt,
     recordType: 'notice',
+    metadataOnly,
+    nonStudent,
+    documentOnly: extract.documentOnly === true,
+    contestId: extract.contestId || (extract.matchTargets || [])[0]?.contestId || '',
     bodyText,
     bodyHtml: String(html || ''),
     facts: {},
@@ -603,7 +616,9 @@ function parseGenericHtml(html, options) {
     scope: clone(extract.scope || {}),
     attachments: extract.attachments === false
       ? []
-      : extractAttachments(String(html || ''), { url: opts.url || source.url }),
+      : extractAttachments(String(html || ''), { url: opts.url || source.url })
+        .filter((attachment) => !Array.isArray(extract.attachmentKinds) ||
+          extract.attachmentKinds.includes(attachment.kind)),
     relations: [],
     review: {
       required: reasons.length > 0 || source.tier === 'repost',
@@ -793,6 +808,7 @@ async function collectSanchuangApi(options) {
   for (const record of records) {
     try {
       const parsed = parseSanchuangNotice(record, { sourceDefinition: source });
+      if (!noticeMatchesFilter(parsed, source.noticeFilter)) continue;
       items.push(await enrichItem(parsed, Object.assign({}, opts, {
         sourceDefinition: source,
         targets: opts.targets || DEFAULT_TRACK_TARGETS,
@@ -1267,8 +1283,27 @@ function extractAttachments(bodyHtml, options) {
       kind
     });
   }
+  for (const match of body.matchAll(
+    /<input\b[^>]*\bvalue=["']([^"']+)["'][^>]*>/gi
+  )) {
+    const url = absoluteHttpUrl(decodeEntities(match[1]), opts.url || 'https://www.ncccu.org.cn/');
+    const kind = attachmentKind(url);
+    if (!url || !kind) continue;
+    let filename = url.split('/').pop() || '';
+    try {
+      filename = decodeURIComponent(filename);
+    } catch (error) {
+      filename = url.split('/').pop() || '';
+    }
+    values.push({
+      url,
+      filename,
+      title: '',
+      kind
+    });
+  }
   for (const image of parseImages(body)) {
-    if (/fileTypeImages|static\/index\/images|logo/i.test(image.src)) continue;
+    if (/fileTypeImages|static\/index\/images|\/theme\/[^/]+\/image\/|(?:^|[/_.-])(?:logo|loading|icon|dot|spacer|arrow|beian)(?:[/_.-]|$)/i.test(image.src)) continue;
     const url = absoluteHttpUrl(image.src, opts.url || 'https://www.ncccu.org.cn/');
     if (!url) continue;
     values.push({
@@ -1559,7 +1594,8 @@ async function inspectDownloadedDocument(attachment, buffer, options) {
   const kind = documents.contentKind(
     attachment.contentType,
     attachment.filename,
-    attachment.url
+    attachment.url,
+    buffer
   );
   let inspection = {
     kind,
@@ -1680,6 +1716,9 @@ async function inspectDownloadedDocument(attachment, buffer, options) {
           .join('\n\n');
       }
     }
+    if (!documentRecord.reviewReason && !documents.usefulExtractedText(documentRecord.text)) {
+      documentRecord.reviewReason = kind === 'image' ? 'image-text-unreadable' : 'document-text-unreadable';
+    }
   } catch (error) {
     documentRecord.extractionError = ai.safeMessage(error.message);
     documentRecord.reviewReason = 'document-parse-failed';
@@ -1713,7 +1752,8 @@ async function hydrateItemDocuments(item, options) {
       const kind = documents.contentKind(
         fetched.contentType,
         parsed.ext || '',
-        fetched.url
+        fetched.url,
+        fetched.data
       );
       const artifactRoot = opts.artifactRoot || path.join(
         process.cwd(),
@@ -1741,7 +1781,7 @@ async function hydrateItemDocuments(item, options) {
       if (['pdf', 'docx', 'image', 'text'].includes(kind)) {
         const urlKey = documentUrlKey(attachment.url);
         const cachedDigest = digestCache.byUrl.get(urlKey);
-        const unchangedDocument = ['pdf', 'docx'].includes(kind) &&
+        const unchangedDocument = ['pdf', 'docx', 'image', 'text'].includes(kind) &&
           (cachedDigest === attachment.digest ||
             digestCache.digests.has(attachment.digest));
         if (unchangedDocument) {
@@ -1780,15 +1820,19 @@ async function hydrateItemDocuments(item, options) {
           pdfinfoCommand: opts.pdfinfoCommand,
           pdftotextCommand: opts.pdftotextCommand,
           pdftoppmCommand: opts.pdftoppmCommand,
+          runOcr: opts.runOcr,
           ocrOptions: opts.ocrOptions || {
             timeoutMs: opts.timeoutMs,
             maxBytes: opts.maxAttachmentBytes
           }
         });
-        attachment.extraction = inspected.extraction || kind;
+        const parsedSuccessfully = !inspected.extractionError && !inspected.reviewReason;
+        attachment.extraction = parsedSuccessfully ? inspected.extraction || kind : 'failed';
         documentRecords.push(inspected);
-        digestCache.byUrl.set(urlKey, attachment.digest);
-        digestCache.digests.add(attachment.digest);
+        if (parsedSuccessfully) {
+          digestCache.byUrl.set(urlKey, attachment.digest);
+          digestCache.digests.add(attachment.digest);
+        }
       }
     } catch (error) {
       attachment.downloadError = ai.safeMessage(error.message);
@@ -1830,12 +1874,13 @@ async function enrichItem(item, options) {
   const hasStructuredFacts = (next.factRecords || []).length ||
     Object.keys(next.facts || {}).some((field) =>
       /^(?:registration|submission|exam)(?:Start|End|Date)?$/.test(field));
-  if (opts.aiExtractor && !hasStructuredFacts) {
+  const acceptsStudentFacts = next.metadataOnly !== true && next.nonStudent !== true;
+  if (opts.aiExtractor && !hasStructuredFacts && acceptsStudentFacts) {
     const result = await opts.aiExtractor(next, {
       images: aiImages(next.documents || [])
     });
     if (result && result.item) next = result.item;
-  } else if (opts.aiEnabled && !hasStructuredFacts) {
+  } else if (opts.aiEnabled && !hasStructuredFacts && acceptsStudentFacts) {
     const result = await ai.enrichItemWithAi(next, {
       endpoint: opts.aiEndpoint,
       apiKey: opts.aiApiKey,
@@ -1845,6 +1890,19 @@ async function enrichItem(item, options) {
       scopes: opts.sourceConfig && opts.sourceConfig.scopes
     });
     if (result && result.item) next = result.item;
+  }
+  if (next.documentOnly === true && !(next.factRecords || []).length &&
+      !Object.keys(next.facts || {}).some((field) =>
+        /^(?:registration|submission|exam)(?:Start|End|Date)?$/.test(field))) {
+    next.metadataOnly = true;
+    next.facts = {};
+    next.fieldEvidence = {};
+    next.matches = [];
+    next.explicitMatches = [];
+    next.review = next.review || { required: false, reasons: [] };
+    next.review.required = true;
+    next.review.reasons = [...new Set((next.review.reasons || [])
+      .concat('official-document-without-confirmed-schedule'))].sort();
   }
   return next;
 }
@@ -1937,18 +1995,29 @@ function matchTracks(item, targets) {
       });
     }
   }
-  return matches.sort((left, right) =>
+  const sorted = matches.sort((left, right) =>
     right.score - left.score ||
     left.contestId.localeCompare(right.contestId) ||
     left.trackId.localeCompare(right.trackId));
+  if (!sorted.length) return sorted;
+  const bestContestId = sorted[0].contestId;
+  return sorted.filter((match) => match.contestId === bestContestId);
 }
 
 function applyMatches(item, targets) {
   const next = clone(item);
+  if (next.nonStudent === true || next.metadataOnly === true) {
+    next.matches = [];
+    next.factRecords = [];
+    next.facts = {};
+    next.fieldEvidence = {};
+    delete next.explicitMatches;
+    return next;
+  }
   const explicit = Array.isArray(next.explicitMatches) ? next.explicitMatches : [];
   const merged = new Map();
   const existing = Array.isArray(next.matches) ? next.matches : [];
-  const inferred = next.nonStudent === true || next.metadataOnly === true
+  const inferred = explicit.length || next.nonStudent === true || next.metadataOnly === true
     ? []
     : matchTracks(next, targets);
   for (const match of explicit.concat(existing, inferred)) {
@@ -1974,6 +2043,8 @@ function itemComparable(item) {
     title: item.title,
     publishedAt: item.publishedAt,
     recordType: item.recordType,
+    metadataOnly: item.metadataOnly === true,
+    nonStudent: item.nonStudent === true,
     bodyText: item.bodyText,
     facts: item.facts || {},
     factRecords: item.factRecords || [],
@@ -2109,6 +2180,201 @@ async function collectLanqiao(options) {
       sourceStatus: 'approved'
     },
     items: [item],
+    failures: []
+  };
+}
+
+function lanqiaoApiDateTime(value) {
+  const match = String(value || '').trim().match(
+    /^(\d{4})-(\d{2})-(\d{2})[ T](\d{1,2}):(\d{2})(?::(\d{2}))?$/
+  );
+  assert(match, 'Lanqiao API date is invalid: ' + value);
+  return pureDate(Number(match[1]), Number(match[2]), Number(match[3])) + 'T' +
+    pad(Number(match[4])) + ':' + pad(Number(match[5])) + ':' +
+    pad(Number(match[6] || 0)) + '+08:00';
+}
+
+function parseLanqiaoMatchApi(payload, options) {
+  const opts = options || {};
+  const source = opts.sourceDefinition || {};
+  const extract = source.extract || {};
+  assert(payload && payload.succeed === true && payload.code === 0,
+    'Lanqiao match API returned an unsuccessful response.');
+  const records = Array.isArray(payload.data) ? payload.data : [payload.data];
+  assert(records.length && records.every((record) => record && record.matchId),
+    'Lanqiao match API data is missing.');
+  const returnedIds = records.map((record) => Number(record.matchId));
+  assert(new Set(returnedIds).size === returnedIds.length,
+    'Lanqiao match API returned duplicate match ids.');
+  if (Array.isArray(extract.matchIds)) {
+    assert(returnedIds.length === extract.matchIds.length &&
+      extract.matchIds.every((id) => returnedIds.includes(id)),
+    'Lanqiao match API response does not match the configured match ids.');
+  }
+  return records.map((record) => {
+    const registrationStart = lanqiaoApiDateTime(record.itemApplyStartDate);
+    const registrationEnd = lanqiaoApiDateTime(record.itemApplyEndDate);
+    assert(Date.parse(registrationStart) < Date.parse(registrationEnd),
+      'Lanqiao match registration window is invalid.');
+    const excerpt = record.matchName + '; itemApplyStartDate=' +
+      record.itemApplyStartDate + '; itemApplyEndDate=' + record.itemApplyEndDate;
+    const evidence = {
+      kind: 'official-structured',
+      locator: opts.url + '#match-' + record.matchId,
+      label: source.title || '蓝桥杯官方报名接口',
+      excerpt,
+      verification: { status: 'single-source', sourceIds: [source.id] }
+    };
+    const scope = Object.assign({}, extract.scope || {});
+    if (!scope.group) scope.group = record.itemBaseName || '';
+    if (!scope.stage) scope.stage = record.matchFlow || '';
+    return {
+      sourceId: source.id,
+      officialId: 'match-' + record.matchId,
+      canonicalUrl: opts.url + '&matchId=' + record.matchId,
+      title: record.matchName,
+      publishedAt: String(record.lastModifiedTime || '').slice(0, 10),
+      recordType: 'schedule',
+      bodyText: excerpt,
+      bodyHtml: '',
+      facts: { registrationStart, registrationEnd },
+      factRecords: Object.entries({ registrationStart, registrationEnd }).map(([field, value]) => ({
+        contestId: extract.contestId,
+        trackId: extract.trackId,
+        phase: 'registration',
+        field,
+        value,
+        evidence: clone(evidence),
+        scope: clone(scope)
+      })),
+      fieldEvidence: {
+        registrationStart: evidence,
+        registrationEnd: evidence
+      },
+      explicitMatches: [{
+        contestId: extract.contestId,
+        trackId: extract.trackId,
+        score: 1000,
+        reasons: ['lanqiao-official-api']
+      }],
+      scope,
+      attachments: [],
+      relations: [],
+      review: { required: false, reasons: [] }
+    };
+  });
+}
+
+async function collectLanqiaoMatchApi(options) {
+  const opts = options || {};
+  const source = opts.sourceDefinition || {};
+  assert(source.parser === 'lanqiao-match-api',
+    'Lanqiao match API collector requires a lanqiao-match-api source config.');
+  const url = new URL(opts.url || source.url);
+  url.searchParams.set('matchIds', source.extract.matchIds.join(','));
+  const fetched = await fetchText(url.href, {
+    fetch: opts.fetch,
+    allowedHosts: source.hosts || [],
+    timeoutMs: opts.timeoutMs,
+    maxBytes: opts.maxBytes,
+    accept: 'application/json'
+  });
+  let payload;
+  try {
+    payload = JSON.parse(fetched.text);
+  } catch (error) {
+    throw new Error('Lanqiao match API returned invalid JSON: ' + error.message);
+  }
+  const items = parseLanqiaoMatchApi(payload, {
+    url: fetched.url,
+    sourceDefinition: source
+  });
+  return {
+    source: {
+      id: source.id,
+      status: 'ok',
+      pages: 1,
+      items: items.length,
+      sourceStatus: 'approved'
+    },
+    items,
+    failures: []
+  };
+}
+
+function parseLanqiaoDesignTimeline(script) {
+  const text = String(script || '');
+  assert(/18届赛事日程/.test(text),
+    'Lanqiao design schedule marker is missing.');
+  const ranges = [];
+  for (const match of text.matchAll(
+    /class="time time\d+"[^>]*>([^<]+)<\/span>/g
+  )) {
+    const value = htmlText(match[1]);
+    if (value && !ranges.includes(value)) ranges.push(value);
+  }
+  assert(ranges.length, 'Lanqiao design timeline ranges are missing.');
+  return ranges;
+}
+
+async function collectLanqiaoDesign(options) {
+  const opts = options || {};
+  const source = opts.sourceDefinition || {};
+  assert(source.parser === 'lanqiao-design',
+    'Lanqiao design collector requires a lanqiao-design source config.');
+  const page = await fetchText(opts.url || source.url, {
+    fetch: opts.fetch,
+    allowedHosts: source.hosts || [],
+    timeoutMs: opts.timeoutMs,
+    maxBytes: opts.maxBytes
+  });
+  const scriptMatch = page.text.match(
+    /<script[^>]+src=["']([^"']*\/lanqiaobei-fe\/assets\/index-[^"']+\.js)["']/i
+  );
+  assert(scriptMatch, 'Lanqiao design script was not discovered.');
+  const scriptUrl = new URL(scriptMatch[1], page.url).href;
+  const script = await fetchText(scriptUrl, {
+    fetch: opts.fetch,
+    allowedHosts: source.hosts || [],
+    timeoutMs: opts.timeoutMs,
+    maxBytes: source.limits && source.limits.maxBytes || MAX_SOURCE_BYTES
+  });
+  const ranges = parseLanqiaoDesignTimeline(script.text);
+  const bodyText = '18届赛事日程：' + ranges.join('；');
+  return {
+    source: {
+      id: source.id,
+      status: 'ok',
+      pages: 2,
+      items: 1,
+      sourceStatus: 'approved'
+    },
+    items: [{
+      sourceId: source.id,
+      officialId: 'official-timeline',
+      canonicalUrl: scriptUrl,
+      title: '第十八届蓝桥杯视觉艺术设计赛赛事日程',
+      publishedAt: '',
+      recordType: 'notice',
+      bodyText,
+      bodyHtml: '',
+      facts: {},
+      factRecords: [],
+      fieldEvidence: {},
+      explicitMatches: [{
+        contestId: source.extract.contestId,
+        trackId: source.extract.trackId,
+        score: 1000,
+        reasons: ['lanqiao-design-official-timeline']
+      }],
+      scope: clone(source.extract.scope || {}),
+      attachments: [],
+      relations: [],
+      review: {
+        required: true,
+        reasons: ['official-month-range-needs-review']
+      }
+    }],
     failures: []
   };
 }
@@ -2264,8 +2530,8 @@ async function collectNcccu(options) {
 async function collectGenericHtml(options) {
   const opts = options || {};
   const source = opts.sourceDefinition || {};
-  assert(source.parser === 'html', 'Generic HTML collector requires an html source config.');
-  const fetched = await fetchText(opts.url || source.url, {
+  assert(['html', 'document'].includes(source.parser), 'Official collector requires an html or document source config.');
+  const fetched = source.parser === 'document' ? { url: opts.url || source.url, text: '' } : await fetchText(opts.url || source.url, {
     fetch: opts.fetch,
     allowedHosts: source.hosts || [],
     timeoutMs: opts.timeoutMs || source.limits && source.limits.timeoutMs,
@@ -2275,12 +2541,27 @@ async function collectGenericHtml(options) {
     url: fetched.url,
     sourceDefinition: source
   });
+  if (source.parser === 'document') {
+    item.attachments = [{
+      url: fetched.url,
+      filename: decodeURIComponent(new URL(fetched.url).pathname.split('/').pop()),
+      kind: attachmentKind(fetched.url)
+    }];
+  }
   item = await enrichItem(item, Object.assign({}, opts, {
     sourceDefinition: source,
     targets: opts.targets || DEFAULT_TRACK_TARGETS,
     attachmentHosts: source.attachmentHosts || [],
     downloadDocuments: source.documentAttachments === true
   }));
+  if (source.parser === 'document' && !(item.attachments || []).some((entry) => entry.downloaded)) {
+    return {
+      source: { id: source.id, status: 'error', pages: 0, items: 0, sourceStatus: 'approved' },
+      items: [],
+      failures: [{ sourceId: source.id, scope: 'document', url: fetched.url,
+        message: 'document-download-failed; no notice content collected' }]
+    };
+  }
   const failures = [];
   if (!(item.factRecords || []).length) {
     failures.push({
@@ -2319,13 +2600,23 @@ collectSanchuangApi.sourceId = 'sanchuang-api-2026';
 async function collectAll(options) {
   const opts = options || {};
   const config = opts.sourceConfig || loadSourceConfig();
-  const maxTotalMs = Number(opts.maxTotalMs) || 120000;
+  const workers = Math.max(1, Math.min(8, opts.sourceConcurrency || 1));
   const sourceTimeoutMs = Number(opts.sourceTimeoutMs) || 30000;
+  const budgets = config.sources.filter(source => source.enabled !== false).map(source =>
+    Number(source.limits?.sourceTimeoutMs) || (String(source.parser || '').startsWith('official-') ? 90000 : sourceTimeoutMs));
+  const maxTotalMs = Number(opts.maxTotalMs) || Math.min(15 * 60000,
+    Math.max(120000, ...budgets, Math.ceil(budgets.reduce((sum, budget) => sum + budget, 0) / workers)));
   const deadline = Date.now() + maxTotalMs;
   const parsers = {
+    'official-list': require('./official-list.cjs').collectOfficialList,
+    'official-json': require('./official-json.cjs').collectOfficialJson,
+    'official-embedded': require('./official-embedded.cjs').collectOfficialEmbedded,
     lanqiao: collectLanqiao,
+    'lanqiao-match-api': collectLanqiaoMatchApi,
+    'lanqiao-design': collectLanqiaoDesign,
     ncccu: collectNcccu,
     html: collectGenericHtml,
+    document: collectGenericHtml,
     'sanchuang-api': collectSanchuangApi
   };
   const collectors = opts.collectors || config.sources
@@ -2358,7 +2649,10 @@ async function collectAll(options) {
     const source = entry.source;
     const limits = source.limits || {};
     const remainingMs = deadline - Date.now();
-    const sourceBudgetMs = Math.min(remainingMs, sourceTimeoutMs);
+    const sourceBudgetMs = Math.min(remainingMs,
+      Number(limits.sourceTimeoutMs) || (String(source.parser || '').startsWith('official-') ? 90000 : sourceTimeoutMs));
+    const started = Date.now();
+    if (opts.onProgress) opts.onProgress({ id: source.id, state: 'started', tier: source.tier });
     if (remainingMs <= 0) {
       const sourceId = collector.sourceId || 'unknown-source';
       sources.push({ id: sourceId, status: 'error', pages: 0, items: 0 });
@@ -2370,6 +2664,9 @@ async function collectAll(options) {
       runById.set(collector.sourceId, { status: 'error', items: 0 });
       return;
     }
+    const controller = new AbortController();
+    const completedItems = [];
+    const completedFailures = [];
     try {
       const sourceOptions = Object.assign({}, {
         fetch: globalThis.fetch,
@@ -2397,15 +2694,35 @@ async function collectAll(options) {
       for (const [key, value] of Object.entries(opts)) {
         if (value !== undefined) sourceOptions[key] = value;
       }
-      sourceOptions.fetch = opts.fetch || globalThis.fetch;
+      const request = opts.fetch || globalThis.fetch;
+      sourceOptions.fetch = (url, init) => {
+        controller.signal.throwIfAborted();
+        return request(url, Object.assign({}, init, {
+          signal: init && init.signal
+            ? AbortSignal.any([controller.signal, init.signal]) : controller.signal
+        }));
+      };
       sourceOptions.sourceConfig = config;
       sourceOptions.targets = opts.targets || config.trackTargets;
+      sourceOptions.signal = controller.signal;
+      sourceOptions.onCollectedItem = item => {
+        if (controller.signal.aborted) return;
+        completedItems.push(item);
+        if (opts.onCollectedItem) opts.onCollectedItem(item);
+      };
+      sourceOptions.onCollectedFailure = failure => {
+        if (controller.signal.aborted) return;
+        completedFailures.push(failure);
+        if (opts.onCollectedFailure) opts.onCollectedFailure(failure);
+      };
       let timeoutHandle;
       const result = await Promise.race([
         collector(sourceOptions),
         new Promise((resolve, reject) => {
-          timeoutHandle = setTimeout(() =>
-            reject(new Error('collection source time limit reached')), sourceBudgetMs);
+          timeoutHandle = setTimeout(() => {
+            controller.abort();
+            reject(new Error('collection source time limit reached'));
+          }, sourceBudgetMs);
         })
       ]).finally(() => clearTimeout(timeoutHandle));
       result.source.family = result.source.family || source.family || '';
@@ -2416,13 +2733,21 @@ async function collectAll(options) {
       runById.set(collector.sourceId, result.source);
     } catch (error) {
       const sourceId = collector.sourceId || 'unknown-source';
-      sources.push({ id: sourceId, status: 'error', pages: 0, items: 0 });
+      const state = { id: sourceId, status: completedItems.length ? 'partial' : 'error',
+        pages: 0, items: completedItems.length, family: source.family || '', tier: source.tier || 'primary' };
+      sources.push(state);
+      items.push(...completedItems);
+      failures.push(...completedFailures);
       failures.push({
         sourceId,
         scope: 'source',
+        url: source.url || '',
         message: error.message
       });
-      runById.set(sourceId, { status: 'error', items: 0 });
+      runById.set(sourceId, state);
+    } finally {
+      if (opts.onProgress) opts.onProgress({ id: source.id, state: 'finished',
+        elapsedMs: Date.now() - started, result: runById.get(source.id) });
     }
   }
 
@@ -2466,7 +2791,7 @@ async function collectAll(options) {
     return rows.some((coverage) => !coverageSatisfiedByPrimary(coverage));
   }
 
-  for (const entry of primary) await runDescriptor(entry);
+  await mapLimit(primary, Math.max(1, Math.min(8, opts.sourceConcurrency || 1)), runDescriptor);
   for (const entry of supplemental) {
     if (sourceNeeded(entry)) {
       await runDescriptor(entry);
@@ -2480,11 +2805,18 @@ async function collectAll(options) {
       });
     }
   }
-  return normalizeCapture(items, sources, failures, opts.targets || config.trackTargets);
+  const visibleItems = items.filter((item) => !isExcludedNoticeTitle(item.title));
+  return normalizeCapture(
+    visibleItems,
+    sources,
+    failures,
+    opts.targets || config.trackTargets
+  );
 }
 
 module.exports = {
   MAX_SOURCE_BYTES,
+  EXCLUDED_NOTICE_TITLE_RE,
   SOURCE_URLS,
   DEFAULT_TRACK_TARGETS,
   decodeEntities,
@@ -2493,6 +2825,8 @@ module.exports = {
   parseImages,
   officialNcccuId,
   parseLanqiaoPage,
+  parseLanqiaoMatchApi,
+  parseLanqiaoDesignTimeline,
   parseNcccuHomepage,
   parseNcccuIndex,
   parseNcccuDetail,
@@ -2518,12 +2852,15 @@ module.exports = {
   normalizeItem,
   captureFingerprint,
   collectLanqiao,
+  collectLanqiaoMatchApi,
+  collectLanqiaoDesign,
   collectNcccu,
   collectGenericHtml,
   collectAll,
   stableStringify,
   contentHash,
   noticeMatchesFilter,
+  isExcludedNoticeTitle,
   documentUrlKey,
   normalizeDocumentDigestCache
 };

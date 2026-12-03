@@ -1,0 +1,70 @@
+{
+  "id": "catalog-analysis-2023-main-068",
+  "catalogRef": {
+    "documentId": "analysis-2023-main",
+    "no": 68
+  },
+  "status": "官方公告采集中，赛道与赛程待审核",
+  "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
+  "entry": {
+    "href": "https://www.cmathc.org.cn/tjjmds/",
+    "label": "官方公告"
+  },
+  "source": {
+    "label": "全国大学生统计建模大赛官网",
+    "href": "https://www.cmathc.org.cn/tjjmds/"
+  },
+  "automation": {
+    "sources": [
+      {
+        "id": "catalog-analysis-2023-main-068-official",
+        "parser": "official-list",
+        "title": "全国大学生统计建模大赛官方公告",
+        "url": "https://www.cmathc.org.cn/tjjmds/",
+        "hosts": [
+          "www.cmathc.org.cn"
+        ],
+        "attachmentHosts": [
+          "www.cmathc.org.cn"
+        ],
+        "family": "catalog-analysis-2023-main-068-official",
+        "tier": "primary",
+        "enabled": true,
+        "listing": {
+          "detailUrlRegex": "/tjjmds/(?:news|hj)/\\d+\\.html",
+          "titleRegex": "统计建模",
+          "contentPattern": "<div class=\"article_txt\"[^>]*>([\\s\\S]*?)<div class=\"page-navigation"
+        },
+        "extract": {
+          "documentOnly": true,
+          "metadataOnly": true,
+          "contestId": "catalog-analysis-2023-main-068"
+        },
+        "limits": {
+          "maxPages": 3,
+          "maxDetails": 12,
+          "timeoutMs": 12000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 3,
+          "maxPdfPages": 20,
+          "maxOcrPages": 6
+        }
+      }
+    ],
+    "trackTargets": [],
+    "coverage": [
+      {
+        "contestId": "catalog-analysis-2023-main-068",
+        "trackId": "catalog-analysis-2023-main-068-status",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-068-official"
+        ],
+        "urls": [
+          "https://www.cmathc.org.cn/tjjmds/"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      }
+    ]
+  }
+}
