@@ -1,14 +1,19 @@
 'use strict';
 
 const fs = require('node:fs');
-const path = require('node:path');
 const scheduleApi = require('../contest-schedule.js');
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-const DAILY_HORIZON_DAYS = 90;
-const ACTIVE_KEYS = new Set(['registering', 'competing', 'submitting', 'announcement']);
+const HOT_HORIZON_DAYS = 14;
+const WARM_HORIZON_DAYS = 90;
+const SEASON_LEAD_DAYS = 60;
+const SEASON_START_GRACE_DAYS = 30;
+const ACTIVE_KEYS = new Set([
+  'registration', 'competition', 'submission', 'announcement', 'national',
+  'registering', 'competing', 'submitting'
+]);
 const WEEKDAYS = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
-const WARM_WEEKDAYS = [0, 2, 4];
+const BATCHES = ['active', 'dormant'];
 
 function shanghaiDate(value) {
   const date = value instanceof Date ? value : new Date(value);
@@ -50,23 +55,62 @@ function eventDateValues(track) {
   return values;
 }
 
+function hasScheduledEvents(track) {
+  return Boolean(track && track.schedule && Array.isArray(track.schedule.events) &&
+    track.schedule.events.length);
+}
+
+function parseDate(value) {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+function seasonStartWindow(track, now) {
+  const dates = eventDateValues(track).map(parseDate).filter(Boolean);
+  if (!dates.length) return null;
+  const earliest = dates.reduce((left, right) => left < right ? left : right);
+  const currentYear = Number(shanghaiDate(now).slice(0, 4));
+  for (const year of [currentYear, currentYear + 1]) {
+    const candidate = new Date(earliest);
+    candidate.setUTCFullYear(year);
+    const start = new Date(candidate.getTime() - SEASON_LEAD_DAYS * DAY_MS);
+    const end = new Date(candidate.getTime() + SEASON_START_GRACE_DAYS * DAY_MS);
+    if (now >= start && now <= end) return { start, end, candidate };
+  }
+  return null;
+}
+
 function trackCadence(track, now) {
-  if (!track || track.placeholder === true) return { cadence: 'weekly', reason: 'placeholder-or-no-track' };
+  if (!track || track.placeholder === true) return { cadence: 'unknown', reason: 'placeholder-or-no-track' };
+  const dates = eventDateValues(track);
+  if (!dates.length) return hasScheduledEvents(track)
+    ? { cadence: 'warm', reason: 'date-pending-events' }
+    : { cadence: 'unknown', reason: 'no-dated-events' };
   const state = scheduleApi.getState(track, now);
-  if (ACTIVE_KEYS.has(state.key)) return { cadence: 'daily', reason: 'active-' + state.key };
+  if (ACTIVE_KEYS.has(state.key)) return { cadence: 'hot', reason: 'active-' + state.key };
   if (state.nextAt) {
     const days = (state.nextAt.getTime() - now.getTime()) / DAY_MS;
-    if (days <= DAILY_HORIZON_DAYS) return { cadence: 'daily', reason: 'upcoming-' + Math.max(0, Math.ceil(days)) + 'd' };
+    if (days <= HOT_HORIZON_DAYS) return { cadence: 'hot', reason: 'upcoming-' + Math.max(0, Math.ceil(days)) + 'd' };
+    if (days <= WARM_HORIZON_DAYS) return { cadence: 'warm', reason: 'upcoming-' + Math.max(0, Math.ceil(days)) + 'd' };
   }
-  const dates = eventDateValues(track);
-  if (!dates.length) return { cadence: 'warm', reason: 'no-dated-events' };
-  if (state.ended) return { cadence: 'weekly', reason: 'cycle-ended' };
-  return { cadence: 'weekly', reason: 'outside-daily-horizon' };
+  const season = seasonStartWindow(track, now);
+  if (season) return { cadence: 'season-start', reason: 'historical-start-window' };
+  if (state.ended) return { cadence: 'cold', reason: 'cycle-ended' };
+  return { cadence: 'cold', reason: 'outside-active-horizon' };
 }
 
 function sourceCoverage(config, sourceId) {
   return (config.coverage || []).filter((entry) =>
     entry && Array.isArray(entry.sourceIds) && entry.sourceIds.includes(sourceId));
+}
+
+const PRIORITY = ['hot', 'warm', 'season-start', 'unknown', 'cold'];
+
+function strongestDecision(decisions) {
+  return decisions.slice().sort((left, right) =>
+    PRIORITY.indexOf(left.cadence) - PRIORITY.indexOf(right.cadence))[0] || {
+    cadence: 'unknown', reason: 'no-coverage'
+  };
 }
 
 function buildSourceSchedule(config, index, options) {
@@ -82,54 +126,63 @@ function buildSourceSchedule(config, index, options) {
       return Object.assign({ contestId: entry.contestId, trackId: entry.trackId },
         trackCadence(track, now));
     });
-    const daily = decisions.some((decision) => decision.cadence === 'daily');
-    const warm = !daily && decisions.some((decision) => decision.cadence === 'warm');
+    const selected = strongestDecision(decisions);
     return {
       id: source.id,
       tier: source.tier || 'primary',
-      cadence: daily ? 'daily' : warm ? 'warm' : 'weekly',
-      reason: daily ? decisions.find((decision) => decision.cadence === 'daily').reason :
-        warm ? decisions.find((decision) => decision.cadence === 'warm').reason :
-        (decisions[0] && decisions[0].reason || 'no-coverage'),
+      cadence: selected.cadence,
+      reason: selected.reason,
       contests: decisions.map((decision) => decision.contestId + ':' + decision.trackId)
     };
   }).sort((left, right) => left.id.localeCompare(right.id));
-  const weekly = rows.filter((row) => row.cadence === 'weekly');
-  weekly.forEach((row, indexValue) => {
-    row.weekday = indexValue % 7;
-  });
-  const warm = rows.filter((row) => row.cadence === 'warm');
-  warm.forEach((row, indexValue) => {
-    const offset = indexValue % 7;
-    row.weekdays = WARM_WEEKDAYS.map((day) => (day + offset) % 7);
-  });
+
+  const weekly = rows.filter((row) => row.cadence === 'cold' || row.cadence === 'unknown');
+  weekly.forEach((row, indexValue) => { row.weekday = indexValue % 7; });
   const today = weekdayIndex(now);
-  const selected = new Set(rows.filter((row) =>
-    row.cadence === 'daily' || row.cadence === 'warm' && row.weekdays.includes(today) ||
-    row.cadence === 'weekly' && row.weekday === today).map((row) => row.id));
+  const active = rows.filter((row) => row.cadence === 'hot' || row.cadence === 'warm');
+  const seasonStart = rows.filter((row) => row.cadence === 'season-start');
+  const dormant = seasonStart.concat(weekly.filter((row) => row.weekday === today));
+  const selectedByBatch = {
+    active: active.map((row) => row.id),
+    dormant: dormant.map((row) => row.id)
+  };
+  const selected = new Set(selectedByBatch[opts.batch || 'active'] || []);
   rows.forEach((row) => { row.selected = selected.has(row.id); });
   const weeklyByDay = WEEKDAYS.map((_, day) =>
     weekly.filter((row) => row.weekday === day).map((row) => row.id));
-  const warmByDay = WEEKDAYS.map((_, day) =>
-    warm.filter((row) => row.weekdays.includes(day)).map((row) => row.id));
+  const byCadence = (cadence) => rows.filter((row) => row.cadence === cadence).map((row) => row.id);
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     generatedAt: now.toISOString(),
     shanghaiDate: shanghaiDate(now),
     weekday: today,
     weekdayLabel: WEEKDAYS[today],
-    dailyHorizonDays: DAILY_HORIZON_DAYS,
-    daily: rows.filter((row) => row.cadence === 'daily').map((row) => row.id),
+    batch: opts.batch || 'active',
+    hotHorizonDays: HOT_HORIZON_DAYS,
+    warmHorizonDays: WARM_HORIZON_DAYS,
+    seasonLeadDays: SEASON_LEAD_DAYS,
+    batches: {
+      active: selectedByBatch.active,
+      dormant: selectedByBatch.dormant
+    },
+    hot: byCadence('hot'),
+    warm: byCadence('warm'),
+    seasonStart: byCadence('season-start'),
+    cold: byCadence('cold'),
+    unknown: byCadence('unknown'),
     weeklyByDay,
-    warmByDay,
     selectedSourceIds: [...selected].sort(),
     counts: {
       total: rows.length,
-      daily: rows.filter((row) => row.cadence === 'daily').length,
-      warm: warm.length,
+      hot: byCadence('hot').length,
+      warm: byCadence('warm').length,
+      seasonStart: seasonStart.length,
+      cold: byCadence('cold').length,
+      unknown: byCadence('unknown').length,
       weekly: weekly.length,
-      todayWarm: warmByDay[today].length,
       todayWeekly: weeklyByDay[today].length,
+      activeToday: selectedByBatch.active.length,
+      dormantToday: selectedByBatch.dormant.length,
       todayTotal: selected.size
     },
     sources: rows
@@ -153,11 +206,16 @@ function readSchedule(file) {
 
 module.exports = {
   DAY_MS,
-  DAILY_HORIZON_DAYS,
+  HOT_HORIZON_DAYS,
+  WARM_HORIZON_DAYS,
+  SEASON_LEAD_DAYS,
+  SEASON_START_GRACE_DAYS,
   WEEKDAYS,
-  WARM_WEEKDAYS,
+  BATCHES,
   shanghaiDate,
   weekdayIndex,
+  seasonStartWindow,
+  hasScheduledEvents,
   trackCadence,
   buildSourceSchedule,
   filterSourceConfig,

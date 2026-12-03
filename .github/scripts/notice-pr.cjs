@@ -97,10 +97,12 @@ function bodyFor(report, state) {
       ? report.sourceDiscovery.discovered + ' 个候选，' + report.sourceDiscovery.unresolved + ' 个待处理'
       : '未运行') + '`',
     '今日采集调度：`' + cell(report.sourceSchedule
-      ? report.sourceSchedule.shanghaiDate + ' ' + report.sourceSchedule.weekday + '，' +
-        report.sourceSchedule.counts.todayTotal + ' 个来源（每日 ' +
-        report.sourceSchedule.counts.daily + '，中频 ' + report.sourceSchedule.counts.todayWarm +
-        '，周频率 ' + report.sourceSchedule.counts.todayWeekly + '）'
+      ? report.sourceSchedule.shanghaiDate + ' ' + report.sourceSchedule.weekday + ' · ' +
+        report.sourceSchedule.batch + '，' + report.sourceSchedule.counts.todayTotal +
+        ' 个来源（hot ' + report.sourceSchedule.counts.hot + '，warm ' +
+        report.sourceSchedule.counts.warm + '，season-start ' + report.sourceSchedule.counts.seasonStart +
+        '，cold ' + report.sourceSchedule.counts.cold + '，unknown ' +
+        report.sourceSchedule.counts.unknown + '）'
       : '未启用') + '`',
     '',
     '### 来源状态',

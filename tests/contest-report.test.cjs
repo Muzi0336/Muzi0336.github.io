@@ -36,8 +36,9 @@ test('unified contest report combines review, catalog, source status and retains
       }]
     }));
     fs.writeFileSync(path.join(cache, 'source-schedule.json'), JSON.stringify({
-      generatedAt: '2026-12-02T15:05:00.000Z', shanghaiDate: '2026-12-03', weekdayLabel: '周四',
-      counts: { total: 7, daily: 2, warm: 1, weekly: 4, todayWarm: 1, todayWeekly: 1, todayTotal: 4 },
+      generatedAt: '2026-12-02T15:05:00.000Z', shanghaiDate: '2026-12-03', weekdayLabel: '周四', batch: 'active',
+      counts: { total: 7, hot: 2, warm: 1, seasonStart: 1, cold: 2, unknown: 1,
+        weekly: 3, todayWeekly: 1, activeToday: 3, dormantToday: 2, todayTotal: 3 },
       weeklyByDay: [['a'], ['b'], ['c'], ['d'], [], ['e'], []]
     }));
 
@@ -54,16 +55,18 @@ test('unified contest report combines review, catalog, source status and retains
       unconfiguredContests: 5,
       discoveredSources: 2,
       unresolvedSources: 3,
-      scheduledSources: 4,
-      dailySources: 2,
+      scheduledSources: 3,
+      hotSources: 2,
       warmSources: 1,
-      weeklySources: 4
+      seasonStartSources: 1,
+      coldSources: 2,
+      unknownSources: 1
     });
     assert.equal(report.review.changes[0].id, 'change-1');
     assert.equal(report.catalog.summary.enabled, 3);
     assert.equal(report.sourceStatus.sources[0].id, 'source-1');
     assert.equal(report.sourceDiscovery.discovered, 2);
-    assert.equal(report.sourceSchedule.counts.todayTotal, 4);
+    assert.equal(report.sourceSchedule.counts.todayTotal, 3);
     assert.equal(report.review.sources, undefined);
     assert.equal(report.review.failures, undefined);
     assert.equal(report.sourceStatus.failures[0].message, 'offline');

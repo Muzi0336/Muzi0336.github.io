@@ -14,46 +14,65 @@ function config(count) {
   };
 }
 
-function indexFor(trackFactory) {
-  const contests = Array.from({ length: 9 }, (_, index) => ({
+function indexFor(trackFactory, count) {
+  const contests = Array.from({ length: count || 9 }, (_, index) => ({
     id: 'contest-' + index,
     tracks: [{ id: 'track-' + index, schedule: trackFactory(index) }]
   }));
   return { contests };
 }
 
-test('weekly sources are distributed across all seven days with balanced counts', () => {
-  const ended = { events: [{ start: '2025-01-01', end: '2025-02-01', status: 'active' }] };
+test('cold sources are distributed across all seven dormant days', () => {
+  const ended = { events: [{ start: '2025-06-01', end: '2025-07-01', status: 'active' }] };
   const report = schedule.buildSourceSchedule(config(9), indexFor(() => ended), {
-    now: '2026-12-03T04:00:00.000Z'
+    now: '2026-12-03T04:00:00.000Z', batch: 'dormant'
   });
-  assert.equal(report.counts.daily, 0);
+  assert.equal(report.counts.hot, 0);
+  assert.equal(report.counts.cold, 9);
   assert.equal(report.counts.weekly, 9);
   assert.deepEqual(report.weeklyByDay.map((day) => day.length), [2, 2, 1, 1, 1, 1, 1]);
-  assert.equal(report.counts.todayTotal, report.weeklyByDay[report.weekday].length);
+  assert.equal(report.counts.dormantToday, report.weeklyByDay[report.weekday].length);
+  assert.deepEqual(report.batches.active, []);
 });
 
-test('active and near-future tracks remain daily while no-date tracks use warm cadence', () => {
-  const report = schedule.buildSourceSchedule(config(9), indexFor((index) => {
-    if (index === 0) return { events: [{ type: 'registration', start: '2026-12-01', end: '2026-12-20' }] };
-    if (index === 1) return { events: [{ type: 'exam', start: '2027-01-10', end: '2027-01-11' }] };
+test('hot, warm, season-start, unknown and cold stay in the requested batches', () => {
+  const report = schedule.buildSourceSchedule(config(5), indexFor((index) => {
+    if (index === 0) return { events: [{ type: 'registration', start: '2026-07-20', end: '2026-08-20' }] };
+    if (index === 1) return { events: [{ type: 'exam', start: '2026-10-01', end: '2026-10-02' }] };
+    if (index === 2) return { events: [{ type: 'registration', start: '2025-09-15', end: '2025-10-01' }] };
+    if (index === 3) return { events: [] };
+    return { events: [{ start: '2025-01-01', end: '2025-02-01' }] };
+  }, 5), { now: '2026-08-01T04:00:00.000Z', batch: 'active' });
+  assert.equal(report.counts.hot, 1);
+  assert.equal(report.counts.warm, 1);
+  assert.equal(report.counts.seasonStart, 1);
+  assert.equal(report.counts.unknown, 1);
+  assert.equal(report.counts.cold, 1);
+  assert.deepEqual(new Set(report.batches.active), new Set(['source-0', 'source-1']));
+  assert.ok(report.batches.dormant.includes('source-2'));
+  assert.equal(report.batches.active.includes('source-2'), false);
+});
+
+test('tracks with content but no parsed dates are warm instead of unknown', () => {
+  const report = schedule.buildSourceSchedule(config(1), indexFor(() => ({
+    events: [{ type: 'registration', label: '报名时间待公布', text: '具体时间另行通知' }]
+  }), 1), { now: '2026-08-01T04:00:00.000Z', batch: 'active' });
+  assert.equal(report.sources[0].cadence, 'warm');
+  assert.equal(report.sources[0].reason, 'date-pending-events');
+  assert.deepEqual(report.batches.active, ['source-0']);
+});
+
+test('source filtering keeps only the selected batch', () => {
+  const sourceConfig = config(5);
+  const report = schedule.buildSourceSchedule(sourceConfig, indexFor((index) => {
+    if (index === 0) return { events: [{ type: 'registration', start: '2026-07-20', end: '2026-08-20' }] };
+    if (index === 1) return { events: [{ type: 'exam', start: '2026-10-01', end: '2026-10-02' }] };
+    if (index === 2) return { events: [{ start: '2025-09-15', end: '2025-10-01' }] };
     return { events: [] };
-  }), { now: '2026-12-03T04:00:00.000Z' });
-  assert.equal(report.counts.daily, 2);
-  assert.equal(report.counts.warm, 7);
-  assert.equal(report.counts.weekly, 0);
-  assert.ok(report.daily.includes('source-0'));
-  assert.ok(report.daily.includes('source-1'));
-  assert.ok(report.warmByDay.every((ids) => ids.length > 0));
-});
-
-test('source filtering keeps only the selected daily and weekday batch', () => {
-  const sourceConfig = config(9);
-  const ended = { events: [{ start: '2025-01-01', end: '2025-02-01', status: 'active' }] };
-  const report = schedule.buildSourceSchedule(sourceConfig, indexFor(() => ended), {
-    now: '2026-12-03T04:00:00.000Z'
-  });
+  }, 5), { now: '2026-08-01T04:00:00.000Z', batch: 'dormant' });
   const filtered = schedule.filterSourceConfig(sourceConfig, report);
   assert.deepEqual(filtered.sources.map((source) => source.id), report.selectedSourceIds);
   assert.equal(filtered.coverage.length, report.selectedSourceIds.length);
+  assert.ok(report.selectedSourceIds.includes('source-2'));
+  assert.equal(report.selectedSourceIds.includes('source-0'), false);
 });

@@ -126,13 +126,25 @@ test('a dated range does not hide missing fields or unresolved stages in the inf
 
 test('collect workflow always publishes one unified report with 60-day retention', () => {
   const workflow = fs.readFileSync(
-    path.join(root, '.github', 'workflows', 'collect-notices.yml'),
+    path.join(root, '.github', 'workflows', 'collect-notices-run.yml'),
+    'utf8'
+  );
+  const active = fs.readFileSync(
+    path.join(root, '.github', 'workflows', 'collect-active-notices.yml'),
+    'utf8'
+  );
+  const dormant = fs.readFileSync(
+    path.join(root, '.github', 'workflows', 'collect-dormant-notices.yml'),
     'utf8'
   );
   assert.match(workflow, /node assets\/notices\/_build\/catalog-audit\.cjs/);
   assert.match(workflow, /node \.github\/scripts\/contest-report\.cjs/);
   assert.match(workflow, /node \.github\/scripts\/source-schedule\.cjs/);
   assert.match(workflow, /NOTICE_SOURCE_SCHEDULE: \.cache\/notices\/source-schedule\.json/);
+  assert.match(active, /cron: '0 6 \* \* \*'/);
+  assert.match(active, /batch: active/);
+  assert.match(dormant, /cron: '0 18 \* \* \*'/);
+  assert.match(dormant, /batch: dormant/);
   assert.match(workflow, /name: contest-sync-report/);
   assert.match(workflow, /retention-days: 60/);
   assert.doesNotMatch(workflow, /name: contest-catalog-gaps/);

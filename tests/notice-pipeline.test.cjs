@@ -2245,12 +2245,19 @@ test('review PR body contains field diffs and source evidence, never a timestamp
 });
 
 test('workflow permissions isolate collection from PR writes and pin every action', () => {
-  const collect = fs.readFileSync(path.join(root, '.github', 'workflows', 'collect-notices.yml'), 'utf8');
+  const collect = fs.readFileSync(path.join(root, '.github', 'workflows', 'collect-notices-run.yml'), 'utf8');
+  const active = fs.readFileSync(path.join(root, '.github', 'workflows', 'collect-active-notices.yml'), 'utf8');
+  const dormant = fs.readFileSync(path.join(root, '.github', 'workflows', 'collect-dormant-notices.yml'), 'utf8');
   const deploy = fs.readFileSync(path.join(root, '.github', 'workflows', 'deploy-pages.yml'), 'utf8');
-  assert.match(collect, /schedule:/);
-  assert.match(collect, /cron: '0 4 \* \* \*'/);
-  assert.match(collect, /workflow_dispatch:/);
-  assert.match(collect, /name: Collect notices and open review PR/);
+  assert.doesNotMatch(collect, /^\s{2}schedule:/m);
+  assert.match(collect, /workflow_call:/);
+  assert.match(collect, /name: Collect notices by source batch/);
+  assert.match(active, /cron: '0 6 \* \* \*'/);
+  assert.match(dormant, /cron: '0 18 \* \* \*'/);
+  assert.match(active, /workflow_dispatch:/);
+  assert.match(dormant, /workflow_dispatch:/);
+  assert.match(active, /name: Collect active contest notices/);
+  assert.match(dormant, /name: Collect dormant contest notices/);
   assert.match(collect, /contents: read/);
   assert.match(collect, /contents: write/);
   assert.match(collect, /pull-requests: write/);
@@ -2262,9 +2269,15 @@ test('workflow permissions isolate collection from PR writes and pin every actio
   assert.doesNotMatch(deploy, /sync\.cjs/);
   assert.doesNotMatch(deploy, /git push/);
   assert.doesNotMatch(deploy, /contents: write/);
-  for (const workflow of [collect, deploy]) {
+  for (const workflow of [collect, active, dormant, deploy]) {
     for (const match of workflow.matchAll(/uses:\s+([^\s@]+)@([^\s]+)/g)) {
       assert.match(match[2], /^[0-9a-f]{40}$/, match[1] + ' is not pinned to a commit SHA');
+    }
+  }
+  for (const workflow of [active, dormant]) {
+    for (const match of workflow.matchAll(/uses:\s+([^\s@]+)/g)) {
+      if (!match[1].startsWith('./')) continue;
+      assert.match(match[1], /^\.\/\.github\/workflows\/collect-notices-run\.yml$/);
     }
   }
 });

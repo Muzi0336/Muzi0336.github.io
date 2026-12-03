@@ -53,8 +53,8 @@ function compactSourceSchedule(value) {
     generatedAt: value.generatedAt || '',
     shanghaiDate: value.shanghaiDate || '',
     weekday: value.weekdayLabel || '',
+    batch: value.batch || '',
     counts: value.counts || {},
-    warmByDay: value.warmByDay || [],
     weeklyByDay: value.weeklyByDay || []
   };
 }
@@ -97,9 +97,11 @@ function buildReport(cache, now) {
       discoveredSources: Number(sourceDiscovery && sourceDiscovery.discovered || 0),
       unresolvedSources: Number(sourceDiscovery && sourceDiscovery.unresolved || 0),
       scheduledSources: Number(sourceSchedule && sourceSchedule.counts.todayTotal || 0),
-      dailySources: Number(sourceSchedule && sourceSchedule.counts.daily || 0),
+      hotSources: Number(sourceSchedule && sourceSchedule.counts.hot || 0),
       warmSources: Number(sourceSchedule && sourceSchedule.counts.warm || 0),
-      weeklySources: Number(sourceSchedule && sourceSchedule.counts.weekly || 0)
+      seasonStartSources: Number(sourceSchedule && sourceSchedule.counts.seasonStart || 0),
+      coldSources: Number(sourceSchedule && sourceSchedule.counts.cold || 0),
+      unknownSources: Number(sourceSchedule && sourceSchedule.counts.unknown || 0)
     },
     review: reviewDetails,
     catalog,

@@ -24,10 +24,12 @@ function safeOutput(value) {
 
 function main() {
   const nowValue = argument('--now', new Date().toISOString());
+  const batch = argument('--batch', 'active');
+  if (!sourceSchedule.BATCHES.includes(batch)) throw new Error('Unknown source schedule batch: ' + batch);
   const report = sourceSchedule.buildSourceSchedule(
     loadSourceConfig(),
     readIndex(path.join(ROOT, 'assets', 'notices', 'index.json')),
-    { now: nowValue }
+    { now: nowValue, batch }
   );
   if (!report.selectedSourceIds.length) throw new Error('No sources selected for today.');
   const output = safeOutput(argument('--output'));
@@ -42,6 +44,7 @@ function main() {
     output: path.relative(ROOT, output),
     shanghaiDate: report.shanghaiDate,
     weekday: report.weekdayLabel,
+    batch: report.batch,
     counts: report.counts
   }, null, 2));
 }
