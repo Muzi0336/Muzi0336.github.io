@@ -2,13 +2,12 @@ import assert from "node:assert/strict";
 import { mkdirSync, readFileSync, mkdtempSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { chromium } from "playwright-core";
-import { chromiumLaunchOptions } from "./browser-launch.mjs";
+import { browserProfileRoot, chromiumLaunchOptions } from "./browser-launch.mjs";
 const baseURL = process.env.PREVIEW_URL ?? "http://127.0.0.1:4423";
 const cache = resolve("../.cache");
 const screenshot = join(cache, "screenshots");
 mkdirSync(screenshot, { recursive: true });
-const profiles = join(cache, "playwright");
-mkdirSync(profiles, { recursive: true });
+const profiles = browserProfileRoot();
 process.env.TMPDIR = process.env.TMP = process.env.TEMP = profiles;
 const ctx = await chromium.launchPersistentContext(
   mkdtempSync(join(profiles, "candidate-")),

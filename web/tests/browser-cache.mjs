@@ -3,10 +3,9 @@ import { createServer, request } from 'node:http';
 import { readFileSync, mkdirSync, mkdtempSync } from 'node:fs';
 import { resolve, join, sep, extname } from 'node:path';
 import { chromium } from 'playwright-core';
-import { chromiumLaunchOptions } from './browser-launch.mjs';
+import { browserProfileRoot, chromiumLaunchOptions } from './browser-launch.mjs';
 
-const profiles = resolve('../.cache/playwright');
-mkdirSync(profiles, { recursive: true });
+const profiles = browserProfileRoot();
 process.env.TMPDIR = process.env.TMP = process.env.TEMP = profiles;
 const legacyRoot = resolve('../.cache/web-compat');
 const legacyWorker = readFileSync(resolve('../sw.js'));
