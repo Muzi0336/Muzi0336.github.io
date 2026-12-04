@@ -985,5 +985,7 @@ test('package helper resolution supports the coordinated .github/scripts path', 
   assert.doesNotMatch(workflow, /node assets\/notices\/_build\/sync\.cjs/);
   assert.doesNotMatch(workflow, /git push/);
   assert.match(workflow, /node \.github\/scripts\/deploy-state\.cjs/);
-  assert.match(workflow, /node \.github\/scripts\/package-site\.cjs/);
+  assert.match(workflow, /working-directory: web/);
+  assert.match(workflow, /npm run build/);
+  assert.match(workflow, /path: \.cache\/web-site/);
 });
