@@ -1,6 +1,6 @@
 {
-  "recordedAt": "2026-12-02T18:38:32.734Z",
-  "archivedAt": "2026-12-02",
+  "recordedAt": "2026-12-05T00:46:16.644Z",
+  "archivedAt": "2026-12-05",
   "status": "needs-review",
   "kind": "official",
   "title": "关于公布第十五届全国大学生数学竞赛初赛获奖名单的通知",
@@ -20,7 +20,7 @@
       "contentType": "application/pdf",
       "digest": "a93c073a69b6652242dfa3068ac59d135d817e49da989f8d8903f3faa6d6725a",
       "size": 102450,
-      "extraction": "poppler"
+      "extraction": "unchanged"
     },
     {
       "label": "各赛区初赛获奖名单.zip",
@@ -34,7 +34,7 @@
       "contentType": "image/png",
       "digest": "0eb957f885c0ee96d66281565dea35a18432bc3e478076b65494757a90ab91ad",
       "size": 257238,
-      "extraction": "ocr"
+      "extraction": "unchanged"
     }
   ],
   "materials": [
@@ -69,7 +69,7 @@
   },
   "relations": [],
   "phases": [],
-  "contentHash": "af7c1de94ed1a0c1f379c656339606296740a0a45c5d092cabadf180536abd12",
+  "contentHash": "89a3df7e0628995e0a89546e528c2a3b5ca883f3e880c60dce78f7ac0bc545b8",
   "metadataOnly": true,
   "id": "catalog-analysis-2023-observation-019-official-06a25e6562499bc18bb5",
   "sourceId": "catalog-analysis-2023-observation-019-official",

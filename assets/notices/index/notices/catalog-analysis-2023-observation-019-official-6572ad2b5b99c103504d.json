@@ -1,13 +1,13 @@
 {
-  "recordedAt": "2026-12-02T18:38:32.734Z",
-  "archivedAt": "2026-12-02",
+  "recordedAt": "2026-12-05T00:46:16.644Z",
+  "archivedAt": "2026-12-05",
   "status": "needs-review",
   "kind": "official",
   "title": "第十二届全国大学生数学竞赛决赛在吉林大学顺利举行",
   "url": "https://www.cms.org.cn/article/152.html",
   "publishedAt": "2021-05-21",
   "summary": "第十二届全国大学生数学竞赛决赛在吉林大学顺利举行 2021 年5月14至16日，第十二届全国大学生数学竞赛决赛在吉林大学举行，共有来自全国32个赛区207所高校的646名学生参赛。决赛分为数学类高年级组、数学类低年级组和非数学类组3个组别进行，最终产生一等奖130名、二等奖191名、三等奖318名。陕西省数学会、山东数学会、北京数学会、河南省数学会、重庆数学学会、吉林省数学会共6个省级学会获得“第十二届全国大学生数学竞赛优秀组织奖”。 全国大学生数学竞赛始于2009年，现已成为面向本科生的全国性最具影响的高水平学科竞赛之一，旨在加强基础学科教育、提升我国高等学校人才培养质量、促进高等学校数学课程建设并发掘数学创新人才。本届比赛分为初赛和决赛，初赛报名人数206921人，参赛高校897所。初赛参加人数较上届提高21%，参赛高校增加6%，彰显了大学生数学竞赛与日俱增的影响力。 吉林大学作为本次大赛的承办单位，对大赛赛程进行了精心规划。5月15日上午，考生在吉林大学进行决赛考试。下午，在评卷阅卷工作有序进行的同时，举办了院士、专家讲座。北京大学数学学院张继平院士和吉林大学数学学院院长张然教授",
-  "reviewReason": "metadata-only-not-student-schedule, official-document-without-confirmed-schedule, track-and-information-review-required",
+  "reviewReason": "document-parse-failed, image-text-unreadable, metadata-only-not-student-schedule, official-document-without-confirmed-schedule, track-and-information-review-required",
   "contestId": "catalog-analysis-2023-observation-019",
   "trackId": "",
   "contestName": "",
@@ -20,7 +20,7 @@
       "contentType": "image/jpeg",
       "digest": "3f32276a70094ffc50f314768a614ee72869844517e4509fe7fa7ef47a430ba2",
       "size": 232835,
-      "extraction": "ocr"
+      "extraction": "unchanged"
     },
     {
       "label": "21094847702.jpg",
@@ -29,7 +29,7 @@
       "contentType": "image/jpeg",
       "digest": "f0fad8db339636b5b605bebaeeef3c12882364265de6fe0fab1dd32637878877",
       "size": 64662,
-      "extraction": "ocr"
+      "extraction": "unchanged"
     },
     {
       "label": "21094857968.jpg",
@@ -38,7 +38,7 @@
       "contentType": "image/jpeg",
       "digest": "e0359b66170e368c156fc19222756608bc1f415377552b439ca1f04a18c783e9",
       "size": 187116,
-      "extraction": "image"
+      "extraction": "failed"
     },
     {
       "label": "21095335874.jpg",
@@ -47,7 +47,7 @@
       "contentType": "image/jpeg",
       "digest": "ac9ede4f9ffd186446518dba9b5b77f05827003d1a63875c021966bc9be9c7c4",
       "size": 219385,
-      "extraction": "ocr"
+      "extraction": "unchanged"
     },
     {
       "label": "21100350936.jpg",
@@ -56,7 +56,7 @@
       "contentType": "image/jpeg",
       "digest": "6a96dd56f1d4c15316bb990cf38c627c8e888f2a37373f1e7fb80eecea02da11",
       "size": 176667,
-      "extraction": "ocr"
+      "extraction": "unchanged"
     },
     {
       "label": "21100359249.jpg",
@@ -65,7 +65,7 @@
       "contentType": "image/jpeg",
       "digest": "4efaf6dd6ec88976481d4a218b9a4a87dd055d31da596ebe35f7ecbe206c4551",
       "size": 169455,
-      "extraction": "ocr"
+      "extraction": "unchanged"
     },
     {
       "label": "21100434295.jpg",
@@ -134,7 +134,7 @@
   },
   "relations": [],
   "phases": [],
-  "contentHash": "66a7bea90af3fdf38018a139d0c624584c9e500c8a8301d478a3f1d3dc5e1726",
+  "contentHash": "8ffa21baae038c525633f3e72d2cdf4ccf2b7e03b42c66aa401a3b6e64ac69f3",
   "metadataOnly": true,
   "id": "catalog-analysis-2023-observation-019-official-6572ad2b5b99c103504d",
   "sourceId": "catalog-analysis-2023-observation-019-official",
