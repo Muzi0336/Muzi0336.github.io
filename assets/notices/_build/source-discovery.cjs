@@ -33,9 +33,9 @@ const REJECT_HOSTS = new Set([
   'wjx.cn', 'www.wjx.cn', 'cctv.com', 'tv.cctv.com', 'csdn.net',
   'blog.csdn.net', 'stdaily.com', 'www.stdaily.com', 'xinhuanet.com',
   'www.xinhuanet.com', 'he.xinhuanet.com', 'meipian.cn', 'www.meipian.cn',
-  'iqiyi.com', 'www.iqiyi.com', 'beian.miit.gov.cn'
+  'iqiyi.com', 'www.iqiyi.com', 'beian.miit.gov.cn', '720yun.com', 'www.720yun.com'
 ]);
-const REJECT_TITLE_RE = /百度百科|百科|知乎|贴吧|微博|新闻|搜狐|新浪|网易|报名时间.*条件|汇总|排名|攻略|文库|文档下载|赛氪|我爱竞赛网|设计竞赛网|申办|承办|成功举办|圆满|开赛|启动|举行|收官|荣获|喜报|佳绩|我校|我院|获奖/;
+const REJECT_TITLE_RE = /百度百科|百科|知乎|贴吧|微博|新闻|搜狐|新浪|网易|报名时间.*条件|汇总|排名|攻略|文库|文档下载|赛氪|我爱竞赛网|设计竞赛网|申办|承办|成功举办|圆满|开赛|启动|举行|收官|荣获|喜报|佳绩|我校|我院|获奖|一等奖|二等奖|三等奖|参赛情况|评审结果|结果公示|教务处/;
 const SCHOOL_LEVEL_RE = /校赛|校内|院级|校级|院赛|学院赛|校园赛|大学选拔赛|暨.{0,20}大学.{0,10}第/;
 const OFFICIAL_CUE_RE = /官方网站|官网|主办|承办|竞赛|大赛|通知公告|赛事通知|组委会|竞赛委员会|竞赛官网/;
 const GENERIC_NAME_RE = /全国|中国|大学生|高校|竞赛|大赛|比赛|创新|创业|设计|技术|技能|国际|省级|河北|赛区|挑战杯|活动/g;
@@ -194,6 +194,14 @@ function scoreResult(contest, result, page) {
   if (REJECT_TITLE_RE.test(result.title + ' ' + result.snippet + ' ' + title)) score -= 80;
   if (resultMatch < 0.65) score = Math.min(score, 35);
   return score;
+}
+
+function staleYearText(value) {
+  const currentYear = Number(new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Shanghai', year: 'numeric'
+  }).format(new Date()));
+  const years = String(value || '').match(/(?:19|20)\d{2}/g)?.map(Number) || [];
+  return years.length > 0 && Math.max(...years) < currentYear;
 }
 
 async function defaultFetchText(url, options) {
@@ -371,7 +379,8 @@ async function verifyOfficialCandidate(contest, candidate, options) {
     pageTitleMatch >= 0.72 &&
     pageVerified &&
     !SCHOOL_LEVEL_RE.test(candidate.title + ' ' + candidate.snippet + ' ' + page.title) &&
-    !REJECT_TITLE_RE.test(candidate.title + ' ' + candidate.snippet + ' ' + page.title);
+    !REJECT_TITLE_RE.test(candidate.title + ' ' + candidate.snippet + ' ' + page.title) &&
+    !staleYearText(candidate.title + ' ' + candidate.snippet + ' ' + page.title + ' ' + candidate.url);
   return {
     ...candidate,
     pageTitle: page.title,
@@ -552,7 +561,8 @@ async function discoverContestSource(contest, options) {
       pageTitleMatch >= 0.72 &&
       pageVerified &&
       !SCHOOL_LEVEL_RE.test(result.title + ' ' + result.snippet + ' ' + page.title) &&
-      !REJECT_TITLE_RE.test(result.title + ' ' + result.snippet + ' ' + page.title);
+      !REJECT_TITLE_RE.test(result.title + ' ' + result.snippet + ' ' + page.title) &&
+      !staleYearText(result.title + ' ' + result.snippet + ' ' + page.title + ' ' + result.url);
     candidates.push({ ...result, pageTitle: page.title, pageUrl: page.url, score,
       error: page.error || '', rejected: accepted ? '' : 'low-confidence-or-name-mismatch' });
     if (accepted) {
@@ -635,6 +645,7 @@ module.exports = {
   parseLeadOfficialUrl,
   nameScore,
   scoreResult,
+  staleYearText,
   rejectedHost,
   discoverContestSource,
   discoverMissingSources,

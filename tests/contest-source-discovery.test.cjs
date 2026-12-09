@@ -154,3 +154,9 @@ test('lead article parsing selects an official site instead of social or attachm
   );
   assert.equal(rejected, null);
 });
+
+test('stale-year detection rejects historical source candidates', () => {
+  assert.equal(discovery.staleYearText('2022年全国大学生竞赛获奖新闻'), true);
+  assert.equal(discovery.staleYearText('2026年全国大学生竞赛官网'), false);
+  assert.equal(discovery.staleYearText('全国大学生竞赛官网'), false);
+});
