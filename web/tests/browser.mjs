@@ -54,6 +54,10 @@ try {
     );
   }
   await page.goto("/contests.html");
+  const deadlineFilter = page.getByRole("button", { name: /报名截止/ });
+  await deadlineFilter.click();
+  assert.equal(await deadlineFilter.getAttribute("aria-pressed"), "true");
+  await page.getByRole("button", { name: "全部", exact: true }).click();
   const search = page.getByRole("searchbox");
   await search.fill("蓝桥");
   await page.waitForFunction(
