@@ -20,7 +20,124 @@
       "task": "官网来源、赛道与赛程待补充。",
       "modules": [],
       "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "预选赛答辩视频提交截止",
+            "phaseId": "submission-deadline",
+            "noticeId": "catalog-analysis-2023-main-076-official-94de4e0c6b65a1050c30",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-official-94de4e0c6b65a1050c30#submission-deadline",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.aicomp.cn/notice/notice-1/5866.html#body",
+              "label": "预选赛答辩视频提交截止",
+              "excerpt": "提交截止日期为 11月18日23：30"
+            },
+            "at": "2026-11-18T23:30:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "预选赛评审",
+            "phaseId": "review-window",
+            "noticeId": "catalog-analysis-2023-main-076-official-94de4e0c6b65a1050c30",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-official-94de4e0c6b65a1050c30#review-window",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.aicomp.cn/notice/notice-1/5866.html#body",
+              "label": "预选赛评审",
+              "excerpt": "评审时间：2026年11月19-22日"
+            },
+            "start": "2026-11-19",
+            "end": "2026-11-22"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "作品更新上传截止",
+            "phaseId": "submission-update",
+            "noticeId": "catalog-analysis-2023-main-076-official-38d16fa2a34ea05add25",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-official-38d16fa2a34ea05add25#submission-update",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.aicomp.cn/notice/notice-1/6082.html#body",
+              "label": "作品更新上传截止",
+              "excerpt": "作品更新上传截止日期为11月30日24时"
+            },
+            "at": "2026-11-30"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛",
+            "phaseId": "national-finals",
+            "noticeId": "catalog-analysis-2023-main-076-official-38d16fa2a34ea05add25",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-official-38d16fa2a34ea05add25#national-finals",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.aicomp.cn/notice/notice-1/6082.html#body",
+              "label": "全国总决赛",
+              "excerpt": "时间：12月3日—5日"
+            },
+            "start": "2026-12-03",
+            "end": "2026-12-05"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛",
+            "phaseId": "national-finals",
+            "noticeId": "catalog-analysis-2023-main-076-official-94de4e0c6b65a1050c30",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-official-94de4e0c6b65a1050c30#national-finals",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.aicomp.cn/notice/notice-1/5866.html#body",
+              "label": "全国总决赛",
+              "excerpt": "时间地点：12月4-6日"
+            },
+            "start": "2026-12-04",
+            "end": "2026-12-06"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "报名及作品提交截止（延期）",
+            "phaseId": "extended-submission-deadline",
+            "noticeId": "catalog-analysis-2023-main-076-official-2d5114e478f60bf221b9",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-official-2d5114e478f60bf221b9#extended-submission-deadline",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.aicomp.cn/notice/notice-1/6000.html#body",
+              "label": "报名及作品提交截止（延期）",
+              "excerpt": "The original deadline of 18:00, November 15, 2026 (Beijing Time) is hereby extended to 18:00, December 10, 2026 (Beijing Time)."
+            },
+            "at": "2026-12-10T18:00:00+08:00"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-076-official-94de4e0c6b65a1050c30",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-official-94de4e0c6b65a1050c30#submission-deadline",
+        "noticeIds": [
+          "catalog-analysis-2023-main-076-official-94de4e0c6b65a1050c30",
+          "catalog-analysis-2023-main-076-official-38d16fa2a34ea05add25",
+          "catalog-analysis-2023-main-076-official-2d5114e478f60bf221b9"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [

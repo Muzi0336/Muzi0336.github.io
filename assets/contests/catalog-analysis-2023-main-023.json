@@ -1,0 +1,72 @@
+{
+  "id": "catalog-analysis-2023-main-023",
+  "catalogRef": {
+    "documentId": "analysis-2023-main",
+    "no": 23
+  },
+  "status": "官网公告已配置，赛道与赛程待审核",
+  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "entry": {
+    "href": "http://www.siemenscup-cimc.org.cn/",
+    "label": "官方公告"
+  },
+  "source": {
+    "label": "“西门子杯”中国智能制造挑战赛官网",
+    "href": "http://www.siemenscup-cimc.org.cn/"
+  },
+  "automation": {
+    "sources": [
+      {
+        "id": "catalog-analysis-2023-main-023-official",
+        "parser": "official-list",
+        "title": "“西门子杯”中国智能制造挑战赛官方公告",
+        "url": "http://www.siemenscup-cimc.org.cn/",
+        "hosts": [
+          "www.siemenscup-cimc.org.cn"
+        ],
+        "attachmentHosts": [
+          "www.siemenscup-cimc.org.cn"
+        ],
+        "family": "catalog-analysis-2023-main-023-official",
+        "tier": "primary",
+        "allowInsecureHttp": true,
+        "enabled": true,
+        "listing": {},
+        "extract": {
+          "documentOnly": true,
+          "metadataOnly": true,
+          "contestId": "catalog-analysis-2023-main-023",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 8,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 3,
+          "maxPdfPages": 20,
+          "maxOcrPages": 6
+        }
+      }
+    ],
+    "trackTargets": [],
+    "coverage": [
+      {
+        "contestId": "catalog-analysis-2023-main-023",
+        "trackId": "catalog-analysis-2023-main-023-status",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-023-official"
+        ],
+        "urls": [
+          "http://www.siemenscup-cimc.org.cn/"
+        ],
+        "reason": "Official organizer source discovered from an exact-name search and verified by page title/content; dates and tracks remain under review."
+      }
+    ]
+  },
+  "domain": "www.siemenscup-cimc.org.cn"
+}

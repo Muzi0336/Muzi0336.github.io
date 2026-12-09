@@ -1,0 +1,75 @@
+{
+  "id": "catalog-analysis-2023-main-011",
+  "catalogRef": {
+    "documentId": "analysis-2023-main",
+    "no": 11
+  },
+  "status": "官网公告已配置，赛道与赛程待审核",
+  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "entry": {
+    "href": "https://www.caa.org.cn/Content/260.html",
+    "label": "官方公告"
+  },
+  "source": {
+    "label": "全国大学生智能汽车竞赛-中国自动化学会",
+    "href": "https://www.caa.org.cn/Content/260.html"
+  },
+  "automation": {
+    "sources": [
+      {
+        "id": "catalog-analysis-2023-main-011-official",
+        "parser": "official-list",
+        "title": "全国大学生智能汽车竞赛官方公告",
+        "url": "https://www.caa.org.cn/Content/260.html",
+        "hosts": [
+          "www.caa.org.cn"
+        ],
+        "attachmentHosts": [
+          "www.caa.org.cn"
+        ],
+        "family": "catalog-analysis-2023-main-011-official",
+        "tier": "primary",
+        "allowInsecureHttp": false,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "全国大学生智能汽车竞赛-中国自动化学会"
+        },
+        "extract": {
+          "documentOnly": true,
+          "metadataOnly": true,
+          "contestId": "catalog-analysis-2023-main-011",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 8,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 3,
+          "maxPdfPages": 20,
+          "maxOcrPages": 6
+        }
+      }
+    ],
+    "trackTargets": [],
+    "coverage": [
+      {
+        "contestId": "catalog-analysis-2023-main-011",
+        "trackId": "catalog-analysis-2023-main-011-status",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-011-official"
+        ],
+        "urls": [
+          "https://www.caa.org.cn/Content/260.html"
+        ],
+        "reason": "Official organizer source discovered from an exact-name search and verified by page title/content; dates and tracks remain under review."
+      }
+    ]
+  },
+  "domain": "www.caa.org.cn"
+}

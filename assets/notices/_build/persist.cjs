@@ -689,6 +689,7 @@ function preserveForFailure(item, previous) {
   if (!previous) return false;
   if (item.preserveExisting === true) return true;
   if (!hasConfirmedDates(previous)) return false;
+  if (item.metadataOnly === true && !(item.relations || []).length) return true;
   const reasons = item.review && item.review.reasons || [];
   return reasons.some((reason) => [
     'document-download-failed',
