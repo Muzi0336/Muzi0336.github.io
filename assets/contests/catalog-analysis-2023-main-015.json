@@ -32,7 +32,11 @@
         "enabled": true,
         "listing": {
           "detailUrlRegex": "/c/\\d{4}-\\d{2}-\\d{2}/\\d+\\.shtml",
-          "contentPattern": "<div class=\"cons-content-2\">([\\s\\S]*?)<div class=\"section_14"
+          "contentPattern": "<div class=\"cons-content-2\">([\\s\\S]*?)<div class=\"section_14",
+          "contentTitlePattern": "<p[^>]*class=\"title\"[^>]*>([\\s\\S]*?)</p>"
+        },
+        "noticeFilter": {
+          "excludeTitleRegex": "校内|校赛|获奖名单|获奖结果|拟获奖|排行榜|观察赛事"
         },
         "extract": {
           "documentOnly": true,

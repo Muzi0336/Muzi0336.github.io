@@ -85,7 +85,7 @@ function validateSource(source, index) {
       assert(source.extract.metadataOnly === true && typeof source.extract.contestId === 'string' && source.extract.contestId,
         label + ' discovery sources must preserve material for contest/track review.');
       const listing = source.listing || {};
-      for (const field of ['detailUrlRegex', 'titleRegex', 'contentPattern']) {
+      for (const field of ['detailUrlRegex', 'titleRegex', 'contentPattern', 'contentTitlePattern']) {
         if (listing[field] !== undefined) {
           assert(typeof listing[field] === 'string' && listing[field].length < 1000,
             label + '.listing.' + field + ' is invalid.');

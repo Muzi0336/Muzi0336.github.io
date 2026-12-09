@@ -25,19 +25,24 @@
           "www.nuedc-training.com.cn"
         ],
         "attachmentHosts": [
-          "www.nuedc-training.com.cn"
+          "www.nuedc-training.com.cn",
+          "res.nuedc-training.com.cn"
         ],
         "family": "catalog-analysis-2023-main-006-official",
         "tier": "primary",
         "enabled": true,
         "listing": {
-          "includeSourceUrl": true,
-          "sourceTitle": "全国大学生电子设计竞赛培训网"
+          "detailUrlRegex": "/index/news/details/new_id/\\d+",
+          "titleRegex": "全国大学生电子设计竞赛|电赛",
+          "excludeTitleRegex": "历年赛题|研讨会|技术交流|赛题解析|获奖名单|获奖结果|获奖通知",
+          "contentTitlePattern": "<h2[^>]*class=\"newsMain-content-title\"[^>]*>([\\s\\S]*?)</h2>"
         },
         "extract": {
           "documentOnly": true,
           "metadataOnly": true,
           "contestId": "catalog-analysis-2023-main-006",
+          "contentStartRegex": "各赛区组织委员会、各有关高等学校",
+          "contentEndRegex": "附件",
           "attachmentKinds": [
             "pdf",
             "file"

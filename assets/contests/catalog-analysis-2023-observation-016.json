@@ -31,7 +31,11 @@
         "tier": "primary",
         "allowInsecureHttp": true,
         "enabled": true,
-        "listing": {},
+        "listing": {
+          "detailUrlRegex": "/index/index/newinfo/id/\\d+",
+          "titleRegex": "大学生语言文字能力大赛",
+          "excludeTitleRegex": "排行榜|观察赛事|高校.*名单"
+        },
         "extract": {
           "documentOnly": true,
           "metadataOnly": true,
