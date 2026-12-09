@@ -82,6 +82,10 @@ function trackDirectory(track: Track, now: number) {
   const future = events.find((event) => eventTime(event) > now);
   const past = [...events].reverse().find((event) => eventEnd(event) < now);
   const focus = current ?? future ?? past;
+  const deadline = events.find((event) =>
+    (event.phase === "registration" || event.phase === "submission") &&
+    /截止|提交/.test(event.label) &&
+    eventEnd(event) >= now);
   const phase = phaseLabels[focus?.phase ?? ""] ?? focus?.phase ?? "公示";
   const statusLabel = !focus
     ? "时间待公布"
@@ -107,6 +111,10 @@ function trackDirectory(track: Track, now: number) {
       focus && (current || future)
         ? `${formatDateTime(focus.start || focus.at || focus.end || "")} · ${focus.label}`
         : "该赛道时间待补充",
+    deadlineTime: deadline ? eventEnd(deadline) : Number.POSITIVE_INFINITY,
+    deadlineLabel: deadline
+      ? `${formatDateTime(deadline.end || deadline.at || deadline.start || "")} · ${deadline.label}`
+      : "截止待补充",
     timeline: events.map((event) => {
       const when = event.start || event.at || event.end || "";
       return {
@@ -164,6 +172,9 @@ const ranked = contests
       ),
       Number.POSITIVE_INFINITY,
     );
+    const deadlineTrack = tracks
+      .filter((track) => Number.isFinite(track.deadlineTime))
+      .sort((left, right) => left.deadlineTime - right.deadlineTime)[0];
     return {
       id: contest.id,
       name: contest.name,
@@ -174,6 +185,9 @@ const ranked = contests
       statusLabel: focus?.statusLabel ?? "时间待公布",
       tone: focus?.tone ?? "neutral",
       nextNode: focus?.nextNode ?? "该赛事时间待补充",
+      deadlineTime: deadlineTrack?.deadlineTime ?? Number.POSITIVE_INFINITY,
+      deadlineLabel: deadlineTrack?.deadlineLabel ?? "截止待补充",
+      sourceLabel: contest.entry?.label ?? tracks.find((track) => track.sourceLabel)?.sourceLabel ?? "来源待补充",
       noticedAt: contestNotices[0]?.archivedAt
         ? `最近公告 ${formatDateTime(contestNotices[0].archivedAt)}`
         : "最近公告待补充",

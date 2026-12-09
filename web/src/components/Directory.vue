@@ -23,16 +23,19 @@ const result = computed(() => {
   return source.value.filter((row) => {
     if (category.value && row.category !== category.value) return false;
     if (state.value === "active" && row.tone !== "open" && row.tone !== "urgent") return false;
+    if (state.value === "deadline" && !Number.isFinite(row.deadlineTime)) return false;
     if (state.value === "pending" && row.tone !== "neutral") return false;
     if (state.value === "ended" && row.tone !== "ended") return false;
     if (!needle) return true;
-    return [row.name, row.domain, row.summary, ...row.tracks.map((track) => `${track.name} ${track.task}`)]
+    return [row.name, row.domain, row.summary, row.sourceLabel, ...row.notices.map((notice) => notice.title),
+      ...row.tracks.map((track) => `${track.name} ${track.task}`)]
       .join(" ")
       .toLowerCase()
       .includes(needle);
   });
 });
 const activeCount = computed(() => source.value.filter((row) => row.tone === "open" || row.tone === "urgent").length);
+const deadlineCount = computed(() => source.value.filter((row) => Number.isFinite(row.deadlineTime)).length);
 const pendingCount = computed(() => source.value.filter((row) => row.tone === "neutral").length);
 const endedCount = computed(() => source.value.filter((row) => row.tone === "ended").length);
 
@@ -100,6 +103,7 @@ onMounted(() => {
     <div class="contest-directory-filters" role="group" aria-label="筛选赛事状态">
       <button type="button" :aria-pressed="state === 'all'" @click="setState('all')">全部</button>
       <button type="button" :aria-pressed="state === 'active'" @click="setState('active')">当前 {{ activeCount }}</button>
+      <button type="button" :aria-pressed="state === 'deadline'" @click="setState('deadline')">报名截止 {{ deadlineCount }}</button>
       <button type="button" :aria-pressed="state === 'pending'" @click="setState('pending')">待补充 {{ pendingCount }}</button>
       <button type="button" :aria-pressed="state === 'ended'" @click="setState('ended')">已结束 {{ endedCount }}</button>
     </div>
@@ -123,6 +127,7 @@ onMounted(() => {
           {{ row.domain }} · {{ row.tracks.length }} 个赛道 ·
           {{ row.tracks.filter((track) => track.timeline.length).length }}/{{ row.tracks.length }} 有赛程 ·
           {{ row.notices.length }} 条公告
+          · {{ row.sourceLabel }}
         </small>
       </span>
       <span class="contest-entry-now"><small>最近节点</small><b>{{ row.nextNode }}</b></span>
@@ -186,7 +191,7 @@ onMounted(() => {
         </div>
       </div>
       <p class="contest-source">
-        赛事来源：<a :href="row.entryHref">赛事入口</a> · {{ row.nextNode }} · {{ row.noticedAt }}
+        赛事来源：<a :href="row.entryHref">{{ row.sourceLabel }}</a> · {{ row.deadlineLabel }} · {{ row.nextNode }} · {{ row.noticedAt }}
       </p>
     </div>
   </details>
