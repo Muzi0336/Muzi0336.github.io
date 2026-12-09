@@ -9,6 +9,7 @@ const SEARCH_URL = 'https://www.bing.com/search';
 const SEARCH_URL_360 = 'https://m.so.com/s';
 const SEARCH_URL_SOGOU = 'https://www.sogou.com/web';
 const SEARCH_HOST = 'www.bing.com';
+const LEAD_LIST_URL = 'https://www.52jingsai.com/bisai/';
 const REJECT_HOSTS = new Set([
   'baidu.com', 'www.baidu.com', 'baike.baidu.com', 'zhihu.com', 'www.zhihu.com',
   'weibo.com', 'www.weibo.com', 'douyin.com', 'www.douyin.com', 'bilibili.com',
@@ -32,7 +33,7 @@ const REJECT_HOSTS = new Set([
   'wjx.cn', 'www.wjx.cn', 'cctv.com', 'tv.cctv.com', 'csdn.net',
   'blog.csdn.net', 'stdaily.com', 'www.stdaily.com', 'xinhuanet.com',
   'www.xinhuanet.com', 'he.xinhuanet.com', 'meipian.cn', 'www.meipian.cn',
-  'iqiyi.com', 'www.iqiyi.com'
+  'iqiyi.com', 'www.iqiyi.com', 'beian.miit.gov.cn'
 ]);
 const REJECT_TITLE_RE = /百度百科|百科|知乎|贴吧|微博|新闻|搜狐|新浪|网易|报名时间.*条件|汇总|排名|攻略|文库|文档下载|赛氪|我爱竞赛网|设计竞赛网|申办|承办|成功举办|圆满|开赛|启动|举行|收官|荣获|喜报|佳绩|我校|我院|获奖/;
 const SCHOOL_LEVEL_RE = /校赛|校内|院级|校级|院赛|学院赛|校园赛|大学选拔赛|暨.{0,20}大学.{0,10}第/;
@@ -220,6 +221,24 @@ async function defaultFetchText(url, options) {
   } finally { clearTimeout(timer); }
 }
 
+async function defaultFetchBuffer(url, options) {
+  const opts = options || {};
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), opts.timeoutMs || 15000);
+  try {
+    const response = await fetch(url, {
+      redirect: 'follow',
+      headers: { 'user-agent': 'Mozilla/5.0 (compatible; zyyc-source-discovery/1.0)' },
+      signal: controller.signal
+    });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    if (Number(response.headers.get('content-length') || 0) > 2 * 1024 * 1024) {
+      throw new Error('response-too-large');
+    }
+    return { buffer: Buffer.from(await response.arrayBuffer()), url: response.url || url };
+  } finally { clearTimeout(timer); }
+}
+
 async function inspectPage(url, fetchText) {
   try {
     const page = await fetchText(url, { timeoutMs: 15000 });
@@ -294,6 +313,159 @@ function sourceConfigFor(contest, candidate) {
       }]
     },
     domain
+  };
+}
+
+function parseLeadList(html) {
+  const articles = [];
+  for (const block of String(html || '').matchAll(
+    /<dl[^>]*class="[^"]*\blist_bbda\b[^"]*"[^>]*>([\s\S]*?)<\/dl>/gi
+  )) {
+    const title = block[1].match(
+      /<dt[^>]*class="[^"]*\bxs2_tit\b[^"]*"[^>]*>[\s\S]*?<a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/i
+    );
+    if (!title) continue;
+    const description = block[1].match(/<dd[^>]*class="[^"]*\bxs2\b[^"]*"[^>]*>([\s\S]*?)<div class="list_info"/i);
+    articles.push({
+      url: new URL(decodeEntities(title[1]), 'https://www.52jingsai.com/').href,
+      title: stripMarkup(title[2]),
+      snippet: stripMarkup(description ? description[1] : '')
+    });
+  }
+  return articles;
+}
+
+function parseLeadOfficialUrl(html, articleUrl) {
+  const source = String(html || '');
+  const candidates = [];
+  for (const anchor of source.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+    const attributes = anchor[1].match(/\bhref\s*=\s*(["'])([\s\S]*?)\1/i);
+    if (!attributes) continue;
+    let url;
+    try { url = new URL(decodeEntities(attributes[2]), articleUrl); } catch { continue; }
+    if (!/^https?:$/.test(url.protocol) || rejectedHost(url.hostname)) continue;
+    if (/(?:^|\.)52jingsai\.com$/i.test(url.hostname)) continue;
+    const context = stripMarkup(source.slice(Math.max(0, anchor.index - 240),
+      anchor.index + anchor[0].length + 240));
+    const text = stripMarkup(anchor[2]);
+    let score = 0;
+    if (/大赛官网|官方网站|赛事官网|报名入口/.test(context)) score += 8;
+    if (/官网|报名系统/.test(context)) score += 4;
+    if (/官网|报名/.test(text)) score += 3;
+    if (url.protocol === 'https:') score += 1;
+    if (score) candidates.push({ url: url.href, text, score });
+  }
+  return candidates.sort((left, right) => right.score - left.score)[0] || null;
+}
+
+async function verifyOfficialCandidate(contest, candidate, options) {
+  const opts = options || {};
+  const fetchText = opts.fetchText || defaultFetchText;
+  const page = await inspectPage(candidate.url, fetchText);
+  const score = scoreResult(contest, candidate, page);
+  const pageTitleMatch = Math.max(nameScore(contest.name, candidate.title),
+    nameScore(contest.name, page.title));
+  const pageVerified = !page.error && nameScore(contest.name,
+    [page.title, page.text].join(' ')) >= 0.5;
+  const accepted = score >= Number(opts.threshold || 64) &&
+    pageTitleMatch >= 0.72 &&
+    pageVerified &&
+    !SCHOOL_LEVEL_RE.test(candidate.title + ' ' + candidate.snippet + ' ' + page.title) &&
+    !REJECT_TITLE_RE.test(candidate.title + ' ' + candidate.snippet + ' ' + page.title);
+  return {
+    ...candidate,
+    pageTitle: page.title,
+    pageUrl: page.url,
+    score,
+    error: page.error || '',
+    rejected: accepted ? '' : 'low-confidence-or-name-mismatch',
+    config: accepted ? sourceConfigFor(contest, {
+      url: page.url || candidate.url,
+      title: page.title || candidate.title,
+      host: hostOf(page.url || candidate.url),
+      score
+    }) : undefined
+  };
+}
+
+async function discoverContestLeads(options) {
+  const opts = options || {};
+  const root = path.resolve(opts.root || path.resolve(__dirname, '..', '..', '..'));
+  const report = catalogApi.auditCatalog({ root });
+  const contestDirectory = path.join(root, 'assets', 'contests');
+  const configured = fs.readdirSync(contestDirectory).filter((name) => name.endsWith('.json'))
+    .map((name) => JSON.parse(fs.readFileSync(path.join(contestDirectory, name), 'utf8')));
+  const usedUrls = new Set(configured.flatMap((contest) => contest.automation?.sources || [])
+    .map((source) => { try { return new URL(source.url).href.replace(/\/$/, ''); } catch { return ''; } })
+    .filter(Boolean));
+  const missing = report.gaps.filter((gap) => gap.gap === 'official-source-not-configured');
+  const fetchBuffer = opts.fetchBuffer || defaultFetchBuffer;
+  const fetchText = opts.fetchText || defaultFetchText;
+  const maxPages = Math.max(1, Math.min(30, Number(opts.maxPages || 12)));
+  const articles = [];
+  for (let page = 1; page <= maxPages; page += 1) {
+    const url = page === 1 ? LEAD_LIST_URL : LEAD_LIST_URL + 'index.php?page=' + page;
+    try {
+      const fetched = await fetchBuffer(url, { timeoutMs: opts.timeoutMs || 15000 });
+      articles.push(...parseLeadList(new TextDecoder('gbk').decode(fetched.buffer)));
+    } catch (error) {
+      if (!articles.length && page === 1) throw error;
+      break;
+    }
+  }
+  const results = [];
+  for (const contest of missing) {
+    const matches = articles.map((article) => ({
+      article,
+      score: Math.max(nameScore(contest.name, article.title),
+        nameScore(contest.name, article.snippet))
+    })).filter((entry) => entry.score >= Number(opts.leadThreshold || 0.62))
+      .sort((left, right) => right.score - left.score);
+    const lead = matches[0];
+    if (!lead) {
+      results.push({ contest, status: 'unresolved', error: 'lead-article-not-found', candidates: [] });
+      continue;
+    }
+    try {
+      const fetched = await fetchBuffer(lead.article.url, { timeoutMs: opts.timeoutMs || 15000 });
+      const articleHtml = new TextDecoder('gbk').decode(fetched.buffer);
+      const official = parseLeadOfficialUrl(articleHtml, fetched.url || lead.article.url);
+      if (!official) {
+        results.push({ contest, status: 'unresolved', error: 'lead-official-link-not-found',
+          lead: lead.article, candidates: [] });
+        continue;
+      }
+      const verified = await verifyOfficialCandidate(contest, {
+        url: official.url,
+        title: lead.article.title,
+        snippet: lead.article.snippet
+      }, { fetchText, threshold: opts.threshold });
+      if (verified.config) {
+        const key = new URL(verified.config.source.href).href.replace(/\/$/, '');
+        if (usedUrls.has(key)) {
+          results.push({ contest, status: 'duplicate-source', duplicateOf: key,
+            lead: lead.article, selected: verified, candidates: [verified] });
+          continue;
+        }
+        usedUrls.add(key);
+      }
+      results.push({ contest, status: verified.config ? 'candidate' : 'unresolved',
+        lead: lead.article, selected: verified, config: verified.config, candidates: [verified] });
+    } catch (error) {
+      results.push({ contest, status: 'error', error: error.message,
+        lead: lead.article, candidates: [] });
+    }
+    if (opts.delayMs) await new Promise((resolve) => setTimeout(resolve, opts.delayMs));
+  }
+  return {
+    schemaVersion: 1,
+    generatedAt: new Date().toISOString(),
+    source: '52jingsai-leads',
+    totalMissing: missing.length,
+    attempted: results.length,
+    discovered: results.filter((item) => item.config).length,
+    unresolved: results.filter((item) => !item.config).length,
+    results
   };
 }
 
@@ -459,10 +631,14 @@ module.exports = {
   parseSearchResults,
   parseSearchResults360,
   parseSearchResultsSogou,
+  parseLeadList,
+  parseLeadOfficialUrl,
   nameScore,
   scoreResult,
   rejectedHost,
   discoverContestSource,
   discoverMissingSources,
+  verifyOfficialCandidate,
+  discoverContestLeads,
   writeDiscoveredConfigs
 };

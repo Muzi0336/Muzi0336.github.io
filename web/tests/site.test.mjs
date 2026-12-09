@@ -84,6 +84,15 @@ test("artifact preserves legacy content and excludes engineering files", () => {
   assert.match(read("sw.js"), /zyyc-web-public/);
   assert.doesNotMatch(read("sw.js"), /addAll|skipWaiting/);
 });
+test("contest lead inbox exposes structured email submission fields", () => {
+  const $ = load(read("contests.html"));
+  const form = $("[data-contest-lead-form]");
+  assert.equal(form.length, 1);
+  assert.equal(form.find('input[name="url"]').attr("type"), "url");
+  assert.equal(form.find("textarea[name='notes']").length, 1);
+  assert.match($("#contest-lead").text(), /zyyc0336@163\.com/);
+  assert.match(read("contests.html"), /mailto:zyyc0336@163\.com/);
+});
 test('candidate storage bootstrap runs before generated and legacy scripts', () => {
   for (const path of ['index.html', 'tools/settings/index.html', 'tools/mistakes/classic.html', 'problems/contest/q.html', 'problems/contest/java/q.html', 'problems/lanqiao/problem.html', 'problems/algorithm/q.html']) {
     const $ = load(read(path));

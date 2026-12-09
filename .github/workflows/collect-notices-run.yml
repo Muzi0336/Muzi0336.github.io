@@ -64,6 +64,17 @@ jobs:
             --write --limit 18 --offset "$OFFSET" --engine "$ENGINE" \
             --delay-ms 800 --search-attempts 1
 
+      - name: Discover official links from public contest leads
+        id: lead-discovery
+        if: inputs.batch == 'active-morning'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          node .github/scripts/discover-contest-leads.cjs \
+            --write --max-pages 12 --threshold 64 --lead-threshold 0.75 \
+            --delay-ms 300 --timeout-ms 15000
+
       - name: Select today's notice source batch
         id: source-schedule
         run: node .github/scripts/source-schedule.cjs --batch '${{ inputs.batch }}' --output .cache/notices/source-schedule.json
@@ -87,13 +98,14 @@ jobs:
         env:
           SYNC_CHANGED: ${{ steps.sync.outputs.changed }}
           DISCOVERY_CHANGED: ${{ steps.discovery.outputs.changed }}
+          LEAD_DISCOVERY_CHANGED: ${{ steps.lead-discovery.outputs.changed }}
         run: |
           changed=false
-          if [ "$SYNC_CHANGED" = "true" ] || [ "$DISCOVERY_CHANGED" = "true" ]; then changed=true; fi
+          if [ "$SYNC_CHANGED" = "true" ] || [ "$DISCOVERY_CHANGED" = "true" ] || [ "$LEAD_DISCOVERY_CHANGED" = "true" ]; then changed=true; fi
           echo "changed=$changed" >> "$GITHUB_OUTPUT"
 
       - name: Rebuild derived notice index
-        if: steps.sync.outputs.changed == 'true'
+        if: steps.review.outputs.changed == 'true'
         run: node assets/notices/_build/archive.cjs
 
       - name: Audit contest catalog coverage
@@ -129,6 +141,7 @@ jobs:
             .cache/notices/notice-sync.patch
             .cache/notices/contest-report.json
             .cache/notices/source-discovery.json
+            .cache/notices/source-discovery-leads.json
             .cache/notices/source-schedule.json
             .cache/notices/content-gate.json
           if-no-files-found: error
