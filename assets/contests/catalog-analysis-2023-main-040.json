@@ -27,7 +27,7 @@
         "contentDateJsonPath": "data.showTime", "contentAttachmentJsonPaths": ["data.downloadUrl"]
       },
       "extract": { "documentOnly": true, "metadataOnly": true, "contestId": "catalog-analysis-2023-main-040" },
-      "noticeFilter": { "excludeTitleRegex": "校内|校赛|教师竞赛" },
+      "noticeFilter": { "excludeTitleRegex": "校内|校赛|教师竞赛|提交.*材料|成功材料|获奖名单|获奖结果|拟获奖|获奖证书|组织奖" },
       "limits": { "maxPages": 5, "maxDetails": 30, "timeoutMs": 15000,
         "sourceTimeoutMs": 240000, "maxAttachmentsPerNotice": 10, "maxPdfPages": 50, "maxOcrPages": 25,
         "maxOcrTotalPixels": 150000000 }

@@ -1,4 +1,4 @@
-# 11-17 2026 关于公布第八届AIC算法大赛甘肃赛区选拔赛获奖名单的通知 各参赛选手： 第八届全球校园人工智能算法精英大赛甘肃赛区选拔赛于2026年10月24日在兰州理工大学（彭家坪校区）举行，根据大...
+# 关于公布第八届AIC算法大赛甘肃赛区选拔赛获奖名单的通知
 
 各参赛选手： 第八届全球校园人工智能算法精英大赛甘肃赛区选拔赛于2026年10月24日在兰州理工大学（彭家坪校区）举行，根据大赛相关文件规定，现将获奖名单公布如下（见附件）。 请参赛选手11月30日登录报名系统，在“参赛成绩查询”栏目内查询获奖证书编号后，登录网址：https://certificate.aicomp.cn/查询并下载获奖证书。 关于公布第八届AIC算法大赛甘肃赛区选拔赛获奖名单的通知 附件： 第八届AIC算法大赛甘肃赛区选拔赛获奖名单
 
@@ -29,7 +29,7 @@
     "family": "catalog-analysis-2023-main-076-official",
     "tier": "primary"
   },
-  "currentRevision": 2,
+  "currentRevision": 3,
   "revisions": [
     {
       "revision": 1,
@@ -177,6 +177,76 @@
       "relations": [],
       "phases": [],
       "contentHash": "f83e7b70b39abdba2b82482a22a488cc6abdf2bb9d74f11fcffc0ebb28f587a1",
+      "metadataOnly": true
+    },
+    {
+      "revision": 3,
+      "recordedAt": "2026-12-09T15:19:25.159Z",
+      "archivedAt": "2026-12-09",
+      "status": "needs-review",
+      "kind": "official",
+      "title": "关于公布第八届AIC算法大赛甘肃赛区选拔赛获奖名单的通知",
+      "url": "https://www.aicomp.cn/notice/notice-2/5949.html",
+      "publishedAt": null,
+      "summary": "各参赛选手： 第八届全球校园人工智能算法精英大赛甘肃赛区选拔赛于2026年10月24日在兰州理工大学（彭家坪校区）举行，根据大赛相关文件规定，现将获奖名单公布如下（见附件）。 请参赛选手11月30日登录报名系统，在“参赛成绩查询”栏目内查询获奖证书编号后，登录网址：https://certificate.aicomp.cn/查询并下载获奖证书。 关于公布第八届AIC算法大赛甘肃赛区选拔赛获奖名单的通知 附件： 第八届AIC算法大赛甘肃赛区选拔赛获奖名单",
+      "reviewReason": "metadata-only-not-student-schedule, official-detail-audit-normalized, official-document-without-confirmed-schedule, track-and-information-review-required",
+      "contestId": "catalog-analysis-2023-main-076",
+      "trackId": "",
+      "contestName": "",
+      "trackName": "",
+      "attachments": [
+        {
+          "label": "关于公布第八届AIC算法大赛甘肃赛区选拔赛获奖名单的通知",
+          "href": "https://www.aicomp.cn/wp-content/uploads/2026/11/%E5%85%B3%E4%BA%8E%E5%85%AC%E5%B8%83%E7%AC%AC%E5%85%AB%E5%B1%8AAIC%E7%AE%97%E6%B3%95%E5%A4%A7%E8%B5%9B%E7%94%98%E8%82%83%E8%B5%9B%E5%8C%BA%E9%80%89%E6%8B%94%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95%E7%9A%84%E9%80%9A%E7%9F%A5.pdf",
+          "kind": "pdf",
+          "contentType": "application/pdf",
+          "digest": "612f67324794c53a796b141b8fdefb08ede1e2a9c91a0ffabf6b2de9d2f735b7",
+          "size": 209508,
+          "extraction": "poppler"
+        },
+        {
+          "label": "第八届AIC算法大赛甘肃赛区选拔赛获奖名单",
+          "href": "https://www.aicomp.cn/wp-content/uploads/2026/11/%E7%AC%AC%E5%85%AB%E5%B1%8AAIC%E7%AE%97%E6%B3%95%E5%A4%A7%E8%B5%9B%E7%94%98%E8%82%83%E8%B5%9B%E5%8C%BA%E9%80%89%E6%8B%94%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.pdf",
+          "kind": "pdf",
+          "contentType": "application/pdf",
+          "digest": "b691d2271fa6d59a8202c0f28286d5ce927f4ae28c83fb2b903838e40363d9c7",
+          "size": 196092,
+          "extraction": "poppler"
+        }
+      ],
+      "materials": [
+        {
+          "label": "公告正文",
+          "locator": "https://www.aicomp.cn/notice/notice-2/5949.html",
+          "path": "materials/fb8b87082a885604a3d33ba65a5e3fc40cf2adc3221d7cef327004136061baa7.json",
+          "sha256": "fb8b87082a885604a3d33ba65a5e3fc40cf2adc3221d7cef327004136061baa7"
+        },
+        {
+          "label": "pdf",
+          "locator": "https://www.aicomp.cn/wp-content/uploads/2026/11/%E5%85%B3%E4%BA%8E%E5%85%AC%E5%B8%83%E7%AC%AC%E5%85%AB%E5%B1%8AAIC%E7%AE%97%E6%B3%95%E5%A4%A7%E8%B5%9B%E7%94%98%E8%82%83%E8%B5%9B%E5%8C%BA%E9%80%89%E6%8B%94%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95%E7%9A%84%E9%80%9A%E7%9F%A5.pdf",
+          "documentDigest": "612f67324794c53a796b141b8fdefb08ede1e2a9c91a0ffabf6b2de9d2f735b7",
+          "extraction": "poppler",
+          "path": "materials/ddfdf92ba290a9abb9622e58b3e653c2611d4e3b0b3d82cc0056ed0e137b39a2.json",
+          "sha256": "ddfdf92ba290a9abb9622e58b3e653c2611d4e3b0b3d82cc0056ed0e137b39a2"
+        },
+        {
+          "label": "pdf",
+          "locator": "https://www.aicomp.cn/wp-content/uploads/2026/11/%E7%AC%AC%E5%85%AB%E5%B1%8AAIC%E7%AE%97%E6%B3%95%E5%A4%A7%E8%B5%9B%E7%94%98%E8%82%83%E8%B5%9B%E5%8C%BA%E9%80%89%E6%8B%94%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.pdf",
+          "documentDigest": "b691d2271fa6d59a8202c0f28286d5ce927f4ae28c83fb2b903838e40363d9c7",
+          "extraction": "poppler",
+          "path": "materials/78fd417c482ce2d7e48b0b6484381fa917b2200f91edeaef387fca966b59f8fa.json",
+          "sha256": "78fd417c482ce2d7e48b0b6484381fa917b2200f91edeaef387fca966b59f8fa"
+        }
+      ],
+      "scope": {
+        "season": "2026",
+        "region": "甘肃",
+        "group": "",
+        "stage": ""
+      },
+      "relations": [],
+      "phases": [],
+      "contentHash": "dcb9864885daf0f775ea411cf600e00bab40fe4a4f9208150b949679c36c836d",
       "metadataOnly": true
     }
   ]

@@ -36,6 +36,38 @@ test('JSON official lists paginate, deduplicate URLs and preserve dates without 
   assert.equal(result.failures.length, 0);
 });
 
+test('HTML official details replace list labels with the real page title', async () => {
+  const definition = source('official-list', {
+    detailUrlRegex: '/detail/1',
+    contentPattern: '<article>([\\s\\S]*?)</article>',
+    contentTitlePattern: '<div class="title tCenter">([\\s\\S]*?)</div>'
+  });
+  const result = await run(definition, async url => response(url,
+    url.endsWith('/notices')
+      ? '<a href="/detail/1">11-24 2026 关于举办全国总决赛的通知 正文摘要</a>'
+      : '<div class="title tCenter">关于举办2026年全国总决赛的通知</div><article>' + body + '</article>'
+  ));
+  assert.equal(result.items.length, 1);
+  assert.equal(result.items[0].title, '关于举办2026年全国总决赛的通知');
+  assert.equal(result.items[0].bodyText.includes('参赛资格'), true);
+});
+
+test('detail titles apply configured exclusion rules after list collection', async () => {
+  const definition = source('official-list', {
+    detailUrlRegex: '/detail/1',
+    contentPattern: '<article>([\\s\\S]*?)</article>',
+    contentTitlePattern: '<div class="title tCenter">([\\s\\S]*?)</div>',
+    excludeTitleRegex: '获奖名单'
+  });
+  const result = await run(definition, async url => response(url,
+    url.endsWith('/notices')
+      ? '<a href="/detail/1">2026全国竞赛通知</a>'
+      : '<div class="title tCenter">2026全国竞赛获奖名单</div><article>' + body + '</article>'
+  ));
+  assert.equal(result.items.length, 0);
+  assert.ok(result.sources[0].status === 'error' || result.sources[0].status === 'partial');
+});
+
 test('empty failed lists and failed direct PDF downloads produce errors and no empty notices', async () => {
   const definition = source('official-list', { detailUrlRegex: '/notice\\.pdf' });
   const result = await run(definition, async url => {

@@ -59,6 +59,12 @@ async function collectDetail(stub, options) {
     const match = listing.contentPattern && fetched.text.match(new RegExp(listing.contentPattern, 'i'));
     if (listing.contentPattern && !match) throw new Error('official-list-content-marker-missing');
     bodyHtml = match ? match[1] : fetched.text;
+    if (listing.contentTitlePattern) {
+      const titleMatch = fetched.text.match(new RegExp(listing.contentTitlePattern, 'i'));
+      if (!titleMatch) throw new Error('official-list-content-title-marker-missing');
+      title = api.htmlText(titleMatch.groups && titleMatch.groups.title || titleMatch[1] || '');
+      if (!title) throw new Error('official-list-content-title-empty');
+    }
     if (listing.contentJsonPath) {
       const payload = JSON.parse(bodyHtml);
       bodyHtml = valueAt(payload, listing.contentJsonPath);
@@ -78,7 +84,8 @@ async function collectDetail(stub, options) {
       });
     }
   }
-  if (!api.noticeMatchesFilter({ title }, source.noticeFilter) || api.isExcludedNoticeTitle(title)) return null;
+  if (!api.noticeMatchesFilter({ title }, source.noticeFilter) ||
+      !api.noticeMatchesFilter({ title }, listing) || api.isExcludedNoticeTitle(title)) return null;
   extract.nonStudent = NON_STUDENT_RE.test(title);
   extract.scope.season = (title.match(/(?:19|20)\d{2}/) || [''])[0] || source.extract.scope?.season || '';
   definition.title = title;
