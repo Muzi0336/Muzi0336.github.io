@@ -220,7 +220,7 @@ jobs:
             exit 1
           fi
           if [ "${CONTENT_GATE_FAILED:-false}" = "true" ]; then
-            echo "Content gate failed. PR created or updated without auto-merge." >&2
+            echo "Content gate failed. PR created or updated for manual review." >&2
           else
-            gh pr merge "$PR_NUMBER" --squash --auto
+            echo "Content gate passed. PR remains open for required human review."
           fi
