@@ -11,7 +11,7 @@
   ],
   "entry": {
     "href": "https://www.mcm.edu.cn/",
-    "label": "打开数学建模竞赛官网"
+    "label": "打开官网"
   },
   "tracks": [
     {
@@ -98,8 +98,10 @@
     }
   ],
   "source": {
-    "label": "全国大学生数学建模竞赛官网",
+    "label": "全国大学生数学建模竞赛（高教社杯）官网",
     "href": "https://www.mcm.edu.cn/"
   },
-  "archiveOrder": 30
+  "archiveOrder": 30,
+  "spreadsheetEdition": 35,
+  "spreadsheetEvidence": "https://www.mcm.edu.cn/html_cn/node/b8e2aa5ba9c62412de516208a3a0490e.html"
 }

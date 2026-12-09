@@ -8,10 +8,10 @@
   "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
   "entry": {
     "href": "https://jwch.xsyu.edu.cn/info/1093/3487.htm",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "source": {
-    "label": "大学生创新创业训练计划年会展示-西安石油大学教务处",
+    "label": "全国大学生创新创业训练计划年会展示官网",
     "href": "https://jwch.xsyu.edu.cn/info/1093/3487.htm"
   },
   "automation": {
@@ -51,7 +51,8 @@
           "maxAttachmentsPerNotice": 3,
           "maxPdfPages": 20,
           "maxOcrPages": 6
-        }
+        },
+        "allowInsecureHttp": false
       }
     ],
     "trackTargets": [],
@@ -70,5 +71,8 @@
       }
     ]
   },
-  "domain": "jwch.xsyu.edu.cn"
+  "domain": "jwch.xsyu.edu.cn",
+  "name": "全国大学生创新创业训练计划年会展示",
+  "spreadsheetEdition": 19,
+  "spreadsheetEvidence": "http://gjcxcy.bjtu.edu.cn/NoticeBulletinList.aspx"
 }

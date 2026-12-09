@@ -1,43 +1,99 @@
 {
   "id": "catalog-analysis-2023-main-040",
-  "catalogRef": { "documentId": "analysis-2023-main", "no": 40 },
+  "catalogRef": {
+    "documentId": "analysis-2023-main",
+    "no": 40
+  },
   "status": "官方材料采集中，赛道与赛程待审核",
   "summary": "工作流采集睿抗官网公开通知、正文图片及附件，年度赛道和阶段时间由原文证据审核。",
-  "entry": { "href": "https://www.raicom.com.cn/docs.html", "label": "官方通知" },
-  "source": { "href": "https://www.raicom.com.cn/", "label": "睿抗机器人开发者大赛官网" },
+  "entry": {
+    "href": "https://www.raicom.com.cn/docs.html",
+    "label": "打开官网"
+  },
+  "source": {
+    "label": "睿抗机器人开发者大赛（RAICOM）官网",
+    "href": "https://www.raicom.com.cn/docs.html"
+  },
   "automation": {
-    "sources": [{
-      "id": "catalog-analysis-2023-main-040-official",
-      "parser": "official-json",
-      "title": "睿抗机器人开发者大赛官方通知",
-      "url": "https://service.raicom.com.cn/doc/list?docType=9",
-      "hosts": ["service.raicom.com.cn", "www.raicom.com.cn"],
-      "attachmentHosts": ["service.raicom.com.cn", "www.raicom.com.cn", "raicom-caia1caim2.oss-cn-hangzhou.aliyuncs.com"],
-      "family": "catalog-analysis-2023-main-040-official",
-      "tier": "primary", "enabled": true,
-      "listing": {
-        "json": {
-          "pageParam": "page", "itemsPath": "data", "totalPath": "count", "pageSize": 10,
-          "countUrl": "https://service.raicom.com.cn/doc/count?docType=9", "countPath": "data",
-          "titlePath": "docname", "datePath": "created", "idPath": "id",
-          "urlTemplate": "https://service.raicom.com.cn/contentDetail?cid={id}",
-          "successPath": "code", "successValue": 0
+    "sources": [
+      {
+        "id": "catalog-analysis-2023-main-040-official",
+        "parser": "official-json",
+        "title": "睿抗机器人开发者大赛官方通知",
+        "url": "https://service.raicom.com.cn/doc/list?docType=9",
+        "hosts": [
+          "service.raicom.com.cn",
+          "www.raicom.com.cn"
+        ],
+        "attachmentHosts": [
+          "service.raicom.com.cn",
+          "www.raicom.com.cn",
+          "raicom-caia1caim2.oss-cn-hangzhou.aliyuncs.com"
+        ],
+        "family": "catalog-analysis-2023-main-040-official",
+        "tier": "primary",
+        "enabled": true,
+        "listing": {
+          "json": {
+            "pageParam": "page",
+            "itemsPath": "data",
+            "totalPath": "count",
+            "pageSize": 10,
+            "countUrl": "https://service.raicom.com.cn/doc/count?docType=9",
+            "countPath": "data",
+            "titlePath": "docname",
+            "datePath": "created",
+            "idPath": "id",
+            "urlTemplate": "https://service.raicom.com.cn/contentDetail?cid={id}",
+            "successPath": "code",
+            "successValue": 0
+          },
+          "contentJsonPath": "data.detail",
+          "contentTitleJsonPath": "data.docname",
+          "contentDateJsonPath": "data.showTime",
+          "contentAttachmentJsonPaths": [
+            "data.downloadUrl"
+          ]
         },
-        "contentJsonPath": "data.detail", "contentTitleJsonPath": "data.docname",
-        "contentDateJsonPath": "data.showTime", "contentAttachmentJsonPaths": ["data.downloadUrl"]
-      },
-      "extract": { "documentOnly": true, "metadataOnly": true, "contestId": "catalog-analysis-2023-main-040" },
-      "noticeFilter": { "excludeTitleRegex": "校内|校赛|教师竞赛|提交.*材料|成功材料|获奖名单|获奖结果|拟获奖|获奖证书|组织奖" },
-      "limits": { "maxPages": 5, "maxDetails": 30, "timeoutMs": 15000,
-        "sourceTimeoutMs": 240000, "maxAttachmentsPerNotice": 10, "maxPdfPages": 50, "maxOcrPages": 25,
-        "maxOcrTotalPixels": 150000000 }
-    }],
+        "extract": {
+          "documentOnly": true,
+          "metadataOnly": true,
+          "contestId": "catalog-analysis-2023-main-040"
+        },
+        "noticeFilter": {
+          "excludeTitleRegex": "校内|校赛|教师竞赛|提交.*材料|成功材料|获奖名单|获奖结果|拟获奖|获奖证书|组织奖"
+        },
+        "limits": {
+          "maxPages": 5,
+          "maxDetails": 30,
+          "timeoutMs": 15000,
+          "sourceTimeoutMs": 240000,
+          "maxAttachmentsPerNotice": 10,
+          "maxPdfPages": 50,
+          "maxOcrPages": 25,
+          "maxOcrTotalPixels": 150000000
+        },
+        "allowInsecureHttp": false
+      }
+    ],
     "trackTargets": [],
-    "coverage": [{
-      "contestId": "catalog-analysis-2023-main-040", "trackId": "catalog-analysis-2023-main-040-status",
-      "status": "enabled", "sourceIds": ["catalog-analysis-2023-main-040-official"],
-      "urls": ["https://www.raicom.com.cn/docs.html"],
-      "reason": "Official public document list, separate count, full detail and attachment APIs; discipline-specific rule coverage remains unaudited."
-    }]
-  }
+    "coverage": [
+      {
+        "contestId": "catalog-analysis-2023-main-040",
+        "trackId": "catalog-analysis-2023-main-040-status",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-040-official"
+        ],
+        "urls": [
+          "https://www.raicom.com.cn/docs.html"
+        ],
+        "reason": "Official public document list, separate count, full detail and attachment APIs; discipline-specific rule coverage remains unaudited."
+      }
+    ]
+  },
+  "name": "睿抗机器人开发者大赛（RAICOM）",
+  "spreadsheetEdition": 12,
+  "spreadsheetEvidence": "http://news.xust.edu.cn/info/1011/35078.htm",
+  "domain": "www.raicom.com.cn"
 }

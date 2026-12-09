@@ -8,7 +8,7 @@
   "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
   "entry": {
     "href": "https://www.caairobot.com/tag/notification/",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "source": {
     "label": "中国机器人及人工智能大赛官网",
@@ -48,7 +48,8 @@
           "maxAttachmentsPerNotice": 12,
           "maxPdfPages": 20,
           "maxOcrPages": 6
-        }
+        },
+        "allowInsecureHttp": false
       }
     ],
     "trackTargets": [],
@@ -66,5 +67,9 @@
         "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
       }
     ]
-  }
+  },
+  "name": "中国机器人及人工智能大赛",
+  "spreadsheetEdition": 28,
+  "spreadsheetEvidence": "",
+  "domain": "www.caairobot.com"
 }

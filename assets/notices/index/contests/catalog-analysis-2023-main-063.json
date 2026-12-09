@@ -11,7 +11,7 @@
   ],
   "entry": {
     "href": "https://compiler.educg.net/",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "tracks": [
     {
@@ -31,7 +31,7 @@
     }
   ],
   "source": {
-    "label": "全国大学生计算机系统能力大赛",
+    "label": "全国大学生计算机系统能力大赛官网",
     "href": "https://compiler.educg.net/"
   },
   "catalog": {
@@ -45,5 +45,7 @@
   "catalogRef": {
     "documentId": "analysis-2023-main",
     "no": 63
-  }
+  },
+  "spreadsheetEdition": 10,
+  "spreadsheetEvidence": "https://www.nscscc.com/?paged=2"
 }

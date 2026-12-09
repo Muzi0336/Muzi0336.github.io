@@ -11,7 +11,7 @@
   ],
   "entry": {
     "href": "https://icpc.pku.edu.cn/",
-    "label": "打开 ICPC 北京总部通知"
+    "label": "打开官网"
   },
   "tracks": [
     {
@@ -93,7 +93,7 @@
     }
   ],
   "source": {
-    "label": "ICPC 官方与北京总部",
+    "label": "国际大学生程序设计竞赛（ICPC）官网",
     "href": "https://icpc.pku.edu.cn/"
   },
   "automation": {
@@ -101,44 +101,59 @@
       {
         "contestId": "icpc-2026",
         "trackId": "icpc-2026-network",
-        "status": "disabled",
-        "sourceIds": [],
-        "urls": [
-          "https://icpc.pku.edu.cn/tzgg/12450f30353743ccaa302be16a7a1d85.htm"
+        "status": "enabled",
+        "sourceIds": [
+          "icpc-2026-official"
         ],
-        "reason": "同一赛道含两场网络赛与两个报名截止，需逐场结构化后再启用"
-      },
-      {
-        "contestId": "icpc-2026",
-        "trackId": "icpc-2026-regionals",
-        "status": "disabled",
-        "sourceIds": [],
         "urls": [
-          "https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm"
+          "https://icpc.pku.edu.cn/"
         ],
-        "reason": "官方汇总页日期标注为拟定，需等待最终报名通知确认"
-      },
-      {
-        "contestId": "icpc-2026",
-        "trackId": "icpc-2026-ec-final",
-        "status": "disabled",
-        "sourceIds": [],
-        "urls": [
-          "https://icpc.pku.edu.cn/ssxx/bed2c89264fd4d90b08bc93036051186.htm"
-        ],
-        "reason": "EC Final 日期为拟定，需等待最终通知确认"
-      },
-      {
-        "contestId": "icpc-2026",
-        "trackId": "icpc-2026-world-finals",
-        "status": "disabled",
-        "sourceIds": [],
-        "urls": [
-          "https://worldfinals.icpc.global/2026/"
-        ],
-        "reason": "全球总决赛页面访问受限，保留人工核对"
+        "reason": "官网地址与自动化来源由赛事官网清单同步。"
       }
-    ]
+    ],
+    "sources": [
+      {
+        "id": "icpc-2026-official",
+        "parser": "official-list",
+        "title": "国际大学生程序设计竞赛（ICPC）官网",
+        "url": "https://icpc.pku.edu.cn/",
+        "hosts": [
+          "icpc.pku.edu.cn"
+        ],
+        "attachmentHosts": [
+          "icpc.pku.edu.cn"
+        ],
+        "family": "icpc-2026-official",
+        "tier": "primary",
+        "allowInsecureHttp": false,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "国际大学生程序设计竞赛（ICPC）官网"
+        },
+        "extract": {
+          "documentOnly": true,
+          "metadataOnly": true,
+          "contestId": "icpc-2026",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 12,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        }
+      }
+    ],
+    "trackTargets": []
   },
-  "archiveOrder": 80
+  "archiveOrder": 80,
+  "spreadsheetEdition": 51,
+  "spreadsheetEvidence": "https://news.nwpu.edu.cn/info/1002/156009.htm"
 }

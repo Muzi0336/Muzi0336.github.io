@@ -8,10 +8,10 @@
   "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
   "entry": {
     "href": "http://xkjs.xhu.edu.cn/8c/4e/c6093a232526/page.htm",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "source": {
-    "label": "全国大学生计算机应用能力与信息素养大赛通知",
+    "label": "全国大学生计算机应用能力与信息素养大赛官网",
     "href": "http://xkjs.xhu.edu.cn/8c/4e/c6093a232526/page.htm"
   },
   "automation": {
@@ -71,5 +71,8 @@
       }
     ]
   },
-  "domain": "xkjs.xhu.edu.cn"
+  "domain": "xkjs.xhu.edu.cn",
+  "name": "全国大学生计算机应用能力与信息素养大赛",
+  "spreadsheetEdition": 16,
+  "spreadsheetEvidence": "https://www.scrc.edu.cn/ggjxb/upload/files/2026/10/cc866fd3b3ebd27a.pdf"
 }

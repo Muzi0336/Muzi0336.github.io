@@ -243,7 +243,7 @@ test('source config keeps approved source state separate and rejects unsafe endp
   assert.equal(config.sources.some((source) =>
     /^(?:jmu|ysu|hytc|nuaa|neepu|jlu|hitwh)-/.test(source.id)), false);
   for (const id of [
-    'c4-bdc-2026',
+    'c4-official',
     'cmit-2026',
     'cnsoftbei-2026',
     'mcm-2026'
@@ -261,7 +261,6 @@ test('source config keeps approved source state separate and rejects unsafe endp
     'lanqiao-design-source',
     'lanqiao-digital-api',
     'ncccu-2026',
-    'c4-bdc-2026',
     'cmit-2026',
     'cmit-2026-special-spec',
     'cnsoftbei-2026',
@@ -269,6 +268,10 @@ test('source config keeps approved source state separate and rejects unsafe endp
     'challenge-cup-notice',
     'mcm-2026',
     'huawei-ict-manual',
+    'c4-official',
+    'ccf-cat-2026-official',
+    'ccpc-2026-official',
+    'icpc-2026-official',
     'mcm-2026-pdf-backup',
   ]);
   const ncccuSource = config.sources.find((source) => source.id === 'ncccu-2026');
@@ -299,10 +302,7 @@ test('source config keeps approved source state separate and rejects unsafe endp
     'computer-challenge:computer-challenge-big-data',
     'computer-challenge:computer-challenge-digital-media',
     'c4:c4-big-data',
-    'c4:c4-gplt',
-    'c4:c4-mobile',
-    'c4:c4-network',
-    'c4:c4-ai',
+    'ccf-cat-2026:ccf-cat-2026-status',
     'cmit-2026:cmit-2026-main',
     'cmit-2026:cmit-2026-special',
     'cnsoftbei-2026:cnsoftbei-2026-main',
@@ -311,12 +311,7 @@ test('source config keeps approved source state separate and rejects unsafe endp
     'sanchuang:sanchuang-international',
     'challenge-cup:challenge-cup-20',
     'ccpc-2026:ccpc-2026-network',
-    'ccpc-2026:ccpc-2026-stations',
-    'ccpc-2026:ccpc-2026-finals',
     'icpc-2026:icpc-2026-network',
-    'icpc-2026:icpc-2026-regionals',
-    'icpc-2026:icpc-2026-ec-final',
-    'icpc-2026:icpc-2026-world-finals',
     ...require(path.join(root, 'assets', 'contests', 'huawei-ict-2026.json')).tracks
       .map((track) => 'huawei-ict-2026:' + track.id)
   ];
@@ -369,13 +364,8 @@ test('source config expands rolling year tokens for future seasons', () => {
   const config = sources.loadSourceConfig({
     now: new Date('2027-01-02T00:00:00+08:00')
   });
-  const threeD = config.sources.find((source) =>
-    source.id === 'catalog-analysis-2023-main-022-official');
   const energy = config.sources.find((source) =>
     source.id === 'catalog-analysis-2023-main-052-official');
-  assert.match(threeD.noticeFilter.includeTitleRegex, /2027/);
-  assert.match(threeD.noticeFilter.includeTitleRegex, /2028/);
-  assert.doesNotMatch(threeD.noticeFilter.includeTitleRegex, /2026/);
   assert.match(energy.listing.titleRegex, /2027/);
   assert.match(energy.listing.titleRegex, /2028/);
 });

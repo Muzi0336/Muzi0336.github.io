@@ -11,7 +11,7 @@
   ],
   "entry": {
     "href": "https://ccf.org.cn/cat2026",
-    "label": "打开 CCF CAT 官网"
+    "label": "打开官网"
   },
   "tracks": [
     {
@@ -217,8 +217,10 @@
     }
   ],
   "source": {
-    "label": "CCF CAT 官网",
+    "label": "第七届 CCF 中国计算机应用技术大赛官网",
     "href": "https://ccf.org.cn/cat2026"
   },
-  "archiveOrder": 65
+  "archiveOrder": 65,
+  "spreadsheetEdition": 7,
+  "spreadsheetEvidence": ""
 }

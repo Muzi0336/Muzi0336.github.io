@@ -11,7 +11,7 @@
   ],
   "entry": {
     "href": "http://gcxl.dlut.edu.cn/new/index.html",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "tracks": [
     {
@@ -31,7 +31,7 @@
     }
   ],
   "source": {
-    "label": "2027年中国大学生工程实践与创新能力大赛",
+    "label": "中国大学生工程实践与创新能力大赛官网",
     "href": "http://gcxl.dlut.edu.cn/new/index.html"
   },
   "catalog": {
@@ -45,5 +45,7 @@
   "catalogRef": {
     "documentId": "analysis-2023-main",
     "no": 13
-  }
+  },
+  "spreadsheetEdition": 9,
+  "spreadsheetEvidence": "http://gcxl.edu.cn/new/more_matchNews.html"
 }

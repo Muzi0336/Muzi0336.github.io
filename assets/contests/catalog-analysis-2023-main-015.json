@@ -8,7 +8,7 @@
   "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
   "entry": {
     "href": "https://ucc.fltrp.com/",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "source": {
     "label": "外研社全国大学生英语系列赛（英语演讲、英语辩论、英语写作、英语阅读）官网",
@@ -51,7 +51,8 @@
           "maxAttachmentsPerNotice": 3,
           "maxPdfPages": 20,
           "maxOcrPages": 6
-        }
+        },
+        "allowInsecureHttp": false
       }
     ],
     "trackTargets": [],
@@ -69,5 +70,9 @@
         "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
       }
     ]
-  }
+  },
+  "name": "外研社全国大学生英语系列赛（英语演讲、英语辩论、英语写作、英语阅读）",
+  "spreadsheetEdition": 4,
+  "spreadsheetEvidence": "http://wy.hieu.edu.cn/info/1073/8245.htm",
+  "domain": "ucc.fltrp.com"
 }

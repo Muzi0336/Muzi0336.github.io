@@ -1,7 +1,7 @@
 {
   "id": "catalog-analysis-2023-main-015",
   "name": "外研社全国大学生英语系列赛（英语演讲、英语辩论、英语写作、英语阅读）",
-  "domain": "全国赛事",
+  "domain": "ucc.fltrp.com",
   "status": "官方公告采集中，赛道与赛程待审核",
   "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
   "stats": [
@@ -11,7 +11,7 @@
   ],
   "entry": {
     "href": "https://ucc.fltrp.com/",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "tracks": [
     {
@@ -45,5 +45,7 @@
   "catalogRef": {
     "documentId": "analysis-2023-main",
     "no": 15
-  }
+  },
+  "spreadsheetEdition": 4,
+  "spreadsheetEvidence": "http://wy.hieu.edu.cn/info/1073/8245.htm"
 }

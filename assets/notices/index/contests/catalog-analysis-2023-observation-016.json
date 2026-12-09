@@ -11,7 +11,7 @@
   ],
   "entry": {
     "href": "http://www.yywz.org.cn/",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "tracks": [
     {
@@ -31,7 +31,7 @@
     }
   ],
   "source": {
-    "label": "2026年第八届大学生语言文字能力大赛官网",
+    "label": "全国大学生语言文字能力大赛官网",
     "href": "http://www.yywz.org.cn/"
   },
   "catalog": {
@@ -45,5 +45,7 @@
   "catalogRef": {
     "documentId": "analysis-2023-observation",
     "no": 16
-  }
+  },
+  "spreadsheetEdition": 8,
+  "spreadsheetEvidence": "https://jwc.zisu.edu.cn/info/1203/9004.htm"
 }

@@ -8,10 +8,10 @@
   "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
   "entry": {
     "href": "https://cubec.org.cn/",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "source": {
-    "label": "全国高校商业精英挑战赛赛事一体化管理平台",
+    "label": "全国高校商业精英挑战赛官网",
     "href": "https://cubec.org.cn/"
   },
   "automation": {
@@ -68,5 +68,8 @@
       }
     ]
   },
-  "domain": "cubec.org.cn"
+  "domain": "cubec.org.cn",
+  "name": "全国高校商业精英挑战赛",
+  "spreadsheetEdition": 14,
+  "spreadsheetEvidence": "https://www.gzcc.edu.cn/sjjxzx/upload/files/2026/6/97269437d980d3f0.pdf"
 }

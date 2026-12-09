@@ -11,7 +11,7 @@
   ],
   "entry": {
     "href": "https://ccpc.io/",
-    "label": "打开 CCPC 官网"
+    "label": "打开官网"
   },
   "tracks": [
     {
@@ -231,8 +231,10 @@
     }
   ],
   "source": {
-    "label": "CCPC 官网",
+    "label": "中国大学生程序设计竞赛（CCPC）官网",
     "href": "https://ccpc.io/"
   },
-  "archiveOrder": 70
+  "archiveOrder": 70,
+  "spreadsheetEdition": 12,
+  "spreadsheetEvidence": "https://www.lsnu.edu.cn/info/1038/14641.htm"
 }

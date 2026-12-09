@@ -8,10 +8,10 @@
   "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
   "entry": {
     "href": "https://compiler.educg.net/",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "source": {
-    "label": "全国大学生计算机系统能力大赛",
+    "label": "全国大学生计算机系统能力大赛官网",
     "href": "https://compiler.educg.net/"
   },
   "automation": {
@@ -68,5 +68,8 @@
       }
     ]
   },
-  "domain": "compiler.educg.net"
+  "domain": "compiler.educg.net",
+  "name": "全国大学生计算机系统能力大赛",
+  "spreadsheetEdition": 10,
+  "spreadsheetEvidence": "https://www.nscscc.com/?paged=2"
 }

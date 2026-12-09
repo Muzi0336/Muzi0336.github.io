@@ -1,0 +1,88 @@
+{
+  "id": "catalog-analysis-2023-observation-014",
+  "catalogRef": {
+    "documentId": "analysis-2023-observation",
+    "no": 14
+  },
+  "status": "官网已配置，赛道与赛程待审核",
+  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "entry": {
+    "href": "https://swcontest.com.cn/#/index",
+    "label": "打开官网"
+  },
+  "source": {
+    "label": "全国大学生软件创新大赛官网",
+    "href": "https://swcontest.com.cn/#/index"
+  },
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-observation-014-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ],
+  "name": "全国大学生软件创新大赛",
+  "spreadsheetEdition": 19,
+  "spreadsheetEvidence": "http://www.xinhuanet.com/tech/20260602/b6168b6b81e9405ea2673aae042ab35b/c.html",
+  "domain": "swcontest.com.cn",
+  "automation": {
+    "sources": [
+      {
+        "id": "catalog-analysis-2023-observation-014-official",
+        "parser": "official-list",
+        "title": "全国大学生软件创新大赛官网",
+        "url": "https://swcontest.com.cn/#/index",
+        "hosts": [
+          "swcontest.com.cn"
+        ],
+        "attachmentHosts": [
+          "swcontest.com.cn"
+        ],
+        "family": "catalog-analysis-2023-observation-014-official",
+        "tier": "primary",
+        "allowInsecureHttp": false,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "全国大学生软件创新大赛官网"
+        },
+        "extract": {
+          "documentOnly": true,
+          "metadataOnly": true,
+          "contestId": "catalog-analysis-2023-observation-014",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 12,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        }
+      }
+    ],
+    "trackTargets": [],
+    "coverage": [
+      {
+        "contestId": "catalog-analysis-2023-observation-014",
+        "trackId": "catalog-analysis-2023-observation-014-status",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-014-official"
+        ],
+        "urls": [
+          "https://swcontest.com.cn/#/index"
+        ],
+        "reason": "官网地址与自动化来源由赛事官网清单同步。"
+      }
+    ]
+  }
+}

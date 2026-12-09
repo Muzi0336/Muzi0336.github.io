@@ -8,7 +8,7 @@
   "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
   "entry": {
     "href": "https://www.aicomp.cn/",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "source": {
     "label": "全球校园人工智能算法精英大赛官网",
@@ -49,7 +49,8 @@
           "maxAttachmentsPerNotice": 3,
           "maxPdfPages": 20,
           "maxOcrPages": 6
-        }
+        },
+        "allowInsecureHttp": false
       }
     ],
     "trackTargets": [],
@@ -67,5 +68,9 @@
         "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
       }
     ]
-  }
+  },
+  "name": "全球校园人工智能算法精英大赛",
+  "spreadsheetEdition": 8,
+  "spreadsheetEvidence": "",
+  "domain": "www.aicomp.cn"
 }

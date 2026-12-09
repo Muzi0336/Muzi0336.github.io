@@ -1,0 +1,88 @@
+{
+  "id": "catalog-analysis-2023-observation-024",
+  "catalogRef": {
+    "documentId": "analysis-2023-observation",
+    "no": 24
+  },
+  "status": "官网已配置，赛道与赛程待审核",
+  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "entry": {
+    "href": "http://bms2021.jiecl.com/",
+    "label": "打开官网"
+  },
+  "source": {
+    "label": "全国高校经济决策虚仿实验大赛官网",
+    "href": "http://bms2021.jiecl.com/"
+  },
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-observation-024-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ],
+  "name": "全国高校经济决策虚仿实验大赛",
+  "spreadsheetEdition": 9,
+  "spreadsheetEvidence": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf",
+  "domain": "bms2021.jiecl.com",
+  "automation": {
+    "sources": [
+      {
+        "id": "catalog-analysis-2023-observation-024-official",
+        "parser": "official-list",
+        "title": "全国高校经济决策虚仿实验大赛官网",
+        "url": "http://bms2021.jiecl.com/",
+        "hosts": [
+          "bms2021.jiecl.com"
+        ],
+        "attachmentHosts": [
+          "bms2021.jiecl.com"
+        ],
+        "family": "catalog-analysis-2023-observation-024-official",
+        "tier": "primary",
+        "allowInsecureHttp": true,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "全国高校经济决策虚仿实验大赛官网"
+        },
+        "extract": {
+          "documentOnly": true,
+          "metadataOnly": true,
+          "contestId": "catalog-analysis-2023-observation-024",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 12,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        }
+      }
+    ],
+    "trackTargets": [],
+    "coverage": [
+      {
+        "contestId": "catalog-analysis-2023-observation-024",
+        "trackId": "catalog-analysis-2023-observation-024-status",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-024-official"
+        ],
+        "urls": [
+          "http://bms2021.jiecl.com/"
+        ],
+        "reason": "官网地址与自动化来源由赛事官网清单同步。"
+      }
+    ]
+  }
+}

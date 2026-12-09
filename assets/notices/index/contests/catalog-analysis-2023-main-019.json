@@ -11,7 +11,7 @@
   ],
   "entry": {
     "href": "https://www.robocon.org.cn/sys-index/",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "tracks": [
     {
@@ -31,7 +31,7 @@
     }
   ],
   "source": {
-    "label": "全国大学生机器人大赛ROBOCON",
+    "label": "全国大学生机器人大赛（RoboMaster、RoboCon）官网",
     "href": "https://www.robocon.org.cn/sys-index/"
   },
   "catalog": {
@@ -45,5 +45,7 @@
   "catalogRef": {
     "documentId": "analysis-2023-main",
     "no": 19
-  }
+  },
+  "spreadsheetEdition": 25,
+  "spreadsheetEvidence": "https://neunews.neu.edu.cn/info/1002/981781.htm"
 }

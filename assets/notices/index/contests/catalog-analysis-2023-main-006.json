@@ -11,7 +11,7 @@
   ],
   "entry": {
     "href": "https://www.nuedc-training.com.cn/index/news",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "tracks": [
     {
@@ -77,7 +77,7 @@
     }
   ],
   "source": {
-    "label": "全国大学生电子设计竞赛培训网",
+    "label": "全国大学生电子设计竞赛官网",
     "href": "https://www.nuedc-training.com.cn/index/news"
   },
   "catalog": {
@@ -91,5 +91,7 @@
   "catalogRef": {
     "documentId": "analysis-2023-main",
     "no": 6
-  }
+  },
+  "spreadsheetEdition": 17,
+  "spreadsheetEvidence": "https://nuedc.org/problems/"
 }

@@ -1,0 +1,88 @@
+{
+  "id": "catalog-hebei-2026-004",
+  "catalogRef": {
+    "documentId": "hebei-2026",
+    "no": 4
+  },
+  "status": "官网已配置，赛道与赛程待审核",
+  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "entry": {
+    "href": "https://jwc.hebtu.edu.cn/a/2026/11/24/19EAB8C6177443CAA940FE61274BA9ED.html",
+    "label": "查看届次依据"
+  },
+  "source": {
+    "label": "届次依据通知",
+    "href": "https://jwc.hebtu.edu.cn/a/2026/11/24/19EAB8C6177443CAA940FE61274BA9ED.html"
+  },
+  "tracks": [
+    {
+      "id": "catalog-hebei-2026-004-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ],
+  "name": "华北五省（市、自治区）大学生人文知识竞赛（河北赛区）",
+  "spreadsheetEdition": 12,
+  "spreadsheetEvidence": "https://jwc.hebtu.edu.cn/a/2026/11/24/19EAB8C6177443CAA940FE61274BA9ED.html",
+  "domain": "",
+  "automation": {
+    "sources": [
+      {
+        "id": "catalog-hebei-2026-004-official",
+        "parser": "official-list",
+        "title": "华北五省（市、自治区）大学生人文知识竞赛（河北赛区）届次依据通知",
+        "url": "https://jwc.hebtu.edu.cn/a/2026/11/24/19EAB8C6177443CAA940FE61274BA9ED.html",
+        "hosts": [
+          "jwc.hebtu.edu.cn"
+        ],
+        "attachmentHosts": [
+          "jwc.hebtu.edu.cn"
+        ],
+        "family": "catalog-hebei-2026-004-official",
+        "tier": "secondary",
+        "allowInsecureHttp": false,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "华北五省（市、自治区）大学生人文知识竞赛（河北赛区）届次依据通知"
+        },
+        "extract": {
+          "documentOnly": true,
+          "metadataOnly": true,
+          "contestId": "catalog-hebei-2026-004",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 12,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        }
+      }
+    ],
+    "trackTargets": [],
+    "coverage": [
+      {
+        "contestId": "catalog-hebei-2026-004",
+        "trackId": "catalog-hebei-2026-004-status",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-hebei-2026-004-official"
+        ],
+        "urls": [
+          "https://jwc.hebtu.edu.cn/a/2026/11/24/19EAB8C6177443CAA940FE61274BA9ED.html"
+        ],
+        "reason": "官网清单未提供官网，使用届次依据通知作为次级来源，等待官网补充。"
+      }
+    ]
+  }
+}

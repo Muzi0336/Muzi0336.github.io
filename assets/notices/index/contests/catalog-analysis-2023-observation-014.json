@@ -1,23 +1,23 @@
 {
   "id": "catalog-analysis-2023-observation-014",
   "name": "全国大学生软件创新大赛",
-  "domain": "全国赛事（观察目录）",
-  "status": "目录已收录，待补官网来源",
-  "summary": "来源：附件2 · 2023 观察目录第 14 项。尚未配置可验证的官方采集来源，先保留目录、分类与去重关系。",
+  "domain": "swcontest.com.cn",
+  "status": "官网已配置，赛道与赛程待审核",
+  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
   "stats": [
     "附件2 · 2023 观察目录",
     "全国目录",
     "第 14 项"
   ],
   "entry": {
-    "href": "",
-    "label": "查看赛事来源"
+    "href": "https://swcontest.com.cn/#/index",
+    "label": "打开官网"
   },
   "tracks": [
     {
       "id": "catalog-analysis-2023-observation-014-status",
       "name": "赛事信息",
-      "task": "官网来源、赛道与赛程待补充。",
+      "task": "官网公告、赛道与赛程待采集。",
       "modules": [],
       "placeholder": true,
       "override": ""
@@ -31,8 +31,8 @@
     }
   ],
   "source": {
-    "label": "附件2 · 2023 观察目录",
-    "href": ""
+    "label": "全国大学生软件创新大赛官网",
+    "href": "https://swcontest.com.cn/#/index"
   },
   "catalog": {
     "documentId": "analysis-2023-observation",
@@ -41,5 +41,11 @@
     "category": "national",
     "sourceLabel": "附件2 · 2023 观察目录"
   },
-  "archiveOrder": 8014
+  "archiveOrder": 8014,
+  "catalogRef": {
+    "documentId": "analysis-2023-observation",
+    "no": 14
+  },
+  "spreadsheetEdition": 19,
+  "spreadsheetEvidence": "http://www.xinhuanet.com/tech/20260602/b6168b6b81e9405ea2673aae042ab35b/c.html"
 }

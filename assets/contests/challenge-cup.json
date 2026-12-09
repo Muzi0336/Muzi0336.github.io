@@ -11,7 +11,7 @@
   ],
   "entry": {
     "href": "https://www.tiaozhanbei.net/",
-    "label": "打开挑战杯官网"
+    "label": "打开官网"
   },
   "tracks": [
     {
@@ -47,7 +47,7 @@
     }
   ],
   "source": {
-    "label": "挑战杯官网",
+    "label": "“挑战杯”全国大学生课外学术科技作品竞赛官网",
     "href": "https://www.tiaozhanbei.net/"
   },
   "automation": {
@@ -93,7 +93,9 @@
             "stage": "全部阶段"
           },
           "rules": []
-        }
+        },
+        "enabled": true,
+        "allowInsecureHttp": false
       }
     ],
     "trackTargets": [
@@ -122,5 +124,7 @@
       }
     ]
   },
-  "archiveOrder": 20
+  "archiveOrder": 20,
+  "spreadsheetEdition": 20,
+  "spreadsheetEvidence": ""
 }

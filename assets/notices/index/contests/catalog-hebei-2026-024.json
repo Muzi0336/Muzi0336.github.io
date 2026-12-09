@@ -1,9 +1,9 @@
 {
   "id": "catalog-hebei-2026-024",
   "name": "第四届河北省高校大数据应用创新大赛",
-  "domain": "河北省级赛事",
-  "status": "河北省级赛事，待补官网来源",
-  "summary": "来源：附件3 · 河北省教育厅 2026 竞赛活动清单第 24 项。尚未配置可验证的官方采集来源，先保留目录、分类与去重关系。",
+  "domain": "",
+  "status": "官网已配置，赛道与赛程待审核",
+  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
   "stats": [
     "附件3 · 河北省教育厅 2026 竞赛活动清单",
     "河北省级",
@@ -11,13 +11,13 @@
   ],
   "entry": {
     "href": "",
-    "label": "查看赛事来源"
+    "label": "官网待核实"
   },
   "tracks": [
     {
       "id": "catalog-hebei-2026-024-status",
-      "name": "省级赛事信息",
-      "task": "官网来源、赛道与赛程待补充。",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
       "modules": [],
       "placeholder": true,
       "override": ""
@@ -31,7 +31,7 @@
     }
   ],
   "source": {
-    "label": "附件3 · 河北省教育厅 2026 竞赛活动清单",
+    "label": "官网待核实",
     "href": ""
   },
   "catalog": {
@@ -41,5 +41,11 @@
     "category": "provincial",
     "sourceLabel": "附件3 · 河北省教育厅 2026 竞赛活动清单"
   },
-  "archiveOrder": 9024
+  "archiveOrder": 9024,
+  "catalogRef": {
+    "documentId": "hebei-2026",
+    "no": 24
+  },
+  "spreadsheetEdition": 4,
+  "spreadsheetEvidence": ""
 }

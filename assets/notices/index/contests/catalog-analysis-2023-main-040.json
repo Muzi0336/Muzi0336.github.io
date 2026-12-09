@@ -1,7 +1,7 @@
 {
   "id": "catalog-analysis-2023-main-040",
   "name": "睿抗机器人开发者大赛（RAICOM）",
-  "domain": "全国赛事",
+  "domain": "www.raicom.com.cn",
   "status": "官方材料采集中，赛道与赛程待审核",
   "summary": "工作流采集睿抗官网公开通知、正文图片及附件，年度赛道和阶段时间由原文证据审核。",
   "stats": [
@@ -11,7 +11,7 @@
   ],
   "entry": {
     "href": "https://www.raicom.com.cn/docs.html",
-    "label": "官方通知"
+    "label": "打开官网"
   },
   "tracks": [
     {
@@ -31,8 +31,8 @@
     }
   ],
   "source": {
-    "href": "https://www.raicom.com.cn/",
-    "label": "睿抗机器人开发者大赛官网"
+    "label": "睿抗机器人开发者大赛（RAICOM）官网",
+    "href": "https://www.raicom.com.cn/docs.html"
   },
   "catalog": {
     "documentId": "analysis-2023-main",
@@ -45,5 +45,7 @@
   "catalogRef": {
     "documentId": "analysis-2023-main",
     "no": 40
-  }
+  },
+  "spreadsheetEdition": 12,
+  "spreadsheetEvidence": "http://news.xust.edu.cn/info/1011/35078.htm"
 }

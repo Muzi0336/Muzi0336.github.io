@@ -11,7 +11,7 @@
   ],
   "entry": {
     "href": "https://www.cmit.cn/",
-    "label": "打开 CMIT 官网"
+    "label": "打开官网"
   },
   "tracks": [
     {
@@ -66,7 +66,7 @@
     }
   ],
   "source": {
-    "label": "CMIT 官网",
+    "label": "第十四届全国大学生数字媒体科技作品及创意竞赛（CMIT）官网",
     "href": "https://www.cmit.cn/"
   },
   "automation": {
@@ -134,7 +134,9 @@
               "regex": "全国总决赛\\s*赛程时间[：:]\\d{4}年\\d{1,2}月\\d{1,2}日—(?<month>\\d{1,2})月(?<day>\\d{1,2})日"
             }
           ]
-        }
+        },
+        "enabled": true,
+        "allowInsecureHttp": false
       },
       {
         "id": "cmit-2026-special-spec",
@@ -207,7 +209,8 @@
         "trackId": "cmit-2026-special",
         "status": "enabled",
         "sourceIds": [
-          "cmit-2026-special-spec"
+          "cmit-2026-special-spec",
+          "cmit-2026"
         ],
         "urls": [
           "https://www.cmit.cn/html/tongzhigonggao/show-144-45835-1.html"
@@ -216,5 +219,7 @@
       }
     ]
   },
-  "archiveOrder": 60
+  "archiveOrder": 60,
+  "spreadsheetEdition": 14,
+  "spreadsheetEvidence": ""
 }

@@ -1,0 +1,88 @@
+{
+  "id": "catalog-analysis-2023-main-054",
+  "catalogRef": {
+    "documentId": "analysis-2023-main",
+    "no": 54
+  },
+  "status": "官网已配置，赛道与赛程待审核",
+  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "entry": {
+    "href": "http://www.g-ican.com/",
+    "label": "打开官网"
+  },
+  "source": {
+    "label": "iCAN大学生创新创业大赛官网",
+    "href": "http://www.g-ican.com/"
+  },
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-main-054-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ],
+  "name": "iCAN大学生创新创业大赛",
+  "spreadsheetEdition": 20,
+  "spreadsheetEvidence": "https://www.g-ican.com/competition/details?id=79",
+  "domain": "www.g-ican.com",
+  "automation": {
+    "sources": [
+      {
+        "id": "catalog-analysis-2023-main-054-official",
+        "parser": "official-list",
+        "title": "iCAN大学生创新创业大赛官网",
+        "url": "http://www.g-ican.com/",
+        "hosts": [
+          "www.g-ican.com"
+        ],
+        "attachmentHosts": [
+          "www.g-ican.com"
+        ],
+        "family": "catalog-analysis-2023-main-054-official",
+        "tier": "primary",
+        "allowInsecureHttp": true,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "iCAN大学生创新创业大赛官网"
+        },
+        "extract": {
+          "documentOnly": true,
+          "metadataOnly": true,
+          "contestId": "catalog-analysis-2023-main-054",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 12,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        }
+      }
+    ],
+    "trackTargets": [],
+    "coverage": [
+      {
+        "contestId": "catalog-analysis-2023-main-054",
+        "trackId": "catalog-analysis-2023-main-054-status",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-054-official"
+        ],
+        "urls": [
+          "http://www.g-ican.com/"
+        ],
+        "reason": "官网地址与自动化来源由赛事官网清单同步。"
+      }
+    ]
+  }
+}

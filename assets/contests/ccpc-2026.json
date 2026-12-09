@@ -11,7 +11,7 @@
   ],
   "entry": {
     "href": "https://ccpc.io/",
-    "label": "打开 CCPC 官网"
+    "label": "打开官网"
   },
   "tracks": [
     {
@@ -78,7 +78,7 @@
     }
   ],
   "source": {
-    "label": "CCPC 官网",
+    "label": "中国大学生程序设计竞赛（CCPC）官网",
     "href": "https://ccpc.io/"
   },
   "automation": {
@@ -86,34 +86,59 @@
       {
         "contestId": "ccpc-2026",
         "trackId": "ccpc-2026-network",
-        "status": "disabled",
-        "sourceIds": [],
-        "urls": [
-          "https://ccpc.io/a/388.html"
+        "status": "enabled",
+        "sourceIds": [
+          "ccpc-2026-official"
         ],
-        "reason": "官网返回 SPA/404 空壳页面；规则未验证，不自动猜日期"
-      },
-      {
-        "contestId": "ccpc-2026",
-        "trackId": "ccpc-2026-stations",
-        "status": "disabled",
-        "sourceIds": [],
         "urls": [
-          "https://ccpc.io/a/387.html"
+          "https://ccpc.io/"
         ],
-        "reason": "分站页面当前无法稳定抓取正文；保留人工档案"
-      },
-      {
-        "contestId": "ccpc-2026",
-        "trackId": "ccpc-2026-finals",
-        "status": "disabled",
-        "sourceIds": [],
-        "urls": [
-          "https://ccpc.io/a/377.html"
-        ],
-        "reason": "总决赛通知固定正文规则未验证，不自动生成日期"
+        "reason": "官网地址与自动化来源由赛事官网清单同步。"
       }
-    ]
+    ],
+    "sources": [
+      {
+        "id": "ccpc-2026-official",
+        "parser": "official-list",
+        "title": "中国大学生程序设计竞赛（CCPC）官网",
+        "url": "https://ccpc.io/",
+        "hosts": [
+          "ccpc.io"
+        ],
+        "attachmentHosts": [
+          "ccpc.io"
+        ],
+        "family": "ccpc-2026-official",
+        "tier": "primary",
+        "allowInsecureHttp": false,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "中国大学生程序设计竞赛（CCPC）官网"
+        },
+        "extract": {
+          "documentOnly": true,
+          "metadataOnly": true,
+          "contestId": "ccpc-2026",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 12,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        }
+      }
+    ],
+    "trackTargets": []
   },
-  "archiveOrder": 70
+  "archiveOrder": 70,
+  "spreadsheetEdition": 12,
+  "spreadsheetEvidence": "https://www.lsnu.edu.cn/info/1038/14641.htm"
 }

@@ -8,7 +8,7 @@
   "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
   "entry": {
     "href": "https://www.jienengjianpai.org/",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "source": {
     "label": "全国大学生节能减排社会实践与科技竞赛官网",
@@ -52,7 +52,8 @@
           "maxAttachmentsPerNotice": 3,
           "maxPdfPages": 20,
           "maxOcrPages": 6
-        }
+        },
+        "allowInsecureHttp": false
       }
     ],
     "trackTargets": [],
@@ -70,5 +71,9 @@
         "reason": "Only current 2026-2027 organizer notices are accepted; news and media reports are excluded."
       }
     ]
-  }
+  },
+  "name": "全国大学生节能减排社会实践与科技竞赛",
+  "spreadsheetEdition": 19,
+  "spreadsheetEvidence": "",
+  "domain": "www.jienengjianpai.org"
 }

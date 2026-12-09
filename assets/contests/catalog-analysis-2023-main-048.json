@@ -1,0 +1,88 @@
+{
+  "id": "catalog-analysis-2023-main-048",
+  "catalogRef": {
+    "documentId": "analysis-2023-main",
+    "no": 48
+  },
+  "status": "官网已配置，赛道与赛程待审核",
+  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "entry": {
+    "href": "http://www.bster.cn/cyds/index",
+    "label": "打开官网"
+  },
+  "source": {
+    "label": "“学创杯”全国大学生创业综合模拟大赛官网",
+    "href": "http://www.bster.cn/cyds/index"
+  },
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-main-048-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ],
+  "name": "“学创杯”全国大学生创业综合模拟大赛",
+  "spreadsheetEdition": 13,
+  "spreadsheetEvidence": "http://www.xcbds.com/cyds/dam/userfiles/files/20261026-204930033.pdf",
+  "domain": "www.bster.cn",
+  "automation": {
+    "sources": [
+      {
+        "id": "catalog-analysis-2023-main-048-official",
+        "parser": "official-list",
+        "title": "“学创杯”全国大学生创业综合模拟大赛官网",
+        "url": "http://www.bster.cn/cyds/index",
+        "hosts": [
+          "www.bster.cn"
+        ],
+        "attachmentHosts": [
+          "www.bster.cn"
+        ],
+        "family": "catalog-analysis-2023-main-048-official",
+        "tier": "primary",
+        "allowInsecureHttp": true,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "“学创杯”全国大学生创业综合模拟大赛官网"
+        },
+        "extract": {
+          "documentOnly": true,
+          "metadataOnly": true,
+          "contestId": "catalog-analysis-2023-main-048",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 12,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        }
+      }
+    ],
+    "trackTargets": [],
+    "coverage": [
+      {
+        "contestId": "catalog-analysis-2023-main-048",
+        "trackId": "catalog-analysis-2023-main-048-status",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-048-official"
+        ],
+        "urls": [
+          "http://www.bster.cn/cyds/index"
+        ],
+        "reason": "官网地址与自动化来源由赛事官网清单同步。"
+      }
+    ]
+  }
+}

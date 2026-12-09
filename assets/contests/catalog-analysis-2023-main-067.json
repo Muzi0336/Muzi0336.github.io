@@ -8,10 +8,10 @@
   "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
   "entry": {
     "href": "https://tmgcxy.xijing.edu.cn/info/1044/3394.htm",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "source": {
-    "label": "全国大学生测绘学科创新创业智能大赛（省赛）-西京学院-土木工程学院",
+    "label": "全国大学生测绘学科创新创业智能大赛官网",
     "href": "https://tmgcxy.xijing.edu.cn/info/1044/3394.htm"
   },
   "automation": {
@@ -71,5 +71,8 @@
       }
     ]
   },
-  "domain": "tmgcxy.xijing.edu.cn"
+  "domain": "tmgcxy.xijing.edu.cn",
+  "name": "全国大学生测绘学科创新创业智能大赛",
+  "spreadsheetEdition": 11,
+  "spreadsheetEvidence": "https://jxcg.csu.edu.cn/info/1526/1522.htm"
 }

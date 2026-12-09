@@ -1,0 +1,88 @@
+{
+  "id": "catalog-analysis-2023-observation-006",
+  "catalogRef": {
+    "documentId": "analysis-2023-observation",
+    "no": 6
+  },
+  "status": "官网已配置，赛道与赛程待审核",
+  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "entry": {
+    "href": "https://www.5iidea.com/xyj",
+    "label": "打开官网"
+  },
+  "source": {
+    "label": "中国大学生广告艺术节学院奖官网",
+    "href": "https://www.5iidea.com/xyj"
+  },
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-observation-006-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ],
+  "name": "中国大学生广告艺术节学院奖",
+  "spreadsheetEdition": 26,
+  "spreadsheetEvidence": "https://www.huanghuai.edu.cn/xww/xxyw0W/2fabe955ea8a48fbb29dc97f83df866d.htm",
+  "domain": "www.5iidea.com",
+  "automation": {
+    "sources": [
+      {
+        "id": "catalog-analysis-2023-observation-006-official",
+        "parser": "official-list",
+        "title": "中国大学生广告艺术节学院奖官网",
+        "url": "https://www.5iidea.com/xyj",
+        "hosts": [
+          "www.5iidea.com"
+        ],
+        "attachmentHosts": [
+          "www.5iidea.com"
+        ],
+        "family": "catalog-analysis-2023-observation-006-official",
+        "tier": "primary",
+        "allowInsecureHttp": false,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "中国大学生广告艺术节学院奖官网"
+        },
+        "extract": {
+          "documentOnly": true,
+          "metadataOnly": true,
+          "contestId": "catalog-analysis-2023-observation-006",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 12,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        }
+      }
+    ],
+    "trackTargets": [],
+    "coverage": [
+      {
+        "contestId": "catalog-analysis-2023-observation-006",
+        "trackId": "catalog-analysis-2023-observation-006-status",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-006-official"
+        ],
+        "urls": [
+          "https://www.5iidea.com/xyj"
+        ],
+        "reason": "官网地址与自动化来源由赛事官网清单同步。"
+      }
+    ]
+  }
+}

@@ -8,10 +8,10 @@
   "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
   "entry": {
     "href": "https://chinasoft.ccf.org.cn/2023/notice/ruanjianceshi.html",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "source": {
-    "label": "全国大学生软件测试大赛 - CCF中国软件大会2023",
+    "label": "全国大学生软件测试大赛官网",
     "href": "https://chinasoft.ccf.org.cn/2023/notice/ruanjianceshi.html"
   },
   "automation": {
@@ -30,7 +30,7 @@
         "family": "catalog-analysis-2023-observation-015-official",
         "tier": "primary",
         "allowInsecureHttp": false,
-        "enabled": false,
+        "enabled": true,
         "listing": {
           "includeSourceUrl": true,
           "sourceTitle": "全国大学生软件测试大赛 - CCF中国软件大会2023"
@@ -60,7 +60,7 @@
       {
         "contestId": "catalog-analysis-2023-observation-015",
         "trackId": "catalog-analysis-2023-observation-015-status",
-        "status": "disabled",
+        "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-observation-015-official"
         ],
@@ -71,5 +71,8 @@
       }
     ]
   },
-  "domain": "chinasoft.ccf.org.cn"
+  "domain": "chinasoft.ccf.org.cn",
+  "name": "全国大学生软件测试大赛",
+  "spreadsheetEdition": 11,
+  "spreadsheetEvidence": "https://www.mooctest.org/images/1725fe0a-410e-4944-935c-5c6bd10b7c6c.pdf"
 }

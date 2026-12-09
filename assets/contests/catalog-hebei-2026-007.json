@@ -1,0 +1,47 @@
+{
+  "id": "catalog-hebei-2026-007",
+  "catalogRef": {
+    "documentId": "hebei-2026",
+    "no": 7
+  },
+  "status": "官网已配置，赛道与赛程待审核",
+  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "entry": {
+    "href": "",
+    "label": "官网待核实"
+  },
+  "source": {
+    "label": "官网待核实",
+    "href": ""
+  },
+  "tracks": [
+    {
+      "id": "catalog-hebei-2026-007-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ],
+  "name": "第十届河北省大学生程序设计竞赛",
+  "spreadsheetEdition": 10,
+  "spreadsheetEvidence": "",
+  "domain": "",
+  "automation": {
+    "sources": [],
+    "trackTargets": [],
+    "coverage": [
+      {
+        "contestId": "catalog-hebei-2026-007",
+        "trackId": "catalog-hebei-2026-007-status",
+        "status": "disabled",
+        "sourceIds": [],
+        "urls": [
+          "无官网"
+        ],
+        "reason": "赛事官网清单标记为无官网，等待可靠官方来源。"
+      }
+    ]
+  }
+}

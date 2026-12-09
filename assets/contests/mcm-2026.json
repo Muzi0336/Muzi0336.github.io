@@ -11,7 +11,7 @@
   ],
   "entry": {
     "href": "https://www.mcm.edu.cn/",
-    "label": "打开数学建模竞赛官网"
+    "label": "打开官网"
   },
   "tracks": [
     {
@@ -52,7 +52,7 @@
     }
   ],
   "source": {
-    "label": "全国大学生数学建模竞赛官网",
+    "label": "全国大学生数学建模竞赛（高教社杯）官网",
     "href": "https://www.mcm.edu.cn/"
   },
   "automation": {
@@ -102,7 +102,9 @@
             "stage": "全部阶段"
           },
           "rules": []
-        }
+        },
+        "enabled": true,
+        "allowInsecureHttp": false
       },
       {
         "id": "mcm-2026-pdf-backup",
@@ -111,8 +113,12 @@
         "tier": "secondary",
         "title": "全国大学生数学建模竞赛官网 · 第一次通知 PDF 备用入口",
         "url": "https://www.mcm.edu.cn/upload_cn/node/779/D3txF20S95f4041e22b41b4a1f9e0e22ac8a1389.pdf",
-        "hosts": ["www.mcm.edu.cn"],
-        "attachmentHosts": ["www.mcm.edu.cn"],
+        "hosts": [
+          "www.mcm.edu.cn"
+        ],
+        "attachmentHosts": [
+          "www.mcm.edu.cn"
+        ],
         "documentAttachments": true,
         "limits": {
           "maxPages": 1,
@@ -125,8 +131,18 @@
         },
         "extract": {
           "documentOnly": true,
-          "matchTargets": [{"contestId": "mcm-2026", "trackId": "mcm-2026-main"}],
-          "scope": {"season": "2026", "region": "全国", "group": "", "stage": "全部阶段"},
+          "matchTargets": [
+            {
+              "contestId": "mcm-2026",
+              "trackId": "mcm-2026-main"
+            }
+          ],
+          "scope": {
+            "season": "2026",
+            "region": "全国",
+            "group": "",
+            "stage": "全部阶段"
+          },
           "rules": []
         }
       }
@@ -155,10 +171,15 @@
           "https://www.mcm.edu.cn/html_cn/node/d6fd7a0ee8f3a3d525e30af1c365fcec.html",
           "https://www.mcm.edu.cn/upload_cn/node/779/D3txF20S95f4041e22b41b4a1f9e0e22ac8a1389.pdf"
         ],
-        "requiredFields": ["examStart", "examEnd"],
+        "requiredFields": [
+          "examStart",
+          "examEnd"
+        ],
         "reason": "official notice page first; direct official PDF is a conditional fallback when extraction fails or competition boundaries are missing"
       }
     ]
   },
-  "archiveOrder": 30
+  "archiveOrder": 30,
+  "spreadsheetEdition": 35,
+  "spreadsheetEvidence": "https://www.mcm.edu.cn/html_cn/node/b8e2aa5ba9c62412de516208a3a0490e.html"
 }

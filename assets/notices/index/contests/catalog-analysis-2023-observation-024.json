@@ -1,23 +1,23 @@
 {
   "id": "catalog-analysis-2023-observation-024",
   "name": "全国高校经济决策虚仿实验大赛",
-  "domain": "全国赛事（观察目录）",
-  "status": "目录已收录，待补官网来源",
-  "summary": "来源：附件2 · 2023 观察目录第 24 项。尚未配置可验证的官方采集来源，先保留目录、分类与去重关系。",
+  "domain": "bms2021.jiecl.com",
+  "status": "官网已配置，赛道与赛程待审核",
+  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
   "stats": [
     "附件2 · 2023 观察目录",
     "全国目录",
     "第 24 项"
   ],
   "entry": {
-    "href": "",
-    "label": "查看赛事来源"
+    "href": "http://bms2021.jiecl.com/",
+    "label": "打开官网"
   },
   "tracks": [
     {
       "id": "catalog-analysis-2023-observation-024-status",
       "name": "赛事信息",
-      "task": "官网来源、赛道与赛程待补充。",
+      "task": "官网公告、赛道与赛程待采集。",
       "modules": [],
       "placeholder": true,
       "override": ""
@@ -31,8 +31,8 @@
     }
   ],
   "source": {
-    "label": "附件2 · 2023 观察目录",
-    "href": ""
+    "label": "全国高校经济决策虚仿实验大赛官网",
+    "href": "http://bms2021.jiecl.com/"
   },
   "catalog": {
     "documentId": "analysis-2023-observation",
@@ -41,5 +41,11 @@
     "category": "national",
     "sourceLabel": "附件2 · 2023 观察目录"
   },
-  "archiveOrder": 8024
+  "archiveOrder": 8024,
+  "catalogRef": {
+    "documentId": "analysis-2023-observation",
+    "no": 24
+  },
+  "spreadsheetEdition": 9,
+  "spreadsheetEvidence": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf"
 }

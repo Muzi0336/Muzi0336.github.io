@@ -8,10 +8,10 @@
   "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
   "entry": {
     "href": "http://gcxl.dlut.edu.cn/new/index.html",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "source": {
-    "label": "2027年中国大学生工程实践与创新能力大赛",
+    "label": "中国大学生工程实践与创新能力大赛官网",
     "href": "http://gcxl.dlut.edu.cn/new/index.html"
   },
   "automation": {
@@ -71,5 +71,8 @@
       }
     ]
   },
-  "domain": "gcxl.dlut.edu.cn"
+  "domain": "gcxl.dlut.edu.cn",
+  "name": "中国大学生工程实践与创新能力大赛",
+  "spreadsheetEdition": 9,
+  "spreadsheetEvidence": "http://gcxl.edu.cn/new/more_matchNews.html"
 }

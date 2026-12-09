@@ -8,10 +8,10 @@
   "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
   "entry": {
     "href": "https://www.caa.org.cn/Content/260.html",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "source": {
-    "label": "全国大学生智能汽车竞赛-中国自动化学会",
+    "label": "全国大学生智能汽车竞赛官网",
     "href": "https://www.caa.org.cn/Content/260.html"
   },
   "automation": {
@@ -71,5 +71,8 @@
       }
     ]
   },
-  "domain": "www.caa.org.cn"
+  "domain": "www.caa.org.cn",
+  "name": "全国大学生智能汽车竞赛",
+  "spreadsheetEdition": 21,
+  "spreadsheetEvidence": "https://www.ahu.edu.cn/2026/0831/c15129a399348/page.htm"
 }

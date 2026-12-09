@@ -1,7 +1,7 @@
 {
   "id": "catalog-analysis-2023-main-041",
   "name": "“大唐杯”全国大学生新一代信息通信技术大赛",
-  "domain": "全国赛事",
+  "domain": "www.ksup.cn",
   "status": "官方公告采集中，赛道与赛程待审核",
   "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
   "stats": [
@@ -11,7 +11,7 @@
   ],
   "entry": {
     "href": "https://www.ksup.cn/information",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "tracks": [
     {
@@ -31,8 +31,8 @@
     }
   ],
   "source": {
-    "href": "https://www.ksup.cn/information",
-    "label": "信科赛（原大唐杯）官网"
+    "label": "“大唐杯”全国大学生新一代信息通信技术大赛官网",
+    "href": "https://www.ksup.cn/information"
   },
   "catalog": {
     "documentId": "analysis-2023-main",
@@ -45,5 +45,7 @@
   "catalogRef": {
     "documentId": "analysis-2023-main",
     "no": 41
-  }
+  },
+  "spreadsheetEdition": 13,
+  "spreadsheetEvidence": ""
 }

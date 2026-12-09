@@ -8,10 +8,10 @@
   "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
   "entry": {
     "href": "https://gs.shmtu.edu.cn/2021/1028/c8059a164168/page.psp",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "source": {
-    "label": "​全国大学生市场调查与分析大赛网址及学校代码",
+    "label": "全国大学生市场调查与分析大赛官网",
     "href": "https://gs.shmtu.edu.cn/2021/1028/c8059a164168/page.psp"
   },
   "automation": {
@@ -51,7 +51,8 @@
           "maxAttachmentsPerNotice": 3,
           "maxPdfPages": 20,
           "maxOcrPages": 6
-        }
+        },
+        "allowInsecureHttp": false
       }
     ],
     "trackTargets": [],
@@ -70,5 +71,8 @@
       }
     ]
   },
-  "domain": "gs.shmtu.edu.cn"
+  "domain": "gs.shmtu.edu.cn",
+  "name": "全国大学生市场调查与分析大赛",
+  "spreadsheetEdition": 17,
+  "spreadsheetEvidence": "https://jwc.cufe.edu.cn/info/1101/8225.htm"
 }

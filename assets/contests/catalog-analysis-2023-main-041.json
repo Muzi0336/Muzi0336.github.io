@@ -1,10 +1,19 @@
 {
   "id": "catalog-analysis-2023-main-041",
-  "catalogRef": { "documentId": "analysis-2023-main", "no": 41 },
+  "catalogRef": {
+    "documentId": "analysis-2023-main",
+    "no": 41
+  },
   "status": "官方公告采集中，赛道与赛程待审核",
   "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
-  "entry": { "href": "https://www.ksup.cn/information", "label": "官方公告" },
-  "source": { "href": "https://www.ksup.cn/information", "label": "信科赛（原大唐杯）官网" },
+  "entry": {
+    "href": "https://www.ksup.cn/information",
+    "label": "打开官网"
+  },
+  "source": {
+    "label": "“大唐杯”全国大学生新一代信息通信技术大赛官网",
+    "href": "https://www.ksup.cn/information"
+  },
   "automation": {
     "sources": [
       {
@@ -12,51 +21,100 @@
         "parser": "official-json",
         "title": "信科赛（原大唐杯）官方公告",
         "url": "https://www.ksup.cn/prod-api/content/noticeInfo/getList?noticeStatus=6&rule=true&pageSize=20",
-        "hosts": ["www.ksup.cn"],
-        "attachmentHosts": ["www.ksup.cn", "dtcup.dtxiaotangren.com"],
+        "hosts": [
+          "www.ksup.cn"
+        ],
+        "attachmentHosts": [
+          "www.ksup.cn",
+          "dtcup.dtxiaotangren.com"
+        ],
         "family": "catalog-analysis-2023-main-041-official",
         "tier": "primary",
         "enabled": true,
         "listing": {
           "json": {
-            "pageParam": "pageNum", "itemsPath": "rows", "totalPath": "total", "pageSize": 20,
-            "titlePath": "noticeTitle", "idPath": "noticeId",
+            "pageParam": "pageNum",
+            "itemsPath": "rows",
+            "totalPath": "total",
+            "pageSize": 20,
+            "titlePath": "noticeTitle",
+            "idPath": "noticeId",
             "urlTemplate": "https://www.ksup.cn/prod-api/content/noticeInfo/public/{id}",
-            "datePath": "publishTime", "successPath": "code", "successValue": 200
+            "datePath": "publishTime",
+            "successPath": "code",
+            "successValue": 200
           },
           "titleRegex": "信科赛|大唐杯|信息通信|申诉",
           "contentJsonPath": "data.noticeContent",
           "contentTitleJsonPath": "data.noticeTitle",
           "contentDateJsonPath": "data.publishTime"
         },
-        "extract": { "documentOnly": true, "metadataOnly": true, "contestId": "catalog-analysis-2023-main-041" },
+        "extract": {
+          "documentOnly": true,
+          "metadataOnly": true,
+          "contestId": "catalog-analysis-2023-main-041"
+        },
         "limits": {
-          "maxPages": 5, "maxDetails": 60, "timeoutMs": 15000, "sourceTimeoutMs": 180000,
-          "maxAttachmentsPerNotice": 10, "maxPdfPages": 40, "maxOcrPages": 15
-        }
+          "maxPages": 5,
+          "maxDetails": 60,
+          "timeoutMs": 15000,
+          "sourceTimeoutMs": 180000,
+          "maxAttachmentsPerNotice": 10,
+          "maxPdfPages": 40,
+          "maxOcrPages": 15
+        },
+        "allowInsecureHttp": false
       },
       {
         "id": "catalog-analysis-2023-main-041-rules",
         "parser": "document",
         "title": "大学生新一代信息通信科技大赛官方章程",
         "url": "https://dtcup.dtxiaotangren.com/statics/2025/12/18/大学生新一代信息通信科技大赛章程.pdf",
-        "hosts": ["dtcup.dtxiaotangren.com"],
-        "attachmentHosts": ["dtcup.dtxiaotangren.com"],
+        "hosts": [
+          "dtcup.dtxiaotangren.com"
+        ],
+        "attachmentHosts": [
+          "dtcup.dtxiaotangren.com"
+        ],
         "family": "catalog-analysis-2023-main-041-official",
         "tier": "primary",
         "enabled": true,
         "documentAttachments": true,
-        "extract": { "documentOnly": true, "metadataOnly": true, "contestId": "catalog-analysis-2023-main-041" },
-        "limits": { "maxPages": 1, "maxDetails": 1, "timeoutMs": 20000,
-          "sourceTimeoutMs": 120000, "maxAttachmentsPerNotice": 1, "maxPdfPages": 40, "maxOcrPages": 15 }
+        "extract": {
+          "documentOnly": true,
+          "metadataOnly": true,
+          "contestId": "catalog-analysis-2023-main-041"
+        },
+        "limits": {
+          "maxPages": 1,
+          "maxDetails": 1,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 120000,
+          "maxAttachmentsPerNotice": 1,
+          "maxPdfPages": 40,
+          "maxOcrPages": 15
+        }
       }
     ],
     "trackTargets": [],
-    "coverage": [{
-      "contestId": "catalog-analysis-2023-main-041", "trackId": "catalog-analysis-2023-main-041-status",
-      "status": "enabled", "sourceIds": ["catalog-analysis-2023-main-041-official", "catalog-analysis-2023-main-041-rules"],
-      "urls": ["https://www.ksup.cn/information"],
-      "reason": "Official public announcement API plus the charter linked by the official navigation; track and schedule review remains pending."
-    }]
-  }
+    "coverage": [
+      {
+        "contestId": "catalog-analysis-2023-main-041",
+        "trackId": "catalog-analysis-2023-main-041-status",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-041-official",
+          "catalog-analysis-2023-main-041-rules"
+        ],
+        "urls": [
+          "https://www.ksup.cn/information"
+        ],
+        "reason": "Official public announcement API plus the charter linked by the official navigation; track and schedule review remains pending."
+      }
+    ]
+  },
+  "name": "“大唐杯”全国大学生新一代信息通信技术大赛",
+  "spreadsheetEdition": 13,
+  "spreadsheetEvidence": "",
+  "domain": "www.ksup.cn"
 }

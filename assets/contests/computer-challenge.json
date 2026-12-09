@@ -10,8 +10,8 @@
     "通用语言资料"
   ],
   "entry": {
-    "href": "problems/contest/languages.html",
-    "label": "进入计算机挑战赛"
+    "href": "https://www.ncccu.org.cn/",
+    "label": "打开官网"
   },
   "tracks": [
     {
@@ -137,7 +137,8 @@
           "ncccu.org.cn"
         ],
         "attachmentHosts": [
-          "ncccu2026.oss-cn-zhangjiakou.aliyuncs.com"
+          "ncccu2026.oss-cn-zhangjiakou.aliyuncs.com",
+          "www.ncccu.org.cn"
         ],
         "season": "2026",
         "noticeFilter": {
@@ -156,7 +157,9 @@
           "ocrDpi": 180,
           "maxOcrPagePixels": 12582912,
           "maxOcrTotalPixels": 75497472
-        }
+        },
+        "enabled": true,
+        "allowInsecureHttp": false
       }
     ],
     "trackTargets": [
@@ -261,5 +264,7 @@
       }
     ]
   },
-  "archiveOrder": 2
+  "archiveOrder": 2,
+  "spreadsheetEdition": 8,
+  "spreadsheetEvidence": "http://www.ncccu.org.cn/sichuan/Cms/content.html?id=176"
 }

@@ -249,7 +249,8 @@ test('notice index retains schedules and exact stage links', () => {
   const contests = index.contests;
   const lanqiao = contests.find((item) => item.id === 'lanqiao');
   const computer = contests.find((item) => item.id === 'computer-challenge');
-  const placeholder = contests.find((item) => item.placeholder === true);
+  assert.equal(contests.length, 74);
+  assert.equal(contests.some((item) => item.placeholder === true), false);
 
   assert.ok(lanqiao.entry.href);
   assert.equal(lanqiao.domain, '全国赛事');
@@ -297,9 +298,6 @@ test('notice index retains schedules and exact stage links', () => {
   });
   assert.equal(computer.source.label, '计算机挑战赛官网');
 
-  assert.equal(placeholder.placeholder, true);
-  assert.equal(placeholder.entry, undefined);
-  assert.equal(placeholder.tracks, undefined);
   assert.ok(Array.isArray(index.notices) && index.notices.length > 0);
 });
 

@@ -11,7 +11,7 @@
   ],
   "entry": {
     "href": "https://www.cnsoftbei.com/",
-    "label": "打开中国软件杯官网"
+    "label": "打开官网"
   },
   "tracks": [
     {
@@ -52,7 +52,7 @@
     }
   ],
   "source": {
-    "label": "中国软件杯官网",
+    "label": "第十五届“中国软件杯”大学生软件设计大赛官网",
     "href": "https://www.cnsoftbei.com/"
   },
   "automation": {
@@ -106,7 +106,9 @@
               "regex": "作品提交截止时间暂定[：:](?<year>\\d{4})年(?<month>\\d{1,2})月(?<day>\\d{1,2})日(?<hour>\\d{1,2}):(?<minute>\\d{2})"
             }
           ]
-        }
+        },
+        "enabled": true,
+        "allowInsecureHttp": false
       }
     ],
     "trackTargets": [
@@ -136,5 +138,7 @@
       }
     ]
   },
-  "archiveOrder": 40
+  "archiveOrder": 40,
+  "spreadsheetEdition": 15,
+  "spreadsheetEvidence": ""
 }

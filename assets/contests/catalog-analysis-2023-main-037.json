@@ -8,10 +8,10 @@
   "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
   "entry": {
     "href": "https://www.caa.org.cn/Content/33.html",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "source": {
-    "label": "中国机器人大赛暨RoboCup机器人世界杯中国赛-中国自动化学会",
+    "label": "中国机器人大赛暨RoboCup机器人世界杯中国赛官网",
     "href": "https://www.caa.org.cn/Content/33.html"
   },
   "automation": {
@@ -71,5 +71,8 @@
       }
     ]
   },
-  "domain": "www.caa.org.cn"
+  "domain": "www.caa.org.cn",
+  "name": "中国机器人大赛暨RoboCup机器人世界杯中国赛",
+  "spreadsheetEdition": 27,
+  "spreadsheetEvidence": "http://robotreg.caa.org.cn/article/191/6195.html"
 }

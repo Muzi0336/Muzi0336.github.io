@@ -1,7 +1,7 @@
 {
   "id": "catalog-analysis-2023-main-076",
   "name": "全球校园人工智能算法精英大赛",
-  "domain": "全国赛事",
+  "domain": "www.aicomp.cn",
   "status": "官方公告采集中，赛道与赛程待审核",
   "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
   "stats": [
@@ -11,7 +11,7 @@
   ],
   "entry": {
     "href": "https://www.aicomp.cn/",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "tracks": [
     {
@@ -162,5 +162,7 @@
   "catalogRef": {
     "documentId": "analysis-2023-main",
     "no": 76
-  }
+  },
+  "spreadsheetEdition": 8,
+  "spreadsheetEvidence": ""
 }

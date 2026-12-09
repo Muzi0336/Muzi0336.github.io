@@ -11,7 +11,7 @@
   ],
   "entry": {
     "href": "https://www.3chuang.net/",
-    "label": "打开三创赛官网"
+    "label": "打开官网"
   },
   "tracks": [
     {
@@ -66,7 +66,7 @@
     }
   ],
   "source": {
-    "label": "三创赛官网",
+    "label": "全国大学生电子商务“创新、创意及创业”挑战赛官网",
     "href": "https://www.3chuang.net/"
   },
   "automation": {
@@ -84,7 +84,8 @@
           "www.3chuang.net"
         ],
         "attachmentHosts": [
-          "sanchuang-bodao.oss-cn-hangzhou.aliyuncs.com"
+          "sanchuang-bodao.oss-cn-hangzhou.aliyuncs.com",
+          "www.3chuang.net"
         ],
         "season": "2026–2027",
         "noticeFilter": {
@@ -135,7 +136,9 @@
               "reviewReason": "organizer-application-not-student-registration"
             }
           ]
-        }
+        },
+        "enabled": true,
+        "allowInsecureHttp": false
       }
     ],
     "trackTargets": [],
@@ -168,5 +171,7 @@
       }
     ]
   },
-  "archiveOrder": 10
+  "archiveOrder": 10,
+  "spreadsheetEdition": 17,
+  "spreadsheetEvidence": ""
 }

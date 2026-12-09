@@ -11,7 +11,7 @@
   ],
   "entry": {
     "href": "https://www.caa.org.cn/Content/260.html",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "tracks": [
     {
@@ -31,7 +31,7 @@
     }
   ],
   "source": {
-    "label": "全国大学生智能汽车竞赛-中国自动化学会",
+    "label": "全国大学生智能汽车竞赛官网",
     "href": "https://www.caa.org.cn/Content/260.html"
   },
   "catalog": {
@@ -45,5 +45,7 @@
   "catalogRef": {
     "documentId": "analysis-2023-main",
     "no": 11
-  }
+  },
+  "spreadsheetEdition": 21,
+  "spreadsheetEvidence": "https://www.ahu.edu.cn/2026/0831/c15129a399348/page.htm"
 }

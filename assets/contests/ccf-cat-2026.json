@@ -11,7 +11,7 @@
   ],
   "entry": {
     "href": "https://ccf.org.cn/cat2026",
-    "label": "打开 CCF CAT 官网"
+    "label": "打开官网"
   },
   "tracks": [
     {
@@ -73,8 +73,67 @@
     }
   ],
   "source": {
-    "label": "CCF CAT 官网",
+    "label": "第七届 CCF 中国计算机应用技术大赛官网",
     "href": "https://ccf.org.cn/cat2026"
   },
-  "archiveOrder": 65
+  "archiveOrder": 65,
+  "spreadsheetEdition": 7,
+  "spreadsheetEvidence": "",
+  "automation": {
+    "sources": [
+      {
+        "id": "ccf-cat-2026-official",
+        "parser": "official-list",
+        "title": "第七届 CCF 中国计算机应用技术大赛官网",
+        "url": "https://ccf.org.cn/cat2026",
+        "hosts": [
+          "ccf.org.cn"
+        ],
+        "attachmentHosts": [
+          "ccf.org.cn"
+        ],
+        "family": "ccf-cat-2026-official",
+        "tier": "primary",
+        "allowInsecureHttp": false,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "第七届 CCF 中国计算机应用技术大赛官网"
+        },
+        "extract": {
+          "documentOnly": true,
+          "metadataOnly": true,
+          "contestId": "ccf-cat-2026",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 12,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        }
+      }
+    ],
+    "trackTargets": [],
+    "coverage": [
+      {
+        "contestId": "ccf-cat-2026",
+        "trackId": "ccf-cat-2026-status",
+        "status": "enabled",
+        "sourceIds": [
+          "ccf-cat-2026-official"
+        ],
+        "urls": [
+          "https://ccf.org.cn/cat2026"
+        ],
+        "reason": "官网地址与自动化来源由赛事官网清单同步。"
+      }
+    ]
+  }
 }

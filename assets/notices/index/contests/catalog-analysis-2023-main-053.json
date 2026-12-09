@@ -11,7 +11,7 @@
   ],
   "entry": {
     "href": "https://contest.i21st.cn/",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "tracks": [
     {
@@ -31,7 +31,7 @@
     }
   ],
   "source": {
-    "label": "“21世纪杯”全国英语演讲官方网站",
+    "label": "“21世纪杯”全国英语演讲比赛官网",
     "href": "https://contest.i21st.cn/"
   },
   "catalog": {
@@ -45,5 +45,7 @@
   "catalogRef": {
     "documentId": "analysis-2023-main",
     "no": 53
-  }
+  },
+  "spreadsheetEdition": 31,
+  "spreadsheetEvidence": "http://contest.i21st.cn/primary/article.php?aid=7101"
 }

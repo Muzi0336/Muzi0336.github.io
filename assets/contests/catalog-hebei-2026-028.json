@@ -1,0 +1,88 @@
+{
+  "id": "catalog-hebei-2026-028",
+  "catalogRef": {
+    "documentId": "hebei-2026",
+    "no": 28
+  },
+  "status": "官网已配置，赛道与赛程待审核",
+  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "entry": {
+    "href": "https://tsc.edu.cn/col/1687742675056/2026/09/11/1789102828239.html",
+    "label": "查看届次依据"
+  },
+  "source": {
+    "label": "届次依据通知",
+    "href": "https://tsc.edu.cn/col/1687742675056/2026/09/11/1789102828239.html"
+  },
+  "tracks": [
+    {
+      "id": "catalog-hebei-2026-028-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ],
+  "name": "河北省大学生“用外语讲好中国故事”短视频比赛",
+  "spreadsheetEdition": "未标注",
+  "spreadsheetEvidence": "https://tsc.edu.cn/col/1687742675056/2026/09/11/1789102828239.html",
+  "domain": "",
+  "automation": {
+    "sources": [
+      {
+        "id": "catalog-hebei-2026-028-official",
+        "parser": "official-list",
+        "title": "河北省大学生“用外语讲好中国故事”短视频比赛届次依据通知",
+        "url": "https://tsc.edu.cn/col/1687742675056/2026/09/11/1789102828239.html",
+        "hosts": [
+          "tsc.edu.cn"
+        ],
+        "attachmentHosts": [
+          "tsc.edu.cn"
+        ],
+        "family": "catalog-hebei-2026-028-official",
+        "tier": "secondary",
+        "allowInsecureHttp": false,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "河北省大学生“用外语讲好中国故事”短视频比赛届次依据通知"
+        },
+        "extract": {
+          "documentOnly": true,
+          "metadataOnly": true,
+          "contestId": "catalog-hebei-2026-028",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 12,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        }
+      }
+    ],
+    "trackTargets": [],
+    "coverage": [
+      {
+        "contestId": "catalog-hebei-2026-028",
+        "trackId": "catalog-hebei-2026-028-status",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-hebei-2026-028-official"
+        ],
+        "urls": [
+          "https://tsc.edu.cn/col/1687742675056/2026/09/11/1789102828239.html"
+        ],
+        "reason": "官网清单未提供官网，使用届次依据通知作为次级来源，等待官网补充。"
+      }
+    ]
+  }
+}

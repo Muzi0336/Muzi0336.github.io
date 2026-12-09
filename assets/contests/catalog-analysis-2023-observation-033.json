@@ -1,0 +1,88 @@
+{
+  "id": "catalog-analysis-2023-observation-033",
+  "catalogRef": {
+    "documentId": "analysis-2023-observation",
+    "no": 33
+  },
+  "status": "官网已配置，赛道与赛程待审核",
+  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "entry": {
+    "href": "https://www.h3c.com/cn/pub/2026_Event/h3c_cup2026/",
+    "label": "打开官网"
+  },
+  "source": {
+    "label": "新华三杯全国大学生数字技术大赛官网",
+    "href": "https://www.h3c.com/cn/pub/2026_Event/h3c_cup2026/"
+  },
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-observation-033-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ],
+  "name": "新华三杯全国大学生数字技术大赛",
+  "spreadsheetEdition": 15,
+  "spreadsheetEvidence": "https://www.h3c.com/cn/pub/2026_Event/h3c_cup2026/download/tz.pdf",
+  "domain": "www.h3c.com",
+  "automation": {
+    "sources": [
+      {
+        "id": "catalog-analysis-2023-observation-033-official",
+        "parser": "official-list",
+        "title": "新华三杯全国大学生数字技术大赛官网",
+        "url": "https://www.h3c.com/cn/pub/2026_Event/h3c_cup2026/",
+        "hosts": [
+          "www.h3c.com"
+        ],
+        "attachmentHosts": [
+          "www.h3c.com"
+        ],
+        "family": "catalog-analysis-2023-observation-033-official",
+        "tier": "primary",
+        "allowInsecureHttp": false,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "新华三杯全国大学生数字技术大赛官网"
+        },
+        "extract": {
+          "documentOnly": true,
+          "metadataOnly": true,
+          "contestId": "catalog-analysis-2023-observation-033",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 12,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        }
+      }
+    ],
+    "trackTargets": [],
+    "coverage": [
+      {
+        "contestId": "catalog-analysis-2023-observation-033",
+        "trackId": "catalog-analysis-2023-observation-033-status",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-033-official"
+        ],
+        "urls": [
+          "https://www.h3c.com/cn/pub/2026_Event/h3c_cup2026/"
+        ],
+        "reason": "官网地址与自动化来源由赛事官网清单同步。"
+      }
+    ]
+  }
+}

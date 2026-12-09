@@ -18,9 +18,9 @@ test('attachment catalogs preserve all rows and reject school-level events', () 
     document.entries.length
   ]));
   assert.deepEqual(counts, {
-    'analysis-2023-main': 84,
-    'analysis-2023-observation': 34,
-    'hebei-2026': 52
+    'analysis-2023-main': 44,
+    'analysis-2023-observation': 14,
+    'hebei-2026': 6
   });
   assert.doesNotMatch(JSON.stringify(catalog), catalogApi.SCHOOL_LEVEL_RE);
 });
@@ -28,33 +28,23 @@ test('attachment catalogs preserve all rows and reject school-level events', () 
 test('Hebei national selections merge into national contests while province-only student events remain', () => {
   const catalog = catalogApi.loadCatalog();
   const unique = catalogApi.uniqueCatalogEntries(catalog);
-  assert.equal(unique.rows.length, 128);
-  assert.equal(unique.nationalSelectionDuplicates.length, 36);
-  assert.equal(unique.excluded.length, 6);
-
-  const lanqiao = unique.nationalSelectionDuplicates.find((row) => row.no === 36);
-  assert.equal(lanqiao.category, 'national-selection');
-  assert.equal(lanqiao.parentNo, 27);
-  assert.equal(unique.rows.some((row) => row.no === 36 &&
-    row.documentId === 'hebei-2026'), false);
+  assert.equal(unique.rows.length, 64);
+  assert.equal(unique.nationalSelectionDuplicates.length, 0);
+  assert.equal(unique.excluded.length, 0);
 
   const provinceOnly = unique.rows.filter((row) => row.documentId === 'hebei-2026');
   assert.deepEqual(provinceOnly.map((row) => row.name), [
     '华北五省（市、自治区）大学生机器人大赛（河北赛区）',
     '华北五省（市、自治区）大学生人文知识竞赛（河北赛区）',
     '第十届河北省大学生程序设计竞赛',
-    '第七届河北省高校财务数智化大赛',
-    '河北省高校会计技能大赛',
     '第四届河北省高校大数据应用创新大赛',
     '河北省大学生“用外语讲好中国故事”短视频比赛',
-    '第二届大学生新文科实践创新大赛',
-    '第五届东方创意之星设计大赛（学生赛）河北赛区',
-    '第八届大学生期货投资电子对抗赛'
+    '第二届大学生新文科实践创新大赛'
   ]);
   assert.equal(provinceOnly.some((row) => /教师|微课|金课|图书馆/.test(row.name)), false);
-  assert.equal(provinceOnly.filter((row) => row.category === 'provincial').length, 7);
+  assert.equal(provinceOnly.filter((row) => row.category === 'provincial').length, 4);
   const regional = provinceOnly.filter((row) => row.category === 'regional');
-  assert.equal(regional.length, 3);
+  assert.equal(regional.length, 2);
   assert.ok(regional.every((row) =>
     catalogApi.contestFromCatalogRow(row).domain === '区域赛事'));
 });
@@ -68,29 +58,26 @@ test('catalog merge reuses configured contests and reports missing official sour
       'utf8'
     ))).map(catalogApi.resolveContestConfig);
   const merged = catalogApi.mergeCatalogContests(configured, catalog);
-  const addedSources = configured.filter((contest) => contest.catalogRef).length;
   const ids = merged.map((contest) => contest.id);
   assert.equal(new Set(ids).size, ids.length);
   assert.equal(merged.filter((contest) =>
-    contest.catalog && !contest.automation).length, 118 - addedSources);
+    contest.catalog && !contest.automation).length, 0);
 
   const report = catalogApi.auditCatalog({
     root,
     catalog,
     contests: configured
   });
-  const enabled = configured.filter((contest) =>
-    (contest.automation?.sources || []).some((source) => source.enabled !== false)).length;
   assert.deepEqual(report.summary, {
-    enabled,
+    enabled: 61,
     disabled: 3,
-    'not-configured': 118 - addedSources,
+    'not-configured': 0,
     documents: 3,
-    catalogEntries: 170,
-    uniqueContests: 128,
-    trackedMappings: 10,
-    deduplicatedNationalSelections: 36,
-    excluded: 6
+    catalogEntries: 64,
+    uniqueContests: 64,
+    trackedMappings: 2,
+    deduplicatedNationalSelections: 0,
+    excluded: 0
   });
   assert.equal(report.gaps.length, report.summary.disabled + report.summary['not-configured']);
   assert.ok(report.integrity.schedules.tracks > 0);

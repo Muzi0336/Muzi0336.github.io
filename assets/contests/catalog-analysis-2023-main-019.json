@@ -8,10 +8,10 @@
   "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
   "entry": {
     "href": "https://www.robocon.org.cn/sys-index/",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "source": {
-    "label": "全国大学生机器人大赛ROBOCON",
+    "label": "全国大学生机器人大赛（RoboMaster、RoboCon）官网",
     "href": "https://www.robocon.org.cn/sys-index/"
   },
   "automation": {
@@ -52,7 +52,8 @@
           "maxAttachmentsPerNotice": 3,
           "maxPdfPages": 20,
           "maxOcrPages": 6
-        }
+        },
+        "allowInsecureHttp": false
       }
     ],
     "trackTargets": [],
@@ -71,5 +72,8 @@
       }
     ]
   },
-  "domain": "www.robocon.org.cn"
+  "domain": "www.robocon.org.cn",
+  "name": "全国大学生机器人大赛（RoboMaster、RoboCon）",
+  "spreadsheetEdition": 25,
+  "spreadsheetEvidence": "https://neunews.neu.edu.cn/info/1002/981781.htm"
 }

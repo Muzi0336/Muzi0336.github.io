@@ -11,7 +11,7 @@
   ],
   "entry": {
     "href": "https://chinasoft.ccf.org.cn/2023/notice/ruanjianceshi.html",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "tracks": [
     {
@@ -31,7 +31,7 @@
     }
   ],
   "source": {
-    "label": "全国大学生软件测试大赛 - CCF中国软件大会2023",
+    "label": "全国大学生软件测试大赛官网",
     "href": "https://chinasoft.ccf.org.cn/2023/notice/ruanjianceshi.html"
   },
   "catalog": {
@@ -45,5 +45,7 @@
   "catalogRef": {
     "documentId": "analysis-2023-observation",
     "no": 15
-  }
+  },
+  "spreadsheetEdition": 11,
+  "spreadsheetEvidence": "https://www.mooctest.org/images/1725fe0a-410e-4944-935c-5c6bd10b7c6c.pdf"
 }

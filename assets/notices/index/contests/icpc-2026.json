@@ -11,7 +11,7 @@
   ],
   "entry": {
     "href": "https://icpc.pku.edu.cn/",
-    "label": "打开 ICPC 北京总部通知"
+    "label": "打开官网"
   },
   "tracks": [
     {
@@ -373,8 +373,10 @@
     }
   ],
   "source": {
-    "label": "ICPC 官方与北京总部",
+    "label": "国际大学生程序设计竞赛（ICPC）官网",
     "href": "https://icpc.pku.edu.cn/"
   },
-  "archiveOrder": 80
+  "archiveOrder": 80,
+  "spreadsheetEdition": 51,
+  "spreadsheetEvidence": "https://news.nwpu.edu.cn/info/1002/156009.htm"
 }

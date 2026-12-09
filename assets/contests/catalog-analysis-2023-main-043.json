@@ -8,7 +8,7 @@
   "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
   "entry": {
     "href": "https://www.socchina.net/home?trackType=2",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "source": {
     "label": "全国大学生嵌入式芯片与系统设计竞赛官网",
@@ -52,7 +52,8 @@
           "maxAttachmentsPerNotice": 6,
           "maxPdfPages": 30,
           "maxOcrPages": 10
-        }
+        },
+        "allowInsecureHttp": false
       }
     ],
     "trackTargets": [],
@@ -70,5 +71,9 @@
         "reason": "Official content collector enabled; full information and all track coverage remain subject to audit."
       }
     ]
-  }
+  },
+  "name": "全国大学生嵌入式芯片与系统设计竞赛",
+  "spreadsheetEdition": 9,
+  "spreadsheetEvidence": "",
+  "domain": "www.socchina.net"
 }

@@ -8,10 +8,10 @@
   "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
   "entry": {
     "href": "https://chinaus-maker.cscse.edu.cn/chinaus-maker/sy29/index.html",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "source": {
-    "label": "中美青年创客大赛",
+    "label": "中美青年创客大赛官网",
     "href": "https://chinaus-maker.cscse.edu.cn/chinaus-maker/sy29/index.html"
   },
   "automation": {
@@ -71,5 +71,8 @@
       }
     ]
   },
-  "domain": "chinaus-maker.cscse.edu.cn"
+  "domain": "chinaus-maker.cscse.edu.cn",
+  "name": "中美青年创客大赛",
+  "spreadsheetEdition": 13,
+  "spreadsheetEvidence": "https://www.pudong.gov.cn/0060011/20260804/831046.html"
 }

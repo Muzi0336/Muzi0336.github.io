@@ -8,10 +8,10 @@
   "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
   "entry": {
     "href": "http://cst.hitwh.edu.cn/2025/0424/c371a194869/page.htm",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "source": {
-    "label": "【校长杯专项赛|榜单赛事】2025年百度之星•程序设计大赛举办通知",
+    "label": "百度之星·程序设计大赛官网",
     "href": "http://cst.hitwh.edu.cn/2025/0424/c371a194869/page.htm"
   },
   "automation": {
@@ -71,5 +71,8 @@
       }
     ]
   },
-  "domain": "cst.hitwh.edu.cn"
+  "domain": "cst.hitwh.edu.cn",
+  "name": "百度之星·程序设计大赛",
+  "spreadsheetEdition": 22,
+  "spreadsheetEvidence": "https://news.xjtu.edu.cn/info/1002/236039.htm"
 }

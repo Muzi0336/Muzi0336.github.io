@@ -8,7 +8,7 @@
   "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
   "entry": {
     "href": "http://www.siemenscup-cimc.org.cn/",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "source": {
     "label": "“西门子杯”中国智能制造挑战赛官网",
@@ -68,5 +68,8 @@
       }
     ]
   },
-  "domain": "www.siemenscup-cimc.org.cn"
+  "domain": "www.siemenscup-cimc.org.cn",
+  "name": "“西门子杯”中国智能制造挑战赛",
+  "spreadsheetEdition": 20,
+  "spreadsheetEvidence": "https://news.buct.edu.cn/2026/0820/c2108a222388/page.htm"
 }
