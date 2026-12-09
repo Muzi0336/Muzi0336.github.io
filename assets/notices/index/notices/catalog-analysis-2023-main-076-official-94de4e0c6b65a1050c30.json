@@ -1,13 +1,13 @@
 {
-  "recordedAt": "2026-12-09T15:19:25.470Z",
-  "archivedAt": "2026-12-09",
-  "status": "needs-review",
+  "recordedAt": "2026-12-09T16:11:20.894Z",
+  "archivedAt": "2026-12-10",
+  "status": "active",
   "kind": "official",
   "title": "关于举办第八届AIC算法大赛算法创新赛总决赛预选赛的通知",
   "url": "https://www.aicomp.cn/notice/notice-1/5866.html",
   "publishedAt": null,
   "summary": "各参赛团队： 第八届全球校园人工智能算法精英大赛算法创新赛省赛（区域赛）选拔赛已经比赛结束。综合考虑参赛团队实际情况，经大赛组委会研究，决定举办算法创新赛总决赛预选赛，评选出总决赛一等奖、二等奖候选团队参加线下总决赛。现将有关事项通知如下： 一、参赛对象 所有获得晋级总决赛资格的算法创新赛参赛团队。 二、总决赛预选赛赛程安排 提交答辩视频：参赛团队登录大赛报名系统按要求提交答辩视频（包含PPT讲解与作品演示内容），并可优化完善作品相关材料。提交截止日期为 11月18日23：30 ，逾期视为弃赛。提交流程详见附件； 评审时间：2026年11月19-22日； 评审方式：组委会组织评委集中评审，评委观看答辩视频、查看作品相关材料后，对作品进行综合评分。预选赛评分设置基准线分数为60分，低于60分的参赛作品不予评奖； 结果公示：评审结束后，组委会在大赛官网公示总决赛三等奖获奖团队名单和总决赛一、二等奖候选团队名单。 三、总决赛安排 参赛对象：总决赛一等奖、二等奖候选团队参赛总决赛； 时间地点：12月4-6日，线下比赛地点为江苏省南京市东南大学九龙湖校区。详细赛程安排后续将在大赛官网和各赛题QQ",
-  "reviewReason": "metadata-only-not-student-schedule, official-detail-audit-normalized, official-document-without-confirmed-schedule, track-and-information-review-required",
+  "reviewReason": "official-body-date-extracted",
   "contestId": "catalog-analysis-2023-main-076",
   "trackId": "",
   "contestName": "",
@@ -46,9 +46,62 @@
     "stage": "全国总决赛预选赛"
   },
   "relations": [],
-  "phases": [],
-  "contentHash": "e9470a6bc35774f589317a532de539af19ad4b39ba68bbd42e1129610c9bef97",
-  "metadataOnly": true,
+  "phases": [
+    {
+      "id": "submission-deadline",
+      "contestId": "catalog-analysis-2023-main-076",
+      "trackId": "catalog-analysis-2023-main-076-status",
+      "phase": "submission",
+      "label": "预选赛答辩视频提交截止",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://www.aicomp.cn/notice/notice-1/5866.html#body",
+        "label": "预选赛答辩视频提交截止",
+        "excerpt": "提交截止日期为 11月18日23：30"
+      },
+      "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-official-94de4e0c6b65a1050c30#submission-deadline",
+      "countdownEligible": false,
+      "at": "2026-11-18T23:30:00+08:00"
+    },
+    {
+      "id": "review-window",
+      "contestId": "catalog-analysis-2023-main-076",
+      "trackId": "catalog-analysis-2023-main-076-status",
+      "phase": "competition",
+      "label": "预选赛评审",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://www.aicomp.cn/notice/notice-1/5866.html#body",
+        "label": "预选赛评审",
+        "excerpt": "评审时间：2026年11月19-22日"
+      },
+      "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-official-94de4e0c6b65a1050c30#review-window",
+      "countdownEligible": false,
+      "start": "2026-11-19",
+      "end": "2026-11-22"
+    },
+    {
+      "id": "national-finals",
+      "contestId": "catalog-analysis-2023-main-076",
+      "trackId": "catalog-analysis-2023-main-076-status",
+      "phase": "national",
+      "label": "全国总决赛",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://www.aicomp.cn/notice/notice-1/5866.html#body",
+        "label": "全国总决赛",
+        "excerpt": "时间地点：12月4-6日"
+      },
+      "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-official-94de4e0c6b65a1050c30#national-finals",
+      "countdownEligible": false,
+      "start": "2026-12-04",
+      "end": "2026-12-06"
+    }
+  ],
+  "contentHash": "cabc2903d2a6d8eddcae9227190ace7c202f2606225b33554698a4143c38904b",
   "id": "catalog-analysis-2023-main-076-official-94de4e0c6b65a1050c30",
   "sourceId": "catalog-analysis-2023-main-076-official",
   "source": {
@@ -61,5 +114,59 @@
     "family": "catalog-analysis-2023-main-076-official",
     "tier": "primary"
   },
-  "stages": []
+  "stages": [
+    {
+      "id": "submission-deadline",
+      "contestId": "catalog-analysis-2023-main-076",
+      "trackId": "catalog-analysis-2023-main-076-status",
+      "phase": "submission",
+      "label": "预选赛答辩视频提交截止",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://www.aicomp.cn/notice/notice-1/5866.html#body",
+        "label": "预选赛答辩视频提交截止",
+        "excerpt": "提交截止日期为 11月18日23：30"
+      },
+      "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-official-94de4e0c6b65a1050c30#submission-deadline",
+      "countdownEligible": false,
+      "at": "2026-11-18T23:30:00+08:00"
+    },
+    {
+      "id": "review-window",
+      "contestId": "catalog-analysis-2023-main-076",
+      "trackId": "catalog-analysis-2023-main-076-status",
+      "phase": "competition",
+      "label": "预选赛评审",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://www.aicomp.cn/notice/notice-1/5866.html#body",
+        "label": "预选赛评审",
+        "excerpt": "评审时间：2026年11月19-22日"
+      },
+      "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-official-94de4e0c6b65a1050c30#review-window",
+      "countdownEligible": false,
+      "start": "2026-11-19",
+      "end": "2026-11-22"
+    },
+    {
+      "id": "national-finals",
+      "contestId": "catalog-analysis-2023-main-076",
+      "trackId": "catalog-analysis-2023-main-076-status",
+      "phase": "national",
+      "label": "全国总决赛",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://www.aicomp.cn/notice/notice-1/5866.html#body",
+        "label": "全国总决赛",
+        "excerpt": "时间地点：12月4-6日"
+      },
+      "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-official-94de4e0c6b65a1050c30#national-finals",
+      "countdownEligible": false,
+      "start": "2026-12-04",
+      "end": "2026-12-06"
+    }
+  ]
 }

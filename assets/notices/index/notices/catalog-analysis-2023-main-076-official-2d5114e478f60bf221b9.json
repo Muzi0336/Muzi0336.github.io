@@ -1,13 +1,13 @@
 {
-  "recordedAt": "2026-12-09T15:19:24.864Z",
-  "archivedAt": "2026-12-09",
-  "status": "needs-review",
+  "recordedAt": "2026-12-09T16:11:21.212Z",
+  "archivedAt": "2026-12-10",
+  "status": "active",
   "kind": "official",
   "title": "Notice on the Extension of the Registration and Submission Deadline for the 8th Global Campus Artificial Intelligence Algorithm Elite Competition International Division (Algorithm Innovation Competition)丨关于第八届全球校园人工智能算法精英大赛国际赛区（算法创新赛）报名及作品提交截止时间延期的通知",
   "url": "https://www.aicomp.cn/notice/notice-1/6000.html",
   "publishedAt": null,
   "summary": "To All Overseas Universities and Colleges: To allow participating teams additional time to refine their projects and prepare the required materials, the organizing committee has decided to extend the registration and project submission deadline for the 8th Global Campus Artificial Intelligence Algorithm Elite Competition International Division (Algorithm Innovation Competition). The updated arrangements are as follows: Extended Deadline The original deadline of 18:00, November 15, 2026 (Beijing ",
-  "reviewReason": "document-parse-failed, metadata-only-not-student-schedule, official-detail-audit-normalized, official-document-without-confirmed-schedule, track-and-information-review-required",
+  "reviewReason": "official-body-date-extracted",
   "contestId": "catalog-analysis-2023-main-076",
   "trackId": "",
   "contestName": "",
@@ -61,9 +61,26 @@
     "stage": "报名及作品提交"
   },
   "relations": [],
-  "phases": [],
-  "contentHash": "b9b0bf3f7e220c7eec8f9c6b3e8991bc8dddceb72fdd0ab69fc7f46b614a80b4",
-  "metadataOnly": true,
+  "phases": [
+    {
+      "id": "extended-submission-deadline",
+      "contestId": "catalog-analysis-2023-main-076",
+      "trackId": "catalog-analysis-2023-main-076-status",
+      "phase": "submission",
+      "label": "报名及作品提交截止（延期）",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://www.aicomp.cn/notice/notice-1/6000.html#body",
+        "label": "报名及作品提交截止（延期）",
+        "excerpt": "The original deadline of 18:00, November 15, 2026 (Beijing Time) is hereby extended to 18:00, December 10, 2026 (Beijing Time)."
+      },
+      "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-official-2d5114e478f60bf221b9#extended-submission-deadline",
+      "countdownEligible": false,
+      "at": "2026-12-10T18:00:00+08:00"
+    }
+  ],
+  "contentHash": "218dde711e1624e520c53cef09633a8005e797e6eb09a328a6eeb0d68e698b5e",
   "id": "catalog-analysis-2023-main-076-official-2d5114e478f60bf221b9",
   "sourceId": "catalog-analysis-2023-main-076-official",
   "source": {
@@ -76,5 +93,23 @@
     "family": "catalog-analysis-2023-main-076-official",
     "tier": "primary"
   },
-  "stages": []
+  "stages": [
+    {
+      "id": "extended-submission-deadline",
+      "contestId": "catalog-analysis-2023-main-076",
+      "trackId": "catalog-analysis-2023-main-076-status",
+      "phase": "submission",
+      "label": "报名及作品提交截止（延期）",
+      "status": "active",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://www.aicomp.cn/notice/notice-1/6000.html#body",
+        "label": "报名及作品提交截止（延期）",
+        "excerpt": "The original deadline of 18:00, November 15, 2026 (Beijing Time) is hereby extended to 18:00, December 10, 2026 (Beijing Time)."
+      },
+      "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-official-2d5114e478f60bf221b9#extended-submission-deadline",
+      "countdownEligible": false,
+      "at": "2026-12-10T18:00:00+08:00"
+    }
+  ]
 }

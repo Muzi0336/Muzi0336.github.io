@@ -79,8 +79,10 @@ test('catalog merge reuses configured contests and reports missing official sour
     catalog,
     contests: configured
   });
+  const enabled = configured.filter((contest) =>
+    (contest.automation?.sources || []).some((source) => source.enabled !== false)).length;
   assert.deepEqual(report.summary, {
-    enabled: 61,
+    enabled,
     disabled: 3,
     'not-configured': 118 - addedSources,
     documents: 3,

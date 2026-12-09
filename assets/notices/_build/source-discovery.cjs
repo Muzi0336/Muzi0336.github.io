@@ -31,9 +31,10 @@ const REJECT_HOSTS = new Set([
   'chinanews.com.cn', 'www.chinanews.com.cn', 'douban.com', 'www.douban.com',
   'wjx.cn', 'www.wjx.cn', 'cctv.com', 'tv.cctv.com', 'csdn.net',
   'blog.csdn.net', 'stdaily.com', 'www.stdaily.com', 'xinhuanet.com',
-  'www.xinhuanet.com', 'he.xinhuanet.com'
+  'www.xinhuanet.com', 'he.xinhuanet.com', 'meipian.cn', 'www.meipian.cn',
+  'iqiyi.com', 'www.iqiyi.com'
 ]);
-const REJECT_TITLE_RE = /百度百科|百科|知乎|贴吧|微博|新闻|搜狐|新浪|网易|报名时间.*条件|汇总|排名|攻略|文库|文档下载|赛氪|我爱竞赛网|设计竞赛网|申办|承办|成功举办|圆满|开赛|启动|举行|收官/;
+const REJECT_TITLE_RE = /百度百科|百科|知乎|贴吧|微博|新闻|搜狐|新浪|网易|报名时间.*条件|汇总|排名|攻略|文库|文档下载|赛氪|我爱竞赛网|设计竞赛网|申办|承办|成功举办|圆满|开赛|启动|举行|收官|荣获|喜报|佳绩|我校|我院|获奖/;
 const SCHOOL_LEVEL_RE = /校赛|校内|院级|校级|院赛|学院赛|校园赛|大学选拔赛|暨.{0,20}大学.{0,10}第/;
 const OFFICIAL_CUE_RE = /官方网站|官网|主办|承办|竞赛|大赛|通知公告|赛事通知|组委会|竞赛委员会|竞赛官网/;
 const GENERIC_NAME_RE = /全国|中国|大学生|高校|竞赛|大赛|比赛|创新|创业|设计|技术|技能|国际|省级|河北|赛区|挑战杯|活动/g;
@@ -310,7 +311,7 @@ async function discoverContestSource(contest, options) {
   const opts = options || {};
   const fetchText = opts.fetchText || defaultFetchText;
   const query = contest.name + ' 官网';
-  const engine = opts.searchEngine || 'sogou';
+  const engine = opts.searchEngine || '360';
   const url = new URL(engine === 'bing' ? SEARCH_URL : engine === 'sogou' ? SEARCH_URL_SOGOU : SEARCH_URL_360);
   url.searchParams.set('q', query);
   if (engine === 'sogou') url.searchParams.set('query', query);
@@ -374,11 +375,10 @@ async function discoverContestSource(contest, options) {
     const score = scoreResult(contest, result, page);
     const threshold = Number(opts.threshold || 64);
     const pageTitleMatch = Math.max(nameScore(contest.name, result.title), nameScore(contest.name, page.title));
-    const officialDomain = /\.(?:edu\.cn|org\.cn|gov\.cn)$/i.test(new URL(result.url).hostname);
     const pageVerified = !page.error && nameScore(contest.name, [page.title, page.text].join(' ')) >= 0.5;
     const accepted = score >= threshold &&
       pageTitleMatch >= 0.72 &&
-      (pageVerified || officialDomain) &&
+      pageVerified &&
       !SCHOOL_LEVEL_RE.test(result.title + ' ' + result.snippet + ' ' + page.title) &&
       !REJECT_TITLE_RE.test(result.title + ' ' + result.snippet + ' ' + page.title);
     candidates.push({ ...result, pageTitle: page.title, pageUrl: page.url, score,

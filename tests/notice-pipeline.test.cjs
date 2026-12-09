@@ -2203,6 +2203,8 @@ test('existing CNSoftBei, CMIT and MCM confirmed nodes survive stale or metadata
         phase.at === '2026-06-30T00:00:00+08:00'), false);
 
       for (const id of ['cmit-2026-official', 'mcm-2026-official']) {
+        assert.ok(after.get(id).phases.length > 0,
+          'metadata-only collection must preserve confirmed phases for ' + id);
         const beforeDates = new Map(before.get(id).phases.map((phase) => [
           phase.id,
           phase.at || phase.start || phase.end || phase.date || ''

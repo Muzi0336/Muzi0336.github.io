@@ -58,7 +58,7 @@ jobs:
         run: |
           set -euo pipefail
           OFFSET=$(( (${GITHUB_RUN_NUMBER:-1} * 17) % 99 ))
-          ENGINES=(sogou 360 bing)
+          ENGINES=(360 sogou)
           ENGINE=${ENGINES[$(( ${GITHUB_RUN_NUMBER:-1} % 3 ))]}
           node .github/scripts/discover-contest-sources.cjs \
             --write --limit 18 --offset "$OFFSET" --engine "$ENGINE" \

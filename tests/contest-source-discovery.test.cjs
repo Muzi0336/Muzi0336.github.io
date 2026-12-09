@@ -56,6 +56,25 @@ test('discovery rejects aggregators and mismatched page content', async () => {
     'non-official-host');
 });
 
+test('official domains still require a verified page and reject award-news titles', async () => {
+  const fetchText = async (url) => {
+    if (url.startsWith('https://www.bing.com/search')) return {
+      url,
+      text: searchPage([
+        { url: 'https://school.example.edu.cn/award', title: '我校荣获全国大学生电子设计竞赛佳绩', snippet: '获奖新闻' },
+        { url: 'https://offline.example.edu.cn/', title: '全国大学生电子设计竞赛', snippet: '竞赛官网' }
+      ])
+    };
+    if (url.includes('offline.example.edu.cn')) throw new Error('offline');
+    return { url, text: '<title>我校荣获竞赛佳绩</title><main>获奖新闻</main>' };
+  };
+  const result = await discovery.discoverContestSource(contest, {
+    fetchText, threshold: 30, searchEngine: 'bing'
+  });
+  assert.equal(result.status, 'unresolved');
+  assert.ok(result.candidates.every((item) => !item.url || item.rejected));
+});
+
 test('search result parsing decodes direct links and markup safely', () => {
   const results = discovery.parseSearchResults(searchPage([
     { url: 'https://example.edu.cn/a?x=1&amp;y=2', title: '<strong>赛事</strong>官网', snippet: '通知公告' }
