@@ -16,7 +16,7 @@ async function load() {
     mastered.value = rows.filter((row) => row.progress.mastered).length;
     message.value = rows.length
       ? `本机共有 ${rows.length} 道错题，今天需要复习 ${due.value} 道。`
-      : "当前还没有本地错题记录，先完成练习再回来复习。";
+      : "练习时加入错题，复习计划会在这里更新。";
   } catch {
     if (!disposed) message.value = "无法读取本机复习记录，原记录仍保留。";
   }

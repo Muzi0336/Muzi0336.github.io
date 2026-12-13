@@ -308,7 +308,8 @@
   border: 1px solid rgba(25, 25, 23, .08);
   border-radius: 2px;
   padding: 1px 5px;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 /* ---------- 代码块 ---------- */
@@ -508,6 +509,7 @@
 /* ---------- 表格 ---------- */
 .dtable {
   width: 100%;
+  overflow-wrap: anywhere;
   border-collapse: collapse;
   margin: 18px 0;
   font-size: 13.5px;

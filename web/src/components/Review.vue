@@ -113,12 +113,14 @@ onUnmounted(() => {
 <template>
   <section class="hero review-hero">
     <div class="hero-left">
-      <div class="eyebrow">— Review queue / 一个界面</div>
-      <h1>错题，<br />要回来做。</h1>
-      <p class="lede">不是收藏夹，是复习队列。先做今天到期的题；做完再标记“记住了”或“还没懂”，下次按 1 / 3 / 7 天重新排。</p>
+      <div class="eyebrow">本机记录 / REVIEW</div>
+      <h1>错题本</h1>
+      <p class="lede">复习间隔：1 天、3 天、7 天。</p>
       <p class="summary-line" aria-live="polite">
         {{ loaded ? `${rows.length} 道错题，${dueCount} 道今天需要复习。` : message || "正在读取本地复习记录…" }}
       </p>
+      <a v-if="dueCount" class="ink-action" href="#review" @click="query = ''; pickCategory('all'); filter = 'due'; resetPage()">只看今天到期的 {{ dueCount }} 题 ↓</a>
+      <a v-else-if="rows.length" class="paper-action" href="/contests.html#papers">继续练习 ↗</a>
     </div>
     <div class="hero-stats" aria-label="错题统计">
       <div class="hero-stat"><div class="n">{{ loaded ? rows.length : "—" }}</div><div class="l">错题总数</div></div>
@@ -127,8 +129,8 @@ onUnmounted(() => {
     </div>
   </section>
 
-  <section class="cat-grid" aria-label="错题分类">
-    <button class="cat-card" :class="{ active: category === 'all' }" type="button" @click="pickCategory('all')">
+  <section v-if="rows.length" class="cat-grid" aria-label="错题分类">
+    <button class="cat-card" :aria-pressed="category === 'all'" :class="{ active: category === 'all' }" type="button" @click="pickCategory('all')">
       <span class="cat-top">
         <span><span class="cat-kicker">ALL RECORDS</span><span class="cat-name">全部错题</span></span>
         <span class="cat-total">{{ rows.length }} 道</span>
@@ -137,7 +139,7 @@ onUnmounted(() => {
       <span class="cat-bar"><i :style="{ width: rows.length ? `${Math.round((masteredCount / rows.length) * 100)}%` : '0%' }"></i></span>
       <span class="cat-open">打开复习队列 <span>按 1 / 3 / 7 天安排</span></span>
     </button>
-    <button v-for="item in categoryStats" :key="item.name" class="cat-card" :class="{ active: category === item.name }" type="button" @click="pickCategory(item.name)">
+    <button v-for="item in categoryStats" :key="item.name" class="cat-card" :aria-pressed="category === item.name" :class="{ active: category === item.name }" type="button" @click="pickCategory(item.name)">
       <span class="cat-top">
         <span><span class="cat-kicker">WRONG ANSWERS</span><span class="cat-name">{{ item.name }}</span></span>
         <span class="cat-total">{{ item.total }} 道</span>
@@ -150,7 +152,7 @@ onUnmounted(() => {
   </section>
 
   <section class="detail review-detail">
-    <div class="detail-head">
+    <div v-if="rows.length" class="detail-head">
       <div>
         <div class="k">REVIEW QUEUE</div>
         <h2>{{ category === "all" ? "全部错题" : category }}</h2>
@@ -198,9 +200,17 @@ onUnmounted(() => {
           </button>
         </div>
       </article>
-      <p v-if="loaded && !filtered.length" class="empty">
-        {{ rows.length ? "没有符合条件的错题。" : "还没有错题。在题目页加入错题本后，记录会出现在这里。" }}
-      </p>
+      <div v-if="loaded && !filtered.length" class="empty">
+        <template v-if="rows.length">
+          没有符合条件的错题。
+          <button type="button" class="reset-search" @click="query = ''; filter = 'all'; pickCategory('all')">查看全部错题</button>
+        </template>
+        <template v-else>
+          <h2>还没有错题</h2>
+          <p>做题时选择“加入错题本”，这里就会出现复习任务。</p>
+          <a class="ink-action" href="/contests.html#papers">去练竞赛真题 →</a>
+        </template>
+      </div>
     </div>
 
     <nav v-if="pageCount > 1" class="review-pager" aria-label="错题分页">
@@ -213,7 +223,7 @@ onUnmounted(() => {
 
 <style scoped>
 .review-hero {
-  padding-top: 74px;
+  padding-top: 44px;
 }
 
 .review-controls {

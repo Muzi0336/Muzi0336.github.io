@@ -1,22 +1,37 @@
 ---
-import Site from "../../layouts/Site.astro";
-import { notices } from "../../data/contests";
+import ChapterMark from '../../components/ChapterMark.astro';
+import Site from '../../layouts/Site.astro';
+import { notices } from '../../data/contests';
+const rows = [...notices].sort((a,b) => b.archivedAt.localeCompare(a.archivedAt));
 ---
-
-<Site title="公告档案" section="竞赛志">
-  <p>
-    <a href="/contests.html">返回竞赛志</a>
-  </p>
-  <h1>公告档案</h1>
-  <p>按归档日期排列</p>
-  {[...notices]
-    .sort((a, b) => b.archivedAt.localeCompare(a.archivedAt))
-    .map((n) => (
-      <div class="row">
-        <a href={"/assets/notices/detail.html?id=" + encodeURIComponent(n.id)}>
-          {n.title}
-        </a>
-        <small>{n.archivedAt}</small>
-      </div>
-    ))}
+<Site bodyClass="contest-detail archive-page" title="公告档案" section="竞赛志">
+  <header class="page-mast">
+    <div><p class="edition">ARCHIVE</p><h1>公告档案</h1></div>
+    <ChapterMark kind="archive" />
+    <nav aria-label="栏目导航"><a href="/contests.html#practice">← 赛事目录</a><a href="/contests.html#notices">近期赛程 ↗</a></nav>
+  </header>
+  <div class="archive-filter" hidden>
+    <input type="search" aria-label="搜索公告标题" placeholder="搜索公告标题" />
+    <span role="status">共 {rows.length} 条公告</span>
+  </div>
+  <div class="archive-list">
+    {rows.map(n => <a href={'/assets/notices/detail.html?id=' + encodeURIComponent(n.id)}>
+      <time>{n.archivedAt.slice(0,10)}</time><b>{n.title}</b><span aria-hidden="true">↗</span>
+    </a>)}
+  </div>
 </Site>
+<script>
+  const bar = document.querySelector<HTMLElement>('.archive-filter')!;
+  const input = bar.querySelector('input')!;
+  const rows = document.querySelectorAll<HTMLAnchorElement>('.archive-list a');
+  bar.hidden = false;
+  input.addEventListener('input', () => {
+    const needle = input.value.trim().toLowerCase();
+    let count = 0;
+    for (const row of rows) {
+      row.hidden = !(row.textContent ?? '').toLowerCase().includes(needle);
+      if (!row.hidden) count++;
+    }
+    bar.querySelector('span')!.textContent = count ? `共 ${count} 条公告` : '没有匹配的公告，请更换关键词';
+  });
+</script>

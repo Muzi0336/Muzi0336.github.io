@@ -82,10 +82,13 @@ function trackDirectory(track: Track, now: number) {
   const future = events.find((event) => eventTime(event) > now);
   const past = [...events].reverse().find((event) => eventEnd(event) < now);
   const focus = current ?? future ?? past;
-  const deadline = events.find((event) =>
-    (event.phase === "registration" || event.phase === "submission") &&
-    /截止|提交/.test(event.label) &&
-    eventEnd(event) >= now);
+  const deadline = events
+    .filter((event) => event.phase === 'registration' && event.status === 'active' &&
+      event.countdownEligible !== false && (event.end || /截止/.test(event.label)) && eventEnd(event) >= now)
+    .sort((a, b) => eventEnd(a) - eventEnd(b))[0];
+  const deadlineLabel = deadline
+    ? `${formatDateTime(deadline.end || deadline.at || deadline.start || '')} · 报名截止`
+    : '截止待补充';
   const phase = phaseLabels[focus?.phase ?? ""] ?? focus?.phase ?? "公示";
   const statusLabel = !focus
     ? "时间待公布"
@@ -108,13 +111,11 @@ function trackDirectory(track: Track, now: number) {
     statusLabel,
     tone,
     nextNode:
-      focus && (current || future)
+      current && current === deadline ? deadlineLabel : focus && (current || future)
         ? `${formatDateTime(focus.start || focus.at || focus.end || "")} · ${focus.label}`
         : "该赛道时间待补充",
     deadlineTime: deadline ? eventEnd(deadline) : Number.POSITIVE_INFINITY,
-    deadlineLabel: deadline
-      ? `${formatDateTime(deadline.end || deadline.at || deadline.start || "")} · ${deadline.label}`
-      : "截止待补充",
+    deadlineLabel,
     timeline: events.map((event) => {
       const when = event.start || event.at || event.end || "";
       return {
@@ -184,7 +185,7 @@ const ranked = contests
       stats: contest.stats ?? [],
       statusLabel: focus?.statusLabel ?? "时间待公布",
       tone: focus?.tone ?? "neutral",
-      nextNode: focus?.nextNode ?? "该赛事时间待补充",
+      nextNode: deadlineTrack?.nextNode ?? focus?.nextNode ?? "该赛事时间待补充",
       deadlineTime: deadlineTrack?.deadlineTime ?? Number.POSITIVE_INFINITY,
       deadlineLabel: deadlineTrack?.deadlineLabel ?? "截止待补充",
       sourceLabel: contest.entry?.label ?? tracks.find((track) => track.sourceLabel)?.sourceLabel ?? "来源待补充",
@@ -211,6 +212,16 @@ const ranked = contests
   .sort((left, right) => left.nextTime - right.nextTime || left.name.localeCompare(right.name, "zh-CN"));
 
 export const directory = ranked;
+// Keep totals stable across paginated views without sending the full index on first load.
+export const directoryStats = {
+  categories: contestCategories.map((item) => ({
+    ...item, count: directory.filter((row) => row.category === item.key).length,
+  })),
+  active: directory.filter((row) => row.tone === 'open' || row.tone === 'urgent').length,
+  deadline: directory.filter((row) => Number.isFinite(row.deadlineTime)).length,
+  pending: directory.filter((row) => row.tone === 'neutral').length,
+  ended: directory.filter((row) => row.tone === 'ended').length,
+};
 export type Row = (typeof directory)[number];
 export type Reminder = {
   name: string;

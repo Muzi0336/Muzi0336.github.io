@@ -2,6 +2,7 @@
 (function () {
   'use strict';
 
+  var sharedHeader = document.querySelector('astro-island .topbar');
   var selfScript = document.currentScript || document.querySelector('script[src*="assets/js/site.js"]');
   var root = new URL('../../', selfScript ? selfScript.src : location.href);
   var path = location.pathname.replace(/\\/g, '/');
@@ -15,9 +16,10 @@
 
   var links = [
     { id: 'home', label: '首页', href: new URL('index.html', root).href, text: '首页：站点入口与全景导览' },
-    { id: 'contest', label: '竞赛志', href: new URL('contests.html', root).href, text: '竞赛志：计挑赛与蓝桥杯通知、赛程和真题入口' },
-    { id: 'knowledge', label: '研习录', href: new URL('knowledge.html', root).href, text: '研习录：算法训练、数据结构与开发教程' },
-    { id: 'review', label: '温故集', href: new URL('tools/mistakes/index.html', root).href, text: '温故集：错题归档与复习队列' },
+    { id: 'contest', label: '赛事目录', href: new URL('contests.html', root).href, text: '赛事目录：计挑赛与蓝桥杯通知、赛程和真题入口' },
+    { id: 'papers', label: '竞赛真题', href: new URL('contests.html#papers', root).href, text: '竞赛真题：蓝桥杯与计算机挑战赛' },
+    { id: 'knowledge', label: '学习资料', href: new URL('knowledge.html', root).href, text: '学习资料：算法训练、数据结构与开发教程' },
+    { id: 'review', label: '错题本', href: new URL('tools/mistakes/index.html', root).href, text: '错题本：错题归档与复习队列' },
     { id: 'ai', label: 'AI问学', href: new URL('ai.html', root).href, text: 'AI问学：AI 助教与学习问答' }
   ];
   var settingsLink = {
@@ -29,7 +31,8 @@
 
   function activeId() {
     if (!relativePath || /^index\.html$/i.test(relativePath)) return 'home';
-    if (/^(?:contests\.html|problems\/(?:contest|lanqiao)(?:\/|$))/i.test(relativePath)) return 'contest';
+    if (/^contests\.html$/i.test(relativePath)) return 'contest';
+    if (/^problems\/(?:contest|lanqiao)(?:\/|$)/i.test(relativePath)) return 'papers';
     if (/^(?:knowledge\.html|articles(?:\/|$)|problems\/algorithm(?:\/|$))/i.test(relativePath)) return 'knowledge';
     if (/^tools\/mistakes(?:\/index\.html)?$/i.test(relativePath)) return 'review';
     if (/^ai\.html$/i.test(relativePath)) return 'ai';
@@ -69,7 +72,17 @@
 
   function repairLogo() {
     var brand = document.querySelector('.topbar > .brand');
-    if (brand) brand.href = new URL('index.html', root).href;
+    if (!brand) return;
+    brand.href = new URL('index.html', root).href;
+    var mark = brand.querySelector('svg');
+    if (mark) {
+      mark.setAttribute('viewBox', '0 0 36 36');
+      mark.setAttribute('fill', 'currentColor');
+      mark.setAttribute('stroke', 'none');
+      mark.innerHTML = '<path d="M2 33V16a16 16 0 0 1 32 0v17H24V16a6 6 0 0 0-12 0v17Z"/><path fill="#ee5827" d="M14 33V23h8v10z"/>';
+    }
+    var subtitle = brand.querySelector('small');
+    if (subtitle) subtitle.textContent = 'COMPETITION ATLAS';
   }
 
   function setupMobileNav(nav) {
@@ -481,9 +494,51 @@
     }).catch(function () { });
   }
 
-  var nav = renderNav();
-  repairLogo();
-  if (nav) setupMobileNav(nav);
+  function setupReadingTools() {
+    var tutorial = document.documentElement.hasAttribute('data-warm-layout') || document.body.classList.contains('course-page');
+    if (tutorial && !document.querySelector('.topbar')) {
+      var menu = document.createElement('div');
+      menu.className = 'atlas-reader-nav';
+      menu.setAttribute('role', 'navigation');
+      menu.setAttribute('aria-label', '阅读导航');
+      [['首页', 'index.html'], ['学习资料', 'knowledge.html#tutorials'], ['章节索引', 'knowledge.html#notes']].forEach(function (item) {
+        var a = document.createElement('a');
+        a.href = new URL(item[1], root).href;
+        a.textContent = item[0];
+        menu.appendChild(a);
+      });
+      document.body.prepend(menu);
+    }
+    if (tutorial || document.querySelector('.docmain')) {
+      var progress = document.createElement('div');
+      progress.className = 'atlas-progress';
+      progress.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(progress);
+      function update() {
+        var height = document.documentElement.scrollHeight - innerHeight;
+        progress.style.transform = 'scaleX(' + (height > 0 ? Math.min(1, Math.max(0, scrollY / height)) : 0) + ')';
+      }
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    }
+    var question = document.querySelector('.qwrap, .problem-wrap');
+    if (!sharedHeader && question && /^problems\//.test(relativePath)) {
+      var back = document.createElement('a');
+      back.className = 'atlas-back';
+      back.href = new URL(/^(?:problems\/(?:lanqiao|algorithm)\/)/.test(relativePath) ? 'bank.html' : 'index.html', location.href).href;
+      back.textContent = '← 返回题库';
+      question.prepend(back);
+    }
+  }
+
+  setupReadingTools();
+  // Astro pages already have the shared, hydrated header and mobile menu.
+  if (!sharedHeader) {
+    var nav = renderNav();
+    repairLogo();
+    if (nav) setupMobileNav(nav);
+  }
   setupSectionNavigation();
   var portalMotion = setupPortalMotion();
   setupLinkTitles();
@@ -493,7 +548,7 @@
     if (event.persisted && portalMotion) portalMotion.restore();
   });
 
-  if (!('serviceWorker' in navigator)) return;
+  if (sharedHeader || !('serviceWorker' in navigator)) return;
   if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
 
   window.addEventListener('load', function () {

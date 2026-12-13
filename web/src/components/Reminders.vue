@@ -1,18 +1,23 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from "vue";
+import { useRotation } from './useRotation';
 import type { Reminder } from "../data/contests";
 const props = defineProps<{
   initial: Reminder[];
   next: number;
   limit: number;
-  deferInitial?: boolean;
+  expandable?: boolean;
 }>();
-const rows = ref(props.deferInitial ? [] : props.initial),
+const rows = ref(props.initial),
   cursor = ref(0),
-  enabled = ref(true),
   ready = ref(false);
+const expanded = ref(false);
+const { enabled, track, progress, pause, next, toggle } = useRotation(
+  'events', computed(() => !expanded.value && rows.value.length > props.limit),
+  () => { cursor.value = cursor.value + props.limit >= rows.value.length ? 0 : cursor.value + props.limit; }, 8000,
+);
 const visible = computed(() =>
-  rows.value.slice(cursor.value, cursor.value + props.limit),
+  expanded.value ? rows.value : rows.value.slice(cursor.value, cursor.value + props.limit),
 );
 const suffixes = [
   "报名24小时内截止",
@@ -25,40 +30,22 @@ const suffixes = [
 ];
 function meta(row: Reminder) {
   const suffix = suffixes.find((value) => row.title.endsWith(value)) ?? "";
-  const track = suffix ? row.title.slice(0, -suffix.length) : row.title;
   const urgent = /截止|即将|备赛/.test(suffix);
   return {
     date: row.when.replace(/-/g, "."),
-    track,
-    label: suffix || "待确认",
+    title: suffix ? row.title.slice(0, -suffix.length) : row.title,
+    label: suffix,
     tone: urgent ? "urgent" : "open",
   };
 }
 let frames: { from: number; items: Reminder[] }[] | undefined,
   busy = false,
   timer: ReturnType<typeof setInterval>;
-let lastMove = 0,
-  retryAt = 0;
-function advance() {
-  cursor.value =
-    cursor.value + props.limit >= rows.value.length
-      ? 0
-      : cursor.value + props.limit;
-  lastMove = Date.now();
-}
-function toggle() {
-  enabled.value = !enabled.value;
-  try {
-    localStorage.setItem("zyyc.rotate.events", String(enabled.value));
-  } catch {}
-}
-function preference() {
-  try { enabled.value = localStorage.getItem('zyyc.rotate.events') !== 'false'; } catch {}
-}
+let retryAt = 0;
 async function tick() {
   const now = Date.now();
   if (
-    (props.deferInitial || (now >= props.next && props.next > 0)) &&
+    now >= props.next && props.next > 0 &&
     !frames &&
     !busy &&
     now >= retryAt
@@ -77,14 +64,9 @@ async function tick() {
     frames?.findLast((f) => f.from <= now)?.items ?? props.initial;
   rows.value = current.filter((r) => r.until > now);
   if (cursor.value >= rows.value.length) cursor.value = 0;
-  if (enabled.value && !document.hidden && Date.now() - lastMove >= 12000)
-    advance();
 }
 onMounted(() => {
-  preference();
-  window.addEventListener('study-records-change', preference);
   ready.value = true;
-  lastMove = Date.now();
   void tick();
   timer = setInterval(tick, 1000);
   document.addEventListener("visibilitychange", tick);
@@ -92,29 +74,42 @@ onMounted(() => {
 onUnmounted(() => {
   clearInterval(timer);
   document.removeEventListener("visibilitychange", tick);
-  window.removeEventListener('study-records-change', preference);
 });
 </script>
 <template>
   <div class="reminder-list">
-    <article
-      v-for="r in visible"
-      :key="r.link + r.title"
-      class="reminder-item"
-      :data-tone="meta(r).tone"
-    >
-      <div class="reminder-date">
-        <time>{{ meta(r).date }}</time>
-        <small>{{ meta(r).track }}</small>
-      </div>
-      <div class="reminder-copy">
-        <a class="reminder-title" :href="r.link">{{ r.name }} · {{ r.title }}</a>
-        <small>{{ meta(r).track }}</small>
-      </div>
-      <span class="portal-state" :class="meta(r).tone">{{ meta(r).label }}</span>
-    </article>
+    <div ref="track" class="rotation-window" @pointerenter="pause" @pointerleave="pause" @focusin="pause" @focusout="pause">
+      <Transition name="turn" @before-leave="el => el.setAttribute('inert', '')">
+        <div :key="cursor" class="reminder-sheet">
+          <article
+            v-for="r in visible"
+            :key="r.link + r.title"
+            class="reminder-item"
+            :data-tone="meta(r).tone"
+          >
+            <div class="reminder-date">
+              <time>{{ meta(r).date }}</time>
+            </div>
+            <div class="reminder-copy">
+              <a class="reminder-title" :href="r.link">{{ r.name }}{{ meta(r).title ? ' · ' + meta(r).title : '' }}<span v-if="meta(r).label" class="portal-state" :class="meta(r).tone">{{ meta(r).label }}</span></a>
+            </div>
+          </article>
+        </div>
+      </Transition>
+      <i v-if="enabled && !expanded && rows.length > limit" class="rotation-progress" :class="{ 'at-start': progress === 0 }" aria-hidden="true" :style="{ transform: 'scaleX(' + progress + ')' }"></i>
+    </div>
     <p v-if="ready && !rows.length" class="portal-empty">
-      暂无有效的近期赛程。
+      暂无近期提醒。<a class="detail-jump" href="/contests.html#practice">浏览赛事目录 →</a>
     </p>
+    <div v-if="ready && rows.length > limit" class="reminder-controls">
+      <template v-if="!expanded">
+        <span>{{ cursor / limit + 1 }} / {{ Math.ceil(rows.length / limit) }}</span>
+        <button type="button" @click="next">下一组 →</button>
+        <button type="button" :aria-pressed="!enabled" @click="toggle">{{ enabled ? '暂停轮换' : '继续轮换' }}</button>
+      </template>
+      <button v-if="expandable" type="button" :aria-expanded="expanded" @click="expanded = !expanded">
+        {{ expanded ? '收起提醒' : '展开全部 ' + rows.length + ' 条' }}
+      </button>
+    </div>
   </div>
 </template>

@@ -46,7 +46,7 @@ onMounted(async () => {
     :title="`GitHub 仓库 · Star ${count}`"
   >
     <span class="portal-footer-stars">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
         <path d="m12 3 2.7 5.47 6.03.88-4.36 4.25 1.03 6-5.4-2.84-5.4 2.84 1.03-6-4.36-4.25 6.03-.88L12 3Z" />
       </svg>
       <span>{{ count }}</span>

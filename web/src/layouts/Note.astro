@@ -1,20 +1,25 @@
 ---
 import Site from "./Site.astro";
+import { courses } from '../data/articles';
 interface Props {
   frontmatter: { title: string; type: string; topic: string; course: string };
 }
 const { title, type, topic, course } = Astro.props.frontmatter;
+const guide = courses.find(item => item.name === course);
 ---
 
-<Site title={title} section="研习录">
-  <p>
-    <a href="/knowledge.html#notes">研习录 / {type}</a>
+<Site title={title} section="研习录" bodyClass="reading-page">
+  <p class="edition">
+    <a href="/knowledge.html#notes">学习资料</a> / {type}
   </p>
   <article>
-    <h1>{title}</h1>
+    <h1 class="note-title">{title}</h1>
     <p class="muted">
-      {topic} · {course}
+      {topic} · <a class="text-link" href={guide?.href ?? '/knowledge.html#tutorials'}>{course} ↗</a>
     </p>
     <slot />
   </article>
 </Site>
+<style>
+  .reading-page article .note-title { margin:14px 0 0; font-size:clamp(30px,3.5vw,50px); }
+</style>

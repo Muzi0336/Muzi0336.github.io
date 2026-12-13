@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from "vue";
 
+import FeatureFinder from './FeatureFinder.vue';
+
 defineProps<{ section: string }>();
+const labels: Record<string, string> = { 竞赛志: '赛事与真题', 研习录: '学习资料', 温故集: '错题本' };
 const links = [
   ["首页", "/"],
   ["竞赛志", "/contests.html"],
@@ -11,13 +14,17 @@ const links = [
   ["设置", "/tools/settings/index.html"],
 ];
 const open = ref(false);
+const toggle = ref<HTMLButtonElement>();
 
 function close() {
   open.value = false;
 }
 
 function onKeydown(event: KeyboardEvent) {
-  if (event.key === "Escape" && open.value) close();
+  if (event.key === "Escape" && open.value) {
+    close();
+    toggle.value?.focus();
+  }
 }
 
 onMounted(() => {
@@ -33,13 +40,11 @@ onUnmounted(() => {
 <template>
   <header class="topbar" :data-nav-open="open ? 'true' : 'false'">
     <a class="brand" href="/" title="朝云暮辞首页">
-      <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-        <path d="M10 4H4v22h6M20 4h6v22h-6" />
-        <path d="M17.5 9.5 12.5 20.5" stroke-width="1.6" />
-      </svg>
-      <span class="brand-text"><b>朝云暮辞</b><small>Zhaoyun Muci</small></span>
+      <svg viewBox="0 0 36 36" aria-hidden="true" fill="currentColor"><path d="M2 33V16a16 16 0 0 1 32 0v17H24V16a6 6 0 0 0-12 0v17Z"/><path fill="#ee5827" d="M14 33V23h8v10z"/></svg>
+      <span class="brand-text"><b>朝云暮辞</b><small>COMPETITION ATLAS</small></span>
     </a>
     <button
+      ref="toggle"
       class="nav-toggle"
       type="button"
       aria-controls="site-primary-nav"
@@ -62,8 +67,9 @@ onUnmounted(() => {
         :aria-current="section === name ? 'page' : undefined"
         @click="close"
       >
-        {{ name }}
+        {{ labels[name] ?? name }}
       </a>
     </nav>
+    <FeatureFinder @open="close" />
   </header>
 </template>

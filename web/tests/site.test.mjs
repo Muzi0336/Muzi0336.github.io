@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { load } from "cheerio";
 import rules from "../../assets/notices/contest-schedule.js";
@@ -18,11 +18,48 @@ test("all six public entry points use the generated layout", () => {
   ]) {
     const $ = load(read(path));
     assert.equal($("main#main h1").length, 1, path);
-    assert.equal($("header nav a").length, 6, path);
+    assert.deepEqual($("header.topbar nav a").map((_, a) => $(a).attr("href")).get(), [
+      "/", "/contests.html", "/knowledge.html", "/tools/mistakes/index.html", "/ai.html", "/tools/settings/index.html",
+    ], path);
     assert.doesNotMatch(
       read(path),
       /assets\/notices\/data\.js|registry\.npmmirror\.com/,
     );
+  }
+});
+test('standalone pages keep the shared header, footer, section and public links', () => {
+  const home = load(read('index.html'));
+  const routes = home('.topbar nav a').map((_, a) => home(a).attr('href')).get();
+  for (const file of readdirSync(base, { recursive: true })) {
+    const path = file.replaceAll('\\', '/');
+    if (!path.endsWith('.html') || ['settings.html', 'tools/mistakes.html'].includes(path)) continue;
+    const $ = load(read(path));
+    assert.equal($('astro-island header.topbar').length, 1, path);
+    assert.deepEqual($('.topbar nav a').map((_, a) => $(a).attr('href')).get(), routes, path);
+    assert.equal($('body > footer.portal-footer').length, 1, path);
+    assert.equal($('#main').length, 1, path);
+    if ($('.course-reader').length) {
+      assert.equal($('.course-reader script[src$="/js/site.js"]').length, 1, path);
+      assert.equal($('body > .unit, body > .content').length, 0, path);
+    }
+    $('.course-outline a').each((_, link) => {
+      const target = $(link).attr('href').slice(1);
+      assert.ok($('[id]').toArray().some(el => el.attribs.id === target), path + ' → ' + target);
+    });
+    const active = $('.topbar [aria-current="page"]').attr('href');
+    if (/^(articles|problems\/algorithm)\//.test(path)) assert.equal(active, '/knowledge.html', path);
+    if (/^(problems\/(contest|lanqiao)|assets\/notices)\//.test(path)) assert.equal(active, '/contests.html', path);
+    $('.book-link, .course-turn a, .secondary-mast a').each((_, link) => {
+      const url = new URL($(link).attr('href'), 'https://example.org/' + path);
+      assert.ok(existsSync(resolve(base, '.' + decodeURIComponent(url.pathname))), path + ' → ' + url.pathname);
+    });
+  }
+  for (const id of ['algorithm-competition', 'data-structures', 'frontend', 'fullstack']) {
+    const path = 'articles/' + id + '/index.html';
+    const original = load(readFileSync(resolve('..', path), 'utf8'));
+    const expected = original('a.idx-row, a.file-card, a.card').map((_, a) => '/articles/' + id + '/' + original(a).attr('href')).get();
+    const $ = load(read(path));
+    assert.deepEqual($('.book-link').map((_, a) => $(a).attr('href')).get(), expected, path);
   }
 });
 test("HTML alone contains reminders, all directory pages and reachable course chapters", () => {

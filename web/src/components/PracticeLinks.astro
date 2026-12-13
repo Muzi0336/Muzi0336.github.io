@@ -1,0 +1,16 @@
+---
+import { ArrowUpRight, BookOpenCheck, CodeXml, History } from 'lucide-vue-next';
+const links = [
+  { title: '蓝桥杯', hint: '省赛 / 国赛', href: '/problems/lanqiao/index.html', icon: BookOpenCheck },
+  { title: '计算机挑战赛', hint: '按语言选题', href: '/problems/contest/languages.html#languages', icon: CodeXml },
+  { title: '错题本', hint: '复习队列', href: '/tools/mistakes/index.html', icon: History },
+];
+---
+<section id="papers" class="practice" aria-labelledby="papers-title">
+  <div class="desk-head"><h2 id="papers-title">真题练习</h2><a href="/problems/lanqiao/bank.html">蓝桥杯全题库 ↗</a></div>
+  <nav aria-label="竞赛真题与复习">
+    {links.map(({title,hint,href,icon: Icon}) => (
+      <a href={href}><Icon size={22} strokeWidth={1.7} aria-hidden="true" /><strong>{title}</strong><small>{hint}</small><ArrowUpRight size={19} aria-hidden="true" /></a>
+    ))}
+  </nav>
+</section>

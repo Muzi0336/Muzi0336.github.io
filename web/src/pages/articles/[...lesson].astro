@@ -1,0 +1,199 @@
+---
+import bookStyles from '../../../../articles/fullstack/assets/book.css?raw';
+import Site from '../../layouts/Site.astro';
+import ChapterMark from '../../components/ChapterMark.astro';
+import { guides } from '../../data/guides';
+import { standalone } from '../../data/standalone';
+import '../../styles/secondary.css';
+
+export function getStaticPaths() {
+  return guides.flatMap((guide) =>
+    ['index.html', ...guide.chapters.map((c) => c.file)].map((file) => ({
+      params: { lesson: file === 'index.html' ? guide.id : `${guide.id}/${file.slice(0, -5)}` },
+      props: { guide, file },
+    })),
+  );
+}
+const { guide, file } = Astro.props;
+const { chapters, groups, id, name, resources } = guide;
+const index = chapters.findIndex((c) => c.file === file);
+const chapter = chapters[index];
+const web = id === 'frontend' || id === 'fullstack';
+const reader = chapter && standalone(`articles/${id}/${file}`);
+// Older full-stack pages link to stale fragment names and use a different
+// chapter order. Derive their contents from the actual targets in the lesson.
+const fullstack = id === 'fullstack';
+const outline =
+  reader && fullstack
+    ? reader
+        .$('h1[id], h2[id], details[id] > summary, div[id] > h2:not([id]), section[id] > h2:not([id])')
+        .toArray()
+        .map((node) => {
+          const el = reader.$(node);
+          const anchor = el.attr('id') ?? el.parent().attr('id');
+          const label = el
+            .text()
+            .trim()
+            .replace(/^\d+(?:\.\d+)+\s*/, '')
+            .split('——')[0];
+          return { anchor, label };
+        })
+        .filter((item) => item.label && item.anchor)
+    : [];
+const content =
+  reader &&
+  reader.contentWithout(
+    [
+      'body > .back-float',
+      'body > h1:not([id])',
+      'body > .content > h1:not([id])',
+      'body > .container > .hero > h1',
+      '.docmain > .doc-title',
+      '.docmain > .doc-eyebrow',
+      '.docmain > .qnav',
+      '.docnav > .back',
+      ...(fullstack ? ['body > nav', 'div.nav-links:has(a[href$=".html"])'] : []),
+    ].join(', '),
+  );
+const credit = {
+  description: guide.source,
+  bottom: web ? '前端与全栈开发笔记' : '笔记仅供学习参考，原文以 dotcpp 站点为准。',
+  links: [
+    ['学习资料', '/knowledge.html'],
+    ...guides.filter((g) => g !== guide).map((g) => [g.name, g.href]),
+    ['算法题库', '/problems/algorithm/index.html'],
+  ],
+};
+const topics =
+  groups.length > 1
+    ? groups.map((group, i) => [group.name, `#group-${i}`])
+    : [
+        ['从第一章开始', chapters[0].file],
+        ['算法题库', '/problems/algorithm/index.html'],
+      ];
+---
+
+<Site
+  title={chapter ? `${chapter.title} · ${name}` : name}
+  section="研习录"
+  credit={credit}
+  standalone={!!reader}
+  bodyClass={chapter ? 'secondary course-page' : 'secondary course-index'}
+>
+  <Fragment
+    slot="head"
+    set:html={reader?.head
+      .toArray()
+      .map((node) => {
+        // The old examples use bare nav/header/button selectors. Keep them inside the lesson.
+        if (node.attribs.href === 'assets/book.css') return `<style>.course-reader {${bookStyles}}</style>`;
+        if (web && node.tagName === 'style')
+          return `<style>.course-reader {${reader.$(node).text()}}</style>`;
+        return reader.$.html(node);
+      })
+      .join('')}
+  />
+  {!reader ? (
+    <>
+      <header class="page-mast secondary-mast">
+        <div>
+          <p class="edition">
+            <a href="/knowledge.html#tutorials">学习资料</a> / 教程
+          </p>
+          <h1>{name}</h1>
+        </div>
+        <ChapterMark kind="study" />
+        <nav aria-label="课程导航">
+          {topics.map(([label, url]) => (
+            <a href={url}>{label}</a>
+          ))}
+        </nav>
+      </header>
+      {groups.map((group, i) => (
+        <section id={`group-${i}`} class="portal-section course-group">
+          <div class="desk-head">
+            <h2>{group.name}</h2>
+            <span>
+              {group.items.length} {web ? '篇' : '章'}
+            </span>
+          </div>
+          <ol class="book-list" start={group.items[0].number}>
+            {group.items.map((item) => (
+              <li data-volume={id}>
+                <a class="book-link" href={item.href}>
+                  <span class="spine" aria-hidden="true">
+                    {String(item.number).padStart(2, '0')}
+                  </span>
+                  <span>
+                    <b>{item.title}</b>
+                    <small>{[item.count, item.summary].filter(Boolean).join(' · ')}</small>
+                  </span>
+                  <svg
+                    width="21"
+                    height="21"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 18 18 6M6 6h12v12" />
+                  </svg>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+      {!!resources.length && (
+        <section class="portal-section">
+          <div class="desk-head">
+            <h2>参考资料</h2>
+          </div>
+          <div class="course-resources">
+            {resources.map((r) => (
+              <a class="text-link" href={r.href}>
+                {r.name} ↗
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+    </>
+  ) : (
+    <Fragment>
+      <div id="main" class="portal-main reader-heading">
+        <p class="edition">
+          <a href="/knowledge.html#tutorials">学习资料</a> / <a href={guide.href}>{name}</a> / 第 {index + 1}{' '}
+          {web ? '篇' : '章'}
+        </p>
+        <h1>{chapter.title}</h1>
+        <a class="text-link" href={guide.href}>
+          全部章节 ↗
+        </a>
+      </div>
+      {!!outline.length && (
+        <nav class="portal-main course-outline" aria-label="本篇目录">
+          {outline.map(({ anchor, label }) => (
+            <a href={'#' + anchor}>{label}</a>
+          ))}
+        </nav>
+      )}
+      {web ? (
+        <atlas-reader
+          role={reader.$('body > main').length ? undefined : 'main'}
+          class:list={['course-reader', id, { 'with-index': reader.$('body > nav').length }]}
+          set:html={content}
+        />
+      ) : (
+        <Fragment set:html={content} />
+      )}
+      <nav class="portal-main course-turn" aria-label="翻阅章节">
+        {index > 0 && <a href={chapters[index - 1].href}>← {chapters[index - 1].title}</a>}
+        <a href={guide.href}>回到目录</a>
+        {index + 1 < chapters.length && <a href={chapters[index + 1].href}>{chapters[index + 1].title} →</a>}
+      </nav>
+    </Fragment>
+  )}
+  <Fragment slot="after" set:html={reader?.after} />
+</Site>

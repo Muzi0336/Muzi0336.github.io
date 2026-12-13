@@ -53,10 +53,60 @@ try {
       frames[1].items.slice(0, 2).map((i) => `${i.name} · ${i.title}`),
     );
   }
+  const stars = page.locator('.portal-footer-stars svg');
+  assert.ok((await stars.boundingBox()).width <= 18);
+  const pick = page.getByRole('group', { name: '课程选读' });
+  await pick.scrollIntoViewIfNeeded();
+  await page.mouse.move(2, 2);
+  const picking = pick.locator('a:not([inert])');
+  await pick.getByRole('button', { name: '暂停轮换' }).waitFor();
+  const original = await picking.textContent();
+  await picking.hover();
+  await page.clock.runFor(11000);
+  assert.equal(await picking.textContent(), original);
+  await page.mouse.move(2, 2);
+  await page.clock.runFor(11000);
+  assert.notEqual(await picking.textContent(), original);
+  await pick.getByRole('button', { name: '暂停轮换' }).click();
+  const paused = await picking.textContent();
+  await page.clock.runFor(11000);
+  assert.equal(await picking.textContent(), paused);
+  await pick.getByRole('button', { name: '下一项' }).click();
+  assert.notEqual(await picking.textContent(), paused);
+  await pick.getByRole('button', { name: '继续轮换' }).click();
+  await page.keyboard.press("Control+k");
+  const finder = page.getByRole("dialog", { name: "查找网站功能" });
+  const field = finder.getByRole("searchbox");
+  await field.fill("蓝桥 真题");
+  assert.equal(await finder.getByRole("link").count(), 1);
+  await field.press("Enter");
+  await page.waitForURL("**/problems/lanqiao/index.html");
   await page.goto("/contests.html");
+  await page.getByRole("button", { name: "找功能" }).click();
+  await field.fill("不存在的功能");
+  await finder.getByText("清空搜索，查看全部功能").click();
+  await field.press("Escape");
+  await finder.waitFor({ state: "hidden" });
+  const expand = page.locator(".reminder-controls [aria-expanded]");
+  if (await expand.count()) {
+    await expand.click();
+    assert.ok((await page.locator(".reminder-item").count()) > 2);
+    await expand.click();
+    assert.equal(await page.locator(".reminder-item").count(), 2);
+  }
+  const directory = JSON.parse(readFileSync(resolve('../.cache/web-site/data/contests.json'), 'utf8'));
+  assert.equal(await page.locator('.contest-directory-categories b').textContent(), String(directory.length));
   const deadlineFilter = page.getByRole("button", { name: /报名截止/ });
   await deadlineFilter.click();
   assert.equal(await deadlineFilter.getAttribute("aria-pressed"), "true");
+  const deadlines = directory.filter((row) => Number.isFinite(row.deadlineTime));
+  await page.waitForFunction((count) =>
+    document.querySelectorAll('#practice [data-contest-row]').length === count &&
+    !document.querySelector('.contest-directory-summary')?.textContent.includes('正在读取'), deadlines.length);
+  assert.deepEqual(
+    await page.locator('#practice [data-contest-row]').evaluateAll((rows) => rows.map((row) => row.dataset.contestRow)),
+    deadlines.map((row) => row.id),
+  );
   await page.getByRole("button", { name: "全部", exact: true }).click();
   const search = page.getByRole("searchbox");
   await search.fill("蓝桥");
@@ -67,13 +117,60 @@ try {
     await page.locator("#practice [data-contest-row]").first().getAttribute("data-contest-row"),
     "lanqiao",
   );
+  await search.fill("不存在的赛事");
+  await page.getByText(/没有匹配的赛事/).waitFor();
+  await page.getByRole("button", { name: "清空筛选" }).click();
+  assert.equal(await search.inputValue(), "");
+  await page.goto('/knowledge.html');
+  const chapter = page.locator('#notes li a').first();
+  const title = await chapter.textContent();
+  await page.getByRole('searchbox', { name: '搜索教程或章节' }).fill(title);
+  const match = page.locator('.chapter-matches a').first();
+  await match.waitFor();
+  assert.equal(await match.getAttribute('href'), await chapter.getAttribute('href'));
+  await page.getByRole('link', {name:'章节索引', exact:true}).click();
+  await page.locator('#notes[open]').waitFor();
+  await page.goto('/contests/archive.html');
+  const archiveSearch = page.getByRole('searchbox', { name: '搜索公告标题' });
+  const notices = page.locator('.archive-list a:visible');
+  const total = await notices.count();
+  assert.ok(total > 0);
+  await archiveSearch.fill('不存在的测试公告');
+  assert.equal(await notices.count(), 0);
+  await page.getByText(/没有匹配的公告/).waitFor();
+  await archiveSearch.clear();
+  assert.equal(await notices.count(), total);
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/articles/algorithm-competition/index.html');
+  await page.locator('.book-link').first().click();
+  await page.waitForURL('**/articles/algorithm-competition/ch01.html');
+  await page.locator('.finder-trigger').waitFor();
+  await page.locator('.nav-toggle').click();
+  await page.locator('.topbar a[aria-current="page"]').waitFor();
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Control+k');
+  await field.fill('通用算法题库');
+  await field.press('Enter');
+  await page.waitForURL('**/problems/algorithm/index.html');
+  await page.locator('.secondary-mast a[href="bank.html"]').click();
+  await page.locator('#list a.arow').first().click();
+  await page.locator('.qtitle').waitFor();
+  await page.locator('.finder-trigger').click();
+  await field.waitFor();
+  await page.keyboard.press('Escape');
   for (const path of [
     "/",
     "/contests.html",
     "/knowledge.html",
     "/ai.html",
     "/tools/mistakes/index.html",
+    "/articles/data-structures/ch02.html",
+    "/articles/algorithm-competition/ch01.html",
+    "/articles/fullstack/2-git-Git入门与协作.html",
+    "/articles/fullstack/4-nextjs-18样式与资源处理.html",
+    "/problems/contest/languages.html",
+    "/problems/lanqiao/index.html",
+    "/problems/algorithm/index.html",
     "/tools/settings/index.html",
   ]) {
     await page.goto(path);
@@ -132,7 +229,7 @@ try {
   await ctx.setOffline(false);
   assert.deepEqual(errors, []);
   console.log(
-    "Passed: timeline, search, six mobile routes, v1 import, v2 export, cache isolation, offline revisit.",
+    "Passed: timeline, search, mobile portal, reader and practice routes, v1 import, v2 export, cache isolation, offline revisit.",
   );
 } finally {
   await ctx.close();

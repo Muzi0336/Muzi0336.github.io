@@ -1,0 +1,127 @@
+---
+import { readdirSync } from 'node:fs';
+import { sep } from 'node:path';
+import Site from '../layouts/Site.astro';
+import ChapterMark from '../components/ChapterMark.astro';
+import { standalone } from '../data/standalone';
+import '../styles/secondary.css';
+
+export function getStaticPaths() {
+  const problems = readdirSync('../problems', { recursive: true, encoding: 'utf8' })
+    .filter((file) => /^(algorithm|contest|lanqiao)[\\/](?:(cpp|java|python)[\\/])?[a-z]+\.html$/.test(file))
+    .map((file) => `problems/${file.split(sep).join('/')}`);
+  return [...problems, 'assets/notices/detail.html', 'tools/mistakes/classic.html', '404.html'].map(
+    (path) => ({
+      params: { secondary: path.replace(/(?:\/index)?\.html$/, '') },
+      props: { path },
+    }),
+  );
+}
+const { path } = Astro.props;
+const review = path === 'tools/mistakes/classic.html';
+const study = path.startsWith('problems/algorithm/');
+const challenge = path.startsWith('problems/contest/');
+const notice = path.startsWith('assets/notices/');
+const { $, title, head, contentWithout, after, credit } = standalone(
+  review ? 'tools/mistakes/index.html' : path,
+);
+const section = study ? '研习录' : review ? '温故集' : path === '404.html' ? '' : '竞赛志';
+const parent = study
+  ? ['学习资料', '/knowledge.html#algorithm']
+  : review
+    ? ['错题本', '/tools/mistakes/index.html']
+    : ['赛事与真题', '/contests.html#papers'];
+const mastSelector = 'body > main > :is(.hero, .ar-hero, .hub-hero, .page-intro, .bank-back)';
+const hero = $(mastSelector).not('.bank-back').first();
+const names: Record<string, string> = {
+  'problems/algorithm/lab.html': '算法动画',
+  'problems/algorithm/paths.html': '学习路径',
+  'problems/algorithm/learn.html': '算法文档',
+  'tools/mistakes/classic.html': '错题复习',
+};
+const heading = names[path] || hero.find('h1').text().trim();
+const links = study
+  ? [
+      ['算法题库', 'index.html'],
+      ['全部题目', 'bank.html'],
+      ['学习路径', 'paths.html'],
+      ['算法文档', 'learn.html'],
+      ['算法动画', 'lab.html'],
+    ]
+  : challenge
+    ? [
+        [
+          '按语言选题',
+          path.endsWith('languages.html') ? '#languages' : '/problems/contest/languages.html#languages',
+        ],
+        ...(path.endsWith('languages.html') ? [['C 语言真题', 'index.html']] : []),
+        ['赛事详情', '/contests/computer-challenge.html'],
+      ]
+    : review
+      ? [['新版错题本', '/tools/mistakes/index.html']]
+      : [
+          ['年份归档', 'index.html'],
+          ['全部题目', 'bank.html'],
+        ];
+const stats = hero.children('.hero-stat, .ar-stat, .hero-stats');
+const dynamicLabel = hero.find('.eyebrow[id]');
+const intro = hero.find('.lede[id], .summary-line');
+// Move the data hooks with the masthead; leave the filters, render targets and
+// their scripts intact, including old #main targets populated by the question UI.
+let body = contentWithout(mastSelector);
+if (!$('body > main').length) body = body.replace(/^<div\b/, '<div role="main"');
+if (!$('#main').length && !heading) body = body.replace(/^<(main|div)\b/, '<$1 id="main"');
+---
+
+<Site
+  title={title}
+  section={section}
+  bodyClass={`secondary practice-page ${$('body').attr('class')?.replace('portal-page', '').trim() || ''}`}
+  credit={credit}
+  standalone
+>
+  <Fragment
+    slot="head"
+    set:html={head
+      .toArray()
+      .map((n) => $.html(n))
+      .join('')}
+  />
+  {heading && (
+    <div class="portal-main" id="main">
+      <header class="page-mast secondary-mast">
+        <div>
+          <p class="edition">
+            <a href={parent[1]}>{parent[0]}</a> /{' '}
+            {dynamicLabel.length > 0 && <span hidden id={dynamicLabel.attr('id')} />}
+            <span>{study ? '算法训练' : review ? '复习队列' : challenge ? '计算机挑战赛' : '蓝桥杯'}</span>
+          </p>
+          <h1 id={hero.find('h1').attr('id')}>{heading.replace('计算机挑战赛 · ', '')}</h1>
+        </div>
+        <ChapterMark kind={study ? 'study' : review ? 'archive' : 'contest'} />
+        <nav aria-label="栏目导航">
+          {links
+            .filter(([, url]) => !path.endsWith('/' + url))
+            .map(([label, url]) => (
+              <a href={url}>{label}</a>
+            ))}
+        </nav>
+      </header>
+      {(stats.length > 0 || intro.length > 0) && (
+        <div class="practice-summary">
+          <Fragment set:html={intro.toString()} />
+          <Fragment set:html={stats.toString()} />
+        </div>
+      )}
+    </div>
+  )}
+  {notice && (
+    <nav class="portal-main notice-return">
+      <a class="text-link" href="/contests/archive.html">
+        ← 公告档案
+      </a>
+    </nav>
+  )}
+  <Fragment set:html={body} />
+  <Fragment slot="after" set:html={after} />
+</Site>

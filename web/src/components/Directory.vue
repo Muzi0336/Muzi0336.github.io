@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
-import type { Row } from "../data/contests";
+import type { Row, directoryStats } from "../data/contests";
 
 const props = defineProps<{
   initial: Row[];
   count: number;
   page: number;
   size: number;
-  domains: Array<{ key: string; label: string }>;
+  stats: typeof directoryStats;
 }>();
 const q = ref("");
 const category = ref("");
@@ -34,10 +34,6 @@ const result = computed(() => {
       .includes(needle);
   });
 });
-const activeCount = computed(() => source.value.filter((row) => row.tone === "open" || row.tone === "urgent").length);
-const deadlineCount = computed(() => source.value.filter((row) => Number.isFinite(row.deadlineTime)).length);
-const pendingCount = computed(() => source.value.filter((row) => row.tone === "neutral").length);
-const endedCount = computed(() => source.value.filter((row) => row.tone === "ended").length);
 
 async function load() {
   if (!filtering.value || all.value || loading.value) return;
@@ -54,6 +50,13 @@ async function load() {
   }
 }
 
+function resetFilters() {
+  q.value = "";
+  category.value = "";
+  state.value = "all";
+  error.value = false;
+}
+
 function setCategory(value: string) {
   category.value = value;
   void load();
@@ -62,10 +65,6 @@ function setCategory(value: string) {
 function setState(value: string) {
   state.value = value;
   void load();
-}
-
-function isOpen(index: number) {
-  return filtering.value ? index === 0 : index === 0 && props.page === 1;
 }
 
 onMounted(() => {
@@ -77,24 +76,24 @@ onMounted(() => {
   <div v-if="ready" class="contest-directory-toolbar">
     <div class="contest-directory-categories" role="group" aria-label="赛事分类">
       <button type="button" :aria-pressed="category === ''" @click="setCategory('')">
-        全部 <b>{{ source.length }}</b>
+        全部 <b>{{ count }}</b>
       </button>
       <button
-        v-for="item in domains"
+        v-for="item in stats.categories"
         :key="item.key"
         type="button"
         :aria-pressed="category === item.key"
         @click="setCategory(item.key)"
       >
-        {{ item.label }} {{ source.filter((row) => row.category === item.key).length }}
+        {{ item.label }} {{ item.count }}
       </button>
     </div>
     <label class="contest-directory-search">
-      <span>搜索赛事</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
       <input
         v-model="q"
         type="search"
-        placeholder="赛事、赛道或关键词"
+        :placeholder="`搜索 ${count} 项赛事、赛道或关键词`"
         autocomplete="off"
         aria-label="搜索赛事或赛道"
         @input="load"
@@ -102,39 +101,41 @@ onMounted(() => {
     </label>
     <div class="contest-directory-filters" role="group" aria-label="筛选赛事状态">
       <button type="button" :aria-pressed="state === 'all'" @click="setState('all')">全部</button>
-      <button type="button" :aria-pressed="state === 'active'" @click="setState('active')">当前 {{ activeCount }}</button>
-      <button type="button" :aria-pressed="state === 'deadline'" @click="setState('deadline')">报名截止 {{ deadlineCount }}</button>
-      <button type="button" :aria-pressed="state === 'pending'" @click="setState('pending')">待补充 {{ pendingCount }}</button>
-      <button type="button" :aria-pressed="state === 'ended'" @click="setState('ended')">已结束 {{ endedCount }}</button>
+      <button type="button" :aria-pressed="state === 'active'" @click="setState('active')">当前 {{ stats.active }}</button>
+      <button type="button" :aria-pressed="state === 'deadline'" @click="setState('deadline')">报名截止 {{ stats.deadline }}</button>
+      <button type="button" :aria-pressed="state === 'pending'" @click="setState('pending')">待补充 {{ stats.pending }}</button>
+      <button type="button" :aria-pressed="state === 'ended'" @click="setState('ended')">已结束 {{ stats.ended }}</button>
     </div>
     <span class="contest-directory-summary" aria-live="polite">
-      {{ loading ? "正在读取目录…" : error ? "目录未能加载。" : `${result.length} 项赛事` }}
+      {{ !filtering ? `本页 ${result.length} 项，共 ${count} 项` : loading ? "正在读取目录…" : error && filtering ? "目录未能加载。" : !result.length ? "没有匹配的赛事，试试其他关键词。" : `${result.length} 项赛事` }}
     </span>
-    <button v-if="error" class="text-link" type="button" @click="load">重试</button>
+    <button v-if="filtering" class="reset-search" type="button" @click="resetFilters">清空筛选</button>
+    <button v-if="error && filtering" class="text-link" type="button" @click="load">重试</button>
   </div>
 
+  <TransitionGroup name="registry" tag="div" class="registry-list">
   <details
     v-for="(row, index) in result"
     :key="row.id"
     class="contest-entry"
     :data-contest-row="row.id"
-    :open="isOpen(index)"
+    :open="filtering && index === 0"
   >
     <summary class="contest-entry-summary">
       <span class="contest-entry-name">
         <h3>{{ row.name }}</h3>
-        <small>
-          {{ row.domain }} · {{ row.tracks.length }} 个赛道 ·
-          {{ row.tracks.filter((track) => track.timeline.length).length }}/{{ row.tracks.length }} 有赛程 ·
-          {{ row.notices.length }} 条公告
-          · {{ row.sourceLabel }}
-        </small>
+        <small>{{ row.domain }} · {{ row.tracks.length }} 个赛道 · {{ row.notices.length }} 条公告</small>
       </span>
       <span class="contest-entry-now"><small>最近节点</small><b>{{ row.nextNode }}</b></span>
       <span class="portal-state" :class="row.tone">{{ row.statusLabel }}</span>
       <span class="contest-entry-updated">{{ row.noticedAt }}</span>
     </summary>
     <div class="contest-entry-body">
+      <div class="row-actions">
+        <a class="detail-jump" :href="`/contests/${row.id}.html`">赛事详情 →</a>
+        <a v-if="row.id === 'lanqiao'" class="ink-action" href="/problems/lanqiao/index.html">按年份选题 ↗</a>
+        <a v-if="row.id === 'computer-challenge'" class="ink-action" href="/problems/contest/languages.html#languages">按语言选题 ↗</a>
+      </div>
       <div class="contest-entry-head">
         <div>
           <p>{{ row.summary }}</p>
@@ -195,6 +196,7 @@ onMounted(() => {
       </p>
     </div>
   </details>
+  </TransitionGroup>
 
   <nav v-if="ready && !filtering" class="pages directory-island-pages" aria-label="目录分页">
     <a
@@ -227,6 +229,6 @@ onMounted(() => {
 
 .directory-island-pages a[aria-current="page"] {
   background: var(--portal-ink);
-  color: var(--portal-paper);
+  color: var(--portal-ground);
 }
 </style>

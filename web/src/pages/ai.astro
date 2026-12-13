@@ -1,31 +1,21 @@
 ---
+import ChapterMark from '../components/ChapterMark.astro';
 import Site from "../layouts/Site.astro";
 import AiDemo from "../components/AiDemo.vue";
 ---
 
-<Site title="AI问学" section="AI问学" footer="ai">
-  <section class="portal-heading" aria-labelledby="aiTitle">
-    <div class="portal-heading-copy">
-      <p class="portal-context">
-        <span>先试提示</span>
-        <b>再追问</b>
-        <span aria-hidden="true">/</span>
-        <span>回答需回到原题核对</span>
-      </p>
-      <h1 id="aiTitle">AI问学</h1>
-      <p>用真实题目演示怎样把“我不会”拆成可回答的卡点。下方示例是预置内容，不会调用接口。</p>
-    </div>
-    <div class="portal-heading-links" aria-label="AI问学快捷入口">
-      <a href="#demo">交互示例</a>
-      <a href="#setup">配置说明</a>
-    </div>
-  </section>
+<Site title="AI问学" bodyClass="ask-page" section="AI问学" footer="ai">
+  <header class="page-mast">
+    <div><p class="edition">解题演示 / AI TUTOR</p><h1>AI 问学</h1></div>
+    <ChapterMark kind="ask" />
+    <nav aria-label="栏目导航"><a href="/problems/algorithm/q.html?id=269">打开原题 ↗</a><a href="#setup">使用说明</a><a href="/tools/settings/index.html#ai">配置 AI ↗</a></nav>
+  </header>
 
   <section class="portal-section demo-section" id="demo" aria-labelledby="demoTitle">
     <div class="section-heading">
       <div>
-        <h2 id="demoTitle">从《数据加密》的一次卡点开始</h2>
-        <p>左侧是一次真实错误尝试，右侧切换三层回答。每次切换只改变本地预置内容。</p>
+        <h2 id="demoTitle">数据加密 · 提示与解析</h2>
+        <p>切换提示，看看这段代码为什么会出错。演示无需配置，不会调用 AI。</p>
       </div>
     </div>
     <AiDemo client:load />

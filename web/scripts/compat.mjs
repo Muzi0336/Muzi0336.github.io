@@ -1,24 +1,21 @@
 import { resolve } from "node:path";
-import { cpSync, mkdirSync, renameSync, readFileSync, writeFileSync, readdirSync } from "node:fs";
+import { existsSync, cpSync, mkdirSync, renameSync, readFileSync, writeFileSync, readdirSync } from "node:fs";
 import ts from "typescript";
 import pack from "../../.github/scripts/package-site.cjs";
 
 const source = resolve("../.cache/web-compat");
 const out = resolve("../.cache/web-site");
 pack.packageSite({ output: source });
-for (const tool of ["mistakes", "settings"]) {
-  mkdirSync(resolve(out, "tools", tool), { recursive: true });
-  renameSync(
-    resolve(out, "tools", tool + ".html"),
-    resolve(out, "tools", tool, "index.html"),
-  );
+// Astro file format emits /course.html for /course. Preserve public /course/index.html URLs.
+for (const path of readdirSync(out, { recursive: true })) {
+  if (!path.endsWith(".html")) continue;
+  const dir = path.slice(0, -5);
+  if (!existsSync(resolve(source, dir, "index.html"))) continue;
+  mkdirSync(resolve(out, dir), { recursive: true });
+  renameSync(resolve(out, path), resolve(out, dir, "index.html"));
 }
 // The generator owns new routes; the public allowlist supplies only missing legacy resources.
 cpSync(source, out, { recursive: true, force: false, errorOnExist: false });
-cpSync(
-  resolve(source, "tools/mistakes/index.html"),
-  resolve(out, "tools/mistakes/classic.html"),
-);
 const runtimePath = resolve(out, 'assets/records/study-store.js');
 mkdirSync(resolve(out, 'assets/records'), { recursive: true });
 writeFileSync(runtimePath, ts.transpileModule(readFileSync('src/records/runtime.ts', 'utf8'), {

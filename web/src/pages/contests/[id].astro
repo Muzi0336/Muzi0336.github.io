@@ -7,14 +7,20 @@ export function getStaticPaths() {
 const { c } = Astro.props;
 ---
 
-<Site title={c.name} section="竞赛志">
-  <p>
-    <a href="/contests.html#practice">竞赛志 / 赛事目录</a>
-  </p>
+<Site bodyClass="contest-detail" title={c.name} section="竞赛志">
+  <header class="detail-intro">
+    <a href="/contests.html#practice">← 返回赛事目录</a>
   <h1>{c.name}</h1>
   <small>{c.domain}</small>
   <p>{c.summary}</p>
-  {href(c.entry?.href) && <a href={href(c.entry?.href)}>{c.entry?.label}</a>}
+  <nav aria-label="赛事快捷入口">
+    {c.id === 'lanqiao' && <a class="ink-action" href="/problems/lanqiao/index.html">蓝桥杯历年真题 →</a>}
+    {c.id === 'computer-challenge' && <a class="ink-action" href="/problems/contest/languages.html#languages">按语言练真题 →</a>}
+    {href(c.entry?.href) && <a class="paper-action" href={href(c.entry?.href)}>{c.entry?.label}</a>}
+    <a class="detail-jump" href="#announcements">相关公告 ↓</a>
+  </nav>
+  </header>
+  <div class="detail-ledger">
   <section>
     <div class="section-head">
       <h2>赛道与赛程</h2>
@@ -22,6 +28,7 @@ const { c } = Astro.props;
     {(c.tracks ?? []).map((t) => (
       <details id={t.id}>
         <summary>{t.name}</summary>
+        <div class="track-content">
         <p>{t.task}</p>
         {[t.entry, t.practice].map(
           (link) =>
@@ -52,13 +59,16 @@ const { c } = Astro.props;
         ) : (
           <p>暂无已归档的赛程节点。</p>
         )}
+        </div>
       </details>
     ))}
   </section>
   <section>
     <div class="section-head">
-      <h2>相关公告</h2>
+      <h2 id="announcements">相关公告</h2>
+      <a class="detail-jump" href="/contests/archive.html">查全部公告 ↗</a>
     </div>
+    {!notices.some((n) => n.contestId === c.id) && <p>暂无归档公告，请以赛事官网为准。</p>}
     {notices
       .filter((n) => n.contestId === c.id)
       .map((n) => (
@@ -71,4 +81,5 @@ const { c } = Astro.props;
         </div>
       ))}
   </section>
+  </div>
 </Site>

@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 
+import { Search, ArrowUpRight } from 'lucide-vue-next';
+
 type Course = {
   id: string;
   name: string;
@@ -25,6 +27,10 @@ const filtered = computed(() => {
       .includes(needle);
   });
 });
+function matches(course: Course) {
+  const term = query.value.trim().toLowerCase();
+  return term ? course.chapters.filter(c => c.title.toLowerCase().includes(term)) : [];
+}
 function reset() {
   query.value = "";
   topic.value = "all";
@@ -32,57 +38,29 @@ function reset() {
 </script>
 
 <template>
-  <div class="study-directory" data-course>
-    <div class="study-directory-tools">
-      <label class="study-search">
-        <span>搜索教程</span>
-        <input v-model="query" type="search" placeholder="输入标题或章节" autocomplete="off" />
+  <div class="bookshelf" data-course>
+    <div class="book-tools">
+      <label class="book-search">
+        <Search :size="18" aria-hidden="true" />
+        <input v-model="query" type="search" aria-label="搜索教程或章节" placeholder="搜索教程或章节" autocomplete="off" />
       </label>
-      <div class="study-filter-group">
-        <span class="study-filter-label">主题</span>
-        <div class="study-filters" role="group" aria-label="教程主题">
-          <button type="button" :aria-pressed="topic === 'all'" @click="topic = 'all'">全部</button>
-          <button
-            v-for="name in topics"
-            :key="name"
-            type="button"
-            :aria-pressed="topic === name"
-            @click="topic = name"
-          >
-            {{ name }}
-          </button>
-        </div>
+      <div class="book-topics" role="group" aria-label="教程主题">
+        <button v-for="name in ['all', ...topics]" :key="name" type="button" :aria-pressed="topic === name" @click="topic = name">{{ name === 'all' ? '全部' : name }}</button>
       </div>
-      <p class="study-directory-status" aria-live="polite">
-        {{ filtered.length }} 门课程 · {{
-          filtered.reduce((total, course) => total + course.chapters.length, 0)
-        }} 篇章节
-      </p>
+      <small role="status">{{ filtered.length }} 门课程</small>
     </div>
-
-    <ul class="study-list" aria-label="教程与文档目录">
-      <li
-        v-for="course in filtered"
-        :key="course.id"
-        class="study-item"
-        :data-topic="course.topic"
-      >
-        <a class="study-item-link" :href="course.href">
-          <span class="study-item-copy">
-            <span class="study-item-meta">
-              <span>主题：{{ course.topic }}</span>
-              <span>{{ course.type }}</span>
-            </span>
-            <b>{{ course.name }}</b>
-            <span class="study-item-summary">
-              {{ course.chapters.length }} 篇章节，按目录顺序阅读与复习。
-            </span>
-          </span>
-          <span class="study-item-action">阅读教程</span>
+    <TransitionGroup tag="ul" class="book-list" name="books" aria-label="教程与文档目录">
+      <li v-for="course in filtered" :key="course.id" :data-volume="course.id">
+        <a class="book-link" :href="course.href">
+          <span class="spine" aria-hidden="true">{{ String(courses.indexOf(course) + 1).padStart(2, '0') }}</span>
+          <span><b>{{ course.name }}</b><small>{{ course.topic }} · {{ course.chapters.length }} 章</small></span>
+          <ArrowUpRight :size="21" aria-hidden="true" />
         </a>
+        <div v-if="matches(course).length" class="chapter-matches">
+          <a v-for="chapter in matches(course)" :key="chapter.href" :href="chapter.href">{{ chapter.title }} ↗</a>
+        </div>
       </li>
-    </ul>
-
+    </TransitionGroup>
     <div v-if="!filtered.length" class="study-empty">
       <b>没有匹配的教程</b>
       <span>换一个关键词，或回到全部主题。</span>

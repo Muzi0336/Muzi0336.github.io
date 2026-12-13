@@ -10,20 +10,20 @@ import "../../../styles/settings.css";
 <Site title="设置" bodyClass="settings-page" section="设置">
   <div class="set-wrap">
     <header class="set-head">
-      <div class="eyebrow">— SETTINGS / LOCAL ONLY</div>
+      <div class="eyebrow">本机偏好 / SETTINGS</div>
       <h1>设置</h1>
-      <p>学习偏好与站点配置只保存在当前浏览器，不会同步、不会提交到仓库。打开或保存设置页不会自动发送 AI 请求；只有主动测试连接或在题目页发起 AI 操作时，才会把请求发给你选择的供应商。免登录不等于无需配置，请使用单独的限额子 Key。</p>
+      <p>配置与记录仅保存在当前浏览器。只有主动测试连接或提问时才向所选供应商发送请求，请使用独立限额密钥。</p>
       <SettingsBackLink client:load />
     </header>
 
     <div class="set-layout">
       <aside class="set-side">
         <span class="set-side-label">SETTINGS</span>
-        <a href="#ai" class="active">AI 助教</a>
+        <a href="#ai">AI 助教</a>
         <a href="#profile">学习偏好</a>
         <a href="#data">数据与隐私</a>
         <a href="#about">关于本站</a>
-        <div class="set-future">后续的显示、阅读与数据设置会继续加在这里。</div>
+
       </aside>
 
       <div class="set-content">
@@ -41,14 +41,7 @@ import "../../../styles/settings.css";
 
         <section class="set-sec" id="data">
           <header class="set-sec-head"><span class="set-sec-no">03 / DATA</span><h2>数据与隐私</h2></header>
-          <p class="set-sec-desc">这个站点没有账号系统，也不提供付费内容、上传或登录服务。学习偏好、做题进度和代码草稿只存在当前浏览器；清理站点数据或切换浏览器后会丢失。你可以把学习记录导出为 JSON 备份，再通过导入合并到另一份浏览器数据中。AI 配置和 API Key 不包含在备份内。</p>
-          <div class="set-data-list">
-            <div class="set-data-row"><b>学习偏好</b><span>专业与 AI 配置、错题记录分开保存；清除专业不会影响其他资料。</span></div>
-            <div class="set-data-row"><b>做题进度</b><span>保存在当前浏览器；清理站点数据或换浏览器后会丢失，可通过下方 JSON 备份或合并。</span></div>
-            <div class="set-data-row"><b>AI 配置</b><span>只保存在当前浏览器；出于安全考虑，AI 配置和 API Key 永远不导出、不导入。</span></div>
-            <div class="set-data-row"><b>代码草稿</b><span>编程题草稿默认留在本机，不会提交在线评测。</span></div>
-            <div class="set-data-row"><b>站点统计</b><span>不接入账号、不主动上传做题记录。</span></div>
-          </div>
+          <p class="set-sec-desc">清理浏览器数据前请先导出备份。备份不包含 AI 配置或密钥。</p>
           <div class="set-card">
             <div class="set-card-head">
               <span>LOCAL RECORDS / 备份与合并</span>
@@ -58,6 +51,13 @@ import "../../../styles/settings.css";
               <Backup client:load />
             </div>
           </div>
+          <details class="archive-info"><summary>哪些数据保存在本机？</summary><div class="set-data-list">
+            <div class="set-data-row"><b>学习偏好</b><span>专业与 AI 配置、错题记录分开保存；清除专业不会影响其他资料。</span></div>
+            <div class="set-data-row"><b>做题进度</b><span>保存在当前浏览器；清理站点数据或换浏览器后会丢失，可通过上方 JSON 备份或合并。</span></div>
+            <div class="set-data-row"><b>AI 配置</b><span>只保存在当前浏览器；出于安全考虑，AI 配置和 API Key 永远不导出、不导入。</span></div>
+            <div class="set-data-row"><b>代码草稿</b><span>编程题草稿默认留在本机，不会提交在线评测。</span></div>
+            <div class="set-data-row"><b>站点统计</b><span>不接入账号、不主动上传做题记录。</span></div>
+          </div></details>
         </section>
 
         <section class="set-sec" id="about">
@@ -83,6 +83,20 @@ import "../../../styles/settings.css";
       </div>
     </div>
   </div>
+  <script>
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.set-side a'));
+    function indicateSection() {
+      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const current = atBottom ? links.at(-1) : links.filter(link => (document.querySelector(link.hash)?.getBoundingClientRect().top ?? Infinity) <= 160).pop() ?? links[0];
+      for (const link of links) {
+        link.classList.toggle('active', current === link);
+        if (link === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    indicateSection();
+    window.addEventListener('scroll', indicateSection, {passive: true});
+  </script>
 </Site>
 
 <style is:global>
@@ -91,6 +105,14 @@ import "../../../styles/settings.css";
     padding: 0;
   }
 
+  .settings-page .candidate-backup {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
+  }
+  .settings-page .candidate-backup .controls label {
+    min-width: 0;
+    max-width: 100%;
+  }
   .settings-page .candidate-backup > p:first-child {
     margin-top: 0;
   }
