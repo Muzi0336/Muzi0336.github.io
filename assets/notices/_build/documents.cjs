@@ -347,10 +347,14 @@ function extractPdf(buffer, options) {
 function runOcr(file, options) {
   const opts = options || {};
   const command = opts.command || process.env.NOTICE_OCR_COMMAND || 'tesseract';
-  const args = Array.isArray(opts.args)
+  const standardArgs = Array.isArray(opts.args)
     ? opts.args.map((value) => String(value))
     : [file, 'stdout', '-l', opts.language || process.env.NOTICE_OCR_LANGUAGE || 'chi_sim+eng',
       '--psm', String(opts.psm || 6)];
+  const envArgs = process.env.NOTICE_OCR_ARGS
+    ? process.env.NOTICE_OCR_ARGS.split(/\s+/).filter(Boolean)
+    : [];
+  const args = envArgs.length ? envArgs.concat(standardArgs) : standardArgs;
   return new Promise((resolve, reject) => {
     execFile(command, args, {
       timeout: Number(opts.timeoutMs) || 60000,
@@ -441,9 +445,13 @@ function pdfPagesFromText(output, pageCount) {
 function runPdfText(file, options) {
   const opts = options || {};
   const command = opts.command || process.env.NOTICE_PDFTOTEXT_COMMAND || 'pdftotext';
-  const args = Array.isArray(opts.args)
+  const standardArgs = Array.isArray(opts.args)
     ? opts.args.map((value) => String(value))
     : ['-layout', '-enc', 'UTF-8', file, '-'];
+  const envArgs = process.env.NOTICE_PDFTOTEXT_ARGS
+    ? process.env.NOTICE_PDFTOTEXT_ARGS.split(/\s+/).filter(Boolean)
+    : [];
+  const args = envArgs.length ? envArgs.concat(standardArgs) : standardArgs;
   return commandOutput(command, args, {
     timeoutMs: opts.timeoutMs,
     maxBytes: opts.maxBytes
@@ -508,6 +516,7 @@ async function extractPdfWithPoppler(file, options) {
   }
   const textual = await runPdfText(file, {
     command: opts.pdftotextCommand,
+    args: opts.pdftotextArgs,
     timeoutMs: opts.timeoutMs,
     maxBytes: opts.maxBytes,
     pageCount: info.pages

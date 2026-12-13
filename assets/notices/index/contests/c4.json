@@ -11,7 +11,7 @@
   ],
   "entry": {
     "href": "https://www.c4best.cn/",
-    "label": "打开 C4 官网"
+    "label": "打开官网"
   },
   "tracks": [
     {
@@ -456,8 +456,10 @@
     }
   ],
   "source": {
-    "label": "中国高校计算机大赛官网",
+    "label": "中国高校计算机大赛（C4）官网",
     "href": "https://www.c4best.cn/"
   },
-  "archiveOrder": 50
+  "archiveOrder": 50,
+  "spreadsheetEdition": 11,
+  "spreadsheetEvidence": "https://jwc.ustb.edu.cn/docs/2026-04/3a226c8fa31444ada8cc28c67cd16208.pdf"
 }

@@ -10,8 +10,8 @@
     "2012—2026 真题"
   ],
   "entry": {
-    "href": "problems/lanqiao/index.html",
-    "label": "进入蓝桥杯备考"
+    "href": "https://dasai.lanqiao.cn/",
+    "label": "打开官网"
   },
   "tracks": [
     {
@@ -190,7 +190,11 @@
         "extract": {
           "contestId": "lanqiao",
           "trackId": "lanqiao-ai",
-          "matchIds": [1874, 1870, 1872],
+          "matchIds": [
+            1874,
+            1870,
+            1872
+          ],
           "scope": {
             "season": "2026–2027",
             "region": "全国",
@@ -251,7 +255,10 @@
         "extract": {
           "contestId": "lanqiao",
           "trackId": "lanqiao-digital-tech",
-          "matchIds": [1880, 1881],
+          "matchIds": [
+            1880,
+            1881
+          ],
           "scope": {
             "season": "2026–2027",
             "region": "全国",
@@ -393,5 +400,7 @@
       }
     ]
   },
-  "archiveOrder": 1
+  "archiveOrder": 1,
+  "spreadsheetEdition": 18,
+  "spreadsheetEvidence": ""
 }

@@ -17,6 +17,12 @@ function publishedDate(value) {
   return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === date ? date : '';
 }
 
+function unwrapJsonp(text) {
+  const value = String(text || '').trim();
+  const match = value.match(/^[^(]*\(([\s\S]*)\)\s*;?$/);
+  return match ? match[1] : value;
+}
+
 function rowUrl(row, mapping) {
   if (mapping.urlPath) {
     const url = valueAt(row, mapping.urlPath);
@@ -38,7 +44,7 @@ async function collectDetail(stub, options) {
   const directDocument = /\.(?:pdf|docx)(?:$|\?)/i.test(stub.url);
   const extract = Object.assign({}, source.extract, {
     officialId: crypto.createHash('sha256').update(stub.url).digest('hex').slice(0, 20),
-    metadataOnly: true,
+    metadataOnly: source.extract.metadataOnly !== false,
     nonStudent: NON_STUDENT_RE.test(stub.title),
     scope: Object.assign({}, source.extract.scope, {
       season: (stub.title.match(/(?:19|20)\d{2}/) || [''])[0] || source.extract.scope?.season || ''
@@ -47,6 +53,7 @@ async function collectDetail(stub, options) {
   const definition = Object.assign({}, source, { title: stub.title, extract });
   let url = stub.url;
   let bodyHtml = '';
+  let pageHtml = '';
   let title = stub.title;
   let publishedAt = stub.publishedAt || '';
   let attachmentUrls = [];
@@ -54,8 +61,12 @@ async function collectDetail(stub, options) {
     const fetched = await api.fetchText(url, { fetch: opts.fetch, allowedHosts: source.hosts,
       allowInsecureHttp: source.allowInsecureHttp,
       timeoutMs: opts.timeoutMs, maxBytes: opts.maxBytes, fetchAttempts: 1,
-      accept: listing.contentJsonPath && !listing.contentPattern ? 'application/json' : undefined });
+      referer: source.referer,
+      userAgent: source.userAgent,
+      accept: source.accept || (listing.contentJsonPath && !listing.contentPattern
+        ? 'application/json' : undefined) });
     url = fetched.url;
+    pageHtml = fetched.text;
     const match = listing.contentPattern && fetched.text.match(new RegExp(listing.contentPattern, 'i'));
     if (listing.contentPattern && !match) throw new Error('official-list-content-marker-missing');
     bodyHtml = match ? match[1] : fetched.text;
@@ -66,7 +77,7 @@ async function collectDetail(stub, options) {
       if (!title) throw new Error('official-list-content-title-empty');
     }
     if (listing.contentJsonPath) {
-      const payload = JSON.parse(bodyHtml);
+      const payload = JSON.parse(listing.contentJsonp ? unwrapJsonp(bodyHtml) : bodyHtml);
       bodyHtml = valueAt(payload, listing.contentJsonPath);
       if (typeof bodyHtml !== 'string') throw new Error('official-list-content-json-missing');
       if (listing.contentTitleJsonPath) {
@@ -89,7 +100,21 @@ async function collectDetail(stub, options) {
   extract.nonStudent = NON_STUDENT_RE.test(title);
   extract.scope.season = (title.match(/(?:19|20)\d{2}/) || [''])[0] || source.extract.scope?.season || '';
   definition.title = title;
-  let item = api.parseGenericHtml(bodyHtml, { url, sourceDefinition: definition });
+  let item = api.parseGenericHtml(bodyHtml, {
+    url,
+    sourceDefinition: definition,
+    targets: opts.targets,
+  });
+  item.title = title;
+  if (pageHtml) {
+    for (const attachment of api.extractAttachments(pageHtml, { url })) {
+      if (Array.isArray(extract.attachmentKinds) &&
+          !extract.attachmentKinds.includes(attachment.kind)) continue;
+      if (!(item.attachments || []).some((existing) => existing.url === attachment.url)) {
+        item.attachments.push(attachment);
+      }
+    }
+  }
   item.recordType = api.classifyRecord(title, '');
   item.contestId = extract.contestId;
   for (const href of attachmentUrls) {
@@ -106,7 +131,9 @@ async function collectDetail(stub, options) {
     if (!item.attachments.length) throw new Error('official-list-empty-notice-content');
   }
   item = await api.enrichItem(item, Object.assign({}, opts, {
-    sourceDefinition: definition, attachmentHosts: source.attachmentHosts, downloadDocuments: true
+    sourceDefinition: definition,
+    attachmentHosts: source.attachmentHosts,
+    downloadDocuments: source.documentAttachments !== false
   }));
   item.scope = Object.assign({}, item.scope, extract.scope);
   if (directDocument && !(item.attachments || []).some((entry) => entry.downloaded)) {

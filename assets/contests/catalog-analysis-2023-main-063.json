@@ -8,11 +8,11 @@
   "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
   "entry": {
     "href": "https://compiler.educg.net/",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "source": {
-    "label": "全国大学生计算机系统能力大赛",
-    "href": "https://compiler.educg.net/"
+    "label": "届次依据通知",
+    "href": "https://www.nscscc.com/?paged=2"
   },
   "automation": {
     "sources": [
@@ -30,15 +30,22 @@
         "family": "catalog-analysis-2023-main-063-official",
         "tier": "primary",
         "allowInsecureHttp": false,
-        "enabled": true,
+        "enabled": false,
         "listing": {},
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
+          "documentOnly": false,
+          "metadataOnly": false,
           "contestId": "catalog-analysis-2023-main-063",
           "attachmentKinds": [
             "pdf",
             "file"
+          ],
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-063",
+              "trackId": "catalog-analysis-2023-main-063-status"
+            }
           ]
         },
         "limits": {
@@ -50,23 +57,90 @@
           "maxPdfPages": 20,
           "maxOcrPages": 6
         }
+      },
+      {
+        "id": "catalog-analysis-2023-main-063-evidence",
+        "parser": "html",
+        "title": "全国大学生计算机系统能力大赛届次依据通知",
+        "url": "https://www.nscscc.com/?paged=2",
+        "hosts": [
+          "www.nscscc.com"
+        ],
+        "attachmentHosts": [
+          "www.nscscc.com"
+        ],
+        "family": "catalog-analysis-2023-main-063-evidence",
+        "tier": "secondary",
+        "allowInsecureHttp": false,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "全国大学生计算机系统能力大赛届次依据通知"
+        },
+        "extract": {
+          "documentOnly": false,
+          "metadataOnly": false,
+          "bodySchedule": true,
+          "contestId": "catalog-analysis-2023-main-063",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ],
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-063",
+              "trackId": "catalog-analysis-2023-main-063-status"
+            }
+          ]
+        },
+        "limits": {
+          "maxPages": 1,
+          "maxDetails": 2,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        },
+        "documentAttachments": true
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-main-063",
+        "trackId": "catalog-analysis-2023-main-063-status",
+        "aliases": [
+          "全国大学生计算机系统能力大赛 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-063",
         "trackId": "catalog-analysis-2023-main-063-status",
         "status": "enabled",
         "sourceIds": [
-          "catalog-analysis-2023-main-063-official"
+          "catalog-analysis-2023-main-063-evidence"
         ],
         "urls": [
-          "https://compiler.educg.net/"
+          "https://www.nscscc.com/?paged=2"
         ],
-        "reason": "Official organizer source discovered from an exact-name search and verified by page title/content; dates and tracks remain under review."
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
       }
     ]
   },
-  "domain": "compiler.educg.net"
+  "domain": "compiler.educg.net",
+  "name": "全国大学生计算机系统能力大赛",
+  "spreadsheetEdition": 10,
+  "spreadsheetEvidence": "https://www.nscscc.com/?paged=2",
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-main-063-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ]
 }

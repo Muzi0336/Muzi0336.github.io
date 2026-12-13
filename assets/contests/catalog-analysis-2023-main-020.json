@@ -8,11 +8,11 @@
   "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
   "entry": {
     "href": "https://gs.shmtu.edu.cn/2021/1028/c8059a164168/page.psp",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "source": {
-    "label": "​全国大学生市场调查与分析大赛网址及学校代码",
-    "href": "https://gs.shmtu.edu.cn/2021/1028/c8059a164168/page.psp"
+    "label": "届次依据通知",
+    "href": "https://jwc.cufe.edu.cn/info/1101/8225.htm"
   },
   "automation": {
     "sources": [
@@ -35,12 +35,19 @@
           "sourceTitle": "​全国大学生市场调查与分析大赛网址及学校代码"
         },
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
+          "documentOnly": false,
+          "metadataOnly": false,
           "contestId": "catalog-analysis-2023-main-020",
           "attachmentKinds": [
             "pdf",
             "file"
+          ],
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-020",
+              "trackId": "catalog-analysis-2023-main-020-status"
+            }
           ]
         },
         "limits": {
@@ -52,23 +59,115 @@
           "maxPdfPages": 20,
           "maxOcrPages": 6
         }
+      },
+      {
+        "id": "catalog-analysis-2023-main-020-sheet-evidence",
+        "parser": "html",
+        "title": "全国大学生市场调查与分析大赛官方通知依据",
+        "url": "https://jwc.cufe.edu.cn/info/1101/8225.htm",
+        "hosts": [
+          "jwc.cufe.edu.cn"
+        ],
+        "attachmentHosts": [
+          "jwc.cufe.edu.cn"
+        ],
+        "family": "catalog-analysis-2023-main-020-sheet-evidence",
+        "tier": "secondary",
+        "allowInsecureHttp": false,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "全国大学生市场调查与分析大赛官方通知依据"
+        },
+        "extract": {
+          "documentOnly": false,
+          "metadataOnly": false,
+        "bodySchedule": false,
+          "contestId": "catalog-analysis-2023-main-020",
+        "rules": [
+          {
+            "contestId": "catalog-analysis-2023-main-020",
+            "trackId": "catalog-analysis-2023-main-020-status",
+            "phase": "registration",
+            "field": "registrationEnd",
+            "regex": "参赛报名[：:]\\s*即日起至\\s*(?<year>2026)年\\s*(?<month>10)月\\s*(?<day>31)日"
+          },
+          {
+            "contestId": "catalog-analysis-2023-main-020",
+            "trackId": "catalog-analysis-2023-main-020-status",
+            "phase": "competition",
+            "field": "examStart",
+            "regex": "知识赛[\\s\\S]{0,80}?时间[：:]\\s*(?<year>2026)年\\s*(?<month>11)月\\s*(?<day>1)日"
+          },
+          {
+            "contestId": "catalog-analysis-2023-main-020",
+            "trackId": "catalog-analysis-2023-main-020-status",
+            "phase": "competition",
+            "field": "examEnd",
+            "regex": "知识赛[\\s\\S]{0,100}?时间[：:]\\s*(?<year>2026)年\\s*11月1日\\s*[–—\\-至到]\\s*(?<month>11)月\\s*(?<day>20)日"
+          }
+        ],
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-020",
+              "trackId": "catalog-analysis-2023-main-020-status"
+            }
+          ],
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 8,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 60000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        },
+        "documentAttachments": true
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-main-020",
+        "trackId": "catalog-analysis-2023-main-020-status",
+        "aliases": [
+          "全国大学生市场调查与分析大赛 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-020",
         "trackId": "catalog-analysis-2023-main-020-status",
         "status": "enabled",
         "sourceIds": [
-          "catalog-analysis-2023-main-020-official"
+          "catalog-analysis-2023-main-020-official",
+          "catalog-analysis-2023-main-020-sheet-evidence"
         ],
         "urls": [
-          "https://gs.shmtu.edu.cn/2021/1028/c8059a164168/page.psp"
+          "https://gs.shmtu.edu.cn/2021/1028/c8059a164168/page.psp",
+          "https://jwc.cufe.edu.cn/info/1101/8225.htm"
         ],
-        "reason": "Official institutional notice used as a backup source while an organizer primary source is pending; dates and tracks remain under review."
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
       }
     ]
   },
-  "domain": "gs.shmtu.edu.cn"
+  "domain": "gs.shmtu.edu.cn",
+  "name": "全国大学生市场调查与分析大赛",
+  "spreadsheetEdition": 17,
+  "spreadsheetEvidence": "https://jwc.cufe.edu.cn/info/1101/8225.htm",
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-main-020-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ]
 }

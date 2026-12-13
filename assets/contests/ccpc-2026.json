@@ -11,7 +11,7 @@
   ],
   "entry": {
     "href": "https://ccpc.io/",
-    "label": "打开 CCPC 官网"
+    "label": "打开官网"
   },
   "tracks": [
     {
@@ -78,42 +78,156 @@
     }
   ],
   "source": {
-    "label": "CCPC 官网",
-    "href": "https://ccpc.io/"
+    "label": "届次依据通知",
+    "href": "https://www.lsnu.edu.cn/info/1038/14641.htm"
   },
   "automation": {
     "coverage": [
       {
         "contestId": "ccpc-2026",
         "trackId": "ccpc-2026-network",
-        "status": "disabled",
-        "sourceIds": [],
-        "urls": [
-          "https://ccpc.io/a/388.html"
+        "status": "enabled",
+        "sourceIds": [
+          "ccpc-2026-evidence",
+          "ccpc-2026-official"
         ],
-        "reason": "官网返回 SPA/404 空壳页面；规则未验证，不自动猜日期"
+        "urls": [
+          "https://www.lsnu.edu.cn/info/1038/14641.htm",
+          "https://ccpc.io/placard"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
       },
       {
         "contestId": "ccpc-2026",
         "trackId": "ccpc-2026-stations",
-        "status": "disabled",
-        "sourceIds": [],
-        "urls": [
-          "https://ccpc.io/a/387.html"
+        "status": "enabled",
+        "sourceIds": [
+          "ccpc-2026-official"
         ],
-        "reason": "分站页面当前无法稳定抓取正文；保留人工档案"
+        "urls": [
+          "https://ccpc.io/placard"
+        ],
+        "reason": "Official source coverage linked during official-source audit."
       },
       {
         "contestId": "ccpc-2026",
         "trackId": "ccpc-2026-finals",
-        "status": "disabled",
-        "sourceIds": [],
-        "urls": [
-          "https://ccpc.io/a/377.html"
+        "status": "enabled",
+        "sourceIds": [
+          "ccpc-2026-official"
         ],
-        "reason": "总决赛通知固定正文规则未验证，不自动生成日期"
+        "urls": [
+          "https://ccpc.io/placard"
+        ],
+        "reason": "Official source coverage linked during official-source audit."
+      }
+    ],
+    "sources": [
+      {
+        "id": "ccpc-2026-official",
+        "parser": "official-list",
+        "title": "中国大学生程序设计竞赛（CCPC）官网",
+        "url": "https://ccpc.io/placard",
+        "hosts": [
+          "ccpc.io"
+        ],
+        "attachmentHosts": [
+          "ccpc.io"
+        ],
+        "family": "ccpc-2026-official",
+        "tier": "primary",
+        "allowInsecureHttp": false,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "中国大学生程序设计竞赛（CCPC）官网"
+        },
+        "extract": {
+          "documentOnly": false,
+          "metadataOnly": false,
+          "bodySchedule": true,
+          "contestId": "ccpc-2026",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 12,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        }
+      },
+      {
+        "id": "ccpc-2026-evidence",
+        "parser": "html",
+        "title": "中国大学生程序设计竞赛（CCPC）届次依据通知",
+        "url": "https://www.lsnu.edu.cn/info/1038/14641.htm",
+        "hosts": [
+          "www.lsnu.edu.cn"
+        ],
+        "attachmentHosts": [
+          "www.lsnu.edu.cn"
+        ],
+        "family": "ccpc-2026-evidence",
+        "tier": "secondary",
+        "allowInsecureHttp": false,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "中国大学生程序设计竞赛（CCPC）届次依据通知"
+        },
+        "extract": {
+          "documentOnly": false,
+          "metadataOnly": false,
+          "bodySchedule": true,
+          "contestId": "ccpc-2026",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 1,
+          "maxDetails": 2,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        },
+        "documentAttachments": true
+      }
+    ],
+    "trackTargets": [
+      {
+        "contestId": "ccpc-2026",
+        "trackId": "ccpc-2026-network",
+        "aliases": [
+          "中国大学生程序设计竞赛（CCPC） 网络预选赛"
+        ]
+      },
+      {
+        "contestId": "ccpc-2026",
+        "trackId": "ccpc-2026-stations",
+        "aliases": [
+          "中国大学生程序设计竞赛（CCPC） 国赛 / 分站赛"
+        ]
+      },
+      {
+        "contestId": "ccpc-2026",
+        "trackId": "ccpc-2026-finals",
+        "aliases": [
+          "中国大学生程序设计竞赛（CCPC） 总决赛"
+        ]
       }
     ]
   },
-  "archiveOrder": 70
+  "archiveOrder": 70,
+  "spreadsheetEdition": 12,
+  "spreadsheetEvidence": "https://www.lsnu.edu.cn/info/1038/14641.htm"
 }

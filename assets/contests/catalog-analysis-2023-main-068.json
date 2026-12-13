@@ -8,7 +8,7 @@
   "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
   "entry": {
     "href": "https://www.cmathc.org.cn/tjjmds/",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "source": {
     "label": "全国大学生统计建模大赛官网",
@@ -20,12 +20,15 @@
         "id": "catalog-analysis-2023-main-068-official",
         "parser": "official-list",
         "title": "全国大学生统计建模大赛官方公告",
-        "url": "https://www.cmathc.org.cn/tjjmds/",
+        "url": "https://www.cmathc.org.cn/tjjmds/news/",
         "hosts": [
           "www.cmathc.org.cn"
         ],
         "attachmentHosts": [
-          "www.cmathc.org.cn"
+          "www.cmathc.org.cn",
+          "cmswebsite.ai-learning.net",
+          "tjjm.aufe.edu.cn",
+          "today.hit.edu.cn"
         ],
         "family": "catalog-analysis-2023-main-068-official",
         "tier": "primary",
@@ -33,12 +36,21 @@
         "listing": {
           "detailUrlRegex": "/tjjmds/(?:news|hj)/\\d+\\.html",
           "titleRegex": "统计建模",
-          "contentPattern": "<div class=\"article_txt\"[^>]*>([\\s\\S]*?)<div class=\"page-navigation"
+          "contentPattern": "<div class=\"article_txt\"[^>]*>([\\s\\S]*?)<div class=\"page-navigation",
+          "includeSourceUrl": true,
+          "sourceTitle": "全国大学生统计建模大赛官网"
         },
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
-          "contestId": "catalog-analysis-2023-main-068"
+          "documentOnly": false,
+          "metadataOnly": false,
+          "contestId": "catalog-analysis-2023-main-068",
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-068",
+              "trackId": "catalog-analysis-2023-main-068-status"
+            }
+          ]
         },
         "limits": {
           "maxPages": 3,
@@ -48,10 +60,19 @@
           "maxAttachmentsPerNotice": 3,
           "maxPdfPages": 20,
           "maxOcrPages": 6
-        }
+        },
+        "allowInsecureHttp": false
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-main-068",
+        "trackId": "catalog-analysis-2023-main-068-status",
+        "aliases": [
+          "全国大学生统计建模大赛 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-068",
@@ -61,10 +82,24 @@
           "catalog-analysis-2023-main-068-official"
         ],
         "urls": [
-          "https://www.cmathc.org.cn/tjjmds/"
+          "https://www.cmathc.org.cn/tjjmds/news/"
         ],
         "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
       }
     ]
-  }
+  },
+  "name": "全国大学生统计建模大赛",
+  "spreadsheetEdition": 12,
+  "spreadsheetEvidence": "",
+  "domain": "www.cmathc.org.cn",
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-main-068-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ]
 }

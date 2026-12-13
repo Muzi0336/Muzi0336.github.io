@@ -8,7 +8,7 @@
   "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
   "entry": {
     "href": "https://www.caairobot.com/tag/notification/",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "source": {
     "label": "中国机器人及人工智能大赛官网",
@@ -36,9 +36,16 @@
           "contentPattern": "<div class=\"post-content\"[^>]*>([\\s\\S]*?)<!-- 页脚 -->"
         },
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
-          "contestId": "catalog-analysis-2023-main-051"
+          "documentOnly": false,
+          "metadataOnly": false,
+          "contestId": "catalog-analysis-2023-main-051",
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-051",
+              "trackId": "catalog-analysis-2023-main-051-status"
+            }
+          ]
         },
         "limits": {
           "maxPages": 3,
@@ -51,7 +58,15 @@
         }
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-main-051",
+        "trackId": "catalog-analysis-2023-main-051-status",
+        "aliases": [
+          "中国机器人及人工智能大赛 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-051",
@@ -66,5 +81,19 @@
         "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
       }
     ]
-  }
+  },
+  "name": "中国机器人及人工智能大赛",
+  "spreadsheetEdition": 28,
+  "spreadsheetEvidence": "",
+  "domain": "www.caairobot.com",
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-main-051-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ]
 }

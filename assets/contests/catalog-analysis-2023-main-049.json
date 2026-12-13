@@ -1,0 +1,149 @@
+{
+  "id": "catalog-analysis-2023-main-049",
+  "catalogRef": {
+    "documentId": "analysis-2023-main",
+    "no": 49
+  },
+  "status": "官网已配置，赛道与赛程待审核",
+  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "entry": {
+    "href": "http://www.robotcontest.cn/",
+    "label": "打开官网"
+  },
+  "source": {
+    "label": "届次依据通知",
+    "href": "https://www.jxau.edu.cn/info/1040/327911.htm"
+  },
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-main-049-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ],
+  "name": "中国高校智能机器人创意大赛",
+  "spreadsheetEdition": 9,
+  "spreadsheetEvidence": "https://www.jxau.edu.cn/info/1040/327911.htm",
+  "domain": "www.robotcontest.cn",
+  "automation": {
+    "sources": [
+      {
+        "id": "catalog-analysis-2023-main-049-official",
+        "parser": "official-list",
+        "title": "中国高校智能机器人创意大赛官网",
+        "url": "http://www.robotcontest.cn/",
+        "hosts": [
+          "www.robotcontest.cn"
+        ],
+        "attachmentHosts": [
+          "www.robotcontest.cn"
+        ],
+        "family": "catalog-analysis-2023-main-049-official",
+        "tier": "primary",
+        "allowInsecureHttp": true,
+        "enabled": false,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "中国高校智能机器人创意大赛官网"
+        },
+        "extract": {
+          "documentOnly": false,
+          "metadataOnly": false,
+          "contestId": "catalog-analysis-2023-main-049",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ],
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-049",
+              "trackId": "catalog-analysis-2023-main-049-status"
+            }
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 12,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        }
+      },
+      {
+        "id": "catalog-analysis-2023-main-049-evidence",
+        "parser": "html",
+        "title": "中国高校智能机器人创意大赛届次依据通知",
+        "url": "https://www.jxau.edu.cn/info/1040/327911.htm",
+        "hosts": [
+          "www.jxau.edu.cn"
+        ],
+        "attachmentHosts": [
+          "www.jxau.edu.cn"
+        ],
+        "family": "catalog-analysis-2023-main-049-evidence",
+        "tier": "secondary",
+        "allowInsecureHttp": false,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "中国高校智能机器人创意大赛届次依据通知"
+        },
+        "extract": {
+          "documentOnly": false,
+          "metadataOnly": false,
+          "bodySchedule": true,
+          "contestId": "catalog-analysis-2023-main-049",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ],
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-049",
+              "trackId": "catalog-analysis-2023-main-049-status"
+            }
+          ]
+        },
+        "limits": {
+          "maxPages": 1,
+          "maxDetails": 2,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        },
+        "documentAttachments": true
+      }
+    ],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-main-049",
+        "trackId": "catalog-analysis-2023-main-049-status",
+        "aliases": [
+          "中国高校智能机器人创意大赛 赛事信息"
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "contestId": "catalog-analysis-2023-main-049",
+        "trackId": "catalog-analysis-2023-main-049-status",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-049-evidence"
+        ],
+        "urls": [
+          "https://www.jxau.edu.cn/info/1040/327911.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      }
+    ]
+  }
+}

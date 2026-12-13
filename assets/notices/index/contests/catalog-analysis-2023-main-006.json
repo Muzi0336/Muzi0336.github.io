@@ -11,13 +11,13 @@
   ],
   "entry": {
     "href": "https://www.nuedc-training.com.cn/index/news",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "tracks": [
     {
       "id": "catalog-analysis-2023-main-006-status",
       "name": "赛事信息",
-      "task": "官网来源、赛道与赛程待补充。",
+      "task": "官网公告、赛道与赛程待采集。",
       "modules": [],
       "placeholder": true,
       "override": "",
@@ -77,8 +77,8 @@
     }
   ],
   "source": {
-    "label": "全国大学生电子设计竞赛培训网",
-    "href": "https://www.nuedc-training.com.cn/index/news"
+    "label": "届次依据通知",
+    "href": "https://nuedc.org/problems/"
   },
   "catalog": {
     "documentId": "analysis-2023-main",
@@ -91,5 +91,7 @@
   "catalogRef": {
     "documentId": "analysis-2023-main",
     "no": 6
-  }
+  },
+  "spreadsheetEdition": 17,
+  "spreadsheetEvidence": "https://nuedc.org/problems/"
 }

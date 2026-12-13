@@ -8,11 +8,11 @@
   "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
   "entry": {
     "href": "https://contest.i21st.cn/",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "source": {
-    "label": "“21世纪杯”全国英语演讲官方网站",
-    "href": "https://contest.i21st.cn/"
+    "label": "届次依据通知",
+    "href": "http://contest.i21st.cn/primary/article.php?aid=7101"
   },
   "automation": {
     "sources": [
@@ -30,15 +30,22 @@
         "family": "catalog-analysis-2023-main-053-official",
         "tier": "primary",
         "allowInsecureHttp": false,
-        "enabled": true,
+        "enabled": false,
         "listing": {},
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
+          "documentOnly": false,
+          "metadataOnly": false,
           "contestId": "catalog-analysis-2023-main-053",
           "attachmentKinds": [
             "pdf",
             "file"
+          ],
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-053",
+              "trackId": "catalog-analysis-2023-main-053-status"
+            }
           ]
         },
         "limits": {
@@ -50,23 +57,90 @@
           "maxPdfPages": 20,
           "maxOcrPages": 6
         }
+      },
+      {
+        "id": "catalog-analysis-2023-main-053-evidence",
+        "parser": "html",
+        "title": "“21世纪杯”全国英语演讲比赛届次依据通知",
+        "url": "http://contest.i21st.cn/primary/article.php?aid=7101",
+        "hosts": [
+          "contest.i21st.cn"
+        ],
+        "attachmentHosts": [
+          "contest.i21st.cn"
+        ],
+        "family": "catalog-analysis-2023-main-053-evidence",
+        "tier": "secondary",
+        "allowInsecureHttp": true,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "“21世纪杯”全国英语演讲比赛届次依据通知"
+        },
+        "extract": {
+          "documentOnly": false,
+          "metadataOnly": false,
+          "bodySchedule": true,
+          "contestId": "catalog-analysis-2023-main-053",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ],
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-053",
+              "trackId": "catalog-analysis-2023-main-053-status"
+            }
+          ]
+        },
+        "limits": {
+          "maxPages": 1,
+          "maxDetails": 2,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        },
+        "documentAttachments": true
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-main-053",
+        "trackId": "catalog-analysis-2023-main-053-status",
+        "aliases": [
+          "“21世纪杯”全国英语演讲比赛 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-053",
         "trackId": "catalog-analysis-2023-main-053-status",
         "status": "enabled",
         "sourceIds": [
-          "catalog-analysis-2023-main-053-official"
+          "catalog-analysis-2023-main-053-evidence"
         ],
         "urls": [
-          "https://contest.i21st.cn/"
+          "http://contest.i21st.cn/primary/article.php?aid=7101"
         ],
-        "reason": "Official organizer source discovered from an exact-name search and verified by page title/content; dates and tracks remain under review."
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
       }
     ]
   },
-  "domain": "contest.i21st.cn"
+  "domain": "contest.i21st.cn",
+  "name": "“21世纪杯”全国英语演讲比赛",
+  "spreadsheetEdition": 31,
+  "spreadsheetEvidence": "http://contest.i21st.cn/primary/article.php?aid=7101",
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-main-053-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ]
 }

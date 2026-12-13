@@ -11,7 +11,7 @@
   ],
   "entry": {
     "href": "https://www.cnsoftbei.com/",
-    "label": "打开中国软件杯官网"
+    "label": "打开官网"
   },
   "tracks": [
     {
@@ -131,8 +131,10 @@
     }
   ],
   "source": {
-    "label": "中国软件杯官网",
+    "label": "第十五届“中国软件杯”大学生软件设计大赛官网",
     "href": "https://www.cnsoftbei.com/"
   },
-  "archiveOrder": 40
+  "archiveOrder": 40,
+  "spreadsheetEdition": 15,
+  "spreadsheetEvidence": ""
 }

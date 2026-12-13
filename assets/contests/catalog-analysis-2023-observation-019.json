@@ -8,7 +8,7 @@
   "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
   "entry": {
     "href": "https://www.cms.org.cn/article/getlist.html?cid=34&page=1&pageSize=12",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "source": {
     "label": "全国大学生数学竞赛官网",
@@ -25,7 +25,9 @@
           "www.cms.org.cn"
         ],
         "attachmentHosts": [
-          "www.cms.org.cn"
+          "www.cms.org.cn",
+          "bexp.135editor.com",
+          "mmbiz.qpic.cn"
         ],
         "family": "catalog-analysis-2023-observation-019-official",
         "tier": "primary",
@@ -45,9 +47,16 @@
           "contentPattern": "<div[^>]+id=\"article\"[^>]*>([\\s\\S]*?)<div class=\"article_bottom_btn\""
         },
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
-          "contestId": "catalog-analysis-2023-observation-019"
+          "documentOnly": false,
+          "metadataOnly": false,
+          "contestId": "catalog-analysis-2023-observation-019",
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-observation-019",
+              "trackId": "catalog-analysis-2023-observation-019-status"
+            }
+          ]
         },
         "noticeFilter": {
           "excludeTitleRegex": "教师|组织奖|贡献奖|培训|校内|校赛"
@@ -63,7 +72,15 @@
         }
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-observation-019",
+        "trackId": "catalog-analysis-2023-observation-019-status",
+        "aliases": [
+          "全国大学生数学竞赛 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-observation-019",
@@ -78,5 +95,19 @@
         "reason": "Official content collector enabled; full information and all track coverage remain subject to audit."
       }
     ]
-  }
+  },
+  "name": "全国大学生数学竞赛",
+  "spreadsheetEdition": 18,
+  "spreadsheetEvidence": "",
+  "domain": "www.cms.org.cn",
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-observation-019-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ]
 }

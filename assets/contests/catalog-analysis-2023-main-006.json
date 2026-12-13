@@ -8,11 +8,11 @@
   "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
   "entry": {
     "href": "https://www.nuedc-training.com.cn/index/news",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "source": {
-    "label": "全国大学生电子设计竞赛培训网",
-    "href": "https://www.nuedc-training.com.cn/index/news"
+    "label": "届次依据通知",
+    "href": "https://nuedc.org/problems/"
   },
   "automation": {
     "sources": [
@@ -38,14 +38,21 @@
           "contentTitlePattern": "<h2[^>]*class=\"newsMain-content-title\"[^>]*>([\\s\\S]*?)</h2>"
         },
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
+          "documentOnly": false,
+          "metadataOnly": false,
           "contestId": "catalog-analysis-2023-main-006",
           "contentStartRegex": "各赛区组织委员会、各有关高等学校",
           "contentEndRegex": "附件",
           "attachmentKinds": [
             "pdf",
             "file"
+          ],
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-006",
+              "trackId": "catalog-analysis-2023-main-006-status"
+            }
           ]
         },
         "limits": {
@@ -57,23 +64,92 @@
           "maxPdfPages": 20,
           "maxOcrPages": 6
         }
+      },
+      {
+        "id": "catalog-analysis-2023-main-006-sheet-evidence",
+        "parser": "html",
+        "title": "全国大学生电子设计竞赛官方通知依据",
+        "url": "https://nuedc.org/problems/",
+        "hosts": [
+          "nuedc.org"
+        ],
+        "attachmentHosts": [
+          "nuedc.org"
+        ],
+        "family": "catalog-analysis-2023-main-006-sheet-evidence",
+        "tier": "secondary",
+        "allowInsecureHttp": false,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "全国大学生电子设计竞赛官方通知依据"
+        },
+        "extract": {
+          "documentOnly": false,
+          "metadataOnly": false,
+          "bodySchedule": true,
+          "contestId": "catalog-analysis-2023-main-006",
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-006",
+              "trackId": "catalog-analysis-2023-main-006-status"
+            }
+          ],
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 8,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 60000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        },
+        "documentAttachments": true
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-main-006",
+        "trackId": "catalog-analysis-2023-main-006-status",
+        "aliases": [
+          "全国大学生电子设计竞赛 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-006",
         "trackId": "catalog-analysis-2023-main-006-status",
         "status": "enabled",
         "sourceIds": [
-          "catalog-analysis-2023-main-006-official"
+          "catalog-analysis-2023-main-006-official",
+          "catalog-analysis-2023-main-006-sheet-evidence"
         ],
         "urls": [
-          "https://www.nuedc-training.com.cn/index/news"
+          "https://www.nuedc-training.com.cn/index/news",
+          "https://nuedc.org/problems/"
         ],
-        "reason": "Authorized national training platform publishes organizer notices; dates and tracks remain under review."
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
       }
     ]
   },
-  "domain": "www.nuedc-training.com.cn"
+  "domain": "www.nuedc-training.com.cn",
+  "name": "全国大学生电子设计竞赛",
+  "spreadsheetEdition": 17,
+  "spreadsheetEvidence": "https://nuedc.org/problems/",
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-main-006-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ]
 }

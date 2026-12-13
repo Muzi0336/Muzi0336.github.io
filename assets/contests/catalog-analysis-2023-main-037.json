@@ -8,11 +8,11 @@
   "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
   "entry": {
     "href": "https://www.caa.org.cn/Content/33.html",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "source": {
-    "label": "中国机器人大赛暨RoboCup机器人世界杯中国赛-中国自动化学会",
-    "href": "https://www.caa.org.cn/Content/33.html"
+    "label": "届次依据通知",
+    "href": "http://robotreg.caa.org.cn/article/191/6195.html"
   },
   "automation": {
     "sources": [
@@ -20,28 +20,36 @@
         "id": "catalog-analysis-2023-main-037-official",
         "parser": "official-list",
         "title": "中国机器人大赛暨RoboCup机器人世界杯中国赛官方公告",
-        "url": "https://www.caa.org.cn/Content/33.html",
+        "url": "http://robotreg.caa.org.cn/article/191/6195.html",
         "hosts": [
-          "www.caa.org.cn"
+          "robotreg.caa.org.cn"
         ],
         "attachmentHosts": [
-          "www.caa.org.cn"
+          "www.caa.org.cn",
+          "robotreg.caa.org.cn"
         ],
         "family": "catalog-analysis-2023-main-037-official",
         "tier": "primary",
-        "allowInsecureHttp": false,
+        "allowInsecureHttp": true,
         "enabled": true,
         "listing": {
           "includeSourceUrl": true,
-          "sourceTitle": "中国机器人大赛暨RoboCup机器人世界杯中国赛-中国自动化学会"
+          "sourceTitle": "中国机器人大赛暨RoboCup机器人世界杯中国赛官网"
         },
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
+          "documentOnly": false,
+          "metadataOnly": false,
           "contestId": "catalog-analysis-2023-main-037",
           "attachmentKinds": [
             "pdf",
             "file"
+          ],
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-037",
+              "trackId": "catalog-analysis-2023-main-037-status"
+            }
           ]
         },
         "limits": {
@@ -55,7 +63,15 @@
         }
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-main-037",
+        "trackId": "catalog-analysis-2023-main-037-status",
+        "aliases": [
+          "中国机器人大赛暨RoboCup机器人世界杯中国赛 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-037",
@@ -65,11 +81,24 @@
           "catalog-analysis-2023-main-037-official"
         ],
         "urls": [
-          "https://www.caa.org.cn/Content/33.html"
+          "http://robotreg.caa.org.cn/article/191/6195.html"
         ],
-        "reason": "Official organizer source discovered from an exact-name search and verified by page title/content; dates and tracks remain under review."
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
       }
     ]
   },
-  "domain": "www.caa.org.cn"
+  "domain": "www.caa.org.cn",
+  "name": "中国机器人大赛暨RoboCup机器人世界杯中国赛",
+  "spreadsheetEdition": 27,
+  "spreadsheetEvidence": "http://robotreg.caa.org.cn/article/191/6195.html",
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-main-037-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ]
 }

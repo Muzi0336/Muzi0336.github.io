@@ -11,13 +11,13 @@
   ],
   "entry": {
     "href": "https://www.caa.org.cn/Content/260.html",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "tracks": [
     {
       "id": "catalog-analysis-2023-main-011-status",
       "name": "赛事信息",
-      "task": "官网来源、赛道与赛程待补充。",
+      "task": "官网公告、赛道与赛程待采集。",
       "modules": [],
       "placeholder": true,
       "override": ""
@@ -31,8 +31,8 @@
     }
   ],
   "source": {
-    "label": "全国大学生智能汽车竞赛-中国自动化学会",
-    "href": "https://www.caa.org.cn/Content/260.html"
+    "label": "届次依据通知",
+    "href": "https://www.ahu.edu.cn/2026/0831/c15129a399348/page.htm"
   },
   "catalog": {
     "documentId": "analysis-2023-main",
@@ -45,5 +45,7 @@
   "catalogRef": {
     "documentId": "analysis-2023-main",
     "no": 11
-  }
+  },
+  "spreadsheetEdition": 21,
+  "spreadsheetEvidence": "https://www.ahu.edu.cn/2026/0831/c15129a399348/page.htm"
 }

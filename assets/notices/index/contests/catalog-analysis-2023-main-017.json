@@ -11,13 +11,13 @@
   ],
   "entry": {
     "href": "https://jwch.xsyu.edu.cn/info/1093/3487.htm",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "tracks": [
     {
       "id": "catalog-analysis-2023-main-017-status",
       "name": "赛事信息",
-      "task": "官网来源、赛道与赛程待补充。",
+      "task": "官网公告、赛道与赛程待采集。",
       "modules": [],
       "placeholder": true,
       "override": ""
@@ -31,8 +31,8 @@
     }
   ],
   "source": {
-    "label": "大学生创新创业训练计划年会展示-西安石油大学教务处",
-    "href": "https://jwch.xsyu.edu.cn/info/1093/3487.htm"
+    "label": "届次依据通知",
+    "href": "http://gjcxcy.bjtu.edu.cn/NoticeBulletinList.aspx"
   },
   "catalog": {
     "documentId": "analysis-2023-main",
@@ -45,5 +45,7 @@
   "catalogRef": {
     "documentId": "analysis-2023-main",
     "no": 17
-  }
+  },
+  "spreadsheetEdition": 19,
+  "spreadsheetEvidence": "http://gjcxcy.bjtu.edu.cn/NoticeBulletinList.aspx"
 }

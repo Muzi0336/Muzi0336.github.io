@@ -8,7 +8,7 @@
   "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
   "entry": {
     "href": "https://www.jienengjianpai.org/",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "source": {
     "label": "全国大学生节能减排社会实践与科技竞赛官网",
@@ -20,7 +20,7 @@
         "id": "catalog-analysis-2023-main-052-official",
         "parser": "official-list",
         "title": "全国大学生节能减排社会实践与科技竞赛官方公告",
-        "url": "https://www.jienengjianpai.org/",
+      "url": "https://www.jienengjianpai.org/sys-nd/36.html",
         "hosts": [
           "www.jienengjianpai.org"
         ],
@@ -30,23 +30,70 @@
         "family": "catalog-analysis-2023-main-052-official",
         "tier": "primary",
         "enabled": true,
-        "noticeFilter": {
-          "includeTitleRegex": "(?:{{CURRENT_YEAR}}|{{NEXT_YEAR}}).*(?:节能减排|沈鼓杯)|(?:节能减排|沈鼓杯).*(?:{{CURRENT_YEAR}}|{{NEXT_YEAR}})",
+      "noticeFilter": {
+        "includeTitleRegex": "(?:{{CURRENT_YEAR}}|{{NEXT_YEAR}}|第十九届).*(?:节能减排|沈鼓杯|大工能动杯)|(?:节能减排|沈鼓杯|大工能动杯).*(?:{{CURRENT_YEAR}}|{{NEXT_YEAR}}|第十九届)",
           "excludeTitleRegex": "新闻|广播|荔枝网|南京晨报|交点汇|媒体|开幕|开赛|直击|聚焦"
         },
         "listing": {
-          "detailUrlRegex": "/(?:sys-nd/\\d+|h-nd-\\d+)\\.html",
-          "titleRegex": "(?:{{CURRENT_YEAR}}|{{NEXT_YEAR}}).*(?:节能减排|沈鼓杯)|(?:节能减排|沈鼓杯).*(?:{{CURRENT_YEAR}}|{{NEXT_YEAR}})",
-          "contentPattern": "<div class=\"news_detail_content\">([\\s\\S]*?)<div class=\"news_detail_divice_line"
+        "detailUrlRegex": "(?!)",
+        "includeSourceUrl": true,
+        "sourceTitle": "“大工能动杯”第十九届全国大学生节能减排社会实践与科技竞赛第一轮通知",
+        "titleRegex": "(?:{{CURRENT_YEAR}}|{{NEXT_YEAR}}|第十九届).*(?:报名|通知|答疑|参赛|第一轮|决赛)|(?:报名|通知|答疑|参赛|第一轮|决赛).*(?:{{CURRENT_YEAR}}|{{NEXT_YEAR}}|第十九届)",
+        "excludeTitleRegex": "获奖|成绩|名单|公示|证书|新闻|媒体"
         },
+      "documentAttachments": false,
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
-          "contestId": "catalog-analysis-2023-main-052"
+          "documentOnly": false,
+          "metadataOnly": false,
+          "contestId": "catalog-analysis-2023-main-052",
+          "bodySchedule": true,
+        "rules": [
+          {
+            "contestId": "catalog-analysis-2023-main-052",
+            "trackId": "catalog-analysis-2023-main-052-status",
+            "phase": "registration",
+            "field": "registrationEnd",
+            "regex": "竞赛报名[\\s\\S]{0,160}?(?<year>2026)年\\s*(?<month>4)月\\s*(?<day>12)日"
+          },
+          {
+            "contestId": "catalog-analysis-2023-main-052",
+            "trackId": "catalog-analysis-2023-main-052-status",
+            "phase": "submission",
+            "field": "submissionStart",
+            "regex": "作品申报[\\s\\S]{0,300}?材料于\\s*(?<year>2026)年\\s*(?<month>5)月\\s*(?<day>10)日"
+          },
+          {
+            "contestId": "catalog-analysis-2023-main-052",
+            "trackId": "catalog-analysis-2023-main-052-status",
+            "phase": "submission",
+            "field": "submissionEnd",
+            "regex": "作品申报[\\s\\S]{0,360}?截止时间为\\s*(?<year>2026)年\\s*(?<month>5)月\\s*(?<day>20)日"
+          },
+          {
+            "contestId": "catalog-analysis-2023-main-052",
+            "trackId": "catalog-analysis-2023-main-052-status",
+            "phase": "national",
+            "field": "examStart",
+            "regex": "决赛[\\s\\S]{0,80}?初定于\\s*(?<year>2026)年\\s*(?<month>7)月\\s*(?<day>31)日"
+          },
+          {
+            "contestId": "catalog-analysis-2023-main-052",
+            "trackId": "catalog-analysis-2023-main-052-status",
+            "phase": "national",
+            "field": "examEnd",
+            "regex": "决赛[\\s\\S]{0,80}?初定于\\s*(?<year>2026)年\\s*7月31日\\s*-\\s*(?<month>8)月\\s*(?<day>2)日"
+          }
+        ],
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-052",
+              "trackId": "catalog-analysis-2023-main-052-status"
+            }
+          ]
         },
         "limits": {
-          "maxPages": 3,
-          "maxDetails": 12,
+      "maxPages": 1,
+      "maxDetails": 1,
           "timeoutMs": 12000,
           "sourceTimeoutMs": 90000,
           "maxAttachmentsPerNotice": 3,
@@ -55,7 +102,15 @@
         }
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-main-052",
+        "trackId": "catalog-analysis-2023-main-052-status",
+        "aliases": [
+          "全国大学生节能减排社会实践与科技竞赛 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-052",
@@ -70,5 +125,19 @@
         "reason": "Only current 2026-2027 organizer notices are accepted; news and media reports are excluded."
       }
     ]
-  }
+  },
+  "name": "全国大学生节能减排社会实践与科技竞赛",
+  "spreadsheetEdition": 19,
+  "spreadsheetEvidence": "",
+  "domain": "www.jienengjianpai.org",
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-main-052-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ]
 }

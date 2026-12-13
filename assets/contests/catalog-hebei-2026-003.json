@@ -1,0 +1,151 @@
+{
+  "id": "catalog-hebei-2026-003",
+  "catalogRef": {
+    "documentId": "hebei-2026",
+    "no": 3
+  },
+  "status": "官网已配置，赛道与赛程待审核",
+  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "entry": {
+    "href": "https://robot.bistu.edu.cn/",
+    "label": "打开官网"
+  },
+  "source": {
+    "label": "届次依据通知",
+    "href": "https://robot.bistu.edu.cn/tzgg/index.html"
+  },
+  "tracks": [
+    {
+      "id": "catalog-hebei-2026-003-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ],
+  "name": "华北五省（市、自治区）大学生机器人大赛（河北赛区）",
+  "spreadsheetEdition": 13,
+  "spreadsheetEvidence": "https://robot.bistu.edu.cn/tzgg/index.html",
+  "domain": "robot.bistu.edu.cn",
+  "automation": {
+    "sources": [
+      {
+        "id": "catalog-hebei-2026-003-official",
+        "parser": "official-list",
+        "title": "华北五省（市、自治区）大学生机器人大赛（河北赛区）官网",
+        "url": "https://robot.bistu.edu.cn/",
+        "hosts": [
+          "robot.bistu.edu.cn"
+        ],
+        "attachmentHosts": [
+          "robot.bistu.edu.cn"
+        ],
+        "family": "catalog-hebei-2026-003-official",
+        "tier": "primary",
+        "allowInsecureHttp": false,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "华北五省（市、自治区）大学生机器人大赛（河北赛区）官网"
+        },
+        "extract": {
+          "documentOnly": false,
+          "metadataOnly": false,
+          "contestId": "catalog-hebei-2026-003",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ],
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-hebei-2026-003",
+              "trackId": "catalog-hebei-2026-003-status"
+            }
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 12,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        }
+      },
+      {
+        "id": "catalog-hebei-2026-003-sheet-evidence",
+        "parser": "html",
+        "title": "华北五省（市、自治区）大学生机器人大赛（河北赛区）官方通知依据",
+        "url": "https://robot.bistu.edu.cn/tzgg/index.html",
+        "hosts": [
+          "robot.bistu.edu.cn"
+        ],
+        "attachmentHosts": [
+          "robot.bistu.edu.cn"
+        ],
+        "family": "catalog-hebei-2026-003-sheet-evidence",
+        "tier": "secondary",
+        "allowInsecureHttp": false,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "华北五省（市、自治区）大学生机器人大赛（河北赛区）官方通知依据"
+        },
+        "extract": {
+          "documentOnly": false,
+          "metadataOnly": false,
+          "bodySchedule": true,
+          "contestId": "catalog-hebei-2026-003",
+          "matchTargets": [
+            {
+              "contestId": "catalog-hebei-2026-003",
+              "trackId": "catalog-hebei-2026-003-status"
+            }
+          ],
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 8,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 60000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        },
+        "documentAttachments": true
+      }
+    ],
+    "trackTargets": [
+      {
+        "contestId": "catalog-hebei-2026-003",
+        "trackId": "catalog-hebei-2026-003-status",
+        "aliases": [
+          "华北五省（市、自治区）大学生机器人大赛（河北赛区） 赛事信息"
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "contestId": "catalog-hebei-2026-003",
+        "trackId": "catalog-hebei-2026-003-status",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-hebei-2026-003-official",
+          "catalog-hebei-2026-003-sheet-evidence"
+        ],
+        "urls": [
+          "https://robot.bistu.edu.cn/",
+          "https://robot.bistu.edu.cn/tzgg/index.html"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      }
+    ]
+  }
+}

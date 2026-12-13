@@ -8,7 +8,7 @@
   "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
   "entry": {
     "href": "https://www.isclab.org.cn/",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "source": {
     "label": "全国大学生信息安全与对抗技术竞赛官网",
@@ -36,9 +36,16 @@
           "contentPattern": "<div class=\"entry-content\">([\\s\\S]*?)<div class=\"entry-copyright"
         },
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
-          "contestId": "catalog-analysis-2023-main-066"
+          "documentOnly": false,
+          "metadataOnly": false,
+          "contestId": "catalog-analysis-2023-main-066",
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-066",
+              "trackId": "catalog-analysis-2023-main-066-status"
+            }
+          ]
         },
         "limits": {
           "maxPages": 3,
@@ -51,7 +58,15 @@
         }
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-main-066",
+        "trackId": "catalog-analysis-2023-main-066-status",
+        "aliases": [
+          "全国大学生信息安全与对抗技术竞赛 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-066",
@@ -66,5 +81,19 @@
         "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
       }
     ]
-  }
+  },
+  "name": "全国大学生信息安全与对抗技术竞赛",
+  "spreadsheetEdition": 23,
+  "spreadsheetEvidence": "",
+  "domain": "www.isclab.org.cn",
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-main-066-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ]
 }

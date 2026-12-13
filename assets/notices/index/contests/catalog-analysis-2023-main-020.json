@@ -11,13 +11,13 @@
   ],
   "entry": {
     "href": "https://gs.shmtu.edu.cn/2021/1028/c8059a164168/page.psp",
-    "label": "官方公告"
+    "label": "打开官网"
   },
   "tracks": [
     {
       "id": "catalog-analysis-2023-main-020-status",
       "name": "赛事信息",
-      "task": "官网来源、赛道与赛程待补充。",
+      "task": "官网公告、赛道与赛程待采集。",
       "modules": [],
       "placeholder": true,
       "override": ""
@@ -31,8 +31,8 @@
     }
   ],
   "source": {
-    "label": "​全国大学生市场调查与分析大赛网址及学校代码",
-    "href": "https://gs.shmtu.edu.cn/2021/1028/c8059a164168/page.psp"
+    "label": "届次依据通知",
+    "href": "https://jwc.cufe.edu.cn/info/1101/8225.htm"
   },
   "catalog": {
     "documentId": "analysis-2023-main",
@@ -45,5 +45,7 @@
   "catalogRef": {
     "documentId": "analysis-2023-main",
     "no": 20
-  }
+  },
+  "spreadsheetEdition": 17,
+  "spreadsheetEvidence": "https://jwc.cufe.edu.cn/info/1101/8225.htm"
 }

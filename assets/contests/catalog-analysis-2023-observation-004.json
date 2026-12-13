@@ -1,0 +1,149 @@
+{
+  "id": "catalog-analysis-2023-observation-004",
+  "catalogRef": {
+    "documentId": "analysis-2023-observation",
+    "no": 4
+  },
+  "status": "官网已配置，赛道与赛程待审核",
+  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "entry": {
+    "href": "http://edu.ctpc.com.cn/cms/mnks/index.htm",
+    "label": "打开官网"
+  },
+  "source": {
+    "label": "届次依据通知",
+    "href": "http://cn.chinadaily.com.cn/a/202609/29/WS6abb57b9e4b09a165c78d575.html"
+  },
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-observation-004-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ],
+  "name": "“中译国青杯”国际组织文件翻译大赛",
+  "spreadsheetEdition": 7,
+  "spreadsheetEvidence": "http://cn.chinadaily.com.cn/a/202609/29/WS6abb57b9e4b09a165c78d575.html",
+  "domain": "edu.ctpc.com.cn",
+  "automation": {
+    "sources": [
+      {
+        "id": "catalog-analysis-2023-observation-004-official",
+        "parser": "official-list",
+        "title": "“中译国青杯”国际组织文件翻译大赛官网",
+        "url": "http://edu.ctpc.com.cn/cms/mnks/index.htm",
+        "hosts": [
+          "edu.ctpc.com.cn"
+        ],
+        "attachmentHosts": [
+          "edu.ctpc.com.cn"
+        ],
+        "family": "catalog-analysis-2023-observation-004-official",
+        "tier": "primary",
+        "allowInsecureHttp": true,
+        "enabled": false,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "“中译国青杯”国际组织文件翻译大赛官网"
+        },
+        "extract": {
+          "documentOnly": false,
+          "metadataOnly": false,
+          "contestId": "catalog-analysis-2023-observation-004",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ],
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-observation-004",
+              "trackId": "catalog-analysis-2023-observation-004-status"
+            }
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 12,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        }
+      },
+      {
+        "id": "catalog-analysis-2023-observation-004-evidence",
+        "parser": "html",
+        "title": "“中译国青杯”国际组织文件翻译大赛届次依据通知",
+        "url": "http://cn.chinadaily.com.cn/a/202609/29/WS6abb57b9e4b09a165c78d575.html",
+        "hosts": [
+          "cn.chinadaily.com.cn"
+        ],
+        "attachmentHosts": [
+          "cn.chinadaily.com.cn"
+        ],
+        "family": "catalog-analysis-2023-observation-004-evidence",
+        "tier": "secondary",
+        "allowInsecureHttp": true,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "“中译国青杯”国际组织文件翻译大赛届次依据通知"
+        },
+        "extract": {
+          "documentOnly": false,
+          "metadataOnly": false,
+          "bodySchedule": true,
+          "contestId": "catalog-analysis-2023-observation-004",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ],
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-observation-004",
+              "trackId": "catalog-analysis-2023-observation-004-status"
+            }
+          ]
+        },
+        "limits": {
+          "maxPages": 1,
+          "maxDetails": 2,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        },
+        "documentAttachments": true
+      }
+    ],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-observation-004",
+        "trackId": "catalog-analysis-2023-observation-004-status",
+        "aliases": [
+          "“中译国青杯”国际组织文件翻译大赛 赛事信息"
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "contestId": "catalog-analysis-2023-observation-004",
+        "trackId": "catalog-analysis-2023-observation-004-status",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-004-evidence"
+        ],
+        "urls": [
+          "http://cn.chinadaily.com.cn/a/202609/29/WS6abb57b9e4b09a165c78d575.html"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      }
+    ]
+  }
+}
