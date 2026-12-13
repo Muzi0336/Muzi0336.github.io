@@ -1,0 +1,199 @@
+<details class="contest-lead-entry" id="contest-lead">
+  <summary>
+    <span>
+      <b>提交赛事线索</b>
+      <small>主办方、参赛者或读者都可以提交官网、公告和日期线索。</small>
+    </span>
+    <span class="contest-lead-email">zyyc0336@163.com</span>
+  </summary>
+
+  <form class="contest-lead-form" data-contest-lead-form>
+    <label>
+      <span>赛事名称 <b>*</b></span>
+      <input name="name" required maxlength="120" placeholder="例如：全国大学生电子设计竞赛" />
+    </label>
+    <label>
+      <span>官网或公告链接</span>
+      <input name="url" type="url" maxlength="500" placeholder="https://..." />
+    </label>
+    <label>
+      <span>主办单位</span>
+      <input name="organizer" maxlength="160" placeholder="组委会、协会或学校" />
+    </label>
+    <label>
+      <span>报名 / 比赛时间</span>
+      <input name="dates" maxlength="200" placeholder="例如：报名截止 2026-12-31，初赛 2027-03" />
+    </label>
+    <label class="contest-lead-wide">
+      <span>补充说明</span>
+      <textarea name="notes" rows="4" maxlength="2000" placeholder="赛道、报名入口、附件、来源变化或其他需要核验的信息"></textarea>
+    </label>
+    <label class="contest-lead-wide">
+      <span>你的联系方式（可选）</span>
+      <input name="contact" maxlength="160" placeholder="邮箱、QQ 或其他联系方式" />
+    </label>
+    <div class="contest-lead-actions contest-lead-wide">
+      <button type="submit">生成投稿邮件</button>
+      <a href="mailto:zyyc0336@163.com?subject=%5B%E8%B5%9B%E4%BA%8B%E7%BA%BF%E7%B4%A2%5D%20">直接写信</a>
+      <p aria-live="polite" data-contest-lead-status>
+        邮件会发送到 zyyc0336@163.com。请优先提供官方页面，不要只发群聊截图。
+      </p>
+    </div>
+  </form>
+</details>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>("[data-contest-lead-form]").forEach((form) => {
+    if (form.dataset.ready === "true") return;
+    form.dataset.ready = "true";
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const value = (name: string) => {
+        const field = form.elements.namedItem(name);
+        return field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement
+          ? field.value.trim()
+          : "";
+      };
+      const name = value("name");
+      const body = [
+        "赛事名称：" + name,
+        "官网或公告链接：" + value("url"),
+        "主办单位：" + value("organizer"),
+        "报名 / 比赛时间：" + value("dates"),
+        "补充说明：" + value("notes"),
+        "联系方式：" + value("contact"),
+        "提交页面：https://git.zyyc.cc/contests.html#contest-lead",
+      ].join("\n");
+      const href = "mailto:zyyc0336@163.com?subject=" +
+        encodeURIComponent("[赛事线索] " + name) + "&body=" + encodeURIComponent(body);
+      const status = form.querySelector<HTMLElement>("[data-contest-lead-status]");
+      if (status) status.textContent = "正在打开邮件客户端；若没有反应，请点击“直接写信”。";
+      window.location.href = href;
+    });
+  });
+</script>
+
+<style>
+  .contest-lead-entry {
+    margin-top: 28px;
+    border-top: 1px solid var(--portal-line-strong);
+  }
+
+  .contest-lead-entry > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 18px 0;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .contest-lead-entry > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .contest-lead-entry > summary span:first-child {
+    display: grid;
+    gap: 4px;
+  }
+
+  .contest-lead-entry > summary b {
+    font-size: 18px;
+  }
+
+  .contest-lead-entry > summary small,
+  .contest-lead-email {
+    color: var(--portal-muted);
+    font-size: 12px;
+  }
+
+  .contest-lead-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 4px 0 24px;
+  }
+
+  .contest-lead-form label {
+    display: grid;
+    gap: 7px;
+    color: var(--portal-muted);
+    font-size: 12px;
+  }
+
+  .contest-lead-form input,
+  .contest-lead-form textarea {
+    width: 100%;
+    border: 1px solid var(--portal-line-strong);
+    border-radius: 0;
+    background: var(--portal-paper);
+    color: var(--portal-ink);
+    font: inherit;
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+
+  .contest-lead-form textarea {
+    resize: vertical;
+    min-height: 108px;
+  }
+
+  .contest-lead-form input:focus,
+  .contest-lead-form textarea:focus {
+    border-color: var(--portal-blue);
+    outline: 2px solid rgba(64, 86, 104, 0.16);
+  }
+
+  .contest-lead-wide {
+    grid-column: 1 / -1;
+  }
+
+  .contest-lead-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .contest-lead-actions button,
+  .contest-lead-actions a {
+    min-height: 38px;
+    border: 1px solid var(--portal-line-strong);
+    background: var(--portal-ink);
+    color: var(--portal-paper);
+    padding: 8px 14px;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .contest-lead-actions a {
+    background: transparent;
+    color: var(--portal-ink);
+  }
+
+  .contest-lead-actions p {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--portal-muted);
+    font-size: 12px;
+  }
+
+  @media (max-width: 760px) {
+    .contest-lead-entry > summary {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .contest-lead-form {
+      grid-template-columns: 1fr;
+    }
+
+    .contest-lead-wide {
+      grid-column: auto;
+    }
+  }
+</style>

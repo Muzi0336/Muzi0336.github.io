@@ -1,6 +1,7 @@
 ---
 import Site from "../layouts/Site.astro";
 import Directory from "../components/Directory.vue";
+import ContestLeadForm from "../components/ContestLeadForm.astro";
 import Reminders from "../components/Reminders.vue";
 import { builtAt, contestCategories, directory, notices } from "../data/contests";
 import { timeline } from "../data/timeline";
@@ -108,5 +109,6 @@ const stamp = new Intl.DateTimeFormat("zh-CN", {
     <div class="contest-directory" id="contest" data-contest-modules>
       <Directory client:load initial={directory.slice(0, size)} count={directory.length} page={1} size={size} domains={[...contestCategories]} />
     </div>
+    <ContestLeadForm />
   </section>
 </Site>

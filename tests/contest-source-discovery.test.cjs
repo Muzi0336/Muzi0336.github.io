@@ -125,3 +125,38 @@ test('sogou parsing uses the direct linkurl published by the result page', () =>
     url: 'https://structure.example.edu.cn/', title: '全国大学生结构设计竞赛', snippet: '竞赛通知与赛题'
   }]);
 });
+
+test('lead list parsing preserves article titles, summaries and absolute links', () => {
+  const articles = discovery.parseLeadList(
+    '<dl class="bbda list_bbda cl"><dt class="xs2_tit">' +
+    '<a href="article-100-1.html">2026全国大学生示例竞赛报名通知</a></dt>' +
+    '<dd class="xs2 cl">主办单位：示例协会 || 报名截止：2026年12月31日' +
+    '<div class="list_info">分类</div></dd></dl>'
+  );
+  assert.deepEqual(articles, [{
+    url: 'https://www.52jingsai.com/article-100-1.html',
+    title: '2026全国大学生示例竞赛报名通知',
+    snippet: '主办单位：示例协会 || 报名截止：2026年12月31日'
+  }]);
+});
+
+test('lead article parsing selects an official site instead of social or attachment links', () => {
+  const official = discovery.parseLeadOfficialUrl(
+    '<p>大赛官网：<a href="https://official.example.edu.cn/notice">https://official.example.edu.cn</a></p>' +
+    '<p>咨询 QQ：<a href="https://wpa.qq.com/msgrd?v=3">联系我们</a></p>' +
+    '<p>资料：<a href="https://cdn1.52jingsai.com/file.pdf">下载附件</a></p>',
+    'https://www.52jingsai.com/bisai/article-100-1.html'
+  );
+  assert.equal(official.url, 'https://official.example.edu.cn/notice');
+  const rejected = discovery.parseLeadOfficialUrl(
+    '<p>官网：<a href="https://beian.miit.gov.cn/">备案信息</a></p>',
+    'https://www.52jingsai.com/article-100-1.html'
+  );
+  assert.equal(rejected, null);
+});
+
+test('stale-year detection rejects historical source candidates', () => {
+  assert.equal(discovery.staleYearText('2022年全国大学生竞赛获奖新闻'), true);
+  assert.equal(discovery.staleYearText('2026年全国大学生竞赛官网'), false);
+  assert.equal(discovery.staleYearText('全国大学生竞赛官网'), false);
+});
