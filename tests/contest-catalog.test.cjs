@@ -115,37 +115,17 @@ test('a dated range does not hide missing fields or unresolved stages in the inf
 
 test('collect workflow always publishes one unified report with 60-day retention', () => {
   const workflow = fs.readFileSync(
-    path.join(root, '.github', 'workflows', 'collect-notices-run.yml'),
-    'utf8'
-  );
-  const activeMorning = fs.readFileSync(
-    path.join(root, '.github', 'workflows', 'collect-active-morning-notices.yml'),
-    'utf8'
-  );
-  const activeEvening = fs.readFileSync(
-    path.join(root, '.github', 'workflows', 'collect-active-evening-notices.yml'),
-    'utf8'
-  );
-  const dormant = fs.readFileSync(
-    path.join(root, '.github', 'workflows', 'collect-dormant-notices.yml'),
-    'utf8'
-  );
-  const unknown = fs.readFileSync(
-    path.join(root, '.github', 'workflows', 'collect-unknown-notices.yml'),
+    path.join(root, '.github', 'workflows', 'site.yml'),
     'utf8'
   );
   assert.match(workflow, /node assets\/notices\/_build\/catalog-audit\.cjs/);
   assert.match(workflow, /node \.github\/scripts\/contest-report\.cjs/);
   assert.match(workflow, /node \.github\/scripts\/source-schedule\.cjs/);
   assert.match(workflow, /NOTICE_SOURCE_SCHEDULE: \.cache\/notices\/source-schedule\.json/);
-  assert.match(activeMorning, /cron: '45 0 \* \* \*'/);
-  assert.match(activeMorning, /batch: active-morning/);
-  assert.match(activeEvening, /cron: '15 7 \* \* \*'/);
-  assert.match(activeEvening, /batch: active-evening/);
-  assert.match(dormant, /cron: '0 18 \* \* \*'/);
-  assert.match(dormant, /batch: dormant/);
-  assert.match(unknown, /workflow_dispatch:/);
-  assert.match(unknown, /batch: unknown/);
+  for (const batch of ['active-morning', 'active-evening', 'dormant', 'unknown']) {
+    assert.ok(workflow.split(/\r?\n/).some(line => line.trim() === '- ' + batch));
+  }
+  assert.match(workflow, /BATCH: \$\{\{ inputs.task \}\}/);
   assert.match(workflow, /name: contest-sync-report/);
   assert.match(workflow, /retention-days: 60/);
   assert.doesNotMatch(workflow, /name: contest-catalog-gaps/);

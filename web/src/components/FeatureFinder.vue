@@ -71,7 +71,7 @@ onUnmounted(() => document.removeEventListener('keydown', shortcut));
 
 <template>
   <button v-if="ready" class="finder-trigger" type="button" aria-label="找功能" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" @click="show">
-    <Search :size="17" aria-hidden="true" />找功能<kbd>Ctrl K</kbd>
+    <Search :size="17" aria-hidden="true" /><span>找功能</span><kbd>Ctrl K</kbd>
   </button>
   <dialog ref="dialog" class="finder" aria-label="查找网站功能" @click.self="dialog?.close()" @keydown.down="move($event, 1)" @keydown.up="move($event, -1)">
     <div class="finder-body">

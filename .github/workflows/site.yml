@@ -1,23 +1,90 @@
-name: Collect notices by source batch
+name: Site operations
+run-name: ${{ inputs.task }} · ${{ github.ref_name }}
 
 on:
-  workflow_call:
+  workflow_dispatch:
     inputs:
-      batch:
-        description: Source batch to collect
+      task:
+        description: Check site, deploy reviewed main, or collect a notice batch on main
         required: true
-        type: string
-      event_name:
-        description: Original triggering event name
-        required: true
-        type: string
+        type: choice
+        default: check
+        options:
+          - check
+          - deploy
+          - active-morning
+          - active-evening
+          - dormant
+          - unknown
+
+permissions:
+  contents: read
 
 concurrency:
-  group: notice-collection
+  group: ${{ inputs.task == 'check' && github.run_id || inputs.task == 'deploy' && 'pages' || 'notice-collection' }}
   cancel-in-progress: false
 
 jobs:
+  build:
+    if: inputs.task == 'check' || (inputs.task == 'deploy' && github.ref == 'refs/heads/main')
+    outputs:
+      deploy: ${{ steps.deploy-check.outputs.needed }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.cache/browsers
+      npm_config_cache: ${{ github.workspace }}/.cache/npm
+      TMPDIR: ${{ github.workspace }}/.cache/playwright
+      TMP: ${{ github.workspace }}/.cache/playwright
+      TEMP: ${{ github.workspace }}/.cache/playwright
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - run: mkdir -p .cache/playwright
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: '24'
+      - run: node assets/notices/_build/archive.cjs --check
+      - run: node --test tests/*.test.cjs
+      - run: npm ci && npm run check && npm run build && npm test
+        working-directory: web
+      - run: node node_modules/playwright-core/cli.js install chromium
+        working-directory: web
+      - run: npm run test:browser
+        working-directory: web
+
+      - name: Check whether Pages must deploy
+        id: deploy-check
+        if: inputs.task == 'deploy'
+        run: node .github/scripts/deploy-state.cjs
+
+      - name: Upload Pages artifact
+        if: steps.deploy-check.outputs.needed == 'true'
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
+        with:
+          path: .cache/web-site
+
+  deploy:
+    needs: build
+    if: inputs.task == 'deploy' && needs.build.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Configure Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d
+      - name: Deploy reviewed Pages artifact
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+
   collect:
+    if: github.ref == 'refs/heads/main' && contains(fromJSON('["active-morning","active-evening","dormant","unknown"]'), inputs.task)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     outputs:
@@ -52,21 +119,21 @@ jobs:
 
       - name: Discover missing official contest sources
         id: discovery
-        if: inputs.batch == 'active-morning'
+        if: inputs.task == 'active-morning'
         continue-on-error: true
         shell: bash
         run: |
           set -euo pipefail
           OFFSET=$(( (${GITHUB_RUN_NUMBER:-1} * 17) % 99 ))
           ENGINES=(360 sogou)
-          ENGINE=${ENGINES[$(( ${GITHUB_RUN_NUMBER:-1} % 3 ))]}
+          ENGINE=${ENGINES[$(( ${GITHUB_RUN_NUMBER:-1} % ${#ENGINES[@]} ))]}
           node .github/scripts/discover-contest-sources.cjs \
             --limit 18 --offset "$OFFSET" --engine "$ENGINE" \
             --delay-ms 800 --search-attempts 1
 
       - name: Discover official links from public contest leads
         id: lead-discovery
-        if: inputs.batch == 'active-morning'
+        if: inputs.task == 'active-morning'
         continue-on-error: true
         shell: bash
         run: |
@@ -77,12 +144,13 @@ jobs:
 
       - name: Select today's notice source batch
         id: source-schedule
-        run: node .github/scripts/source-schedule.cjs --batch '${{ inputs.batch }}' --output .cache/notices/source-schedule.json
+        env:
+          BATCH: ${{ inputs.task }}
+        run: node .github/scripts/source-schedule.cjs --batch "$BATCH" --output .cache/notices/source-schedule.json
 
       - name: Collect and validate official notices
         id: sync
         env:
-          GITHUB_EVENT_NAME: ${{ inputs.event_name }}
           NOTICE_DOWNLOAD_DOCUMENTS: '1'
           NOTICE_OCR: '1'
           NOTICE_AI_API_URL: ${{ secrets.NOTICE_AI_API_URL }}

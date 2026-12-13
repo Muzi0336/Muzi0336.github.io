@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
@@ -1163,6 +1164,120 @@ async function run() {
   assert.equal(
     dispatched.some((event) => event.type === 'notices-index-failed'),
     true
+  );
+
+  const shardText = (item) => JSON.stringify(item, null, 2) + '\n';
+  const digest = (value) => crypto.createHash('sha256')
+    .update(value.replace(/\r\n?/g, '\n'))
+    .digest('hex');
+  const priorityContest = { id: 'computer-challenge', name: '计算机挑战赛', tracks: [], modules: [] };
+  const otherContest = { id: 'other-contest', name: '其他赛事', tracks: [] };
+  const notice = {
+    id: 'priority-notice',
+    title: '优先赛事通知',
+    contestId: 'computer-challenge',
+    stages: []
+  };
+  const shards = new Map([
+    ['index/contests/computer-challenge.json', shardText(priorityContest)],
+    ['index/contests/other-contest.json', shardText(otherContest)],
+    ['index/notices/priority-notice.json', shardText(notice)]
+  ]);
+  const manifest = {
+    schemaVersion: 2,
+    contests: [
+      { id: 'other-contest', path: 'index/contests/other-contest.json', sha256: digest(shards.get('index/contests/other-contest.json')) },
+      { id: 'computer-challenge', path: 'index/contests/computer-challenge.json', sha256: digest(shards.get('index/contests/computer-challenge.json')) }
+    ],
+    notices: [
+      { id: 'priority-notice', path: 'index/notices/priority-notice.json', sha256: digest(shards.get('index/notices/priority-notice.json')) }
+    ]
+  };
+  const progressSnapshots = [];
+  const requestedUrls = [];
+  const progressiveDocument = {
+    currentScript: { src: 'https://example.test/site/assets/notices/data.js' },
+    readyState: 'complete',
+    hidden: false,
+    addEventListener() {},
+    querySelector(selector) {
+      if (selector !== '[data-contest-id]') return null;
+      return {
+        getAttribute(name) {
+          return name === 'data-contest-id' ? 'computer-challenge' : null;
+        }
+      };
+    },
+    dispatchEvent(event) {
+      if (event.type === 'notices-index-progress') {
+        progressSnapshots.push({
+          detail: event.detail,
+          contestIds: Array.from(progressiveWindow.ZYYC_CONTESTS || []).map((item) => item.id)
+        });
+      }
+    }
+  };
+  const progressiveWindow = {
+    location: { href: 'https://example.test/site/problems/contest/languages.html' },
+    crypto: crypto.webcrypto,
+    addEventListener() {}
+  };
+  progressiveDocument.defaultView = progressiveWindow;
+  const progressiveContext = vm.createContext({
+    window: progressiveWindow,
+    document: progressiveDocument,
+    navigator: { onLine: true },
+    fetch(url) {
+      requestedUrls.push(String(url));
+      if (String(url).endsWith('/index.json')) {
+        return Promise.resolve({
+          ok: true,
+          status: 200,
+          json: () => Promise.resolve(manifest)
+        });
+      }
+      const entry = Array.from(shards.entries()).find(([shardPath]) =>
+        String(url).includes('/' + shardPath + '?')
+      );
+      if (!entry) return Promise.reject(new Error('unexpected shard ' + url));
+      return Promise.resolve({
+        ok: true,
+        status: 200,
+        text: () => Promise.resolve(entry[1])
+      });
+    },
+    setTimeout() { return 1; },
+    clearTimeout() {},
+    setInterval() { return 1; },
+    AbortController,
+    CustomEvent: class CustomEvent {
+      constructor(type, init) {
+        this.type = type;
+        this.detail = init && init.detail;
+      }
+    },
+    URL,
+    TextEncoder,
+    Uint8Array,
+    Intl,
+    Date,
+    String,
+    Object,
+    Array,
+    JSON,
+    Promise
+  });
+  vm.runInContext(noticesDataSource, progressiveContext, { filename: 'assets/notices/data.js' });
+  const progressiveResult = await progressiveWindow.NoticesData.load();
+  assert.equal(progressiveResult.status, 'applied');
+  assert.match(requestedUrls[1], /\/index\/contests\/computer-challenge\.json\?/);
+  assert.equal(progressSnapshots[0].detail.kind, 'contests');
+  assert.equal(progressSnapshots[0].detail.loaded, 1);
+  assert.deepEqual(progressSnapshots[0].contestIds, ['computer-challenge']);
+  assert.equal(
+    dispatched.some((event) => event.type === 'notices-index-progress'),
+    false,
+    'the original context remains atomic for version 1 payloads'
   );
   console.log('portal notices: ok');
 }

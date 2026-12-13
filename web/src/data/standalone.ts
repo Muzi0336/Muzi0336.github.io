@@ -35,7 +35,7 @@ export function standalone(path: string) {
   const head = $('head')
     .children()
     .not(
-      'title, meta[charset], meta[name="viewport"], link[href*="/css/fonts.css"], link[href$="/css/site.css"], link[href$="/css/portal.css"]',
+      'title, meta[charset], meta[name="viewport"], meta[name="theme-color"], link[href*="/css/fonts.css"], link[href$="/css/site.css"], link[href$="/css/portal.css"]',
     );
   return {
     $,

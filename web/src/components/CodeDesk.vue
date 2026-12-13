@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount, watch } from 'vue';
 import { basicSetup } from 'codemirror';
+import { HighlightStyle, syntaxHighlighting } from '@codemirror/language';
+import { tags } from '@lezer/highlight';
 import { EditorView, keymap, placeholder } from '@codemirror/view';
 import { EditorState, Prec } from '@codemirror/state';
 import { indentWithTab } from '@codemirror/commands';
@@ -24,12 +26,22 @@ const words = {
   python: 'print input range int list str map len sorted',
   java: 'public class static void String System Scanner main return',
 };
+// CSS switches the syntax palette in place, keeping selection and undo state.
+const highlighting = syntaxHighlighting(HighlightStyle.define([
+  { tag: tags.keyword, color: 'light-dark(#770088, #d6adff)' },
+  { tag: [tags.string, tags.regexp], color: 'light-dark(#aa1111, #a4dfaf)' },
+  { tag: [tags.number, tags.bool, tags.null], color: 'light-dark(#116644, #ffbd87)' },
+  { tag: [tags.typeName, tags.className], color: 'light-dark(#008855, #80ddd5)' },
+  { tag: [tags.function(tags.variableName), tags.definition(tags.variableName)], color: 'var(--accent)' },
+  { tag: tags.comment, color: 'var(--muted)', fontStyle: 'italic' },
+]));
 function state() {
   const syntax = props.lang === 'python' ? python() : props.lang === 'java' ? java() : cpp();
   return EditorState.create({
     doc: props.value,
     extensions: [
       basicSetup,
+      highlighting,
       syntax,
       placeholder('在这里写代码，或从上方插入模板…'),
       syntax.language.data.of({ autocomplete: completeFromList(words[props.lang].split(' ')) }),

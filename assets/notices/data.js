@@ -5,6 +5,7 @@
   var REFRESH_MS = 5 * 60 * 1000;
   var RETRY_MS = 60 * 1000;
   var FETCH_TIMEOUT_MS = 60000;
+  var INDEX_BATCH_SIZE = 6;
   var currentScript = typeof document !== 'undefined'
     ? (document.currentScript || document.querySelector('script[src*="assets/notices/data.js"]'))
     : null;
@@ -320,8 +321,31 @@
       status: 'rejected',
       message: state.error.message,
       httpStatus: state.error.status,
-      hasData: state.loaded
+      hasData: state.loaded || state.contests.length > 0 || state.notices.length > 0
     };
+  }
+
+  function preferredContestId() {
+    if (typeof document === 'undefined' || typeof document.querySelector !== 'function') return '';
+    var target = document.querySelector('[data-contest-id]');
+    return target && typeof target.getAttribute === 'function'
+      ? text(target.getAttribute('data-contest-id'))
+      : '';
+  }
+
+  function applyProgress(next, progress) {
+    state.contests = next.contests;
+    state.generatedAt = next.generatedAt;
+    state.schemaVersion = next.schemaVersion;
+    window.ZYYC_CONTESTS = state.contests;
+    window.ZYYC_NOTICES = state.notices;
+    dispatch('notices-index-progress', {
+      status: 'progress',
+      kind: progress.kind,
+      loaded: progress.loaded,
+      total: progress.total,
+      generatedAt: state.generatedAt
+    });
   }
 
   function scheduleRetry() {
@@ -358,7 +382,19 @@
         fail('通知索引读取失败' + (response && response.status ? '（HTTP ' + response.status + '）' : '') + '。');
       }
       return response.json();
-    }).then(function (payload) { return expandIndex(payload, controller && controller.signal); }).then(function (payload) {
+    }).then(function (payload) {
+      var priorityContestId = preferredContestId();
+      return expandIndex(
+        payload,
+        controller && controller.signal,
+        priorityContestId,
+        priorityContestId
+          ? function (partial, progress) {
+            applyProgress(validateIndex(partial), progress);
+          }
+          : null
+      );
+    }).then(function (payload) {
       return applyIndex(validateIndex(payload), { status: responseStatus });
     }).catch(function (error) {
       scheduleRetry();
@@ -370,47 +406,104 @@
     return state.loading;
   }
 
-  function expandIndex(payload, signal) {
-    if (!payload || payload.schemaVersion !== 2) return Promise.resolve(payload);
-    validateIndex(payload);
-    var jobs = [];
-    var expanded = { contests: [], notices: [] };
-    ['contests', 'notices'].forEach(function (kind) {
-      payload[kind].forEach(function (ref, position) {
-        if (!ref || !new RegExp('^index/' + kind + '/[a-z0-9][a-z0-9._-]*\\.json$').test(ref.path) ||
-            !/^[a-f0-9]{64}$/.test(ref.sha256)) fail('通知索引分片地址无效。');
-        jobs.push(function () {
-          if (signal && signal.aborted) fail('通知索引读取超时。');
-          var url = new URL(ref.path, new URL(indexUrl, window.location.href));
-          url.searchParams.set('v', ref.sha256);
-          return fetch(url.href, { cache: 'no-store', credentials: 'same-origin', signal: signal }).then(function (response) {
-            if (!response.ok) fail('通知数据分片读取失败。');
-            return response.text();
-          }).then(function (source) {
-            var normalized = source.replace(/\r\n?/g, '\n');
-            var verified = window.crypto && window.crypto.subtle
-              ? window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(normalized)).then(function (bytes) {
-                var hash = Array.from(new Uint8Array(bytes)).map(function (value) {
-                  return value.toString(16).padStart(2, '0');
-                }).join('');
-                if (hash !== ref.sha256) fail('通知数据正在更新，请稍后重试。');
-              }) : Promise.resolve();
-            return verified.then(function () {
-              var item = JSON.parse(source);
-              if (item.id !== ref.id) fail('通知分片与目录不匹配。');
-              expanded[kind][position] = item;
-            });
-          });
-        });
+  function shardUrl(ref) {
+    var url = new URL(ref.path, new URL(indexUrl, window.location.href));
+    url.searchParams.set('v', ref.sha256);
+    return url.href;
+  }
+
+  function loadShard(ref, signal) {
+    if (signal && signal.aborted) return Promise.reject(new Error('通知索引读取超时。'));
+    return fetch(shardUrl(ref), {
+      cache: 'no-store',
+      credentials: 'same-origin',
+      signal: signal
+    }).then(function (response) {
+      if (!response.ok) fail('通知数据分片读取失败。');
+      return response.text();
+    }).then(function (source) {
+      var normalized = source.replace(/\r\n?/g, '\n');
+      var verified = window.crypto && window.crypto.subtle
+        ? window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(normalized)).then(function (bytes) {
+          var hash = Array.from(new Uint8Array(bytes)).map(function (value) {
+            return value.toString(16).padStart(2, '0');
+          }).join('');
+          if (hash !== ref.sha256) fail('通知数据正在更新，请稍后重试。');
+        }) : Promise.resolve();
+      return verified.then(function () {
+        var item = JSON.parse(source);
+        if (item.id !== ref.id) fail('通知分片与目录不匹配。');
+        return item;
       });
     });
-    var cursor = 0;
-    function worker() {
-      var job = jobs[cursor++];
-      return job ? job().then(worker) : Promise.resolve();
+  }
+
+  function orderedRefs(refs, kind, priorityId) {
+    var ordered = refs.map(function (ref, position) {
+      return { ref: ref, position: position, priority: false };
+    });
+    if (kind !== 'contests' || !priorityId) return ordered;
+    var match = ordered.filter(function (entry) {
+      return entry.ref && entry.ref.id === priorityId;
+    })[0];
+    if (!match) return ordered;
+    match.priority = true;
+    return [match].concat(ordered.filter(function (entry) {
+      return entry !== match;
+    }));
+  }
+
+  function compact(items) {
+    return items.filter(function (item) {
+      return item !== undefined;
+    });
+  }
+
+  function expandIndex(payload, signal, priorityId, onProgress) {
+    if (!payload || payload.schemaVersion !== 2) return Promise.resolve(payload);
+    validateIndex(payload);
+    var expanded = {
+      contests: new Array(payload.contests.length),
+      notices: new Array(payload.notices.length)
+    };
+
+    function applyBatch(kind, batch) {
+      return Promise.all(batch.map(function (entry) {
+        return loadShard(entry.ref, signal).then(function (item) {
+          expanded[kind][entry.position] = item;
+        });
+      })).then(function () {
+        if (kind !== 'contests' || typeof onProgress !== 'function') return;
+        onProgress({
+          contests: compact(expanded.contests),
+          notices: compact(expanded.notices)
+        }, {
+          kind: kind,
+          loaded: compact(expanded[kind]).length,
+          total: payload[kind].length
+        });
+      });
     }
-    return Promise.all(Array.from({ length: Math.min(6, jobs.length) }, worker)).then(function () {
-      return expanded;
+
+    function loadKind(kind) {
+      var ordered = orderedRefs(payload[kind], kind, priorityId);
+      var batches = [];
+      if (ordered.length && ordered[0].priority) batches.push([ordered.shift()]);
+      while (ordered.length) batches.push(ordered.splice(0, INDEX_BATCH_SIZE));
+      return batches.reduce(function (pending, batch) {
+        return pending.then(function () {
+          return applyBatch(kind, batch);
+        });
+      }, Promise.resolve());
+    }
+
+    return loadKind('contests').then(function () {
+      return loadKind('notices');
+    }).then(function () {
+      return {
+        contests: compact(expanded.contests),
+        notices: compact(expanded.notices)
+      };
     });
   }
 

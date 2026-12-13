@@ -51,6 +51,6 @@
 
 ## 调度
 
-- `.github/workflows/collect-notices.yml` 每天北京时间 12:00 运行一次，也可手动触发。
+- `.github/workflows/site.yml` 仅手动触发，按需选择 active-morning、active-evening、dormant 或 unknown 批次。
 - 采集 job 只有 `contents: read`；审核 PR job 单独持有写入权限。
 - 常规链路无需 AI Key；OCR 仍是扫描 PDF 的常规能力，AI 只处理规则无法覆盖且已配置的疑难材料。

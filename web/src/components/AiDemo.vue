@@ -222,10 +222,10 @@ function move(event: KeyboardEvent, index: number) {
   margin-left: auto;
 }
 .passed {
-  color: #176044;
+  color: light-dark(#176044, var(--ok));
 }
 .tutor .change-note {
-  color: #176044;
+  color: light-dark(#176044, var(--ok));
 }
 .advice {
   border-left: 1px solid var(--line);

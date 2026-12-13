@@ -13,6 +13,7 @@
     : 'computer-challenge';
   var initialHash = window.location && window.location.hash || location.hash || '';
   var initialHashHandled = !initialHash;
+  var renderedContest = null;
 
   function findContest() {
     var contests = Array.isArray(window.ZYYC_CONTESTS) ? window.ZYYC_CONTESTS : [];
@@ -363,6 +364,11 @@
 
   function render() {
     if (!contest) return;
+    if (contest === renderedContest) {
+      refreshTracks();
+      return;
+    }
+    renderedContest = contest;
     renderTracks();
     renderLanguages();
     refreshTracks();
@@ -385,6 +391,10 @@
     }
   });
   document.addEventListener('notices-index-updated', function () {
+    contest = findContest();
+    render();
+  });
+  document.addEventListener('notices-index-progress', function () {
     contest = findContest();
     render();
   });

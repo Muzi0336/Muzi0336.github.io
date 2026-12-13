@@ -333,5 +333,5 @@ onUnmounted(() => {
 }
 .practice-views{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
 .practice-views button,.practice-views a{font:inherit;padding:8px 14px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
-.practice-views [aria-pressed=true]{background:#233b78;color:white}.practice-views a{margin-left:auto;color:#24498b}.review-controls{flex-wrap:wrap;max-width:680px}.review-actions{max-width:410px}
+.practice-views [aria-pressed=true]{background:#233b78;color:white}.practice-views a{margin-left:auto;color:light-dark(#24498b, var(--accent))}.review-controls{flex-wrap:wrap;max-width:680px}.review-actions{max-width:410px}
 </style>

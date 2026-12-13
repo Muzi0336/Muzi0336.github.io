@@ -45,7 +45,7 @@
 .secondary .course-reader .content > p:is([style*="#94a3b8"],[style*="#64748b"]) { color:var(--muted) !important; }
 .secondary .course-reader :is(.tag,.toc a,summary) { color:var(--accent); }
 .secondary .course-reader .copy-btn:is(:focus-visible,:hover) { opacity:1; }
-.secondary .course-reader :is(.explain strong,.explain :not(pre) > code) { color:#973b1d; }
+.secondary .course-reader :is(.explain strong,.explain :not(pre) > code) { color:light-dark(#973b1d, var(--portal-warm)); }
 .secondary .course-reader .unit > .toggle-label { border-radius:4px; background:var(--accent); color:white; }
 .secondary .course-reader .unit .code-toggle:checked + .toggle-label { background:var(--ink); }
 .secondary .course-reader :is(.section-card,.unit,.section,.content h2) { scroll-margin-top:160px; }
@@ -96,5 +96,51 @@
 }
 
 .bank-entry{display:flex;align-items:center;flex-wrap:wrap;font-size:14px;gap:12px;margin:8px auto 26px}
-.bank-entry a{border:1px solid #ccc8b9;padding:10px 14px;border-radius:6px;transition:background .2s}
-.bank-entry a:hover{background:#e9e6d9}
+.bank-entry a{border:1px solid light-dark(#ccc8b9, var(--line-2));padding:10px 14px;border-radius:6px;transition:background .2s}
+.bank-entry a:hover{background:light-dark(#e9e6d9, var(--paper-3))}
+
+/* The original teaching materials include their own stylesheets and inline
+   examples. Theme the reader chrome without inverting images or code samples. */
+html[data-theme="dark"] .course-page .pts li,
+html[data-theme="dark"] .course-reader .explain { color: var(--ink-2); }
+html[data-theme="dark"] .pts strong { color: var(--ink); }
+html[data-theme="dark"] .pts li::before { background: var(--line-2); }
+html[data-theme="dark"] :is(.pts, .doc-lead, .fig-cap, .course-reader .explain) code {
+  color: var(--portal-warm);
+  background: var(--paper-3);
+  border-color: var(--line);
+}
+html[data-theme="dark"] .course-reader.frontend :is(.demo, .demo-box, .demo .result, table tr:nth-child(even)) {
+  background: var(--paper-2);
+  color: var(--ink-2);
+  border-color: var(--line-2);
+}
+html[data-theme="dark"] .course-reader.frontend :is(th, td) { border-color: var(--line-2); }
+html[data-theme="dark"] .course-reader.frontend :is(th, .demo button, .slider-controls button) { background: #315994; color: white; }
+html[data-theme="dark"] .course-reader.frontend :is(.demo button, .slider-controls button):hover { background: #386bac; }
+html[data-theme="dark"] .frontend .demo-label { color: var(--muted); }
+html[data-theme="dark"] .frontend .tip-box { color: var(--ink-2); background: var(--gold-glow); border-color: var(--gold); }
+html[data-theme="dark"] .frontend .tip-box strong { color: var(--gold); }
+html[data-theme="dark"] .frontend .demo :is([style*="background: #f"], [style*="background:#f"], [style*="background: #ecf0f1"], [style*="background:#ecf0f1"]) {
+  color-scheme: light;
+  color: #242d40;
+}
+html[data-theme="dark"] .practice-page :is(.row-main p, .arow-main p, .source dd.hash, .hero .lede) { color: var(--muted); }
+html[data-theme="dark"] .practice-page :is(.opt .txt, .obs-item p, .quiz-q, .objective, .keyq, .lnote, .lsection li, .pitfalls p, .sample-box pre, .explain, .prose) { color: var(--ink-2); }
+html[data-theme="dark"] .practice-page :is(.chip, .constraints span, .ed-wrap textarea, .sample-why, .side-code, .side-empty, .hints, .opt) {
+  color: var(--ink-2);
+  border-color: var(--line);
+  background: var(--paper-2);
+}
+html[data-theme="dark"] .practice-page :is(.ycard, .nav-pair a, .qopt, .opt, .hub-path, .refbar):hover { background: var(--paper-3); }
+html[data-theme="dark"] .practice-page :is(.chip.diff-入门, .opt.reveal-right, .opt.picked-right) { color: var(--ok); background: var(--green-bg); }
+html[data-theme="dark"] .practice-page :is(.chip.diff-进阶, .note-bar) { color: var(--gold); background: var(--gold-glow); }
+html[data-theme="dark"] .practice-page :is(.chip.diff-挑战, .opt.picked-wrong) { color: var(--wrong); background: var(--red-bg); }
+html[data-theme="dark"] .practice-page :is(.yb-no, .ye-no, .bank-scope .sk) { color: var(--portal-warm); }
+html[data-theme="dark"] .practice-page .record-clear { color: var(--wrong) !important; }
+
+/* Keep the colors being demonstrated, but supply a legible ink for the
+   saturated swatches in the original HTML and CSS exercises. */
+html[data-theme="dark"] .frontend .demo :is(.flex-item, .grid-item, .box, .display-block, .display-inline-block, .float-left, .z-index-1, .z-index-3) { color: #101725; }
+html[data-theme="dark"] .frontend .demo [style*="color: blue"],
+html[data-theme="dark"] .frontend [style*="color:blue"] { color: #93b3ff !important; }

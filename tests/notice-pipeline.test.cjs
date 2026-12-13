@@ -2270,26 +2270,17 @@ test('review PR body contains field diffs and source evidence, never a timestamp
 });
 
 test('workflow permissions isolate collection from PR writes and pin every action', () => {
-  const collect = fs.readFileSync(path.join(root, '.github', 'workflows', 'collect-notices-run.yml'), 'utf8');
-  const activeMorning = fs.readFileSync(path.join(root, '.github', 'workflows', 'collect-active-morning-notices.yml'), 'utf8');
-  const activeEvening = fs.readFileSync(path.join(root, '.github', 'workflows', 'collect-active-evening-notices.yml'), 'utf8');
-  const dormant = fs.readFileSync(path.join(root, '.github', 'workflows', 'collect-dormant-notices.yml'), 'utf8');
-  const unknown = fs.readFileSync(path.join(root, '.github', 'workflows', 'collect-unknown-notices.yml'), 'utf8');
-  const deploy = fs.readFileSync(path.join(root, '.github', 'workflows', 'deploy-pages.yml'), 'utf8');
-  assert.doesNotMatch(collect, /^\s{2}schedule:/m);
-  assert.match(collect, /workflow_call:/);
-  assert.match(collect, /name: Collect notices by source batch/);
-  assert.match(activeMorning, /cron: '45 0 \* \* \*'/);
-  assert.match(activeEvening, /cron: '15 7 \* \* \*'/);
-  assert.match(dormant, /cron: '0 18 \* \* \*'/);
-  assert.match(activeMorning, /workflow_dispatch:/);
-  assert.match(activeEvening, /workflow_dispatch:/);
-  assert.match(dormant, /workflow_dispatch:/);
-  assert.match(unknown, /workflow_dispatch:/);
-  assert.match(activeMorning, /name: Collect active contest notices morning/);
-  assert.match(activeEvening, /name: Collect active contest notices evening/);
-  assert.match(dormant, /name: Collect dormant contest notices/);
-  assert.match(unknown, /name: Collect unknown contest notices/);
+  const directory = path.join(root, '.github', 'workflows');
+  assert.deepEqual(fs.readdirSync(directory).filter(name => /\.ya?ml$/.test(name)), ['site.yml']);
+  const workflow = fs.readFileSync(path.join(directory, 'site.yml'), 'utf8').replaceAll('\r\n', '\n');
+  const triggers = workflow.split('\non:\n')[1].split('\npermissions:')[0];
+  assert.deepEqual(triggers.match(/^  \S.*$/gm), ['  workflow_dispatch:']);
+  assert.match(triggers, /default: check/);
+  const [deploy, collect] = workflow.split('\n  collect:');
+  assert.match(deploy, /inputs.task == 'deploy' && github.ref == 'refs\/heads\/main'/);
+  assert.match(deploy, /npm run test:browser/);
+  assert.match(collect, /github.ref == 'refs\/heads\/main'/);
+  assert.doesNotMatch(collect.split('\n  create-pr:')[0], /: write/);
   assert.match(collect, /contents: read/);
   assert.match(collect, /contents: write/);
   assert.match(collect, /pull-requests: write/);
@@ -2305,15 +2296,7 @@ test('workflow permissions isolate collection from PR writes and pin every actio
   assert.doesNotMatch(deploy, /sync\.cjs/);
   assert.doesNotMatch(deploy, /git push/);
   assert.doesNotMatch(deploy, /contents: write/);
-  for (const workflow of [collect, activeMorning, activeEvening, dormant, unknown, deploy]) {
-    for (const match of workflow.matchAll(/uses:\s+([^\s@]+)@([^\s]+)/g)) {
-      assert.match(match[2], /^[0-9a-f]{40}$/, match[1] + ' is not pinned to a commit SHA');
-    }
-  }
-  for (const workflow of [activeMorning, activeEvening, dormant, unknown]) {
-    for (const match of workflow.matchAll(/uses:\s+([^\s@]+)/g)) {
-      if (!match[1].startsWith('./')) continue;
-      assert.match(match[1], /^\.\/\.github\/workflows\/collect-notices-run\.yml$/);
-    }
+  for (const match of workflow.matchAll(/uses:\s+([^\s@]+)@([^\s]+)/g)) {
+    assert.match(match[2], /^[0-9a-f]{40}$/, match[1] + ' is not pinned to a commit SHA');
   }
 });

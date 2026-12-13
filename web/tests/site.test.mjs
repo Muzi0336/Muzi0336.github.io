@@ -35,6 +35,8 @@ test('standalone pages keep the shared header, footer, section and public links'
     if (!path.endsWith('.html') || ['settings.html', 'tools/mistakes.html'].includes(path)) continue;
     const $ = load(read(path));
     assert.equal($('astro-island header.topbar').length, 1, path);
+    assert.equal($('.topbar button.theme-toggle').length, 1, path);
+    assert.match($('head script:not([src])').text(), /zyyc\.theme/, path);
     assert.deepEqual($('.topbar nav a').map((_, a) => $(a).attr('href')).get(), routes, path);
     assert.equal($('body > footer.portal-footer').length, 1, path);
     assert.equal($('#main').length, 1, path);

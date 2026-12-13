@@ -42,7 +42,7 @@
     border: 1px solid var(--portal-line-strong);
     border-radius: 0;
     outline: 0;
-    background: rgba(250, 248, 241, .54);
+    background: light-dark(rgba(250, 248, 241, .54), var(--portal-surface));
     color: var(--portal-ink);
     font: inherit;
     font-size: 14px;

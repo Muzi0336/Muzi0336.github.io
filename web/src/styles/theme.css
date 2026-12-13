@@ -1,0 +1,177 @@
+/* Resolve both the atlas and the older lesson/problem vocabulary on the same
+   element: legacy pages may still declare their own variables on :root. */
+html { color-scheme: light; }
+html[data-theme="dark"] {
+  color-scheme: dark;
+  background: #111827;
+}
+html[data-theme="dark"] body.portal-page {
+  --portal-ground: #111827;
+  --portal-surface: #1a2436;
+  --portal-surface-2: #253147;
+  --portal-workbench: #151e2f;
+  --portal-ink: #f4f3ec;
+  --portal-text: #d3dae7;
+  --portal-muted: #aab7ca;
+  --portal-line: #36445b;
+  --portal-line-strong: #677b98;
+  --portal-accent: #99b9ff;
+  --portal-accent-soft: #253c62;
+  --portal-blue: var(--portal-accent);
+  --portal-blue-soft: var(--portal-accent-soft);
+  --portal-warm: #ffa47a;
+  --portal-warm-soft: #492e29;
+  --portal-code: #0c1323;
+  --portal-code-muted: #aab7ca;
+  --portal-paper: var(--portal-surface);
+  --paper: var(--portal-ground);
+  --paper-2: var(--portal-surface);
+  --paper-3: var(--portal-surface-2);
+  --ink: var(--portal-ink);
+  --ink-2: var(--portal-text);
+  --muted: var(--portal-muted);
+  --line: var(--portal-line);
+  --line-2: var(--portal-line-strong);
+  --accent: var(--portal-accent);
+  --accent-2: #bdd2ff;
+  --accent-soft: var(--portal-accent-soft);
+  --accent-dim: var(--accent-2);
+  --wash: #a4baff12;
+  --bg: var(--paper);
+  --card: var(--paper-2);
+  --bg-card: var(--paper-2);
+  --bg-elevated: var(--paper-3);
+  --bg-hover: var(--accent-soft);
+  --border: var(--line);
+  --border-light: var(--line-2);
+  --text: var(--ink);
+  --text-secondary: var(--ink-2);
+  --text-muted: var(--muted);
+  --ok: #84dab5;
+  --wrong: #ff9a94;
+  --green: var(--ok);
+  --green-bg: #193e36;
+  --red: var(--wrong);
+  --red-bg: #492930;
+  --blue: var(--accent);
+  --blue-bg: var(--accent-soft);
+  --purple-bg: #342d4c;
+  --gold: #f6c37c;
+  --gold-dim: var(--gold);
+  --gold-glow: #44351e;
+  --shadow: 0 6px 24px #0003;
+  background: var(--paper);
+  color: var(--ink);
+}
+html[data-theme="dark"] ::selection { background: #405d92; color: white; }
+html[data-theme="dark"] :is(input, textarea)::placeholder { color: var(--muted); opacity: 1; }
+html[data-theme="dark"] .portal-page :is(.ink-action, .paper-action:hover, .set-side a.active),
+html[data-theme="dark"] .course-reader .unit > .toggle-label { color: var(--paper); }
+html[data-theme="dark"] :is(.portal-state.open, .portal-state.active, .set-test-status.ok, .set-provider-note.ok) { color: var(--ok); }
+html[data-theme="dark"] :is(.set-test-status.bad, .wbtn.danger) { color: var(--wrong); }
+html[data-theme="dark"] :is(.portal-state.urgent, .set-provider-note.warn, .hint-used, .portal-footer-stars svg) { color: var(--portal-warm); }
+html[data-theme="dark"] .tools-layout #review { background: var(--paper-2); border-color: var(--line); box-shadow: 0 5px 0 -2px var(--line); }
+html[data-theme="dark"] .tools-layout .review-metrics { border-color: var(--line-2); }
+html[data-theme="dark"] :is(.review-hero .hero-stats, .review-page .review-native .cat-card.active, .set-field input, .set-field select) {
+  background: var(--paper-3); border-color: var(--line-2);
+}
+html[data-theme="dark"] .set-actions button.primary:hover { background: var(--accent); }
+html[data-theme="dark"] .book-list .spine { color: color-mix(in srgb, var(--binding), white 55%); }
+html[data-theme="dark"] .algo-shelf svg { color: #233965; }
+html[data-theme="dark"] #atlas-floor path { stroke: var(--accent); }
+html[data-theme="dark"] #atlas-lines path { stroke: #6388ef; }
+
+/* Shared top bar. Without hydration the links stay visible as a plain list. */
+.theme-toggle, .topbar .nav svg { display: none; }
+.site-nav-js .theme-toggle, .portal-page .topbar .nav-toggle {
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  height: 44px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+}
+.site-nav-js .theme-toggle { display: inline-flex; margin-left: -10px; }
+.portal-page .topbar :is(.nav-toggle[aria-expanded=true], .theme-toggle:hover, .nav-toggle:hover) {
+  background: var(--portal-accent-soft);
+  color: var(--accent);
+}
+.set-profile-form .set-actions + .set-field { margin-top: 20px; }
+@media (min-width: 761px) and (max-width: 930px) {
+  .portal-page .topbar .nav { gap: 12px; }
+  .portal-page .topbar .nav a { font-size: 14px; }
+  .portal-page .topbar .finder-trigger { padding: 10px; }
+  .finder-trigger span { display: none; }
+}
+@media (max-width: 760px) {
+  html.site-nav-js .portal-page .topbar { gap: 2px; padding: 8px 12px 8px 18px; flex-wrap: nowrap; }
+  .topbar .brand { margin-right: auto; }
+  .topbar .theme-toggle { margin: 0; }
+  .topbar .nav-scrim {
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 100dvh;
+    background: light-dark(#11182729, #0308176b);
+  }
+  .topbar .finder-trigger { width: 44px; height: 44px; justify-content: center; padding: 0; }
+  .topbar .finder-trigger svg { width: 20px; height: 20px; }
+  .topbar .finder-trigger span { display: none; }
+  .topbar .nav-toggle-mark { width: 21px; height: 14px; }
+  .topbar .nav-toggle-mark i { height: 2px; border-radius: 1px; }
+  .topbar .nav-toggle-mark i:nth-child(2) { top: 6px; }
+  .topbar .nav-toggle-mark i:nth-child(3) { top: 12px; }
+  .topbar[data-nav-open=true] .nav-toggle-mark i:first-child { transform: translateY(6px) rotate(45deg); }
+  .topbar[data-nav-open=true] .nav-toggle-mark i:last-child { transform: translateY(-6px) rotate(-45deg); }
+  html.site-nav-js .portal-page .topbar > nav.nav {
+    left: auto;
+    right: 12px;
+    top: calc(100% + 6px);
+    width: min(292px, calc(100vw - 24px));
+    max-height: calc(100dvh - 84px - env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    grid-template-columns: 1fr;
+    gap: 2px;
+    padding: 8px;
+    background: var(--portal-surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 14px 36px #07112533, 0 2px 6px #0711250d;
+    animation: none;
+  }
+  html.site-nav-js .portal-page .topbar > nav.nav a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 48px;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+    color: var(--ink-2);
+    font: 500 16px/1.5 var(--sans);
+    letter-spacing: normal;
+    outline-offset: -2px;
+  }
+  .topbar .nav a svg { display: block; }
+  .topbar .nav a::after { display: none; }
+  html.site-nav-js .portal-page .topbar > nav.nav a:is(:hover, :focus-visible) { background: var(--portal-surface-2); }
+  html.site-nav-js .portal-page .topbar > nav.nav a.active {
+    background: var(--portal-accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .topbar .nav a.active::before {
+    content: '';
+    order: 1;
+    margin-left: auto;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.site-nav-js .topbar > nav.nav { transition: none; }
+}

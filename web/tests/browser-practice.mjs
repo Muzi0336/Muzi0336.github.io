@@ -24,6 +24,13 @@ try {
   };
   await p.goto(path);
   await ed.waitFor();
+  await p.getByRole('button', { name: '切换到暗色模式' }).click();
+  assert.equal(await ed.evaluate(el => getComputedStyle(el).colorScheme), 'dark');
+  await ed.fill('print(42)');
+  const code = await ed.innerText();
+  await p.getByRole('button', { name: '切换到浅色模式' }).click();
+  assert.equal(await ed.innerText(), code);
+  await ed.fill('');
   assert.equal(await p.locator('.pd-paper sub').getByText('k−1', { exact: true }).count(), 1);
   for (const [width, height] of [
     [1440, 900],
@@ -100,7 +107,7 @@ try {
   await run('print(int(input())+1)', '自定义输出一致');
   await p.goto('/problems/lanqiao/bank.html?track=Java');
   await p.locator('.bank-row').first().waitFor();
-  await btn('大学B组').click();
+  await p.getByLabel('组别', { exact: true }).selectOption('大学B组');
   const rows = p.locator('.bank-row');
   const second = await rows.nth(1).getAttribute('href');
   await rows.first().click();

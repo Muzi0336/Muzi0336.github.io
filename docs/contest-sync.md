@@ -89,13 +89,13 @@ AI 生成的目标赛事/赛道必须存在于对应赛事的 `automation.trackT
 
 ## 发布流程
 
-`.github/workflows/collect-notices.yml` 每天北京时间 12:00 或手动运行。采集 job 仅 `contents: read`；
+在 `main` 手动运行 `.github/workflows/site.yml`，选择所需的采集批次。采集 job 仅 `contents: read`；
 PR job 独立拥有 `contents: write` 和 `pull-requests: write`，只提交
 `assets/notices/archive/*.md` 与 `assets/notices/index.json`，并更新固定审核分支
 `automation/notice-sync` 的 PR。patch 生成器会把允许路径中的未跟踪新归档先标记为
 intent-to-add，再生成可应用补丁。
 
-`.github/workflows/deploy-pages.yml` 仅在审核 PR 合并到 `main` 或人工触发时部署，
+审核 PR 合并后，在 `main` 手动选择 `deploy` 才会部署，
 不再定时采集，不写 `main`，使用 `contents: read`。Actions 依赖固定到 commit SHA。
 
 仓库设置需启用 `Settings -> Actions -> General -> Allow GitHub Actions to create and approve pull requests`

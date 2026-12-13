@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
 
+import { useTheme } from './useTheme';
+
+const { preference, choose } = useTheme();
 const PROFILE_KEY = "zyyc.profile.v1";
 const ROTATION_KEYS = {
   events: "zyyc.rotate.events",
@@ -86,6 +89,14 @@ onMounted(load);
         <button id="profileSave" class="primary" type="button" @click="saveMajor">保存专业</button>
         <button id="profileClear" type="button" @click="clearMajor">清除专业</button>
         <span id="profileStatus" class="set-test-status" :class="statusKind" role="status">{{ status }}</span>
+      </div>
+      <div class="set-field">
+        <label for="siteTheme">页面外观</label>
+        <select id="siteTheme" :value="preference" @change="choose(($event.target as HTMLSelectElement).value)">
+          <option value="system">跟随系统</option>
+          <option value="light">浅色</option>
+          <option value="dark">暗色</option>
+        </select>
       </div>
       <div class="rotation-settings">
         <b>首页与目录轮换</b>

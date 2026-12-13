@@ -261,7 +261,7 @@ body.portal-page.editorial-home .home-study-entry .algorithm-entry:is(:hover, :f
 .editorial-home .home-archive-skeleton i {
   display: block;
   height: 9px;
-  background: #d8d5cb;
+  background: light-dark(#d8d5cb, var(--line));
   animation: home-skeleton-pulse 1.4s ease-in-out infinite alternate;
 }
 
@@ -314,7 +314,7 @@ body.portal-page.editorial-home .home-study-entry .algorithm-entry:is(:hover, :f
 
 .editorial-home .home-ai-stage {
   border: 1px solid var(--portal-line-strong);
-  background: #f7f5ee;
+  background: light-dark(#f7f5ee, var(--paper-2));
 }
 
 .editorial-home .home-ai-code pre {
@@ -347,13 +347,13 @@ body.portal-page.editorial-home .home-study-entry .algorithm-entry:is(:hover, :f
 
 .editorial-home .home-ai-answer {
   border: 1px solid var(--portal-line-strong);
-  background: #f4f1e8;
+  background: light-dark(#f4f1e8, var(--paper));
   color: var(--portal-ink);
 }
 
 .editorial-home .home-ai-question {
   border-color: rgba(41, 79, 136, .34);
-  background: #e7edf5;
+  background: light-dark(#e7edf5, var(--accent-soft));
 }
 
 .editorial-home .home-review-panel .review-metrics {

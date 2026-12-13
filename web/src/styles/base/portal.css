@@ -214,7 +214,7 @@
     margin-bottom: 22px;
     border-top: 1px solid var(--portal-line-strong);
     border-bottom: 1px solid var(--portal-line-strong);
-    background: rgba(250, 248, 241, .58);
+    background: light-dark(rgba(250, 248, 241, .58), var(--portal-surface));
 }
 
 .index-brief-item {
@@ -328,7 +328,7 @@
     border: 1px solid var(--portal-line-strong);
     border-radius: 0;
     color: var(--portal-ink);
-    background: rgba(250, 248, 241, .7);
+    background: light-dark(rgba(250, 248, 241, .7), var(--portal-surface));
     font: inherit;
     font-size: 13px;
 }
@@ -488,7 +488,7 @@
 .extended-events-card {
     min-width: 0;
     border-top: 2px solid var(--portal-ink);
-    background: rgba(250, 248, 241, .45);
+    background: light-dark(rgba(250, 248, 241, .45), var(--portal-surface));
 }
 
 .extended-events-head {
@@ -886,7 +886,7 @@ a.reminder-title {
 
 .portal-state.open,
 .portal-state.active {
-    color: #21513e;
+    color: light-dark(#21513e, var(--ok));
     background: var(--portal-accent-soft);
     border-color: rgba(49, 90, 74, .3);
 }
@@ -1193,7 +1193,7 @@ a.reminder-title {
     min-height: 132px;
     padding: 16px 18px 15px;
     color: var(--portal-ink);
-    background: rgba(250, 248, 241, .38);
+    background: light-dark(rgba(250, 248, 241, .38), var(--portal-surface));
     text-decoration: none;
 }
 
@@ -1422,7 +1422,7 @@ a.reminder-title {
     border: 1px solid var(--portal-line);
     border-left: 2px solid var(--portal-accent);
     border-radius: 2px;
-    background: rgba(250, 248, 241, .78);
+    background: light-dark(rgba(250, 248, 241, .78), var(--portal-surface));
     color: var(--portal-text);
     font-size: 12.5px;
     white-space: pre-wrap;
@@ -2194,7 +2194,7 @@ a.reminder-title {
 }
 
 .contest-directory-filters button[aria-pressed="true"] {
-    color: #21513e;
+    color: light-dark(#21513e, var(--ok));
     background: var(--portal-accent-soft);
 }
 

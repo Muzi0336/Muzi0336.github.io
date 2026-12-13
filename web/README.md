@@ -21,7 +21,7 @@ npm run preview -- --port 4423
 
 - 页面和栏目：`src/pages/`；公共导航、版式和排版分别在 `src/layouts/`、`src/styles/`。
 - 首页近期提醒、赛事全库与分页从 `assets/notices/index.json` 及对应分片构建。日期状态复用旧站赛程规则。`data/timeline.json` 仅在需要更新时间线时请求；全库筛选索引在首次输入时请求。
-- 更新赛事继续走既有采集和人工审核 PR；不编辑派生分片。候选站的只读 PR 工作流检查归档、旧站完整测试、类型、生产构建、产物及浏览器回归，不执行发布。
+- 更新赛事继续走既有采集和人工审核 PR；不编辑派生分片。在 Actions → Site operations 手动选择 `check`（默认），只读检查归档、旧站完整测试、类型、生产构建、产物及浏览器回归，不执行发布。选择 `main` 分支和 `deploy` 才会在检查通过后发布。
 - 旧教程按原目录顺序由 `src/data/guides.ts` 编目；教程、题库和卷面统一通过 `src/data/standalone.ts` 读取原正文与脚本，复用站点布局并保留 URL。新笔记放 `src/pages/articles/notes/*.md`，使用同目录示例的 `layout/title/type/topic/course/chapter` 元数据，自动进入研习录。
 - 学习记录：`src/records/`。候选产物在所有页面脚本前加载统一存储层；旧题页保留同步读写，变更先进入本机持久待办，再事务写入 IndexedDB。保留 localStorage 兼容镜像，首次迁移不删除旧数据。并发对象修改按字段合并，删除优先于基于旧值的修改，草稿冲突副本随 v2 备份导出。
 - v1/v2 导入先预览，确认时重新读取最新记录；恢复点与合并结果在同一数据库事务提交。专业与三组轮换偏好纳入备份，AI 配置和密钥排除。此阶段仍保留旧题页兼容镜像，并非取消 localStorage。
