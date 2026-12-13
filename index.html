@@ -43,6 +43,54 @@
                     <a class="text-link" href="knowledge.html">进入研习录</a>
                 </nav>
             </div>
+            <div class="folio-art" aria-hidden="true">
+                <svg class="folio-art-svg folio-art-desktop" viewBox="0 0 640 460" role="img">
+                    <g fill="none" stroke="#222520" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M52 350 174 70h174l-44 280z" fill="#E8E5DC" stroke-width="3"/>
+                        <path d="M278 350 402 70h174l-44 280z" fill="#F4F1E8" stroke-width="3"/>
+                        <path d="M174 70h174l-38 24H140z" fill="#F4F1E8" stroke-width="3"/>
+                        <path d="M402 70h174l-38 24H368z" fill="#E8E5DC" stroke-width="3"/>
+                        <path d="M140 94 165 342M368 94l26 248" stroke-width="2"/>
+                        <path d="M214 134h94M214 164h104M214 194h86M214 224h98M214 254h66" stroke-width="2"/>
+                        <path d="M442 134h96M442 164h72M442 194h104M442 224h88M442 254h76" stroke-width="2"/>
+                        <path d="M92 316h98M348 316h98" stroke-width="3"/>
+                        <path d="M92 316v18h98v-18M348 316v18h98v-18" stroke-width="2"/>
+                        <path d="M126 372h178M410 372h110" stroke-width="3"/>
+                        <path d="M126 372v14M304 372v14M410 372v14M520 372v14" stroke-width="2"/>
+                    </g>
+                    <g stroke="#294F88" stroke-width="3" fill="none">
+                        <path d="M548 108h50v66h-50z" fill="#E8E5DC"/>
+                        <path d="M548 108 566 90h50v66l-18 18" fill="#E8E5DC"/>
+                        <path d="M556 126h34M556 144h26M556 162h34"/>
+                        <path d="M70 52h42M91 31v42"/>
+                    </g>
+                    <g stroke="#294F88" stroke-width="2" fill="none">
+                        <path d="M474 302h126M474 316h84M474 330h112"/>
+                        <path d="M474 302v44M506 302v44M538 302v44M570 302v44M602 302v44" opacity=".72"/>
+                    </g>
+                </svg>
+                <svg class="folio-art-svg folio-art-mobile" viewBox="0 0 640 300" role="img">
+                    <g fill="none" stroke="#222520" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M34 234 118 48h214l-42 186z" fill="#E8E5DC" stroke-width="4"/>
+                        <path d="M256 234 346 48h214l-42 186z" fill="#F4F1E8" stroke-width="4"/>
+                        <path d="M118 48h214l-34 24H92z" fill="#F4F1E8" stroke-width="4"/>
+                        <path d="M346 48h214l-34 24H324z" fill="#E8E5DC" stroke-width="4"/>
+                        <path d="M92 72 112 224M324 72l22 152" stroke-width="3"/>
+                        <path d="M154 104h86M154 134h98M154 164h74M154 194h94" stroke-width="3"/>
+                        <path d="M386 104h104M386 134h82M386 164h114M386 194h94" stroke-width="3"/>
+                        <path d="M76 254h178M376 254h164" stroke-width="4"/>
+                    </g>
+                    <g stroke="#294F88" stroke-width="4" fill="none">
+                        <path d="M552 74h54v70h-54z" fill="#E8E5DC"/>
+                        <path d="M552 74 570 56h54v70l-18 18" fill="#E8E5DC"/>
+                        <path d="M562 96h34M562 116h26M562 136h34"/>
+                    </g>
+                    <g stroke="#294F88" stroke-width="2" fill="none" opacity=".85">
+                        <path d="M456 222h126M456 236h86M456 250h112"/>
+                        <path d="M456 222v36M488 222v36M520 222v36M552 222v36M584 222v36"/>
+                    </g>
+                </svg>
+            </div>
         </section>
 
         <section class="portal-section workbench" id="recent" aria-labelledby="recentTitle">
@@ -53,28 +101,19 @@
                 <div class="workbench-head-actions">
                     <span class="workbench-stamp">状态按设备时间计算 · 北京时间</span>
                     <span class="source-label" data-notices-status>通知索引载入中</span>
-                    <a class="text-link" data-all-notices-link href="#all-notices">查看全部近期赛事</a>
                 </div>
             </div>
 
             <div class="workbench-grid is-reminders">
-                <div class="notice-stack" data-recent-events data-limit="2" aria-label="近期通知" data-empty="暂时没有可显示的近期赛程。赛事目录、真题和本地复习仍可继续使用。">
+                <div class="notice-stack" id="all-notices" data-recent-events data-limit="2" data-notices-expanded="false" aria-label="近期赛事" data-empty="暂时没有可显示的近期赛程。赛事目录、真题和本地复习仍可继续使用。">
                     <div class="portal-empty">
                         <b>近期通知载入中</b>
                         <span>启用脚本后会按当前时间轮换通知；也可以直接查看<a href="contests.html#practice">赛事目录</a>并核对来源。</span>
                     </div>
                 </div>
+                <button type="button" class="notice-expand-row" data-all-notices-link aria-controls="all-notices" aria-expanded="false">显示全部近期赛事</button>
 
             </div>
-            <details class="all-notices" id="all-notices">
-                <summary>展开全部关注项</summary>
-                <div class="notice-stack" data-all-recent-events aria-label="全部近期通知" data-empty="暂时没有可显示的通知。赛事目录、真题和本地复习仍可继续使用。">
-                    <div class="portal-empty">
-                        <b>全部通知载入中</b>
-                        <span>启用脚本后会读取完整通知列表；也可以直接查看<a href="contests.html#practice">赛事目录</a>并核对来源。</span>
-                    </div>
-                </div>
-            </details>
             <div class="registration-strip" aria-hidden="true"></div>
         </section>
 
