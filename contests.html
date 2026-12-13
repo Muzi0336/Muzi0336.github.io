@@ -61,7 +61,6 @@
                 <div class="workbench-head-actions">
                     <span class="workbench-stamp">节点按北京时间计算</span>
                     <span class="source-label" data-notices-status>通知索引载入中</span>
-                    <a class="text-link" data-all-notices-link href="#all-notices">查看全部近期赛事</a>
                 </div>
             </div>
             <div class="index-brief" aria-label="通知索引与更新流程">
@@ -82,12 +81,13 @@
                 </div>
             </div>
             <div class="workbench-grid is-reminders">
-                <div class="notice-stack" data-recent-events data-limit="4" aria-label="近期通知" data-empty="暂时没有可显示的近期赛程。历史赛事、真题入口与本地复习仍可继续使用。">
+                <div class="notice-stack" id="all-notices" data-recent-events data-limit="2" data-notices-expanded="false" aria-label="近期赛事" data-empty="暂时没有可显示的近期赛程。历史赛事、真题入口与本地复习仍可继续使用。">
                     <div class="portal-empty">
                         <b>近期通知载入中</b>
                         <span>启用脚本后会按当前时间轮换通知；也可以直接查看<a href="#practice">赛事目录</a>并核对来源。</span>
                     </div>
                 </div>
+                <button type="button" class="notice-expand-row" data-all-notices-link aria-controls="all-notices" aria-expanded="false">显示全部近期赛事</button>
                 <aside class="extended-events-card" aria-labelledby="extendedEventsTitle">
                     <div class="extended-events-head">
                         <div>
@@ -104,15 +104,6 @@
                     </div>
                 </aside>
             </div>
-            <details class="all-notices" id="all-notices">
-                <summary>展开全部关注项</summary>
-                <div class="notice-stack" data-all-recent-events aria-label="全部近期通知" data-empty="暂时没有可显示的通知。历史赛事、真题入口与本地复习仍可继续使用。">
-                    <div class="portal-empty">
-                        <b>全部通知载入中</b>
-                        <span>启用脚本后会读取完整通知列表；也可以直接查看<a href="#practice">赛事目录</a>并核对来源。</span>
-                    </div>
-                </div>
-            </details>
         </section>
 
         <span class="legacy-anchor" id="notice-archive" aria-hidden="true"></span>

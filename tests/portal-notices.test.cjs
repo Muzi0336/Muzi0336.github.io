@@ -460,20 +460,23 @@ async function run() {
   const schedule = createSchedule(initialItems);
   const homeTarget = createTarget(2);
   const contestsTarget = createTarget(3);
-  const allTarget = createTarget(null, null, { all: true });
   const loaded = loadPortal({
     schedule,
-    targets: [homeTarget, contestsTarget],
-    allTargets: [allTarget]
+    targets: [homeTarget, contestsTarget]
   });
   loaded.portal.setupNoticeBlurRefresh();
 
   loaded.portal.renderRecentEvents(new Date('2026-11-29T00:00:00+08:00'));
   assert.equal(countArticles(homeTarget.innerHTML), 2, '首页只显示 2 条可见通知');
   assert.equal(countArticles(contestsTarget.innerHTML), 3, '竞赛志只显示 3 条可见通知');
-  assert.equal(countArticles(allTarget.innerHTML), 4, '全量列表显示 result.all 的全部条目');
   assert.ok(schedule.calls.some((call) => call.limit === 2), '首页向引擎请求 limit=2');
   assert.ok(schedule.calls.some((call) => call.limit === 3), '竞赛志向引擎请求 limit=3');
+  homeTarget.setAttribute('data-notices-expanded', 'true');
+  loaded.portal.renderRecentEvents(new Date('2026-11-29T00:00:00+08:00'));
+  assert.equal(countArticles(homeTarget.innerHTML), 4, '展开后同一容器显示 result.all 的全部条目');
+  homeTarget.setAttribute('data-notices-expanded', 'false');
+  loaded.portal.renderRecentEvents(new Date('2026-11-29T00:00:00+08:00'));
+  assert.equal(countArticles(homeTarget.innerHTML), 2, '收回后同一容器恢复摘要数量');
   assert.ok(
     homeTarget.innerHTML.indexOf('紧急赛事') < homeTarget.innerHTML.indexOf('详情赛事'),
     '紧急通知保持引擎返回的固定首位'
@@ -597,7 +600,6 @@ async function run() {
   assert.doesNotMatch(dateTarget.innerHTML, /\[object Object\]/);
 
   const keyTarget = createTarget(2);
-  const keyAllTarget = createTarget(null, null, { all: true });
   const keySchedule = createSchedule([
     createNotice({
       id: 'same-track',
@@ -620,13 +622,15 @@ async function run() {
   ]);
   const keyLoaded = loadPortal({
     schedule: keySchedule,
-    targets: [keyTarget],
-    allTargets: [keyAllTarget]
+    targets: [keyTarget]
   });
+  keyTarget.setAttribute('data-notices-expanded', 'true');
   keyLoaded.portal.renderRecentEvents(new Date('2026-11-29T00:00:00+08:00'));
-  const allKeys = noticeKeys(keyAllTarget.innerHTML);
+  const allKeys = noticeKeys(keyTarget.innerHTML);
   assert.notEqual(allKeys[0], allKeys[1], '同赛道同 phase 不同事件使用不同通知键');
   assert.equal(new Set(allKeys).size, allKeys.length, '全量列表内通知键唯一');
+  keyTarget.setAttribute('data-notices-expanded', 'false');
+  keyLoaded.portal.renderRecentEvents(new Date('2026-11-29T00:00:00+08:00'));
   const previewKeys = noticeKeys(keyTarget.innerHTML);
   assert.equal(new Set(previewKeys).size, previewKeys.length, '预览列表内通知键唯一');
   const firstAllKey = allKeys[0];
@@ -639,8 +643,9 @@ async function run() {
     }
   };
   keySchedule.setItems([dateChangedItem, keySchedule.items[1]]);
+  keyTarget.setAttribute('data-notices-expanded', 'true');
   keyLoaded.portal.renderRecentEvents(new Date('2026-11-29T00:01:00+08:00'));
-  assert.equal(noticeKeys(keyAllTarget.innerHTML)[0], firstAllKey, '同 label 事件日期改动后通知键保持稳定');
+  assert.equal(noticeKeys(keyTarget.innerHTML)[0], firstAllKey, '同 label 事件日期改动后通知键保持稳定');
 
   const beforeRotation = homeTarget.innerHTML;
   const rotated = initialItems.map((item) => ({ ...item }));
@@ -694,10 +699,20 @@ async function run() {
   assert.match(indexSource, /id="sections"/, '保留旧 #sections 锚点');
   assert.match(indexSource, /id="contest"/, '保留旧 #contest 锚点');
   assert.doesNotMatch(indexSource, /2026\.12\.18 14:00 · 报名截止/, '首页不再保留过期倒计时兜底');
-  assert.match(indexSource, /data-all-notices-link href="#all-notices"/, '首页始终提供全量通知入口');
-  assert.match(contestsSource, /data-all-notices-link href="#all-notices"/, '竞赛志始终提供全量通知入口');
-  assert.match(indexSource, /id="all-notices">/, '首页全量通知区域默认收起');
-  assert.match(contestsSource, /id="all-notices">/, '竞赛志全量通知区域默认收起');
+  assert.match(indexSource, /class="notice-expand-row" data-all-notices-link aria-controls="all-notices" aria-expanded="false"/, '首页列表底部提供同列表展开行');
+  assert.match(contestsSource, /class="notice-expand-row" data-all-notices-link aria-controls="all-notices" aria-expanded="false"/, '竞赛志列表底部提供同列表展开行');
+  assert.ok(
+    indexSource.indexOf('id="all-notices"') < indexSource.indexOf('class="notice-expand-row"'),
+    '首页展开行位于摘要列表之后'
+  );
+  assert.ok(
+    contestsSource.indexOf('id="all-notices"') < contestsSource.indexOf('class="notice-expand-row"'),
+    '竞赛志展开行位于摘要列表之后'
+  );
+  assert.match(indexSource, /id="all-notices" data-recent-events data-limit="2"/, '首页摘要列表本身承载展开状态');
+  assert.match(contestsSource, /id="all-notices" data-recent-events data-limit="2"/, '竞赛志摘要列表本身承载展开状态');
+  assert.doesNotMatch(indexSource, /data-all-recent-events|details class="all-notices"/, '首页不再复制第二份赛事列表');
+  assert.doesNotMatch(contestsSource, /data-all-recent-events|details class="all-notices"/, '竞赛志不再复制第二份赛事列表');
   assert.match(contestsSource, /problems\/contest\/languages\.html#languages/, '竞赛志页脚改到语言目录');
   assert.match(knowledgeSource, /problems\/contest\/languages\.html#languages/, '研习录页脚改到语言目录');
   assert.ok(
@@ -742,9 +757,29 @@ async function run() {
   assert.match(languagesSource, /assets\/notices\/contest-schedule\.js/);
   assert.doesNotMatch(languagesSource, /contest-catalog\.js|contest-updates\.js/);
 
-  const noticePanel = { open: false };
+  const noticePanel = {
+    attributes: { 'data-notices-expanded': 'false' },
+    getAttribute(name) {
+      return this.attributes[name] ?? null;
+    },
+    setAttribute(name, value) {
+      this.attributes[name] = String(value);
+    }
+  };
   let linkHandler = null;
   const allNoticesLink = {
+    attributes: {
+      'aria-controls': 'all-notices',
+      'aria-expanded': 'false',
+      href: '#all-notices'
+    },
+    textContent: '显示全部近期赛事',
+    getAttribute(name) {
+      return this.attributes[name] ?? null;
+    },
+    setAttribute(name, value) {
+      this.attributes[name] = String(value);
+    },
     addEventListener(type, handler) {
       if (type === 'click') linkHandler = handler;
     }
@@ -757,10 +792,16 @@ async function run() {
     allLinks: [allNoticesLink]
   });
   linkLoaded.portal.setupAllNoticeLinks();
-  assert.equal(noticePanel.open, true, 'deep link 首次加载展开全量通知');
-  noticePanel.open = false;
-  linkHandler();
-  assert.equal(noticePanel.open, true, '查看全部近期通知点击后展开全量列表');
+  assert.equal(noticePanel.getAttribute('data-notices-expanded'), 'true', 'deep link 首次加载展开同列表');
+  assert.equal(allNoticesLink.textContent, '隐藏部分近期赛事');
+  noticePanel.setAttribute('data-notices-expanded', 'false');
+  linkLoaded.window.location.hash = '';
+  linkHandler({ preventDefault() {} });
+  assert.equal(noticePanel.getAttribute('data-notices-expanded'), 'true', '点击显示全部近期赛事后展开同列表');
+  assert.equal(allNoticesLink.textContent, '隐藏部分近期赛事');
+  linkHandler({ preventDefault() {} });
+  assert.equal(noticePanel.getAttribute('data-notices-expanded'), 'false', '再次点击收起同列表');
+  assert.equal(allNoticesLink.textContent, '显示全部近期赛事');
 
   const contestScrollCalls = [];
   const contestAnchorTarget = {

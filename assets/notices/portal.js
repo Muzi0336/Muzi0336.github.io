@@ -1202,8 +1202,9 @@
 
         targets.forEach(function (target) {
             var limit = Math.max(1, Number(target.getAttribute('data-limit')) || 3);
-            var result = noticeReminderEntries(contests, now, limit);
-            var list = result ? result.visible.slice(0, limit) : [];
+            var expanded = target.getAttribute('data-notices-expanded') === 'true';
+            var result = noticeReminderEntries(contests, now, expanded ? Number.MAX_SAFE_INTEGER : limit);
+            var list = result ? (expanded ? result.all : result.visible.slice(0, limit)) : [];
             if (!list.length) {
                 setNoticeHtmlIfChanged(
                     target,
@@ -1221,7 +1222,6 @@
             }).join('');
             setNoticeHtmlIfChanged(target, markup);
         });
-
         if (!allTargets.length) return;
         var allResult = noticeReminderEntries(contests, now, Number.MAX_SAFE_INTEGER);
         var all = allResult ? allResult.all : [];
@@ -2211,29 +2211,64 @@
 
 
     function setupAllNoticeLinks() {
-        var panel = document.getElementById && document.getElementById('all-notices');
-        if (!panel) return;
+        if (!document.getElementById) return;
+        var links = Array.prototype.slice.call(document.querySelectorAll('[data-all-notices-link]'));
+        if (!links.length) return;
+
+        function targetForLink(link) {
+            var id = link.getAttribute && link.getAttribute('aria-controls');
+            if (!id) {
+                var href = link.getAttribute && link.getAttribute('href') || '';
+                id = href.charAt(0) === '#' ? href.slice(1) : '';
+            }
+            return id ? document.getElementById(id) : null;
+        }
+
+        function updateLink(link, expanded) {
+            link.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+            setTextIfChanged(link, expanded ? '隐藏部分近期赛事' : '显示全部近期赛事');
+        }
+
+        function setExpanded(target, expanded) {
+            target.setAttribute('data-notices-expanded', expanded ? 'true' : 'false');
+            links.forEach(function (link) {
+                if (targetForLink(link) !== target) return;
+                updateLink(link, expanded);
+            });
+            renderRecentEvents(new Date());
+        }
+
+        function expanded(target) {
+            return target.getAttribute('data-notices-expanded') === 'true';
+        }
+
         function openFromHash() {
             if (window.location && window.location.hash === '#all-notices') {
-                panel.open = true;
+                var target = document.getElementById('all-notices');
+                if (target) setExpanded(target, true);
             }
         }
-        document.querySelectorAll('[data-all-notices-link]').forEach(function (link) {
-            link.addEventListener('click', function () {
-                panel.open = true;
+
+        links.forEach(function (link) {
+            link.addEventListener('click', function (event) {
+                var target = targetForLink(link);
+                if (!target) return;
+                if (event && event.preventDefault) event.preventDefault();
+                setExpanded(target, !expanded(target));
             });
         });
-        openFromHash();
+
         if (window.addEventListener) {
             window.addEventListener('hashchange', openFromHash);
             window.addEventListener('load', openFromHash, { once: true });
         }
-        window.setTimeout(openFromHash, 0);
+        openFromHash();
+        if (window.setTimeout) window.setTimeout(openFromHash, 0);
     }
 
     var noticeBlurRefreshPending = false;
     function setupNoticeBlurRefresh() {
-        document.querySelectorAll('[data-recent-events], [data-all-recent-events]').forEach(function (target) {
+        document.querySelectorAll('[data-recent-events]').forEach(function (target) {
             target.addEventListener('focusout', function (event) {
                 if (event && event.relatedTarget && target.contains(event.relatedTarget)) return;
                 if (target.getAttribute('data-notice-deferred') !== 'true') return;
