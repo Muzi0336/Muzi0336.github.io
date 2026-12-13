@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AutoDiagnose from "./AutoDiagnose.vue";
 import { computed, onMounted, ref } from "vue";
 import { aiProviders, endpoint, normalizeBase, providerForBase } from "../data/ai-providers";
 
@@ -65,6 +66,7 @@ function save() {
     model.value = next.model;
     apiKey.value = next.apiKey;
     providerId.value = providerForBase(next.baseUrl)?.id ?? "";
+    window.dispatchEvent(new Event("ai-config"));
     setStatus("已保存到当前浏览器。", "ok");
   } catch {
     setStatus("浏览器拒绝写入本机存储，配置未保存。", "bad");
@@ -101,6 +103,8 @@ async function testConnection() {
 function clearKey() {
   try {
     localStorage.removeItem(CFG_KEY);
+    localStorage.removeItem('practice.auto-diagnose');
+    window.dispatchEvent(new Event('ai-config'));
     apiKey.value = "";
     setStatus("已清除本机保存的 Key。", "ok");
   } catch {
@@ -152,6 +156,7 @@ onMounted(load);
         <span class="set-test-status" :class="statusKind" role="status">{{ status }}</span>
       </div>
     </div>
-    <p class="set-note"><b>Key 只在本机浏览器中。</b>站点没有账号和后端，Key 不经过本站服务器；但页面脚本或浏览器扩展理论上可以读取 localStorage，不要把主账号的长期 Key 放进来。保存设置本身不会调用 AI，只有点击“测试连接”或主动使用题目 AI 功能才会请求所选供应商，并可能计费。</p>
+    <AutoDiagnose />
+    <p class="set-note"><b>Key 只在本机浏览器中。</b>站点没有账号和后端，Key 不经过本站服务器；但页面脚本或浏览器扩展理论上可以读取 localStorage，不要把主账号的长期 Key 放进来。保存设置本身不会调用 AI，点击“测试连接”、主动提问或开启自动诊断后发生错误才会请求所选供应商，并可能计费。</p>
   </div>
 </template>

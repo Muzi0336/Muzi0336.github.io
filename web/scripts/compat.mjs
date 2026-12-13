@@ -34,3 +34,8 @@ function attachRuntime(directory) {
   }
 }
 attachRuntime(out);
+// Only requested by the first Python run. Never install the runtime in the site shell.
+const py = resolve(out, 'assets/python-0.27.7');
+mkdirSync(py,{recursive:true});
+for (const name of ['pyodide.js','pyodide.asm.js','pyodide.asm.wasm','python_stdlib.zip','pyodide-lock.json'])
+  cpSync(resolve('node_modules/pyodide',name),resolve(py,name));

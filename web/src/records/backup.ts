@@ -1,3 +1,4 @@
+import { validAttempt, validDraft } from './practice.ts';
 type Entries = Record<string, string>;
 type Stats = {
   added: number;
@@ -37,6 +38,7 @@ const unsafeKeys = new Set(["__proto__", "constructor", "prototype"]);
 
 function isAllowedKey(key: string) {
   if (!key || unsafeKeys.has(key) || key === "contest.ai.config.v1") return false;
+  if (/^practice\.(?:attempt\.[a-f0-9-]{36}|(?:draft|code)\.[\w:.-]+)$/.test(key)) return true;
   if (staticKeys.has(key) || rotationKeys.includes(key)) return true;
   if (key.startsWith("cquiz.code.") && key.length > "cquiz.code.".length) return true;
   if (/^contest\.code\.(cpp|java|python)\.\S/.test(key)) return true;
@@ -64,6 +66,8 @@ function validateEntries(entries: unknown): Entries {
   for (const [key, value] of Object.entries(entries)) {
     if (!isAllowedKey(key) || typeof value !== "string") throw Error("备份中包含不支持的项目");
     if (rotationKeys.includes(key) && !["true", "false"].includes(value)) throw Error("轮换设置无效");
+    if (key.startsWith('practice.attempt.') && !validAttempt(key, JSON.parse(value))) throw Error('练习记录格式无效');
+    if (key.startsWith('practice.draft.') && !validDraft(key, JSON.parse(value))) throw Error('练习草稿信息无效');
     if (objectKeys.has(key)) {
       let parsed: unknown;
       try {
@@ -103,17 +107,17 @@ export function backup(entries: Entries, draftConflicts: StudyConflict[] = []) {
   for (const [key, value] of Object.entries(entries)) {
     if (isAllowedKey(key)) (groups[group(key)] ??= {})[key] = value;
   }
-  return { format, version: 2, exportedAt: new Date().toISOString(), groups, draftConflicts };
+  return { format, version: Object.keys(entries).some(k => k.startsWith("practice.")) ? 3 : 2, exportedAt: new Date().toISOString(), groups, draftConflicts };
 }
 
 export function decode(text: string) {
   const value = JSON.parse(text) as Record<string, unknown>;
-  if (!value || Array.isArray(value) || value.format !== format || ![1, 2].includes(Number(value.version))) {
+  if (!value || Array.isArray(value) || value.format !== format || ![1, 2, 3].includes(Number(value.version))) {
     throw Error("备份格式或版本不受支持");
   }
 
   let entries: Entries;
-  if (Number(value.version) === 2) {
+  if (Number(value.version) >= 2) {
     if (!value.groups || typeof value.groups !== "object" || Array.isArray(value.groups)) throw Error("备份分类无效");
     const combined: Entries = Object.create(null);
     for (const [category, items] of Object.entries(value.groups)) {
@@ -131,7 +135,7 @@ export function decode(text: string) {
     entries = validateEntries(value.entries);
   }
 
-  const draftConflicts = Number(value.version) === 2 ? (value.draftConflicts ?? []) : [];
+  const draftConflicts = Number(value.version) >= 2 ? (value.draftConflicts ?? []) : [];
   if (
     !Array.isArray(draftConflicts) ||
     draftConflicts.some(
@@ -169,6 +173,14 @@ function merged(current: Entries, imported: Entries) {
       continue;
     }
     if (current[key] === value) {
+      stats.retained++;
+      continue;
+    }
+    if (key.startsWith('practice.attempt.') && JSON.parse(current[key]).updated >= JSON.parse(value).updated) {
+      stats.retained++;
+      continue;
+    }
+    if (key.startsWith('practice.draft.') && JSON.parse(current[key]).at >= JSON.parse(value).at) {
       stats.retained++;
       continue;
     }

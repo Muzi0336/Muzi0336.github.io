@@ -26,7 +26,8 @@ interface Window { StudyRecords: StudyRepository }
     'hint.ladder.v1', 'hint.ladder.v2', 'zyyc.profile.v1',
     'zyyc.rotate.events', 'zyyc.rotate.courses', 'zyyc.rotate.practice',
   ]);
-  const allowed = (key: string) => keys.has(key) || /^(?:cquiz\.code\.|contest\.code\.(?:cpp|java|python)\.)\S[\s\S]*$/.test(key) || /^lq\.code\..+\.[^.]+$/.test(key);
+  const historyKey = (key: string) => /^practice\.attempt\.[a-f0-9-]{36}$/.test(key);
+  const allowed = (key: string) => historyKey(key) || /^practice\.(?:code|draft)\.[\w:.-]+$/.test(key) || keys.has(key) || /^(?:cquiz\.code\.|contest\.code\.(?:cpp|java|python)\.)\S[\s\S]*$/.test(key) || /^lq\.code\..+\.[^.]+$/.test(key);
   const original = {
     get: Storage.prototype.getItem,
     set: Storage.prototype.setItem,
@@ -167,8 +168,10 @@ interface Window { StudyRecords: StudyRepository }
   async function mirror() {
     const rows = await request(db.transaction('records').objectStore('records').getAll()) as StudyRow[];
     if (pending().length) return false;
-    const stored = new Map(rows.map((row) => [row.key, row.value]));
-    for (const key of new Set([...stored.keys(), ...list().filter(allowed)])) {
+    // Version snapshots live only in IndexedDB, not the limited synchronous mirror.
+    const mirrored = rows.filter(row => !historyKey(row.key));
+    const stored = new Map(mirrored.map((row) => [row.key, row.value]));
+    for (const key of new Set([...stored.keys(), ...list().filter(key => allowed(key) && !historyKey(key))])) {
       const current = get(key);
       const stamp = get(mirrorPrefix + key);
       if (!(stamp === null && current === null) && stamp !== fingerprint(current) && current !== (stored.get(key) ?? null)) {
@@ -178,7 +181,7 @@ interface Window { StudyRecords: StudyRepository }
     }
     if (pending().length) return true;
     let changed = false;
-    for (const row of rows) {
+    for (const row of mirrored) {
       changed ||= get(row.key) !== row.value;
       mark(row.key, row.value);
       if (row.value === null) remove(row.key);
@@ -228,6 +231,7 @@ interface Window { StudyRecords: StudyRepository }
       // The import is already durable. A full localStorage mirror failure must
       // not report a rolled back import; the pending mirror can be retried.
       try { await flush(); } catch { /* status exposes the compatibility failure */ }
+      emit();
       return next.result;
     } catch (error) {
       try { tx.abort(); } catch {}

@@ -12,7 +12,7 @@ import "../../../styles/settings.css";
     <header class="set-head">
       <div class="eyebrow">本机偏好 / SETTINGS</div>
       <h1>设置</h1>
-      <p>配置与记录仅保存在当前浏览器。只有主动测试连接或提问时才向所选供应商发送请求，请使用独立限额密钥。</p>
+      <p>配置与记录仅保存在当前浏览器。仅在主动测试连接、提问或开启自动诊断后触发诊断时才向所选供应商发送请求，请使用独立限额密钥。</p>
       <SettingsBackLink client:load />
     </header>
 
@@ -45,7 +45,7 @@ import "../../../styles/settings.css";
           <div class="set-card">
             <div class="set-card-head">
               <span>LOCAL RECORDS / 备份与合并</span>
-              <span class="set-state">v1 / v2</span>
+              <span class="set-state">v1 / v2 / v3</span>
             </div>
             <div class="set-form candidate-backup">
               <Backup client:load />

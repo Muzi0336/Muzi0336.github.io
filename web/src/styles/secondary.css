@@ -94,3 +94,7 @@
   .course-group li:nth-child(n+3) { animation-delay:.05s; }
   .course-group li:nth-child(n+5) { animation-delay:.1s; }
 }
+
+.bank-entry{display:flex;align-items:center;flex-wrap:wrap;font-size:14px;gap:12px;margin:8px auto 26px}
+.bank-entry a{border:1px solid #ccc8b9;padding:10px 14px;border-radius:6px;transition:background .2s}
+.bank-entry a:hover{background:#e9e6d9}

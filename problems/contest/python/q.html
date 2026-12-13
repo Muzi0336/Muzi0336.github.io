@@ -670,6 +670,11 @@
                 else if (mq.addListener) mq.addListener(placeSide);
             });
 
+            if (document.getElementById('practice-host')) {
+                window.practiceQuestion = q;
+                window.dispatchEvent(new Event('practice-ready'));
+                return;
+            }
             if (window.QuizAI) {
                 window.QuizAI.mount({
                     question: q,

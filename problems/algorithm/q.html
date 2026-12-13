@@ -427,7 +427,7 @@
     });
   });
 
-  document.addEventListener('keydown', e => {
+  if (!document.getElementById('practice-host')) document.addEventListener('keydown', e => {
     const tag = (e.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
     if (e.key === 'ArrowLeft' && prev) location.href = questionHref(prev.id);
@@ -435,7 +435,10 @@
   });
 
   // AI 助教
-  if (window.QuizAI) {
+  if (document.getElementById('practice-host')) {
+    window.practiceQuestion = p;
+    window.dispatchEvent(new Event('practice-ready'));
+  } else if (window.QuizAI) {
     QuizAI.mount({
       question: { kind: 'program', id: p.id, title: p.title, year: 'ARENA' },
       aiRole: '算法题库',

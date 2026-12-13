@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="../../assets/css/fonts.css?v=3">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>题目 · 蓝桥真题｜朝云暮辞</title>
-    <meta name="description" content="蓝桥杯真题题目页：题面分节、输入输出、样例、时限与通过率，附本机手敲代码区，不评测。">
+    <meta name="description" content="蓝桥杯真题题目页：题面分节、输入输出、样例、时限与通过率，支持分屏练习、样例核对与错因复盘。">
     <link rel="stylesheet" href="../../assets/css/site.css">
     <link rel="stylesheet" href="../../assets/css/detail.css">
     <link rel="stylesheet" href="assets/exam.css">
@@ -315,10 +315,7 @@
                         $('#sBody').innerHTML = '<div class="sample-grid">' +
                             '<div class="sample-box"><div class="cap">输入</div><pre>' + LQ.esc(s.in || '') + '</pre></div>' +
                             '<div class="sample-box"><div class="cap">输出</div><pre>' + LQ.esc(s.out || '') + '</pre></div></div>';
-                        var blocks = (s.in || '').split(/\n\s*\n/).filter(function (x) { return x.trim(); }).length;
-                        $('#sNote').textContent = blocks > 1
-                            ? '原页面把 ' + blocks + ' 组用例装在同一个样例框里，这里原样展示，做题时按题面分组读入。'
-                            : (q.src === 'luogu' ? '样例照洛谷原样收录，测试数据为洛谷自造，与官方数据可能有差异。' : '样例照 Dotcpp 原样收录，空格与换行未作调整。');
+                        $('#sNote').textContent = (q.src === 'luogu' ? '样例照洛谷原样收录，测试数据为洛谷自造，与官方数据可能有差异。' : '样例照 Dotcpp 原样收录，空格与换行未作调整。');
                         Array.prototype.forEach.call(tabs.querySelectorAll('button'), function (b, n) {
                             b.classList.toggle('on', n === i);
                         });
@@ -404,7 +401,7 @@
                 LQ.renderMath($('#main'));
 
                 // 编辑器
-                LQ.mountEditor({
+                if (!document.getElementById('practice-host')) LQ.mountEditor({
                     mount: $('#editorMount'),
                     key: q.id,
                     lang: LQ.guessLang(q.tracks),
@@ -412,7 +409,7 @@
                 });
 
                 // AI 助教
-                if (window.QuizAI) {
+                if (!document.getElementById('practice-host') && window.QuizAI) {
                     QuizAI.mount({
                         question: { kind: 'program', id: q.id, title: q.title, year: q.year },
                         aiRole: '蓝桥杯真题',
@@ -472,6 +469,11 @@
                     (next ? '<a class="next" href="problem.html?id=' + encodeURIComponent(next.id) + qs + '"><span class="k">' + (at + 2) + ' / ' + list.length + ' · 下一题 →</span><span class="t">' + LQ.esc(next.title) + '</span></a>'
                         : '<a class="ph next"><span class="k">下一题 →</span><span class="t">已是本组最后一题</span></a>');
 
+                if (document.getElementById('practice-host')) {
+                    window.practiceQuestion = q;
+                    window.dispatchEvent(new Event('practice-ready'));
+                    return;
+                }
                 // 键盘左右切题（不在输入框里时）
                 document.addEventListener('keydown', function (e) {
                     var tag = (e.target.tagName || '').toLowerCase();

@@ -21,12 +21,12 @@ self.addEventListener("fetch", (event) => {
     return;
   if (!(
     url.pathname === "/" ||
-    /\.(html|css|js|mjs|json|webp|svg|woff2|png|jpg|md)$/.test(url.pathname)
+    /\.(html|css|js|mjs|json|webp|svg|woff2|png|jpg|md|wasm|zip)$/.test(url.pathname)
   ))
     return;
   if (
     [...url.searchParams.keys()].some(
-      (k) => !["id", "v", "review", "return"].includes(k),
+      (k) => !["id", "v", "review", "return", "list", "lang", "track", "group", "stage", "progress", "diff", "y", "p"].includes(k),
     )
   )
     return;

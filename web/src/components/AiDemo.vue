@@ -1,135 +1,325 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, ref } from 'vue';
+import { Check, CircleAlert, Sparkles } from 'lucide-vue-next';
 
-type Tab = "hint" | "why" | "check";
-const tabs: Array<{ key: Tab; label: string }> = [
-  { key: "hint", label: "给一点提示" },
-  { key: "why", label: "为什么错" },
-  { key: "check", label: "检查思路" },
-];
-const active = ref<Tab>("hint");
+const tabs = [
+  { key: 'hint', label: '一点思路' },
+  { key: 'why', label: '定位错误' },
+  { key: 'check', label: '复盘突破' },
+] as const;
+const active = ref(1);
 const moreOpen = ref(false);
-const activeIndex = computed(() => tabs.findIndex((tab) => tab.key === active.value));
+const fixed = computed(() => active.value === 2 || (active.value === 1 && moreOpen.value));
+const input = 'Igopt]vzun';
+const expected = 'HelloWorld';
+const output = computed(() =>
+  Array.from(input, (c, i) => String.fromCharCode(c.charCodeAt(0) - i - Number(fixed.value))).join(''),
+);
 
-function select(key: Tab, focus = false) {
-  active.value = key;
+function select(index: number) {
+  active.value = index;
   moreOpen.value = false;
-  if (focus) {
-    requestAnimationFrame(() => {
-      document.getElementById(`demoTab${key[0].toUpperCase()}${key.slice(1)}`)?.focus();
-    });
-  }
 }
-
 function move(event: KeyboardEvent, index: number) {
-  let next = index;
-  if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
-  else if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
-  else if (event.key === "Home") next = 0;
-  else if (event.key === "End") next = tabs.length - 1;
-  else return;
+  const keys: Record<string, number> = {
+    ArrowRight: (index + 1) % tabs.length,
+    ArrowLeft: (index + tabs.length - 1) % tabs.length,
+    Home: 0,
+    End: tabs.length - 1,
+  };
+  if (!Object.hasOwn(keys, event.key)) return;
   event.preventDefault();
-  select(tabs[next].key, true);
+  select(keys[event.key]);
+  document.getElementById(`demoTab-${tabs[active.value].key}`)?.focus();
 }
 </script>
 
 <template>
-  <div class="ai-demo">
-    <section class="demo-problem" aria-labelledby="demoProblemTitle">
-      <div class="demo-problem-head">
-        <div>
-          <h3 id="demoProblemTitle">数据加密</h3>
-          <p>算法题库 #269 · 字符与序列 · 入门</p>
-        </div>
-        <span>真实题目</span>
+  <div class="tutor">
+    <section class="example" aria-labelledby="demoProblemTitle">
+      <div class="heading">
+        <h3 id="demoProblemTitle">数据加密</h3>
+        <span>算法练习 #269 · Python</span>
       </div>
-      <p class="demo-question">加密时第 <i>i</i> 个字符向右移动 <i>i</i> 位，位置从 1 开始。给密文，还原原文。</p>
-      <div class="sample-pair" aria-label="题面样例">
-        <div><b>输入</b><code>Igopt]vzun</code></div>
-        <div><b>输出</b><code>HelloWorld</code></div>
+      <p>加密时，第 <i>i</i> 个字符向右移动 <i>i</i> 位，位置从 1 开始。请还原明文。</p>
+      <div class="snippet" aria-label="解密代码示例">
+        <code>s = input()</code>
+        <code>out = []</code>
+        <code :class="{ suspect: active === 1 && !fixed, corrected: fixed }"
+          >for i, ch in enumerate(s<mark v-if="fixed">, start=1</mark>):</code
+        >
+        <code>{{ '    out.append(chr(ord(ch) - i))' }}</code>
+        <code>print(''.join(out))</code>
       </div>
-      <p class="demo-attempt-label">一次失败尝试</p>
-      <pre class="demo-code"><code>for i, ch in enumerate(s):
-    out.append(chr(ord(ch) - i))</code></pre>
-      <p class="demo-note">交互示例 · 预置内容，不调用 AI</p>
+      <div class="io">
+        <span
+          >输入 <code>{{ input }}</code></span
+        ><span
+          >预期 <code>{{ expected }}</code></span
+        >
+      </div>
+      <div class="result" :class="{ passed: fixed }" role="status">
+        <component :is="fixed ? Check : CircleAlert" :size="17" aria-hidden="true" />
+        {{ fixed ? '样例通过' : '输出不一致' }} <code>{{ output }}</code>
+      </div>
     </section>
-
-    <section class="demo-conversation" aria-labelledby="demoConversationTitle">
-      <div class="demo-conversation-head">
-        <h3 id="demoConversationTitle">卡点追问</h3>
-        <span>本地分层回答</span>
+    <section class="advice" aria-labelledby="demoConversationTitle">
+      <div class="heading">
+        <h3 id="demoConversationTitle"><Sparkles :size="20" aria-hidden="true" />AI 助教</h3>
+        <span>预置演示，不调用 AI</span>
       </div>
-      <p class="demo-user-question">“为什么第一个字符出来是 I，不是 H？”</p>
-
-      <div class="demo-tabs" role="tablist" aria-label="选择回答方式">
+      <div class="choices" role="tablist" aria-label="选择演示阶段">
         <button
-          v-for="(tab, index) in tabs"
-          :id="`demoTab${tab.key[0].toUpperCase()}${tab.key.slice(1)}`"
+          v-for="(tab, i) in tabs"
+          :id="`demoTab-${tab.key}`"
           :key="tab.key"
-          type="button"
           role="tab"
-          :aria-selected="active === tab.key"
-          :tabindex="active === tab.key ? 0 : -1"
-          :aria-controls="`demoPanel${tab.key[0].toUpperCase()}${tab.key.slice(1)}`"
-          @click="select(tab.key)"
-          @keydown="move($event, index)"
+          type="button"
+          :aria-selected="active === i"
+          :tabindex="active === i ? 0 : -1"
+          :aria-controls="`demoPanel-${tab.key}`"
+          @click="select(i)"
+          @keydown="move($event, i)"
         >
           {{ tab.label }}
         </button>
       </div>
-
-      <div class="demo-answer-stack" aria-live="polite">
-        <section
-          id="demoPanelHint"
-          role="tabpanel"
-          aria-labelledby="demoTabHint"
-          data-demo-panel="hint"
-          :hidden="active !== 'hint'"
-        >
-          <p>先只比较第一位：密文 <code>I</code> 的 ASCII 码是 73，明文 <code>H</code> 是 72，两者只差 1。题面要求第 1 位减去 1，但 <code>enumerate</code> 第一次给出的 <code>i</code> 是 0。</p>
-          <button type="button" class="demo-more" :aria-expanded="moreOpen" @click="moreOpen = !moreOpen">
-            {{ moreOpen ? "收起这一步" : "再提示一步" }}
+      <div class="demo-answer-stack">
+        <section id="demoPanel-hint" role="tabpanel" aria-labelledby="demoTab-hint" :hidden="active !== 0">
+          <h4>先只看第一个字符</h4>
+          <p>
+            密文从 <code>I</code> 开始，明文应该从
+            <code>H</code> 开始。它们的字符编码相差多少？再看看循环第一次取到的 <code>i</code>。
+          </p>
+          <button class="detail-jump" type="button" :aria-expanded="moreOpen" @click="moreOpen = !moreOpen">
+            {{ moreOpen ? '收起提示' : '再提示一步' }}
           </button>
-          <div v-if="moreOpen" class="demo-more-panel">
-            <p>把枚举改成 <code>enumerate(s, start=1)</code>，或者继续用 0-based，但减法写成 <code>i + 1</code>。</p>
-          </div>
+          <p v-if="moreOpen" class="demo-more-panel">
+            试着打印第一轮的 <code>i</code>，对照题目里第 1 位应减去的数。
+          </p>
         </section>
-        <section
-          id="demoPanelWhy"
-          role="tabpanel"
-          aria-labelledby="demoTabWhy"
-          data-demo-panel="why"
-          :hidden="active !== 'why'"
-        >
-          <p>这不是字符编码问题，而是位置基准混用了。题面中的“第 1 位”是 1-based；<code>enumerate(s)</code> 是 0-based。当前代码让每一位都少减了 1，所以从第一字符开始就错。</p>
-          <button type="button" class="demo-more" :aria-expanded="moreOpen" @click="moreOpen = !moreOpen">
-            {{ moreOpen ? "收起这一步" : "再提示一步" }}
+        <section id="demoPanel-why" role="tabpanel" aria-labelledby="demoTab-why" :hidden="active !== 1">
+          <h4>{{ fixed ? '第 3 行已从 1 开始计数' : '第 3 行可能少算了一位' }}</h4>
+          <p>
+            <code>enumerate(s)</code> 默认从 0 开始。第一轮减去 0，密文
+            <code>I</code> 就原样输出了，后面每个字符也都少减了 1。
+          </p>
+          <p v-if="fixed" class="change-note">改成 <code>enumerate(s, start=1)</code> 后，样例输出为 <code>{{ output }}</code>。</p>
+          <p v-else><b>怎么验证</b>　只输入 <code>I</code>，检查输出能否还原成 <code>H</code>。</p>
+          <button class="detail-jump" type="button" :aria-pressed="fixed" @click="moreOpen = !moreOpen">
+            {{ fixed ? '对照原代码' : '查看参考修改 →' }}
           </button>
-          <div v-if="moreOpen" class="demo-more-panel">
-            <p>按题面直接写：<code>shift = i + 1</code>，再执行 <code>chr(ord(ch) - shift)</code>。</p>
-          </div>
         </section>
-        <section
-          id="demoPanelCheck"
-          role="tabpanel"
-          aria-labelledby="demoTabCheck"
-          data-demo-panel="check"
-          :hidden="active !== 'check'"
-        >
-          <p>逐位核对密文与明文的 ASCII 差：<code>I-H=1</code>、<code>g-e=2</code>、<code>o-l=3</code>。差值应依次为 1 到字符串长度；如果第一项是 0，说明下标基准错了。</p>
-          <button type="button" class="demo-more" :aria-expanded="moreOpen" @click="moreOpen = !moreOpen">
-            {{ moreOpen ? "收起这一步" : "再提示一步" }}
-          </button>
-          <div v-if="moreOpen" class="demo-more-panel">
-            <p>再检查空串、长度为 1 与含空格的输入；解密只依赖字符和位置。</p>
-          </div>
+        <section id="demoPanel-check" role="tabpanel" aria-labelledby="demoTab-check" :hidden="active !== 2">
+          <h4>这次解决了下标起点的问题</h4>
+          <p>
+            加入 <code>start=1</code> 后，每次减去的数都和字符位置一致。整串只遍历一次，时间和额外空间都是
+            <code>O(n)</code>。
+          </p>
+          <p>在题目页记录「已解决」后，可以请 AI 总结突破，再把自己确认的关键思路写进复盘。</p>
+          <a class="detail-jump" href="/tools/mistakes/index.html">去错题本看记录 →</a>
         </section>
       </div>
-
-      <div class="demo-actions">
-        <a class="portal-button" href="/problems/algorithm/q.html?id=269">在原题中继续问</a>
-      </div>
-      <p class="demo-footnote">本页不请求接口，也不会写入 API Key。</p>
+      <a class="continue" href="/problems/algorithm/q.html?id=269&amp;lang=python"
+        >在《数据加密》里自己试试 →</a
+      >
     </section>
   </div>
 </template>
+
+<style scoped>
+.tutor {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--portal-surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.tutor > section {
+  min-width: 0;
+  padding: clamp(20px, 2.25vw, 34px);
+}
+.heading,
+.result,
+.io,
+.heading h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.heading,
+.io {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.heading h3 {
+  font-size: 21px;
+  margin: 0;
+}
+.heading span,
+.io {
+  font-size: 13px;
+  color: var(--muted);
+}
+.tutor p {
+  margin: 12px 0;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--portal-text);
+}
+.tutor code {
+  font: 14px/1.7 var(--mono);
+}
+.snippet {
+  padding: 12px 0;
+  background: var(--portal-code);
+  border-radius: 6px;
+  color: #fffdf6;
+  counter-reset: line;
+}
+.snippet code {
+  display: block;
+  padding: 2px 8px 2px 42px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  position: relative;
+}
+.snippet code::before {
+  counter-increment: line;
+  content: counter(line);
+  position: absolute;
+  left: 15px;
+  color: #afbad9;
+}
+.suspect {
+  background: #6f4236;
+  box-shadow: inset 3px 0 #ff9554;
+}
+.corrected {
+  background: #1a514c;
+  box-shadow: inset 3px 0 #78dfb5;
+}
+.corrected mark {
+  background: transparent;
+  color: #a6ffcf;
+  font-weight: 700;
+}
+.io {
+  margin: 16px 0 10px;
+}
+.io code {
+  color: var(--ink);
+  margin-left: 4px;
+}
+.result {
+  font-size: 14px;
+  color: var(--portal-warm);
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.result code {
+  margin-left: auto;
+}
+.passed {
+  color: #176044;
+}
+.tutor .change-note {
+  color: #176044;
+}
+.advice {
+  border-left: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+.advice h3,
+.continue {
+  color: var(--accent);
+}
+.choices {
+  display: flex;
+  gap: 4px;
+  margin: 16px 0 2px;
+  border-bottom: 1px solid var(--line);
+}
+.choices button {
+  padding: 9px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 5px 5px 0 0;
+  color: var(--muted);
+}
+.choices button:hover {
+  color: var(--accent);
+  background: var(--portal-accent-soft);
+}
+.choices button[aria-selected='true'] {
+  color: var(--accent);
+  background: var(--portal-accent-soft);
+  box-shadow: inset 0 -2px var(--accent);
+}
+h4 {
+  margin: 20px 0 10px;
+  font-size: 19px;
+}
+.demo-answer-stack {
+  flex: 1;
+  padding-bottom: 12px;
+}
+.continue {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .snippet code,
+  .result,
+  .choices button {
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      box-shadow 0.2s;
+  }
+  .continue {
+    transition: padding-left 0.2s;
+  }
+  .continue:hover {
+    padding-left: 4px;
+  }
+}
+@media (max-width: 820px) {
+  .tutor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .advice {
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+@media (max-width: 540px) {
+  .tutor > section {
+    padding: 16px;
+  }
+  .choices button {
+    flex: 1;
+    font-size: 13px;
+    padding-inline: 1px;
+  }
+  .tutor code {
+    font-size: 12px;
+  }
+  .snippet code {
+    padding-left: 27px;
+  }
+  .snippet code::before {
+    left: 9px;
+  }
+  .tutor p {
+    font-size: 14px;
+  }
+  .heading span {
+    font-size: 12px;
+  }
+}
+</style>

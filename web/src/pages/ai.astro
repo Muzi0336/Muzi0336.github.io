@@ -1,57 +1,110 @@
 ---
 import ChapterMark from '../components/ChapterMark.astro';
-import Site from "../layouts/Site.astro";
-import AiDemo from "../components/AiDemo.vue";
+import Site from '../layouts/Site.astro';
+import AiDemo from '../components/AiDemo.vue';
+
+const stages = [
+  ['题意没读懂', '帮我理解题意', '请用一个小例子解释题目，再给我一点思路，先别给代码。'],
+  ['写完想检查', '检查代码', '哪些输入可能让这段代码出错？请给我一个能复现的例子。'],
+  ['运行失败', '定位报错位置', '先解释报错行，再告诉我应该检查哪个变量。'],
+  ['输出不一致', '分析输出差异', '对照预期和实际输出，找出第一次算错的位置。'],
+  ['反复出错', '对比之前的尝试', '前两次失败有没有共同原因？我漏测了哪种边界？'],
+  ['已经解决', '总结本次突破与复杂度', '这次修改解决了什么问题？时间和空间复杂度有变化吗？'],
+];
 ---
 
 <Site title="AI问学" bodyClass="ask-page" section="AI问学" footer="ai">
+  <meta slot="head" name="description" content="在刷题工作台里用 AI 理解题意、定位代码错误、对比失败尝试和总结解题突破。通过交互示例了解行级诊断、自动诊断和隐私设置。" />
   <header class="page-mast">
-    <div><p class="edition">解题演示 / AI TUTOR</p><h1>AI 问学</h1></div>
+    <div><p class="edition">刷题助教 / AI TUTOR</p><h1>AI 问学</h1></div>
     <ChapterMark kind="ask" />
-    <nav aria-label="栏目导航"><a href="/problems/algorithm/q.html?id=269">打开原题 ↗</a><a href="#setup">使用说明</a><a href="/tools/settings/index.html#ai">配置 AI ↗</a></nav>
+    <nav aria-label="栏目导航">
+      <a href="#guide">什么时候问</a><a href="#setup">自动诊断与隐私</a><a href="/tools/settings/index.html#ai">配置 AI ↗</a>
+    </nav>
   </header>
 
   <section class="portal-section demo-section" id="demo" aria-labelledby="demoTitle">
     <div class="section-heading">
       <div>
-        <h2 id="demoTitle">数据加密 · 提示与解析</h2>
-        <p>切换提示，看看这段代码为什么会出错。演示无需配置，不会调用 AI。</p>
+        <h2 id="demoTitle">样例没过，先看哪一行？</h2>
+        <p>在题目页点「AI 助教」，可结合题面、代码和测试结果分析错因。</p>
       </div>
+      <a class="ink-action" href="/problems/lanqiao/problem.html?id=3351">去蓝桥杯真题试试 →</a>
     </div>
     <AiDemo client:load />
   </section>
 
-  <section class="portal-section" aria-labelledby="usesTitle">
+  <section class="portal-section" id="guide" aria-labelledby="usesTitle">
     <div class="section-heading">
       <div>
-        <h2 id="usesTitle">适合询问的卡点</h2>
-        <p>带上你的推导、样例结果和具体看不懂的位置，回答更容易落到当前题目。</p>
+        <h2 id="usesTitle">做到哪一步，就问哪一步</h2>
+        <p>底栏会随做题进度切换问题。想换个角度，在「AI 诊断」里输入自己的问题。</p>
       </div>
+      <a class="detail-jump" href="/tools/mistakes/index.html">回看做题记录 →</a>
     </div>
-    <div class="ask-ledger">
-      <div><b>解释错因</b><span>“第 2 位应该减 2，我的代码为什么只减了 1？”</span></div>
-      <div><b>核对状态定义</b><span>“我的 DP 状态表示前 i 个元素，是否漏掉必须记录的限制？”</span></div>
-      <div><b>比较两种写法</b><span>“这段循环与参考代码等价吗？边界条件差在哪里？”</span></div>
-      <div><b>确定下一步</b><span>“我已经想到前缀和，但不会处理重复区间，下一步检查什么？”</span></div>
+    <dl class="stage-list">
+      {stages.map(([when, action, question]) => (
+        <div><dt>{when}</dt><dd>{action}</dd><dd>{question}</dd></div>
+      ))}
+    </dl>
+    <div class="practice-links">
+      <b>打开工作台</b>
+      <a href="/problems/lanqiao/bank.html">蓝桥杯真题 →</a>
+      <a href="/problems/contest/languages.html">计挑赛真题 →</a>
+      <a href="/problems/algorithm/bank.html">算法练习 →</a>
     </div>
   </section>
 
   <section class="portal-section" id="setup" aria-labelledby="setupTitle">
     <div class="section-heading">
       <div>
-        <h2 id="setupTitle">在原题里使用 AI</h2>
-        <p>真正需要追问时，先打开题目页，在已配置接口的帮助下继续讨论；静态提示和代码始终可离线阅读。</p>
+        <h2 id="setupTitle">何时会调用 AI？</h2>
+        <p>默认由你主动提问。无需配置 AI 也能写代码、测样例和保存复盘。</p>
       </div>
+      <a class="ink-action" href="/tools/settings/index.html#ai">设置 AI 助教 →</a>
     </div>
-    <div class="setup-ledger">
-      <div class="setup-copy">
-        <b>需要准备</b>
-        <p>服务商提供的 Base URL、模型名和 API Key。保存后可返回刚才的题目；配置只存在当前浏览器。</p>
-        <p>只在题目页主动追问时发送请求，费用与额度按你选择的服务商规则结算。</p>
-      </div>
-      <div class="setup-actions">
-        <a class="portal-button" href="/tools/settings/index.html?return=/problems/algorithm/q.html%3Fid%3D269#ai">配置后返回《数据加密》</a>
-      </div>
+    <div class="guide-notes">
+      <section>
+        <h3>自动诊断默认关闭</h3>
+        <p>在设置或题目页的「AI 诊断」里确认开启后，编程题运行报错、输出不符或手动记录「未解决」时会自动分析。打字时不会发送请求。</p>
+        <p>同一题页内，相同代码和相同失败结果不会反复自动发送。分析时可以取消，也可以随时关闭开关。</p>
+      </section>
+      <section>
+        <h3>数据发给谁？</h3>
+        <p>填写服务地址、模型名和 API Key 后，浏览器会将问题、题面、代码、样例和运行信息直接发给你选的服务商。对比或总结时还可能带上最近两次失败的代码、结果和错因标签。</p>
+        <p>保存设置不调用 AI。测试连接、主动提问和自动诊断可能产生费用。密钥保存在当前浏览器，学习备份不含密钥。</p>
+      </section>
+      <section>
+        <h3>怎样验证 AI 的建议？</h3>
+        <p>只有行号和代码片段都能对上，编辑器才会标出可疑行。修改代码后，旧标注会清除。AI 不会替你改代码。</p>
+        <p>Python 可直接运行。C、C++ 和 Java 可粘贴实际输出核对。样例通过后，仍需到原题评测确认。</p>
+      </section>
     </div>
   </section>
 </Site>
+
+<style>
+  .section-heading > a { white-space: nowrap; }
+  .stage-list { margin: 0; border-top: 1px solid var(--ink); }
+  .stage-list div { display: grid; grid-template-columns: 16% 25% 1fr; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .stage-list dt, .practice-links b { font-weight: 650; }
+  .stage-list dd { margin: 0; font-size: 15px; color: var(--portal-text); }
+  .stage-list dd:first-of-type { color: var(--accent); font-weight: 550; }
+  .practice-links { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px 26px; padding-top: 24px; }
+  .practice-links a { font-size: 15px; color: var(--accent); }
+  .guide-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 4vw, 64px); }
+  .guide-notes section { border-top: 1px solid var(--ink); padding-top: 16px; }
+  .guide-notes h3 { margin: 0; font-size: 19px; }
+  .guide-notes p { color: var(--portal-text); font-size: 15px; line-height: 1.8; margin: 10px 0 0; }
+  @media (max-width: 900px) {
+    .section-heading { grid-template-columns: 1fr; gap: 16px; }
+    .guide-notes { grid-template-columns: 1fr; }
+    .stage-list div { grid-template-columns: auto 1fr; gap: 4px 20px; }
+    .stage-list dd:last-child { grid-column: 1 / -1; }
+    .practice-links b { width: 100%; }
+  }
+  @media (max-width: 480px) {
+    .stage-list dd, .stage-list dt { font-size: 14px; }
+    .practice-links { gap: 8px 14px; }
+  }
+</style>

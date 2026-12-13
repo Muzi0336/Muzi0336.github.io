@@ -3,6 +3,11 @@ import { ref, computed, onMounted, onUnmounted } from "vue";
 import { Check, RotateCcw, ChevronLeft, ChevronRight } from "lucide-vue-next";
 import { reviewRows, advanceReview, type ReviewRow } from "../records/review";
 
+import { languages, link, reasons } from '../records/practice';
+const view = ref('全部练习'), lang=ref(''), reason=ref(''), days=ref(0);
+const recent=computed(()=>rows.value.filter(r=>r.practice?.at).sort((a,b)=>b.practice!.at-a.practice!.at)[0]);
+const status=(r:ReviewRow)=>r.practice?.status||'未解决';
+function resume(row:ReviewRow){return link(row.key)+(row.practice?.retry?'&review=1':'')+(row.practice?.lang?'&lang='+row.practice.lang:'')}
 const rows = ref<ReviewRow[]>([]);
 const loaded = ref(false);
 const message = ref("");
@@ -17,14 +22,18 @@ const categories = computed(() => [...new Set(rows.value.map((row) => row.catego
 const filtered = computed(() =>
   rows.value.filter(
     (row) =>
-      (filter.value === "all" || row.state === filter.value) &&
+      (filter.value === "all" || row.scheduled!==false && row.state === filter.value) &&
+      (view.value==='全部练习'||(view.value==='待复习'?row.scheduled!==false&&!row.progress.mastered:status(row)===(view.value==='已攻克'?'已解决':'未解决'))) &&
+      (!lang.value||row.practice?.langs.some(l=>l===lang.value)) &&
+      (!reason.value||row.practice?.tags.includes(reason.value)) &&
+      (!days.value||(row.practice?.at||0)>=Date.now()-days.value*86400000) &&
       (category.value === "all" || row.category === category.value) &&
       row.label.toLowerCase().includes(query.value.toLowerCase()),
   ),
 );
 const pageCount = computed(() => Math.max(1, Math.ceil(filtered.value.length / 30)));
 const visible = computed(() => filtered.value.slice(page.value * 30, (page.value + 1) * 30));
-const dueCount = computed(() => rows.value.filter((row) => row.state === "due").length);
+const dueCount = computed(() => rows.value.filter((row) => row.scheduled!==false && row.state === "due").length);
 const masteredCount = computed(() => rows.value.filter((row) => row.state === "mastered").length);
 const categoryStats = computed(() =>
   categories.value.map((name) => {
@@ -32,7 +41,7 @@ const categoryStats = computed(() =>
     return {
       name,
       total: items.length,
-      due: items.filter((row) => row.state === "due").length,
+      due: items.filter((row) => row.scheduled!==false && row.state === "due").length,
       mastered: items.filter((row) => row.state === "mastered").length,
     };
   }),
@@ -46,7 +55,7 @@ async function load() {
   if (reading || disposed) return;
   reading = true;
   try {
-    rows.value = reviewRows(await window.StudyRecords.snapshot());
+    rows.value = reviewRows(await window.StudyRecords.snapshot(), Date.now(), true);
     loaded.value = true;
     page.value = Math.min(page.value, pageCount.value - 1);
   } catch {
@@ -62,6 +71,7 @@ function resetPage() {
 
 function pickCategory(name: string) {
   category.value = name;
+  lang.value='';reason.value='';days.value=0;view.value='全部练习';
   query.value = "";
   filter.value = "all";
   resetPage();
@@ -117,22 +127,22 @@ onUnmounted(() => {
       <h1>错题本</h1>
       <p class="lede">复习间隔：1 天、3 天、7 天。</p>
       <p class="summary-line" aria-live="polite">
-        {{ loaded ? `${rows.length} 道错题，${dueCount} 道今天需要复习。` : message || "正在读取本地复习记录…" }}
+        {{ loaded ? `${rows.length} 道练习，${dueCount} 道今天需要复习。` : message || "正在读取本地复习记录…" }}
       </p>
       <a v-if="dueCount" class="ink-action" href="#review" @click="query = ''; pickCategory('all'); filter = 'due'; resetPage()">只看今天到期的 {{ dueCount }} 题 ↓</a>
       <a v-else-if="rows.length" class="paper-action" href="/contests.html#papers">继续练习 ↗</a>
     </div>
     <div class="hero-stats" aria-label="错题统计">
-      <div class="hero-stat"><div class="n">{{ loaded ? rows.length : "—" }}</div><div class="l">错题总数</div></div>
+      <div class="hero-stat"><div class="n">{{ loaded ? rows.length : "—" }}</div><div class="l">练习总数</div></div>
       <div class="hero-stat"><div class="n">{{ loaded ? dueCount : "—" }}</div><div class="l">今天复习</div></div>
       <div class="hero-stat"><div class="n">{{ loaded ? masteredCount : "—" }}</div><div class="l">已掌握</div></div>
     </div>
   </section>
 
-  <section v-if="rows.length" class="cat-grid" aria-label="错题分类">
+  <section v-if="rows.length" class="cat-grid" aria-label="练习分类">
     <button class="cat-card" :aria-pressed="category === 'all'" :class="{ active: category === 'all' }" type="button" @click="pickCategory('all')">
       <span class="cat-top">
-        <span><span class="cat-kicker">ALL RECORDS</span><span class="cat-name">全部错题</span></span>
+        <span><span class="cat-kicker">ALL RECORDS</span><span class="cat-name">全部练习</span></span>
         <span class="cat-total">{{ rows.length }} 道</span>
       </span>
       <span class="cat-count"><b>{{ dueCount }}</b><span>今天复习</span></span>
@@ -141,7 +151,7 @@ onUnmounted(() => {
     </button>
     <button v-for="item in categoryStats" :key="item.name" class="cat-card" :aria-pressed="category === item.name" :class="{ active: category === item.name }" type="button" @click="pickCategory(item.name)">
       <span class="cat-top">
-        <span><span class="cat-kicker">WRONG ANSWERS</span><span class="cat-name">{{ item.name }}</span></span>
+        <span><span class="cat-kicker">PRACTICE</span><span class="cat-name">{{ item.name }}</span></span>
         <span class="cat-total">{{ item.total }} 道</span>
       </span>
       <span class="cat-count"><b>{{ item.due }}</b><span>今天复习</span></span>
@@ -151,17 +161,24 @@ onUnmounted(() => {
     </button>
   </section>
 
+  <nav class="practice-views" aria-label="练习记录视图">
+    <button v-for="name in ['全部练习','待复习','未解决','已攻克']" :key="name" :aria-pressed="name===view" @click="view=name;filter='all';resetPage()">{{name}}</button>
+    <a v-if="recent" :href="resume(recent)">继续上次练习 →</a>
+  </nav>
   <section class="detail review-detail">
     <div v-if="rows.length" class="detail-head">
       <div>
         <div class="k">REVIEW QUEUE</div>
-        <h2>{{ category === "all" ? "全部错题" : category }}</h2>
+        <h2>{{ category === "all" ? "全部练习" : category }}</h2>
         <div class="detail-counts">
           <span><b>{{ filtered.length }}</b> 道记录</span>
           <span><b>{{ dueCount }}</b> 道今天复习</span>
         </div>
       </div>
       <div class="detail-actions review-controls controls">
+        <select v-model="lang" aria-label="练习语言" @change="resetPage"><option value="">全部语言</option><option v-for="(label,l) in languages" :key="l" :value="l">{{label}}</option></select>
+        <select v-model="reason" aria-label="错因" @change="resetPage"><option value="">全部错因</option><option v-for="r in reasons" :key="r">{{r}}</option></select>
+        <select v-model.number="days" aria-label="练习时间" @change="resetPage"><option :value="0">全部时间</option><option :value="1">近 24 小时</option><option :value="7">近一周</option><option :value="30">近一月</option></select>
         <input v-model="query" type="search" aria-label="搜索错题" placeholder="搜索错题" @input="resetPage" />
         <select v-model="filter" aria-label="复习状态" @change="resetPage">
           <option value="all">全部状态</option>
@@ -183,31 +200,34 @@ onUnmounted(() => {
           <div class="wrow-meta">
             <span>{{ row.category }}</span>
             <span class="dot"></span>
-            <span class="review-stage">{{ due(row) }}</span>
-            <span class="review-stage">复习 {{ row.progress.stage }}/3</span>
+            <span v-if="row.scheduled!==false" class="review-stage">{{ due(row) }}</span>
+            <span v-if="row.scheduled!==false" class="review-stage">复习 {{ row.progress.stage }}/3</span>
           </div>
-          <a class="wrow-title" :href="row.href">{{ row.label }}</a>
+          <a class="wrow-title" :href="resume(row)">{{ row.label }}</a>
           <div class="wrow-tags">
-            <span class="wtag">{{ row.progress.mastered ? "已掌握" : "待复习" }}</span>
+            <span class="wtag">{{status(row)}}</span>
+            <span v-if="row.practice" class="wtag">{{row.practice.count}} 次尝试 · {{row.practice.tags.join(' / ') || languages[row.practice.lang]}}</span>
+            <span v-if="row.scheduled!==false" class="wtag">{{ row.progress.mastered ? "已掌握" : "待复习" }}</span>
           </div>
         </div>
         <div class="wrow-actions review-actions">
-          <button class="wbtn primary" :disabled="saving || row.progress.mastered" title="记住了" :aria-label="`记住了：${row.label}`" @click="update(row, 'master')">
+          <a class="wbtn" :href="link(row.key)+'#history'">做题记录</a><a class="wbtn" :href="row.href">重新挑战</a>
+          <button v-if="row.scheduled!==false" class="wbtn primary" :disabled="saving || row.progress.mastered" title="记住了" :aria-label="`记住了：${row.label}`" @click="update(row, 'master')">
             <Check :size="16" /> 记住了
           </button>
-          <button class="wbtn" :disabled="saving" title="再练一次" :aria-label="`再练一次：${row.label}`" @click="update(row, 'again')">
+          <button v-if="row.scheduled!==false" class="wbtn" :disabled="saving" title="再练一次" :aria-label="`再练一次：${row.label}`" @click="update(row, 'again')">
             <RotateCcw :size="16" /> 再练一次
           </button>
         </div>
       </article>
       <div v-if="loaded && !filtered.length" class="empty">
         <template v-if="rows.length">
-          没有符合条件的错题。
-          <button type="button" class="reset-search" @click="query = ''; filter = 'all'; pickCategory('all')">查看全部错题</button>
+          没有符合条件的练习。
+          <button type="button" class="reset-search" @click="query = ''; filter = 'all'; pickCategory('all')">查看全部练习</button>
         </template>
         <template v-else>
-          <h2>还没有错题</h2>
-          <p>做题时选择“加入错题本”，这里就会出现复习任务。</p>
+          <h2>还没有练习记录</h2>
+          <p>写下草稿或提交答案后，这里就能看到练习记录。标记未解决的题会加入复习。</p>
           <a class="ink-action" href="/contests.html#papers">去练竞赛真题 →</a>
         </template>
       </div>
@@ -311,4 +331,7 @@ onUnmounted(() => {
     min-width: 0;
   }
 }
+.practice-views{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
+.practice-views button,.practice-views a{font:inherit;padding:8px 14px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+.practice-views [aria-pressed=true]{background:#233b78;color:white}.practice-views a{margin-left:auto;color:#24498b}.review-controls{flex-wrap:wrap;max-width:680px}.review-actions{max-width:410px}
 </style>

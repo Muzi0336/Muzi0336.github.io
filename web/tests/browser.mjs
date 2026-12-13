@@ -181,6 +181,17 @@ try {
       ),
       path,
     );
+    if (path === "/ai.html") {
+      const demo = page.locator("#demo");
+      assert.match(await demo.locator(".result").innerText(), /输出不一致/);
+      await demo.getByRole("button", { name: /查看参考修改/ }).click();
+      assert.match(await demo.locator(".result").innerText(), /样例通过\s*HelloWorld/);
+      await demo.getByRole("tab", { name: "定位错误" }).press("Home");
+      await demo.getByRole("button", { name: "再提示一步" }).click();
+      await demo.locator(".demo-more-panel").waitFor();
+      await demo.getByRole("tab", { name: "一点思路" }).press("End");
+      await demo.getByRole("tabpanel", { name: "复盘突破" }).waitFor();
+    }
     if (path === "/")
       await page.screenshot({
         path: join(screenshot, "candidate-home-mobile.png"),

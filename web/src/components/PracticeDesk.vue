@@ -1,0 +1,869 @@
+<script setup lang="ts">
+import { ref, computed, nextTick, onMounted, onBeforeUnmount, watch, shallowRef } from 'vue';
+import {
+  BookOpen,
+  Columns2,
+  Maximize,
+  Focus,
+  Copy,
+  FileCode,
+  Trash2,
+  ChevronLeft,
+  ChevronRight,
+  Play,
+  Square,
+  Sparkles,
+  ExternalLink,
+  ListChecks,
+  Check,
+  GripVertical,
+} from 'lucide-vue-next';
+import { adapt, connectLesson, type Question } from '../data/question';
+import {
+  attempts,
+  saveAttempt,
+  draftKey,
+  languages,
+  outcomes,
+  reasons,
+  failed,
+  solved,
+  type Attempt,
+  type Outcome,
+  type Language,
+} from '../records/practice';
+import { diagnose, enabled, type Finding } from '../data/diagnose';
+import { runPython } from '../data/python';
+import CodeDesk from './CodeDesk.vue';
+import AutoDiagnose from './AutoDiagnose.vue';
+import AttemptHistory from './AttemptHistory.vue';
+import '../styles/practice.css';
+
+const returnPath = encodeURIComponent(location.pathname + location.search + location.hash);
+const desk = ref<HTMLElement>(),
+  split = ref<HTMLElement>(),
+  editor = ref<InstanceType<typeof CodeDesk>>();
+const q = shallowRef<Question>(),
+  info = shallowRef<ReturnType<typeof adapt>>();
+const tab = ref('题目'),
+  panel = ref('测试用例'),
+  phone = ref('题目'),
+  mode = ref('分屏'),
+  focus = ref(false),
+  ratio = ref(46);
+const lang = ref<Language>('cpp'),
+  code = ref(''),
+  choice = ref(''),
+  submitted = ref(false),
+  saved = ref('自动保存'),
+  notice = ref(''),
+  storageError = ref('');
+const sample = ref(0),
+  expanded = ref(false),
+  input = ref(''),
+  expected = ref(''),
+  actual = ref(''),
+  manual = ref(false);
+const cases = computed(() => info.value?.samples || []),
+  example = computed(() => cases.value[sample.value]);
+const items = ref<Attempt[]>([]),
+  current = ref<Attempt>(),
+  review = ref(false),
+  note = ref(''),
+  tags = ref<string[]>([]);
+const prior = computed(() => {
+  const earlier = items.value.filter((a) => a.id !== current.value?.id && failed(a.outcome));
+  return earlier.find((a) => a.tags.length || a.note) || earlier[0];
+});
+const auto = ref(false),
+  running = ref(''),
+  thinking = ref(false),
+  summary = ref(''),
+  adviceError = ref(''),
+  issues = ref<Finding[]>([]),
+  failureLine = ref(0),
+  customAsk = ref('');
+const marks = computed(() => [
+  ...(failureLine.value ? [{ line: failureLine.value, reason: 'Python 运行错误', actual: true }] : []),
+  ...issues.value.flatMap((i) => (i.line ? [{ line: i.line, reason: i.reason }] : [])),
+]);
+let statement = '',
+  timer = 0,
+  lastActive = Date.now(),
+  seconds = 0,
+  saveTimer = 0,
+  request: AbortController | undefined,
+  run: AbortController | undefined;
+const hints = new Set<string>(),
+  sent = new Set<string>();
+const templates = {
+  cpp: '#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}',
+  c: '#include <stdio.h>\n\nint main(void) {\n    \n    return 0;\n}',
+  python: 'def main():\n    pass\n\nif __name__ == "__main__":\n    main()\n',
+  java: 'import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n    }\n}',
+};
+const prompt = computed(() => {
+  const result = current.value?.outcome;
+  if (result && solved(result)) return '总结本次突破与复杂度';
+  if (result && failed(result) && prior.value && !info.value?.single) return '对比之前的失败';
+  if (result === 'error') return '定位报错位置';
+  if (result === 'mismatch') return '分析输出差异';
+  if (result === 'wrong') return '分析错误原因';
+  return code.value.trim() ? '检查代码' : '帮我理解题意';
+});
+function openPanel(name: string) {
+  panel.value = name;
+  phone.value = '结果';
+  if (mode.value !== '分屏') mode.value = '分屏';
+}
+function left(name: string) {
+  tab.value = name;
+  phone.value = '题目';
+  if (name === '题解') hints.add('题解');
+  if (mode.value === '编辑') mode.value = '分屏';
+}
+function anchor() {
+  const hash = location.hash;
+  if (hash === '#history') left('做题记录');
+  else if (hash === '#sec-sol') left('题解');
+  else if (hash === '#sec-write' || hash === '#editorSec') phone.value = '作答';
+  else if (hash.startsWith('#sec-')) {
+    left('题目');
+    nextTick(() => document.getElementById(hash.slice(1))?.scrollIntoView());
+  }
+}
+function resize(n: number) {
+  ratio.value = Math.min(68, Math.max(30, n));
+  try {
+    localStorage.setItem('practice.width', String(ratio.value));
+  } catch {}
+}
+function drag(e: PointerEvent) {
+  if (!e.buttons || !split.value) return;
+  const r = split.value.getBoundingClientRect();
+  resize(Math.round((100 * (e.clientX - r.x)) / r.width));
+}
+function active() {
+  lastActive = Date.now();
+}
+async function start() {
+  if (info.value || !window.practiceQuestion) return;
+  q.value = window.practiceQuestion;
+  const d = (info.value = adapt(q.value));
+  if (d.single) panel.value = '运行结果';
+  if (d.retry) hints.add('重做');
+  lang.value = d.lang;
+  try {
+    const last = JSON.parse(localStorage.getItem('practice.draft.' + d.key) || 'null');
+    if (
+      last &&
+      last.retry === d.retry &&
+      Object.hasOwn(languages, last.lang) &&
+      !new URLSearchParams(location.search).has('lang') &&
+      !new URLSearchParams(location.search).has('list')
+    )
+      lang.value = last.lang;
+  } catch {}
+  try {
+    ratio.value = Math.max(30, Math.min(68, Number(localStorage.getItem('practice.width')) || 46));
+  } catch {}
+  await nextTick();
+  statement = connectLesson(desk.value!, q.value, () => ask('给我一点思路'));
+  document.body.classList.add('desk-active');
+  const legacy = document.querySelector<HTMLElement>('.qwrap,.problem-wrap');
+  legacy?.setAttribute('inert', '');
+  legacy?.querySelector('.qtitle')?.classList.remove('qtitle');
+  document.querySelector('#main')?.removeAttribute('id');
+  desk.value!.id = 'main';
+  if (!cases.value.length) manual.value = true;
+  readDraft();
+  anchor();
+  try {
+    items.value = attempts(await window.StudyRecords.snapshot(), d.key);
+  } catch {
+    storageError.value = '历史记录读取失败，请检查本机存储。';
+  }
+}
+onMounted(() => {
+  window.addEventListener('practice-ready', start);
+  window.addEventListener('hashchange', anchor);
+  window.addEventListener('pagehide', flushDraft);
+  timer = window.setInterval(() => {
+    if (!document.hidden && Date.now() - lastActive < 60000) seconds++;
+  }, 1000);
+  void start();
+});
+onBeforeUnmount(() => {
+  window.clearInterval(timer);
+  window.removeEventListener('practice-ready', start);
+  window.removeEventListener('hashchange', anchor);
+  window.removeEventListener('pagehide', flushDraft);
+  flushDraft();
+  request?.abort();
+  run?.abort();
+});
+watch(focus, (v) => document.body.classList.toggle('desk-focus', v));
+function readDraft() {
+  const d = info.value!;
+  if (d.single) return;
+  try {
+    const key = draftKey(d.key, lang.value, d.retry);
+    const stored = localStorage.getItem(key);
+    code.value =
+      key === 'arena.v1' ? JSON.parse(stored || '{}').code?.[d.id]?.[lang.value] || '' : stored || '';
+    saved.value = '自动保存';
+  } catch {
+    saved.value = '读取失败';
+  }
+}
+function flushDraft() {
+  if (!saveTimer) return;
+  window.clearTimeout(saveTimer);
+  saveTimer = 0;
+  const d = info.value!,
+    storage = draftKey(d.key, lang.value, d.retry);
+  try {
+    if (storage === 'arena.v1') {
+      const data = JSON.parse(localStorage.getItem(storage) || '{}');
+      ((data.code ??= {})[d.id] ??= {})[lang.value] = code.value;
+      localStorage.setItem(storage, JSON.stringify(data));
+      if (window.A) window.A.state.code = data.code;
+    } else localStorage.setItem(storage, code.value);
+    localStorage.setItem(
+      'practice.draft.' + d.key,
+      JSON.stringify({
+        key: d.key,
+        title: d.title,
+        at: Date.now(),
+        lang: lang.value,
+        retry: d.retry,
+        storage,
+      }),
+    );
+    saved.value = '已保存';
+  } catch {
+    saved.value = '保存失败，请复制草稿';
+  }
+}
+function clearAdvice() {
+  request?.abort();
+  request = undefined;
+  thinking.value = false;
+  summary.value = '';
+  adviceError.value = '';
+  issues.value = [];
+  failureLine.value = 0;
+}
+function invalidate() {
+  clearAdvice();
+  current.value = undefined;
+  review.value = false;
+  notice.value = '';
+  if (panel.value === '运行结果' && !info.value?.single) panel.value = '测试用例';
+}
+function edit(text: string) {
+  if (text === code.value) return;
+  invalidate();
+  code.value = text;
+  saved.value = '保存中';
+  clearTimeout(saveTimer);
+  saveTimer = window.setTimeout(flushDraft, 350);
+}
+function changeLanguage(e: Event) {
+  flushDraft();
+  invalidate();
+  lang.value = (e.target as HTMLSelectElement).value as Language;
+  readDraft();
+  actual.value = '';
+}
+function replace(text: string) {
+  if (!code.value || confirm('替换当前草稿？')) edit(text);
+}
+function selectCase(i: number) {
+  sample.value = Math.max(i, 0);
+  manual.value = i < 0;
+  actual.value = '';
+  expanded.value = false;
+  invalidate();
+  openPanel('测试用例');
+}
+function copy(text: string) {
+  navigator.clipboard
+    .writeText(text)
+    .then(() => (notice.value = '已复制'))
+    .catch(() => (notice.value = '复制失败，请手动复制'));
+}
+function evidence() {
+  return {
+    input: manual.value ? input.value : example.value?.input || '',
+    expected: manual.value ? expected.value : example.value?.output || '',
+  };
+}
+function snapshot() {
+  const d = info.value!;
+  return {
+    key: d.key,
+    title: d.title,
+    lang: lang.value,
+    contestTrack: d.contestTrack,
+    code: d.single ? choice.value : code.value,
+    seconds,
+    aids: Array.from(hints),
+    ...evidence(),
+  };
+}
+async function persist(a: Attempt) {
+  try {
+    await saveAttempt(a);
+    storageError.value = '';
+  } catch {
+    storageError.value = '本次记录未保存，请检查存储空间后重试。';
+  }
+}
+function record(outcome: Outcome, method: string, output = '', error = '', snap = snapshot()) {
+  const d = info.value!,
+    at = Date.now();
+  seconds = 0;
+  const guidance = summary.value;
+  const last = current.value;
+  if (
+    method === '本人记录' &&
+    last &&
+    last.code === snap.code &&
+    last.lang === snap.lang &&
+    last.input === snap.input &&
+    last.expected === snap.expected &&
+    (outcome === 'wrong' ? failed(last.outcome) : ['sample', 'match', 'run'].includes(last.outcome))
+  ) {
+    output = last.output;
+    error = last.error;
+  }
+  clearAdvice();
+  flushDraft();
+  const a: Attempt = {
+    ...snap,
+    id: crypto.randomUUID(),
+    at,
+    updated: at,
+    outcome,
+    method,
+    output,
+    error,
+    tags: [],
+    note: '',
+    diagnosis: guidance,
+  };
+  items.value.unshift(a);
+  void persist(a);
+  if (
+    !d.single &&
+    (code.value !== a.code ||
+      lang.value !== a.lang ||
+      a.input !== evidence().input ||
+      a.expected !== evidence().expected)
+  ) {
+    notice.value = '上一版本结果已存入做题记录';
+    return;
+  }
+  current.value = a;
+  tags.value = [];
+  note.value = '';
+  review.value = failed(outcome) || solved(outcome);
+  notice.value = '';
+  openPanel('运行结果');
+  if (error)
+    failureLine.value = Number([...error.matchAll(/File "solution.py", line (\d+)/g)].at(-1)?.[1] || 0);
+  if (failed(outcome) && enabled() && !d.single) {
+    const fingerprint = JSON.stringify([a.code, a.lang, a.input, a.expected, a.output, a.error]);
+    if (!sent.has(fingerprint)) {
+      sent.add(fingerprint);
+      void ask(
+        outcome === 'error' ? '定位报错位置' : outcome === 'mismatch' ? '分析输出差异' : '分析错误原因',
+        true,
+      );
+    }
+  }
+}
+function reflect() {
+  const a = current.value;
+  if (!a) return;
+  a.tags = [...tags.value];
+  a.note = note.value.trim();
+  a.updated = Date.now();
+  void persist(a);
+  review.value = false;
+  notice.value = '已更新复盘';
+}
+function submit() {
+  const d = info.value!;
+  if (!choice.value || submitted.value) return;
+  const ok = choice.value === q.value?.answer;
+  submitted.value = true;
+  if (!d.retry)
+    try {
+      const key = d.track === 'c' ? 'cquiz.ans.v1' : `contest.ans.${d.track}.v1`,
+        all = JSON.parse(localStorage.getItem(key) || '{}');
+      all[d.id] = { k: choice.value, ok, at: Date.now() };
+      localStorage.setItem(key, JSON.stringify(all));
+    } catch {
+      notice.value = '旧版进度未同步';
+    }
+  window.__contestLadder?.unlock({ expand: false });
+  record(ok ? 'correct' : 'wrong', '单选题', choice.value, '', {
+    ...snapshot(),
+    expected: q.value?.answer || '',
+  });
+}
+async function verify() {
+  if (running.value) return;
+  const snap = snapshot(),
+    custom = manual.value,
+    python = lang.value === 'python';
+  if (python && !code.value.trim()) {
+    notice.value = '请先输入 Python 代码';
+    phone.value = '作答';
+    return;
+  }
+  if (!python && (!actual.value || !snap.expected)) {
+    openPanel('测试用例');
+    notice.value = '请输入预期输出和程序实际输出';
+    return;
+  }
+  const method = python ? 'Python 运行' : '手动核对';
+  let output = actual.value;
+  notice.value = '';
+  if (python) {
+    run = new AbortController();
+    running.value = '加载 Python…';
+    openPanel('运行结果');
+    try {
+      const r = await runPython(code.value, snap.input, run.signal, () => (running.value = '正在运行…'));
+      output = r.output;
+      if (r.stopped || r.error) {
+        record(r.stopped ? 'stopped' : 'error', method, output, r.error, snap);
+        return;
+      }
+    } catch {
+      notice.value = 'Python 加载失败，请检查网络后重试。';
+      return;
+    } finally {
+      running.value = '';
+      run = undefined;
+    }
+  }
+  const normalize = (s: string) => s.replace(/\r\n?/g, '\n').trimEnd();
+  record(
+    !snap.expected
+      ? 'run'
+      : normalize(output) !== normalize(snap.expected)
+        ? 'mismatch'
+        : custom
+          ? 'match'
+          : 'sample',
+    method,
+    output,
+    '',
+    snap,
+  );
+}
+async function ask(task: string, automatic = false) {
+  if (!automatic) openPanel('AI 诊断');
+  request?.abort();
+  const ctrl = (request = new AbortController());
+  thinking.value = true;
+  summary.value = '';
+  adviceError.value = '';
+  issues.value = [];
+  const a = current.value;
+  const previous =
+    !automatic && /对比|突破/.test(task)
+      ? items.value.filter((i) => i.id !== a?.id && failed(i.outcome)).slice(0, 2)
+      : [];
+  const timeout = setTimeout(() => ctrl.abort(), 60000);
+  try {
+    const answer = await diagnose(
+      task,
+      statement,
+      info.value!.single ? choice.value : code.value,
+      languages[lang.value],
+      {
+        ...evidence(),
+        output: a?.output,
+        error: a?.error,
+        samples: cases.value.map(({ input, output }) => ({ input, output })),
+      },
+      previous,
+      ctrl.signal,
+    );
+    if (request !== ctrl || ctrl.signal.aborted) return;
+    hints.add('AI');
+    summary.value = answer.summary;
+    issues.value = answer.issues;
+    if (a) {
+      a.diagnosis = answer.summary;
+      if (!a.aids.includes('AI')) a.aids.push('AI');
+      a.updated = Date.now();
+      void persist(a);
+    }
+  } catch (e) {
+    if (request === ctrl)
+      adviceError.value = ctrl.signal.aborted
+        ? '诊断已取消或超时'
+        : e instanceof TypeError
+          ? '无法连接 AI 服务，请检查网络和服务地址后重试。'
+          : e instanceof SyntaxError
+            ? 'AI 服务返回格式异常，请重试。'
+            : String(e);
+  } finally {
+    clearTimeout(timeout);
+    if (request === ctrl) {
+      thinking.value = false;
+      request = undefined;
+    }
+  }
+}
+function locate(line: number) {
+  openPanel(failureLine.value === line ? '运行结果' : 'AI 诊断');
+  nextTick(() => desk.value?.querySelector(`[data-line="${line}"]`)?.scrollIntoView({ block: 'nearest' }));
+}
+function jump(line: number) {
+  phone.value = '作答';
+  nextTick(() => editor.value?.jump(line));
+}
+</script>
+<template>
+  <div
+    v-if="info && q"
+    ref="desk"
+    class="pd"
+    :data-mode="mode"
+    :data-phone="phone"
+    @keydown="active"
+    @pointerdown="active"
+    @wheel.passive="active"
+  >
+    <nav class="pd-nav">
+      <a :href="info.back"><ChevronLeft />{{ info.group }}</a
+      ><small>#{{ info.id }} {{ info.retry ? ' / 重做 · 独立草稿' : '' }}</small
+      ><i /> <a :href="info.prev || undefined" :aria-disabled="!info.prev"><ChevronLeft />上一题</a
+      ><a :href="info.next || undefined" :aria-disabled="!info.next">下一题<ChevronRight /></a>
+      <div class="pd-modes">
+        <button
+          v-for="(icon, name) in { 阅读: BookOpen, 分屏: Columns2, 编辑: Maximize }"
+          :key="name"
+          :title="name"
+          :aria-label="name"
+          :aria-pressed="mode === name"
+          @click="mode = name"
+        >
+          <component :is="icon" />
+        </button>
+      </div>
+      <button :aria-pressed="focus" @click="focus = !focus">
+        <Focus />{{ focus ? '退出专注' : '专注' }}
+      </button>
+    </nav>
+    <nav class="pd-mobile">
+      <button
+        v-for="name in ['题目', '作答', '结果']"
+        :key="name"
+        :aria-pressed="phone === name"
+        @click="phone = name"
+      >
+        {{ name === '作答' && !info.single ? '写代码' : name }}
+      </button>
+    </nav>
+    <div ref="split" class="pd-grid" :style="{ '--left': ratio + '%' }">
+      <div class="pd-left">
+        <div class="pd-tabs">
+          <button
+            v-for="name in ['题目', '题解', ...(info.algorithm ? ['自测与演示'] : []), '做题记录']"
+            :key="name"
+            :aria-pressed="tab === name"
+            @click="left(name)"
+          >
+            {{ name }}
+          </button>
+        </div>
+        <div v-show="tab === '题目'" class="pd-scroll pd-paper">
+          <h1 class="qtitle">{{ info.title }}</h1>
+          <div class="pd-meta">
+            {{ info.meta }} <span v-if="info.lq && info.contestTrack"> · {{ info.contestTrack }}</span>
+          </div>
+          <div data-slot="stem"></div>
+          <div data-slot="io"></div>
+          <section v-if="example" id="sec-samples" class="pd-samples">
+            <div class="pd-row">
+              <button
+                v-for="(_, i) in cases"
+                :key="i"
+                :aria-pressed="sample === i"
+                @click="
+                  selectCase(i);
+                  phone = '题目';
+                "
+              >
+                样例 {{ i + 1 }}</button
+              ><i /><button @click="expanded = !expanded">{{ expanded ? '收起' : '展开' }}</button
+              ><button @click="selectCase(sample)">用于测试 →</button>
+            </div>
+            <div class="pd-pair" :class="{ expanded }">
+              <div v-for="(text, label) in { 输入: example.input, 输出: example.output }" :key="label">
+                <button @click="copy(label === '输入' ? example.rawIn : example.rawOut)">
+                  {{ label }} <Copy />
+                </button>
+                <pre>{{ text }}</pre>
+              </div>
+            </div>
+            <p v-if="example.why">{{ example.why }}</p>
+          </section>
+          <div data-slot="tail"></div>
+          <details>
+            <summary>来源与题目信息</summary>
+            <p>{{ q.tracks?.join('、') }}</p>
+            <div data-slot="details"></div>
+            <p v-if="info.algorithm">题目、解析与演示整理自 ARENA LAB，经作者授权收录。</p>
+            <a v-if="info.source" :href="info.source" target="_blank" rel="noopener">查看原题 ↗</a>
+          </details>
+        </div>
+        <div v-show="tab === '题解'" class="pd-scroll pd-paper" @click="hints.add('提示')">
+          <button class="pd-ai" @click="ask('给我一点思路')"><Sparkles />先给我一点思路</button>
+          <div data-slot="solution"></div>
+        </div>
+        <div v-show="tab === '自测与演示'" class="pd-scroll pd-paper" data-slot="lesson"></div>
+        <div v-show="tab === '做题记录'" class="pd-scroll pd-paper">
+          <AttemptHistory :items="items" /><a href="/tools/mistakes/index.html">全部练习与复习安排 →</a>
+        </div>
+      </div>
+      <div
+        class="pd-divider"
+        role="separator"
+        aria-label="调整题面宽度"
+        aria-orientation="vertical"
+        :aria-valuenow="ratio"
+        aria-valuemin="30"
+        aria-valuemax="68"
+        tabindex="0"
+        @keydown.left.prevent="resize(ratio - 2)"
+        @keydown.right.prevent="resize(ratio + 2)"
+        @dblclick="resize(46)"
+        @pointerdown="($event.currentTarget as HTMLElement).setPointerCapture($event.pointerId)"
+        @pointermove="drag"
+      >
+        <GripVertical />
+      </div>
+      <div class="pd-right">
+        <div v-if="info.single" class="pd-choice pd-scroll">
+          <h2>选择答案</h2>
+          <button
+            v-for="(v, k) in q.options"
+            :key="k"
+            :aria-pressed="choice === k"
+            :disabled="submitted"
+            :class="{ right: submitted && k === q.answer, bad: submitted && choice === k && k !== q.answer }"
+            @click="
+              choice = String(k);
+              clearAdvice();
+            "
+          >
+            <b>{{ k }}</b> {{ v }}</button
+          ><button v-if="!submitted" class="pd-primary" :disabled="!choice" @click="submit">提交答案</button
+          ><button
+            v-else
+            @click="
+              submitted = false;
+              choice = '';
+              invalidate();
+            "
+          >
+            重新作答
+          </button>
+        </div>
+        <div v-else class="pd-code">
+          <div class="pd-toolbar">
+            <select aria-label="编写语言" :value="lang" :disabled="!!running" @change="changeLanguage">
+              <option v-for="(label, l) in languages" :key="l" :value="l">{{ label }}</option></select
+            ><small>{{ saved }}</small
+            ><i /><button title="插入模板" aria-label="插入模板" @click="replace(templates[lang])">
+              <FileCode /><span>模板</span></button
+            ><button aria-label="复制草稿" title="复制草稿" @click="copy(code)"><Copy /></button
+            ><button aria-label="清空草稿" title="清空草稿" @click="replace('')"><Trash2 /></button
+            ><button class="pd-ai" @click="openPanel('AI 诊断')"><Sparkles />AI 助教</button>
+          </div>
+          <CodeDesk
+            ref="editor"
+            :value="code"
+            :lang="lang"
+            :marks="marks"
+            @change="edit"
+            @run="verify"
+            @locate="locate"
+          />
+        </div>
+        <div class="pd-console" :class="{ tall: panel === 'AI 诊断' || (panel === '运行结果' && review) }">
+          <div class="pd-tabs">
+            <button
+              v-for="name in [...(info.single ? [] : ['测试用例']), '运行结果', 'AI 诊断']"
+              :key="name"
+              :aria-pressed="panel === name"
+              @click="openPanel(name)"
+            >
+              {{ info.single && name === '运行结果' ? '作答结果' : name
+              }}{{ name === 'AI 诊断' ? (thinking ? ' …' : adviceError ? ' !' : summary ? ' •' : '') : '' }}
+            </button>
+          </div>
+          <div v-show="panel === '测试用例'" class="pd-scroll pd-test">
+            <div class="pd-row">
+              <button
+                v-for="(_, i) in cases"
+                :key="i"
+                :aria-pressed="!manual && sample === i"
+                @click="selectCase(i)"
+              >
+                样例 {{ i + 1 }}</button
+              ><button :aria-pressed="manual" @click="selectCase(-1)">自定义输入</button
+              ><small>{{ lang === 'python' ? '浏览器运行 · 5 秒' : '不运行此语言，请粘贴实际输出' }}</small>
+            </div>
+            <div class="pd-fields">
+              <label
+                >输入<textarea v-if="manual" v-model="input" @input="invalidate" />
+                <pre v-else>{{ example?.input }}</pre></label
+              ><label
+                >预期输出<textarea v-if="manual" v-model="expected" @input="invalidate" />
+                <pre v-else>{{ example?.output }}</pre></label
+              ><label v-if="lang !== 'python'"
+                >实际输出<textarea v-model="actual" placeholder="粘贴程序输出" @input="invalidate" />
+              </label>
+            </div>
+          </div>
+          <div v-show="panel === '运行结果'" class="pd-scroll pd-result" aria-live="polite">
+            <p v-if="running">{{ running }}</p>
+            <template v-else-if="current"
+              ><div class="pd-row">
+                <b :class="failed(current.outcome) ? 'pd-red' : 'pd-green'">{{
+                  outcomes[current.outcome]
+                }}</b>
+                第 {{ items.length }} 次 · {{ current.method
+                }}<button @click="left('做题记录')">
+                  {{ items.length > 1 ? '对比代码' : '查看记录' }} →
+                </button>
+              </div>
+              <p v-if="info.single">
+                选择 {{ current.code }} · 正确答案 {{ q.answer }}　{{ q.expl }}
+                <button @click="left('题解')">查看解析</button>
+              </p>
+              <pre v-if="current.error" class="pd-red" @click="failureLine && jump(failureLine)">{{
+                current.error
+              }}</pre>
+              <div
+                v-if="!info.single && ['run', 'match', 'sample', 'mismatch'].includes(current.outcome)"
+                class="pd-fields"
+              >
+                <label
+                  >预期
+                  <pre>{{ current.expected || '未指定' }}</pre></label
+                ><label
+                  >实际
+                  <pre>{{ current.output || '无输出' }}</pre>
+                </label>
+              </div>
+              <small v-if="current.outcome === 'sample'">仅此样例通过，不代表整题通过。</small>
+              <div v-if="review" class="pd-reflect">
+                <p v-if="prior && solved(current.outcome)">
+                  上次卡在：{{ prior.tags.join(' / ') || prior.error || outcomes[prior.outcome] }}
+                  {{ prior.note }}
+                </p>
+                <b>{{ solved(current.outcome) ? '这次解决了什么？' : '你觉得卡在哪里？' }}</b>
+                <div class="pd-row">
+                  <label v-for="r in new Set([...(prior?.tags || []), ...reasons])" :key="r"
+                    ><input v-model="tags" type="checkbox" :value="r" /> {{ r }}</label
+                  >
+                </div>
+                <div class="pd-row">
+                  <input v-model="note" placeholder="补充一句…" aria-label="复盘笔记" /><button
+                    @click="reflect"
+                  >
+                    <Check />保存复盘</button
+                  ><button @click="review = false">跳过</button>
+                </div>
+              </div>
+              <button v-else @click="review = true">补充复盘</button>
+            </template>
+            <p v-else>
+              还没有本次结果。{{ info.single ? '选择并提交答案。' : '先核对样例，或记录做题结果。' }}
+            </p>
+          </div>
+          <div v-show="panel === 'AI 诊断'" class="pd-scroll pd-diagnose">
+            <div class="pd-row">
+              <AutoDiagnose
+                @change="
+                  (v) => {
+                    if (auto && !v) clearAdvice();
+                    auto = v;
+                  }
+                "
+              /><a :href="'/tools/settings/index.html?return=' + returnPath + '#ai'">配置 AI ↗</a
+              ><small>AI 推测，不是判题</small>
+            </div>
+            <div class="pd-row">
+              <button @click="ask('给我一点思路')">一点思路</button
+              ><button v-if="prior" @click="ask('对比前几次尝试，找出共同问题')">对比之前的尝试</button
+              ><input
+                v-model="customAsk"
+                placeholder="追问这道题…"
+                aria-label="向 AI 提问"
+                @keyup.enter="customAsk && ask(customAsk)"
+              /><button :disabled="!customAsk" @click="ask(customAsk)">发送</button>
+            </div>
+            <p role="status">{{ thinking ? '分析中…' : adviceError || summary }}</p>
+            <article v-for="(issue, i) in issues" :key="i" :data-line="issue.line">
+              <button v-if="issue.line" @click="jump(issue.line)">第 {{ issue.line }} 行 ↗</button
+              ><b>{{ issue.reason }}</b>
+              <pre v-if="issue.line">{{ issue.snippet }}</pre>
+              <p v-if="issue.test">验证方法：{{ issue.test }}</p>
+              <p v-if="issue.hint">修改方向：{{ issue.hint }}</p>
+              <details v-if="issue.fix">
+                <summary>查看局部修改建议</summary>
+                <pre>{{ issue.fix }}</pre>
+              </details>
+            </article>
+          </div>
+        </div>
+        <div v-if="storageError || notice" role="status" class="pd-notice">
+          {{ storageError || notice }}
+          <button v-if="storageError && current" @click="persist(current)">重试</button>
+        </div>
+        <div class="pd-actions">
+          <button v-if="thinking" @click="request?.abort()">取消诊断</button
+          ><button v-else class="pd-ai" :aria-label="prompt" @click="ask(prompt)">
+            <Sparkles /><span>{{ prompt }}</span></button
+          ><i />
+          <template v-if="!info.single"
+            ><a v-if="info.source" :href="info.source" target="_blank" rel="noopener" aria-label="原题"
+              ><span>原题</span><ExternalLink
+            /></a>
+            <details class="pd-record">
+              <summary><ListChecks />记录结果</summary>
+              <div>
+                <button
+                  v-for="v in ['wrong', 'solved', 'external'] as const"
+                  :key="v"
+                  @click="
+                    record(v, '本人记录');
+                    ($event.currentTarget as HTMLElement).closest('details')!.open = false;
+                  "
+                >
+                  {{ outcomes[v] }}
+                </button>
+              </div>
+            </details>
+            <button v-if="running" @click="run?.abort()"><Square />停止</button
+            ><button v-else class="pd-primary" title="Ctrl / Cmd + Enter" @click="verify">
+              <Play />{{ lang === 'python' ? '运行' : '核对输出' }}
+            </button></template
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</template>

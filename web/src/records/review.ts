@@ -1,5 +1,6 @@
+import { summaries, link, type PracticeSummary } from "./practice.ts";
 export type ReviewState = { stage: number; due: number; last: number; mastered: boolean; updatedAt?: number };
-export type ReviewRow = { key: string; label: string; href: string; category: string; progress: ReviewState; state: 'due' | 'later' | 'mastered' };
+export type ReviewRow = { practice?: PracticeSummary; scheduled?: boolean; key: string; label: string; href: string; category: string; progress: ReviewState; state: 'due' | 'later' | 'mastered' };
 type Entries = Record<string, string>;
 function read(entries: Entries, key: string): Record<string, unknown> {
   const value: unknown = JSON.parse(entries[key] ?? '{}');
@@ -22,7 +23,7 @@ export function advanceReview(value: unknown, action: 'master' | 'again', now: n
     ? { ...row, mastered: true, due: 0, updatedAt: now }
     : { ...row, stage: row.stage + 1, due: now + [1, 3, 7][row.stage] * 86400000, updatedAt: now };
 }
-export function reviewRows(entries: Entries, now = Date.now()): ReviewRow[] {
+export function reviewRows(entries: Entries, now = Date.now(), all = false): ReviewRow[] {
   const rows: ReviewRow[] = [];
   const progress = read(entries, 'mistakes.review.v1');
   const add = (key: string, label: string, path: string, id: string, category: string) => {
@@ -42,6 +43,19 @@ export function reviewRows(entries: Entries, now = Date.now()): ReviewRow[] {
   }
   for (const [id, wrong] of Object.entries(object(read(entries, 'arena.v1').wrong)))
     if (wrong) add(`a::${id}`, `算法题 · ${id}`, '/problems/algorithm/q.html', id, '算法');
+  const byKey = new Map(rows.map(row=>[row.key,row]));
+  for(const info of summaries(entries).values()) {
+    const [bank,track,id] = info.key.split(':');
+    let row=byKey.get(info.key);
+    if(!row){
+      if (!info.wrong && !all) continue;
+      const name=bank==='lq'?'蓝桥杯':bank==='a'?'算法':track==='cpp'?'C++':track==='c'?'C':track==='java'?'Java':'Python';
+      add(info.key,info.title||`${name} · ${id}`,link(info.key).split('?')[0],id,name);
+      row=rows[rows.length-1]; row.scheduled=info.wrong;
+    }else if(info.status==='练习中') info.status='未解决';
+    if(info.title)row.label=info.title;
+    row.practice=info;
+  }
   const order = { due: 0, later: 1, mastered: 2 };
   return rows.sort((a, b) => order[a.state] - order[b.state] || a.progress.due - b.progress.due || a.key.localeCompare(b.key));
 }

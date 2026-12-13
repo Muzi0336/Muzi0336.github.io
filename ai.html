@@ -7,8 +7,8 @@
     <link rel="preload" href="https://registry.npmmirror.com/lxgw-wenkai-webfont/1.7.0/files/files/lxgwwenkai-regular-subset-119.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/fonts.css?v=3">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI问学 · 卡点追问与思路整理｜朝云暮辞</title>
-    <meta name="description" content="做题卡住时，用静态提示定位问题，再让 AI 帮你解释错因、比较写法或理清下一步。">
+    <title>AI问学 · 代码诊断与解题复盘｜朝云暮辞</title>
+    <meta name="description" content="了解刷题工作台的 AI 提示、行级诊断、失败对比、解题复盘和自动诊断设置。">
     <link rel="stylesheet" href="assets/css/site.css">
     <link rel="stylesheet" href="assets/css/portal.css">
     <link rel="stylesheet" href="assets/css/warm-theme.css">
@@ -127,30 +127,30 @@
         <section class="portal-section" data-reveal aria-labelledby="usesTitle">
             <div class="section-heading">
                 <div>
-                    <h2 id="usesTitle">适合询问的卡点</h2>
-                    <p>带上你的推导、样例结果和具体看不懂的位置，回答更容易落到当前题目。</p>
+                    <h2 id="usesTitle">在刷题工作台里使用 AI</h2>
+                    <p>在蓝桥杯、计挑赛和算法练习的题目页打开「AI 诊断」，也可以直接点底栏随做题进度变化的提问按钮。</p>
                 </div>
             </div>
             <div class="ask-ledger">
-                <div><b>解释错因</b><span>“第 2 位应该减 2，我的代码为什么只减了 1？”</span></div>
-                <div><b>核对状态定义</b><span>“我的 DP 状态表示前 i 个元素，是否漏掉必须记录的限制？”</span></div>
-                <div><b>比较两种写法</b><span>“这段循环与参考代码等价吗？边界条件差在哪里？”</span></div>
-                <div><b>确定下一步</b><span>“我已经想到前缀和，但不会处理重复区间，下一步检查什么？”</span></div>
+                <div><b>理解题意</b><span>没想好怎么开始时，先让 AI 用小例子解释题意，再要一点思路。</span></div>
+                <div><b>定位错误</b><span>运行报错或输出不一致时，查看可疑行、验证方法和修改方向。代码改动后旧标注会清除。</span></div>
+                <div><b>对比失败</b><span>反复出错时，让 AI 比较最近的失败尝试，找出遗漏的边界条件。</span></div>
+                <div><b>总结突破</b><span>解决后对比前后代码，分析复杂度，把自己确认的关键思路写进复盘。</span></div>
             </div>
         </section>
 
         <section class="portal-section" id="setup" data-reveal aria-labelledby="setupTitle">
             <div class="section-heading">
                 <div>
-                    <h2 id="setupTitle">在原题里使用 AI</h2>
-                    <p>真正需要追问时，先打开题目页，在已配置接口的帮助下继续讨论；静态提示和代码始终可离线阅读。</p>
+                    <h2 id="setupTitle">自动诊断与隐私</h2>
+                    <p>自动诊断默认关闭。确认开启后，编程题运行报错、输出不一致或主动标记未解决时会自动分析。AI 推测不能代替正式评测。</p>
                 </div>
             </div>
             <div class="setup-ledger">
                 <div class="setup-copy">
                     <b>需要准备</b>
                     <p>服务商提供的 Base URL、模型名和 API Key。保存后可返回刚才的题目；配置只存在当前浏览器。</p>
-                    <p>只在题目页主动追问时发送请求，费用与额度按你选择的服务商规则结算。</p>
+                    <p>提问或诊断时，浏览器会把题面、代码、样例和运行信息发给所选服务商。对比与总结还可能带上最近两次失败记录。测试连接和调用 AI 可能计费。学习备份不含密钥。</p>
                 </div>
                 <div class="setup-actions">
                     <a class="portal-button" href="tools/settings/index.html?return=problems%2Falgorithm%2Fq.html%3Fid%3D269#ai">配置后返回《数据加密》</a>

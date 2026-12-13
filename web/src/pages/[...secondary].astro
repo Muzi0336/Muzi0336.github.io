@@ -1,6 +1,8 @@
 ---
 import { readdirSync } from 'node:fs';
 import { sep } from 'node:path';
+import PracticeDesk from '../components/PracticeDesk.vue';
+import BankFilters from '../components/BankFilters.vue';
 import Site from '../layouts/Site.astro';
 import ChapterMark from '../components/ChapterMark.astro';
 import { standalone } from '../data/standalone';
@@ -18,11 +20,12 @@ export function getStaticPaths() {
   );
 }
 const { path } = Astro.props;
+const desk = /\/(?:q|problem)\.html$/.test(path);
 const review = path === 'tools/mistakes/classic.html';
 const study = path.startsWith('problems/algorithm/');
 const challenge = path.startsWith('problems/contest/');
 const notice = path.startsWith('assets/notices/');
-const { $, title, head, contentWithout, after, credit } = standalone(
+const { $, title, head, contentWithout, after: scripts, credit } = standalone(
   review ? 'tools/mistakes/index.html' : path,
 );
 const section = study ? '研习录' : review ? '温故集' : path === '404.html' ? '' : '竞赛志';
@@ -68,7 +71,9 @@ const dynamicLabel = hero.find('.eyebrow[id]');
 const intro = hero.find('.lede[id], .summary-line');
 // Move the data hooks with the masthead; leave the filters, render targets and
 // their scripts intact, including old #main targets populated by the question UI.
-let body = contentWithout(mastSelector);
+const bank = path === 'problems/lanqiao/bank.html';
+const after = bank ? scripts.replace(/<script>[^]*?<\/script>/, '') : scripts;
+let body = bank ? '' : contentWithout(mastSelector);
 if (!$('body > main').length) body = body.replace(/^<div\b/, '<div role="main"');
 if (!$('#main').length && !heading) body = body.replace(/^<(main|div)\b/, '<$1 id="main"');
 ---
@@ -87,7 +92,8 @@ if (!$('#main').length && !heading) body = body.replace(/^<(main|div)\b/, '<$1 i
       .map((n) => $.html(n))
       .join('')}
   />
-  {heading && (
+  {bank && <div id="main" class="portal-main"><header class="page-mast secondary-mast"><div><p class="edition"><a href="index.html">蓝桥杯 / 年份归档</a></p><h1>蓝桥杯题库</h1></div></header></div>}
+  {heading && !bank && (
     <div class="portal-main" id="main">
       <header class="page-mast secondary-mast">
         <div>
@@ -122,6 +128,9 @@ if (!$('#main').length && !heading) body = body.replace(/^<(main|div)\b/, '<$1 i
       </a>
     </nav>
   )}
+  {path === 'problems/lanqiao/index.html' && <nav class="portal-main bank-entry" aria-label="按语言练习"><b>按语言练习</b>{['C/C++','Java','Python','未标注'].map(name=><a href={'bank.html?track='+encodeURIComponent(name)}>{name}</a>)}<a href="bank.html">全部题目 →</a></nav>}
+  {desk && <div id="practice-host"><PracticeDesk client:only="vue" /></div>}
+  {path === 'problems/lanqiao/bank.html' && <BankFilters client:only="vue" />}
   <Fragment set:html={body} />
   <Fragment slot="after" set:html={after} />
 </Site>

@@ -14,17 +14,18 @@ async function download() {
   busy.value = true;
   try {
     const { entries, conflicts, degraded } = await exportData();
+    const file = backup(entries, conflicts);
     const url = URL.createObjectURL(
-      new Blob([JSON.stringify(backup(entries, conflicts), null, 2)], {
+      new Blob([JSON.stringify(file, null, 2)], {
         type: "application/json",
       }),
     );
     const a = document.createElement("a");
     a.href = url;
-    a.download = "朝云暮辞-学习记录-v2.json";
+    a.download = `朝云暮辞-学习记录-v${file.version}.json`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 2000);
-    message.value = degraded ? '已导出兼容记录；数据库中的冲突副本暂不可读，尚未包含在本次备份中。' : "已生成 v2 备份。";
+    message.value = degraded ? '已导出兼容记录；数据库中的冲突副本暂不可读，尝试历史也不可读，尚未包含在本次备份中。' : `已生成 v${file.version} 备份。`;
   } catch (e) {
     message.value = String(e);
   } finally {
@@ -73,7 +74,7 @@ async function clearCache() {
 }
 </script>
 <template>
-  <p>备份包含学习记录、草稿、专业与轮换偏好，不包含 AI 密钥或供应商配置。支持 v1 和 v2 文件。</p>
+  <p>备份包含学习记录、草稿、专业与轮换偏好，不包含 AI 密钥或供应商配置。支持 v1、v2 及含完整练习历史的 v3 文件。</p>
   <p role="status">{{ storageState }}</p>
   <div class="controls">
     <button :disabled="busy" @click="download">导出学习记录</button

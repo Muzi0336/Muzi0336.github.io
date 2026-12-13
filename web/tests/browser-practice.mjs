@@ -1,0 +1,225 @@
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright-core';
+import { browserProfileRoot, chromiumLaunchOptions } from './browser-launch.mjs';
+import { mkdirSync, readFileSync } from 'node:fs';
+process.env.TMPDIR = process.env.TMP = process.env.TEMP = browserProfileRoot();
+mkdirSync('../.cache/screenshots', { recursive: true });
+const browser = await chromium.launch({ ...chromiumLaunchOptions, executablePath: process.env.BROWSER_PATH });
+try {
+  const p = await browser.newPage({
+    baseURL: process.env.PREVIEW_URL || 'http://127.0.0.1:4423',
+    viewport: { width: 1366, height: 768 },
+  });
+  const errors = [];
+  p.on('pageerror', (e) => errors.push(e.message));
+  p.setDefaultTimeout(15000);
+  const btn = (name) => p.getByRole('button', { name, exact: true });
+  const shot = (name) => p.screenshot({ path: `../.cache/screenshots/practice-${name}.png` });
+  const path = '/problems/lanqiao/problem.html?id=3351';
+  const ed = p.locator('.cm-content');
+  const run = async (text, result) => {
+    await ed.fill(text);
+    await btn('运行').click();
+    await p.locator('.pd-result').getByText(result, { exact: true }).first().waitFor();
+  };
+  await p.goto(path);
+  await ed.waitFor();
+  assert.equal(await p.locator('.pd-paper sub').getByText('k−1', { exact: true }).count(), 1);
+  for (const [width, height] of [
+    [1440, 900],
+    [1366, 768],
+  ]) {
+    await p.setViewportSize({ width, height });
+    await p.waitForTimeout(300);
+    for (const selector of ['.pd-paper .qtitle', '.cm-editor', '.pd-actions']) {
+      const box = await p.locator(selector).first().boundingBox();
+      assert.ok(
+        box && box.y >= 0 && box.y + box.height <= height && box.x >= 0 && box.x + box.width <= width,
+      );
+    }
+    if (width === 1440) await shot('1440');
+  }
+  await btn('帮我理解题意').click();
+  await p
+    .locator('.pd-diagnose')
+    .getByText(/请先在设置中配置/)
+    .waitFor();
+  await btn('测试用例').click();
+  await p.getByLabel('编写语言').selectOption('python');
+  await run('print(2,1,0,sep="\\n")', '样例通过');
+  await run('print(', '运行错误');
+  await p.locator('.cm-lintRange-error').first().waitFor();
+  await run('print(0)', '输出不一致');
+  const record = async (name) => {
+    await p.locator('.pd-record summary').click();
+    await btn(name).click();
+  };
+  await record('未解决');
+  await p.getByLabel('边界条件').check();
+  await p.getByLabel('复盘笔记').fill('漏了空区间');
+  await btn('保存复盘').click();
+  const source = 'for _ in range(int(input())):\n    n,x,y=map(int,input().split())\n    print(max(0,y-x+1))';
+  await run(source, '样例通过');
+  await record('自主确认已解决');
+  await p.getByText(/上次卡在.*空区间/).waitFor();
+  await btn('对比代码 →').click();
+  await p.locator('.pd-diff').waitFor();
+  await shot('history');
+  await p.goto('/tools/mistakes/index.html');
+  await btn('已攻克').click();
+  await p.locator('[data-review-key="lq::3351"]').waitFor();
+  await p.getByText('重新挑战', { exact: true }).click();
+  await ed.waitFor();
+  await ed.locator('.cm-placeholder').waitFor();
+  await p.goto(path);
+  await ed.waitFor();
+  await p.locator('.cm-content').getByText(/max/).first().waitFor();
+  await shot('desktop');
+  await ed.fill('while True: pass');
+  await btn('运行').click();
+  await btn('停止').click();
+  await p.getByText('已中止', { exact: true }).waitFor();
+  await run('while True: pass', '运行错误');
+  await p
+    .locator('.pd-result')
+    .getByText(/超过 5 秒/)
+    .waitFor();
+  await run('print("a"*70000)', '运行错误');
+  await p
+    .locator('.pd-result')
+    .getByText(/输出超过 64 KiB/)
+    .waitFor();
+  await p.goto('/problems/lanqiao/problem.html?id=P12363&lang=python');
+  await ed.waitFor();
+  assert.equal(await p.locator('.pd-samples').count(), 0);
+  await p.locator('.pd-test textarea').first().fill('42');
+  await run('print(int(input())+1)', '运行完成');
+  await p.locator('.pd-result pre').getByText('43', { exact: true }).waitFor();
+  await btn('测试用例').click();
+  await p.locator('.pd-test textarea').nth(1).fill('43');
+  await run('print(int(input())+1)', '自定义输出一致');
+  await p.goto('/problems/lanqiao/bank.html?track=Java');
+  await p.locator('.bank-row').first().waitFor();
+  await btn('大学B组').click();
+  const rows = p.locator('.bank-row');
+  const second = await rows.nth(1).getAttribute('href');
+  await rows.first().click();
+  await ed.waitFor();
+  assert.equal(await p.getByLabel('编写语言').inputValue(), 'java');
+  assert.match(await p.locator('.pd-meta').innerText(), /Java 大学B组/);
+  assert.equal(await p.locator('.pd-nav a').last().getAttribute('href'), second);
+  await p.locator('.pd-nav a').first().click();
+  await rows.first().waitFor();
+  assert.equal(new URL(p.url()).searchParams.get('group'), '大学B组');
+  await p.goto('/problems/contest/q.html?id=2025-1');
+  await p.locator('.pd-choice button').first().click();
+  await btn('提交答案').click();
+  await p.getByText(/正确答案 C/).waitFor();
+  await p.goto('/problems/algorithm/q.html?id=275');
+  await ed.waitFor();
+  await btn('自测与演示').click();
+  await p.locator('.pd #quiz').waitFor();
+  await btn('题解').click();
+  await p.locator('.pd #codeCard').waitFor();
+  await p.goto(path);
+  await ed.waitFor();
+  await p.getByLabel('编写语言').selectOption('cpp');
+  await ed.fill('int n;');
+  await p.getByPlaceholder('粘贴程序输出').fill('2\n1\n0\n');
+  await btn('核对输出').click();
+  await p.locator('.pd-result').getByText('样例通过', { exact: true }).waitFor();
+  await btn('测试用例').click();
+  await p.getByPlaceholder('粘贴程序输出').fill('0');
+  await btn('核对输出').click();
+  await p.locator('.pd-result').getByText('输出不一致', { exact: true }).waitFor();
+  let calls = 0;
+  await p.route('https://ai.invalid/**', async (route) => {
+    calls++;
+    if (calls === 2) return route.fulfill({ json: { choices: [] } });
+    if (calls === 3) return route.abort();
+    await route.fulfill({
+      json: {
+        choices: [
+          {
+            message: {
+              content: JSON.stringify({
+                summary: '模拟回复',
+                issues: [{ line: 1, snippet: 'int n;', reason: '范围不足' }],
+              }),
+            },
+          },
+        ],
+      },
+    });
+  });
+  await p.evaluate(() =>
+    localStorage.setItem(
+      'contest.ai.config.v1',
+      JSON.stringify({ apiKey: 'mock', baseUrl: 'https://ai.invalid/v1', model: 'mock' }),
+    ),
+  );
+  await record('未解决');
+  assert.equal(calls, 0);
+  await btn('AI 诊断').click();
+  p.once('dialog', (d) => d.accept());
+  await p.getByLabel('AI 自动诊断').check();
+  await record('未解决');
+  await p.locator('.cm-lintRange-warning').first().waitFor();
+  assert.equal(calls, 1);
+  await record('未解决');
+  await p.waitForTimeout(200);
+  assert.equal(calls, 1);
+  await ed.fill('long long n;');
+  await p.locator('.cm-lintRange-warning').first().waitFor({ state: 'detached' });
+  await btn('检查代码').click();
+  await p
+    .locator('.pd-diagnose')
+    .getByText(/服务未返回有效内容/)
+    .waitFor();
+  await btn('检查代码').click();
+  await p
+    .locator('.pd-diagnose')
+    .getByText(/无法连接 AI 服务/)
+    .waitFor();
+  assert.equal(await p.locator('.cm-lintRange-warning').count(), 0);
+  await btn('测试用例').click();
+  for (const width of [320, 390]) {
+    await p.setViewportSize({ width, height: 800 });
+    for (const name of ['题目', '写代码', '结果']) {
+      await p.locator('.pd-mobile').getByText(name).click();
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await shot(`${width}-${name}`);
+    }
+  }
+  await p.goto('/tools/settings/index.html');
+  const download = p.waitForEvent('download');
+  await btn('导出学习记录').click();
+  const file = readFileSync(await (await download).path());
+  assert.equal(JSON.parse(file).version, 3);
+  assert.ok(!file.toString().includes('ai.invalid'));
+  const fresh = await browser.newPage({ baseURL: new URL(p.url()).origin });
+  await fresh.goto('/tools/settings/index.html');
+  await fresh
+    .locator('input[type=file]')
+    .setInputFiles({ name: 'backup.json', mimeType: 'application/json', buffer: file });
+  await fresh.getByRole('button', { name: '确认合并' }).click();
+  await fresh.getByText(/导入完成：/).waitFor();
+  await fresh.goto(path + '&lang=python#history');
+  await fresh
+    .locator('.pd-history')
+    .getByText(/漏了空区间/)
+    .first()
+    .waitFor();
+  await fresh
+    .locator('.cm-content')
+    .getByText(/70000/)
+    .first()
+    .waitFor();
+  await fresh.close();
+  assert.deepEqual(errors, []);
+  console.log(
+    'Passed: Python run, syntax, mismatch, cancellation, timeout; reflection, solved, retry, filter navigation, quiz, lessons, AI consent and mobile.',
+  );
+} finally {
+  await browser.close();
+}
