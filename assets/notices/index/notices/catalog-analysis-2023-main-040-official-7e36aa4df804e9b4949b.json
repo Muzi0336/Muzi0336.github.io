@@ -1,15 +1,15 @@
 {
-  "recordedAt": "2026-12-03T13:07:30.596Z",
-  "archivedAt": "2026-12-03",
+  "recordedAt": "2026-12-13T07:25:12.146Z",
+  "archivedAt": "2026-12-13",
   "status": "needs-review",
   "kind": "official",
   "title": "关于举办2026睿抗机器人开发者大赛的通知",
   "url": "https://service.raicom.com.cn/contentDetail?cid=1612",
   "publishedAt": "2026-04-02",
   "summary": "关于举办2026睿抗机器人开发者大赛的通知",
-  "reviewReason": "document-parse-failed, metadata-only-not-student-schedule, official-document-without-confirmed-schedule, track-and-information-review-required",
+  "reviewReason": "track-and-information-review-required",
   "contestId": "catalog-analysis-2023-main-040",
-  "trackId": "",
+  "trackId": "catalog-analysis-2023-main-040-status",
   "contestName": "",
   "trackName": "",
   "attachments": [
@@ -29,10 +29,18 @@
       "contentType": "image/jpg",
       "digest": "02d1a621e0e4b1ae991b5f97118278a7ad889353b289e5d700f59aff2a08f48c",
       "size": 7639709,
-      "extraction": "failed"
+      "extraction": "ocr"
     }
   ],
   "materials": [
+    {
+      "label": "image",
+      "locator": "https://raicom-caia1caim2.oss-cn-hangzhou.aliyuncs.com/c11d721e14ce46109d00744fd80e7e76.png",
+      "documentDigest": "02d1a621e0e4b1ae991b5f97118278a7ad889353b289e5d700f59aff2a08f48c",
+      "extraction": "ocr",
+      "path": "materials/01e3b302251fea623478b3c935c27f67f87d015ebbd4c5ce27c959a0f419ddd8.json",
+      "sha256": "01e3b302251fea623478b3c935c27f67f87d015ebbd4c5ce27c959a0f419ddd8"
+    },
     {
       "label": "pdf",
       "locator": "https://raicom-caia1caim2.oss-cn-hangzhou.aliyuncs.com/930a3d38e93a4ad1861ad2bf9079cfcc.pdf",
@@ -49,9 +57,32 @@
     "stage": ""
   },
   "relations": [],
-  "phases": [],
-  "contentHash": "d695daa2acdee9a1b95307255fcd545fe617cf167a60619b8c4d488b96f07b29",
-  "metadataOnly": true,
+  "phases": [
+    {
+      "id": "catalog-analysis-2023-main-040-official-7e36aa4df804e9b4949b--catalog-analysis-2023-main-040-status--announcement",
+      "contestId": "catalog-analysis-2023-main-040",
+      "trackId": "catalog-analysis-2023-main-040-status",
+      "phase": "announcement",
+      "label": "关于举办2026睿抗机器人开发者大赛的通知",
+      "status": "needs-review",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://service.raicom.com.cn/contentDetail?cid=1612",
+        "label": "官方公告原文",
+        "excerpt": "关于举办2026睿抗机器人开发者大赛的通知"
+      },
+      "text": "关于举办2026睿抗机器人开发者大赛的通知",
+      "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-040-official-7e36aa4df804e9b4949b#catalog-analysis-2023-main-040-official-7e36aa4df804e9b4949b--catalog-analysis-2023-main-040-status--announcement",
+      "countdownEligible": false,
+      "scope": {
+        "season": "2026",
+        "region": "",
+        "group": "",
+        "stage": ""
+      }
+    }
+  ],
+  "contentHash": "e84aad3c35f1d4ca8121f567eab80c72c11244112299d6f62d7d399ee687fe9d",
   "id": "catalog-analysis-2023-main-040-official-7e36aa4df804e9b4949b",
   "sourceId": "catalog-analysis-2023-main-040-official",
   "source": {
@@ -64,5 +95,29 @@
     "family": "catalog-analysis-2023-main-040-official",
     "tier": "primary"
   },
-  "stages": []
+  "stages": [
+    {
+      "id": "catalog-analysis-2023-main-040-official-7e36aa4df804e9b4949b--catalog-analysis-2023-main-040-status--announcement",
+      "contestId": "catalog-analysis-2023-main-040",
+      "trackId": "catalog-analysis-2023-main-040-status",
+      "phase": "announcement",
+      "label": "关于举办2026睿抗机器人开发者大赛的通知",
+      "status": "needs-review",
+      "evidence": {
+        "kind": "official-notice",
+        "locator": "https://service.raicom.com.cn/contentDetail?cid=1612",
+        "label": "官方公告原文",
+        "excerpt": "关于举办2026睿抗机器人开发者大赛的通知"
+      },
+      "text": "关于举办2026睿抗机器人开发者大赛的通知",
+      "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-040-official-7e36aa4df804e9b4949b#catalog-analysis-2023-main-040-official-7e36aa4df804e9b4949b--catalog-analysis-2023-main-040-status--announcement",
+      "countdownEligible": false,
+      "scope": {
+        "season": "2026",
+        "region": "",
+        "group": "",
+        "stage": ""
+      }
+    }
+  ]
 }

@@ -124,7 +124,7 @@
     {
       "id": "catalog-analysis-2023-observation-015",
       "path": "index/contests/catalog-analysis-2023-observation-015.json",
-      "sha256": "bd7be7a5673ae1cb96dd4491c383b61d6fd6c128d4aa3f25c9edd7f7546c8e5a"
+      "sha256": "759bb0dbaf24f67d9cbc6b1d4590d37651500f4b591db49bae1acb59d75a3684"
     },
     {
       "id": "catalog-analysis-2023-observation-016",
@@ -274,7 +274,7 @@
     {
       "id": "catalog-analysis-2023-main-055",
       "path": "index/contests/catalog-analysis-2023-main-055.json",
-      "sha256": "53071722e1db1af02e81a568f7dd1675fe90cd27c465b165306c7aa5f1392ff0"
+      "sha256": "6494c1a54e416dbfd699593cb744df9b0d0e18c8d895daa7aaea42f09db74473"
     },
     {
       "id": "catalog-analysis-2023-main-056",
@@ -581,7 +581,7 @@
     {
       "id": "catalog-analysis-2023-main-040-official-7e36aa4df804e9b4949b",
       "path": "index/notices/catalog-analysis-2023-main-040-official-7e36aa4df804e9b4949b.json",
-      "sha256": "57a7550483c33f1c87ada1e70ff2b30847829d70b733c743c6d53904a1f58415"
+      "sha256": "4fab178c840b88a2713658d587e1f1ebcb72df2d7c3cabfb47ddb79a83ba1672"
     },
     {
       "id": "catalog-analysis-2023-main-041-official-13dbccd718324c113d04",
@@ -719,6 +719,11 @@
       "sha256": "ad5a12bf5cc780226b57ab8f1e7fd27b2c50bc9810215313a01bb437fe669ea3"
     },
     {
+      "id": "catalog-analysis-2023-main-055-sheet-evidence-official",
+      "path": "index/notices/catalog-analysis-2023-main-055-sheet-evidence-official.json",
+      "sha256": "a5e8ac7b4ae9ad5058aa5318a458c34e6148fa4dc4229865495ceb437036c280"
+    },
+    {
       "id": "catalog-analysis-2023-main-059-official-731fb11d89cb4dcbbb12",
       "path": "index/notices/catalog-analysis-2023-main-059-official-731fb11d89cb4dcbbb12.json",
       "sha256": "36402b2361dfef05eb2ea33598d8f681e12a66b610bcaa94ccd7494fcf82670f"
@@ -757,6 +762,11 @@
       "id": "catalog-analysis-2023-main-059-official-ffc225b7bc2309692459",
       "path": "index/notices/catalog-analysis-2023-main-059-official-ffc225b7bc2309692459.json",
       "sha256": "7003fe7cb4d72ba770a5f4b0fee68b6496f4bcc5ca5ebeeb88deccab0f4ad694"
+    },
+    {
+      "id": "catalog-analysis-2023-main-065-official-a2853c3d08bbbdc0f46f",
+      "path": "index/notices/catalog-analysis-2023-main-065-official-a2853c3d08bbbdc0f46f.json",
+      "sha256": "6443ce5bd19fea8dd1095de25a8ce24cc6ca23312d9741a2a1c44836fd30d238"
     },
     {
       "id": "catalog-analysis-2023-main-066-official-48e760d36f9d38475660",
@@ -984,6 +994,16 @@
       "sha256": "1d96bfa5610a62434be7c1f9528280181d42a2d34c61dc7f048f74a25190cf84"
     },
     {
+      "id": "catalog-analysis-2023-observation-006-official-3c1c510d22d62adc190b",
+      "path": "index/notices/catalog-analysis-2023-observation-006-official-3c1c510d22d62adc190b.json",
+      "sha256": "8c1af22c94912f8cb12e9296cea4bbf6f918df304eca322166212555a06f93de"
+    },
+    {
+      "id": "catalog-analysis-2023-observation-015-sheet-evidence-official",
+      "path": "index/notices/catalog-analysis-2023-observation-015-sheet-evidence-official.json",
+      "sha256": "413f507c5ff8a90f259522d8be091700c5df6cda7d9a501e51da14f33ff6d71f"
+    },
+    {
       "id": "catalog-analysis-2023-observation-017-official-ddb6461c4662927cb553",
       "path": "index/notices/catalog-analysis-2023-observation-017-official-ddb6461c4662927cb553.json",
       "sha256": "78fcd44287407d774599b52b2c3cb63cf6cb3f3be483e53278994e8a7d1f5a66"
@@ -1037,6 +1057,11 @@
       "id": "catalog-analysis-2023-observation-019-official-fa57b39ec8f9c87d656c",
       "path": "index/notices/catalog-analysis-2023-observation-019-official-fa57b39ec8f9c87d656c.json",
       "sha256": "d0e0597644daef226dc733f3f6ff901ccd08fe51adbf2fcfcda304b30d8f6484"
+    },
+    {
+      "id": "catalog-analysis-2023-observation-027-official-e97c8eece05e6b8e4282",
+      "path": "index/notices/catalog-analysis-2023-observation-027-official-e97c8eece05e6b8e4282.json",
+      "sha256": "d2c0c0a96808f92e6a0c3cf14fcd1af64d8db558a276f2305a784454d29dfb1d"
     },
     {
       "id": "ccf-cat-2026-official",
