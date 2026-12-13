@@ -159,18 +159,14 @@
         "hosts": [
           "dasai.lanqiao.cn"
         ],
-        "attachmentHosts": [
-          "dasai.lanqiao.cn"
-        ],
+        "attachmentHosts": [],
         "season": "2026–2027",
         "limits": {
           "maxPages": 1,
           "maxDetails": 1,
           "maxBytes": 2097152,
           "timeoutMs": 20000
-        },
-        "enabled": true,
-        "allowInsecureHttp": false
+        }
       },
       {
         "id": "lanqiao-ai-api",
@@ -359,8 +355,7 @@
         "trackId": "lanqiao-ai",
         "status": "enabled",
         "sourceIds": [
-          "lanqiao-ai-api",
-          "lanqiao-individual"
+          "lanqiao-ai-api"
         ],
         "urls": [
           "https://dasai.lanqiao.cn/core/apply/web/findIsOpenMatchByMatchId"
@@ -384,8 +379,7 @@
         "trackId": "lanqiao-visual-design",
         "status": "enabled",
         "sourceIds": [
-          "lanqiao-design-source",
-          "lanqiao-individual"
+          "lanqiao-design-source"
         ],
         "urls": [
           "https://design.lanqiao.cn/"
@@ -397,8 +391,7 @@
         "trackId": "lanqiao-digital-tech",
         "status": "enabled",
         "sourceIds": [
-          "lanqiao-digital-api",
-          "lanqiao-individual"
+          "lanqiao-digital-api"
         ],
         "urls": [
           "https://dasai.lanqiao.cn/core/apply/web/findIsOpenMatchByMatchId"

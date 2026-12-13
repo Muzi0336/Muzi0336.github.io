@@ -2,6 +2,7 @@
 
 const crypto = require('node:crypto');
 const fs = require('node:fs');
+const https = require('node:https');
 const net = require('node:net');
 const path = require('node:path');
 const documents = require('./documents.cjs');
@@ -186,6 +187,19 @@ function htmlText(value) {
     .trim();
 }
 
+function htmlTextWithBreaks(value) {
+  return decodeEntities(String(value || '')
+    .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(?:p|div|li|tr|h[1-6]|section|article|td|th)>/gi, '\n')
+    .replace(/<[^>]+>/g, ' '))
+    .replace(/[ \t\f\v]+/g, ' ')
+    .replace(/\s*\n\s*/g, '\n')
+    .replace(/\n{2,}/g, '\n')
+    .trim();
+}
+
 function parseAttributes(source) {
   const attributes = {};
   const attributeRe = /([:\w-]+)\s*=\s*(["'])([\s\S]*?)\2/g;
@@ -287,7 +301,7 @@ function parseLanqiaoPage(html, options) {
   const titleMatch = String(html || '').match(/<title[^>]*>([\s\S]*?)<\/title>/i);
   const title = titleMatch ? htmlText(titleMatch[1]) : '蓝桥杯全国大学生软件和信息技术大赛个人赛';
   const excerpt = match[0];
-  return {
+  const items = {
     sourceId: 'lanqiao-individual',
     officialId: 'official',
     canonicalUrl: opts.url || SOURCE_URLS.lanqiao,
@@ -327,6 +341,7 @@ function parseLanqiaoPage(html, options) {
     relations: [],
     review: { required: false, reasons: [] }
   };
+  return items;
 }
 
 function parseNcccuHomepage(html, options) {
@@ -454,7 +469,7 @@ function parseNcccuHomepage(html, options) {
     }
   }
 
-  return {
+  const items = {
     sourceId: 'ncccu-2026',
     officialId: 'official',
     canonicalUrl: opts.url || SOURCE_URLS.ncccu,
@@ -490,13 +505,15 @@ function parseNcccuHomepage(html, options) {
     relations: [],
     review: { required: false, reasons: [] }
   };
+  return items;
 }
 
 function parseGenericHtml(html, options) {
   const opts = options || {};
   const source = opts.sourceDefinition || {};
   const extract = source.extract || {};
-  const wholeText = htmlText(html);
+  const targets = opts.targets || DEFAULT_TRACK_TARGETS;
+  const wholeText = htmlTextWithBreaks(html);
   let bodyText = wholeText;
   if (extract.contentStartRegex) {
     const start = wholeText.search(new RegExp(extract.contentStartRegex, 'i'));
@@ -507,12 +524,16 @@ function parseGenericHtml(html, options) {
     const end = bodyText.search(new RegExp(extract.contentEndRegex, 'i'));
     if (end >= 0) bodyText = bodyText.slice(0, end);
   }
-  bodyText = bodyText.replace(/\s+/g, ' ').trim();
+  bodyText = bodyText.replace(/[ \t\f\v]+/g, ' ')
+    .replace(/\s*\n\s*/g, '\n')
+    .replace(/\n{2,}/g, '\n')
+    .trim();
 
   let title = source.title || '';
   const titleMatch = extract.titleRegex
     ? wholeText.match(new RegExp(extract.titleRegex, 'i'))
-    : null;
+    : String(html || '').match(/<title[^>]*>([\s\S]*?)<\/title>/i) ||
+      String(html || '').match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
   if (titleMatch) title = titleMatch.groups && titleMatch.groups.title || titleMatch[1] || title;
 
   let publishedAt = '';
@@ -575,7 +596,7 @@ function parseGenericHtml(html, options) {
       field: rule.field,
       value,
       evidence,
-      scope: clone(extract.scope || {})
+      scope: Object.assign({}, clone(extract.scope || {}), clone(rule.scope || {}))
     };
     factRecords.push(record);
     fieldEvidence[rule.contestId + ':' + rule.trackId + ':' +
@@ -595,7 +616,7 @@ function parseGenericHtml(html, options) {
       reasons: ['configured-document-target']
     });
   }
-  return {
+  const items = {
     sourceId: source.id,
     officialId: extract.officialId || 'official',
     canonicalUrl: opts.url || source.url,
@@ -627,6 +648,28 @@ function parseGenericHtml(html, options) {
       ))].sort()
     }
   };
+  if (!metadataOnly && !nonStudent && extract.bodySchedule === true) {
+    const extracted = extractDocumentFacts({
+      ...items,
+      documents: [{
+        locator: opts.url || source.url,
+        filename: '公告正文',
+        text: bodyText,
+      }],
+    }, {
+      targets,
+      defaultYear: extract.year,
+      documentFactRegex: extract.documentFactRegex
+    });
+    items.facts = extracted.facts || {};
+    items.factRecords = extracted.factRecords || [];
+    items.fieldEvidence = extracted.fieldEvidence || {};
+    items.matches = extracted.matches || items.matches;
+    items.explicitMatches = extracted.matches || items.explicitMatches;
+    items.documentFactReasons = extracted.documentFactReasons || [];
+    items.review = extracted.review || items.review;
+  }
+  return items;
 }
 
 function parseSanchuangNotice(record, options) {
@@ -1004,8 +1047,9 @@ function extractBodySchedule(item, trackMatches) {
 }
 
 const DOCUMENT_DATE_RE = new RegExp(
-  '(?<year>\\d{4})(?:年|-)(?<month>\\d{1,2})(?:月|-)(?<day>\\d{1,2})日?' +
-  '(?:\\s*(?:北京时间\\s*)?(?<hour>\\d{1,2})[:：](?<minute>\\d{2}))?',
+  '(?<year>\\d{4})\\s*(?:年|-)\\s*(?<month>\\d{1,2})\\s*(?:月|-)\\s*' +
+  '(?<day>\\d{1,2})\\s*日?' +
+  '(?:\\s*(?:北京时间\\s*)?(?<hour>\\d{1,2})\\s*[:：]\\s*(?<minute>\\d{2}))?',
   'g'
 );
 
@@ -1027,42 +1071,62 @@ function documentDateValue(match) {
   }
 }
 
+function documentScheduleSemantics(text) {
+  const value = String(text || '');
+  const semantics = [];
+  if (/(?:报名|注册)(?:时间|日期|阶段|通道|系统开放|开始|启动|截止)|(?:截止|截至|结束).{0,12}(?:报名|注册)|(?:报名|注册).{0,12}(?:截止|截至|结束|开始|启动)|提交.{0,12}报名表|报名表.{0,12}(?:截止|截至|结束)|注册.{0,30}报名|报名参赛|报名\\s*\\d{1,2}月/.test(value)) {
+    semantics.push('registration');
+  }
+  if (/(?:作品|材料|方案|参赛作品|成果).{0,30}(?:提交|上传)(?:时间|日期|截止|开始|阶段)?|(?:提交|上传).{0,30}(?:作品|材料|方案|参赛作品|成果)|(?:截止|截至|结束).{0,12}(?:作品|材料|方案|参赛作品|成果).{0,12}(?:提交|上传)/.test(value)) {
+    semantics.push('submission');
+  }
+  if (/(?:考试|比赛|竞赛|决赛|国赛|赛)(?:时间|日期|日程|赛程|安排)|第[一二三四五六七八九十\d]+场(?:时间|日期)?|(?:于|在).{0,30}(?:举行|举办|开赛|进行)|(?:考试|比赛).{0,8}(?:开始|结束)|比赛.{0,16}\d{4}(?:年|-)|开赛/.test(value)) {
+    semantics.push('exam');
+  }
+  return semantics;
+}
+
 function documentFieldsForSentence(text) {
-  const registration = /报名/.test(text);
-  const submission = /提交/.test(text);
-  const exam = /考试|比赛|竞赛|决赛/.test(text);
-  const range = /至|到|—|–|~|～/.test(text);
-  if (registration) {
-    if (range) return ['registrationStart', 'registrationEnd'];
-    if (/开始|启动/.test(text)) return ['registrationStart'];
-    if (/截止|结束/.test(text)) return ['registrationEnd'];
-    if (/报名时间|报名日期/.test(text)) return ['registrationStart', 'registrationEnd'];
+  const fields = [];
+  const range = /(?:\d{1,2}月\d{1,2}日|\d{4}年\d{1,2}月\d{1,2}日)[^。；\n]{0,40}[至到—–~～-][^。；\n]{0,40}(?:(?:\d{4}年)?(?:\d{1,2}月)?\d{1,2}日)/.test(text);
+  for (const semantic of documentScheduleSemantics(text)) {
+    if (semantic === 'registration') {
+      if (range) fields.push('registrationStart', 'registrationEnd');
+      else if (/截止|截至|结束/.test(text)) fields.push('registrationEnd');
+      else if (/开始|启动|开放/.test(text)) fields.push('registrationStart');
+      else if (/报名时间|报名日期|注册时间|注册日期/.test(text)) fields.push('registrationStart', 'registrationEnd');
+    } else if (semantic === 'submission') {
+      if (range) fields.push('submissionStart', 'submissionEnd');
+      else if (/截止|截至|结束/.test(text)) fields.push('submissionEnd');
+      else if (/开始/.test(text)) fields.push('submissionStart');
+      else if (/提交时间|提交日期/.test(text)) fields.push('submissionStart', 'submissionEnd');
+    } else if (semantic === 'exam') {
+      if (range) fields.push('examStart', 'examEnd');
+      else if (/开始/.test(text)) fields.push('examStart');
+      else if (/结束/.test(text)) fields.push('examEnd');
+      else fields.push('examDate');
+    }
   }
-  if (submission) {
-    if (range) return ['submissionStart', 'submissionEnd'];
-    if (/开始/.test(text)) return ['submissionStart'];
-    if (/截止|结束/.test(text)) return ['submissionEnd'];
-    if (/提交时间|提交日期/.test(text)) return ['submissionStart', 'submissionEnd'];
-  }
-  if (exam) {
-    if (/开始/.test(text)) return ['examStart'];
-    if (/结束/.test(text)) return ['examEnd'];
-    if (range) return ['examStart', 'examEnd'];
-    return ['examDate'];
-  }
-  return [];
+  return [...new Set(fields)];
 }
 
 function documentSentenceSemanticCount(text) {
-  return [
-    /报名/.test(text),
-    /提交/.test(text),
-    /考试|比赛|竞赛|决赛/.test(text)
-  ].filter(Boolean).length;
+  return documentScheduleSemantics(text).length;
 }
 
 function documentSentenceRejectedByContext(text) {
   return /取消|不(?:再)?(?:在[^，。；]*)?举行|不在[^，。；]*举行|延期|另行通知|未定|待定|原定/.test(text);
+}
+
+function normalizeScheduleText(value) {
+  return String(value || '')
+    .replace(/([\p{Script=Han}])\s+(?=[\p{Script=Han}])/gu, '$1')
+    .replace(/(\d)\s+(?=\d)/g, '$1')
+    .replace(/(\d)\s*(年|月|日)/g, '$1$2')
+    .replace(/(年|月|日)\s*(\d)/g, '$1$2')
+    .replace(/(\d)\s*([:：])\s*(\d)/g, '$1$2$3')
+    .replace(/竞[骝骜骞赘]/g, '竞赛')
+    .replace(/韶赛/g, '竞赛');
 }
 
 function documentPieces(document) {
@@ -1104,18 +1168,30 @@ function documentPieces(document) {
 function extractDocumentFacts(item, options) {
   const opts = options || {};
   const targets = opts.targets || DEFAULT_TRACK_TARGETS;
+  const defaultYear = String(opts.defaultYear || '').match(/^(?:19|20)\d{2}$/)
+    ? String(opts.defaultYear)
+    : '';
+  const documentFactRegex = opts.documentFactRegex
+    ? new RegExp(opts.documentFactRegex, 'i')
+    : null;
   const next = clone(item);
   if (next.nonStudent === true || next.metadataOnly === true) return next;
+  const matchedKeys = new Set((next.matches || []).map((match) =>
+    match.contestId + ':' + match.trackId));
+  const allowedTargets = matchedKeys.size
+    ? targets.filter((target) => matchedKeys.has(target.contestId + ':' + target.trackId))
+    : targets;
   const records = new Map();
   const fieldEvidence = {};
   const reasons = [];
   for (const document of next.documents || []) {
     for (const piece of documentPieces(document)) {
-      const sentences = String(piece.text || '')
+        const sentences = String(piece.text || '')
         .split(/[。；;\n]+/)
-        .map((value) => value.trim())
+        .map((value) => normalizeScheduleText(value).trim())
         .filter(Boolean);
       for (const sentence of sentences) {
+        if (documentFactRegex && !documentFactRegex.test(sentence)) continue;
         if (documentSentenceSemanticCount(sentence) > 1) {
           reasons.push('document-sentence-multiple-semantics');
           continue;
@@ -1127,12 +1203,98 @@ function extractDocumentFacts(item, options) {
         const fields = documentFieldsForSentence(sentence);
         if (!fields.length) continue;
         DOCUMENT_DATE_RE.lastIndex = 0;
-        const dateMatches = Array.from(sentence.matchAll(DOCUMENT_DATE_RE));
+        let dateMatches = Array.from(sentence.matchAll(DOCUMENT_DATE_RE));
+        if (!dateMatches.length) {
+          const monthDays = Array.from(sentence.matchAll(
+            /(?<!\d)(?<month>\d{1,2})月(?<day>\d{1,2})日/g
+          ));
+          const years = Array.from(sentence.matchAll(/(?<!\d)(?<year>\d{4})年/g));
+          if (monthDays.length && (years.length || defaultYear)) {
+            const firstIndex = monthDays[0].index || 0;
+            const nearest = years
+              .filter((match) => (match.index || 0) <= firstIndex)
+              .sort((left, right) => (right.index || 0) - (left.index || 0))[0] ||
+              years[0];
+            const year = nearest?.groups?.year || defaultYear;
+            dateMatches = monthDays.map((match) => ({
+              0: match[0],
+              index: match.index,
+              groups: {
+                year,
+                month: match.groups.month,
+                day: match.groups.day
+              }
+            }));
+          }
+        }
+        if (dateMatches.length) {
+          const yearMatches = Array.from(sentence.matchAll(/(?<!\d)(?<year>\d{4})年/g));
+          const occupied = dateMatches.map((match) => ({
+            start: match.index || 0,
+            end: (match.index || 0) + match[0].length
+          }));
+          const extraMonthDays = Array.from(sentence.matchAll(
+            /(?<!\d)(?<month>\d{1,2})月(?<day>\d{1,2})日/g
+          )).filter((match) => {
+            const index = match.index || 0;
+            return !occupied.some((range) => index >= range.start && index < range.end);
+          });
+          for (const match of extraMonthDays) {
+            const index = match.index || 0;
+            const nearest = yearMatches
+              .filter((year) => (year.index || 0) <= index)
+              .sort((left, right) => (right.index || 0) - (left.index || 0))[0] ||
+              yearMatches[0];
+            const year = nearest?.groups?.year || defaultYear;
+            if (!year) continue;
+            const record = {
+              0: match[0],
+              index,
+              groups: {
+                year,
+                month: match.groups.month,
+                day: match.groups.day
+              }
+            };
+            if (documentDateValue(record)) dateMatches.push(record);
+          }
+          dateMatches.sort((left, right) => (left.index || 0) - (right.index || 0));
+        }
         if (!dateMatches.length) {
           if (/\d{1,2}月\d{1,2}日/.test(sentence) && !/\d{4}/.test(sentence)) {
             reasons.push('document-date-year-missing');
           }
           continue;
+        }
+        if (dateMatches.length === 1 && /至|到|—|–|~|～|-/.test(sentence)) {
+          const first = dateMatches[0];
+          const tail = sentence.slice((first.index || 0) + first[0].length);
+          const omitted = tail.match(
+            /^\s*(?:至|到|—|–|~|～|-)\s*(?:(\d{4})\s*年\s*)?(?:(\d{1,2})\s*月\s*)?(\d{1,2})\s*日?/
+          );
+          if (omitted) {
+            const groups = first.groups || {};
+            const year = omitted[1] || groups.year;
+            const month = omitted[2] || groups.month;
+            const day = omitted[3];
+            const synthetic = {
+              groups: {
+                year,
+                month,
+                day,
+                hour: groups.hour,
+                minute: groups.minute
+              }
+            };
+            const value = documentDateValue(synthetic);
+            if (value) {
+              dateMatches = dateMatches.concat([{
+                ...first,
+                index: (first.index || 0) + first[0].length,
+                groups: synthetic.groups
+              }]);
+            }
+          }
         }
         const values = dateMatches.map(documentDateValue).filter(Boolean);
         if (!values.length) {
@@ -1143,7 +1305,7 @@ function extractDocumentFacts(item, options) {
           title: next.title,
           bodyText: sentence,
           scope: next.scope
-        }, targets);
+        }, allowedTargets);
         const trackMatches = sentenceTracks.length ? sentenceTracks :
           (next.matches || []).length === 1 ? next.matches : [];
         if (trackMatches.length !== 1) {
@@ -1158,7 +1320,7 @@ function extractDocumentFacts(item, options) {
             continue;
           }
         } else if (values.length === 2 && fields.length === 2 &&
-            /至|到|—|–|~|～/.test(sentence)) {
+            /至|到|—|–|~|～|-/.test(sentence)) {
           fieldValues = [[fields[0], values[0]], [fields[1], values[1]]];
         } else {
           reasons.push('document-range-ambiguous');
@@ -1375,6 +1537,7 @@ function extractRelations(item, bodyHtml) {
 
 function parseNcccuDetail(html, stub, options) {
   const opts = options || {};
+  const targets = opts.targets || DEFAULT_TRACK_TARGETS;
   const source = String(html || '');
   assert(source.trim(), 'NCCCu detail page is empty.');
   const titleMatch = source.match(/<div\b[^>]*class=["'][^"']*\bnewstitle\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i);
@@ -1405,7 +1568,7 @@ function parseNcccuDetail(html, stub, options) {
   items.relations = extractRelations(items, bodyHtml);
   const schedule = extractBodySchedule(
     items,
-    matchTracks(items, DEFAULT_TRACK_TARGETS)
+    matchTracks(items, targets)
   );
   items.facts = schedule.facts;
   items.fieldEvidence = schedule.fieldEvidence || {};
@@ -1442,6 +1605,61 @@ function headerValue(response, name) {
   if (!headers) return '';
   if (typeof headers.get === 'function') return headers.get(name) || '';
   return headers[name] || headers[name.toLowerCase()] || '';
+}
+
+function isLegacyTlsError(error) {
+  const cause = error && error.cause;
+  const code = error && (error.code || cause && cause.code);
+  const message = String(error && (error.message || cause && cause.message) || '');
+  return code === 'ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED' ||
+    /unsafe legacy renegotiation disabled/i.test(message);
+}
+
+function legacyHttpsFetch(url, options) {
+  const opts = options || {};
+  return new Promise((resolve, reject) => {
+    const request = https.get(url, {
+      headers: opts.headers || {},
+      secureOptions: crypto.constants.SSL_OP_LEGACY_SERVER_CONNECT
+    }, (response) => {
+      const chunks = [];
+      response.on('data', (chunk) => chunks.push(Buffer.from(chunk)));
+      response.on('error', reject);
+      response.on('end', () => {
+        const body = Buffer.concat(chunks);
+        const status = Number(response.statusCode || 0);
+        resolve({
+          url,
+          status,
+          ok: status >= 200 && status < 300,
+          headers: {
+            get: (name) => String(response.headers[String(name).toLowerCase()] || '')
+          },
+          text: async () => body.toString('utf8'),
+          arrayBuffer: async () => body.buffer.slice(
+            body.byteOffset,
+            body.byteOffset + body.byteLength
+          )
+        });
+      });
+    });
+    request.setTimeout(opts.timeoutMs || REQUEST_TIMEOUT_MS, () => {
+      request.destroy(new Error('legacy TLS request timed out'));
+    });
+    request.on('error', reject);
+  });
+}
+
+async function fetchWithLegacyFallback(fetchImpl, url, init, timeoutMs) {
+  try {
+    return await fetchImpl(url, init);
+  } catch (error) {
+    if (!isLegacyTlsError(error) || !/^https:/i.test(url)) throw error;
+    return legacyHttpsFetch(url, {
+      headers: init && init.headers,
+      timeoutMs
+    });
+  }
 }
 
 function approvedUrl(value, allowedHosts, options) {
@@ -1534,14 +1752,15 @@ async function fetchBinary(url, options) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
-        const response = await fetchImpl(currentUrl, {
+        const response = await fetchWithLegacyFallback(fetchImpl, currentUrl, {
           redirect: 'manual',
           signal: controller.signal,
           headers: {
-            'User-Agent': 'zyyc-notice-collector/1.0 (+https://git.zyyc.cc/)',
-            Accept: opts.accept || 'application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*,*/*'
+            'User-Agent': opts.userAgent || 'zyyc-notice-collector/1.0 (+https://git.zyyc.cc/)',
+            Accept: opts.accept || 'application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*,*/*',
+            ...(opts.referer ? { Referer: opts.referer } : {})
           }
-        });
+        }, timeoutMs);
         assert(response, 'Empty response for ' + currentUrl);
         const status = Number(response.status || 0);
         if (status >= 300 && status < 400) {
@@ -1746,12 +1965,27 @@ async function hydrateItemDocuments(item, options) {
     if (attachment.safe === false) continue;
     downloadAttempts += 1;
     try {
-      const fetched = await fetchBinary(attachment.url, {
+      const binaryOptions = {
         fetch: opts.fetch,
         allowedHosts: opts.attachmentHosts || [],
+        allowInsecureHttp: opts.allowInsecureHttp === true ||
+          opts.sourceDefinition?.allowInsecureHttp === true,
         maxBytes: opts.maxAttachmentBytes || 20 * 1024 * 1024,
         timeoutMs: opts.timeoutMs
-      });
+      };
+      let fetched;
+      try {
+        fetched = await fetchBinary(attachment.url, binaryOptions);
+      } catch (error) {
+        if (binaryOptions.allowInsecureHttp && /^https:\/\//i.test(attachment.url)) {
+          fetched = await fetchBinary(
+            attachment.url.replace(/^https:\/\//i, 'http://'),
+            binaryOptions
+          );
+        } else {
+          throw error;
+        }
+      }
       const parsed = path.posix.parse(attachment.filename || '');
       const kind = documents.contentKind(
         fetched.contentType,
@@ -1872,9 +2106,14 @@ async function enrichItem(item, options) {
   if (opts.extractDocuments !== false) {
     next = await hydrateItemDocuments(next, opts);
   }
-  next = extractDocumentFacts(next, {
-    targets: opts.targets || DEFAULT_TRACK_TARGETS
-  });
+  const extractOptions = opts.sourceDefinition?.extract || {};
+  if (extractOptions.bodySchedule !== false) {
+    next = extractDocumentFacts(next, {
+      targets: opts.targets || DEFAULT_TRACK_TARGETS,
+      defaultYear: extractOptions.year,
+      documentFactRegex: extractOptions.documentFactRegex
+    });
+  }
   const hasStructuredFacts = (next.factRecords || []).length ||
     Object.keys(next.facts || {}).some((field) =>
       /^(?:registration|submission|exam)(?:Start|End|Date)?$/.test(field));
@@ -1930,14 +2169,15 @@ async function fetchText(url, options) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
-        const response = await fetchImpl(currentUrl, {
+        const response = await fetchWithLegacyFallback(fetchImpl, currentUrl, {
           redirect: 'manual',
           signal: controller.signal,
           headers: {
-            'User-Agent': 'zyyc-notice-collector/1.0 (+https://git.zyyc.cc/)',
-            Accept: opts.accept || 'text/html,application/xhtml+xml'
+            'User-Agent': opts.userAgent || 'zyyc-notice-collector/1.0 (+https://git.zyyc.cc/)',
+            Accept: opts.accept || 'text/html,application/xhtml+xml',
+            ...(opts.referer ? { Referer: opts.referer } : {})
           }
-        });
+        }, timeoutMs);
         assert(response, 'Empty response for ' + currentUrl);
         const status = Number(response.status || 0);
         if (status >= 300 && status < 400) {

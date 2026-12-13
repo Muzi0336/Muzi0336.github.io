@@ -30,7 +30,15 @@
   "domain": "",
   "automation": {
     "sources": [],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-hebei-2026-040",
+        "trackId": "catalog-hebei-2026-040-status",
+        "aliases": [
+          "第二届大学生新文科实践创新大赛 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-hebei-2026-040",

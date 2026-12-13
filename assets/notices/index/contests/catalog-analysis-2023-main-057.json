@@ -17,7 +17,7 @@
     {
       "id": "catalog-analysis-2023-main-057-status",
       "name": "赛事信息",
-      "task": "官网来源、赛道与赛程待补充。",
+      "task": "官网公告、赛道与赛程待采集。",
       "modules": [],
       "placeholder": true,
       "override": ""
@@ -31,8 +31,8 @@
     }
   ],
   "source": {
-    "label": "“外教社杯”全国高校学生跨文化能力大赛官网",
-    "href": "https://jwc.aufe.edu.cn/2026/1003/c10356a256328/page.htm"
+    "label": "届次依据通知",
+    "href": "https://xwzx.sbs.edu.cn/tzgg/5b8ee414207d4c498216ba125dc04385.htm"
   },
   "catalog": {
     "documentId": "analysis-2023-main",

@@ -36,12 +36,19 @@
           "sourceTitle": "【校长杯专项赛|榜单赛事】2025年百度之星•程序设计大赛举办通知"
         },
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
+          "documentOnly": false,
+          "metadataOnly": false,
           "contestId": "catalog-analysis-2023-main-058",
           "attachmentKinds": [
             "pdf",
             "file"
+          ],
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-058",
+              "trackId": "catalog-analysis-2023-main-058-status"
+            }
           ]
         },
         "limits": {
@@ -53,19 +60,75 @@
           "maxPdfPages": 20,
           "maxOcrPages": 6
         }
+      },
+      {
+        "id": "catalog-analysis-2023-main-058-sheet-evidence",
+        "parser": "html",
+        "title": "百度之星·程序设计大赛官方通知依据",
+        "url": "https://news.xjtu.edu.cn/info/1002/236039.htm",
+        "hosts": [
+          "news.xjtu.edu.cn"
+        ],
+        "attachmentHosts": [
+          "news.xjtu.edu.cn"
+        ],
+        "family": "catalog-analysis-2023-main-058-sheet-evidence",
+        "tier": "secondary",
+        "allowInsecureHttp": false,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "百度之星·程序设计大赛官方通知依据"
+        },
+        "extract": {
+          "documentOnly": false,
+          "metadataOnly": false,
+          "bodySchedule": true,
+          "contestId": "catalog-analysis-2023-main-058",
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-058",
+              "trackId": "catalog-analysis-2023-main-058-status"
+            }
+          ],
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 8,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 60000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        },
+        "documentAttachments": true
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-main-058",
+        "trackId": "catalog-analysis-2023-main-058-status",
+        "aliases": [
+          "百度之星·程序设计大赛 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-058",
         "trackId": "catalog-analysis-2023-main-058-status",
         "status": "enabled",
         "sourceIds": [
-          "catalog-analysis-2023-main-058-official"
+          "catalog-analysis-2023-main-058-official",
+          "catalog-analysis-2023-main-058-sheet-evidence"
         ],
         "urls": [
-          "http://cst.hitwh.edu.cn/2025/0424/c371a194869/page.htm"
+          "http://cst.hitwh.edu.cn/2025/0424/c371a194869/page.htm",
+          "https://news.xjtu.edu.cn/info/1002/236039.htm"
         ],
         "reason": "Official institutional notice used as a backup source while an organizer primary source is pending; dates and tracks remain under review."
       }
@@ -74,5 +137,15 @@
   "domain": "cst.hitwh.edu.cn",
   "name": "百度之星·程序设计大赛",
   "spreadsheetEdition": 22,
-  "spreadsheetEvidence": "https://news.xjtu.edu.cn/info/1002/236039.htm"
+  "spreadsheetEvidence": "https://news.xjtu.edu.cn/info/1002/236039.htm",
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-main-058-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ]
 }

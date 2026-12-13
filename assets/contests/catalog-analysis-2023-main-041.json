@@ -51,8 +51,15 @@
         },
         "extract": {
           "documentOnly": true,
-          "metadataOnly": true,
-          "contestId": "catalog-analysis-2023-main-041"
+          "metadataOnly": false,
+          "contestId": "catalog-analysis-2023-main-041",
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-041",
+              "trackId": "catalog-analysis-2023-main-041-status"
+            }
+          ]
         },
         "limits": {
           "maxPages": 5,
@@ -62,8 +69,7 @@
           "maxAttachmentsPerNotice": 10,
           "maxPdfPages": 40,
           "maxOcrPages": 15
-        },
-        "allowInsecureHttp": false
+        }
       },
       {
         "id": "catalog-analysis-2023-main-041-rules",
@@ -82,8 +88,15 @@
         "documentAttachments": true,
         "extract": {
           "documentOnly": true,
-          "metadataOnly": true,
-          "contestId": "catalog-analysis-2023-main-041"
+          "metadataOnly": false,
+          "contestId": "catalog-analysis-2023-main-041",
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-041",
+              "trackId": "catalog-analysis-2023-main-041-status"
+            }
+          ]
         },
         "limits": {
           "maxPages": 1,
@@ -96,7 +109,15 @@
         }
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-main-041",
+        "trackId": "catalog-analysis-2023-main-041-status",
+        "aliases": [
+          "“大唐杯”全国大学生新一代信息通信技术大赛 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-041",
@@ -116,5 +137,15 @@
   "name": "“大唐杯”全国大学生新一代信息通信技术大赛",
   "spreadsheetEdition": 13,
   "spreadsheetEvidence": "",
-  "domain": "www.ksup.cn"
+  "domain": "www.ksup.cn",
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-main-041-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ]
 }

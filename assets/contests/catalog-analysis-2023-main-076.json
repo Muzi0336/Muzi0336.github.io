@@ -37,9 +37,16 @@
           "contentTitlePattern": "<div[^>]*class=\"title tCenter\"[^>]*>([\\s\\S]*?)</div>"
         },
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
-          "contestId": "catalog-analysis-2023-main-076"
+          "documentOnly": false,
+          "metadataOnly": false,
+          "contestId": "catalog-analysis-2023-main-076",
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-076",
+              "trackId": "catalog-analysis-2023-main-076-status"
+            }
+          ]
         },
         "limits": {
           "maxPages": 3,
@@ -49,11 +56,18 @@
           "maxAttachmentsPerNotice": 3,
           "maxPdfPages": 20,
           "maxOcrPages": 6
-        },
-        "allowInsecureHttp": false
+        }
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-main-076",
+        "trackId": "catalog-analysis-2023-main-076-status",
+        "aliases": [
+          "全球校园人工智能算法精英大赛 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-076",
@@ -72,5 +86,15 @@
   "name": "全球校园人工智能算法精英大赛",
   "spreadsheetEdition": 8,
   "spreadsheetEvidence": "",
-  "domain": "www.aicomp.cn"
+  "domain": "www.aicomp.cn",
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-main-076-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ]
 }

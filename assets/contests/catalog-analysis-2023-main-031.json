@@ -25,20 +25,30 @@
           "univ.ciciec.com"
         ],
         "attachmentHosts": [
-          "univ.ciciec.com"
+          "univ.ciciec.com",
+          "14901018.s21i.faiusr.com",
+          "download.s21i.co99.net"
         ],
         "family": "catalog-analysis-2023-main-031-official",
         "tier": "primary",
         "enabled": true,
         "listing": {
           "detailUrlRegex": "/(?:h-nd-\\d+|[^/]*campus[^/]*)\\.html",
-          "titleRegex": "集创赛",
+        "titleRegex": "集创赛.*(?:比赛通知|比赛要求|报名|初赛|分赛区|总决赛|赛程|时间安排)|(?:比赛通知|比赛要求|报名|初赛|分赛区|总决赛|赛程|时间安排).*集创赛",
+        "excludeTitleRegex": "获奖|成绩|名单|公示|证书|校园行|征集|新闻|证书",
           "contentPattern": "<div class=\"news_detail_content\">([\\s\\S]*?)<div class=\"news_detail_divice_line"
         },
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
-          "contestId": "catalog-analysis-2023-main-031"
+          "documentOnly": false,
+          "metadataOnly": false,
+          "contestId": "catalog-analysis-2023-main-031",
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-031",
+              "trackId": "catalog-analysis-2023-main-031-status"
+            }
+          ]
         },
         "limits": {
           "maxPages": 3,
@@ -48,11 +58,18 @@
           "maxAttachmentsPerNotice": 3,
           "maxPdfPages": 20,
           "maxOcrPages": 6
-        },
-        "allowInsecureHttp": false
+        }
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-main-031",
+        "trackId": "catalog-analysis-2023-main-031-status",
+        "aliases": [
+          "全国大学生集成电路创新创业大赛 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-031",
@@ -71,5 +88,15 @@
   "name": "全国大学生集成电路创新创业大赛",
   "spreadsheetEdition": 11,
   "spreadsheetEvidence": "",
-  "domain": "univ.ciciec.com"
+  "domain": "univ.ciciec.com",
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-main-031-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ]
 }

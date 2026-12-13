@@ -17,7 +17,7 @@
     {
       "id": "catalog-analysis-2023-main-037-status",
       "name": "赛事信息",
-      "task": "官网来源、赛道与赛程待补充。",
+      "task": "官网公告、赛道与赛程待采集。",
       "modules": [],
       "placeholder": true,
       "override": ""
@@ -31,8 +31,8 @@
     }
   ],
   "source": {
-    "label": "中国机器人大赛暨RoboCup机器人世界杯中国赛官网",
-    "href": "https://www.caa.org.cn/Content/33.html"
+    "label": "届次依据通知",
+    "href": "http://robotreg.caa.org.cn/article/191/6195.html"
   },
   "catalog": {
     "documentId": "analysis-2023-main",

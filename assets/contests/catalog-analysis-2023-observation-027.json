@@ -36,12 +36,19 @@
           "sourceTitle": "数智时代的跨学科研究方法 &ldquo;求是杯&rdquo;国际诗歌创作与翻译大赛介绍 - 学术交流 - 浙江音乐学院官网"
         },
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
+          "documentOnly": false,
+          "metadataOnly": false,
           "contestId": "catalog-analysis-2023-observation-027",
           "attachmentKinds": [
             "pdf",
             "file"
+          ],
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-observation-027",
+              "trackId": "catalog-analysis-2023-observation-027-status"
+            }
           ]
         },
         "limits": {
@@ -53,19 +60,75 @@
           "maxPdfPages": 20,
           "maxOcrPages": 6
         }
+      },
+      {
+        "id": "catalog-analysis-2023-observation-027-sheet-evidence",
+        "parser": "html",
+        "title": "“求是杯”国际诗歌创作与翻译大赛官方通知依据",
+        "url": "https://sfs.nankai.edu.cn/2026/0402/c4184a591983/pagem.htm",
+        "hosts": [
+          "sfs.nankai.edu.cn"
+        ],
+        "attachmentHosts": [
+          "sfs.nankai.edu.cn"
+        ],
+        "family": "catalog-analysis-2023-observation-027-sheet-evidence",
+        "tier": "secondary",
+        "allowInsecureHttp": false,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "“求是杯”国际诗歌创作与翻译大赛官方通知依据"
+        },
+        "extract": {
+          "documentOnly": false,
+          "metadataOnly": false,
+          "bodySchedule": true,
+          "contestId": "catalog-analysis-2023-observation-027",
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-observation-027",
+              "trackId": "catalog-analysis-2023-observation-027-status"
+            }
+          ],
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 8,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 60000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        },
+        "documentAttachments": true
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-observation-027",
+        "trackId": "catalog-analysis-2023-observation-027-status",
+        "aliases": [
+          "“求是杯”国际诗歌创作与翻译大赛 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-observation-027",
         "trackId": "catalog-analysis-2023-observation-027-status",
         "status": "enabled",
         "sourceIds": [
-          "catalog-analysis-2023-observation-027-official"
+          "catalog-analysis-2023-observation-027-official",
+          "catalog-analysis-2023-observation-027-sheet-evidence"
         ],
         "urls": [
-          "https://www.zjcm.edu.cn/xsky/xsky-xshd/202606/74393.html"
+          "https://www.zjcm.edu.cn/xsky/xsky-xshd/202606/74393.html",
+          "https://sfs.nankai.edu.cn/2026/0402/c4184a591983/pagem.htm"
         ],
         "reason": "Official institutional notice used as a backup source while an organizer primary source is pending; dates and tracks remain under review."
       }
@@ -74,5 +137,15 @@
   "domain": "www.zjcm.edu.cn",
   "name": "“求是杯”国际诗歌创作与翻译大赛",
   "spreadsheetEdition": 7,
-  "spreadsheetEvidence": "https://sfs.nankai.edu.cn/2026/0402/c4184a591983/pagem.htm"
+  "spreadsheetEvidence": "https://sfs.nankai.edu.cn/2026/0402/c4184a591983/pagem.htm",
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-observation-027-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ]
 }

@@ -11,8 +11,8 @@
     "label": "打开官网"
   },
   "source": {
-    "label": "“西门子杯”中国智能制造挑战赛官网",
-    "href": "http://www.siemenscup-cimc.org.cn/"
+    "label": "届次依据通知",
+    "href": "https://news.buct.edu.cn/2026/0820/c2108a222388/page.htm"
   },
   "automation": {
     "sources": [
@@ -20,25 +20,38 @@
         "id": "catalog-analysis-2023-main-023-official",
         "parser": "official-list",
         "title": "“西门子杯”中国智能制造挑战赛官方公告",
-        "url": "http://www.siemenscup-cimc.org.cn/",
+        "url": "http://www.siemenscup-cimc.org.cn/competition/index",
         "hosts": [
           "www.siemenscup-cimc.org.cn"
         ],
         "attachmentHosts": [
           "www.siemenscup-cimc.org.cn"
         ],
+      "documentAttachments": false,
         "family": "catalog-analysis-2023-main-023-official",
         "tier": "primary",
         "allowInsecureHttp": true,
         "enabled": true,
-        "listing": {},
+        "listing": {
+          "includeSourceUrl": true,
+        "sourceTitle": "“西门子杯”中国智能制造挑战赛官网",
+        "titleRegex": "2026.*(?:通知|竞赛|比赛|报名)|(?:通知|竞赛|比赛|报名).*2026",
+        "excludeTitleRegex": "获奖|成绩|公示|教师|证书|违规|发票"
+        },
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
+          "documentOnly": false,
+          "metadataOnly": false,
           "contestId": "catalog-analysis-2023-main-023",
           "attachmentKinds": [
             "pdf",
             "file"
+          ],
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-023",
+              "trackId": "catalog-analysis-2023-main-023-status"
+            }
           ]
         },
         "limits": {
@@ -50,26 +63,94 @@
           "maxPdfPages": 20,
           "maxOcrPages": 6
         }
+      },
+      {
+        "id": "catalog-analysis-2023-main-023-evidence",
+        "parser": "html",
+        "title": "“西门子杯”中国智能制造挑战赛届次依据通知",
+        "url": "https://news.buct.edu.cn/2026/0820/c2108a222388/page.htm",
+        "hosts": [
+          "news.buct.edu.cn"
+        ],
+        "attachmentHosts": [
+          "news.buct.edu.cn"
+        ],
+        "family": "catalog-analysis-2023-main-023-evidence",
+        "tier": "secondary",
+        "allowInsecureHttp": false,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "“西门子杯”中国智能制造挑战赛届次依据通知",
+          "titleRegex": "2026.*(?:通知|竞赛|比赛|报名)|(?:通知|竞赛|比赛|报名).*2026",
+          "excludeTitleRegex": "获奖|成绩|公示|教师|证书|违规|发票"
+        },
+        "extract": {
+          "documentOnly": false,
+          "metadataOnly": false,
+          "bodySchedule": true,
+          "contestId": "catalog-analysis-2023-main-023",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ],
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-023",
+              "trackId": "catalog-analysis-2023-main-023-status"
+            }
+          ]
+        },
+        "limits": {
+          "maxPages": 1,
+          "maxDetails": 2,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        },
+        "documentAttachments": true
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-main-023",
+        "trackId": "catalog-analysis-2023-main-023-status",
+        "aliases": [
+          "“西门子杯”中国智能制造挑战赛 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-023",
         "trackId": "catalog-analysis-2023-main-023-status",
         "status": "enabled",
         "sourceIds": [
+          "catalog-analysis-2023-main-023-evidence",
           "catalog-analysis-2023-main-023-official"
         ],
         "urls": [
-          "http://www.siemenscup-cimc.org.cn/"
+          "https://news.buct.edu.cn/2026/0820/c2108a222388/page.htm",
+          "http://www.siemenscup-cimc.org.cn/competition/index"
         ],
-        "reason": "Official organizer source discovered from an exact-name search and verified by page title/content; dates and tracks remain under review."
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
       }
     ]
   },
   "domain": "www.siemenscup-cimc.org.cn",
   "name": "“西门子杯”中国智能制造挑战赛",
   "spreadsheetEdition": 20,
-  "spreadsheetEvidence": "https://news.buct.edu.cn/2026/0820/c2108a222388/page.htm"
+  "spreadsheetEvidence": "https://news.buct.edu.cn/2026/0820/c2108a222388/page.htm",
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-main-023-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ]
 }

@@ -11,8 +11,8 @@
     "label": "打开官网"
   },
   "source": {
-    "label": "睿抗机器人开发者大赛（RAICOM）官网",
-    "href": "https://www.raicom.com.cn/docs.html"
+    "label": "届次依据通知",
+    "href": "http://news.xust.edu.cn/info/1011/35078.htm"
   },
   "automation": {
     "sources": [
@@ -56,9 +56,16 @@
           ]
         },
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
-          "contestId": "catalog-analysis-2023-main-040"
+          "documentOnly": false,
+          "metadataOnly": false,
+          "contestId": "catalog-analysis-2023-main-040",
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-040",
+              "trackId": "catalog-analysis-2023-main-040-status"
+            }
+          ]
         },
         "noticeFilter": {
           "excludeTitleRegex": "校内|校赛|教师竞赛|提交.*材料|成功材料|获奖名单|获奖结果|拟获奖|获奖证书|组织奖"
@@ -72,28 +79,93 @@
           "maxPdfPages": 50,
           "maxOcrPages": 25,
           "maxOcrTotalPixels": 150000000
+        }
+      },
+      {
+        "id": "catalog-analysis-2023-main-040-sheet-evidence",
+        "parser": "html",
+        "title": "睿抗机器人开发者大赛（RAICOM）官方通知依据",
+        "url": "http://news.xust.edu.cn/info/1011/35078.htm",
+        "hosts": [
+          "news.xust.edu.cn"
+        ],
+        "attachmentHosts": [
+          "news.xust.edu.cn"
+        ],
+        "family": "catalog-analysis-2023-main-040-sheet-evidence",
+        "tier": "secondary",
+        "allowInsecureHttp": true,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "睿抗机器人开发者大赛（RAICOM）官方通知依据"
         },
-        "allowInsecureHttp": false
+        "extract": {
+          "documentOnly": false,
+          "metadataOnly": false,
+          "bodySchedule": true,
+          "contestId": "catalog-analysis-2023-main-040",
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-040",
+              "trackId": "catalog-analysis-2023-main-040-status"
+            }
+          ],
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 8,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 60000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        },
+        "documentAttachments": true
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-main-040",
+        "trackId": "catalog-analysis-2023-main-040-status",
+        "aliases": [
+          "睿抗机器人开发者大赛（RAICOM） 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-040",
         "trackId": "catalog-analysis-2023-main-040-status",
         "status": "enabled",
         "sourceIds": [
-          "catalog-analysis-2023-main-040-official"
+          "catalog-analysis-2023-main-040-official",
+          "catalog-analysis-2023-main-040-sheet-evidence"
         ],
         "urls": [
-          "https://www.raicom.com.cn/docs.html"
+          "https://service.raicom.com.cn/doc/list?docType=9",
+          "http://news.xust.edu.cn/info/1011/35078.htm"
         ],
-        "reason": "Official public document list, separate count, full detail and attachment APIs; discipline-specific rule coverage remains unaudited."
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
       }
     ]
   },
   "name": "睿抗机器人开发者大赛（RAICOM）",
   "spreadsheetEdition": 12,
   "spreadsheetEvidence": "http://news.xust.edu.cn/info/1011/35078.htm",
-  "domain": "www.raicom.com.cn"
+  "domain": "www.raicom.com.cn",
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-main-040-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ]
 }

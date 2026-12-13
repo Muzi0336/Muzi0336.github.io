@@ -137,8 +137,7 @@
           "ncccu.org.cn"
         ],
         "attachmentHosts": [
-          "ncccu2026.oss-cn-zhangjiakou.aliyuncs.com",
-          "www.ncccu.org.cn"
+          "ncccu2026.oss-cn-zhangjiakou.aliyuncs.com"
         ],
         "season": "2026",
         "noticeFilter": {
@@ -157,9 +156,47 @@
           "ocrDpi": 180,
           "maxOcrPagePixels": 12582912,
           "maxOcrTotalPixels": 75497472
-        },
+        }
+      },
+      {
+        "id": "computer-challenge-sheet-evidence",
+        "parser": "html",
+        "title": "计算机挑战赛官方通知依据",
+        "url": "http://www.ncccu.org.cn/sichuan/Cms/content.html?id=176",
+        "hosts": [
+          "www.ncccu.org.cn"
+        ],
+        "attachmentHosts": [
+          "www.ncccu.org.cn"
+        ],
+        "family": "computer-challenge-sheet-evidence",
+        "tier": "secondary",
+        "allowInsecureHttp": true,
         "enabled": true,
-        "allowInsecureHttp": false
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "计算机挑战赛官方通知依据"
+        },
+        "extract": {
+          "documentOnly": false,
+          "metadataOnly": false,
+          "bodySchedule": true,
+          "contestId": "computer-challenge",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 8,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 60000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        },
+        "documentAttachments": true
       }
     ],
     "trackTargets": [
@@ -207,10 +244,12 @@
         "trackId": "computer-challenge-office",
         "status": "enabled",
         "sourceIds": [
-          "ncccu-2026"
+          "ncccu-2026",
+          "computer-challenge-sheet-evidence"
         ],
         "urls": [
-          "https://www.ncccu.org.cn/"
+          "https://www.ncccu.org.cn/",
+          "http://www.ncccu.org.cn/sichuan/Cms/content.html?id=176"
         ],
         "reason": "official primary source only; verified historical dates remain in the archive"
       },
@@ -219,10 +258,12 @@
         "trackId": "computer-challenge-programming",
         "status": "enabled",
         "sourceIds": [
-          "ncccu-2026"
+          "ncccu-2026",
+          "computer-challenge-sheet-evidence"
         ],
         "urls": [
-          "https://www.ncccu.org.cn/"
+          "https://www.ncccu.org.cn/",
+          "http://www.ncccu.org.cn/sichuan/Cms/content.html?id=176"
         ],
         "reason": "official primary source only; verified historical dates remain in the archive"
       },
@@ -231,10 +272,12 @@
         "trackId": "computer-challenge-ai",
         "status": "enabled",
         "sourceIds": [
-          "ncccu-2026"
+          "ncccu-2026",
+          "computer-challenge-sheet-evidence"
         ],
         "urls": [
-          "https://www.ncccu.org.cn/"
+          "https://www.ncccu.org.cn/",
+          "http://www.ncccu.org.cn/sichuan/Cms/content.html?id=176"
         ],
         "reason": "official primary source only; AI dates stay pending when the homepage is incomplete"
       },
@@ -243,10 +286,12 @@
         "trackId": "computer-challenge-big-data",
         "status": "enabled",
         "sourceIds": [
-          "ncccu-2026"
+          "ncccu-2026",
+          "computer-challenge-sheet-evidence"
         ],
         "urls": [
-          "https://www.ncccu.org.cn/"
+          "https://www.ncccu.org.cn/",
+          "http://www.ncccu.org.cn/sichuan/Cms/content.html?id=176"
         ],
         "reason": "official primary source only; finals notices are retained when they add exact dates"
       },
@@ -255,10 +300,12 @@
         "trackId": "computer-challenge-digital-media",
         "status": "enabled",
         "sourceIds": [
-          "ncccu-2026"
+          "ncccu-2026",
+          "computer-challenge-sheet-evidence"
         ],
         "urls": [
-          "https://www.ncccu.org.cn/"
+          "https://www.ncccu.org.cn/",
+          "http://www.ncccu.org.cn/sichuan/Cms/content.html?id=176"
         ],
         "reason": "official primary source only; verified historical dates remain in the archive"
       }

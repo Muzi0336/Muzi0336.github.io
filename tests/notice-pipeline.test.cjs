@@ -243,7 +243,7 @@ test('source config keeps approved source state separate and rejects unsafe endp
   assert.equal(config.sources.some((source) =>
     /^(?:jmu|ysu|hytc|nuaa|neepu|jlu|hitwh)-/.test(source.id)), false);
   for (const id of [
-    'c4-official',
+    'c4-bdc-2026',
     'cmit-2026',
     'cnsoftbei-2026',
     'mcm-2026'
@@ -261,6 +261,7 @@ test('source config keeps approved source state separate and rejects unsafe endp
     'lanqiao-design-source',
     'lanqiao-digital-api',
     'ncccu-2026',
+    'c4-bdc-2026',
     'cmit-2026',
     'cmit-2026-special-spec',
     'cnsoftbei-2026',
@@ -268,11 +269,15 @@ test('source config keeps approved source state separate and rejects unsafe endp
     'challenge-cup-notice',
     'mcm-2026',
     'huawei-ict-manual',
-    'c4-official',
+    'c4-sheet-evidence',
     'ccf-cat-2026-official',
+    'ccpc-2026-evidence',
     'ccpc-2026-official',
+    'computer-challenge-sheet-evidence',
     'icpc-2026-official',
+    'icpc-2026-sheet-evidence',
     'mcm-2026-pdf-backup',
+    'mcm-2026-sheet-evidence',
   ]);
   const ncccuSource = config.sources.find((source) => source.id === 'ncccu-2026');
   assert.match(ncccuSource.noticeFilter.excludeTitleRegex, /承办单位/);
@@ -301,7 +306,11 @@ test('source config keeps approved source state separate and rejects unsafe endp
     'computer-challenge:computer-challenge-ai',
     'computer-challenge:computer-challenge-big-data',
     'computer-challenge:computer-challenge-digital-media',
+    'c4:c4-ai',
     'c4:c4-big-data',
+    'c4:c4-gplt',
+    'c4:c4-mobile',
+    'c4:c4-network',
     'ccf-cat-2026:ccf-cat-2026-status',
     'cmit-2026:cmit-2026-main',
     'cmit-2026:cmit-2026-special',
@@ -310,8 +319,13 @@ test('source config keeps approved source state separate and rejects unsafe endp
     'sanchuang:sanchuang-domestic',
     'sanchuang:sanchuang-international',
     'challenge-cup:challenge-cup-20',
+    'ccpc-2026:ccpc-2026-finals',
     'ccpc-2026:ccpc-2026-network',
+    'ccpc-2026:ccpc-2026-stations',
+    'icpc-2026:icpc-2026-ec-final',
     'icpc-2026:icpc-2026-network',
+    'icpc-2026:icpc-2026-regionals',
+    'icpc-2026:icpc-2026-world-finals',
     ...require(path.join(root, 'assets', 'contests', 'huawei-ict-2026.json')).tracks
       .map((track) => 'huawei-ict-2026:' + track.id)
   ];

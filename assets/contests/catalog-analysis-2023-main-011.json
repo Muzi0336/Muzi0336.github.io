@@ -11,8 +11,8 @@
     "label": "打开官网"
   },
   "source": {
-    "label": "全国大学生智能汽车竞赛官网",
-    "href": "https://www.caa.org.cn/Content/260.html"
+    "label": "届次依据通知",
+    "href": "https://www.ahu.edu.cn/2026/0831/c15129a399348/page.htm"
   },
   "automation": {
     "sources": [
@@ -36,12 +36,19 @@
           "sourceTitle": "全国大学生智能汽车竞赛-中国自动化学会"
         },
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
+          "documentOnly": false,
+          "metadataOnly": false,
           "contestId": "catalog-analysis-2023-main-011",
           "attachmentKinds": [
             "pdf",
             "file"
+          ],
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-011",
+              "trackId": "catalog-analysis-2023-main-011-status"
+            }
           ]
         },
         "limits": {
@@ -53,26 +60,92 @@
           "maxPdfPages": 20,
           "maxOcrPages": 6
         }
+      },
+      {
+        "id": "catalog-analysis-2023-main-011-sheet-evidence",
+        "parser": "html",
+        "title": "全国大学生智能汽车竞赛官方通知依据",
+        "url": "https://www.ahu.edu.cn/2026/0831/c15129a399348/page.htm",
+        "hosts": [
+          "www.ahu.edu.cn"
+        ],
+        "attachmentHosts": [
+          "www.ahu.edu.cn"
+        ],
+        "family": "catalog-analysis-2023-main-011-sheet-evidence",
+        "tier": "secondary",
+        "allowInsecureHttp": false,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "全国大学生智能汽车竞赛官方通知依据"
+        },
+        "extract": {
+          "documentOnly": false,
+          "metadataOnly": false,
+          "bodySchedule": true,
+          "contestId": "catalog-analysis-2023-main-011",
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-011",
+              "trackId": "catalog-analysis-2023-main-011-status"
+            }
+          ],
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 8,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 60000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        },
+        "documentAttachments": true
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-main-011",
+        "trackId": "catalog-analysis-2023-main-011-status",
+        "aliases": [
+          "全国大学生智能汽车竞赛 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-011",
         "trackId": "catalog-analysis-2023-main-011-status",
         "status": "enabled",
         "sourceIds": [
-          "catalog-analysis-2023-main-011-official"
+          "catalog-analysis-2023-main-011-official",
+          "catalog-analysis-2023-main-011-sheet-evidence"
         ],
         "urls": [
-          "https://www.caa.org.cn/Content/260.html"
+          "https://www.caa.org.cn/Content/260.html",
+          "https://www.ahu.edu.cn/2026/0831/c15129a399348/page.htm"
         ],
-        "reason": "Official organizer source discovered from an exact-name search and verified by page title/content; dates and tracks remain under review."
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
       }
     ]
   },
   "domain": "www.caa.org.cn",
   "name": "全国大学生智能汽车竞赛",
   "spreadsheetEdition": 21,
-  "spreadsheetEvidence": "https://www.ahu.edu.cn/2026/0831/c15129a399348/page.htm"
+  "spreadsheetEvidence": "https://www.ahu.edu.cn/2026/0831/c15129a399348/page.htm",
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-main-011-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ]
 }

@@ -11,8 +11,8 @@
     "label": "打开官网"
   },
   "source": {
-    "label": "全国大学生机器人大赛（RoboMaster、RoboCon）官网",
-    "href": "https://www.robocon.org.cn/sys-index/"
+    "label": "届次依据通知",
+    "href": "https://neunews.neu.edu.cn/info/1002/981781.htm"
   },
   "automation": {
     "sources": [
@@ -36,12 +36,19 @@
           "sourceTitle": "全国大学生机器人大赛ROBOCON"
         },
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
+          "documentOnly": false,
+          "metadataOnly": false,
           "contestId": "catalog-analysis-2023-main-019",
           "attachmentKinds": [
             "pdf",
             "file"
+          ],
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-019",
+              "trackId": "catalog-analysis-2023-main-019-status"
+            }
           ]
         },
         "limits": {
@@ -52,28 +59,93 @@
           "maxAttachmentsPerNotice": 3,
           "maxPdfPages": 20,
           "maxOcrPages": 6
+        }
+      },
+      {
+        "id": "catalog-analysis-2023-main-019-sheet-evidence",
+        "parser": "html",
+        "title": "全国大学生机器人大赛（RoboMaster、RoboCon）官方通知依据",
+        "url": "https://neunews.neu.edu.cn/info/1002/981781.htm",
+        "hosts": [
+          "neunews.neu.edu.cn"
+        ],
+        "attachmentHosts": [
+          "neunews.neu.edu.cn"
+        ],
+        "family": "catalog-analysis-2023-main-019-sheet-evidence",
+        "tier": "secondary",
+        "allowInsecureHttp": false,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "全国大学生机器人大赛（RoboMaster、RoboCon）官方通知依据"
         },
-        "allowInsecureHttp": false
+        "extract": {
+          "documentOnly": false,
+          "metadataOnly": false,
+          "bodySchedule": true,
+          "contestId": "catalog-analysis-2023-main-019",
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-019",
+              "trackId": "catalog-analysis-2023-main-019-status"
+            }
+          ],
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 8,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 60000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        },
+        "documentAttachments": true
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-main-019",
+        "trackId": "catalog-analysis-2023-main-019-status",
+        "aliases": [
+          "全国大学生机器人大赛（RoboMaster、RoboCon） 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-019",
         "trackId": "catalog-analysis-2023-main-019-status",
         "status": "enabled",
         "sourceIds": [
-          "catalog-analysis-2023-main-019-official"
+          "catalog-analysis-2023-main-019-official",
+          "catalog-analysis-2023-main-019-sheet-evidence"
         ],
         "urls": [
-          "https://www.robocon.org.cn/sys-index/"
+          "https://www.robocon.org.cn/sys-index/",
+          "https://neunews.neu.edu.cn/info/1002/981781.htm"
         ],
-        "reason": "Official organizer source discovered from an exact-name search and verified by page title/content; dates and tracks remain under review."
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
       }
     ]
   },
   "domain": "www.robocon.org.cn",
   "name": "全国大学生机器人大赛（RoboMaster、RoboCon）",
   "spreadsheetEdition": 25,
-  "spreadsheetEvidence": "https://neunews.neu.edu.cn/info/1002/981781.htm"
+  "spreadsheetEvidence": "https://neunews.neu.edu.cn/info/1002/981781.htm",
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-main-019-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ]
 }

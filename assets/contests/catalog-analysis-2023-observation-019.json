@@ -25,7 +25,9 @@
           "www.cms.org.cn"
         ],
         "attachmentHosts": [
-          "www.cms.org.cn"
+          "www.cms.org.cn",
+          "bexp.135editor.com",
+          "mmbiz.qpic.cn"
         ],
         "family": "catalog-analysis-2023-observation-019-official",
         "tier": "primary",
@@ -45,9 +47,16 @@
           "contentPattern": "<div[^>]+id=\"article\"[^>]*>([\\s\\S]*?)<div class=\"article_bottom_btn\""
         },
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
-          "contestId": "catalog-analysis-2023-observation-019"
+          "documentOnly": false,
+          "metadataOnly": false,
+          "contestId": "catalog-analysis-2023-observation-019",
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-observation-019",
+              "trackId": "catalog-analysis-2023-observation-019-status"
+            }
+          ]
         },
         "noticeFilter": {
           "excludeTitleRegex": "教师|组织奖|贡献奖|培训|校内|校赛"
@@ -60,11 +69,18 @@
           "maxAttachmentsPerNotice": 6,
           "maxPdfPages": 30,
           "maxOcrPages": 10
-        },
-        "allowInsecureHttp": false
+        }
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-observation-019",
+        "trackId": "catalog-analysis-2023-observation-019-status",
+        "aliases": [
+          "全国大学生数学竞赛 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-observation-019",
@@ -83,5 +99,15 @@
   "name": "全国大学生数学竞赛",
   "spreadsheetEdition": 18,
   "spreadsheetEvidence": "",
-  "domain": "www.cms.org.cn"
+  "domain": "www.cms.org.cn",
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-observation-019-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ]
 }

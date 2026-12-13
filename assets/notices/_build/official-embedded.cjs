@@ -10,7 +10,8 @@ async function collectOfficialEmbedded(options) {
   const failures = [];
   const candidates = new Map();
   const page = await api.fetchText(source.url, { fetch: opts.fetch, allowedHosts: source.hosts,
-    timeoutMs: opts.timeoutMs, maxBytes: opts.maxBytes, fetchAttempts: 1 });
+    timeoutMs: opts.timeoutMs, maxBytes: opts.maxBytes, fetchAttempts: 1,
+    referer: source.referer, userAgent: source.userAgent, accept: source.accept });
   const match = page.text.match(new RegExp(mapping.pattern, 'i'));
   if (!match) throw new Error('official-embedded-data-marker-missing');
   const payload = JSON.parse(match[1]);

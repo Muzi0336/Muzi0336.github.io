@@ -11,8 +11,8 @@
     "label": "打开官网"
   },
   "source": {
-    "label": "全国大学生创新创业训练计划年会展示官网",
-    "href": "https://jwch.xsyu.edu.cn/info/1093/3487.htm"
+    "label": "届次依据通知",
+    "href": "http://gjcxcy.bjtu.edu.cn/NoticeBulletinList.aspx"
   },
   "automation": {
     "sources": [
@@ -35,12 +35,19 @@
           "sourceTitle": "大学生创新创业训练计划年会展示-西安石油大学教务处"
         },
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
+          "documentOnly": false,
+          "metadataOnly": false,
           "contestId": "catalog-analysis-2023-main-017",
           "attachmentKinds": [
             "pdf",
             "file"
+          ],
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-017",
+              "trackId": "catalog-analysis-2023-main-017-status"
+            }
           ]
         },
         "limits": {
@@ -51,28 +58,187 @@
           "maxAttachmentsPerNotice": 3,
           "maxPdfPages": 20,
           "maxOcrPages": 6
+        }
+      },
+      {
+        "id": "catalog-analysis-2023-main-017-sheet-evidence",
+        "parser": "html",
+        "title": "全国大学生创新创业训练计划年会展示官方通知依据",
+        "url": "http://gjcxcy.bjtu.edu.cn/NoticeBulletinList.aspx",
+        "hosts": [
+          "gjcxcy.bjtu.edu.cn"
+        ],
+        "attachmentHosts": [
+          "gjcxcy.bjtu.edu.cn"
+        ],
+        "family": "catalog-analysis-2023-main-017-sheet-evidence",
+        "tier": "secondary",
+        "allowInsecureHttp": true,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "全国大学生创新创业训练计划年会展示官方通知依据"
         },
-        "allowInsecureHttp": false
+        "extract": {
+          "documentOnly": false,
+          "metadataOnly": false,
+          "bodySchedule": false,
+          "year": "2026",
+          "contestId": "catalog-analysis-2023-main-017",
+          "rules": [
+            {
+              "contestId": "catalog-analysis-2023-main-017",
+              "trackId": "catalog-analysis-2023-main-017-status",
+              "phase": "submission",
+              "field": "submissionEnd",
+              "regex": "各中央部委所属高校填报截止日期为\\s*(?<month>10)\\s*月\\s*(?<day>23)\\s*日",
+              "scope": {
+                "group": "中央部委所属高校"
+              }
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-017",
+              "trackId": "catalog-analysis-2023-main-017-status",
+              "phase": "submission",
+              "field": "submissionEnd",
+              "regex": "各省[\\s\\S]{0,60}?填报截止日期为\\s*(?<month>10)\\s*月\\s*(?<day>30)\\s*日",
+              "scope": {
+                "group": "地方所属高校"
+              }
+            }
+          ],
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-017",
+              "trackId": "catalog-analysis-2023-main-017-status"
+            }
+          ],
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 8,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 60000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        },
+        "documentAttachments": true
+      },
+      {
+        "id": "catalog-analysis-2023-main-017-national-platform",
+        "parser": "official-list",
+        "title": "国家级大学生创新训练计划平台通知公告",
+        "url": "http://gjcxcy.bjtu.edu.cn/NoticeBulletinList.aspx",
+        "hosts": [
+          "gjcxcy.bjtu.edu.cn"
+        ],
+        "attachmentHosts": [
+          "gjcxcy.bjtu.edu.cn"
+        ],
+        "family": "catalog-analysis-2023-main-017-national-platform",
+        "tier": "secondary",
+        "allowInsecureHttp": true,
+        "enabled": true,
+        "listing": {
+          "detailUrlRegex": "/NoticeBulletin\\.aspx\\?[A-F0-9]+",
+          "titleRegex": "(?:2026|第十九届).*(?:全国大学生创新年会|创新创业年会|创新训练计划)|(?:全国大学生创新年会|创新创业年会|创新训练计划).*(?:2026|第十九届)",
+          "includeSourceUrl": true,
+          "sourceTitle": "国家级大学生创新训练计划平台通知公告"
+        },
+        "extract": {
+          "documentOnly": false,
+          "metadataOnly": false,
+          "bodySchedule": false,
+          "year": "2026",
+          "contestId": "catalog-analysis-2023-main-017",
+          "rules": [
+            {
+              "contestId": "catalog-analysis-2023-main-017",
+              "trackId": "catalog-analysis-2023-main-017-status",
+              "phase": "submission",
+              "field": "submissionEnd",
+              "regex": "各中央部委所属高校填报截止日期为\\s*(?<month>10)\\s*月\\s*(?<day>23)\\s*日",
+              "scope": {
+                "group": "中央部委所属高校"
+              }
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-017",
+              "trackId": "catalog-analysis-2023-main-017-status",
+              "phase": "submission",
+              "field": "submissionEnd",
+              "regex": "各省[\\s\\S]{0,60}?填报截止日期为\\s*(?<month>10)\\s*月\\s*(?<day>30)\\s*日",
+              "scope": {
+                "group": "地方所属高校"
+              }
+            }
+          ],
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-017",
+              "trackId": "catalog-analysis-2023-main-017-status"
+            }
+          ],
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 4,
+          "maxDetails": 12,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 40,
+          "maxOcrPages": 10
+        }
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-main-017",
+        "trackId": "catalog-analysis-2023-main-017-status",
+        "aliases": [
+          "全国大学生创新创业训练计划年会展示 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-017",
         "trackId": "catalog-analysis-2023-main-017-status",
         "status": "enabled",
         "sourceIds": [
-          "catalog-analysis-2023-main-017-official"
+          "catalog-analysis-2023-main-017-official",
+          "catalog-analysis-2023-main-017-sheet-evidence",
+          "catalog-analysis-2023-main-017-national-platform"
         ],
         "urls": [
-          "https://jwch.xsyu.edu.cn/info/1093/3487.htm"
+          "https://jwch.xsyu.edu.cn/info/1093/3487.htm",
+          "http://gjcxcy.bjtu.edu.cn/NoticeBulletinList.aspx"
         ],
-        "reason": "Official institutional notice used as a backup source while an organizer primary source is pending; dates and tracks remain under review."
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
       }
     ]
   },
   "domain": "jwch.xsyu.edu.cn",
   "name": "全国大学生创新创业训练计划年会展示",
   "spreadsheetEdition": 19,
-  "spreadsheetEvidence": "http://gjcxcy.bjtu.edu.cn/NoticeBulletinList.aspx"
+  "spreadsheetEvidence": "http://gjcxcy.bjtu.edu.cn/NoticeBulletinList.aspx",
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-main-017-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ]
 }

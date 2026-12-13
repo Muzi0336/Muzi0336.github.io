@@ -11,8 +11,8 @@
     "label": "打开官网"
   },
   "source": {
-    "label": "全国大学生广告艺术大赛官网",
-    "href": "https://www.sun-ada.net/"
+    "label": "届次依据通知",
+    "href": "https://jwc.wids.edu.cn/upload/20260507/69fc433a40a0f.pdf"
   },
   "automation": {
     "sources": [
@@ -35,9 +35,16 @@
           "contentPattern": "<div class=\"ins_xq\">([\\s\\S]*?)<!-- col_r end"
         },
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
-          "contestId": "catalog-analysis-2023-main-010"
+          "documentOnly": false,
+          "metadataOnly": false,
+          "contestId": "catalog-analysis-2023-main-010",
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-010",
+              "trackId": "catalog-analysis-2023-main-010-status"
+            }
+          ]
         },
         "limits": {
           "maxPages": 3,
@@ -47,28 +54,93 @@
           "maxAttachmentsPerNotice": 3,
           "maxPdfPages": 20,
           "maxOcrPages": 6
+        }
+      },
+      {
+        "id": "catalog-analysis-2023-main-010-sheet-evidence",
+        "parser": "html",
+        "title": "全国大学生广告艺术大赛官方通知依据",
+        "url": "https://jwc.wids.edu.cn/upload/20260507/69fc433a40a0f.pdf",
+        "hosts": [
+          "jwc.wids.edu.cn"
+        ],
+        "attachmentHosts": [
+          "jwc.wids.edu.cn"
+        ],
+        "family": "catalog-analysis-2023-main-010-sheet-evidence",
+        "tier": "secondary",
+        "allowInsecureHttp": false,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "全国大学生广告艺术大赛官方通知依据"
         },
-        "allowInsecureHttp": false
+        "extract": {
+          "documentOnly": false,
+          "metadataOnly": false,
+          "bodySchedule": true,
+          "contestId": "catalog-analysis-2023-main-010",
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-010",
+              "trackId": "catalog-analysis-2023-main-010-status"
+            }
+          ],
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 8,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 60000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        },
+        "documentAttachments": true
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-main-010",
+        "trackId": "catalog-analysis-2023-main-010-status",
+        "aliases": [
+          "全国大学生广告艺术大赛 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-010",
         "trackId": "catalog-analysis-2023-main-010-status",
         "status": "enabled",
         "sourceIds": [
-          "catalog-analysis-2023-main-010-official"
+          "catalog-analysis-2023-main-010-official",
+          "catalog-analysis-2023-main-010-sheet-evidence"
         ],
         "urls": [
-          "https://www.sun-ada.net/"
+          "https://www.sun-ada.net/",
+          "https://jwc.wids.edu.cn/upload/20260507/69fc433a40a0f.pdf"
         ],
-        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
       }
     ]
   },
   "name": "全国大学生广告艺术大赛",
   "spreadsheetEdition": 18,
   "spreadsheetEvidence": "https://jwc.wids.edu.cn/upload/20260507/69fc433a40a0f.pdf",
-  "domain": "www.sun-ada.net"
+  "domain": "www.sun-ada.net",
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-main-010-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ]
 }

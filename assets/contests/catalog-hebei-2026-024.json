@@ -30,7 +30,15 @@
   "domain": "",
   "automation": {
     "sources": [],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-hebei-2026-024",
+        "trackId": "catalog-hebei-2026-024-status",
+        "aliases": [
+          "第四届河北省高校大数据应用创新大赛 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-hebei-2026-024",

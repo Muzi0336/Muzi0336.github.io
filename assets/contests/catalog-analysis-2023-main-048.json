@@ -34,7 +34,7 @@
         "id": "catalog-analysis-2023-main-048-official",
         "parser": "official-list",
         "title": "“学创杯”全国大学生创业综合模拟大赛官网",
-        "url": "http://www.bster.cn/cyds/index",
+        "url": "http://www.bster.cn/cyds/article/detail_view?id=2228",
         "hosts": [
           "www.bster.cn"
         ],
@@ -50,12 +50,19 @@
           "sourceTitle": "“学创杯”全国大学生创业综合模拟大赛官网"
         },
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
+          "documentOnly": false,
+          "metadataOnly": false,
           "contestId": "catalog-analysis-2023-main-048",
           "attachmentKinds": [
             "pdf",
             "file"
+          ],
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-048",
+              "trackId": "catalog-analysis-2023-main-048-status"
+            }
           ]
         },
         "limits": {
@@ -67,19 +74,75 @@
           "maxPdfPages": 30,
           "maxOcrPages": 8
         }
+      },
+      {
+        "id": "catalog-analysis-2023-main-048-sheet-evidence",
+        "parser": "html",
+        "title": "“学创杯”全国大学生创业综合模拟大赛官方通知依据",
+        "url": "http://www.xcbds.com/cyds/dam/userfiles/files/20261026-204930033.pdf",
+        "hosts": [
+          "www.xcbds.com"
+        ],
+        "attachmentHosts": [
+          "www.xcbds.com"
+        ],
+        "family": "catalog-analysis-2023-main-048-sheet-evidence",
+        "tier": "secondary",
+        "allowInsecureHttp": true,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "“学创杯”全国大学生创业综合模拟大赛官方通知依据"
+        },
+        "extract": {
+          "documentOnly": false,
+          "metadataOnly": false,
+          "bodySchedule": true,
+          "contestId": "catalog-analysis-2023-main-048",
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-048",
+              "trackId": "catalog-analysis-2023-main-048-status"
+            }
+          ],
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 8,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 60000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        },
+        "documentAttachments": true
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-main-048",
+        "trackId": "catalog-analysis-2023-main-048-status",
+        "aliases": [
+          "“学创杯”全国大学生创业综合模拟大赛 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-048",
         "trackId": "catalog-analysis-2023-main-048-status",
         "status": "enabled",
         "sourceIds": [
-          "catalog-analysis-2023-main-048-official"
+          "catalog-analysis-2023-main-048-official",
+          "catalog-analysis-2023-main-048-sheet-evidence"
         ],
         "urls": [
-          "http://www.bster.cn/cyds/index"
+          "http://www.bster.cn/cyds/article/detail_view?id=2228",
+          "http://www.xcbds.com/cyds/dam/userfiles/files/20261026-204930033.pdf"
         ],
         "reason": "官网地址与自动化来源由赛事官网清单同步。"
       }

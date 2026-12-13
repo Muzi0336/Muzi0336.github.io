@@ -69,9 +69,10 @@ function validateSource(source, index) {
     assert(source.extract && typeof source.extract === 'object',
       label + '.extract is required for html sources.');
     assert(source.extract.documentOnly === true ||
+      source.extract.bodySchedule === true ||
       Array.isArray(source.extract.rules) && source.extract.rules.length,
-    label + '.extract.rules must be a non-empty array unless documentOnly is true.');
-    for (const flag of ['documentOnly', 'metadataOnly', 'nonStudent']) {
+    label + '.extract must enable bodySchedule or provide rules unless documentOnly is true.');
+    for (const flag of ['documentOnly', 'metadataOnly', 'nonStudent', 'bodySchedule']) {
       assert(source.extract[flag] === undefined || typeof source.extract[flag] === 'boolean',
         label + '.extract.' + flag + ' must be a boolean.');
     }
@@ -82,8 +83,9 @@ function validateSource(source, index) {
         label + '.url must identify a PDF or DOCX document.');
     }
     if (source.parser.startsWith('official-')) {
-      assert(source.extract.metadataOnly === true && typeof source.extract.contestId === 'string' && source.extract.contestId,
-        label + ' discovery sources must preserve material for contest/track review.');
+      assert(typeof source.extract.metadataOnly === 'boolean' &&
+        typeof source.extract.contestId === 'string' && source.extract.contestId,
+      label + ' discovery sources must declare metadataOnly and contestId.');
       const listing = source.listing || {};
       for (const field of ['detailUrlRegex', 'titleRegex', 'contentPattern', 'contentTitlePattern']) {
         if (listing[field] !== undefined) {

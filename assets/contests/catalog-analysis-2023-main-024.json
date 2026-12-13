@@ -32,26 +32,43 @@
         "enabled": true,
         "listing": {
           "detailUrlRegex": "/news/show/\\d+",
+        "titleRegex": "关于举办|报名|参赛|赛程|日程|决赛通知|初赛|区域赛|比赛时间|竞赛时间|评审",
+        "excludeTitleRegex": "获奖|证书|名单|公示|结果|新闻|手册|花絮",
           "contentPattern": "<div class=\"show-content\">([\\s\\S]*?)<div class=\"content\">\\s*<div class=\"copy\">"
         },
+      "documentAttachments": false,
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
-          "contestId": "catalog-analysis-2023-main-024"
+          "documentOnly": false,
+          "metadataOnly": false,
+          "contestId": "catalog-analysis-2023-main-024",
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-024",
+              "trackId": "catalog-analysis-2023-main-024-status"
+            }
+          ]
         },
         "limits": {
-          "maxPages": 3,
-          "maxDetails": 12,
+      "maxPages": 12,
+      "maxDetails": 24,
           "timeoutMs": 12000,
           "sourceTimeoutMs": 90000,
           "maxAttachmentsPerNotice": 3,
           "maxPdfPages": 20,
           "maxOcrPages": 6
-        },
-        "allowInsecureHttp": false
+        }
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-main-024",
+        "trackId": "catalog-analysis-2023-main-024-status",
+        "aliases": [
+          "中国大学生服务外包创新创业大赛 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-024",
@@ -70,5 +87,15 @@
   "name": "中国大学生服务外包创新创业大赛",
   "spreadsheetEdition": 17,
   "spreadsheetEvidence": "",
-  "domain": "www.fwwb.org.cn"
+  "domain": "www.fwwb.org.cn",
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-main-024-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ]
 }

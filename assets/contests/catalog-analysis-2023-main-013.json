@@ -11,8 +11,8 @@
     "label": "打开官网"
   },
   "source": {
-    "label": "中国大学生工程实践与创新能力大赛官网",
-    "href": "http://gcxl.dlut.edu.cn/new/index.html"
+    "label": "届次依据通知",
+    "href": "http://gcxl.edu.cn/new/more_matchNews.html"
   },
   "automation": {
     "sources": [
@@ -36,12 +36,19 @@
           "sourceTitle": "2027年中国大学生工程实践与创新能力大赛"
         },
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
+          "documentOnly": false,
+          "metadataOnly": false,
           "contestId": "catalog-analysis-2023-main-013",
           "attachmentKinds": [
             "pdf",
             "file"
+          ],
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-013",
+              "trackId": "catalog-analysis-2023-main-013-status"
+            }
           ]
         },
         "limits": {
@@ -53,26 +60,92 @@
           "maxPdfPages": 20,
           "maxOcrPages": 6
         }
+      },
+      {
+        "id": "catalog-analysis-2023-main-013-sheet-evidence",
+        "parser": "html",
+        "title": "中国大学生工程实践与创新能力大赛官方通知依据",
+        "url": "http://gcxl.edu.cn/new/more_matchNews.html",
+        "hosts": [
+          "gcxl.edu.cn"
+        ],
+        "attachmentHosts": [
+          "gcxl.edu.cn"
+        ],
+        "family": "catalog-analysis-2023-main-013-sheet-evidence",
+        "tier": "secondary",
+        "allowInsecureHttp": true,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "中国大学生工程实践与创新能力大赛官方通知依据"
+        },
+        "extract": {
+          "documentOnly": false,
+          "metadataOnly": false,
+          "bodySchedule": true,
+          "contestId": "catalog-analysis-2023-main-013",
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-013",
+              "trackId": "catalog-analysis-2023-main-013-status"
+            }
+          ],
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 8,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 60000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        },
+        "documentAttachments": true
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-main-013",
+        "trackId": "catalog-analysis-2023-main-013-status",
+        "aliases": [
+          "中国大学生工程实践与创新能力大赛 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-013",
         "trackId": "catalog-analysis-2023-main-013-status",
         "status": "enabled",
         "sourceIds": [
-          "catalog-analysis-2023-main-013-official"
+          "catalog-analysis-2023-main-013-official",
+          "catalog-analysis-2023-main-013-sheet-evidence"
         ],
         "urls": [
-          "http://gcxl.dlut.edu.cn/new/index.html"
+          "http://gcxl.dlut.edu.cn/new/index.html",
+          "http://gcxl.edu.cn/new/more_matchNews.html"
         ],
-        "reason": "Official organizer site is HTTP-only and explicitly allowlisted; dates and tracks remain under review."
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
       }
     ]
   },
   "domain": "gcxl.dlut.edu.cn",
   "name": "中国大学生工程实践与创新能力大赛",
   "spreadsheetEdition": 9,
-  "spreadsheetEvidence": "http://gcxl.edu.cn/new/more_matchNews.html"
+  "spreadsheetEvidence": "http://gcxl.edu.cn/new/more_matchNews.html",
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-main-013-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ]
 }

@@ -93,8 +93,8 @@
     }
   ],
   "source": {
-    "label": "国际大学生程序设计竞赛（ICPC）官网",
-    "href": "https://icpc.pku.edu.cn/"
+    "label": "届次依据通知",
+    "href": "https://news.nwpu.edu.cn/info/1002/156009.htm"
   },
   "automation": {
     "coverage": [
@@ -103,12 +103,50 @@
         "trackId": "icpc-2026-network",
         "status": "enabled",
         "sourceIds": [
-          "icpc-2026-official"
+          "icpc-2026-official",
+          "icpc-2026-sheet-evidence"
         ],
         "urls": [
-          "https://icpc.pku.edu.cn/"
+          "https://icpc.pku.edu.cn/tzgg/index.htm",
+          "https://news.nwpu.edu.cn/info/1002/156009.htm"
         ],
-        "reason": "官网地址与自动化来源由赛事官网清单同步。"
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "icpc-2026",
+        "trackId": "icpc-2026-regionals",
+        "status": "enabled",
+        "sourceIds": [
+          "icpc-2026-sheet-evidence"
+        ],
+        "urls": [
+          "https://news.nwpu.edu.cn/info/1002/156009.htm"
+        ],
+        "reason": "Primary official source lacks schedule fields; official evidence notice used conditionally."
+      },
+      {
+        "contestId": "icpc-2026",
+        "trackId": "icpc-2026-ec-final",
+        "status": "enabled",
+        "sourceIds": [
+          "icpc-2026-sheet-evidence"
+        ],
+        "urls": [
+          "https://news.nwpu.edu.cn/info/1002/156009.htm"
+        ],
+        "reason": "Primary official source lacks schedule fields; official evidence notice used conditionally."
+      },
+      {
+        "contestId": "icpc-2026",
+        "trackId": "icpc-2026-world-finals",
+        "status": "enabled",
+        "sourceIds": [
+          "icpc-2026-sheet-evidence"
+        ],
+        "urls": [
+          "https://news.nwpu.edu.cn/info/1002/156009.htm"
+        ],
+        "reason": "Primary official source lacks schedule fields; official evidence notice used conditionally."
       }
     ],
     "sources": [
@@ -116,7 +154,7 @@
         "id": "icpc-2026-official",
         "parser": "official-list",
         "title": "国际大学生程序设计竞赛（ICPC）官网",
-        "url": "https://icpc.pku.edu.cn/",
+        "url": "https://icpc.pku.edu.cn/tzgg/index.htm",
         "hosts": [
           "icpc.pku.edu.cn"
         ],
@@ -128,13 +166,29 @@
         "allowInsecureHttp": false,
         "enabled": true,
         "listing": {
-          "includeSourceUrl": true,
+        "includeSourceUrl": false,
           "sourceTitle": "国际大学生程序设计竞赛（ICPC）官网"
         },
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
+          "documentOnly": false,
+          "metadataOnly": false,
+        "bodySchedule": false,
           "contestId": "icpc-2026",
+        "matchTargets": [
+          {
+            "contestId": "icpc-2026",
+            "trackId": "icpc-2026-network"
+          }
+        ],
+        "rules": [
+          {
+            "contestId": "icpc-2026",
+            "trackId": "icpc-2026-network",
+            "phase": "competition",
+            "field": "examDate",
+            "regex": "第一场时间[：:]\\s*(?<year>2026)年\\s*(?<month>9)月\\s*(?<day>12)日"
+          }
+        ],
           "attachmentKinds": [
             "pdf",
             "file"
@@ -149,9 +203,78 @@
           "maxPdfPages": 30,
           "maxOcrPages": 8
         }
+      },
+      {
+        "id": "icpc-2026-sheet-evidence",
+        "parser": "html",
+        "title": "国际大学生程序设计竞赛（ICPC）官方通知依据",
+        "url": "https://news.nwpu.edu.cn/info/1002/156009.htm",
+        "hosts": [
+          "news.nwpu.edu.cn"
+        ],
+        "attachmentHosts": [
+          "news.nwpu.edu.cn"
+        ],
+        "family": "icpc-2026-sheet-evidence",
+        "tier": "secondary",
+        "allowInsecureHttp": false,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "国际大学生程序设计竞赛（ICPC）官方通知依据"
+        },
+        "extract": {
+          "documentOnly": false,
+          "metadataOnly": false,
+          "bodySchedule": true,
+          "contestId": "icpc-2026",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 8,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 60000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        },
+        "documentAttachments": true
       }
     ],
-    "trackTargets": []
+    "trackTargets": [
+      {
+        "contestId": "icpc-2026",
+        "trackId": "icpc-2026-network",
+        "aliases": [
+          "国际大学生程序设计竞赛（ICPC） 亚洲网络预选赛"
+        ]
+      },
+      {
+        "contestId": "icpc-2026",
+        "trackId": "icpc-2026-regionals",
+        "aliases": [
+          "国际大学生程序设计竞赛（ICPC） 亚洲区域赛"
+        ]
+      },
+      {
+        "contestId": "icpc-2026",
+        "trackId": "icpc-2026-ec-final",
+        "aliases": [
+          "国际大学生程序设计竞赛（ICPC） EC Final"
+        ]
+      },
+      {
+        "contestId": "icpc-2026",
+        "trackId": "icpc-2026-world-finals",
+        "aliases": [
+          "国际大学生程序设计竞赛（ICPC） 全球总决赛"
+        ]
+      }
+    ]
   },
   "archiveOrder": 80,
   "spreadsheetEdition": 51,

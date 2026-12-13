@@ -34,7 +34,7 @@
         "id": "catalog-analysis-2023-main-054-official",
         "parser": "official-list",
         "title": "iCAN大学生创新创业大赛官网",
-        "url": "http://www.g-ican.com/",
+        "url": "https://www.g-ican.com/competition/details?id=79",
         "hosts": [
           "www.g-ican.com"
         ],
@@ -43,19 +43,26 @@
         ],
         "family": "catalog-analysis-2023-main-054-official",
         "tier": "primary",
-        "allowInsecureHttp": true,
+        "allowInsecureHttp": false,
         "enabled": true,
         "listing": {
           "includeSourceUrl": true,
           "sourceTitle": "iCAN大学生创新创业大赛官网"
         },
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
+          "documentOnly": false,
+          "metadataOnly": false,
           "contestId": "catalog-analysis-2023-main-054",
           "attachmentKinds": [
             "pdf",
             "file"
+          ],
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-054",
+              "trackId": "catalog-analysis-2023-main-054-status"
+            }
           ]
         },
         "limits": {
@@ -69,7 +76,15 @@
         }
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-main-054",
+        "trackId": "catalog-analysis-2023-main-054-status",
+        "aliases": [
+          "iCAN大学生创新创业大赛 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-054",
@@ -79,7 +94,7 @@
           "catalog-analysis-2023-main-054-official"
         ],
         "urls": [
-          "http://www.g-ican.com/"
+          "https://www.g-ican.com/competition/details?id=79"
         ],
         "reason": "官网地址与自动化来源由赛事官网清单同步。"
       }

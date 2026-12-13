@@ -151,8 +151,7 @@
           "e.huawei.com"
         ],
         "attachmentHosts": [
-          "e-file.huawei.com",
-          "e.huawei.com"
+          "e-file.huawei.com"
         ],
         "documentAttachments": true,
         "limits": {
@@ -213,9 +212,7 @@
             "stage": "全部阶段"
           },
           "rules": []
-        },
-        "enabled": true,
-        "allowInsecureHttp": false
+        }
       }
     ],
     "trackTargets": [

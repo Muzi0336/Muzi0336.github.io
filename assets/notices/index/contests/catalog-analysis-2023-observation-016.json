@@ -17,7 +17,7 @@
     {
       "id": "catalog-analysis-2023-observation-016-status",
       "name": "赛事信息",
-      "task": "官网来源、赛道与赛程待补充。",
+      "task": "官网公告、赛道与赛程待采集。",
       "modules": [],
       "placeholder": true,
       "override": ""
@@ -31,8 +31,8 @@
     }
   ],
   "source": {
-    "label": "全国大学生语言文字能力大赛官网",
-    "href": "http://www.yywz.org.cn/"
+    "label": "届次依据通知",
+    "href": "https://jwc.zisu.edu.cn/info/1203/9004.htm"
   },
   "catalog": {
     "documentId": "analysis-2023-observation",

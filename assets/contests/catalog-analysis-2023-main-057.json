@@ -11,8 +11,8 @@
     "label": "打开官网"
   },
   "source": {
-    "label": "“外教社杯”全国高校学生跨文化能力大赛官网",
-    "href": "https://jwc.aufe.edu.cn/2026/1003/c10356a256328/page.htm"
+    "label": "届次依据通知",
+    "href": "https://xwzx.sbs.edu.cn/tzgg/5b8ee414207d4c498216ba125dc04385.htm"
   },
   "automation": {
     "sources": [
@@ -36,12 +36,19 @@
           "sourceTitle": "【学科竞赛】关于举办2026年外教社杯全国高校学生跨文化能力大赛校园选拔赛的通知"
         },
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
+          "documentOnly": false,
+          "metadataOnly": false,
           "contestId": "catalog-analysis-2023-main-057",
           "attachmentKinds": [
             "pdf",
             "file"
+          ],
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-057",
+              "trackId": "catalog-analysis-2023-main-057-status"
+            }
           ]
         },
         "limits": {
@@ -53,26 +60,92 @@
           "maxPdfPages": 20,
           "maxOcrPages": 6
         }
+      },
+      {
+        "id": "catalog-analysis-2023-main-057-sheet-evidence",
+        "parser": "html",
+        "title": "“外教社杯”全国高校学生跨文化能力大赛官方通知依据",
+        "url": "https://xwzx.sbs.edu.cn/tzgg/5b8ee414207d4c498216ba125dc04385.htm",
+        "hosts": [
+          "xwzx.sbs.edu.cn"
+        ],
+        "attachmentHosts": [
+          "xwzx.sbs.edu.cn"
+        ],
+        "family": "catalog-analysis-2023-main-057-sheet-evidence",
+        "tier": "secondary",
+        "allowInsecureHttp": false,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "“外教社杯”全国高校学生跨文化能力大赛官方通知依据"
+        },
+        "extract": {
+          "documentOnly": false,
+          "metadataOnly": false,
+          "bodySchedule": true,
+          "contestId": "catalog-analysis-2023-main-057",
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-057",
+              "trackId": "catalog-analysis-2023-main-057-status"
+            }
+          ],
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 8,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 60000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        },
+        "documentAttachments": true
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-main-057",
+        "trackId": "catalog-analysis-2023-main-057-status",
+        "aliases": [
+          "“外教社杯”全国高校学生跨文化能力大赛 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-057",
         "trackId": "catalog-analysis-2023-main-057-status",
         "status": "enabled",
         "sourceIds": [
-          "catalog-analysis-2023-main-057-official"
+          "catalog-analysis-2023-main-057-official",
+          "catalog-analysis-2023-main-057-sheet-evidence"
         ],
         "urls": [
-          "https://jwc.aufe.edu.cn/2026/1003/c10356a256328/page.htm"
+          "https://jwc.aufe.edu.cn/2026/1003/c10356a256328/page.htm",
+          "https://xwzx.sbs.edu.cn/tzgg/5b8ee414207d4c498216ba125dc04385.htm"
         ],
-        "reason": "Official institutional notice used as a backup source while an organizer primary source is pending; dates and tracks remain under review."
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
       }
     ]
   },
   "domain": "jwc.aufe.edu.cn",
   "name": "“外教社杯”全国高校学生跨文化能力大赛",
   "spreadsheetEdition": 9,
-  "spreadsheetEvidence": "https://xwzx.sbs.edu.cn/tzgg/5b8ee414207d4c498216ba125dc04385.htm"
+  "spreadsheetEvidence": "https://xwzx.sbs.edu.cn/tzgg/5b8ee414207d4c498216ba125dc04385.htm",
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-main-057-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ]
 }

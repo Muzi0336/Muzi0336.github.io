@@ -17,7 +17,7 @@
     {
       "id": "catalog-analysis-2023-observation-013-status",
       "name": "赛事信息",
-      "task": "官网来源、赛道与赛程待补充。",
+      "task": "官网公告、赛道与赛程待采集。",
       "modules": [],
       "placeholder": true,
       "override": ""
@@ -31,8 +31,8 @@
     }
   ],
   "source": {
-    "label": "全国大学生计算机应用能力与信息素养大赛官网",
-    "href": "http://xkjs.xhu.edu.cn/8c/4e/c6093a232526/page.htm"
+    "label": "届次依据通知",
+    "href": "https://www.scrc.edu.cn/ggjxb/upload/files/2026/10/cc866fd3b3ebd27a.pdf"
   },
   "catalog": {
     "documentId": "analysis-2023-observation",

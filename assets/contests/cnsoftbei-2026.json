@@ -106,9 +106,7 @@
               "regex": "作品提交截止时间暂定[：:](?<year>\\d{4})年(?<month>\\d{1,2})月(?<day>\\d{1,2})日(?<hour>\\d{1,2}):(?<minute>\\d{2})"
             }
           ]
-        },
-        "enabled": true,
-        "allowInsecureHttp": false
+        }
       }
     ],
     "trackTargets": [

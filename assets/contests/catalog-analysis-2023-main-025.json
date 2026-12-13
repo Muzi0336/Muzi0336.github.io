@@ -20,7 +20,7 @@
         "id": "catalog-analysis-2023-main-025-official",
         "parser": "official-list",
         "title": "中国大学生计算机设计大赛官方公告",
-        "url": "https://jsjds.blcu.edu.cn/",
+        "url": "https://jsjds.blcu.edu.cn/dsdt.htm",
         "hosts": [
           "jsjds.blcu.edu.cn"
         ],
@@ -33,12 +33,21 @@
         "listing": {
           "detailUrlRegex": "/info/\\d+/\\d+\\.htm",
           "titleRegex": "计算机设计大赛",
-          "contentPattern": "<div id=\"vsb_content\"[^>]*>([\\s\\S]*?)</form>"
+          "contentPattern": "<div id=\"vsb_content\"[^>]*>([\\s\\S]*?)</form>",
+          "includeSourceUrl": true,
+          "sourceTitle": "中国大学生计算机设计大赛官网"
         },
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
-          "contestId": "catalog-analysis-2023-main-025"
+          "documentOnly": false,
+          "metadataOnly": false,
+          "contestId": "catalog-analysis-2023-main-025",
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-025",
+              "trackId": "catalog-analysis-2023-main-025-status"
+            }
+          ]
         },
         "limits": {
           "maxPages": 3,
@@ -52,7 +61,15 @@
         "allowInsecureHttp": false
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-main-025",
+        "trackId": "catalog-analysis-2023-main-025-status",
+        "aliases": [
+          "中国大学生计算机设计大赛 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-025",
@@ -62,7 +79,7 @@
           "catalog-analysis-2023-main-025-official"
         ],
         "urls": [
-          "https://jsjds.blcu.edu.cn/"
+          "https://jsjds.blcu.edu.cn/dsdt.htm"
         ],
         "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
       }
@@ -71,5 +88,15 @@
   "name": "中国大学生计算机设计大赛",
   "spreadsheetEdition": 19,
   "spreadsheetEvidence": "",
-  "domain": "jsjds.blcu.edu.cn"
+  "domain": "jsjds.blcu.edu.cn",
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-main-025-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ]
 }

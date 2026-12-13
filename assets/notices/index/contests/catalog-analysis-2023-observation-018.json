@@ -17,7 +17,7 @@
     {
       "id": "catalog-analysis-2023-observation-018-status",
       "name": "赛事信息",
-      "task": "官网来源、赛道与赛程待补充。",
+      "task": "官网公告、赛道与赛程待采集。",
       "modules": [],
       "placeholder": true,
       "override": ""
@@ -31,8 +31,8 @@
     }
   ],
   "source": {
-    "label": "全国大学生商务谈判大赛官网",
-    "href": "https://www.en84.com/ncbnc/"
+    "label": "届次依据通知",
+    "href": "https://mba.chd.edu.cn/info/1038/1764.htm"
   },
   "catalog": {
     "documentId": "analysis-2023-observation",

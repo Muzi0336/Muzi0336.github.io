@@ -11,8 +11,8 @@
     "label": "打开官网"
   },
   "source": {
-    "label": "新华三杯全国大学生数字技术大赛官网",
-    "href": "https://www.h3c.com/cn/pub/2026_Event/h3c_cup2026/"
+    "label": "届次依据通知",
+    "href": "https://www.h3c.com/cn/pub/2026_Event/h3c_cup2026/download/tz.pdf"
   },
   "tracks": [
     {
@@ -50,12 +50,19 @@
           "sourceTitle": "新华三杯全国大学生数字技术大赛官网"
         },
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
+          "documentOnly": false,
+          "metadataOnly": false,
           "contestId": "catalog-analysis-2023-observation-033",
           "attachmentKinds": [
             "pdf",
             "file"
+          ],
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-observation-033",
+              "trackId": "catalog-analysis-2023-observation-033-status"
+            }
           ]
         },
         "limits": {
@@ -67,21 +74,77 @@
           "maxPdfPages": 30,
           "maxOcrPages": 8
         }
+      },
+      {
+        "id": "catalog-analysis-2023-observation-033-sheet-evidence",
+        "parser": "html",
+        "title": "新华三杯全国大学生数字技术大赛官方通知依据",
+        "url": "https://www.h3c.com/cn/pub/2026_Event/h3c_cup2026/download/tz.pdf",
+        "hosts": [
+          "www.h3c.com"
+        ],
+        "attachmentHosts": [
+          "www.h3c.com"
+        ],
+        "family": "catalog-analysis-2023-observation-033-sheet-evidence",
+        "tier": "secondary",
+        "allowInsecureHttp": false,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "新华三杯全国大学生数字技术大赛官方通知依据"
+        },
+        "extract": {
+          "documentOnly": false,
+          "metadataOnly": false,
+          "bodySchedule": true,
+          "contestId": "catalog-analysis-2023-observation-033",
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-observation-033",
+              "trackId": "catalog-analysis-2023-observation-033-status"
+            }
+          ],
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 8,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 60000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        },
+        "documentAttachments": true
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-observation-033",
+        "trackId": "catalog-analysis-2023-observation-033-status",
+        "aliases": [
+          "新华三杯全国大学生数字技术大赛 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-observation-033",
         "trackId": "catalog-analysis-2023-observation-033-status",
         "status": "enabled",
         "sourceIds": [
-          "catalog-analysis-2023-observation-033-official"
+          "catalog-analysis-2023-observation-033-official",
+          "catalog-analysis-2023-observation-033-sheet-evidence"
         ],
         "urls": [
-          "https://www.h3c.com/cn/pub/2026_Event/h3c_cup2026/"
+          "https://www.h3c.com/cn/pub/2026_Event/h3c_cup2026/",
+          "https://www.h3c.com/cn/pub/2026_Event/h3c_cup2026/download/tz.pdf"
         ],
-        "reason": "官网地址与自动化来源由赛事官网清单同步。"
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
       }
     ]
   }

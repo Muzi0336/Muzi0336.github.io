@@ -17,7 +17,7 @@
     {
       "id": "catalog-analysis-2023-main-003-status",
       "name": "赛事信息",
-      "task": "官网来源、赛道与赛程待补充。",
+      "task": "官网公告、赛道与赛程待采集。",
       "modules": [],
       "placeholder": true,
       "override": ""
@@ -31,8 +31,8 @@
     }
   ],
   "source": {
-    "label": "“挑战杯”中国大学生创业计划大赛官网",
-    "href": "https://cxcy.suda.edu.cn/32071/list.htm"
+    "label": "届次依据通知",
+    "href": "https://tw.tiangong.edu.cn/2026/0611/c6344a115685/page.htm"
   },
   "catalog": {
     "documentId": "analysis-2023-main",

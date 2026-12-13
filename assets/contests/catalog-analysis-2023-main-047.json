@@ -11,8 +11,8 @@
     "label": "打开官网"
   },
   "source": {
-    "label": "全国高校商业精英挑战赛官网",
-    "href": "https://cubec.org.cn/"
+    "label": "届次依据通知",
+    "href": "https://www.gzcc.edu.cn/sjjxzx/upload/files/2026/6/97269437d980d3f0.pdf"
   },
   "automation": {
     "sources": [
@@ -30,15 +30,22 @@
         "family": "catalog-analysis-2023-main-047-official",
         "tier": "primary",
         "allowInsecureHttp": false,
-        "enabled": true,
+        "enabled": false,
         "listing": {},
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
+          "documentOnly": false,
+          "metadataOnly": false,
           "contestId": "catalog-analysis-2023-main-047",
           "attachmentKinds": [
             "pdf",
             "file"
+          ],
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-047",
+              "trackId": "catalog-analysis-2023-main-047-status"
+            }
           ]
         },
         "limits": {
@@ -50,26 +57,90 @@
           "maxPdfPages": 20,
           "maxOcrPages": 6
         }
+      },
+      {
+        "id": "catalog-analysis-2023-main-047-evidence",
+        "parser": "html",
+        "title": "全国高校商业精英挑战赛届次依据通知",
+        "url": "https://www.gzcc.edu.cn/sjjxzx/upload/files/2026/6/97269437d980d3f0.pdf",
+        "hosts": [
+          "www.gzcc.edu.cn"
+        ],
+        "attachmentHosts": [
+          "www.gzcc.edu.cn"
+        ],
+        "family": "catalog-analysis-2023-main-047-evidence",
+        "tier": "secondary",
+        "allowInsecureHttp": false,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "全国高校商业精英挑战赛届次依据通知"
+        },
+        "extract": {
+          "documentOnly": false,
+          "metadataOnly": false,
+          "bodySchedule": true,
+          "contestId": "catalog-analysis-2023-main-047",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ],
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-047",
+              "trackId": "catalog-analysis-2023-main-047-status"
+            }
+          ]
+        },
+        "limits": {
+          "maxPages": 1,
+          "maxDetails": 2,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        },
+        "documentAttachments": true
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-main-047",
+        "trackId": "catalog-analysis-2023-main-047-status",
+        "aliases": [
+          "全国高校商业精英挑战赛 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-047",
         "trackId": "catalog-analysis-2023-main-047-status",
         "status": "enabled",
         "sourceIds": [
-          "catalog-analysis-2023-main-047-official"
+          "catalog-analysis-2023-main-047-evidence"
         ],
         "urls": [
-          "https://cubec.org.cn/"
+          "https://www.gzcc.edu.cn/sjjxzx/upload/files/2026/6/97269437d980d3f0.pdf"
         ],
-        "reason": "Official organizer source discovered from an exact-name search and verified by page title/content; dates and tracks remain under review."
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
       }
     ]
   },
   "domain": "cubec.org.cn",
   "name": "全国高校商业精英挑战赛",
   "spreadsheetEdition": 14,
-  "spreadsheetEvidence": "https://www.gzcc.edu.cn/sjjxzx/upload/files/2026/6/97269437d980d3f0.pdf"
+  "spreadsheetEvidence": "https://www.gzcc.edu.cn/sjjxzx/upload/files/2026/6/97269437d980d3f0.pdf",
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-main-047-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ]
 }

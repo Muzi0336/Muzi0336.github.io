@@ -83,9 +83,9 @@
     "sources": [
       {
         "id": "ccf-cat-2026-official",
-        "parser": "official-list",
+        "parser": "official-embedded",
         "title": "第七届 CCF 中国计算机应用技术大赛官网",
-        "url": "https://ccf.org.cn/cat2026",
+        "url": "https://ccf.org.cn/cat2026/api/news.action?jsoncallback=x&channelId=c9e2171e18444f66a5e6eea2a954c530&CmsId=cfbc063d31e94c978a72ac1e7594b605",
         "hosts": [
           "ccf.org.cn"
         ],
@@ -96,22 +96,85 @@
         "tier": "primary",
         "allowInsecureHttp": false,
         "enabled": true,
+        "referer": "https://ccf.org.cn/cat2026/news_d_3018",
+        "userAgent": "Mozilla/5.0",
+        "accept": "*/*",
         "listing": {
-          "includeSourceUrl": true,
-          "sourceTitle": "第七届 CCF 中国计算机应用技术大赛官网"
+          "embedded": {
+            "pattern": "^[^(]*\\(([\\s\\S]*)\\)\\s*;?$",
+            "arrays": [
+              {
+                "path": ".",
+                "titlePath": "TITLE",
+                "idPath": "ID",
+                "datePath": "CREATE_TIME",
+                "urlTemplate": "https://ccf.org.cn/cat2026/api/news.action?jsoncallback=x&channelId=c9e2171e18444f66a5e6eea2a954c530&CmsId={id}"
+              }
+            ]
+          },
+          "contentJsonp": true,
+          "contentJsonPath": "0.MAIN_BODY",
+          "contentTitleJsonPath": "0.TITLE",
+          "contentDateJsonPath": "0.CREATE_TIME"
         },
+        "documentAttachments": false,
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
+          "documentOnly": false,
+          "metadataOnly": false,
+          "bodySchedule": false,
           "contestId": "ccf-cat-2026",
+          "rules": [
+            {
+              "contestId": "ccf-cat-2026",
+              "trackId": "ccf-cat-2026-algorithm",
+              "phase": "registration",
+              "field": "registrationEnd",
+              "regex": "确认时间\\s*[：:]\\s*(?<year>2026)年\\s*7月\\s*15日[—–\\-至到]\\s*(?<month>7)月\\s*(?<day>24)日"
+            },
+            {
+              "contestId": "ccf-cat-2026",
+              "trackId": "ccf-cat-2026-algorithm",
+              "phase": "competition",
+              "field": "examDate",
+              "regex": "比赛时间\\s*[：:]\\s*(?<year>2026)年\\s*(?<month>8)月\\s*(?<day>7)日"
+            },
+            {
+              "contestId": "ccf-cat-2026",
+              "trackId": "ccf-cat-2026-testing",
+              "phase": "registration",
+              "field": "registrationEnd",
+              "regex": "确认时间\\s*[：:]\\s*(?<year>2026)年\\s*7月\\s*15日[—–\\-至到]\\s*(?<month>7)月\\s*(?<day>24)日"
+            },
+            {
+              "contestId": "ccf-cat-2026",
+              "trackId": "ccf-cat-2026-testing",
+              "phase": "competition",
+              "field": "examDate",
+              "regex": "比赛时间\\s*[：:]\\s*(?<year>2026)年\\s*(?<month>8)月\\s*(?<day>7)日"
+            },
+            {
+              "contestId": "ccf-cat-2026",
+              "trackId": "ccf-cat-2026-security",
+              "phase": "registration",
+              "field": "registrationEnd",
+              "regex": "确认时间\\s*[：:]\\s*(?<year>2026)年\\s*7月\\s*15日[—–\\-至到]\\s*(?<month>7)月\\s*(?<day>24)日"
+            },
+            {
+              "contestId": "ccf-cat-2026",
+              "trackId": "ccf-cat-2026-security",
+              "phase": "competition",
+              "field": "examDate",
+              "regex": "比赛时间\\s*[：:]\\s*(?<year>2026)年\\s*(?<month>8)月\\s*(?<day>7)日"
+            }
+          ],
           "attachmentKinds": [
             "pdf",
             "file"
           ]
         },
         "limits": {
-          "maxPages": 2,
-          "maxDetails": 12,
+          "maxPages": 1,
+          "maxDetails": 5,
           "timeoutMs": 20000,
           "sourceTimeoutMs": 90000,
           "maxAttachmentsPerNotice": 4,
@@ -120,7 +183,36 @@
         }
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "ccf-cat-2026",
+        "trackId": "ccf-cat-2026-status",
+        "aliases": [
+          "第七届 CCF 中国计算机应用技术大赛"
+        ]
+      },
+      {
+        "contestId": "ccf-cat-2026",
+        "trackId": "ccf-cat-2026-algorithm",
+        "aliases": [
+          "第七届 CCF 中国计算机应用技术大赛 算法精英"
+        ]
+      },
+      {
+        "contestId": "ccf-cat-2026",
+        "trackId": "ccf-cat-2026-testing",
+        "aliases": [
+          "第七届 CCF 中国计算机应用技术大赛 测试开发"
+        ]
+      },
+      {
+        "contestId": "ccf-cat-2026",
+        "trackId": "ccf-cat-2026-security",
+        "aliases": [
+          "第七届 CCF 中国计算机应用技术大赛 网络安全运维"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "ccf-cat-2026",
@@ -130,7 +222,7 @@
           "ccf-cat-2026-official"
         ],
         "urls": [
-          "https://ccf.org.cn/cat2026"
+          "https://ccf.org.cn/cat2026/news_3008"
         ],
         "reason": "官网地址与自动化来源由赛事官网清单同步。"
       }

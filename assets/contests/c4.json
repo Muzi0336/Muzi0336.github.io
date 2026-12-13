@@ -105,27 +105,85 @@
     "collectionOrder": 30,
     "sources": [
       {
-        "id": "c4-official",
-        "parser": "official-list",
-        "title": "中国高校计算机大赛（C4）官网",
-        "url": "https://www.c4best.cn/",
+        "id": "c4-bdc-2026",
+        "collectionOrder": 40,
+        "parser": "html",
+        "family": "c4-bdc",
+        "tier": "primary",
+        "title": "C4 大数据挑战赛 · 清华官方赛制说明",
+        "url": "https://nercbds.tsinghua.edu.cn/bdc/szsm.html",
         "hosts": [
-          "www.c4best.cn"
+          "nercbds.tsinghua.edu.cn"
         ],
         "attachmentHosts": [
-          "www.c4best.cn"
+          "nercbds.tsinghua.edu.cn"
         ],
-        "family": "c4-official",
-        "tier": "primary",
+        "limits": {
+          "maxPages": 1,
+          "maxDetails": 1,
+          "maxBytes": 2097152,
+          "timeoutMs": 20000
+        },
+        "extract": {
+          "attachments": false,
+          "contentStartRegex": "本次大赛分为报名&组队",
+          "contentEndRegex": "决赛将以现场答辩会",
+          "publishedAtRegex": "(?<date>2026-\\d{2}-\\d{2})",
+          "year": "2026",
+          "scope": {
+            "season": "2026",
+            "region": "全国",
+            "group": "",
+            "stage": "全部阶段"
+          },
+          "rules": [
+            {
+              "contestId": "c4",
+              "trackId": "c4-big-data",
+              "phase": "registration",
+              "field": "registrationStart",
+              "regex": "报名系统开放时间为北京时间(?<year>\\d{4})年(?<month>\\d{1,2})月(?<day>\\d{1,2})日(?<hour>\\d{1,2}):(?<minute>\\d{2})"
+            },
+            {
+              "contestId": "c4",
+              "trackId": "c4-big-data",
+              "phase": "registration",
+              "field": "registrationEnd",
+              "regex": "截止时间为北京时间(?<year>\\d{4})年(?<month>\\d{1,2})月(?<day>\\d{1,2})日中午(?<hour>\\d{1,2}):(?<minute>\\d{2})"
+            },
+            {
+              "contestId": "c4",
+              "trackId": "c4-big-data",
+              "phase": "national",
+              "field": "examDate",
+              "regex": "决赛（(?:(?<year>\\d{4})年)?(?<month>\\d{1,2})月(?<day>\\d{1,2})日）"
+            }
+          ]
+        }
+      },
+      {
+        "id": "c4-sheet-evidence",
+        "parser": "html",
+        "title": "中国高校计算机大赛（C4）官方通知依据",
+        "url": "https://jwc.ustb.edu.cn/docs/2026-04/3a226c8fa31444ada8cc28c67cd16208.pdf",
+        "hosts": [
+          "jwc.ustb.edu.cn"
+        ],
+        "attachmentHosts": [
+          "jwc.ustb.edu.cn"
+        ],
+        "family": "c4-sheet-evidence",
+        "tier": "secondary",
         "allowInsecureHttp": false,
         "enabled": true,
         "listing": {
           "includeSourceUrl": true,
-          "sourceTitle": "中国高校计算机大赛（C4）官网"
+          "sourceTitle": "中国高校计算机大赛（C4）官方通知依据"
         },
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
+          "documentOnly": false,
+          "metadataOnly": false,
+          "bodySchedule": true,
           "contestId": "c4",
           "attachmentKinds": [
             "pdf",
@@ -134,13 +192,14 @@
         },
         "limits": {
           "maxPages": 2,
-          "maxDetails": 12,
+          "maxDetails": 8,
           "timeoutMs": 20000,
-          "sourceTimeoutMs": 90000,
+          "sourceTimeoutMs": 60000,
           "maxAttachmentsPerNotice": 4,
           "maxPdfPages": 30,
           "maxOcrPages": 8
-        }
+        },
+        "documentAttachments": true
       }
     ],
     "trackTargets": [
@@ -159,6 +218,27 @@
           "团体程序设计天梯赛",
           "C4 天梯赛"
         ]
+      },
+      {
+        "contestId": "c4",
+        "trackId": "c4-mobile",
+        "aliases": [
+          "中国高校计算机大赛（C4） 移动应用创新赛"
+        ]
+      },
+      {
+        "contestId": "c4",
+        "trackId": "c4-network",
+        "aliases": [
+          "中国高校计算机大赛（C4） 网络技术挑战赛"
+        ]
+      },
+      {
+        "contestId": "c4",
+        "trackId": "c4-ai",
+        "aliases": [
+          "中国高校计算机大赛（C4） 人工智能创意赛"
+        ]
       }
     ],
     "coverage": [
@@ -167,12 +247,66 @@
         "trackId": "c4-big-data",
         "status": "enabled",
         "sourceIds": [
-          "c4-official"
+          "c4-bdc-2026",
+          "c4-sheet-evidence"
         ],
         "urls": [
-          "https://www.c4best.cn/"
+          "https://nercbds.tsinghua.edu.cn/bdc/szsm.html",
+          "https://jwc.ustb.edu.cn/docs/2026-04/3a226c8fa31444ada8cc28c67cd16208.pdf"
         ],
-        "reason": "官网地址与自动化来源由赛事官网清单同步。"
+        "reason": "official source enabled; independent second source unavailable"
+      },
+      {
+        "contestId": "c4",
+        "trackId": "c4-gplt",
+        "status": "enabled",
+        "sourceIds": [
+          "c4-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.c4best.cn/",
+          "https://jwc.ustb.edu.cn/docs/2026-04/3a226c8fa31444ada8cc28c67cd16208.pdf"
+        ],
+        "reason": "manual archive retained; no university mirror is collected daily"
+      },
+      {
+        "contestId": "c4",
+        "trackId": "c4-mobile",
+        "status": "enabled",
+        "sourceIds": [
+          "c4-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.appcontest.net/home/newsDetails?newsId=123346",
+          "https://jwc.ustb.edu.cn/docs/2026-04/3a226c8fa31444ada8cc28c67cd16208.pdf"
+        ],
+        "reason": "页面为 SPA 且固定正文规则未核实"
+      },
+      {
+        "contestId": "c4",
+        "trackId": "c4-network",
+        "status": "enabled",
+        "sourceIds": [
+          "c4-sheet-evidence"
+        ],
+        "urls": [
+          "http://net.c4best.cn/",
+          "https://jwc.ustb.edu.cn/docs/2026-04/3a226c8fa31444ada8cc28c67cd16208.pdf"
+        ],
+        "reason": "官网仅 HTTP 且 TLS/反爬不可安全自动抓取"
+      },
+      {
+        "contestId": "c4",
+        "trackId": "c4-ai",
+        "status": "enabled",
+        "sourceIds": [
+          "c4-sheet-evidence"
+        ],
+        "urls": [
+          "https://developer.huawei.com/home/C4-AI",
+          "https://jwc.ustb.edu.cn/docs/2026-04/3a226c8fa31444ada8cc28c67cd16208.pdf"
+        ],
+        "reason": "SPA 日期需人工核对，静态 HTML 不提供完整赛程"
       }
     ]
   },

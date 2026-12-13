@@ -11,8 +11,8 @@
     "label": "打开官网"
   },
   "source": {
-    "label": "全国大学生机器人大赛-RoboTac官网",
-    "href": "http://www.robotac.cn"
+    "label": "届次依据通知",
+    "href": "https://caijing.chinadaily.com.cn/a/202607/20/WS6a5db5fea310d709c2fbe725.html"
   },
   "tracks": [
     {
@@ -50,12 +50,19 @@
           "sourceTitle": "全国大学生机器人大赛-RoboTac官网"
         },
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
+          "documentOnly": false,
+          "metadataOnly": false,
           "contestId": "catalog-analysis-2023-main-080",
           "attachmentKinds": [
             "pdf",
             "file"
+          ],
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-080",
+              "trackId": "catalog-analysis-2023-main-080-status"
+            }
           ]
         },
         "limits": {
@@ -67,21 +74,77 @@
           "maxPdfPages": 30,
           "maxOcrPages": 8
         }
+      },
+      {
+        "id": "catalog-analysis-2023-main-080-sheet-evidence",
+        "parser": "html",
+        "title": "全国大学生机器人大赛-RoboTac官方通知依据",
+        "url": "https://caijing.chinadaily.com.cn/a/202607/20/WS6a5db5fea310d709c2fbe725.html",
+        "hosts": [
+          "caijing.chinadaily.com.cn"
+        ],
+        "attachmentHosts": [
+          "caijing.chinadaily.com.cn"
+        ],
+        "family": "catalog-analysis-2023-main-080-sheet-evidence",
+        "tier": "secondary",
+        "allowInsecureHttp": false,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "全国大学生机器人大赛-RoboTac官方通知依据"
+        },
+        "extract": {
+          "documentOnly": false,
+          "metadataOnly": false,
+          "bodySchedule": true,
+          "contestId": "catalog-analysis-2023-main-080",
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-080",
+              "trackId": "catalog-analysis-2023-main-080-status"
+            }
+          ],
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 8,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 60000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        },
+        "documentAttachments": true
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-main-080",
+        "trackId": "catalog-analysis-2023-main-080-status",
+        "aliases": [
+          "全国大学生机器人大赛-RoboTac 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-080",
         "trackId": "catalog-analysis-2023-main-080-status",
         "status": "enabled",
         "sourceIds": [
-          "catalog-analysis-2023-main-080-official"
+          "catalog-analysis-2023-main-080-official",
+          "catalog-analysis-2023-main-080-sheet-evidence"
         ],
         "urls": [
-          "http://www.robotac.cn"
+          "http://www.robotac.cn",
+          "https://caijing.chinadaily.com.cn/a/202607/20/WS6a5db5fea310d709c2fbe725.html"
         ],
-        "reason": "官网地址与自动化来源由赛事官网清单同步。"
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
       }
     ]
   }

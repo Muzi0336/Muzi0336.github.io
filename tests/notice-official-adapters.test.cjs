@@ -52,6 +52,67 @@ test('HTML official details replace list labels with the real page title', async
   assert.equal(result.items[0].bodyText.includes('参赛资格'), true);
 });
 
+test('official lists prioritize schedule notices over awards when detail capacity is bounded', async () => {
+  const definition = source('official-list', { detailUrlRegex: '/detail/\\d+' });
+  definition.limits.maxDetails = 1;
+  const result = await run(definition, async url => response(url,
+    url.endsWith('/notices')
+      ? '<a href="/detail/1">2026全国竞赛获奖名单公示</a>' +
+        '<a href="/detail/2">关于举办2026全国竞赛的报名通知</a>'
+      : body
+  ));
+  assert.equal(result.items.length, 1);
+  assert.equal(result.items[0].canonicalUrl, 'https://official.test/detail/2');
+});
+
+test('configured link targets allow generic detail-body schedule extraction', async () => {
+  const definition = source('official-list', {
+    detailUrlRegex: '/detail/1',
+    contentPattern: '<article>([\\s\\S]*?)</article>',
+    contentTitlePattern: '<div class="title tCenter">([\\s\\S]*?)</div>'
+  });
+  definition.extract.documentOnly = false;
+  definition.extract.metadataOnly = false;
+  definition.extract.bodySchedule = true;
+  const sourceConfig = {
+    sources: [definition],
+    trackTargets: [{ contestId: 'fixture', trackId: 'fixture-status', aliases: ['全国测试竞赛'] }],
+    coverage: []
+  };
+  const result = await run(definition, async url => response(url,
+    url.endsWith('/notices')
+      ? '<a href="/detail/1">全国测试竞赛报名通知</a>'
+      : '<div class="title tCenter">全国测试竞赛报名通知</div><article>' +
+        '<p>全国测试竞赛报名截止时间：2026年12月31日。</p>' +
+        '<p>全国测试竞赛面向全国高校学生开展，参赛团队须按竞赛规则提交完整材料，具体参赛资格与评审安排另行公布。</p></article>'
+  ), { sourceConfig });
+  assert.equal(result.items.length, 1);
+  assert.ok(result.items[0].factRecords.some((record) =>
+    record.field === 'registrationEnd' && record.value === '2026-12-31'));
+  assert.deepEqual(result.items[0].matches.map((match) => match.trackId), ['fixture-status']);
+});
+
+test('HTML block boundaries keep separate registration and submission schedules', async () => {
+  const definition = source('official-list', { detailUrlRegex: '/detail/1' });
+  definition.extract.documentOnly = false;
+  definition.extract.metadataOnly = false;
+  definition.extract.bodySchedule = true;
+  const sourceConfig = {
+    sources: [definition],
+    trackTargets: [{ contestId: 'fixture', trackId: 'fixture-status', aliases: ['全国测试竞赛'] }],
+    coverage: []
+  };
+  const result = await run(definition, async url => response(url,
+    url.endsWith('/notices')
+      ? '<a href="/detail/1">全国测试竞赛通知</a>'
+      : '<article><p>全国测试竞赛日程</p><p>报名截止时间：202 6 年 11 月 2 7 日中午 12 点</p>' +
+        '<p>作品提交时间：202 6 年 11 月 2 7 日下午 5 点截止</p></article>'
+  ), { sourceConfig });
+  const fields = new Set(result.items[0].factRecords.map((record) => record.field));
+  assert.equal(fields.has('registrationEnd'), true);
+  assert.equal(fields.has('submissionEnd'), true);
+});
+
 test('detail titles apply configured exclusion rules after list collection', async () => {
   const definition = source('official-list', {
     detailUrlRegex: '/detail/1',

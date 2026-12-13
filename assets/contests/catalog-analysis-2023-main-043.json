@@ -20,7 +20,9 @@
         "id": "catalog-analysis-2023-main-043-official",
         "parser": "official-list",
         "title": "全国大学生嵌入式芯片与系统设计竞赛官方公告",
-        "url": "https://www.socchina.net/home?trackType=2",
+        "url": "https://www.socchina.net/inform",
+      "allowInsecureHttp": true,
+      "allowInsecureHttp": true,
         "hosts": [
           "www.socchina.net"
         ],
@@ -37,12 +39,25 @@
           "identityQueryParams": [
             "id"
           ],
-          "contentPattern": "<div class=\"time\"[^>]*>[\\s\\S]*?</div>([\\s\\S]*?)<div class=\"other\""
+          "contentPattern": "<div class=\"time\"[^>]*>[\\s\\S]*?</div>([\\s\\S]*?)<div class=\"other\"",
+          "includeSourceUrl": true,
+          "sourceTitle": "全国大学生嵌入式芯片与系统设计竞赛官网"
         },
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
-          "contestId": "catalog-analysis-2023-main-043"
+          "documentOnly": false,
+          "metadataOnly": false,
+          "contestId": "catalog-analysis-2023-main-043",
+          "bodySchedule": true,
+        "attachmentKinds": [
+          "pdf",
+          "file"
+        ],
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-043",
+              "trackId": "catalog-analysis-2023-main-043-status"
+            }
+          ]
         },
         "limits": {
           "maxPages": 3,
@@ -52,11 +67,18 @@
           "maxAttachmentsPerNotice": 6,
           "maxPdfPages": 30,
           "maxOcrPages": 10
-        },
-        "allowInsecureHttp": false
+        }
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-main-043",
+        "trackId": "catalog-analysis-2023-main-043-status",
+        "aliases": [
+          "全国大学生嵌入式芯片与系统设计竞赛 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-043",
@@ -66,7 +88,7 @@
           "catalog-analysis-2023-main-043-official"
         ],
         "urls": [
-          "https://www.socchina.net/home?trackType=2"
+          "https://www.socchina.net/inform"
         ],
         "reason": "Official content collector enabled; full information and all track coverage remain subject to audit."
       }
@@ -75,5 +97,15 @@
   "name": "全国大学生嵌入式芯片与系统设计竞赛",
   "spreadsheetEdition": 9,
   "spreadsheetEvidence": "",
-  "domain": "www.socchina.net"
+  "domain": "www.socchina.net",
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-main-043-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ]
 }

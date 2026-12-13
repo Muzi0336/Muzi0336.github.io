@@ -75,8 +75,8 @@
         },
         "extract": {
           "attachments": false,
-          "documentOnly": true,
-          "metadataOnly": true,
+          "documentOnly": false,
+          "metadataOnly": false,
           "titleRegex": "第二十届“挑战杯”全国大学生课外学术科技作品竞赛联合发起高校名单",
           "contentStartRegex": "第二十届“挑战杯”全国大学生课外学术科技作品竞赛联合发起高校名单",
           "contentEndRegex": "DAY1丨第十九届“挑战杯”竞赛终审决赛，开赛！",
@@ -92,10 +92,9 @@
             "group": "",
             "stage": "全部阶段"
           },
-          "rules": []
-        },
-        "enabled": true,
-        "allowInsecureHttp": false
+          "rules": [],
+          "bodySchedule": true
+        }
       }
     ],
     "trackTargets": [

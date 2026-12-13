@@ -84,8 +84,7 @@
           "www.3chuang.net"
         ],
         "attachmentHosts": [
-          "sanchuang-bodao.oss-cn-hangzhou.aliyuncs.com",
-          "www.3chuang.net"
+          "sanchuang-bodao.oss-cn-hangzhou.aliyuncs.com"
         ],
         "season": "2026–2027",
         "noticeFilter": {
@@ -136,12 +135,25 @@
               "reviewReason": "organizer-application-not-student-registration"
             }
           ]
-        },
-        "enabled": true,
-        "allowInsecureHttp": false
+        }
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "sanchuang",
+        "trackId": "sanchuang-domestic",
+        "aliases": [
+          "全国大学生电子商务“创新、创意及创业”挑战赛 常规赛 / 实战赛"
+        ]
+      },
+      {
+        "contestId": "sanchuang",
+        "trackId": "sanchuang-international",
+        "aliases": [
+          "全国大学生电子商务“创新、创意及创业”挑战赛 国际赛"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "sanchuang",

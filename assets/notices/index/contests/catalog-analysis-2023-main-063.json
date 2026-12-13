@@ -17,7 +17,7 @@
     {
       "id": "catalog-analysis-2023-main-063-status",
       "name": "赛事信息",
-      "task": "官网来源、赛道与赛程待补充。",
+      "task": "官网公告、赛道与赛程待采集。",
       "modules": [],
       "placeholder": true,
       "override": ""
@@ -31,8 +31,8 @@
     }
   ],
   "source": {
-    "label": "全国大学生计算机系统能力大赛官网",
-    "href": "https://compiler.educg.net/"
+    "label": "届次依据通知",
+    "href": "https://www.nscscc.com/?paged=2"
   },
   "catalog": {
     "documentId": "analysis-2023-main",

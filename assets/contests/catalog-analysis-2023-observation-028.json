@@ -34,7 +34,7 @@
         "id": "catalog-analysis-2023-observation-028-official",
         "parser": "official-list",
         "title": "时报金犊奖官网",
-        "url": "http://www.ad-young.com/",
+        "url": "https://www.ad-young.com/Home/PublicArticleContent?id=A20260311134904&liname=1&year=2026&ba=1",
         "hosts": [
           "www.ad-young.com"
         ],
@@ -43,19 +43,26 @@
         ],
         "family": "catalog-analysis-2023-observation-028-official",
         "tier": "primary",
-        "allowInsecureHttp": true,
+        "allowInsecureHttp": false,
         "enabled": true,
         "listing": {
           "includeSourceUrl": true,
           "sourceTitle": "时报金犊奖官网"
         },
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
+          "documentOnly": false,
+          "metadataOnly": false,
           "contestId": "catalog-analysis-2023-observation-028",
           "attachmentKinds": [
             "pdf",
             "file"
+          ],
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-observation-028",
+              "trackId": "catalog-analysis-2023-observation-028-status"
+            }
           ]
         },
         "limits": {
@@ -67,19 +74,75 @@
           "maxPdfPages": 30,
           "maxOcrPages": 8
         }
+      },
+      {
+        "id": "catalog-analysis-2023-observation-028-sheet-evidence",
+        "parser": "html",
+        "title": "时报金犊奖官方通知依据",
+        "url": "https://www.ad-young.com/Home/newscontent?id=A20260331233025&year=2026&parentid=20200205164731&liname=3",
+        "hosts": [
+          "www.ad-young.com"
+        ],
+        "attachmentHosts": [
+          "www.ad-young.com"
+        ],
+        "family": "catalog-analysis-2023-observation-028-sheet-evidence",
+        "tier": "secondary",
+        "allowInsecureHttp": false,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "时报金犊奖官方通知依据"
+        },
+        "extract": {
+          "documentOnly": false,
+          "metadataOnly": false,
+          "bodySchedule": true,
+          "contestId": "catalog-analysis-2023-observation-028",
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-observation-028",
+              "trackId": "catalog-analysis-2023-observation-028-status"
+            }
+          ],
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ]
+        },
+        "limits": {
+          "maxPages": 2,
+          "maxDetails": 8,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 60000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        },
+        "documentAttachments": true
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-observation-028",
+        "trackId": "catalog-analysis-2023-observation-028-status",
+        "aliases": [
+          "时报金犊奖 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-observation-028",
         "trackId": "catalog-analysis-2023-observation-028-status",
         "status": "enabled",
         "sourceIds": [
-          "catalog-analysis-2023-observation-028-official"
+          "catalog-analysis-2023-observation-028-official",
+          "catalog-analysis-2023-observation-028-sheet-evidence"
         ],
         "urls": [
-          "http://www.ad-young.com/"
+          "https://www.ad-young.com/Home/PublicArticleContent?id=A20260311134904&liname=1&year=2026&ba=1",
+          "https://www.ad-young.com/Home/newscontent?id=A20260331233025&year=2026&parentid=20200205164731&liname=3"
         ],
         "reason": "官网地址与自动化来源由赛事官网清单同步。"
       }

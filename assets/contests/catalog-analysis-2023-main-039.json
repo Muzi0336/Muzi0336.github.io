@@ -11,8 +11,8 @@
     "label": "打开官网"
   },
   "source": {
-    "label": "中美青年创客大赛官网",
-    "href": "https://chinaus-maker.cscse.edu.cn/chinaus-maker/sy29/index.html"
+    "label": "届次依据通知",
+    "href": "https://www.pudong.gov.cn/0060011/20260804/831046.html"
   },
   "automation": {
     "sources": [
@@ -20,7 +20,7 @@
         "id": "catalog-analysis-2023-main-039-official",
         "parser": "official-list",
         "title": "中美青年创客大赛官方公告",
-        "url": "https://chinaus-maker.cscse.edu.cn/chinaus-maker/sy29/index.html",
+      "url": "http://chinaus-maker.cscse.edu.cn/chinaus-maker/bmcs7/index.html",
         "hosts": [
           "chinaus-maker.cscse.edu.cn"
         ],
@@ -29,50 +29,124 @@
         ],
         "family": "catalog-analysis-2023-main-039-official",
         "tier": "secondary",
-        "allowInsecureHttp": false,
+      "allowInsecureHttp": true,
         "enabled": true,
         "listing": {
+        "detailUrlRegex": "(?!)",
           "includeSourceUrl": true,
-          "sourceTitle": "中美青年创客大赛"
+          "sourceTitle": "中美青年创客大赛官网"
         },
         "extract": {
-          "documentOnly": true,
-          "metadataOnly": true,
+          "documentOnly": false,
+          "metadataOnly": false,
           "contestId": "catalog-analysis-2023-main-039",
           "attachmentKinds": [
             "pdf",
             "file"
+          ],
+          "bodySchedule": true,
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-039",
+              "trackId": "catalog-analysis-2023-main-039-status"
+            }
           ]
         },
         "limits": {
-          "maxPages": 2,
-          "maxDetails": 8,
+      "maxPages": 1,
+      "maxDetails": 1,
           "timeoutMs": 20000,
           "sourceTimeoutMs": 90000,
           "maxAttachmentsPerNotice": 3,
           "maxPdfPages": 20,
           "maxOcrPages": 6
         }
+      },
+      {
+        "id": "catalog-analysis-2023-main-039-evidence",
+        "parser": "html",
+        "title": "中美青年创客大赛届次依据通知",
+        "url": "https://www.pudong.gov.cn/0060011/20260804/831046.html",
+        "hosts": [
+          "www.pudong.gov.cn"
+        ],
+        "attachmentHosts": [
+          "www.pudong.gov.cn"
+        ],
+        "family": "catalog-analysis-2023-main-039-evidence",
+        "tier": "secondary",
+        "allowInsecureHttp": false,
+        "enabled": true,
+        "listing": {
+          "includeSourceUrl": true,
+          "sourceTitle": "中美青年创客大赛届次依据通知"
+        },
+        "extract": {
+          "documentOnly": false,
+          "metadataOnly": false,
+          "bodySchedule": true,
+          "contestId": "catalog-analysis-2023-main-039",
+          "attachmentKinds": [
+            "pdf",
+            "file"
+          ],
+          "matchTargets": [
+            {
+              "contestId": "catalog-analysis-2023-main-039",
+              "trackId": "catalog-analysis-2023-main-039-status"
+            }
+          ]
+        },
+        "limits": {
+          "maxPages": 1,
+          "maxDetails": 2,
+          "timeoutMs": 20000,
+          "sourceTimeoutMs": 90000,
+          "maxAttachmentsPerNotice": 4,
+          "maxPdfPages": 30,
+          "maxOcrPages": 8
+        },
+        "documentAttachments": true
       }
     ],
-    "trackTargets": [],
+    "trackTargets": [
+      {
+        "contestId": "catalog-analysis-2023-main-039",
+        "trackId": "catalog-analysis-2023-main-039-status",
+        "aliases": [
+          "中美青年创客大赛 赛事信息"
+        ]
+      }
+    ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-039",
         "trackId": "catalog-analysis-2023-main-039-status",
         "status": "enabled",
         "sourceIds": [
+          "catalog-analysis-2023-main-039-evidence",
           "catalog-analysis-2023-main-039-official"
         ],
         "urls": [
-          "https://chinaus-maker.cscse.edu.cn/chinaus-maker/sy29/index.html"
+          "https://www.pudong.gov.cn/0060011/20260804/831046.html",
+          "https://chinaus-maker.cscse.edu.cn/chinaus-maker/bmcs7/index.html"
         ],
-        "reason": "Official institutional notice used as a backup source while an organizer primary source is pending; dates and tracks remain under review."
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
       }
     ]
   },
   "domain": "chinaus-maker.cscse.edu.cn",
   "name": "中美青年创客大赛",
   "spreadsheetEdition": 13,
-  "spreadsheetEvidence": "https://www.pudong.gov.cn/0060011/20260804/831046.html"
+  "spreadsheetEvidence": "https://www.pudong.gov.cn/0060011/20260804/831046.html",
+  "tracks": [
+    {
+      "id": "catalog-analysis-2023-main-039-status",
+      "name": "赛事信息",
+      "task": "官网公告、赛道与赛程待采集。",
+      "modules": [],
+      "placeholder": true,
+      "override": ""
+    }
+  ]
 }
