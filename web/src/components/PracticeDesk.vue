@@ -39,6 +39,7 @@ import { runPython } from '../data/python';
 import CodeDesk from './CodeDesk.vue';
 import AutoDiagnose from './AutoDiagnose.vue';
 import AttemptHistory from './AttemptHistory.vue';
+import MarkdownAnswer from './MarkdownAnswer.vue';
 import { useTheme } from './useTheme';
 import '../styles/practice.css';
 
@@ -827,7 +828,11 @@ function jump(line: number) {
                 @keyup.enter="ask(customAsk, 'question')"
               /><button :disabled="!customAsk.trim()" @click="ask(customAsk, 'question')">发送</button>
             </div>
-            <p class="pd-advice" role="status">{{ thinking ? '分析中…' : adviceError || summary }}</p>
+            <div class="pd-advice" role="status" aria-live="polite">
+              <template v-if="thinking">分析中…</template>
+              <template v-else-if="adviceError">{{ adviceError }}</template>
+              <MarkdownAnswer v-else-if="summary" :source="summary" />
+            </div>
             <article v-for="(issue, i) in issues" :key="i" :data-line="issue.line">
               <button v-if="issue.line" @click="jump(issue.line)">第 {{ issue.line }} 行 ↗</button
               ><b>{{ issue.reason }}</b>

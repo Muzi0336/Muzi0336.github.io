@@ -141,15 +141,28 @@ try {
   await p.locator('.pd-result').getByText('输出不一致', { exact: true }).waitFor();
   let calls = 0;
   const question = '我啥也不会，按照步骤一步一步讲解';
-  const explanation = '1. 先用长度为 2 的例子解释题意。\n\n2. 推导相邻元素的关系。\n\n3. 说明如何统计答案。';
+  const explanation = `## 先看相邻元素
+
+取长度为 2 的连续子数组，循环右移后不变，所以相邻元素必须相等。
+
+1. 相邻两数相等，整个数组只能是同一个数。
+2. 可选整数数量是 \`Y - X + 1\`。
+3. 当 \`X > Y\` 时答案为 0。
+
+\`\`\`python
+print(max(0, y - x + 1))
+\`\`\`
+
+<img src=x onerror="window.__aiInjected = 1"><script>window.__aiInjected = 2</script>`;
   await p.route('https://ai.invalid/**', async (route) => {
     calls++;
     const { messages, max_tokens } = route.request().postDataJSON();
     if (calls === 4 || calls === 5) {
       assert.equal(messages.at(-1).content, question);
       assert.match(JSON.parse(messages[1].content).statement, /循环右移/);
-      assert.match(messages[0].content, /一步步推导/);
-      assert.ok(max_tokens > 1600);
+      assert.match(messages[0].content, /逐步讲解时.*逐个推导/);
+      assert.match(messages[0].content, /600 个汉字以内/);
+      assert.ok(max_tokens >= 2000 && max_tokens < 3000);
       return route.fulfill({ json: { choices: [{ message: { content: explanation } }] } });
     }
     if (calls === 6) {
@@ -208,10 +221,17 @@ try {
   const advice = p.locator('.pd-advice');
   await input.fill(question);
   await btn('发送').click();
-  await advice.getByText(explanation, { exact: true }).waitFor();
-  assert.equal(await advice.textContent(), explanation);
+  await advice.getByRole('heading', { name: '先看相邻元素', exact: true }).waitFor();
+  assert.equal(await advice.locator('ol > li').count(), 3);
+  assert.equal((await advice.locator('pre code').innerText()).trim(), 'print(max(0, y - x + 1))');
+  assert.equal(await advice.locator('img, script').count(), 0);
+  assert.equal(await p.evaluate(() => window.__aiInjected), undefined);
+  await shot('markdown-light');
+  await p.getByRole('button', { name: '切换到暗色模式' }).click();
+  assert.equal(await advice.evaluate((el) => getComputedStyle(el).colorScheme), 'dark');
+  await shot('markdown-dark');
   await input.press('Enter');
-  await advice.getByText(explanation, { exact: true }).waitFor();
+  await advice.getByRole('heading', { name: '先看相邻元素', exact: true }).waitFor();
   await btn('一点思路').click();
   await advice.getByText('先举一个长度为 2 的例子。', { exact: true }).waitFor();
   assert.equal(calls, 6);

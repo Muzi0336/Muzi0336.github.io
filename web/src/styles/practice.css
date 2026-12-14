@@ -473,8 +473,74 @@ body.portal-page.desk-active .topbar {
   white-space: pre-wrap;
 }
 .pd .pd-advice {
-  white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+.pd .pd-advice > :first-child {
+  margin-top: 0;
+}
+.pd .pd-advice > :last-child {
+  margin-bottom: 0;
+}
+.pd .pd-advice :is(p, ul, ol, pre, table, blockquote) {
+  margin: 0 0 9px;
+}
+.pd .pd-advice :is(h1, h2, h3, h4) {
+  margin: 14px 0 6px;
+  line-height: 1.35;
+}
+.pd .pd-advice h1 {
+  font-size: 18px;
+}
+.pd .pd-advice h2 {
+  font-size: 17px;
+}
+.pd .pd-advice :is(h3, h4) {
+  font-size: 15px;
+}
+.pd .pd-advice :is(ul, ol) {
+  padding-inline-start: 1.5rem;
+}
+.pd .pd-advice li + li {
+  margin-top: 4px;
+}
+.pd .pd-advice :not(pre) > code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: light-dark(#eef1f7, var(--portal-code));
+  font: 0.92em/1.5 var(--mono), monospace;
+}
+.pd .pd-advice pre {
+  max-width: 100%;
+  padding: 10px 12px;
+  overflow: auto;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: light-dark(#f6f7fa, var(--portal-code));
+}
+.pd .pd-advice pre code {
+  font: 12.5px/1.6 var(--mono), monospace;
+  white-space: pre;
+}
+.pd .pd-advice blockquote {
+  padding-inline-start: 10px;
+  border-inline-start: 2px solid var(--edge);
+  color: var(--muted);
+}
+.pd .pd-advice table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+.pd .pd-advice :is(th, td) {
+  padding: 5px 8px;
+  border: 1px solid var(--edge);
+  text-align: start;
+}
+.pd .pd-advice hr {
+  margin: 12px 0;
+  border: 0;
+  border-top: 1px solid var(--edge);
 }
 .pd .pd-diagnose article {
   border-left: 2px solid #d47641;
