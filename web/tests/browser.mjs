@@ -170,17 +170,57 @@ try {
   await page.waitForURL('**/tools/settings/index.html');
   await page.getByRole('button', {name:'切换到浅色模式'}).waitFor();
   assert.equal(await theme(), 'dark');
+  const palette = () => page.locator('html').getAttribute('data-palette');
+  const options = page.getByRole('group', {name: '暗色配色'}).getByRole('radio');
+  assert.equal(await palette(), 'graphite');
+  assert.equal(await options.count(), 4);
+  const grounds = new Set();
+  for (const option of await options.all()) {
+    await option.check();
+    assert.equal(await palette(), await option.getAttribute('value'));
+    const [ground, sample] = await option.evaluate(el => [
+      getComputedStyle(document.body).backgroundColor,
+      getComputedStyle(el.nextElementSibling).backgroundColor,
+    ]);
+    assert.equal(ground, sample);
+    grounds.add(ground);
+  }
+  assert.equal(grounds.size, 4);
+  const tone = page.getByRole('combobox', { name: '暗色文字亮度' });
+  const sampleColor = () => page.locator('.preview').first().evaluate(el => getComputedStyle(el).color);
+  assert.equal(await tone.inputValue(), 'soft');
+  const soft = await sampleColor();
+  await tone.selectOption('dim');
+  assert.notEqual(await sampleColor(), soft);
+  await page.reload();
+  await page.getByRole('button', {name:'切换到浅色模式'}).waitFor();
+  assert.equal(await palette(), 'amber');
+  assert.equal(await tone.inputValue(), 'dim');
+  await tone.selectOption('soft');
+  assert.equal(await sampleColor(), soft);
   await page.locator('#siteTheme').selectOption('system');
   await page.locator('html[data-theme=light]').waitFor();
+  await page.getByRole('radio', {name:'松林绿'}).check();
+  assert.equal(await theme(), 'light');
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.locator('html[data-theme=dark]').waitFor();
+  assert.equal(await palette(), 'pine');
   await page.getByRole('button', {name:'切换到浅色模式'}).click();
   await page.setViewportSize({width: 390, height: 844});
   await page.goto('/articles/algorithm-competition/index.html');
   assert.equal(await theme(), 'light');
+  assert.equal(await palette(), 'pine');
   await page.locator('.book-link').first().click();
   await page.waitForURL('**/articles/algorithm-competition/ch01.html');
   await page.locator('.finder-trigger').waitFor();
+  const readingFont = () => page.locator('.doc-lead, .pts li').evaluateAll(
+    elements => elements.map(el => getComputedStyle(el).fontFamily),
+  );
+  const lightFonts = await readingFont();
+  assert.ok(lightFonts.length > 0);
+  await page.getByRole('button', { name: '切换到暗色模式' }).click();
+  assert.deepEqual(await readingFont(), lightFonts);
+  await page.getByRole('button', { name: '切换到浅色模式' }).click();
   await page.locator('.nav-toggle').click();
   await page.locator('.topbar a[aria-current="page"]').waitFor();
   await page.keyboard.press('Escape');

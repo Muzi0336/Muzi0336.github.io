@@ -1,28 +1,83 @@
-/* Resolve both the atlas and the older lesson/problem vocabulary on the same
-   element: legacy pages may still declare their own variables on :root. */
+/* The settings previews use the same tokens as the document. */
+[data-palette="graphite"] {
+  --night-panel: #232427;
+  --night-raised: #2d2f33;
+  --night-ink: #d2d2d0;
+  --night-text: #bdbdbb;
+  --night-muted: #9da0a7;
+  --night-line: #3a3c41;
+  --night-strong: #787b84;
+  --night-accent: #b8c9ec;
+  --night-warm: #f0aa87;
+}
+[data-palette="ocean"] {
+  --night-panel: #142537;
+  --night-raised: #1c3248;
+  --night-ink: #ccd9e4;
+  --night-text: #b1c3d2;
+  --night-muted: #95aabe;
+  --night-line: #2c4359;
+  --night-strong: #6185a4;
+  --night-accent: #80cbff;
+  --night-warm: #ffac87;
+}
+[data-palette="pine"] {
+  --night-panel: #192c27;
+  --night-raised: #233a33;
+  --night-ink: #cedbd3;
+  --night-text: #b4c6bc;
+  --night-muted: #96afa4;
+  --night-line: #324940;
+  --night-strong: #6c9181;
+  --night-accent: #89dab6;
+  --night-warm: #efbc82;
+}
+[data-palette="amber"] {
+  --night-panel: #302722;
+  --night-raised: #3d322b;
+  --night-ink: #e1d2bf;
+  --night-text: #cbbba9;
+  --night-muted: #b5a191;
+  --night-line: #4c3e35;
+  --night-strong: #977f6e;
+  --night-accent: #f2bf7f;
+  --night-warm: #ff9e87;
+}
+
+/* Adjust text only. Keep the surface, focus rings and status colors stable. */
+html[data-text-tone="dim"] [data-palette], html[data-text-tone="dim"] {
+  --tone-ink: color-mix(in srgb, var(--night-ink) 88%, var(--night-ground));
+  --tone-text: color-mix(in srgb, var(--night-text) 90%, var(--night-ground));
+}
+html[data-text-tone="bright"] [data-palette], html[data-text-tone="bright"] {
+  --tone-ink: color-mix(in srgb, var(--night-ink), white);
+  --tone-text: color-mix(in srgb, var(--night-text) 70%, white);
+}
+
 html { color-scheme: light; }
 html[data-theme="dark"] {
   color-scheme: dark;
-  background: #111827;
+  background: var(--night-ground);
 }
+/* Resolve legacy aliases on the body since lessons can redefine :root. */
 html[data-theme="dark"] body.portal-page {
-  --portal-ground: #111827;
-  --portal-surface: #1a2436;
-  --portal-surface-2: #253147;
-  --portal-workbench: #151e2f;
-  --portal-ink: #f4f3ec;
-  --portal-text: #d3dae7;
-  --portal-muted: #aab7ca;
-  --portal-line: #36445b;
-  --portal-line-strong: #677b98;
-  --portal-accent: #99b9ff;
-  --portal-accent-soft: #253c62;
+  --portal-ground: var(--night-ground);
+  --portal-surface: var(--night-panel);
+  --portal-surface-2: var(--night-raised);
+  --portal-workbench: color-mix(in srgb, var(--night-ground), var(--night-panel));
+  --portal-ink: var(--tone-ink, var(--night-ink));
+  --portal-text: var(--tone-text, var(--night-text));
+  --portal-muted: var(--night-muted);
+  --portal-line: var(--night-line);
+  --portal-line-strong: var(--night-strong);
+  --portal-accent: var(--night-accent);
+  --portal-accent-soft: color-mix(in srgb, var(--night-accent) 15%, var(--night-panel));
   --portal-blue: var(--portal-accent);
   --portal-blue-soft: var(--portal-accent-soft);
-  --portal-warm: #ffa47a;
-  --portal-warm-soft: #492e29;
-  --portal-code: #0c1323;
-  --portal-code-muted: #aab7ca;
+  --portal-warm: var(--night-warm);
+  --portal-warm-soft: color-mix(in srgb, var(--night-warm) 14%, var(--night-panel));
+  --portal-code: color-mix(in srgb, var(--night-ground) 74%, black);
+  --portal-code-muted: var(--night-muted);
   --portal-paper: var(--portal-surface);
   --paper: var(--portal-ground);
   --paper-2: var(--portal-surface);
@@ -33,10 +88,11 @@ html[data-theme="dark"] body.portal-page {
   --line: var(--portal-line);
   --line-2: var(--portal-line-strong);
   --accent: var(--portal-accent);
-  --accent-2: #bdd2ff;
+  --accent-2: color-mix(in srgb, var(--night-accent) 65%, white);
   --accent-soft: var(--portal-accent-soft);
   --accent-dim: var(--accent-2);
-  --wash: #a4baff12;
+  --wash: color-mix(in srgb, var(--night-accent) 9%, transparent);
+  --selection: color-mix(in srgb, var(--night-accent) 23%, var(--night-ground));
   --bg: var(--paper);
   --card: var(--paper-2);
   --bg-card: var(--paper-2);
@@ -50,22 +106,32 @@ html[data-theme="dark"] body.portal-page {
   --ok: #84dab5;
   --wrong: #ff9a94;
   --green: var(--ok);
-  --green-bg: #193e36;
+  --green-bg: color-mix(in srgb, var(--ok) 13%, var(--paper-2));
   --red: var(--wrong);
-  --red-bg: #492930;
+  --red-bg: color-mix(in srgb, var(--wrong) 13%, var(--paper-2));
   --blue: var(--accent);
   --blue-bg: var(--accent-soft);
   --purple-bg: #342d4c;
   --gold: #f6c37c;
   --gold-dim: var(--gold);
-  --gold-glow: #44351e;
+  --gold-glow: color-mix(in srgb, var(--gold) 13%, var(--paper-2));
   --shadow: 0 6px 24px #0003;
   background: var(--paper);
   color: var(--ink);
 }
-html[data-theme="dark"] ::selection { background: #405d92; color: white; }
+html[data-theme="dark"] ::selection { background: var(--selection); color: var(--night-ink); }
+html[data-theme="dark"] .portal-page :is(.docmain, .course-reader, .reading-page .portal-main,
+  .track-content, .demo-conversation, .demo-answer, .pd-paper, .pd-markdown) {
+  color: var(--ink-2);
+}
+html[data-theme="dark"] .portal-page :is(.docmain, .pd-paper, .pd-markdown) :is(h2, h3, strong) { color: var(--ink); }
+html[data-theme="dark"] .portal-page :is(.topbar, .portal-footer, .atlas-desk, .atlas-tools, .portal-section,
+  .competition-board, .detail-ledger section, .archive-filter, .set-sec-head, .review-detail) { border-color: var(--line); }
+html[data-theme="dark"] .portal-page .set-side a.active { color: var(--accent); background: var(--accent-soft); border-color: transparent; }
+html[data-theme="dark"] .set-state .dot.ok { background: var(--ok); border-color: var(--ok); }
+html[data-theme="dark"] .ask-page .demo-code { background: var(--portal-code); color: var(--ink); }
 html[data-theme="dark"] :is(input, textarea)::placeholder { color: var(--muted); opacity: 1; }
-html[data-theme="dark"] .portal-page :is(.ink-action, .paper-action:hover, .set-side a.active),
+html[data-theme="dark"] .portal-page :is(.ink-action, .paper-action:hover),
 html[data-theme="dark"] .course-reader .unit > .toggle-label { color: var(--paper); }
 html[data-theme="dark"] :is(.portal-state.open, .portal-state.active, .set-test-status.ok, .set-provider-note.ok) { color: var(--ok); }
 html[data-theme="dark"] :is(.set-test-status.bad, .wbtn.danger) { color: var(--wrong); }
@@ -78,8 +144,18 @@ html[data-theme="dark"] :is(.review-hero .hero-stats, .review-page .review-nativ
 html[data-theme="dark"] .set-actions button.primary:hover { background: var(--accent); }
 html[data-theme="dark"] .book-list .spine { color: color-mix(in srgb, var(--binding), white 55%); }
 html[data-theme="dark"] .algo-shelf svg { color: #233965; }
+html[data-theme="dark"] :is(.atlas-print, .chapter-mark) {
+  --print-face: color-mix(in srgb, var(--accent) 68%, var(--paper));
+  --print-side: color-mix(in srgb, var(--accent) 36%, var(--paper));
+  --print-shadow: color-mix(in srgb, var(--accent) 17%, var(--paper));
+  --print-detail: var(--line-2);
+  --print-top: var(--accent);
+  --print-paper: var(--ink);
+  --print-sun: color-mix(in srgb, var(--portal-warm) 90%, var(--paper));
+  --print-shade: color-mix(in srgb, var(--portal-warm) 58%, var(--paper));
+}
 html[data-theme="dark"] #atlas-floor path { stroke: var(--accent); }
-html[data-theme="dark"] #atlas-lines path { stroke: #6388ef; }
+html[data-theme="dark"] #atlas-lines path { stroke: var(--accent); }
 
 /* Shared top bar. Without hydration the links stay visible as a plain list. */
 .theme-toggle, .topbar .nav svg { display: none; }
@@ -98,7 +174,6 @@ html[data-theme="dark"] #atlas-lines path { stroke: #6388ef; }
   background: var(--portal-accent-soft);
   color: var(--accent);
 }
-.set-profile-form .set-actions + .set-field { margin-top: 20px; }
 @media (min-width: 761px) and (max-width: 930px) {
   .portal-page .topbar .nav { gap: 12px; }
   .portal-page .topbar .nav a { font-size: 14px; }

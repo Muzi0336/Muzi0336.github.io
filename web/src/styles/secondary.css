@@ -101,6 +101,8 @@
 
 /* The original teaching materials include their own stylesheets and inline
    examples. Theme the reader chrome without inverting images or code samples. */
+html[data-theme="dark"] .course-page .doc-meta .chip { background: var(--paper-2); color: var(--ink-2); border-color: var(--line); }
+html[data-theme="dark"] .course-page .pts li { font-size: 1rem; }
 html[data-theme="dark"] .course-page .pts li,
 html[data-theme="dark"] .course-reader .explain { color: var(--ink-2); }
 html[data-theme="dark"] .pts strong { color: var(--ink); }
@@ -116,8 +118,9 @@ html[data-theme="dark"] .course-reader.frontend :is(.demo, .demo-box, .demo .res
   border-color: var(--line-2);
 }
 html[data-theme="dark"] .course-reader.frontend :is(th, td) { border-color: var(--line-2); }
-html[data-theme="dark"] .course-reader.frontend :is(th, .demo button, .slider-controls button) { background: #315994; color: white; }
-html[data-theme="dark"] .course-reader.frontend :is(.demo button, .slider-controls button):hover { background: #386bac; }
+html[data-theme="dark"] .course-reader.frontend th { background: var(--accent-soft); color: var(--ink); }
+html[data-theme="dark"] .course-reader.frontend :is(.demo button, .slider-controls button) { background: var(--accent); color: var(--paper); }
+html[data-theme="dark"] .course-reader.frontend :is(.demo button, .slider-controls button):hover { background: var(--accent-2); }
 html[data-theme="dark"] .frontend .demo-label { color: var(--muted); }
 html[data-theme="dark"] .frontend .tip-box { color: var(--ink-2); background: var(--gold-glow); border-color: var(--gold); }
 html[data-theme="dark"] .frontend .tip-box strong { color: var(--gold); }

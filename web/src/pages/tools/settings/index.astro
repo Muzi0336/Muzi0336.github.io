@@ -1,6 +1,7 @@
 ---
 import Site from "../../../layouts/Site.astro";
 import AiSettings from "../../../components/AiSettings.vue";
+import AppearanceSettings from "../../../components/AppearanceSettings.vue";
 import Backup from "../../../components/Backup.vue";
 import ProfileSettings from "../../../components/ProfileSettings.vue";
 import SettingsBackLink from "../../../components/SettingsBackLink.vue";
@@ -19,6 +20,7 @@ import "../../../styles/settings.css";
     <div class="set-layout">
       <aside class="set-side">
         <span class="set-side-label">SETTINGS</span>
+        <a href="#appearance">页面外观</a>
         <a href="#ai">AI 助教</a>
         <a href="#profile">学习偏好</a>
         <a href="#data">数据与隐私</a>
@@ -27,6 +29,10 @@ import "../../../styles/settings.css";
       </aside>
 
       <div class="set-content">
+        <section class="set-sec" id="appearance">
+          <AppearanceSettings client:load />
+        </section>
+
         <section class="set-sec" id="ai">
           <header class="set-sec-head"><span class="set-sec-no">01 / AI</span><h2>AI 助教</h2></header>
           <p class="set-sec-desc">用于题目详情页的「问 AI」「AI 解析」「AI 核对代码」。目前已接入计挑赛、蓝桥杯题目页与算法题页；未配置时不影响找题、练习和错题复习。接口须为 OpenAI 兼容格式，API 请求会由浏览器直接发给你填写的供应商，可能产生用量费用。</p>
@@ -103,6 +109,11 @@ import "../../../styles/settings.css";
   .settings-page .portal-main {
     max-width: none;
     padding: 0;
+  }
+
+  .settings-page #appearance {
+    padding-bottom: 0;
+    border-bottom: 0;
   }
 
   .settings-page .candidate-backup {

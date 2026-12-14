@@ -26,6 +26,7 @@ const destinations = [
   ['学习资料', '全部章节索引', '/knowledge.html#notes', '笔记 教程'],
   ['学习资料', '校内课程', '/knowledge.html#courses', '学校 专业'],
   ['工具', 'AI 问学', '/ai.html#demo', '人工智能 提示 追问 答疑'],
+  ['设置', '页面外观', '/tools/settings/index.html#appearance', '主题 夜间 深色 暗色 浅色 配色 跟随系统'],
   ['设置', '配置 AI 接口', '/tools/settings/index.html#ai', '密钥 模型 key'],
   ['设置', '学习偏好', '/tools/settings/index.html#profile', '专业 轮换'],
   ['设置', '备份与恢复', '/tools/settings/index.html#data', '导入 导出 数据 缓存'],

@@ -2,6 +2,7 @@
 import "../styles/site.css";
 import "../styles/ink.css";
 import "../styles/theme.css";
+import { palettes } from "../data/palettes";
 import SiteHeader from "../components/SiteHeader.vue";
 import GithubStars from "../components/GithubStars.vue";
 interface Props {
@@ -70,15 +71,24 @@ const selectedFooter = credit ?? (footer
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f8f4e9" />
-    <script is:inline>
+    <script is:inline data-palettes={JSON.stringify(palettes)}>
       (() => {
-        let saved;
-        try { saved = localStorage.getItem('zyyc.theme'); } catch {}
+        const choices = JSON.parse(document.currentScript.getAttribute('data-palettes'));
+        let saved, paletteId, tone;
+        try {
+          saved = localStorage.getItem('zyyc.theme');
+          paletteId = localStorage.getItem('zyyc.darkPalette');
+          tone = localStorage.getItem('zyyc.darkText');
+        } catch {}
         const root = document.documentElement;
+        const palette = choices.find(p => p.id === paletteId) ?? choices[0];
+        root.dataset.palette = palette.id;
+        root.dataset.textTone = tone === 'dim' || tone === 'bright' ? tone : 'soft';
+        root.style.setProperty('--night-ground', palette.ground);
         const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         root.dataset.preference = saved === 'light' || saved === 'dark' ? saved : 'system';
         root.dataset.theme = root.dataset.preference === 'system' ? system : saved;
-        document.querySelector('meta[name=theme-color]').content = root.dataset.theme === 'dark' ? '#111827' : '#f8f4e9';
+        if (root.dataset.theme === 'dark') document.querySelector('meta[name=theme-color]').content = palette.ground;
       })();
     </script>
     <slot name="head" />

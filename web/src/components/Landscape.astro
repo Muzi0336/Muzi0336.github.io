@@ -5,33 +5,33 @@ const steps = Array.from({ length: 8 }, (_, i) => `translate(${114 + i * 28} ${3
 <svg class="atlas-print" viewBox="0 0 640 396" fill="none" aria-hidden="true">
   <defs>
     <pattern id="atlas-lines" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(26)"><path d="M0 0V5" stroke="#2544ac" stroke-width="1.4"/></pattern>
-    <pattern id="atlas-dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#1a3999"/></pattern>
+    <pattern id="atlas-dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="var(--print-side, #1a3999)"/></pattern>
     <pattern id="atlas-floor" width="56" height="28" patternUnits="userSpaceOnUse"><path d="M0 14 28 0l28 14-28 14z" stroke="#23336c" stroke-width=".8" opacity=".35"/></pattern>
   </defs>
   <path d="m17 284 280-140 326 163-195 84H218Z" fill="url(#atlas-floor)"/>
-  <circle cx="433" cy="155" r="123" fill="#ff6a36"/>
+  <circle cx="433" cy="155" r="123" fill="var(--print-sun, #ff6a36)"/>
   <path d="m56 285 127-64 338 101-120 60Z" fill="url(#atlas-lines)"/>
   <g class="gate">
-    <path d="M256 235V115a91 91 0 0 1 182 0v164l-40 20V142a47 47 0 0 0-94 0v111Z" fill="#152d87"/>
-    <path d="M217 259V135a91 91 0 0 1 182 0v164l-49-24V143a42 42 0 0 0-84 0v141Z" fill="#3457dd"/>
-    <path d="M266 284V143a42 42 0 0 1 68-33q-30-3-30 32v122Z" fill="#111f50"/>
+    <path d="M256 235V115a91 91 0 0 1 182 0v164l-40 20V142a47 47 0 0 0-94 0v111Z" fill="var(--print-side, #152d87)"/>
+    <path d="M217 259V135a91 91 0 0 1 182 0v164l-49-24V143a42 42 0 0 0-84 0v141Z" fill="var(--print-face, #3457dd)"/>
+    <path d="M266 284V143a42 42 0 0 1 68-33q-30-3-30 32v122Z" fill="var(--print-shadow, #111f50)"/>
     <path d="M217 259V135a91 91 0 0 1 182 0v164l-49-24V143a42 42 0 0 0-84 0v141Z" fill="url(#atlas-dots)" opacity=".64"/>
   </g>
-  <path d="m100 324 213-181 83 43-163 177Z" fill="#162965"/>
+  <path d="m100 324 213-181 83 43-163 177Z" fill="var(--print-shadow, #162965)"/>
   {steps.map((tr,i) => <g transform={tr}><g class="flight-step" style={`animation-delay:${i*46}ms`}>
-    <path d="m0 0 32-16 76 38-32 16Z" fill="#fff9e8" stroke="#192f83" stroke-width="1.2"/>
-    <path d="m0 0 76 38v13L0 13Z" fill="#2d4dce" stroke="#172c79"/>
-    <path d="m76 38 32-16v13L76 51Z" fill="#10235b"/>
+    <path d="m0 0 32-16 76 38-32 16Z" fill="var(--print-paper, #fff9e8)" stroke="var(--print-shadow, #192f83)" stroke-width="1.2"/>
+    <path d="m0 0 76 38v13L0 13Z" fill="var(--print-face, #2d4dce)" stroke="var(--print-shadow, #172c79)"/>
+    <path d="m76 38 32-16v13L76 51Z" fill="var(--print-shadow, #10235b)"/>
   </g></g>)}
-  <path d="m396 183 82-41 91 45v105l-82 41-91-46Z" fill="#152d87"/>
-  <path d="m396 183 91 45v105l-91-46Z" fill="#3153d6"/>
-  <path d="m396 183 82-41 91 45-82 41Z" fill="#b2c6fa"/>
-  <path d="m417 193 61-30 70 34m-112 6 42-20 50 24m-73 5 23-10 31 15" stroke="#193577" stroke-width="1.3"/>
-  <path d="M423 301v-43c0-32 39-15 39 15v47Z" fill="#10235b"/>
-  <path d="m508 256 39-19m-39 31 39-19m-39 31 39-19m-39 31 39-19" stroke="#f8f3e7" stroke-width="3"/>
+  <path d="m396 183 82-41 91 45v105l-82 41-91-46Z" fill="var(--print-side, #152d87)"/>
+  <path d="m396 183 91 45v105l-91-46Z" fill="var(--print-face, #3153d6)"/>
+  <path d="m396 183 82-41 91 45-82 41Z" fill="var(--print-top, #b2c6fa)"/>
+  <path d="m417 193 61-30 70 34m-112 6 42-20 50 24m-73 5 23-10 31 15" stroke="var(--print-shadow, #193577)" stroke-width="1.3"/>
+  <path d="M423 301v-43c0-32 39-15 39 15v47Z" fill="var(--print-shadow, #10235b)"/>
+  <path d="m508 256 39-19m-39 31 39-19m-39 31 39-19m-39 31 39-19" stroke="var(--print-paper, #f8f3e7)" stroke-width="3"/>
   <ellipse cx="354" cy="353" rx="48" ry="9" fill="url(#atlas-dots)"/>
-  <g class="orb"><circle cx="345" cy="316" r="34" fill="#fc6c34"/><path d="M313 327q49 14 60-31a34 34 0 0 1-60 31" fill="#c93c22"/></g>
-  <path class="air-route" d="M75 234C-10 114 164 43 176 131S9 171 127 106C225 53 342 209 502 65" stroke="#152c70" stroke-width="2" stroke-dasharray="6 6"/>
-  <g class="plane"><path d="m458 53 139-40-78 96-5-39Z" fill="#fffbed" stroke="#13275c" stroke-width="2"/><path d="m514 70 83-57-99 47-4 35Z" fill="#17337f"/><path d="m514 70-20 25 23-10Z" fill="#fa6e35"/></g>
-  <path d="M79 80h28M93 66v28m480 40h27m-13-14v28M150 223h22m-11-11v22" stroke="#1c3475" stroke-width="2"/>
+  <g class="orb"><circle cx="345" cy="316" r="34" fill="var(--print-sun, #fc6c34)"/><path d="M313 327q49 14 60-31a34 34 0 0 1-60 31" fill="var(--print-shade, #c93c22)"/></g>
+  <path class="air-route" d="M75 234C-10 114 164 43 176 131S9 171 127 106C225 53 342 209 502 65" stroke="var(--print-detail, #152c70)" stroke-width="2" stroke-dasharray="6 6"/>
+  <g class="plane"><path d="m458 53 139-40-78 96-5-39Z" fill="var(--print-paper, #fffbed)" stroke="var(--print-shadow, #13275c)" stroke-width="2"/><path d="m514 70 83-57-99 47-4 35Z" fill="var(--print-side, #17337f)"/><path d="m514 70-20 25 23-10Z" fill="var(--print-sun, #fa6e35)"/></g>
+  <path d="M79 80h28M93 66v28m480 40h27m-13-14v28M150 223h22m-11-11v22" stroke="var(--print-detail, #1c3475)" stroke-width="2"/>
 </svg>

@@ -802,6 +802,10 @@ body.portal-page.desk-active .topbar {
   }
 }
 
+html[data-theme="dark"] .pd .pd-paper { font-size: 1rem; }
+html[data-theme="dark"] .pd .pd-paper :is(p, li) { line-height: 1.9; }
+html[data-theme="dark"] .pd .pd-markdown { font-size: 0.9375rem; line-height: 1.8; }
+html[data-theme="dark"] .pd .cm-editor { font-size: 0.9375rem; color: var(--ink-2); }
 html[data-theme="dark"] .pd .cm-content { caret-color: var(--ink); }
 html[data-theme="dark"] .pd .cm-cursor { border-color: var(--ink); }
 html[data-theme="dark"] .pd .cm-tooltip { background: var(--paper-3); color: var(--ink); border-color: var(--line-2); }
