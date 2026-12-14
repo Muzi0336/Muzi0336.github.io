@@ -140,8 +140,23 @@ try {
   await btn('核对输出').click();
   await p.locator('.pd-result').getByText('输出不一致', { exact: true }).waitFor();
   let calls = 0;
+  const question = '我啥也不会，按照步骤一步一步讲解';
+  const explanation = '1. 先用长度为 2 的例子解释题意。\n\n2. 推导相邻元素的关系。\n\n3. 说明如何统计答案。';
   await p.route('https://ai.invalid/**', async (route) => {
     calls++;
+    const { messages, max_tokens } = route.request().postDataJSON();
+    if (calls === 4 || calls === 5) {
+      assert.equal(messages.at(-1).content, question);
+      assert.match(JSON.parse(messages[1].content).statement, /循环右移/);
+      assert.match(messages[0].content, /一步步推导/);
+      assert.ok(max_tokens > 1600);
+      return route.fulfill({ json: { choices: [{ message: { content: explanation } }] } });
+    }
+    if (calls === 6) {
+      assert.match(messages[0].content, /一个能动手验证的下一步提示/);
+      return route.fulfill({ json: { choices: [{ message: { content: '先举一个长度为 2 的例子。' } }] } });
+    }
+    assert.match(messages[0].content, /只返回 JSON/);
     if (calls === 2) return route.fulfill({ json: { choices: [] } });
     if (calls === 3) return route.abort();
     await route.fulfill({
@@ -189,6 +204,17 @@ try {
     .getByText(/无法连接 AI 服务/)
     .waitFor();
   assert.equal(await p.locator('.cm-lintRange-warning').count(), 0);
+  const input = p.getByLabel('向 AI 提问');
+  const advice = p.locator('.pd-advice');
+  await input.fill(question);
+  await btn('发送').click();
+  await advice.getByText(explanation, { exact: true }).waitFor();
+  assert.equal(await advice.textContent(), explanation);
+  await input.press('Enter');
+  await advice.getByText(explanation, { exact: true }).waitFor();
+  await btn('一点思路').click();
+  await advice.getByText('先举一个长度为 2 的例子。', { exact: true }).waitFor();
+  assert.equal(calls, 6);
   await btn('测试用例').click();
   for (const width of [320, 390]) {
     await p.setViewportSize({ width, height: 800 });

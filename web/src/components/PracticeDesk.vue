@@ -34,7 +34,7 @@ import {
   type Outcome,
   type Language,
 } from '../records/practice';
-import { diagnose, enabled, type Finding } from '../data/diagnose';
+import { diagnose, enabled, type AdviceMode, type Finding } from '../data/diagnose';
 import { runPython } from '../data/python';
 import CodeDesk from './CodeDesk.vue';
 import AutoDiagnose from './AutoDiagnose.vue';
@@ -173,7 +173,7 @@ async function start() {
     ratio.value = Math.max(30, Math.min(68, Number(localStorage.getItem('practice.width')) || 46));
   } catch {}
   await nextTick();
-  statement = connectLesson(desk.value!, q.value, () => ask('给我一点思路'));
+  statement = connectLesson(desk.value!, q.value, () => ask('给我一点思路', 'hint'));
   document.body.classList.add('desk-active');
   const legacy = document.querySelector<HTMLElement>('.qwrap,.problem-wrap');
   legacy?.setAttribute('inert', '');
@@ -384,6 +384,7 @@ function record(outcome: Outcome, method: string, output = '', error = '', snap 
       sent.add(fingerprint);
       void ask(
         outcome === 'error' ? '定位报错位置' : outcome === 'mismatch' ? '分析输出差异' : '分析错误原因',
+        'diagnosis',
         true,
       );
     }
@@ -471,7 +472,9 @@ async function verify() {
     snap,
   );
 }
-async function ask(task: string, automatic = false) {
+async function ask(task: string, mode: AdviceMode = 'diagnosis', automatic = false) {
+  task = task.trim();
+  if (!task) return;
   if (!automatic) openPanel('AI 诊断');
   request?.abort();
   const ctrl = (request = new AbortController());
@@ -499,13 +502,14 @@ async function ask(task: string, automatic = false) {
       },
       previous,
       ctrl.signal,
+      mode,
     );
     if (request !== ctrl || ctrl.signal.aborted) return;
     hints.add('AI');
     summary.value = answer.summary;
     issues.value = answer.issues;
     if (a) {
-      a.diagnosis = answer.summary;
+      if (mode === 'diagnosis') a.diagnosis = answer.summary;
       if (!a.aids.includes('AI')) a.aids.push('AI');
       a.updated = Date.now();
       void persist(a);
@@ -635,7 +639,7 @@ function jump(line: number) {
           </details>
         </div>
         <div v-show="tab === '题解'" class="pd-scroll pd-paper" @click="hints.add('提示')">
-          <button class="pd-ai" @click="ask('给我一点思路')"><Sparkles />先给我一点思路</button>
+          <button class="pd-ai" @click="ask('给我一点思路', 'hint')"><Sparkles />先给我一点思路</button>
           <div data-slot="solution"></div>
         </div>
         <div v-show="tab === '自测与演示'" class="pd-scroll pd-paper" data-slot="lesson"></div>
@@ -814,16 +818,16 @@ function jump(line: number) {
               ><small>AI 推测，不是判题</small>
             </div>
             <div class="pd-row">
-              <button @click="ask('给我一点思路')">一点思路</button
+              <button @click="ask('给我一点思路', 'hint')">一点思路</button
               ><button v-if="prior" @click="ask('对比前几次尝试，找出共同问题')">对比之前的尝试</button
               ><input
                 v-model="customAsk"
-                placeholder="追问这道题…"
+                placeholder="例如：从零开始逐步讲解这道题"
                 aria-label="向 AI 提问"
-                @keyup.enter="customAsk && ask(customAsk)"
-              /><button :disabled="!customAsk" @click="ask(customAsk)">发送</button>
+                @keyup.enter="ask(customAsk, 'question')"
+              /><button :disabled="!customAsk.trim()" @click="ask(customAsk, 'question')">发送</button>
             </div>
-            <p role="status">{{ thinking ? '分析中…' : adviceError || summary }}</p>
+            <p class="pd-advice" role="status">{{ thinking ? '分析中…' : adviceError || summary }}</p>
             <article v-for="(issue, i) in issues" :key="i" :data-line="issue.line">
               <button v-if="issue.line" @click="jump(issue.line)">第 {{ issue.line }} 行 ↗</button
               ><b>{{ issue.reason }}</b>
@@ -843,7 +847,7 @@ function jump(line: number) {
         </div>
         <div class="pd-actions">
           <button v-if="thinking" @click="request?.abort()">取消诊断</button
-          ><button v-else class="pd-ai" :aria-label="prompt" @click="ask(prompt)">
+          ><button v-else class="pd-ai" :aria-label="prompt" @click="ask(prompt, prompt === '帮我理解题意' ? 'question' : 'diagnosis')">
             <Sparkles /><span>{{ prompt }}</span></button
           ><i />
           <template v-if="!info.single"

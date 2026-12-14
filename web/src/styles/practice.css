@@ -472,6 +472,10 @@ body.portal-page.desk-active .topbar {
   margin: 6px 0;
   white-space: pre-wrap;
 }
+.pd .pd-advice {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .pd .pd-diagnose article {
   border-left: 2px solid #d47641;
   padding-left: 10px;
