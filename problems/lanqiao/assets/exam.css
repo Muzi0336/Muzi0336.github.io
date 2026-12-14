@@ -959,6 +959,28 @@
     color: var(--muted);
 }
 .side-card .sc-body { padding: 4px 14px 10px; }
+.lq-question-info {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    color: var(--ink);
+}
+.lq-question-info :is(th, td) {
+    padding: 7px 10px;
+    border: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+}
+.lq-question-info th {
+    width: 1%;
+    white-space: nowrap;
+    background: var(--paper-2);
+}
+.lq-question-info td { overflow-wrap: anywhere; }
+.lq-question-info a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
 .side-card .row2 {
     display: flex;
     justify-content: space-between;

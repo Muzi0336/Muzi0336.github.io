@@ -301,6 +301,10 @@ body.portal-page.desk-active .topbar {
 .pd .pd-paper summary {
   color: var(--blue);
 }
+.pd .pd-paper .lq-question-info {
+  max-width: 32rem;
+  margin-block: 10px 0;
+}
 .pd .pd-paper .katex-display {
   overflow-x: auto;
   overflow-y: hidden;

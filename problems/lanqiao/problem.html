@@ -344,7 +344,7 @@
                 // 右侧信息
                 var parts = LQ.trackParts(q.tracks);
                 $('#sideId').textContent = LQ.numText(q);
-                $('#sideBody').innerHTML = [
+                var infoRows = [
                     ['题号', LQ.esc(LQ.numText(q))],
                     ['来源', q.src === 'luogu' ? '洛谷题单' : 'Dotcpp'],
                     ['首见年份', q.year],
@@ -353,11 +353,17 @@
                     ['组别', parts.group],
                     ['难度', q.diff + (q.diffRaw && q.diffRaw !== q.diff ? ' · ' + q.diffRaw : '')],
                     ['通过率', LQ.pct(q.pct) + (q.pctFrom === 'luogu' ? '（洛谷口径）' : '（站点口径）')],
-                    ['时限 / 内存', (q.timeLimit || '—') + ' / ' + (q.memLimit || '—')],
-                    ['题目链接', '<a href="' + LQ.esc(q.url) + '" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">打开 ↗</a>']
-                ].map(function (x) {
-                    return '<div class="row2"><span>' + LQ.esc(x[0]) + '</span><b>' + x[1] + '</b></div>';
-                }).join('');
+                    ['时限 / 内存', (q.timeLimit || '—') + ' / ' + (q.memLimit || '—')]
+                ];
+                if (q.tracks && q.tracks.length > 1) infoRows.splice(6, 0, ['赛道', q.tracks.join('、')]);
+                $('#sideBody').innerHTML = '<table class="lq-question-info" aria-label="来源与题目信息"><tbody>' +
+                    infoRows.map(function (row) {
+                        return '<tr><th scope="row">' + LQ.esc(row[0]) + '</th><td>' + LQ.esc(row[1]) + '</td></tr>';
+                    }).join('') +
+                    (q.url && /^https?:\/\//i.test(q.url)
+                        ? '<tr><th scope="row">题目链接</th><td><a href="' + LQ.esc(q.url) + '" target="_blank" rel="noopener">查看原题 ↗</a></td></tr>'
+                        : '') +
+                    '</tbody></table>';
 
                 // 错题本
                 var wrongBtn = $('#lqWrong');

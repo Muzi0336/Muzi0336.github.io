@@ -17,6 +17,8 @@ import {
   ListChecks,
   Check,
   GripVertical,
+  Moon,
+  Sun,
 } from 'lucide-vue-next';
 import { adapt, connectLesson, type Question } from '../data/question';
 import {
@@ -37,9 +39,12 @@ import { runPython } from '../data/python';
 import CodeDesk from './CodeDesk.vue';
 import AutoDiagnose from './AutoDiagnose.vue';
 import AttemptHistory from './AttemptHistory.vue';
+import { useTheme } from './useTheme';
 import '../styles/practice.css';
 
 const returnPath = encodeURIComponent(location.pathname + location.search + location.hash);
+const { dark, choose } = useTheme();
+const themeLabel = computed(() => dark.value ? '切换到浅色模式' : '切换到暗色模式');
 const desk = ref<HTMLElement>(),
   split = ref<HTMLElement>(),
   editor = ref<InstanceType<typeof CodeDesk>>();
@@ -562,6 +567,10 @@ function jump(line: number) {
       <button :aria-pressed="focus" @click="focus = !focus">
         <Focus />{{ focus ? '退出专注' : '专注' }}
       </button>
+      <button v-if="focus" type="button" :title="themeLabel" :aria-label="themeLabel" @click="choose(dark ? 'light' : 'dark')">
+        <Sun v-if="dark" aria-hidden="true" />
+        <Moon v-else aria-hidden="true" />
+      </button>
     </nav>
     <nav class="pd-mobile">
       <button
@@ -620,10 +629,9 @@ function jump(line: number) {
           <div data-slot="tail"></div>
           <details>
             <summary>来源与题目信息</summary>
-            <p>{{ q.tracks?.join('、') }}</p>
             <div data-slot="details"></div>
             <p v-if="info.algorithm">题目、解析与演示整理自 ARENA LAB，经作者授权收录。</p>
-            <a v-if="info.source" :href="info.source" target="_blank" rel="noopener">查看原题 ↗</a>
+            <a v-if="info.source && !info.lq" :href="info.source" target="_blank" rel="noopener">查看原题 ↗</a>
           </details>
         </div>
         <div v-show="tab === '题解'" class="pd-scroll pd-paper" @click="hints.add('提示')">
