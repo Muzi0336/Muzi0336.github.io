@@ -29,6 +29,12 @@ export function enabled() {
     return false;
   }
 }
+function codeText(value: string) {
+  return value
+    .trim()
+    .replace(/^```[^\n]*\n?([\s\S]*?)\n?```$/i, '$1')
+    .trimEnd();
+}
 export function parseAdvice(text: string, code: string) {
   const lines = code.split('\n');
   const fallback = { summary: text, issues: [] as Finding[] };
@@ -38,7 +44,7 @@ export function parseAdvice(text: string, code: string) {
     const issues: Finding[] = data.issues.slice(0, 10).flatMap((v: Finding) => {
       if (!v || typeof v.reason !== 'string') return [];
       const line = Number(v.line),
-        snippet = typeof v.snippet === 'string' ? v.snippet.trim() : '';
+        snippet = typeof v.snippet === 'string' ? codeText(v.snippet) : '';
       const valid =
         Number.isInteger(line) &&
         line >= 1 &&
@@ -52,7 +58,7 @@ export function parseAdvice(text: string, code: string) {
           reason: v.reason,
           test: String(v.test || ''),
           hint: String(v.hint || ''),
-          fix: String(v.fix || ''),
+          fix: codeText(String(v.fix || '')),
         },
       ];
     });

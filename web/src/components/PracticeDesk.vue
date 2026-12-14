@@ -35,6 +35,7 @@ import {
   type Language,
 } from '../records/practice';
 import { diagnose, enabled, type AdviceMode, type Finding } from '../data/diagnose';
+import { markdownToText } from '../data/markdown';
 import { runPython } from '../data/python';
 import CodeDesk from './CodeDesk.vue';
 import AutoDiagnose from './AutoDiagnose.vue';
@@ -91,7 +92,7 @@ const auto = ref(false),
   customAsk = ref('');
 const marks = computed(() => [
   ...(failureLine.value ? [{ line: failureLine.value, reason: 'Python 运行错误', actual: true }] : []),
-  ...issues.value.flatMap((i) => (i.line ? [{ line: i.line, reason: i.reason }] : [])),
+  ...issues.value.flatMap((i) => (i.line ? [{ line: i.line, reason: markdownToText(i.reason) }] : [])),
 ]);
 let statement = '',
   timer = 0,
@@ -835,10 +836,14 @@ function jump(line: number) {
             </div>
             <article v-for="(issue, i) in issues" :key="i" :data-line="issue.line">
               <button v-if="issue.line" @click="jump(issue.line)">第 {{ issue.line }} 行 ↗</button
-              ><b>{{ issue.reason }}</b>
+              ><MarkdownAnswer class="pd-finding-reason" :source="issue.reason" />
               <pre v-if="issue.line">{{ issue.snippet }}</pre>
-              <p v-if="issue.test">验证方法：{{ issue.test }}</p>
-              <p v-if="issue.hint">修改方向：{{ issue.hint }}</p>
+              <div v-if="issue.test" class="pd-finding-copy">
+                <b>验证方法</b><MarkdownAnswer :source="issue.test" />
+              </div>
+              <div v-if="issue.hint" class="pd-finding-copy">
+                <b>修改方向</b><MarkdownAnswer :source="issue.hint" />
+              </div>
               <details v-if="issue.fix">
                 <summary>查看局部修改建议</summary>
                 <pre>{{ issue.fix }}</pre>

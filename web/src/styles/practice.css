@@ -475,41 +475,44 @@ body.portal-page.desk-active .topbar {
 .pd .pd-advice {
   overflow-wrap: anywhere;
 }
-.pd .pd-advice > :first-child {
+.pd .pd-markdown {
+  overflow-wrap: anywhere;
+}
+.pd .pd-markdown > :first-child {
   margin-top: 0;
 }
-.pd .pd-advice > :last-child {
+.pd .pd-markdown > :last-child {
   margin-bottom: 0;
 }
-.pd .pd-advice :is(p, ul, ol, pre, table, blockquote) {
+.pd .pd-markdown :is(p, ul, ol, pre, table, blockquote) {
   margin: 0 0 9px;
 }
-.pd .pd-advice :is(h1, h2, h3, h4) {
+.pd .pd-markdown :is(h1, h2, h3, h4) {
   margin: 14px 0 6px;
   line-height: 1.35;
 }
-.pd .pd-advice h1 {
+.pd .pd-markdown h1 {
   font-size: 18px;
 }
-.pd .pd-advice h2 {
+.pd .pd-markdown h2 {
   font-size: 17px;
 }
-.pd .pd-advice :is(h3, h4) {
+.pd .pd-markdown :is(h3, h4) {
   font-size: 15px;
 }
-.pd .pd-advice :is(ul, ol) {
+.pd .pd-markdown :is(ul, ol) {
   padding-inline-start: 1.5rem;
 }
-.pd .pd-advice li + li {
+.pd .pd-markdown li + li {
   margin-top: 4px;
 }
-.pd .pd-advice :not(pre) > code {
+.pd .pd-markdown :not(pre) > code {
   padding: 1px 4px;
   border-radius: 4px;
   background: light-dark(#eef1f7, var(--portal-code));
   font: 0.92em/1.5 var(--mono), monospace;
 }
-.pd .pd-advice pre {
+.pd .pd-markdown pre {
   max-width: 100%;
   padding: 10px 12px;
   overflow: auto;
@@ -517,27 +520,27 @@ body.portal-page.desk-active .topbar {
   border-radius: 6px;
   background: light-dark(#f6f7fa, var(--portal-code));
 }
-.pd .pd-advice pre code {
+.pd .pd-markdown pre code {
   font: 12.5px/1.6 var(--mono), monospace;
   white-space: pre;
 }
-.pd .pd-advice blockquote {
+.pd .pd-markdown blockquote {
   padding-inline-start: 10px;
   border-inline-start: 2px solid var(--edge);
   color: var(--muted);
 }
-.pd .pd-advice table {
+.pd .pd-markdown table {
   display: block;
   max-width: 100%;
   overflow-x: auto;
   border-collapse: collapse;
 }
-.pd .pd-advice :is(th, td) {
+.pd .pd-markdown :is(th, td) {
   padding: 5px 8px;
   border: 1px solid var(--edge);
   text-align: start;
 }
-.pd .pd-advice hr {
+.pd .pd-markdown hr {
   margin: 12px 0;
   border: 0;
   border-top: 1px solid var(--edge);
@@ -546,6 +549,18 @@ body.portal-page.desk-active .topbar {
   border-left: 2px solid #d47641;
   padding-left: 10px;
   margin: 10px 0;
+}
+.pd .pd-finding-reason {
+  font-weight: 600;
+}
+.pd .pd-finding-copy {
+  margin-top: 7px;
+}
+.pd .pd-finding-copy > b {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--muted);
+  font-size: 12px;
 }
 .pd .pd-diagnose article button {
   color: var(--blue);
@@ -624,6 +639,17 @@ body.portal-page.desk-active .topbar {
 }
 .pd-history small {
   display: block;
+}
+.pd-history-ai {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--edge);
+}
+.pd-history-ai > b {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 12px;
 }
 .pd-history h2,
 .pd-choice h2 {
@@ -779,4 +805,4 @@ body.portal-page.desk-active .topbar {
 html[data-theme="dark"] .pd .cm-content { caret-color: var(--ink); }
 html[data-theme="dark"] .pd .cm-cursor { border-color: var(--ink); }
 html[data-theme="dark"] .pd .cm-tooltip { background: var(--paper-3); color: var(--ink); border-color: var(--line-2); }
-html[data-theme="dark"] .pd .cm-editor .cm-selectionBackground { background: #3a5278; }
+html[data-theme="dark"] .pd .cm-editor .cm-selectionBackground { background: var(--selection); }

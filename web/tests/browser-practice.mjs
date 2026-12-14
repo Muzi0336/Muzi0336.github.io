@@ -178,8 +178,17 @@ print(max(0, y - x + 1))
           {
             message: {
               content: JSON.stringify({
-                summary: '模拟回复',
-                issues: [{ line: 1, snippet: 'int n;', reason: '范围不足' }],
+                summary: '**范围可疑**，先检查整数类型。',
+                issues: [
+                  {
+                    line: 1,
+                    snippet: 'int n;',
+                    reason: '**范围不足**，`int` 可能溢出。',
+                    test: '输入 `2147483648`。',
+                    hint: '改用 `long long`。',
+                    fix: '```cpp\nlong long n;\n```',
+                  },
+                ],
               }),
             },
           },
@@ -201,6 +210,19 @@ print(max(0, y - x + 1))
   await record('未解决');
   await p.locator('.cm-lintRange-warning').first().waitFor();
   assert.equal(calls, 1);
+  await p.locator('.pd-tabs button').filter({ hasText: 'AI 诊断' }).click();
+  const finding = p.locator('.pd-diagnose article').first();
+  await finding.locator('strong').getByText('范围不足', { exact: true }).waitFor();
+  assert.equal(await finding.locator('code').count(), 3);
+  assert.doesNotMatch(await finding.innerText(), /\*\*|`/);
+  assert.equal(await finding.locator('details pre').textContent(), 'long long n;');
+  await shot('diagnosis-markdown');
+  await btn('做题记录').click();
+  const latest = p.locator('.pd-version').first();
+  await latest.locator('summary').click();
+  await latest.locator('.pd-history-ai strong').getByText('范围可疑', { exact: true }).waitFor();
+  await shot('history-markdown');
+  await btn('测试用例').click();
   await record('未解决');
   await p.waitForTimeout(200);
   assert.equal(calls, 1);

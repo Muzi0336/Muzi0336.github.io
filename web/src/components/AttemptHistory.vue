@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue';
 import { diffLines } from 'diff';
 import { failed, outcomes, languages, type Attempt } from '../records/practice';
+import MarkdownAnswer from './MarkdownAnswer.vue';
 const props = defineProps<{ items: Attempt[] }>();
 const first = ref(1),
   second = ref(0);
@@ -62,7 +63,10 @@ const date = (t: number) => new Date(t).toLocaleString('zh-CN', { hour12: false 
       <pre v-if="a.expected">{{ a.expected }}</pre>
       <p v-if="a.output || a.error">实际结果</p>
       <pre v-if="a.output || a.error">{{ a.output }} {{ a.error }}</pre>
-      <p v-if="a.diagnosis">AI 推测 · {{ a.diagnosis }}</p>
+      <div v-if="a.diagnosis" class="pd-history-ai">
+        <b>AI 推测</b>
+        <MarkdownAnswer :source="a.diagnosis" />
+      </div>
     </details>
   </div>
 </template>
