@@ -1,6 +1,7 @@
 ---
 import bookStyles from '../../../../articles/fullstack/assets/book.css?raw';
 import Site from '../../layouts/Site.astro';
+import LearningAiAssets from '../../components/LearningAiAssets.astro';
 import ChapterMark from '../../components/ChapterMark.astro';
 import { guides } from '../../data/guides';
 import { standalone } from '../../data/standalone';
@@ -93,6 +94,9 @@ const topics =
       })
       .join('')}
   />
+  <Fragment slot="head">
+    {reader && <LearningAiAssets />}
+  </Fragment>
   {!reader ? (
     <>
       <header class="page-mast secondary-mast">
@@ -109,6 +113,10 @@ const topics =
           ))}
         </nav>
       </header>
+      <p class="course-ai-note">
+        每篇正文支持「问 AI」：选中一段文字或当前章节，可解释概念、给最小例子或出一道自测题。
+        <a href="/ai.html">了解 AI 问学 ↗</a>
+      </p>
       {groups.map((group, i) => (
         <section id={`group-${i}`} class="portal-section course-group">
           <div class="desk-head">
@@ -168,9 +176,17 @@ const topics =
           {web ? '篇' : '章'}
         </p>
         <h1>{chapter.title}</h1>
-        <a class="text-link" href={guide.href}>
-          全部章节 ↗
-        </a>
+        <div class="reader-actions">
+          <a class="text-link" href={guide.href}>
+            全部章节 ↗
+          </a>
+          <div
+            data-learning-ai="article"
+            data-ai-settings="/tools/settings/index.html#ai"
+            data-ai-content="#lessonBody"
+            data-ai-title={chapter.title}
+          ></div>
+        </div>
       </div>
       {!!outline.length && (
         <nav class="portal-main course-outline" aria-label="本篇目录">
@@ -181,12 +197,13 @@ const topics =
       )}
       {web ? (
         <atlas-reader
+          id="lessonBody"
           role={reader.$('body > main').length ? undefined : 'main'}
           class:list={['course-reader', id, { 'with-index': reader.$('body > nav').length }]}
           set:html={content}
         />
       ) : (
-        <Fragment set:html={content} />
+        <div id="lessonBody" class="course-body" set:html={content} />
       )}
       <nav class="portal-main course-turn" aria-label="翻阅章节">
         {index > 0 && <a href={chapters[index - 1].href}>← {chapters[index - 1].title}</a>}

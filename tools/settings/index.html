@@ -48,7 +48,7 @@
     <div class="set-content">
       <section class="set-sec" id="ai">
         <header class="set-sec-head"><span class="set-sec-no">01 / AI</span><h2>AI 助教</h2></header>
-        <p class="set-sec-desc">用于题目详情页的「问 AI」「AI 解析」「AI 核对代码」。目前已接入计挑赛、蓝桥杯题目页与算法题页；未配置时不影响找题、练习和错题复习。接口须为 OpenAI 兼容格式，API 请求会由浏览器直接发给你填写的供应商，可能产生用量费用。</p>
+        <p class="set-sec-desc">这份配置可用于教程「问 AI」和题目页的 AI 助教。发送时，浏览器会把问题和相关上下文直接发给所选服务商，可能产生用量费用。请选择兼容的接口。</p>
 
         <div class="set-card">
           <div class="set-card-head">
@@ -57,12 +57,16 @@
           </div>
           <div class="set-form">
             <div class="set-field">
-              <label for="setProvider">服务商 <span>选择后自动填入 Base URL，模型名可改</span></label>
+              <label for="setProvider">服务商 <span>选择后自动填入 Base URL；模型可从下拉选择或手动修改</span></label>
               <select id="setProvider"></select>
             </div>
             <div class="set-field">
-              <label for="setModel">模型名 <span>服务商提供的 model id</span></label>
-              <input id="setModel" type="text" spellcheck="false" placeholder="例如 deepseek-chat" autocomplete="off">
+              <label for="setModelPreset">模型选择 <span id="setModelHint">近 6 个月新模型；可在下方直接修改</span></label>
+              <select id="setModelPreset" disabled></select>
+            </div>
+            <div class="set-field wide">
+              <label for="setModel">模型名称 <span>可直接修改为账号可用的 model id</span></label>
+              <input id="setModel" type="text" spellcheck="false" placeholder="例如 deepseek-flash" autocomplete="off">
             </div>
             <div class="set-field wide">
               <label for="setBase">Base URL <span>到 /v1 为止，或完整的 /chat/completions 地址</span></label>

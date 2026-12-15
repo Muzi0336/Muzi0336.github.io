@@ -1,5 +1,5 @@
 /* 站点静态资源缓存：页面与通知索引网络优先，普通静态资源缓存后后台更新。 */
-const CACHE = 'zyyc-static-v24';
+const CACHE = 'zyyc-static-v25';
 const NETWORK_TIMEOUT = 2500;
 const PRECACHE = [
   './',
@@ -36,6 +36,8 @@ const PRECACHE = [
   'assets/hints/hint-ladder.js?v=4',
   'assets/content/markdown.js',
   'assets/ai/quiz-ai.js',
+  'assets/ai/learning-ai.js',
+  'assets/ai/learning-ai.css',
   'assets/records/local-records.js',
   'problems/contest/assets/directory.css',
   'problems/contest/assets/directory.js',

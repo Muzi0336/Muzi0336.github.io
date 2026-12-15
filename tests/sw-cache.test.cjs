@@ -102,6 +102,8 @@ test('service worker cache version and integration assets stay in sync', () => {
   assert.ok(precache.includes('assets/notices/portal.js'));
   assert.ok(precache.includes('assets/hints/hint-ladder.js?v=4'));
   assert.ok(precache.includes('assets/ai/quiz-ai.js'));
+  assert.ok(precache.includes('assets/ai/learning-ai.js'));
+  assert.ok(precache.includes('assets/ai/learning-ai.css'));
   assert.ok(precache.includes('assets/content/markdown.js'));
   assert.ok(precache.includes('assets/records/local-records.js'));
   assert.ok(precache.includes('assets/js/progressive-analysis.js?v=4'));

@@ -1,10 +1,18 @@
 <script setup lang="ts">
 import AutoDiagnose from "./AutoDiagnose.vue";
 import { computed, onMounted, ref } from "vue";
-import { aiProviders, endpoint, normalizeBase, providerForBase } from "../data/ai-providers";
+import {
+  aiProviders,
+  endpoint,
+  hasRecentModels,
+  modelsForProvider,
+  normalizeBase,
+  providerForBase,
+} from "../data/ai-providers";
 
 const CFG_KEY = "contest.ai.config.v1";
 const providerId = ref("");
+const modelPreset = ref("");
 const baseUrl = ref("");
 const model = ref("");
 const apiKey = ref("");
@@ -16,15 +24,38 @@ const maskedKey = computed(() => {
   return apiKey.value.length <= 8 ? "••••" : `${apiKey.value.slice(0, 3)}…${apiKey.value.slice(-4)}`;
 });
 const selectedProvider = computed(() => aiProviders.find((provider) => provider.id === providerId.value) ?? null);
+const providerModels = computed(() =>
+  selectedProvider.value ? modelsForProvider(selectedProvider.value) : [],
+);
+const modelSelectHint = computed(() => {
+  if (!selectedProvider.value) return "自定义接口请手动填写";
+  if (selectedProvider.value.aggregator) return `当前最新 ${providerModels.value.length} 款，可手动修改`;
+  if (!hasRecentModels(selectedProvider.value)) return "近 6 个月暂无 API 新品，显示当前可用型号";
+  return "近 6 个月新模型，可手动修改";
+});
 const providerNote = computed(() => {
-  if (!selectedProvider.value) return "自定义 Base URL 需到 /v1 为止，或填写完整的 /chat/completions 地址。";
-  if (selectedProvider.value.cors === "warn") return "当前网络实测超时，浏览器 CORS 未确认；需要能访问 api.openai.com 的网络或代理。";
-  return "已实测浏览器可直连；模型名可按账号可用模型修改。";
+  if (!selectedProvider.value) {
+    return "自定义接口：Base URL 需到 /v1 为止，或填写完整的 /chat/completions 地址；请在下方手动填写模型名称。";
+  }
+  const note = selectedProvider.value.aggregator
+    ? `聚合平台列出当前最新 ${providerModels.value.length} 个模型；可从下拉选择，也可直接手动修改模型名称。`
+    : hasRecentModels(selectedProvider.value)
+      ? "已列出近 6 个月新模型；可从下拉选择，也可直接手动修改模型名称。"
+      : "该厂商近 6 个月暂无公开 API 新品，下拉保留当前可用型号；也可直接手动修改模型名称。";
+  if (selectedProvider.value.cors === "warn") {
+    return `当前网络实测超时，浏览器 CORS 未确认；需要能访问该接口的网络或代理。${note}`;
+  }
+  return note;
 });
 
 function setStatus(message: string, kind: "" | "ok" | "bad" | "busy" = "") {
   status.value = message;
   statusKind.value = kind;
+}
+
+function syncModelPreset() {
+  const current = model.value.trim();
+  modelPreset.value = providerModels.value.some((item) => item.id === current) ? current : "";
 }
 
 function load() {
@@ -34,16 +65,33 @@ function load() {
     model.value = typeof raw.model === "string" ? raw.model : "";
     apiKey.value = typeof raw.apiKey === "string" ? raw.apiKey : "";
     providerId.value = providerForBase(baseUrl.value)?.id ?? "";
+    syncModelPreset();
   } catch {
     setStatus("本机 AI 配置格式无效，为保护现有数据没有覆盖它。", "bad");
   }
 }
 
 function chooseProvider() {
-  if (!selectedProvider.value) return;
+  if (!selectedProvider.value) {
+    modelPreset.value = "";
+    setStatus("");
+    return;
+  }
   baseUrl.value = selectedProvider.value.base;
-  model.value = selectedProvider.value.model;
+  model.value = providerModels.value[0]?.id ?? "";
+  modelPreset.value = model.value;
   setStatus("");
+}
+
+function chooseModelPreset() {
+  if (!modelPreset.value) return;
+  model.value = modelPreset.value;
+  setStatus("");
+}
+
+function syncPresetFromModel() {
+  syncModelPreset();
+  if (status.value) setStatus("");
 }
 
 function currentConfig() {
@@ -66,6 +114,7 @@ function save() {
     model.value = next.model;
     apiKey.value = next.apiKey;
     providerId.value = providerForBase(next.baseUrl)?.id ?? "";
+    syncModelPreset();
     window.dispatchEvent(new Event("ai-config"));
     setStatus("已保存到当前浏览器。", "ok");
   } catch {
@@ -126,7 +175,7 @@ onMounted(load);
     </div>
     <div class="set-form">
       <div class="set-field">
-        <label for="setProvider">服务商 <span>选择后自动填入 Base URL，模型名可改</span></label>
+        <label for="setProvider">服务商 <span>选择后自动填入 Base URL；模型可从下拉选择或手动修改</span></label>
         <select id="setProvider" v-model="providerId" @change="chooseProvider">
           <option value="">自定义 / 手动填写</option>
           <option v-for="provider in aiProviders" :key="provider.id" :value="provider.id">
@@ -135,8 +184,31 @@ onMounted(load);
         </select>
       </div>
       <div class="set-field">
-        <label for="setModel">模型名 <span>服务商提供的 model id</span></label>
-        <input id="setModel" v-model="model" type="text" spellcheck="false" placeholder="例如 deepseek-chat" autocomplete="off" />
+        <label for="setModelPreset">模型选择 <span>{{ modelSelectHint }}</span></label>
+        <select
+          id="setModelPreset"
+          v-model="modelPreset"
+          :disabled="!providerModels.length"
+          @change="chooseModelPreset"
+        >
+          <option v-if="!providerModels.length" value="">自定义接口请手动填写</option>
+          <option v-else value="">手动模型 / 请选择</option>
+          <option v-for="item in providerModels" :key="item.id" :value="item.id">
+            {{ item.label }} · {{ item.releasedAt }}
+          </option>
+        </select>
+      </div>
+      <div class="set-field wide">
+        <label for="setModel">模型名称 <span>可直接修改为账号可用的 model id</span></label>
+        <input
+          id="setModel"
+          v-model="model"
+          type="text"
+          spellcheck="false"
+          placeholder="例如 deepseek-flash"
+          autocomplete="off"
+          @input="syncPresetFromModel"
+        />
       </div>
       <div class="set-field wide">
         <label for="setBase">Base URL <span>到 /v1 为止，或完整的 /chat/completions 地址</span></label>

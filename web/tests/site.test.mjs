@@ -44,6 +44,12 @@ test('standalone pages keep the shared header, footer, section and public links'
       assert.equal($('.course-reader script[src$="/js/site.js"]').length, 1, path);
       assert.equal($('body > .unit, body > .content').length, 0, path);
     }
+    if (path.startsWith('articles/') && !path.endsWith('/index.html')) {
+      const assistant = $('[data-learning-ai="article"]');
+      assert.equal(assistant.length, 1, path);
+      const content = assistant.attr('data-ai-content');
+      assert.ok(content && $(content).length, path + ' must point to the lesson text');
+    }
     $('.course-outline a').each((_, link) => {
       const target = $(link).attr('href').slice(1);
       assert.ok($('[id]').toArray().some(el => el.attribs.id === target), path + ' → ' + target);

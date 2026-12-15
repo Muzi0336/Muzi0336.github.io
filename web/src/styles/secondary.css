@@ -147,3 +147,496 @@ html[data-theme="dark"] .practice-page .record-clear { color: var(--wrong) !impo
 html[data-theme="dark"] .frontend .demo :is(.flex-item, .grid-item, .box, .display-block, .display-inline-block, .float-left, .z-index-1, .z-index-3) { color: #101725; }
 html[data-theme="dark"] .frontend .demo [style*="color: blue"],
 html[data-theme="dark"] .frontend [style*="color:blue"] { color: #93b3ff !important; }
+
+/* Learning actions, reading rhythm and course/note body typography. */
+.reader-actions { display:flex; align-items:center; gap:12px 18px; flex-wrap:wrap; }
+.course-ai-note {
+  max-width:72ch;
+  margin:20px 0 26px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.75;
+}
+.course-ai-note a { color:var(--accent); white-space:nowrap; }
+.course-ai-note a:is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:4px; }
+
+#lessonBody { width:100%; min-width:0; }
+.secondary #lessonBody.course-body {
+  box-sizing:border-box;
+  width:100%;
+  max-width:1040px;
+  margin-inline:auto;
+  padding-inline:clamp(20px,5vw,56px);
+  color:var(--ink-2);
+  line-height:1.85;
+  overflow-wrap:anywhere;
+}
+.reading-page .note-body { width:100%; max-width:72ch; min-width:0; }
+
+:is(.secondary .course-body, .reading-page .note-body) {
+  color:var(--ink-2);
+  line-height:1.85;
+  overflow-wrap:anywhere;
+}
+:is(.secondary .course-body, .reading-page .note-body) :is(h1,h2,h3,h4) {
+  color:var(--ink);
+  background:none;
+  background-image:none;
+  -webkit-text-fill-color:currentColor;
+  line-height:1.4;
+  margin:1.45em 0 .6em;
+}
+:is(.secondary .course-body, .reading-page .note-body) :is(p,li) { color:var(--ink-2); line-height:1.9; }
+:is(.secondary .course-body, .reading-page .note-body) p { margin:0 0 1.05em; }
+:is(.secondary .course-body, .reading-page .note-body) :is(ul,ol) { margin:1em 0 1.25em; padding-left:1.5em; }
+:is(.secondary .course-body, .reading-page .note-body) li + li { margin-top:.35em; }
+
+.secondary .course-body :not(pre) > code,
+.reading-page .note-body :not(pre) > code,
+.secondary .course-reader.frontend :not(pre) > code:not(.demo *):not(.demo-box *),
+.secondary .course-reader.fullstack :not(pre) > code:not(.demo *):not(.demo-box *) {
+  color:var(--accent) !important;
+  background:var(--paper-3) !important;
+  border:1px solid var(--line);
+  border-radius:3px;
+  padding:.12em .36em;
+  font-family:var(--mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size:.9em;
+}
+
+.secondary .course-body pre,
+.reading-page .note-body pre,
+.secondary .course-reader.frontend pre:not(.demo *):not(.demo-box *),
+.secondary .course-reader.fullstack pre:not(.demo *):not(.demo-box *) {
+  max-width:100%;
+  overflow-x:auto;
+  margin:1.35em 0;
+  padding:16px 18px;
+  background:var(--portal-code) !important;
+  color:var(--portal-code-ink, #f3f0e6) !important;
+  border:1px solid var(--line) !important;
+  border-radius:4px !important;
+  box-shadow:none !important;
+  font:13.5px/1.7 var(--mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  tab-size:2;
+}
+
+.secondary .course-body pre code,
+.reading-page .note-body pre code,
+.secondary .course-reader.frontend pre:not(.demo *):not(.demo-box *) code,
+.secondary .course-reader.fullstack pre:not(.demo *):not(.demo-box *) code {
+  color:inherit !important;
+  background:transparent !important;
+  border:0 !important;
+  padding:0 !important;
+  font:inherit !important;
+}
+
+.secondary .course-body blockquote,
+.reading-page .note-body blockquote,
+.secondary .course-reader.frontend blockquote:not(.demo *):not(.demo-box *),
+.secondary .course-reader.fullstack blockquote:not(.demo *):not(.demo-box *) {
+  margin:1.4em 0;
+  padding:12px 16px;
+  background:var(--paper-2);
+  color:var(--ink-2);
+  border:1px solid var(--line);
+  border-radius:4px;
+}
+
+.secondary .course-body blockquote > :last-child,
+.reading-page .note-body blockquote > :last-child,
+.secondary .course-reader.frontend blockquote:not(.demo *):not(.demo-box *) > :last-child,
+.secondary .course-reader.fullstack blockquote:not(.demo *):not(.demo-box *) > :last-child { margin-bottom:0; }
+
+.secondary .course-body table,
+.reading-page .note-body table,
+.secondary .course-reader.frontend table:not(.demo *):not(.demo-box *),
+.secondary .course-reader.fullstack table:not(.demo *):not(.demo-box *) {
+  width:100%;
+  border-collapse:collapse;
+  background:var(--paper) !important;
+  color:var(--ink-2) !important;
+  border-color:var(--line) !important;
+}
+
+.secondary .course-body thead,
+.reading-page .note-body thead,
+.secondary .course-reader.frontend thead:not(.demo *):not(.demo-box *),
+.secondary .course-reader.fullstack thead:not(.demo *):not(.demo-box *) {
+  background:var(--paper-3) !important;
+  color:var(--ink) !important;
+}
+
+.secondary .course-body th,
+.reading-page .note-body th,
+.secondary .course-reader.frontend th:not(.demo *):not(.demo-box *),
+.secondary .course-reader.fullstack th:not(.demo *):not(.demo-box *) {
+  background:var(--paper-3) !important;
+  color:var(--ink) !important;
+  border:1px solid var(--line) !important;
+  padding:10px 12px;
+  text-align:left;
+  vertical-align:top;
+  font-weight:700;
+}
+
+.secondary .course-body td,
+.reading-page .note-body td,
+.secondary .course-reader.frontend td:not(.demo *):not(.demo-box *),
+.secondary .course-reader.fullstack td:not(.demo *):not(.demo-box *) {
+  background:transparent !important;
+  color:var(--ink-2) !important;
+  border:1px solid var(--line) !important;
+  padding:10px 12px;
+  text-align:left;
+  vertical-align:top;
+}
+
+.secondary .course-reader:is(.frontend,.fullstack) .table-wrap:not(.demo *):not(.demo-box *) {
+  max-width:100%;
+  overflow-x:auto;
+  background:transparent !important;
+  border:1px solid var(--line) !important;
+  border-radius:4px !important;
+  box-shadow:none !important;
+}
+
+/* Shared callout treatment: one fine border, a light tint, and no side bar. */
+.secondary .course-reader :is(.tip-box,.warn-box,.callout,.note,.verify-box,.fix-box):not(.demo *):not(.demo-box *) {
+  padding:14px 16px;
+  color:var(--ink-2) !important;
+  background:var(--paper-2) !important;
+  border:1px solid var(--line) !important;
+  border-left:1px solid var(--line) !important;
+  border-radius:4px !important;
+  box-shadow:none !important;
+}
+.secondary .course-reader :is(.tip-box,.verify-box,.callout,.note):not(.demo *):not(.demo-box *) {
+  background:color-mix(in srgb, var(--accent) 8%, var(--paper)) !important;
+  border-color:color-mix(in srgb, var(--accent) 34%, var(--line)) !important;
+}
+.secondary .course-reader :is(.warn-box,.fix-box,.callout.warn):not(.demo *):not(.demo-box *) {
+  background:color-mix(in srgb, var(--gold) 10%, var(--paper)) !important;
+  border-color:color-mix(in srgb, var(--gold) 42%, var(--line)) !important;
+}
+.secondary .course-reader :is(.tip-box,.verify-box,.callout,.note) strong:not(.demo *):not(.demo-box *) { color:var(--accent) !important; }
+.secondary .course-reader :is(.warn-box,.fix-box,.callout.warn) strong:not(.demo *):not(.demo-box *) { color:var(--gold) !important; }
+.secondary .course-reader :is(.tip-box,.warn-box,.callout,.note,.verify-box,.fix-box):not(.demo *):not(.demo-box *) :is(p,li) { color:var(--ink-2) !important; }
+.secondary .course-reader :is(.tip-box,.warn-box,.callout,.note,.verify-box,.fix-box):not(.demo *):not(.demo-box *) :is(h2,h3,h4) { color:var(--ink) !important; }
+
+/* Frontend reader: retire legacy card colors while leaving demos untouched. */
+.secondary .course-reader.frontend {
+  background:var(--paper) !important;
+  color:var(--ink-2) !important;
+}
+.secondary .course-reader.frontend :is(.container,.content,.unit,.section,.section-card,.explain):not(.demo *):not(.demo-box *) {
+  background:transparent !important;
+  box-shadow:none !important;
+  border-radius:0 !important;
+}
+.secondary .course-reader.frontend :is(.content,.unit,.section,.section-card,.explain) :is(h1,h2,h3,h4):not(.demo *):not(.demo-box *) {
+  color:var(--ink) !important;
+  background-image:none !important;
+  -webkit-text-fill-color:currentColor !important;
+  border-color:var(--line) !important;
+}
+.secondary .course-reader.frontend :is(.content,.unit,.section,.section-card,.explain) :is(p,li):not(.demo *):not(.demo-box *),
+.secondary .course-reader.frontend .explain:not(.demo *):not(.demo-box *) {
+  color:var(--ink-2) !important;
+}
+.secondary .course-reader.frontend :is(.content,.unit,.section,.section-card,.explain) a:not(.demo *):not(.demo-box *) { color:var(--accent) !important; }
+.secondary .course-reader.frontend :is(.content,.unit,.section,.section-card,.explain) strong:not(.demo *):not(.demo-box *) { color:var(--ink) !important; }
+.secondary .course-reader.frontend .explain strong:not(.demo *):not(.demo-box *) { color:var(--accent) !important; }
+.secondary .course-reader.frontend .code-block:not(.demo *):not(.demo-box *) {
+  max-width:100%;
+  overflow-x:auto;
+  padding:15px 16px;
+  background:var(--portal-code) !important;
+  color:var(--portal-code-ink, #f3f0e6) !important;
+  border:1px solid var(--line) !important;
+  border-radius:4px !important;
+  box-shadow:none !important;
+  font:13px/1.65 var(--mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  tab-size:2;
+}
+.secondary .course-reader.frontend .code-block:not(.demo *):not(.demo-box *) > span {
+  color:color-mix(in srgb, var(--portal-code-ink, #f3f0e6) 56%, var(--portal-code)) !important;
+}
+.secondary .course-reader.frontend .code-block:not(.demo *):not(.demo-box *) pre {
+  margin:0;
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+
+/* Fullstack reader: paper palette, flat sections, and a quiet guide rail. */
+.secondary .course-reader.fullstack {
+  background:var(--paper) !important;
+  color:var(--ink-2) !important;
+}
+.secondary .course-reader.fullstack > .container,
+.secondary .course-reader.fullstack .container {
+  box-sizing:border-box;
+  width:100%;
+  max-width:1040px;
+  margin-inline:auto;
+  padding-inline:0;
+  background:transparent !important;
+  box-shadow:none !important;
+  border-radius:0 !important;
+}
+.secondary .course-reader.fullstack .hero {
+  background:none !important;
+  box-shadow:none !important;
+  border-radius:0 !important;
+}
+.secondary .course-reader.fullstack .hero h1 {
+  color:var(--ink) !important;
+  background:none !important;
+  background-image:none !important;
+  background-clip:border-box !important;
+  -webkit-text-fill-color:currentColor !important;
+}
+.secondary .course-reader.fullstack .hero::before,
+.secondary .course-reader.fullstack .hero::after {
+  content:none !important;
+  display:none !important;
+  background:none !important;
+  box-shadow:none !important;
+}
+.secondary .course-reader.fullstack :is(.section,.section-card):not(.demo *):not(.demo-box *) {
+  color:var(--ink-2) !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  border:0 !important;
+  border-top:1px solid var(--line) !important;
+  border-radius:0 !important;
+  padding:22px 0 !important;
+  margin:0 !important;
+}
+.secondary .course-reader.fullstack .code-block:not(.demo *):not(.demo-box *) {
+  position:relative;
+  max-width:100%;
+  overflow:hidden;
+  background:var(--portal-code) !important;
+  color:var(--portal-code-ink, #f3f0e6) !important;
+  border:1px solid var(--line) !important;
+  border-radius:4px !important;
+  box-shadow:none !important;
+}
+.secondary .course-reader.fullstack .code-block:not(.demo *):not(.demo-box *) pre {
+  margin:0;
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+.secondary .course-reader.fullstack .code-block:not(.demo *):not(.demo-box *) .code-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:8px 12px;
+  background:var(--paper-2) !important;
+  color:var(--ink-2) !important;
+  border-bottom:1px solid var(--line) !important;
+  font:12px/1.5 var(--mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+}
+.secondary .course-reader.fullstack .file-tree:not(.demo *):not(.demo-box *) {
+  max-width:100%;
+  overflow-x:auto;
+  padding:14px 16px;
+  background:var(--paper-2) !important;
+  color:var(--ink-2) !important;
+  border:1px solid var(--line) !important;
+  border-radius:4px !important;
+  box-shadow:none !important;
+  font-family:var(--mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+}
+.secondary .course-reader.fullstack .file-tree:not(.demo *):not(.demo-box *) :is(a,span,p,li) { color:var(--ink-2) !important; }
+.secondary .course-reader.fullstack .badge:not(.demo *):not(.demo-box *) {
+  background:var(--paper-2) !important;
+  color:var(--ink-2) !important;
+  border:1px solid var(--line-2) !important;
+  box-shadow:none !important;
+}
+.secondary .course-reader.fullstack .step-number:not(.demo *):not(.demo-box *) {
+  background:var(--accent) !important;
+  background-image:none !important;
+  color:var(--paper) !important;
+  border:1px solid var(--accent) !important;
+  box-shadow:none !important;
+}
+.secondary .course-reader.fullstack .guide-nav {
+  position:sticky;
+  top:80px;
+  inset-inline:auto;
+  background:var(--paper) !important;
+  color:var(--ink-2) !important;
+  border:0 !important;
+  border-top:1px solid var(--line) !important;
+  border-bottom:1px solid var(--line) !important;
+  box-shadow:none !important;
+  z-index:3 !important;
+}
+.secondary .course-reader.fullstack .guide-nav::before { display:none !important; content:none !important; }
+.secondary .course-reader.fullstack :is(.guide-nav .nav-btn,.nav-btn):not(.demo *):not(.demo-box *) {
+  background:var(--paper) !important;
+  color:var(--ink-2) !important;
+  border:1px solid var(--line) !important;
+  border-radius:4px !important;
+  box-shadow:none !important;
+}
+.secondary .course-reader.fullstack :is(.guide-nav .nav-btn,.nav-btn):not(.demo *):not(.demo-box *):is(:hover,:focus-visible) {
+  background:var(--paper-2) !important;
+  color:var(--accent) !important;
+  border-color:var(--line-2) !important;
+}
+.secondary .course-reader.fullstack :is(.guide-nav .nav-btn,.nav-btn):not(.demo *):not(.demo-box *).active {
+  background:var(--accent-soft) !important;
+  color:var(--accent) !important;
+  border-color:var(--accent) !important;
+}
+.secondary .course-reader:is(.frontend,.fullstack) .copy-btn:not(.demo *):not(.demo-box *) {
+  background:var(--paper-2) !important;
+  color:var(--ink-2) !important;
+  border:1px solid var(--line-2) !important;
+  border-radius:4px !important;
+  box-shadow:none !important;
+}
+.secondary .course-reader:is(.frontend,.fullstack) .copy-btn:not(.demo *):not(.demo-box *):is(:hover,:focus-visible) {
+  background:var(--paper-3) !important;
+  color:var(--accent) !important;
+  border-color:var(--accent) !important;
+}
+.secondary .course-reader:is(.frontend,.fullstack) .copy-btn.copied:not(.demo *):not(.demo-box *) {
+  color:var(--ok) !important;
+  border-color:var(--ok) !important;
+}
+.secondary .course-reader.fullstack .toc:not(.demo *):not(.demo-box *) {
+  background:var(--paper-2) !important;
+  color:var(--ink-2) !important;
+  border:1px solid var(--line) !important;
+  border-radius:4px !important;
+  box-shadow:none !important;
+}
+.secondary .course-reader.fullstack .toc:not(.demo *):not(.demo-box *) :is(h2,h3,strong) { color:var(--ink) !important; }
+.secondary .course-reader.fullstack .toc:not(.demo *):not(.demo-box *) a { color:var(--ink-2) !important; }
+.secondary .course-reader.fullstack .toc:not(.demo *):not(.demo-box *) a:is(:hover,:focus-visible) { color:var(--accent) !important; }
+.secondary .course-reader.fullstack details:not(.demo *):not(.demo-box *) {
+  background:var(--paper-2) !important;
+  color:var(--ink-2) !important;
+  border:1px solid var(--line) !important;
+  border-radius:4px !important;
+  box-shadow:none !important;
+}
+.secondary .course-reader.fullstack details[open]:not(.demo *):not(.demo-box *) { border-color:var(--line-2) !important; }
+.secondary .course-reader.fullstack summary:not(.demo *):not(.demo-box *) {
+  background:var(--paper-2) !important;
+  color:var(--ink) !important;
+  border:0 !important;
+}
+.secondary .course-reader.fullstack summary:not(.demo *):not(.demo-box *):is(:hover,:focus-visible) { background:var(--paper-3) !important; }
+.secondary .course-reader.fullstack .details-body:not(.demo *):not(.demo-box *) { background:var(--paper) !important; color:var(--ink-2) !important; }
+.secondary .course-reader.fullstack .checklist-item:not(.demo *):not(.demo-box *) {
+  background:var(--paper) !important;
+  color:var(--ink-2) !important;
+  border:1px solid var(--line) !important;
+  border-radius:4px !important;
+  box-shadow:none !important;
+}
+.secondary .course-reader.fullstack .checklist-item:not(.demo *):not(.demo-box *) :is(label,span,p) { color:var(--ink-2) !important; }
+.secondary .course-reader.fullstack .checklist-item:not(.demo *):not(.demo-box *):hover { background:var(--paper-2) !important; }
+.secondary .course-reader.fullstack .checklist-item:not(.demo *):not(.demo-box *):is(:has(input:checked),.done,.checked) {
+  background:color-mix(in srgb, var(--ok) 10%, var(--paper)) !important;
+  border-color:color-mix(in srgb, var(--ok) 40%, var(--line)) !important;
+}
+.secondary .course-reader.fullstack :is(footer,.footer):not(.demo *):not(.demo-box *) {
+  background:var(--paper) !important;
+  color:var(--muted) !important;
+  border-top:1px solid var(--line) !important;
+  box-shadow:none !important;
+}
+
+.secondary .course-reader > nav {
+  background:var(--paper) !important;
+  color:var(--ink-2) !important;
+  border-color:var(--line) !important;
+  box-shadow:none !important;
+}
+.secondary .course-reader > nav a,
+.secondary .course-reader > nav button { color:var(--ink-2) !important; }
+.secondary .course-reader > nav :is(a,button):is(:hover,:focus-visible,.active) {
+  background:var(--accent-soft) !important;
+  color:var(--accent) !important;
+}
+
+@media (max-width:860px) {
+  .secondary .course-reader.fullstack .guide-nav { top:62px; }
+}
+
+/* Dark-mode guards for the static course surfaces; demos keep their own rules. */
+html[data-theme="dark"] .secondary .course-reader:is(.frontend,.fullstack) thead:not(.demo *):not(.demo-box *) {
+  background:var(--paper-3) !important;
+  color:var(--ink) !important;
+}
+html[data-theme="dark"] .secondary .course-reader:is(.frontend,.fullstack) th:not(.demo *):not(.demo-box *) {
+  background:var(--accent-soft) !important;
+  color:var(--ink) !important;
+  border-color:var(--line) !important;
+}
+html[data-theme="dark"] .secondary .course-reader:is(.frontend,.fullstack) table:not(.demo *):not(.demo-box *) {
+  background:var(--paper) !important;
+  color:var(--ink-2) !important;
+  border-color:var(--line) !important;
+}
+html[data-theme="dark"] .secondary .course-reader:is(.frontend,.fullstack) td:not(.demo *):not(.demo-box *) {
+  background:transparent !important;
+  color:var(--ink-2) !important;
+  border-color:var(--line) !important;
+}
+html[data-theme="dark"] .secondary .course-reader:is(.frontend,.fullstack) :is(.tip-box,.warn-box,.callout,.note,.verify-box,.fix-box):not(.demo *):not(.demo-box *) {
+  color:var(--ink-2) !important;
+  background:var(--paper-2) !important;
+  border-color:var(--line) !important;
+}
+html[data-theme="dark"] .secondary .course-reader:is(.frontend,.fullstack) :is(.tip-box,.verify-box,.callout,.note):not(.demo *):not(.demo-box *) {
+  background:color-mix(in srgb, var(--accent) 12%, var(--paper-2)) !important;
+  border-color:color-mix(in srgb, var(--accent) 42%, var(--line)) !important;
+}
+html[data-theme="dark"] .secondary .course-reader:is(.frontend,.fullstack) :is(.warn-box,.fix-box,.callout.warn):not(.demo *):not(.demo-box *) {
+  background:color-mix(in srgb, var(--gold) 12%, var(--paper-2)) !important;
+  border-color:color-mix(in srgb, var(--gold) 42%, var(--line)) !important;
+}
+html[data-theme="dark"] .secondary .course-reader > nav,
+html[data-theme="dark"] .secondary .course-reader :is(.guide-nav,.nav-btn):not(.demo *):not(.demo-box *) {
+  background:var(--paper) !important;
+  color:var(--ink-2) !important;
+  border-color:var(--line) !important;
+}
+html[data-theme="dark"] .secondary .course-reader.fullstack .nav-btn:not(.demo *):not(.demo-box *).active {
+  background:var(--accent-soft) !important;
+  color:var(--accent) !important;
+  border-color:var(--accent) !important;
+}
+html[data-theme="dark"] .secondary .course-reader.fullstack .file-tree:not(.demo *):not(.demo-box *) {
+  background:var(--paper-2) !important;
+  color:var(--ink-2) !important;
+  border-color:var(--line) !important;
+}
+html[data-theme="dark"] .secondary .course-reader.fullstack .file-tree:not(.demo *):not(.demo-box *) :is(a,span,p,li) { color:var(--ink-2) !important; }
+html[data-theme="dark"] .secondary .course-reader.fullstack :is(.checklist-item,.toc,details,footer,.footer):not(.demo *):not(.demo-box *) {
+  background:var(--paper-2) !important;
+  color:var(--ink-2) !important;
+  border-color:var(--line) !important;
+}
+html[data-theme="dark"] .secondary .course-reader.fullstack summary:not(.demo *):not(.demo-box *) {
+  background:var(--paper-3) !important;
+  color:var(--ink) !important;
+}
+html[data-theme="dark"] .secondary .course-reader.fullstack .checklist-item:not(.demo *):not(.demo-box *):is(:has(input:checked),.done,.checked) {
+  background:color-mix(in srgb, var(--ok) 12%, var(--paper-2)) !important;
+  border-color:color-mix(in srgb, var(--ok) 42%, var(--line)) !important;
+}

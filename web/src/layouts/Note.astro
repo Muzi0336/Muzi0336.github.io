@@ -1,5 +1,6 @@
 ---
 import Site from "./Site.astro";
+import LearningAiAssets from '../components/LearningAiAssets.astro';
 import { courses } from '../data/articles';
 interface Props {
   frontmatter: { title: string; type: string; topic: string; course: string };
@@ -9,6 +10,9 @@ const guide = courses.find(item => item.name === course);
 ---
 
 <Site title={title} section="研习录" bodyClass="reading-page">
+  <Fragment slot="head">
+    <LearningAiAssets />
+  </Fragment>
   <p class="edition">
     <a href="/knowledge.html#notes">学习资料</a> / {type}
   </p>
@@ -17,7 +21,17 @@ const guide = courses.find(item => item.name === course);
     <p class="muted">
       {topic} · <a class="text-link" href={guide?.href ?? '/knowledge.html#tutorials'}>{course} ↗</a>
     </p>
-    <slot />
+    <div class="note-actions">
+      <div
+        data-learning-ai="article"
+        data-ai-settings="/tools/settings/index.html#ai"
+        data-ai-content=".reading-page .note-body"
+        data-ai-title={title}
+      ></div>
+    </div>
+    <div class="note-body">
+      <slot />
+    </div>
   </article>
 </Site>
 <style>

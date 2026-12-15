@@ -1,6 +1,7 @@
 ---
 import Site from '../layouts/Site.astro';
 import Landscape from '../components/Landscape.astro';
+import LearningAiAssets from '../components/LearningAiAssets.astro';
 import PracticeLinks from '../components/PracticeLinks.astro';
 import Reminders from '../components/Reminders.vue';
 import ReadingPick from '../components/ReadingPick.vue';
@@ -12,18 +13,29 @@ import { timeline } from '../data/timeline';
 import { directory } from '../data/contests';
 ---
 <Site title="首页" bodyClass="atlas-home" section="首页" footer="home">
+  <LearningAiAssets slot="head" />
   <section class="atlas-cover" aria-labelledby="homeTitle">
     <div class="cover-copy">
       <p class="edition">赛事 · 真题 · 复习</p>
       <h1 id="homeTitle">编程竞赛<br/><em>备赛指南</em></h1>
       <p class="atlas-intro">从报名截止日期，到下一道练习题。</p>
-      <nav aria-label="备赛入口">
-        <a class="ink-action" href="/contests.html#practice">浏览 {directory.length} 项赛事 <span>↗</span></a>
-        <a class="paper-action" href="#papers">选真题 <span>↓</span></a>
-      </nav>
+      <div class="cover-actions">
+        <nav aria-label="备赛入口">
+          <a class="ink-action" href="/contests.html#practice">浏览 {directory.length} 项赛事 <span>↗</span></a>
+          <a class="paper-action" href="#papers">选真题 <span>↓</span></a>
+        </nav>
+        <form class="cover-ask" action="/ai.html" aria-label="AI 问学">
+          <textarea rows="1" maxlength="12000" aria-label="你的问题" placeholder="写下你的问题…"></textarea>
+          <button class="ink-action" type="submit" aria-haspopup="dialog">问 AI <span aria-hidden="true">↗</span></button>
+        </form>
+      </div>
     </div>
     <Landscape />
   </section>
+  <dialog id="askDesk" aria-label="AI 问学">
+    <form method="dialog"><button aria-label="关闭问答">×</button></form>
+    <div data-learning-ai="home" data-ai-settings="/tools/settings/index.html#ai"></div>
+  </dialog>
   <span id="contest"></span><span id="sections"></span>
   <div class="atlas-desk">
     <PracticeLinks />
@@ -49,10 +61,66 @@ import { directory } from '../data/contests';
       <ReadingPick client:visible group="courses" items={courses.map(({ name, href }) => ({ name, href }))} />
       <ReadingPick client:visible group="practice" items={practice} />
     </div>
-    <details id="ai" class="atlas-demo"><summary>AI 问学演示 · 数据加密</summary>
+    <section id="ai" class="atlas-demo" aria-labelledby="homeAiTitle">
+      <div class="desk-head">
+        <h2 id="homeAiTitle">AI 问学</h2>
+        <a href="/ai.html">使用指南 ↗</a>
+      </div>
+      <p class="home-ai-caption">数据加密 · 为什么解密后的第一个字母就错了？</p>
       <div class="home-ai-showcase"><HomeAiLoop client:visible /></div>
       <a class="detail-jump" href="/ai.html#demo">切换提示与解析 →</a>
       <a class="detail-jump" href="/problems/algorithm/q.html?id=269">打开原题 →</a>
-    </details>
+    </section>
   </section>
 </Site>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.cover-ask')!;
+  const input = form.querySelector('textarea')!;
+  const desk = document.querySelector<HTMLDialogElement>('#askDesk')!;
+  function connectDesk() {
+    const question = desk.querySelector('textarea');
+    if (!question) return;
+    input.value = question.value;
+    input.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+        event.preventDefault();
+        form.requestSubmit();
+      }
+    });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      desk.showModal();
+      question.value = input.value;
+      question.dispatchEvent(new Event('input', { bubbles: true }));
+      question.focus();
+    });
+    desk.addEventListener('close', () => { input.value = question.value; });
+  }
+  if (document.readyState === 'complete') connectDesk();
+  else window.addEventListener('DOMContentLoaded', connectDesk, { once: true });
+</script>
+
+<style>
+  .cover-actions {
+    display:grid; grid-template-columns:minmax(0,max-content) max-content;
+    width:fit-content; max-width:100%; gap:12px;
+  }
+  .cover-actions > :is(nav,form) { display:grid; grid-column:1/-1; grid-template-columns:subgrid; }
+  .cover-ask textarea {
+    width:100%; min-width:0; contain:inline-size; resize:none; padding:0 12px;
+    align-content:center; color:var(--ink); background:var(--paper-2);
+    border:1px solid var(--portal-line-strong); border-radius:5px; font:16px/1.5 var(--sans);
+  }
+  .cover-ask textarea:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .cover-ask textarea::placeholder { color:var(--muted); }
+  .cover-ask button { cursor:pointer; box-shadow:0 3px 0 var(--portal-accent-soft); }
+  #askDesk { margin:auto; padding:0; width:min(680px,94vw); max-height:90dvh; color:var(--ink); background:var(--paper-2); border:1px solid var(--line); border-radius:10px; }
+  #askDesk::backdrop { background:rgb(12 19 42 / 50%); }
+  #askDesk form[method] { position:absolute; top:6px; right:6px; z-index:1; }
+  #askDesk form[method] button { width:44px; height:44px; font-size:24px; color:var(--ink); background:transparent; border:0; cursor:pointer; }
+  #askDesk :global(.lai-head) { padding-right:40px; }
+  #askDesk :global(.lai-kicker), #askDesk :global(.lai-lead) { display:none; }
+  .atlas-demo { padding-top:24px; }
+  .home-ai-caption { margin-bottom:14px; color:var(--ink-2); }
+</style>

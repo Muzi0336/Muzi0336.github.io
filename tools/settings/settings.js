@@ -6,9 +6,46 @@
   var providerSel = document.getElementById('setProvider');
   var baseInput = document.getElementById('setBase');
   var modelInput = document.getElementById('setModel');
+  var modelSelect = document.getElementById('setModelPreset');
+  var modelHint = document.getElementById('setModelHint');
   var keyInput = document.getElementById('setKey');
   var noteEl = document.getElementById('providerNote');
   if (!Q || !providerSel) return;
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function selectedProvider(){
+    for (var i=0;i<Q.providers.length;i++) if (Q.providers[i].id === providerSel.value) return Q.providers[i];
+    return null;
+  }
+  function modelHintFor(provider){
+    if (!provider) return '自定义接口请手动填写';
+    if (provider.aggregator) return '聚合平台当前最新几款；可在下方直接修改';
+    if (!Q.hasRecentModels(provider)) return '近 6 个月暂无 API 新品，显示当前可用型号';
+    return '近 6 个月新模型；可在下方直接修改';
+  }
+  function syncModelSelect(provider, value){
+    if (!modelSelect) return;
+    if (!provider){
+      modelSelect.innerHTML = '<option value="">自定义接口（请在下方填写）</option>';
+      modelSelect.value = '';
+      modelSelect.disabled = true;
+      return;
+    }
+    var models = Q.modelsForProvider(provider);
+    var current = String(value || '').trim();
+    var matched = models.some(function(m){ return m.id === current; });
+    modelSelect.disabled = false;
+    modelSelect.innerHTML = '<option value="">手动模型 / 请选择</option>' + models.map(function(m){
+      return '<option value="' + esc(m.id) + '">' + esc(m.label) + ' · ' + esc(m.releasedAt) + '</option>';
+    }).join('');
+    modelSelect.value = matched ? current : '';
+  }
+  function updateModelHint(provider){
+    if (modelHint) modelHint.textContent = modelHintFor(provider);
+  }
 
   var cfg = Q.getConfig();
   var selected = Q.providerForBase(cfg.baseUrl);
@@ -19,6 +56,8 @@
   baseInput.value = cfg.baseUrl || '';
   modelInput.value = cfg.model || '';
   keyInput.value = cfg.apiKey || '';
+  syncModelSelect(selected, cfg.model || '');
+  updateModelHint(selected);
 
   function setStatus(msg, kind){
     statusEl.textContent = msg || '';
@@ -33,24 +72,31 @@
     }
   }
   function note(){
-    var p = null;
-    for (var i=0;i<Q.providers.length;i++) if (Q.providers[i].id === providerSel.value) p = Q.providers[i];
-    if (!p){
-      noteEl.textContent = '自定义 Base URL 需到 /v1 为止，或填写完整的 /chat/completions 地址。';
-      noteEl.className = 'set-provider-note';
-    } else if (p.cors === 'warn'){
-      noteEl.textContent = '当前网络实测超时，浏览器 CORS 未确认；需要能访问该接口的网络或代理。';
-      noteEl.className = 'set-provider-note warn';
-    } else {
-      noteEl.textContent = '已实测浏览器可直连；模型名可按账号可用模型修改。';
-      noteEl.className = 'set-provider-note ok';
-    }
+    var n = Q.providerNote ? Q.providerNote(providerSel.value) : { text: '', cls: '' };
+    noteEl.textContent = n.text;
+    noteEl.className = 'set-provider-note ' + n.cls;
   }
   providerSel.addEventListener('change', function(){
-    var p = null;
-    for (var i=0;i<Q.providers.length;i++) if (Q.providers[i].id === providerSel.value) p = Q.providers[i];
-    if (p){ baseInput.value = p.base; modelInput.value = p.model; }
-    note(); setStatus('', '');
+    var p = selectedProvider();
+    if (p){
+      baseInput.value = p.base;
+      var models = Q.modelsForProvider(p);
+      modelInput.value = models[0] ? models[0].id : '';
+    }
+    syncModelSelect(p, modelInput.value);
+    updateModelHint(p);
+    note();
+    setStatus('', '');
+  });
+  if (modelSelect){
+    modelSelect.addEventListener('change', function(){
+      if (this.value) modelInput.value = this.value;
+      setStatus('', '');
+    });
+  }
+  modelInput.addEventListener('input', function(){
+    syncModelSelect(selectedProvider(), this.value);
+    setStatus('', '');
   });
   note();
 

@@ -3,21 +3,142 @@
     'use strict';
 
     var CFG_KEY = 'contest.ai.config.v1';
+    var RECENT_MODEL_MONTHS = 6;
+    var AGGREGATOR_MODEL_LIMIT = 6;
     var PROVIDERS = [
-        { id: 'deepseek', name: 'DeepSeek', base: 'https://api.deepseek.com/v1', model: 'deepseek-chat', cors: 'ok' },
-        { id: 'moonshot', name: 'Moonshot / Kimi', base: 'https://api.moonshot.cn/v1', model: 'moonshot-v1-8k', cors: 'ok' },
-        { id: 'siliconflow', name: '硅基流动 SiliconFlow', base: 'https://api.siliconflow.cn/v1', model: 'deepseek-ai/DeepSeek-V3', cors: 'ok' },
-        { id: 'dashscope', name: '阿里云百炼 / 千问', base: 'https://dashscope.aliyuncs.com/compatible-mode/v1', model: 'qwen-plus', cors: 'ok' },
-        { id: 'openrouter', name: 'OpenRouter', base: 'https://openrouter.ai/api/v1', model: 'openai/gpt-4o-mini', cors: 'ok' },
-        { id: 'qianfan', name: '百度千帆', base: 'https://qianfan.baidubce.com/v2', model: 'ernie-4.0-8k', cors: 'ok' },
-        { id: 'baichuan', name: '百川智能', base: 'https://api.baichuan-ai.com/v1', model: 'Baichuan4', cors: 'ok' },
-        { id: 'stepfun', name: '阶跃星辰', base: 'https://api.stepfun.com/v1', model: 'step-2-16k', cors: 'ok' },
-        { id: 'sensenova', name: '商汤日日新', base: 'https://api.sensenova.cn/compatible-mode/v1', model: 'SenseChat-5', cors: 'ok' },
-        { id: 'modelscope', name: 'ModelScope 魔搭', base: 'https://api-inference.modelscope.cn/v1', model: 'Qwen/Qwen2.5-72B-Instruct', cors: 'ok' },
-        { id: 'ppio', name: 'PPIO 派欧云', base: 'https://api.ppinfra.com/v3/openai', model: 'deepseek-v3', cors: 'ok' },
-        { id: 'minimax', name: 'MiniMax', base: 'https://api.minimax.chat/v1', model: 'MiniMax-M1', cors: 'ok' },
-        { id: 'openai', name: 'ChatGPT / OpenAI', base: 'https://api.openai.com/v1', model: 'gpt-4o-mini', cors: 'warn' }
+        {
+            id: 'deepseek', name: 'DeepSeek', base: 'https://api.deepseek.com/v1', cors: 'ok',
+            models: [
+                { id: 'deepseek-flash', label: 'DeepSeek V4.1 Flash (1214)', releasedAt: '2026-12-14' },
+                { id: 'deepseek-v4-pro', label: 'DeepSeek V4 Pro (0813)', releasedAt: '2026-08-13' }
+            ]
+        },
+        {
+            id: 'moonshot', name: 'Moonshot / Kimi', base: 'https://api.moonshot.cn/v1', cors: 'ok',
+            models: [
+                { id: 'kimi-k3.1-pro', label: 'Kimi K3.1 Pro', releasedAt: '2026-10-24' },
+                { id: 'kimi-k3.1-pro-highspeed', label: 'Kimi K3.1 Pro 高速版', releasedAt: '2026-10-24' },
+                { id: 'kimi-k3', label: 'Kimi K3', releasedAt: '2026-07-16' }
+            ]
+        },
+        {
+            id: 'siliconflow', name: '硅基流动 SiliconFlow', base: 'https://api.siliconflow.cn/v1', cors: 'ok', aggregator: true,
+            models: [
+                { id: 'deepseek-ai/DeepSeek-V4.1-Flash', label: 'DeepSeek V4.1 Flash', releasedAt: '2026-09-10' },
+                { id: 'zai-org/GLM-5.3-Flash', label: 'GLM-5.3 Flash', releasedAt: '2026-08-26' },
+                { id: 'zai-org/GLM-5.3', label: 'GLM-5.3', releasedAt: '2026-08-14' },
+                { id: 'Qwen/Qwen3.8-27B', label: 'Qwen3.8 27B', releasedAt: '2026-08-14' },
+                { id: 'deepseek-ai/DeepSeek-V4-Pro', label: 'DeepSeek V4 Pro', releasedAt: '2026-08-13' },
+                { id: 'meituan-longcat/LongCat-2.0', label: 'LongCat 2.0', releasedAt: '2026-06-30' }
+            ]
+        },
+        {
+            id: 'dashscope', name: '阿里云百炼 / 千问', base: 'https://dashscope.aliyuncs.com/compatible-mode/v1', cors: 'ok',
+            models: [
+                { id: 'qwen4-max', label: 'Qwen4 Max', releasedAt: '2026-11-16' },
+                { id: 'qwen3.8-omni-flash', label: 'Qwen3.8 Omni Flash', releasedAt: '2026-09-21' },
+                { id: 'qwen3.8-max', label: 'Qwen3.8 Max', releasedAt: '2026-09-02' },
+                { id: 'qwen3.8-flash', label: 'Qwen3.8 Flash', releasedAt: '2026-08-26' },
+                { id: 'qwen3.8-27b', label: 'Qwen3.8 27B', releasedAt: '2026-08-14' }
+            ]
+        },
+        {
+            id: 'openrouter', name: 'OpenRouter', base: 'https://openrouter.ai/api/v1', cors: 'ok', aggregator: true,
+            models: [
+                { id: 'deepseek/deepseek-v4.1-flash-1214', label: 'DeepSeek V4.1 Flash 1214', releasedAt: '2026-12-14' },
+                { id: 'openai/gpt-6.3-astra', label: 'GPT-6.3 Astra', releasedAt: '2026-12-11' },
+                { id: 'qwen/qwen4-35b-a3b', label: 'Qwen4 35B A3B', releasedAt: '2026-12-04' },
+                { id: 'minimax/minimax-m4', label: 'MiniMax M4', releasedAt: '2026-12-03' },
+                { id: 'z-ai/glm-5.4', label: 'GLM-5.4', releasedAt: '2026-12-02' },
+                { id: 'stepfun/step-5', label: 'Step 5', releasedAt: '2026-11-30' }
+            ]
+        },
+        {
+            id: 'qianfan', name: '百度千帆', base: 'https://qianfan.baidubce.com/v2', cors: 'ok',
+            models: [
+                { id: 'deepseek-v4.1-flash-1214', label: 'DeepSeek V4.1 Flash 1214', releasedAt: '2026-12-15' },
+                { id: 'minimax-m4', label: 'MiniMax M4', releasedAt: '2026-12-03' },
+                { id: 'glm-5.4', label: 'GLM-5.4', releasedAt: '2026-12-02' },
+                { id: 'ernie-5.5-flash-preview', label: 'ERNIE 5.5 Flash Preview', releasedAt: '2026-11-10' },
+                { id: 'ernie-light-dt-1.0', label: 'ERNIE Light DT 1.0', releasedAt: '2026-11-10' },
+                { id: 'glm-5.3', label: 'GLM-5.3', releasedAt: '2026-08-19' }
+            ]
+        },
+        {
+            id: 'baichuan', name: '百川智能', base: 'https://api.baichuan-ai.com/v1', cors: 'ok',
+            models: [
+                { id: 'Baichuan-M3-Plus', label: 'Baichuan M3 Plus', releasedAt: '2026-01-22' },
+                { id: 'Baichuan-M3', label: 'Baichuan M3', releasedAt: '2026-01-13' }
+            ]
+        },
+        {
+            id: 'stepfun', name: '阶跃星辰', base: 'https://api.stepfun.com/v1', cors: 'ok',
+            models: [
+                { id: 'step-5', label: 'Step 5', releasedAt: '2026-12-01' },
+                { id: 'step-5-preview', label: 'Step 5 Preview', releasedAt: '2026-09-20' },
+                { id: 'step-3.7-flash', label: 'Step 3.7 Flash', releasedAt: '2026-05-29' }
+            ]
+        },
+        {
+            id: 'sensenova', name: '商汤日日新', base: 'https://token.sensenova.cn/v1',
+            aliases: ['https://api.sensenova.cn/compatible-mode/v1'], cors: 'ok',
+            models: [
+                { id: 'sensenova-6.9-flash', label: 'SenseNova 6.9 Flash', releasedAt: '2026-12-15' },
+                { id: 'deepseek-flash', label: 'DeepSeek V4.1 Flash 1017', releasedAt: '2026-10-17' },
+                { id: 'glm-5.3', label: 'GLM-5.3', releasedAt: '2026-08-19' },
+                { id: 'sensenova-6.8-flash-lite', label: 'SenseNova 6.8 Flash Lite', releasedAt: '2026-08-11' },
+                { id: 'kimi-k3', label: 'Kimi K3', releasedAt: '2026-07-16' }
+            ]
+        },
+        {
+            id: 'modelscope', name: 'ModelScope 魔搭', base: 'https://api-inference.modelscope.cn/v1', cors: 'ok', aggregator: true,
+            models: [
+                { id: 'deepseek-ai/DeepSeek-V4.1-Flash-1214', label: 'DeepSeek V4.1 Flash 1214', releasedAt: '2026-12-14' },
+                { id: 'Qwen/Qwen4-35B-A3B', label: 'Qwen4 35B A3B', releasedAt: '2026-12-04' },
+                { id: 'moonshotai/Kimi-K3.1-Pro', label: 'Kimi K3.1 Pro', releasedAt: '2026-10-24' },
+                { id: 'stepfun-ai/Step-5-Preview', label: 'Step 5 Preview', releasedAt: '2026-09-20' },
+                { id: 'Qwen/Qwen3.8-Flash-Next', label: 'Qwen3.8 Flash Next', releasedAt: '2026-08-26' },
+                { id: 'deepseek-ai/DeepSeek-V4-Pro-0813', label: 'DeepSeek V4 Pro 0813', releasedAt: '2026-08-13' }
+            ]
+        },
+        {
+            id: 'ppio', name: 'PPIO 派欧云', base: 'https://api.ppinfra.com/v3/openai',
+            aliases: ['https://api.ppio.com/v3/openai'], cors: 'ok', aggregator: true,
+            models: [
+                { id: 'deepseek/deepseek-v4.1-flash-1214', label: 'DeepSeek V4.1 Flash 1214', releasedAt: '2026-12-14' },
+                { id: 'minimax/minimax-m4-highspeed', label: 'MiniMax M4 Highspeed', releasedAt: '2026-12-14' },
+                { id: 'qwen/qwen4-35b-a3b', label: 'Qwen4 35B A3B', releasedAt: '2026-12-04' },
+                { id: 'minimax/minimax-m4', label: 'MiniMax M4', releasedAt: '2026-12-04' },
+                { id: 'stepfun/step-5', label: 'Step 5', releasedAt: '2026-12-03' },
+                { id: 'zai-org/glm-5.4', label: 'GLM-5.4', releasedAt: '2026-11-24' }
+            ]
+        },
+        {
+            id: 'minimax', name: 'MiniMax', base: 'https://api.minimaxi.com/v1',
+            aliases: ['https://api.minimax.chat/v1', 'https://api.minimax.io/v1'], cors: 'ok',
+            models: [
+                { id: 'MiniMax-M4', label: 'MiniMax M4', releasedAt: '2026-12-03' },
+                { id: 'MiniMax-M4-Highspeed', label: 'MiniMax M4 Highspeed', releasedAt: '2026-12-04' },
+                { id: 'MiniMax-M3.1-Flash', label: 'MiniMax M3.1 Flash', releasedAt: '2026-10-19' },
+                { id: 'MiniMax-M3', label: 'MiniMax M3', releasedAt: '2026-06-12' }
+            ]
+        },
+        {
+            id: 'openai', name: 'ChatGPT / OpenAI', base: 'https://api.openai.com/v1', cors: 'warn',
+            models: [
+                { id: 'gpt-6.3-astra', label: 'GPT-6.3 Astra', releasedAt: '2026-12-11' },
+                { id: 'gpt-6.2-astra', label: 'GPT-6.2 Astra', releasedAt: '2026-11-17' },
+                { id: 'gpt-6.2-sol', label: 'GPT-6.2 Sol', releasedAt: '2026-11-17' },
+                { id: 'gpt-6.1-terra', label: 'GPT-6.1 Terra', releasedAt: '2026-10-26' },
+                { id: 'gpt-6.1-sol', label: 'GPT-6.1 Sol', releasedAt: '2026-09-29' },
+                { id: 'gpt-6-luna', label: 'GPT-6 Luna', releasedAt: '2026-09-22' },
+                { id: 'gpt-6-sol', label: 'GPT-6 Sol', releasedAt: '2026-09-22' }
+            ]
+        }
     ];
+    PROVIDERS.forEach(function (provider) {
+        provider.model = provider.models[0] ? provider.models[0].id : '';
+    });
     var state = {
         ctx: null,
         messages: [],
@@ -229,6 +350,38 @@
         return String(base || '').trim().replace(/\/+$/, '').replace(/\/chat\/completions$/i, '');
     }
 
+    function pad2(value) {
+        return value < 10 ? '0' + value : String(value);
+    }
+
+    function recentModelCutoff(now) {
+        var base = now ? new Date(now.getTime ? now.getTime() : now) : new Date();
+        var cutoff = new Date(base.getFullYear(), base.getMonth() - RECENT_MODEL_MONTHS, base.getDate());
+        return cutoff.getFullYear() + '-' + pad2(cutoff.getMonth() + 1) + '-' + pad2(cutoff.getDate());
+    }
+
+    function isRecentModel(model, now) {
+        return !!model && String(model.releasedAt || '') >= recentModelCutoff(now);
+    }
+
+    function hasRecentModels(provider, now) {
+        return !!(provider && provider.models && provider.models.some(function (model) {
+            return isRecentModel(model, now);
+        }));
+    }
+
+    function modelsForProvider(provider, now) {
+        if (!provider || !provider.models) return [];
+        var sorted = provider.models.slice().sort(function (a, b) {
+            return String(b.releasedAt || '').localeCompare(String(a.releasedAt || ''));
+        });
+        var recent = sorted.filter(function (model) { return isRecentModel(model, now); });
+        if (!recent.length) {
+            return provider.aggregator ? sorted.slice(0, AGGREGATOR_MODEL_LIMIT) : sorted;
+        }
+        return provider.aggregator ? recent.slice(0, AGGREGATOR_MODEL_LIMIT) : recent;
+    }
+
     function providerById(id) {
         for (var i = 0; i < PROVIDERS.length; i++) {
             if (PROVIDERS[i].id === id) return PROVIDERS[i];
@@ -240,7 +393,12 @@
         var n = normalizeBase(base);
         if (!n) return null;
         for (var i = 0; i < PROVIDERS.length; i++) {
-            if (normalizeBase(PROVIDERS[i].base) === n) return PROVIDERS[i];
+            var provider = PROVIDERS[i];
+            if (normalizeBase(provider.base) === n) return provider;
+            var aliases = provider.aliases || [];
+            for (var j = 0; j < aliases.length; j++) {
+                if (normalizeBase(aliases[j]) === n) return provider;
+            }
         }
         return null;
     }
@@ -256,22 +414,74 @@
 
     function providerNote(id) {
         var p = providerById(id);
-        if (!p) return { text: '自定义 Base URL 需到 /v1 为止，或填写完整的 /chat/completions 地址。', cls: '' };
-        if (p.cors === 'warn') {
-            return { text: '当前网络实测超时，浏览器 CORS 未确认；需要能访问 api.openai.com 的网络或代理。', cls: 'warn' };
+        if (!p) {
+            return {
+                text: '自定义接口：Base URL 需到 /v1 为止，或填写完整的 /chat/completions 地址；请在下方手动填写模型名称。',
+                cls: ''
+            };
         }
-        return { text: '已实测浏览器可直连；模型名可按账号可用模型修改。', cls: 'ok' };
+        var list = modelsForProvider(p);
+        var note;
+        if (p.aggregator) {
+            note = '聚合平台列出当前最新 ' + list.length + ' 个模型；可从下拉选择，也可直接手动修改模型名称。';
+        } else if (!hasRecentModels(p)) {
+            note = '该厂商近 6 个月暂无公开 API 新品，下拉保留当前可用型号；也可直接手动修改模型名称。';
+        } else {
+            note = '已列出近 6 个月新模型；可从下拉选择，也可直接手动修改模型名称。';
+        }
+        if (p.cors === 'warn') {
+            return {
+                text: '当前网络实测超时，浏览器 CORS 未确认；需要能访问该接口的网络或代理。' + note,
+                cls: 'warn'
+            };
+        }
+        return { text: note, cls: 'ok' };
+    }
+
+    function modelOptionLabel(model) {
+        return model.label + ' · ' + model.releasedAt;
+    }
+
+    function modelOptions(provider, current) {
+        if (!provider) return '<option value="">自定义接口（请在下方填写）</option>';
+        var models = modelsForProvider(provider);
+        var value = String(current || '').trim();
+        var matched = models.some(function (model) { return model.id === value; });
+        var html = '<option value=""' + (matched ? '' : ' selected') + '>手动模型 / 请选择</option>';
+        html += models.map(function (model) {
+            return '<option value="' + esc(model.id) + '"' + (model.id === value ? ' selected' : '') + '>' +
+                esc(modelOptionLabel(model)) + '</option>';
+        }).join('');
+        return html;
+    }
+
+    function modelSelectHint(id) {
+        var provider = providerById(id);
+        if (!provider) return '选择服务商后显示预设模型，也可直接填写';
+        if (provider.aggregator) return '聚合平台当前最新几款，可在下方直接修改';
+        if (!hasRecentModels(provider)) return '近 6 个月暂无 API 新品，显示当前可用型号';
+        return '近 6 个月新模型，可在下方直接修改';
     }
 
     function applyProvider(id) {
         var p = providerById(id);
         var base = $('#qaiBase');
         var model = $('#qaiModel');
+        var preset = $('#qaiModelPreset');
+        var hint = $('#qaiModelHint');
         var note = $('#qaiProviderNote');
         if (p) {
             if (base) base.value = p.base;
-            if (model) model.value = p.model;
+            if (model) {
+                var models = modelsForProvider(p);
+                model.value = models[0] ? models[0].id : '';
+            }
         }
+        if (preset) {
+            preset.innerHTML = modelOptions(p, model ? model.value : '');
+            preset.disabled = !p;
+        }
+        if (hint) hint.textContent = modelSelectHint(id);
         var n = providerNote(id);
         if (note) {
             note.textContent = n.text;
@@ -492,13 +702,15 @@
         body.innerHTML =
             '<div class="qai-settings">' +
             '<p class="qai-note"><b>只保存在本机。</b>API Key 会存在浏览器 localStorage，不会提交到仓库；但页面脚本和浏览器扩展可以读取它，建议使用限额子 Key。</p>' +
-            '<label>服务商 <span>选择后自动填入 Base URL，模型名可改</span>' +
+            '<label>服务商 <span>选择后自动填入 Base URL；模型可下拉选择或手动修改</span>' +
             '<select id="qaiProvider">' + providerOptions(selectedId) + '</select></label>' +
             '<p class="qai-provider-note" id="qaiProviderNote"></p>' +
+            '<label>模型选择 <span id="qaiModelHint">' + esc(modelSelectHint(selectedId)) + '</span>' +
+            '<select id="qaiModelPreset"' + (selected ? '' : ' disabled') + '>' + modelOptions(selected, cfg.model) + '</select></label>' +
+            '<label>模型名称 <span>可直接修改为账号可用的 model id</span>' +
+            '<input id="qaiModel" type="text" spellcheck="false" placeholder="例如 deepseek-flash / gpt-6.3-astra" value="' + esc(cfg.model) + '"></label>' +
             '<label>Base URL <span>到 /v1 为止，或完整 /chat/completions 地址</span>' +
             '<input id="qaiBase" type="url" spellcheck="false" placeholder="https://api.openai.com/v1" value="' + esc(cfg.baseUrl) + '"></label>' +
-            '<label>模型名 <span>服务商提供的 model id</span>' +
-            '<input id="qaiModel" type="text" spellcheck="false" placeholder="例如 gpt-4o-mini / deepseek-chat" value="' + esc(cfg.model) + '"></label>' +
             '<label>API Key <span>仅保存在当前浏览器</span>' +
             '<input id="qaiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…" value="' + esc(cfg.apiKey) + '"></label>' +
             '<div class="qai-set-actions">' +
@@ -519,6 +731,29 @@
             applyProvider(this.value);
             setTest('', '');
         });
+        var modelPreset = $('#qaiModelPreset');
+        if (modelPreset) {
+            modelPreset.addEventListener('change', function () {
+                var input = $('#qaiModel');
+                if (this.value && input) input.value = this.value;
+                setTest('', '');
+            });
+        }
+        var modelInput = $('#qaiModel');
+        if (modelInput) {
+            modelInput.addEventListener('input', function () {
+                var provider = providerById($('#qaiProvider') ? $('#qaiProvider').value : '');
+                var preset = $('#qaiModelPreset');
+                if (preset) {
+                    var value = String(this.value || '').trim();
+                    var matched = provider && modelsForProvider(provider).some(function (model) {
+                        return model.id === value;
+                    });
+                    preset.value = matched ? value : '';
+                }
+                setTest('', '');
+            });
+        }
         $('#qaiSave').addEventListener('click', function () {
             var next = readSettingsInputs();
             if (!next.baseUrl || !next.model || !next.apiKey) {
@@ -640,9 +875,32 @@
             });
     }
 
-    function requestAI(cfg, messages, maxTokens) {
+    function requestAI(cfg, messages, maxTokens, options) {
+        options = options || {};
+        var externalSignal = options.signal || null;
+        var timeoutMs = Number(options.timeoutMs) > 0 ? Number(options.timeoutMs) : 90000;
         var controller = new AbortController();
-        var timer = setTimeout(function () { controller.abort(); }, 90000);
+        var timedOut = false;
+        var timer = null;
+        var onExternalAbort = null;
+        function abortError(cancelled) {
+            var err = new Error(cancelled ? '已取消本次请求。' : '请求超时（' + Math.round(timeoutMs / 1000) + ' 秒）。');
+            err.name = cancelled ? 'AIAbortError' : 'AITimeoutError';
+            err.code = cancelled ? 'AI_ABORTED' : 'AI_TIMEOUT';
+            err.cancelled = cancelled;
+            return err;
+        }
+        if (externalSignal && externalSignal.aborted) {
+            return Promise.reject(abortError(true));
+        }
+        timer = setTimeout(function () {
+            timedOut = true;
+            controller.abort();
+        }, timeoutMs);
+        if (externalSignal) {
+            onExternalAbort = function () { controller.abort(); };
+            externalSignal.addEventListener('abort', onExternalAbort, { once: true });
+        }
         return fetch(endpoint(cfg.baseUrl), {
             method: 'POST',
             headers: {
@@ -656,9 +914,6 @@
                 max_tokens: maxTokens || 1200
             }),
             signal: controller.signal
-        }).catch(function (err) {
-            if (err && err.name === 'AbortError') throw new Error('请求超时（90 秒）。');
-            throw new Error('请求发不出去：检查 Base URL，或接口是否允许浏览器跨域（CORS）。');
         }).then(function (res) {
             return res.text().then(function (text) {
                 if (!res.ok) {
@@ -680,8 +935,23 @@
                 if (content == null) throw new Error('接口没有返回 choices[0].message.content。');
                 return content;
             });
+        }).catch(function (err) {
+            if (err && typeof err.code === 'string' && /^AI_/.test(err.code)) throw err;
+            if (timedOut) throw abortError(false);
+            if (externalSignal && externalSignal.aborted) throw abortError(true);
+            if (err && err.name === 'AbortError') throw abortError(!timedOut);
+            if (err && err.name === 'TypeError') {
+                var networkErr = new Error('请求发不出去：检查 Base URL，或接口是否允许浏览器跨域（CORS）。');
+                networkErr.name = 'AINetworkError';
+                networkErr.code = 'AI_NETWORK';
+                throw networkErr;
+            }
+            throw err;
         }).finally(function () {
             clearTimeout(timer);
+            if (externalSignal && onExternalAbort) {
+                externalSignal.removeEventListener('abort', onExternalAbort);
+            }
         });
     }
 
@@ -833,7 +1103,12 @@
         saveConfig: saveConfig,
         clearConfig: clearConfig,
         providers: PROVIDERS,
+        providerById: providerById,
         providerForBase: providerForBase,
+        providerNote: providerNote,
+        modelsForProvider: modelsForProvider,
+        hasRecentModels: hasRecentModels,
+        recentModelCutoff: recentModelCutoff,
         request: requestAI,
         maskedKey: maskedKey,
         renderMarkdown: renderMarkdown
