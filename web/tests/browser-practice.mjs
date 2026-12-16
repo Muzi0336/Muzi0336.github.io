@@ -24,6 +24,11 @@ try {
   };
   await p.goto(path);
   await ed.waitFor();
+  await btn('阅读').click();
+  assert.equal(await ed.isVisible(), false);
+  await btn('编辑').click();
+  assert.equal(await p.locator('.pd-left').isVisible(), false);
+  await btn('分屏').click();
   await p.getByRole('button', { name: '切换到暗色模式' }).click();
   assert.equal(await ed.evaluate(el => getComputedStyle(el).colorScheme), 'dark');
   await ed.fill('print(42)');
@@ -257,15 +262,92 @@ print(max(0, y - x + 1))
   await btn('一点思路').click();
   await advice.getByText('先举一个长度为 2 的例子。', { exact: true }).waitFor();
   assert.equal(calls, 6);
-  await btn('测试用例').click();
+  const mobile = await browser.newPage({
+    baseURL: new URL(p.url()).origin,
+    isMobile: true,
+    hasTouch: true,
+    reducedMotion: 'reduce',
+  });
+  mobile.on('pageerror', (e) => errors.push(e.message));
+  mobile.setDefaultTimeout(15000);
+  const shortcuts = mobile.getByRole('navigation', { name: '本题快捷操作' });
+  const tap = (name) => shortcuts.getByRole('button', { name, exact: true }).tap();
+  const section = (name) => mobile.locator(name);
+  const above = async (upper, lower) => {
+    const first = await section(upper).boundingBox();
+    const second = await section(lower).boundingBox();
+    assert.ok(first && second && first.y + first.height <= second.y + 1, `${upper} should end before ${lower}`);
+  };
   for (const width of [320, 390]) {
-    await p.setViewportSize({ width, height: 800 });
-    for (const name of ['题目', '写代码', '结果']) {
-      await p.locator('.pd-mobile').getByText(name).click();
-      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-      await shot(`${width}-${name}`);
-    }
+    await mobile.setViewportSize({ width, height: 800 });
+    await mobile.goto(path + '&lang=cpp');
+    await shortcuts.waitFor();
+    await above('.pd-left', '.pd-answer-head');
+    await above('.pd-code', '.pd-console');
+    await above('.pd-nav', '.pd-mobile');
+    assert.ok(await shortcuts.getByRole('button').evaluateAll((buttons) =>
+      buttons.every((button) => button.clientWidth >= 44 && button.clientHeight >= 44),
+    ));
+    await tap('写代码');
+    await section('.pd-toolbar').getByText('复制', { exact: true }).waitFor();
+    await section('.cm-content').fill('int n;');
+    await tap('回题目');
+    assert.equal(await section('.pd-grid').evaluate((el) => el.scrollTop), 0);
+    await tap('写代码');
+    assert.equal(await section('.cm-content').innerText(), 'int n;');
+    await mobile.screenshot({ path: `../.cache/screenshots/practice-${width}-mobile-editor.png` });
+    await tap('看结果');
+    await section('.pd-result').getByText(/还没有本次结果/).waitFor();
+    const grid = await section('.pd-grid').boundingBox();
+    const consoleBox = await section('.pd-console').boundingBox();
+    assert.ok(grid && consoleBox && Math.abs(consoleBox.y - grid.y) <= 2);
+    assert.ok(await section('.pd-grid').evaluate((el) => el.scrollWidth <= el.clientWidth));
   }
+  await section('.pd-console').getByRole('button', { name: '测试用例', exact: true }).tap();
+  await mobile.getByPlaceholder('粘贴程序输出').fill('2\n1\n0\n');
+  await section('.pd-test').getByRole('button', { name: '核对输出', exact: true }).tap();
+  await section('.pd-result').getByText('样例通过', { exact: true }).waitFor();
+  await mobile.screenshot({ path: '../.cache/screenshots/practice-mobile-run-result.png' });
+  await mobile.setViewportSize({ width: 915, height: 412 });
+  await mobile.goto(path + '&lang=python#sec-write');
+  await shortcuts.waitFor();
+  await section('.pd-actions').getByRole('button', { name: '运行', exact: true }).tap();
+  await section('#pd-mobile-status').getByText('请先输入 Python 代码').waitFor();
+  await above('.pd-grid', '#pd-mobile-status');
+  await above('#pd-mobile-status', '.pd-mobile');
+
+  await mobile.setViewportSize({ width: 390, height: 844 });
+  await mobile.goto('/problems/contest/q.html?id=2025-1');
+  await shortcuts.waitFor();
+  await above('.pd-left', '.pd-answer-head');
+  await mobile.screenshot({ path: '../.cache/screenshots/practice-mobile-quiz.png' });
+  await tap('去作答');
+  const pick = section('.pd-choice').getByRole('button', { name: 'C _int' });
+  await pick.tap();
+  let mobileAiCalls = 0;
+  await mobile.route('https://mobile-ai.invalid/v1/chat/completions', async (route) => {
+    mobileAiCalls++;
+    const { messages } = route.request().postDataJSON();
+    assert.deepEqual(JSON.parse(messages[1].content).code, [[1, 'C']]);
+    await route.fulfill({ json: { choices: [{ message: { content: '先检查标识符的开头。' } }] } });
+  });
+  await mobile.evaluate(() => localStorage.setItem(
+    'contest.ai.config.v1',
+    JSON.stringify({ apiKey: 'mock', baseUrl: 'https://mobile-ai.invalid/v1', model: 'mock' }),
+  ));
+  await tap('问 AI');
+  await mobile.getByRole('textbox', { name: '向 AI 提问' }).waitFor();
+  assert.equal(mobileAiCalls, 0);
+  await tap('去作答');
+  assert.equal(await pick.getAttribute('aria-pressed'), 'true');
+  await section('.pd-answer-head').getByRole('button', { name: 'AI 帮我理解题意' }).tap();
+  await section('.pd-advice').getByText('先检查标识符的开头。').waitFor();
+  assert.equal(mobileAiCalls, 1);
+  await tap('去作答');
+  await mobile.getByRole('button', { name: '提交答案' }).tap();
+  await section('.pd-result').getByText(/正确答案 C/).waitFor();
+  await mobile.screenshot({ path: '../.cache/screenshots/practice-mobile-quiz-result.png' });
+  await mobile.close();
   await p.goto('/tools/settings/index.html');
   const download = p.waitForEvent('download');
   await btn('导出学习记录').click();

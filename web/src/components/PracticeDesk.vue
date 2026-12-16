@@ -2,6 +2,8 @@
 import { ref, computed, nextTick, onMounted, onBeforeUnmount, watch, shallowRef } from 'vue';
 import {
   BookOpen,
+  CodeXml,
+  ClipboardCheck,
   Columns2,
   Maximize,
   Focus,
@@ -46,6 +48,11 @@ import '../styles/practice.css';
 
 const returnPath = encodeURIComponent(location.pathname + location.search + location.hash);
 const { dark, choose } = useTheme();
+const mobileLayout = window.matchMedia('(max-width: 860px), (pointer: coarse) and (max-height: 500px)');
+const mobile = ref(mobileLayout.matches);
+function updateLayout() {
+  mobile.value = mobileLayout.matches;
+}
 const themeLabel = computed(() => dark.value ? '切换到浅色模式' : '切换到暗色模式');
 const desk = ref<HTMLElement>(),
   split = ref<HTMLElement>(),
@@ -54,7 +61,6 @@ const q = shallowRef<Question>(),
   info = shallowRef<ReturnType<typeof adapt>>();
 const tab = ref('题目'),
   panel = ref('测试用例'),
-  phone = ref('题目'),
   mode = ref('分屏'),
   focus = ref(false),
   ratio = ref(46);
@@ -118,14 +124,19 @@ const prompt = computed(() => {
   if (result === 'wrong') return '分析错误原因';
   return code.value.trim() ? '检查代码' : '帮我理解题意';
 });
-function openPanel(name: string) {
+// On phones the question, answer and console share a single scroll container.
+function scrollMobile(selector: string) {
+  if (!mobile.value) return;
+  nextTick(() => split.value?.querySelector(selector)?.scrollIntoView({ block: 'start' }));
+}
+function openPanel(name: string, scroll = true) {
   panel.value = name;
-  phone.value = '结果';
+  if (scroll) scrollMobile('.pd-console');
   if (mode.value !== '分屏') mode.value = '分屏';
 }
 function left(name: string) {
   tab.value = name;
-  phone.value = '题目';
+  scrollMobile('.pd-left');
   if (name === '题解') hints.add('题解');
   if (mode.value === '编辑') mode.value = '分屏';
 }
@@ -133,7 +144,7 @@ function anchor() {
   const hash = location.hash;
   if (hash === '#history') left('做题记录');
   else if (hash === '#sec-sol') left('题解');
-  else if (hash === '#sec-write' || hash === '#editorSec') phone.value = '作答';
+  else if (hash === '#sec-write' || hash === '#editorSec') scrollMobile('.pd-right');
   else if (hash.startsWith('#sec-')) {
     left('题目');
     nextTick(() => document.getElementById(hash.slice(1))?.scrollIntoView());
@@ -192,6 +203,7 @@ async function start() {
   }
 }
 onMounted(() => {
+  mobileLayout.addEventListener('change', updateLayout);
   window.addEventListener('practice-ready', start);
   window.addEventListener('hashchange', anchor);
   window.addEventListener('pagehide', flushDraft);
@@ -201,6 +213,7 @@ onMounted(() => {
   void start();
 });
 onBeforeUnmount(() => {
+  mobileLayout.removeEventListener('change', updateLayout);
   window.clearInterval(timer);
   window.removeEventListener('practice-ready', start);
   window.removeEventListener('hashchange', anchor);
@@ -286,13 +299,13 @@ function changeLanguage(e: Event) {
 function replace(text: string) {
   if (!code.value || confirm('替换当前草稿？')) edit(text);
 }
-function selectCase(i: number) {
+function selectCase(i: number, showTest = true) {
   sample.value = Math.max(i, 0);
   manual.value = i < 0;
   actual.value = '';
   expanded.value = false;
   invalidate();
-  openPanel('测试用例');
+  openPanel('测试用例', showTest);
 }
 function copy(text: string) {
   navigator.clipboard
@@ -429,7 +442,7 @@ async function verify() {
     python = lang.value === 'python';
   if (python && !code.value.trim()) {
     notice.value = '请先输入 Python 代码';
-    phone.value = '作答';
+    scrollMobile('.pd-right');
     return;
   }
   if (!python && (!actual.value || !snap.expected)) {
@@ -538,7 +551,7 @@ function locate(line: number) {
   nextTick(() => desk.value?.querySelector(`[data-line="${line}"]`)?.scrollIntoView({ block: 'nearest' }));
 }
 function jump(line: number) {
-  phone.value = '作答';
+  scrollMobile('.pd-right');
   nextTick(() => editor.value?.jump(line));
 }
 </script>
@@ -548,7 +561,6 @@ function jump(line: number) {
     ref="desk"
     class="pd"
     :data-mode="mode"
-    :data-phone="phone"
     @keydown="active"
     @pointerdown="active"
     @wheel.passive="active"
@@ -578,16 +590,6 @@ function jump(line: number) {
         <Moon v-else aria-hidden="true" />
       </button>
     </nav>
-    <nav class="pd-mobile">
-      <button
-        v-for="name in ['题目', '作答', '结果']"
-        :key="name"
-        :aria-pressed="phone === name"
-        @click="phone = name"
-      >
-        {{ name === '作答' && !info.single ? '写代码' : name }}
-      </button>
-    </nav>
     <div ref="split" class="pd-grid" :style="{ '--left': ratio + '%' }">
       <div class="pd-left">
         <div class="pd-tabs">
@@ -613,10 +615,7 @@ function jump(line: number) {
                 v-for="(_, i) in cases"
                 :key="i"
                 :aria-pressed="sample === i"
-                @click="
-                  selectCase(i);
-                  phone = '题目';
-                "
+                @click="selectCase(i, false)"
               >
                 样例 {{ i + 1 }}</button
               ><i /><button @click="expanded = !expanded">{{ expanded ? '收起' : '展开' }}</button
@@ -667,6 +666,19 @@ function jump(line: number) {
         <GripVertical />
       </div>
       <div class="pd-right">
+        <div class="pd-answer-head pd-mobile-only">
+          <h2>{{ info.single ? '选择答案' : '写代码' }}</h2>
+          <small v-if="!info.single">{{ saved }}</small>
+          <i />
+          <button v-if="thinking" @click="request?.abort()">取消诊断</button>
+          <button
+            v-else
+            class="pd-ai"
+            @click="ask(prompt, prompt === '帮我理解题意' ? 'question' : 'diagnosis')"
+          >
+            <Sparkles />AI {{ prompt }}
+          </button>
+        </div>
         <div v-if="info.single" class="pd-choice pd-scroll">
           <h2>选择答案</h2>
           <button
@@ -688,6 +700,7 @@ function jump(line: number) {
               submitted = false;
               choice = '';
               invalidate();
+              scrollMobile('.pd-right');
             "
           >
             重新作答
@@ -700,8 +713,10 @@ function jump(line: number) {
             ><small>{{ saved }}</small
             ><i /><button title="插入模板" aria-label="插入模板" @click="replace(templates[lang])">
               <FileCode /><span>模板</span></button
-            ><button aria-label="复制草稿" title="复制草稿" @click="copy(code)"><Copy /></button
-            ><button aria-label="清空草稿" title="清空草稿" @click="replace('')"><Trash2 /></button
+            ><button aria-label="复制草稿" title="复制草稿" @click="copy(code)">
+              <Copy /><span class="pd-mobile-only">复制</span></button
+            ><button aria-label="清空草稿" title="清空草稿" @click="replace('')">
+              <Trash2 /><span class="pd-mobile-only">清空</span></button
             ><button class="pd-ai" @click="openPanel('AI 诊断')"><Sparkles />AI 助教</button>
           </div>
           <CodeDesk
@@ -749,9 +764,15 @@ function jump(line: number) {
                 >实际输出<textarea v-model="actual" placeholder="粘贴程序输出" @input="invalidate" />
               </label>
             </div>
+            <button v-if="!running" class="pd-primary pd-mobile-only" @click="verify">
+              <Play />{{ lang === 'python' ? '运行' : '核对输出' }}
+            </button>
           </div>
           <div v-show="panel === '运行结果'" class="pd-scroll pd-result" aria-live="polite">
-            <p v-if="running">{{ running }}</p>
+            <template v-if="running">
+              <p>{{ running }}</p>
+              <button class="pd-mobile-only" @click="run?.abort()"><Square />停止运行</button>
+            </template>
             <template v-else-if="current"
               ><div class="pd-row">
                 <b :class="failed(current.outcome) ? 'pd-red' : 'pd-green'">{{
@@ -830,7 +851,10 @@ function jump(line: number) {
               /><button :disabled="!customAsk.trim()" @click="ask(customAsk, 'question')">发送</button>
             </div>
             <div class="pd-advice" role="status" aria-live="polite">
-              <template v-if="thinking">分析中…</template>
+              <template v-if="thinking">
+                分析中…
+                <button class="pd-mobile-only" @click="request?.abort()">取消请求</button>
+              </template>
               <template v-else-if="adviceError">{{ adviceError }}</template>
               <MarkdownAnswer v-else-if="summary" :source="summary" />
             </div>
@@ -851,13 +875,15 @@ function jump(line: number) {
             </article>
           </div>
         </div>
-        <div v-if="storageError || notice" role="status" class="pd-notice">
-          {{ storageError || notice }}
-          <button v-if="storageError && current" @click="persist(current)">重试</button>
-        </div>
-        <div class="pd-actions">
-          <button v-if="thinking" @click="request?.abort()">取消诊断</button
-          ><button v-else class="pd-ai" :aria-label="prompt" @click="ask(prompt, prompt === '帮我理解题意' ? 'question' : 'diagnosis')">
+        <Teleport defer to="#pd-mobile-status" :disabled="!mobile">
+          <div v-if="storageError || notice" role="status" class="pd-notice">
+            {{ storageError || notice }}
+            <button v-if="storageError && current" @click="persist(current)">重试</button>
+          </div>
+        </Teleport>
+        <div class="pd-actions" :class="{ 'pd-single-actions': info.single }">
+          <button v-if="thinking" class="pd-quick-prompt" @click="request?.abort()">取消诊断</button
+          ><button v-else class="pd-ai pd-quick-prompt" :aria-label="prompt" @click="ask(prompt, prompt === '帮我理解题意' ? 'question' : 'diagnosis')">
             <Sparkles /><span>{{ prompt }}</span></button
           ><i />
           <template v-if="!info.single"
@@ -887,5 +913,14 @@ function jump(line: number) {
         </div>
       </div>
     </div>
+    <div id="pd-mobile-status"></div>
+    <nav class="pd-mobile" aria-label="本题快捷操作">
+      <button @click="left('题目')"><BookOpen />回题目</button>
+      <button class="pd-primary" @click="scrollMobile('.pd-right')">
+        <ListChecks v-if="info.single" /><CodeXml v-else />{{ info.single ? '去作答' : '写代码' }}
+      </button>
+      <button @click="openPanel('运行结果')"><ClipboardCheck />看结果</button>
+      <button class="pd-ai" @click="openPanel('AI 诊断')"><Sparkles />问 AI</button>
+    </nav>
   </div>
 </template>
