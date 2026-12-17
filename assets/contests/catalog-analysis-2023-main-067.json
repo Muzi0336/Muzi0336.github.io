@@ -4,15 +4,15 @@
     "documentId": "analysis-2023-main",
     "no": 67
   },
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026 赛道与国赛赛程已收录，2027 待官方通知",
+  "summary": "已按中国测绘学会教育工作委员会2026年一号、二号通知整理测绘技能竞赛、开发设计竞赛、科技论文竞赛三大赛项（含子赛项）及2026年报名的关键节点、材料提交截止、决赛与线上答辩时间。",
   "entry": {
-    "href": "https://tmgcxy.xijing.edu.cn/info/1044/3394.htm",
-    "label": "打开官网"
+    "href": "https://www.csgpc.org/detail/27080.html",
+    "label": "查看2026年一号通知"
   },
   "source": {
-    "label": "届次依据通知",
-    "href": "https://jxcg.csu.edu.cn/info/1526/1522.htm"
+    "label": "中国测绘学会（教育工作委员会）",
+    "href": "https://www.csgpc.org/"
   },
   "automation": {
     "sources": [
@@ -140,12 +140,54 @@
   "spreadsheetEvidence": "https://jxcg.csu.edu.cn/info/1526/1522.htm",
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-067-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "cehui-2026-skills",
+      "name": "测绘技能竞赛",
+      "task": "面向全国本科院校在校本科生，设专业组与非专业组（虚实协同数字测图团队赛不区分）；含数字测图仿真、无人机航测仿真、机载激光雷达仿真、测绘程序设计、虚实协同数字测图团队5个子赛项，分校赛（预赛）和国赛（决赛），决赛选手线上参赛。",
+      "entry": {
+        "href": "http://smt.whu.edu.cn",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "中国测绘学会教育工作委员会2026年一号通知",
+        "href": "https://csgpc.org/detail/27080.html"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "cehui-2026-development",
+      "name": "开发设计竞赛",
+      "task": "围绕测绘地理信息技术应用自主创新开发、设计或创业自由选题，含创新开发比赛、创新设计比赛、创业计划比赛3个子赛项；每队不超过4名学生（组长须为测绘类专业本科生）、1名指导教师，分初赛（网评）和决赛线上答辩。",
+      "entry": {
+        "href": "http://smt.whu.edu.cn",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "中国测绘学会教育工作委员会2026年二号通知",
+        "href": "https://csgpc.org/detail/27080.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "cehui-2026-papers",
+      "name": "科技论文竞赛",
+      "task": "面向全国本科院校本科生，每篇论文作者不超过3人且均为本科生；从大地测量学与测量工程、地图制图与地理信息工程、摄影测量与遥感、导航工程等方向自由选题，以网络评审为主、必要时线上答辩。",
+      "entry": {
+        "href": "http://smt.whu.edu.cn",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "中国测绘学会教育工作委员会2026年一号通知",
+        "href": "https://csgpc.org/detail/27080.html"
+      },
+      "modules": [],
       "override": ""
     }
+  ],
+  "stats": [
+    "2026",
+    "3 个赛项",
+    "官方通知（一号/二号）"
   ]
 }

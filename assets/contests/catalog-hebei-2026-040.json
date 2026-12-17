@@ -4,23 +4,75 @@
     "documentId": "hebei-2026",
     "no": 40
   },
-  "status": "官网已配置，赛道与赛程待审核",
-  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "status": "2026 赛程已收录，2027 待官方通知",
+  "summary": "2026年大学生新文科实践创新大赛设文史哲、经管法、教育、艺术四个组别，采用初赛、决赛两级赛制；报名系统 2026年7月25日开放、9月15日截止，各校10月26日前完成初赛晋级推荐，全国总决赛现场赛于2026年12月4日—6日在重庆大学举行。",
   "entry": {
-    "href": "",
-    "label": "官网待核实"
+    "href": "https://xwkds.sdu.edu.cn/",
+    "label": "打开大赛官网"
   },
   "source": {
-    "label": "官网待核实",
-    "href": ""
+    "label": "大学生新文科实践创新大赛官网",
+    "href": "https://xwkds.sdu.edu.cn/"
   },
   "tracks": [
     {
-      "id": "catalog-hebei-2026-040-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "hebei-xwk-2026-wenshizhe",
+      "name": "文史哲组（文学、历史学、哲学组）",
+      "task": "面向普通高校全日制在校本科生、研究生（不含在职教育），以 3—15 名学生、1—3 名指导教师的团队参赛；聚焦马克思主义理论与中国实践、中华文化传承创新、数字人文、语言智能、国际传播等领域。",
+      "entry": {
+        "href": "https://xwkds.sdu.edu.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "大学生新文科实践创新大赛官网 · 2026 年大赛通知",
+        "href": "https://xwkds.sdu.edu.cn/info/1003/1031.htm"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "hebei-xwk-2026-jingguanfa",
+      "name": "经管法组（经济学、管理学、法学组）",
+      "task": "面向普通高校全日制在校本科生、研究生（不含在职教育），团队参赛；聚焦党的建设、经济发展、国家治理、企业治理、乡村振兴、对外开放、全球治理、法治建设、社会保障、绿色发展、国家安全等领域。",
+      "entry": {
+        "href": "https://xwkds.sdu.edu.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "大学生新文科实践创新大赛官网 · 2026 年大赛通知",
+        "href": "https://xwkds.sdu.edu.cn/info/1003/1031.htm"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "hebei-xwk-2026-jiaoyu",
+      "name": "教育组（教育学组）",
+      "task": "面向普通高校全日制在校本科生、研究生（不含在职教育），团队参赛；聚焦思想政治教育创新、教育综合改革、教育资源扩优提质、教师队伍建设、教育数字化与 AI 赋能、教育国际化等领域。",
+      "entry": {
+        "href": "https://xwkds.sdu.edu.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "大学生新文科实践创新大赛官网 · 2026 年大赛通知",
+        "href": "https://xwkds.sdu.edu.cn/info/1003/1031.htm"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "hebei-xwk-2026-yishu",
+      "name": "艺术组（艺术学组）",
+      "task": "面向普通高校全日制在校本科生、研究生（不含在职教育），团队参赛；聚焦艺术研究、艺术创作、艺术管理、艺术产品制作和营销、艺术表演、艺术治疗、科技与艺术融合发展、美育浸润等领域。",
+      "entry": {
+        "href": "https://xwkds.sdu.edu.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "大学生新文科实践创新大赛官网 · 2026 年大赛通知",
+        "href": "https://xwkds.sdu.edu.cn/info/1003/1031.htm"
+      },
+      "modules": [],
       "override": ""
     }
   ],
@@ -51,5 +103,10 @@
         "reason": "赛事官网清单标记为无官网，等待可靠官方来源。"
       }
     ]
-  }
+  },
+  "stats": [
+    "2026",
+    "4 个组别",
+    "官方来源"
+  ]
 }

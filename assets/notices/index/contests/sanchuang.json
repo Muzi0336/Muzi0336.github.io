@@ -2,12 +2,12 @@
   "id": "sanchuang",
   "name": "全国大学生电子商务“创新、创意及创业”挑战赛",
   "domain": "全国赛事",
-  "status": "第十七届报名中",
-  "summary": "第十七届三创赛设常规赛、实战赛和国际赛。团队 3—5 人，可跨校组队；每人最多参加两类，同类不能重复报名。",
+  "status": "第十七届报名中（国内赛）；国际赛方案待发布",
+  "summary": "第十七届三创赛国内赛设常规赛、实战赛（跨境电商、商务大数据分析、AI 电商、3D 智造），团队注册报名 2026-11-01 至 2027-01-20；校级赛 2027-03-01 至 04-10，省级赛 2027-04-20 至 06-20，全国总决赛 2027-07-10 至 08-10。第十七届国际赛具体报名截止与赛程尚未见官方发布；第十六届国际赛全国总决赛于 2026-07-19 至 07-21 在海南陵水举行。",
   "stats": [
     "第十七届",
     "2026–2027",
-    "校赛 / 省赛 / 国赛"
+    "常规赛 / 实战赛 / 国际赛"
   ],
   "entry": {
     "href": "https://www.3chuang.net/",
@@ -17,7 +17,7 @@
     {
       "id": "sanchuang-domestic",
       "name": "常规赛 / 实战赛",
-      "task": "3—5 人团队，可跨校；常规赛按官网主题，实战赛含跨境电商、商务大数据、AI 电商、3D 智造",
+      "task": "3—5 人团队，可跨校；常规赛按官网主题，实战赛含跨境电商、商务大数据分析、AI 电商、3D 智造；校级赛 → 省级赛 → 全国总决赛",
       "entry": {
         "href": "https://www.3chuang.net/",
         "label": "查看三创赛官网"
@@ -142,21 +142,68 @@
     {
       "id": "sanchuang-international",
       "name": "国际赛",
-      "task": "面向国内外高校在校生，采用中文与英语或参赛国官方用语双语举行；报名截止以国际赛指南为准",
+      "task": "面向国内外高校在校生，采用中文与英语或参赛国官方用语双语举行；第十七届国际赛报名及赛程待官方发布。第十六届国际赛为首次举办，全国总决赛于 2026-07-19 至 07-21 在海南陵水黎安国际教育创新试验区举行",
       "entry": {
         "href": "https://www.3chuang.net/",
-        "label": "查看国际赛指南"
+        "label": "查看三创赛官网"
       },
       "detail": {
         "href": "https://www.3chuang.net/#/rules",
         "label": "查看国际赛规则"
       },
       "source": {
-        "label": "三创赛官网 · 竞赛规则",
-        "href": "https://www.3chuang.net/#/rules"
+        "label": "三创赛官网 · 国际赛",
+        "href": "https://www.3chuang.net/#/news-notice-detail/148"
       },
       "modules": [],
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "第十六届国际赛全国总决赛（海南陵水，已结束）",
+            "phaseId": "sanchuang-international--national",
+            "noticeId": "sanchuang-intl-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=sanchuang-intl-2026-finals#sanchuang-international--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.3chuang.net/#/news-notice-detail/148",
+              "label": "三创赛官网 · 第十六届全国总决赛通知",
+              "excerpt": "国际赛全国总决赛 时间：7月19日-7月21日 承办单位：海南陵水黎安国际教育创新试验区、海南大学"
+            },
+            "start": "2026-07-19",
+            "end": "2026-07-21"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "第十七届国际赛报名与赛程待官方发布",
+            "phaseId": "sanchuang-international--announcement",
+            "noticeId": "sanchuang-intl-2027-pending",
+            "noticeHref": "assets/notices/detail.html?id=sanchuang-intl-2027-pending#sanchuang-international--announcement",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.3chuang.net/#/rules",
+              "label": "三创赛官网 · 竞赛规则（2026-12-16 核查）"
+            },
+            "text": "第十七届国际赛实施方案、报名截止时间及比赛时间待三创赛官网发布；请以官网国际赛指南为准。"
+          }
+        ],
+        "examStart": "2026-07-19",
+        "examEnd": "2026-07-21",
+        "noticeId": "sanchuang-intl-2026-finals",
+        "noticeHref": "assets/notices/detail.html?id=sanchuang-intl-2026-finals#sanchuang-international--national",
+        "noticeIds": [
+          "sanchuang-intl-2026-finals",
+          "sanchuang-intl-2027-pending"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [

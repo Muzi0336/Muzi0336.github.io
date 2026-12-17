@@ -2,25 +2,194 @@
   "id": "catalog-analysis-2023-main-057",
   "name": "“外教社杯”全国高校学生跨文化能力大赛",
   "domain": "jwc.aufe.edu.cn",
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026（第九届）赛道与赛程已收录，2027 待官方通知",
+  "summary": "收录第九届（2026）“外教社杯”全国高校学生跨文化能力大赛官方章程：比赛分团队现场赛（中国学生本科院校组、中国学生职业院校组、国际学生组）和“讲述中国传播中国”短视频大赛（中国学生英语组、德语组、日语组、国际学生组）两个赛道。团队现场赛校赛2026年5—9月、省赛须于2026年11月15日前完成、全国决赛案例文本须于11月15日前提交、全国决赛（现场赛）暨全国总决赛于2026年12月3—6日在上海举行；短视频大赛中国学生英语组及国际学生组校赛2026年4—10月、省赛评审10月25日前完成、全国赛2026年11月，德语组和日语组校赛4—10月后直接参加11月全国赛。第十届（2027）全国章程尚未发布。",
   "stats": [
-    "附件1 · 2023 竞赛目录",
-    "全国目录",
-    "第 57 项"
+    "2026（第九届）",
+    "2 个赛道",
+    "官方来源"
   ],
   "entry": {
-    "href": "https://jwc.aufe.edu.cn/2026/1003/c10356a256328/page.htm",
-    "label": "打开官网"
+    "href": "https://ict.sflep.com/",
+    "label": "打开官方大赛页"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-057-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "sflep-2026-team-onsite",
+      "name": "团队现场赛",
+      "task": "设中国学生本科院校组、中国学生职业院校组、国际学生组3个组别（职业本科院校归入中国学生职业院校组）。省赛和全国赛以团队形式比赛，每队3名学生，不允许跨校组队；中国学生组参赛语种为英语，国际学生组参赛语种为汉语；分校赛、省赛、全国赛（决赛和总决赛）三级。",
+      "entry": {
+        "href": "https://ict.sflep.com/index.php?m=content&c=index&a=lists&catid=51",
+        "label": "查看官方章程"
+      },
+      "source": {
+        "label": "第九届“外教社杯”全国高校学生跨文化能力大赛章程（官方PDF）",
+        "href": "https://ictvd.oss-cn-beijing.aliyuncs.com/uploadfile/2026/0401/20260401041236519.pdf"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省赛完成截止",
+            "phaseId": "sflep-2026-team-onsite--competition-2",
+            "noticeId": "catalog-analysis-2023-main-057-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-057-curated-2026#sflep-2026-team-onsite--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://ictvd.oss-cn-beijing.aliyuncs.com/uploadfile/2026/0401/20260401041236519.pdf#page=8",
+              "label": "第九届“外教社杯”全国高校学生跨文化能力大赛章程 PDF 第8页（官方发布）",
+              "page": 8,
+              "excerpt": "2026年11月15日前完成省赛"
+            },
+            "date": "2026-11-15"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "全国决赛案例文本提交截止（中国学生本科院校组）",
+            "phaseId": "sflep-2026-team-onsite--submission",
+            "noticeId": "catalog-analysis-2023-main-057-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-057-curated-2026#sflep-2026-team-onsite--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://ictvd.oss-cn-beijing.aliyuncs.com/uploadfile/2026/0401/20260401041236519.pdf#page=10",
+              "label": "第九届“外教社杯”全国高校学生跨文化能力大赛章程 PDF 第10页（官方发布）",
+              "page": 10,
+              "excerpt": "全国决赛文本评审环节，案例文本须于2026年11月15日前完成提交。"
+            },
+            "date": "2026-11-15"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国决赛（现场赛）、全国总决赛（上海）",
+            "phaseId": "sflep-2026-team-onsite--national",
+            "noticeId": "catalog-analysis-2023-main-057-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-057-curated-2026#sflep-2026-team-onsite--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://ictvd.oss-cn-beijing.aliyuncs.com/uploadfile/2026/0401/20260401041236519.pdf#page=10",
+              "label": "第九届“外教社杯”全国高校学生跨文化能力大赛章程 PDF 第10页（官方发布）",
+              "page": 10,
+              "excerpt": "全国决赛（现场赛）、全国总决赛将于2026年12月3-6日在上海举行。"
+            },
+            "start": "2026-12-03",
+            "end": "2026-12-06"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "校赛（初赛）",
+            "phaseId": "sflep-2026-team-onsite--competition",
+            "noticeId": "catalog-analysis-2023-main-057-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-057-curated-2026#sflep-2026-team-onsite--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://ictvd.oss-cn-beijing.aliyuncs.com/uploadfile/2026/0401/20260401041236519.pdf#page=8",
+              "label": "第九届“外教社杯”全国高校学生跨文化能力大赛章程 PDF 第8页（官方发布）",
+              "page": 8,
+              "excerpt": "比赛时间：2026年5-9月"
+            },
+            "text": "2026年5-9月"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-057-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-057-curated-2026#sflep-2026-team-onsite--competition-2",
+        "noticeIds": [
+          "catalog-analysis-2023-main-057-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "sflep-2026-shortvideo",
+      "name": "“讲述中国传播中国”短视频大赛",
+      "task": "设中国学生英语组（含本科院校组、职业院校组）、中国学生德语组、中国学生日语组、国际学生组4个组别。选手可以个人或团队（每支团队不超过3人，允许跨专业组队但不得跨校组队）参赛，每位选手仅限参与一个参赛作品、不得跨组别参赛，每件作品限1名指导教师；参加短视频大赛的学生不得同时参加团队现场赛。",
+      "entry": {
+        "href": "https://ict.sflep.com/index.php?m=content&c=index&a=lists&catid=51",
+        "label": "查看官方章程"
+      },
+      "source": {
+        "label": "第九届“外教社杯”全国高校学生跨文化能力大赛章程（官方PDF）",
+        "href": "https://ictvd.oss-cn-beijing.aliyuncs.com/uploadfile/2026/0401/20260401041236519.pdf"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省赛评审完成截止（中国学生英语组、国际学生组）",
+            "phaseId": "sflep-2026-shortvideo--competition-2",
+            "noticeId": "catalog-analysis-2023-main-057-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-057-curated-2026#sflep-2026-shortvideo--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://ictvd.oss-cn-beijing.aliyuncs.com/uploadfile/2026/0401/20260401041236519.pdf#page=33",
+              "label": "第九届“外教社杯”全国高校学生跨文化能力大赛章程 PDF 第33页（官方发布）",
+              "page": 33,
+              "excerpt": "省赛：2026年10月25日前完成评审"
+            },
+            "date": "2026-10-25"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "校赛（中国学生英语组、国际学生组；德语组、日语组）",
+            "phaseId": "sflep-2026-shortvideo--competition",
+            "noticeId": "catalog-analysis-2023-main-057-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-057-curated-2026#sflep-2026-shortvideo--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://ictvd.oss-cn-beijing.aliyuncs.com/uploadfile/2026/0401/20260401041236519.pdf#page=33",
+              "label": "第九届“外教社杯”全国高校学生跨文化能力大赛章程 PDF 第33页（官方发布）",
+              "page": 33,
+              "excerpt": "校赛：2026年4-10月"
+            },
+            "text": "2026年4-10月"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国赛（中国学生英语组、国际学生组；德语组、日语组）",
+            "phaseId": "sflep-2026-shortvideo--national",
+            "noticeId": "catalog-analysis-2023-main-057-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-057-curated-2026#sflep-2026-shortvideo--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://ictvd.oss-cn-beijing.aliyuncs.com/uploadfile/2026/0401/20260401041236519.pdf#page=33",
+              "label": "第九届“外教社杯”全国高校学生跨文化能力大赛章程 PDF 第33页（官方发布）",
+              "page": 33,
+              "excerpt": "全国赛：2026年11月"
+            },
+            "text": "2026年11月"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-057-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-057-curated-2026#sflep-2026-shortvideo--competition-2",
+        "noticeIds": [
+          "catalog-analysis-2023-main-057-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -31,8 +200,8 @@
     }
   ],
   "source": {
-    "label": "届次依据通知",
-    "href": "https://xwzx.sbs.edu.cn/tzgg/5b8ee414207d4c498216ba125dc04385.htm"
+    "label": "跨文化能力测试中心（上海外语教育出版社）",
+    "href": "https://ict.sflep.com/index.php?m=content&c=index&a=lists&catid=51"
   },
   "catalog": {
     "documentId": "analysis-2023-main",

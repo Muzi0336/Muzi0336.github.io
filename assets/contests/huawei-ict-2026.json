@@ -2,12 +2,12 @@
   "id": "huawei-ict-2026",
   "name": "第十一届华为 ICT 大赛（2026–2027）",
   "domain": "国际赛事",
-  "status": "中国赛区部分赛道报名中",
-  "summary": "2026–2027 赛季设实践、创新、编程、挑战、算子、精英、教学七大赛道。全球总决赛计划于 2027 年 5 月在深圳举行。",
+  "status": "2026–2027 赛季赛程已收录",
+  "summary": "2026–2027 赛季设实践、创新、编程、挑战、算子、精英、教学七大赛道。中国赛报名均已截止，初赛/省赛于 2026 年 11 月至 2027 年 2 月分赛道进行，中国总决赛于 2027 年 3—4 月举行；全球总决赛定于 2027 年 5 月在深圳举行。",
   "stats": [
     "第十一届",
     "7 个赛道",
-    "2026–2027"
+    "2026–2027 赛程已收录"
   ],
   "entry": {
     "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132004",
@@ -17,14 +17,14 @@
     {
       "id": "huawei-ict-2026-practice",
       "name": "实践赛",
-      "task": "3 名学生 + 1 名同校指导教师；设网络、云、基础软件，分高教组与高职组",
+      "task": "3 名学生 + 1 名同校指导教师；设网络、云、基础软件三个子赛道，分高教组与高职组；省资格赛（必选）/省赛（可选）→ 中国总决赛 → 全球总决赛",
       "entry": {
-        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132004",
+        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132018",
         "label": "查看实践赛"
       },
       "source": {
         "label": "华为 ICT 大赛官网",
-        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132004"
+        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132018"
       },
       "modules": [],
       "override": ""
@@ -32,14 +32,14 @@
     {
       "id": "huawei-ict-2026-innovation",
       "name": "创新赛",
-      "task": "不超过 3 名学生 + 1 名指导教师；AI 与 ICT 创新应用、解决方案或智能体开发",
+      "task": "不超过 3 名学生 + 1 名同校指导教师；仅高教组；初赛 → 中国总决赛 → 全球总决赛；提交技术文档、代码与演示视频并现场答辩",
       "entry": {
-        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132004",
+        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132018",
         "label": "查看创新赛"
       },
       "source": {
         "label": "华为 ICT 大赛官网",
-        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132004"
+        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132018"
       },
       "modules": [],
       "override": ""
@@ -47,14 +47,14 @@
     {
       "id": "huawei-ict-2026-programming",
       "name": "编程赛",
-      "task": "不超过 3 名学生 + 1 名指导教师；仓颉编程，分高教组与高职组",
+      "task": "不超过 3 名学生 + 1 名同校指导教师；仓颉编程，分高教组与高职组；省资格赛/省赛 → 中国总决赛 → 全球总决赛",
       "entry": {
-        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132004",
+        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132018",
         "label": "查看编程赛"
       },
       "source": {
         "label": "华为 ICT 大赛官网",
-        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132004"
+        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132018"
       },
       "modules": [],
       "override": ""
@@ -62,14 +62,14 @@
     {
       "id": "huawei-ict-2026-challenge",
       "name": "挑战赛",
-      "task": "同一高校 3—5 名学生 + 1 名指导教师；仅高教组；基于昇腾与鲲鹏平台",
+      "task": "同一高校 3—5 名学生 + 1 名同校指导教师；仅高教组；初赛 → 中国总决赛；基于昇腾与鲲鹏平台",
       "entry": {
-        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132004",
+        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132018",
         "label": "查看挑战赛"
       },
       "source": {
         "label": "华为 ICT 大赛官网",
-        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132004"
+        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132018"
       },
       "modules": [],
       "override": ""
@@ -77,14 +77,14 @@
     {
       "id": "huawei-ict-2026-operator",
       "name": "算子赛",
-      "task": "不超过 3 名学生 + 1 名指导教师；Ascend C 自定义算子开发，资格赛须完成两项认证",
+      "task": "不超过 3 名学生 + 1 名同校指导教师；昇腾 AI 算子开发（Ascend C）；资格赛 → 决赛 → 全球总决赛，资格赛须完成两项认证",
       "entry": {
-        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132004",
+        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132018",
         "label": "查看算子赛"
       },
       "source": {
         "label": "华为 ICT 大赛官网",
-        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132004"
+        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132018"
       },
       "modules": [],
       "override": ""
@@ -92,14 +92,14 @@
     {
       "id": "huawei-ict-2026-elite",
       "name": "精英赛",
-      "task": "个人报名、资格选拔后校内组队；组队人数在官方手册不同章节存在 3 人与 4 人口径冲突",
+      "task": "个人报名、资格选拔后同校组队；4 名学生 + 1 名同校指导教师；仅高教组，以 2028 届本科及以上在读学生为主；区域初赛 → 中国总决赛",
       "entry": {
-        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132004",
+        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132018",
         "label": "查看精英赛"
       },
       "source": {
         "label": "华为 ICT 大赛官网",
-        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132004"
+        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132018"
       },
       "modules": [],
       "override": ""
@@ -107,14 +107,14 @@
     {
       "id": "huawei-ict-2026-teaching",
       "name": "教学赛",
-      "task": "面向教师，产教融合赛道；具体队伍人数待官方专项通知明确",
+      "task": "面向本科层次院校教师，可个人或团队参赛（团队不超过 3 人）；初赛 → 复赛 → 中国总决赛；产教融合赛道",
       "entry": {
-        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132004",
+        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132018",
         "label": "查看教学赛"
       },
       "source": {
         "label": "华为 ICT 大赛官网",
-        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132004"
+        "href": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest?compId=85132018"
       },
       "modules": [],
       "override": ""

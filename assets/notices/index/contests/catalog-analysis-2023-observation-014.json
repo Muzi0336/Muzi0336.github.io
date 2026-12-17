@@ -2,25 +2,1241 @@
   "id": "catalog-analysis-2023-observation-014",
   "name": "全国大学生软件创新大赛",
   "domain": "swcontest.com.cn",
-  "status": "官网已配置，赛道与赛程待审核",
-  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "status": "2026–2027 赛程已收录",
+  "summary": "已收录全国大学生软件创新大赛官方第十九届（2026）与第二十届（2027）参赛通知。2026年第十九届：官网报名及区域赛初赛作品提交截至2月2日18:00，区域赛评审至4月19日，全国赛复赛评审及决赛名单公示至4月30日，全国决赛与颁奖典礼5月30—31日。2027年第二十届：官网报名截至2027年1月15日18:00，区域赛至4月15日，全国赛复赛4月17—30日，决赛作品提交截至5月18日18:00，全国决赛与颁奖典礼5月22—23日；本届设AI赋能学习生产力、AI融入日常、AI+影像、AI+健康四个赛题方向。",
   "stats": [
-    "附件2 · 2023 观察目录",
-    "全国目录",
-    "第 14 项"
+    "2026–2027",
+    "4 个赛题方向",
+    "官方来源"
   ],
   "entry": {
-    "href": "https://swcontest.com.cn/#/index",
-    "label": "打开官网"
+    "href": "https://www.swcontest.com.cn/#/index",
+    "label": "打开全国大学生软件创新大赛官网"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-observation-014-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "swcontest-ai-learning",
+      "name": "AI 赋能学习生产力",
+      "task": "第二十届（2027）四大赛题方向之一：聚焦AI赋能学习生产力，围绕智能终端与真实学习场景设计具有创新性、实用性和应用价值的智能应用软件。",
+      "entry": {
+        "href": "https://www.swcontest.com.cn/#/index",
+        "label": "打开全国大学生软件创新大赛官网"
+      },
+      "source": {
+        "label": "第二十届全国大学生软件创新大赛参赛通知（官方PDF）",
+        "href": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "官网报名",
+            "phaseId": "swcontest-ai-learning--registration",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-learning--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/ffa406d208e541e081e00414e99a4318.pdf#page=5",
+              "label": "《关于举办第十九届全国大学生软件创新大赛的参赛通知》官方PDF（盖章件）",
+              "excerpt": "报名时间 2025 年 12 月 02 日 10:00 至 2026 年 2 月 2 日 18:00"
+            },
+            "start": "2025-12-02T10:00:00+08:00",
+            "end": "2026-02-02T18:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "区域赛初赛作品提交截止",
+            "phaseId": "swcontest-ai-learning--submission",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-learning--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/ffa406d208e541e081e00414e99a4318.pdf#page=6",
+              "label": "《关于举办第十九届全国大学生软件创新大赛的参赛通知》官方PDF（盖章件）",
+              "excerpt": "报名&区域赛初赛作品提交截止时间为 2026 年 02 月 02 日 18:00"
+            },
+            "at": "2026-02-02T18:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "区域赛（初赛、复赛、决赛作品提交及评审）",
+            "phaseId": "swcontest-ai-learning--competition",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-learning--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/ffa406d208e541e081e00414e99a4318.pdf#page=6",
+              "label": "《关于举办第十九届全国大学生软件创新大赛的参赛通知》官方PDF（盖章件）",
+              "excerpt": "2026.02.03 ~ 2026.04.19：区域赛初赛、复赛、决赛作品提交&评审阶段"
+            },
+            "start": "2026-02-03",
+            "end": "2026-04-19"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "公布进入全国赛复赛名单",
+            "phaseId": "swcontest-ai-learning--announcement",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-learning--announcement",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/ffa406d208e541e081e00414e99a4318.pdf#page=6",
+              "label": "《关于举办第十九届全国大学生软件创新大赛的参赛通知》官方PDF（盖章件）",
+              "excerpt": "2026 年 04 月 20 日公布进入全国赛复赛的参赛名单"
+            },
+            "date": "2026-04-20"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "全国赛复赛作品提交截止",
+            "phaseId": "swcontest-ai-learning--submission-2",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-learning--submission-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/ffa406d208e541e081e00414e99a4318.pdf#page=6",
+              "label": "《关于举办第十九届全国大学生软件创新大赛的参赛通知》官方PDF（盖章件）",
+              "excerpt": "全国复赛作品提交截止时间为 2026 年 04 月 23 日 18:00"
+            },
+            "at": "2026-04-23T18:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "全国赛复赛评审及决赛名单公示",
+            "phaseId": "swcontest-ai-learning--competition-2",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-learning--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/ffa406d208e541e081e00414e99a4318.pdf#page=6",
+              "label": "《关于举办第十九届全国大学生软件创新大赛的参赛通知》官方PDF（盖章件）",
+              "excerpt": "2026.04.24 ~ 2026.04.30：全国赛复赛评审阶段&全国赛决赛名单公示"
+            },
+            "start": "2026-04-24",
+            "end": "2026-04-30"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "全国赛决赛作品提交截止",
+            "phaseId": "swcontest-ai-learning--submission-3",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-learning--submission-3",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/ffa406d208e541e081e00414e99a4318.pdf#page=6",
+              "label": "《关于举办第十九届全国大学生软件创新大赛的参赛通知》官方PDF（盖章件）",
+              "excerpt": "全国赛决赛作品提交截止时间为 2026 年 05 月 28 日 18:00"
+            },
+            "at": "2026-05-28T18:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国赛决赛与颁奖典礼",
+            "phaseId": "swcontest-ai-learning--national",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-learning--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/ffa406d208e541e081e00414e99a4318.pdf#page=6",
+              "label": "《关于举办第十九届全国大学生软件创新大赛的参赛通知》官方PDF（盖章件）",
+              "excerpt": "2026.05.30 ~ 2026.05.31：全国赛决赛与颁奖典礼"
+            },
+            "start": "2026-05-30",
+            "end": "2026-05-31"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "官网报名（同步提交区域赛初赛作品）",
+            "phaseId": "swcontest-ai-learning--registration",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2027#swcontest-ai-learning--registration",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf#page=5",
+              "label": "《关于举办第二十届全国大学生软件创新大赛的参赛通知》官方PDF",
+              "excerpt": "2026.10.30 ~ 2027.01.15：官网报名&区域赛初赛作品提交\n报名&区域赛初赛作品提交截止时间为2027 年01 月15 日18:00"
+            },
+            "start": "2026-10-30",
+            "end": "2027-01-15T18:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "区域赛（初赛、复赛、决赛作品提交及评审）",
+            "phaseId": "swcontest-ai-learning--competition",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2027#swcontest-ai-learning--competition",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf#page=5",
+              "label": "《关于举办第二十届全国大学生软件创新大赛的参赛通知》官方PDF",
+              "excerpt": "2027.01.15 ~ 2027.04.15：区域赛初赛、复赛、决赛作品提交&评审阶段"
+            },
+            "start": "2027-01-15",
+            "end": "2027-04-15"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "公布进入全国赛复赛名单",
+            "phaseId": "swcontest-ai-learning--announcement",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2027#swcontest-ai-learning--announcement",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf#page=6",
+              "label": "《关于举办第二十届全国大学生软件创新大赛的参赛通知》官方PDF",
+              "excerpt": "2027 年04 月16 日公布进入全国赛复赛的参赛名单"
+            },
+            "date": "2027-04-16"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "全国赛复赛作品提交截止",
+            "phaseId": "swcontest-ai-learning--submission",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2027#swcontest-ai-learning--submission",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf#page=6",
+              "label": "《关于举办第二十届全国大学生软件创新大赛的参赛通知》官方PDF",
+              "excerpt": "全国复赛作品提交截止时间为2027 年04 月19 日18:00"
+            },
+            "at": "2027-04-19T18:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "全国赛复赛评审阶段",
+            "phaseId": "swcontest-ai-learning--competition-2",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2027#swcontest-ai-learning--competition-2",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf#page=6",
+              "label": "《关于举办第二十届全国大学生软件创新大赛的参赛通知》官方PDF",
+              "excerpt": "2027.04.20 ~ 2027.04.29：全国赛复赛评审阶段"
+            },
+            "start": "2027-04-20",
+            "end": "2027-04-29"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "公布进入全国赛决赛名单",
+            "phaseId": "swcontest-ai-learning--announcement-2",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2027#swcontest-ai-learning--announcement-2",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf#page=6",
+              "label": "《关于举办第二十届全国大学生软件创新大赛的参赛通知》官方PDF",
+              "excerpt": "2027 年04 月30 日公布进入全国决赛的参赛名单"
+            },
+            "date": "2027-04-30"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "全国赛决赛作品提交截止",
+            "phaseId": "swcontest-ai-learning--submission-2",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2027#swcontest-ai-learning--submission-2",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf#page=6",
+              "label": "《关于举办第二十届全国大学生软件创新大赛的参赛通知》官方PDF",
+              "excerpt": "全国赛决赛作品提交截止时间为2027 年05 月18 日18:00"
+            },
+            "at": "2027-05-18T18:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国赛决赛与颁奖典礼",
+            "phaseId": "swcontest-ai-learning--national",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2027#swcontest-ai-learning--national",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf#page=6",
+              "label": "《关于举办第二十届全国大学生软件创新大赛的参赛通知》官方PDF",
+              "excerpt": "2027.05.22 ~ 2027.05.23：全国赛决赛与颁奖典礼"
+            },
+            "start": "2027-05-22",
+            "end": "2027-05-23"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-learning--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-014-curated-2026",
+          "catalog-analysis-2023-observation-014-curated-2027"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "swcontest-ai-daily",
+      "name": "AI 融入日常",
+      "task": "第二十届（2027）四大赛题方向之一：聚焦AI融入日常生活，围绕智能终端与真实生活场景设计智能应用软件。",
+      "entry": {
+        "href": "https://www.swcontest.com.cn/#/index",
+        "label": "打开全国大学生软件创新大赛官网"
+      },
+      "source": {
+        "label": "第二十届全国大学生软件创新大赛参赛通知（官方PDF）",
+        "href": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "官网报名",
+            "phaseId": "swcontest-ai-daily--registration",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-daily--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/ffa406d208e541e081e00414e99a4318.pdf#page=5",
+              "label": "《关于举办第十九届全国大学生软件创新大赛的参赛通知》官方PDF（盖章件）",
+              "excerpt": "报名时间 2025 年 12 月 02 日 10:00 至 2026 年 2 月 2 日 18:00"
+            },
+            "start": "2025-12-02T10:00:00+08:00",
+            "end": "2026-02-02T18:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "区域赛初赛作品提交截止",
+            "phaseId": "swcontest-ai-daily--submission",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-daily--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/ffa406d208e541e081e00414e99a4318.pdf#page=6",
+              "label": "《关于举办第十九届全国大学生软件创新大赛的参赛通知》官方PDF（盖章件）",
+              "excerpt": "报名&区域赛初赛作品提交截止时间为 2026 年 02 月 02 日 18:00"
+            },
+            "at": "2026-02-02T18:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "区域赛（初赛、复赛、决赛作品提交及评审）",
+            "phaseId": "swcontest-ai-daily--competition",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-daily--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/ffa406d208e541e081e00414e99a4318.pdf#page=6",
+              "label": "《关于举办第十九届全国大学生软件创新大赛的参赛通知》官方PDF（盖章件）",
+              "excerpt": "2026.02.03 ~ 2026.04.19：区域赛初赛、复赛、决赛作品提交&评审阶段"
+            },
+            "start": "2026-02-03",
+            "end": "2026-04-19"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "公布进入全国赛复赛名单",
+            "phaseId": "swcontest-ai-daily--announcement",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-daily--announcement",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/ffa406d208e541e081e00414e99a4318.pdf#page=6",
+              "label": "《关于举办第十九届全国大学生软件创新大赛的参赛通知》官方PDF（盖章件）",
+              "excerpt": "2026 年 04 月 20 日公布进入全国赛复赛的参赛名单"
+            },
+            "date": "2026-04-20"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "全国赛复赛作品提交截止",
+            "phaseId": "swcontest-ai-daily--submission-2",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-daily--submission-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/ffa406d208e541e081e00414e99a4318.pdf#page=6",
+              "label": "《关于举办第十九届全国大学生软件创新大赛的参赛通知》官方PDF（盖章件）",
+              "excerpt": "全国复赛作品提交截止时间为 2026 年 04 月 23 日 18:00"
+            },
+            "at": "2026-04-23T18:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "全国赛复赛评审及决赛名单公示",
+            "phaseId": "swcontest-ai-daily--competition-2",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-daily--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/ffa406d208e541e081e00414e99a4318.pdf#page=6",
+              "label": "《关于举办第十九届全国大学生软件创新大赛的参赛通知》官方PDF（盖章件）",
+              "excerpt": "2026.04.24 ~ 2026.04.30：全国赛复赛评审阶段&全国赛决赛名单公示"
+            },
+            "start": "2026-04-24",
+            "end": "2026-04-30"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "全国赛决赛作品提交截止",
+            "phaseId": "swcontest-ai-daily--submission-3",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-daily--submission-3",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/ffa406d208e541e081e00414e99a4318.pdf#page=6",
+              "label": "《关于举办第十九届全国大学生软件创新大赛的参赛通知》官方PDF（盖章件）",
+              "excerpt": "全国赛决赛作品提交截止时间为 2026 年 05 月 28 日 18:00"
+            },
+            "at": "2026-05-28T18:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国赛决赛与颁奖典礼",
+            "phaseId": "swcontest-ai-daily--national",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-daily--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/ffa406d208e541e081e00414e99a4318.pdf#page=6",
+              "label": "《关于举办第十九届全国大学生软件创新大赛的参赛通知》官方PDF（盖章件）",
+              "excerpt": "2026.05.30 ~ 2026.05.31：全国赛决赛与颁奖典礼"
+            },
+            "start": "2026-05-30",
+            "end": "2026-05-31"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "官网报名（同步提交区域赛初赛作品）",
+            "phaseId": "swcontest-ai-daily--registration",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2027#swcontest-ai-daily--registration",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf#page=5",
+              "label": "《关于举办第二十届全国大学生软件创新大赛的参赛通知》官方PDF",
+              "excerpt": "2026.10.30 ~ 2027.01.15：官网报名&区域赛初赛作品提交\n报名&区域赛初赛作品提交截止时间为2027 年01 月15 日18:00"
+            },
+            "start": "2026-10-30",
+            "end": "2027-01-15T18:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "区域赛（初赛、复赛、决赛作品提交及评审）",
+            "phaseId": "swcontest-ai-daily--competition",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2027#swcontest-ai-daily--competition",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf#page=5",
+              "label": "《关于举办第二十届全国大学生软件创新大赛的参赛通知》官方PDF",
+              "excerpt": "2027.01.15 ~ 2027.04.15：区域赛初赛、复赛、决赛作品提交&评审阶段"
+            },
+            "start": "2027-01-15",
+            "end": "2027-04-15"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "公布进入全国赛复赛名单",
+            "phaseId": "swcontest-ai-daily--announcement",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2027#swcontest-ai-daily--announcement",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf#page=6",
+              "label": "《关于举办第二十届全国大学生软件创新大赛的参赛通知》官方PDF",
+              "excerpt": "2027 年04 月16 日公布进入全国赛复赛的参赛名单"
+            },
+            "date": "2027-04-16"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "全国赛复赛作品提交截止",
+            "phaseId": "swcontest-ai-daily--submission",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2027#swcontest-ai-daily--submission",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf#page=6",
+              "label": "《关于举办第二十届全国大学生软件创新大赛的参赛通知》官方PDF",
+              "excerpt": "全国复赛作品提交截止时间为2027 年04 月19 日18:00"
+            },
+            "at": "2027-04-19T18:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "全国赛复赛评审阶段",
+            "phaseId": "swcontest-ai-daily--competition-2",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2027#swcontest-ai-daily--competition-2",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf#page=6",
+              "label": "《关于举办第二十届全国大学生软件创新大赛的参赛通知》官方PDF",
+              "excerpt": "2027.04.20 ~ 2027.04.29：全国赛复赛评审阶段"
+            },
+            "start": "2027-04-20",
+            "end": "2027-04-29"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "公布进入全国赛决赛名单",
+            "phaseId": "swcontest-ai-daily--announcement-2",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2027#swcontest-ai-daily--announcement-2",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf#page=6",
+              "label": "《关于举办第二十届全国大学生软件创新大赛的参赛通知》官方PDF",
+              "excerpt": "2027 年04 月30 日公布进入全国决赛的参赛名单"
+            },
+            "date": "2027-04-30"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "全国赛决赛作品提交截止",
+            "phaseId": "swcontest-ai-daily--submission-2",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2027#swcontest-ai-daily--submission-2",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf#page=6",
+              "label": "《关于举办第二十届全国大学生软件创新大赛的参赛通知》官方PDF",
+              "excerpt": "全国赛决赛作品提交截止时间为2027 年05 月18 日18:00"
+            },
+            "at": "2027-05-18T18:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国赛决赛与颁奖典礼",
+            "phaseId": "swcontest-ai-daily--national",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2027#swcontest-ai-daily--national",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf#page=6",
+              "label": "《关于举办第二十届全国大学生软件创新大赛的参赛通知》官方PDF",
+              "excerpt": "2027.05.22 ~ 2027.05.23：全国赛决赛与颁奖典礼"
+            },
+            "start": "2027-05-22",
+            "end": "2027-05-23"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-daily--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-014-curated-2026",
+          "catalog-analysis-2023-observation-014-curated-2027"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "swcontest-ai-imaging",
+      "name": "AI+影像",
+      "task": "第二十届（2027）四大赛题方向之一：围绕AI与影像技术，在智能终端等平台探索AIGC、机器学习、计算机视觉等技术的创新应用。",
+      "entry": {
+        "href": "https://www.swcontest.com.cn/#/index",
+        "label": "打开全国大学生软件创新大赛官网"
+      },
+      "source": {
+        "label": "第二十届全国大学生软件创新大赛参赛通知（官方PDF）",
+        "href": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "官网报名",
+            "phaseId": "swcontest-ai-imaging--registration",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-imaging--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/ffa406d208e541e081e00414e99a4318.pdf#page=5",
+              "label": "《关于举办第十九届全国大学生软件创新大赛的参赛通知》官方PDF（盖章件）",
+              "excerpt": "报名时间 2025 年 12 月 02 日 10:00 至 2026 年 2 月 2 日 18:00"
+            },
+            "start": "2025-12-02T10:00:00+08:00",
+            "end": "2026-02-02T18:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "区域赛初赛作品提交截止",
+            "phaseId": "swcontest-ai-imaging--submission",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-imaging--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/ffa406d208e541e081e00414e99a4318.pdf#page=6",
+              "label": "《关于举办第十九届全国大学生软件创新大赛的参赛通知》官方PDF（盖章件）",
+              "excerpt": "报名&区域赛初赛作品提交截止时间为 2026 年 02 月 02 日 18:00"
+            },
+            "at": "2026-02-02T18:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "区域赛（初赛、复赛、决赛作品提交及评审）",
+            "phaseId": "swcontest-ai-imaging--competition",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-imaging--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/ffa406d208e541e081e00414e99a4318.pdf#page=6",
+              "label": "《关于举办第十九届全国大学生软件创新大赛的参赛通知》官方PDF（盖章件）",
+              "excerpt": "2026.02.03 ~ 2026.04.19：区域赛初赛、复赛、决赛作品提交&评审阶段"
+            },
+            "start": "2026-02-03",
+            "end": "2026-04-19"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "公布进入全国赛复赛名单",
+            "phaseId": "swcontest-ai-imaging--announcement",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-imaging--announcement",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/ffa406d208e541e081e00414e99a4318.pdf#page=6",
+              "label": "《关于举办第十九届全国大学生软件创新大赛的参赛通知》官方PDF（盖章件）",
+              "excerpt": "2026 年 04 月 20 日公布进入全国赛复赛的参赛名单"
+            },
+            "date": "2026-04-20"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "全国赛复赛作品提交截止",
+            "phaseId": "swcontest-ai-imaging--submission-2",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-imaging--submission-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/ffa406d208e541e081e00414e99a4318.pdf#page=6",
+              "label": "《关于举办第十九届全国大学生软件创新大赛的参赛通知》官方PDF（盖章件）",
+              "excerpt": "全国复赛作品提交截止时间为 2026 年 04 月 23 日 18:00"
+            },
+            "at": "2026-04-23T18:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "全国赛复赛评审及决赛名单公示",
+            "phaseId": "swcontest-ai-imaging--competition-2",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-imaging--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/ffa406d208e541e081e00414e99a4318.pdf#page=6",
+              "label": "《关于举办第十九届全国大学生软件创新大赛的参赛通知》官方PDF（盖章件）",
+              "excerpt": "2026.04.24 ~ 2026.04.30：全国赛复赛评审阶段&全国赛决赛名单公示"
+            },
+            "start": "2026-04-24",
+            "end": "2026-04-30"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "全国赛决赛作品提交截止",
+            "phaseId": "swcontest-ai-imaging--submission-3",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-imaging--submission-3",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/ffa406d208e541e081e00414e99a4318.pdf#page=6",
+              "label": "《关于举办第十九届全国大学生软件创新大赛的参赛通知》官方PDF（盖章件）",
+              "excerpt": "全国赛决赛作品提交截止时间为 2026 年 05 月 28 日 18:00"
+            },
+            "at": "2026-05-28T18:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国赛决赛与颁奖典礼",
+            "phaseId": "swcontest-ai-imaging--national",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-imaging--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/ffa406d208e541e081e00414e99a4318.pdf#page=6",
+              "label": "《关于举办第十九届全国大学生软件创新大赛的参赛通知》官方PDF（盖章件）",
+              "excerpt": "2026.05.30 ~ 2026.05.31：全国赛决赛与颁奖典礼"
+            },
+            "start": "2026-05-30",
+            "end": "2026-05-31"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "官网报名（同步提交区域赛初赛作品）",
+            "phaseId": "swcontest-ai-imaging--registration",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2027#swcontest-ai-imaging--registration",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf#page=5",
+              "label": "《关于举办第二十届全国大学生软件创新大赛的参赛通知》官方PDF",
+              "excerpt": "2026.10.30 ~ 2027.01.15：官网报名&区域赛初赛作品提交\n报名&区域赛初赛作品提交截止时间为2027 年01 月15 日18:00"
+            },
+            "start": "2026-10-30",
+            "end": "2027-01-15T18:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "区域赛（初赛、复赛、决赛作品提交及评审）",
+            "phaseId": "swcontest-ai-imaging--competition",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2027#swcontest-ai-imaging--competition",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf#page=5",
+              "label": "《关于举办第二十届全国大学生软件创新大赛的参赛通知》官方PDF",
+              "excerpt": "2027.01.15 ~ 2027.04.15：区域赛初赛、复赛、决赛作品提交&评审阶段"
+            },
+            "start": "2027-01-15",
+            "end": "2027-04-15"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "公布进入全国赛复赛名单",
+            "phaseId": "swcontest-ai-imaging--announcement",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2027#swcontest-ai-imaging--announcement",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf#page=6",
+              "label": "《关于举办第二十届全国大学生软件创新大赛的参赛通知》官方PDF",
+              "excerpt": "2027 年04 月16 日公布进入全国赛复赛的参赛名单"
+            },
+            "date": "2027-04-16"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "全国赛复赛作品提交截止",
+            "phaseId": "swcontest-ai-imaging--submission",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2027#swcontest-ai-imaging--submission",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf#page=6",
+              "label": "《关于举办第二十届全国大学生软件创新大赛的参赛通知》官方PDF",
+              "excerpt": "全国复赛作品提交截止时间为2027 年04 月19 日18:00"
+            },
+            "at": "2027-04-19T18:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "全国赛复赛评审阶段",
+            "phaseId": "swcontest-ai-imaging--competition-2",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2027#swcontest-ai-imaging--competition-2",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf#page=6",
+              "label": "《关于举办第二十届全国大学生软件创新大赛的参赛通知》官方PDF",
+              "excerpt": "2027.04.20 ~ 2027.04.29：全国赛复赛评审阶段"
+            },
+            "start": "2027-04-20",
+            "end": "2027-04-29"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "公布进入全国赛决赛名单",
+            "phaseId": "swcontest-ai-imaging--announcement-2",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2027#swcontest-ai-imaging--announcement-2",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf#page=6",
+              "label": "《关于举办第二十届全国大学生软件创新大赛的参赛通知》官方PDF",
+              "excerpt": "2027 年04 月30 日公布进入全国决赛的参赛名单"
+            },
+            "date": "2027-04-30"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "全国赛决赛作品提交截止",
+            "phaseId": "swcontest-ai-imaging--submission-2",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2027#swcontest-ai-imaging--submission-2",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf#page=6",
+              "label": "《关于举办第二十届全国大学生软件创新大赛的参赛通知》官方PDF",
+              "excerpt": "全国赛决赛作品提交截止时间为2027 年05 月18 日18:00"
+            },
+            "at": "2027-05-18T18:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国赛决赛与颁奖典礼",
+            "phaseId": "swcontest-ai-imaging--national",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2027#swcontest-ai-imaging--national",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf#page=6",
+              "label": "《关于举办第二十届全国大学生软件创新大赛的参赛通知》官方PDF",
+              "excerpt": "2027.05.22 ~ 2027.05.23：全国赛决赛与颁奖典礼"
+            },
+            "start": "2027-05-22",
+            "end": "2027-05-23"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-imaging--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-014-curated-2026",
+          "catalog-analysis-2023-observation-014-curated-2027"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "swcontest-ai-health",
+      "name": "AI+健康",
+      "task": "第二十届（2027）四大赛题方向之一：围绕AI与健康场景，在智能终端等平台探索人工智能、数据分析等技术的创新应用。",
+      "entry": {
+        "href": "https://www.swcontest.com.cn/#/index",
+        "label": "打开全国大学生软件创新大赛官网"
+      },
+      "source": {
+        "label": "第二十届全国大学生软件创新大赛参赛通知（官方PDF）",
+        "href": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "官网报名",
+            "phaseId": "swcontest-ai-health--registration",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-health--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/ffa406d208e541e081e00414e99a4318.pdf#page=5",
+              "label": "《关于举办第十九届全国大学生软件创新大赛的参赛通知》官方PDF（盖章件）",
+              "excerpt": "报名时间 2025 年 12 月 02 日 10:00 至 2026 年 2 月 2 日 18:00"
+            },
+            "start": "2025-12-02T10:00:00+08:00",
+            "end": "2026-02-02T18:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "区域赛初赛作品提交截止",
+            "phaseId": "swcontest-ai-health--submission",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-health--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/ffa406d208e541e081e00414e99a4318.pdf#page=6",
+              "label": "《关于举办第十九届全国大学生软件创新大赛的参赛通知》官方PDF（盖章件）",
+              "excerpt": "报名&区域赛初赛作品提交截止时间为 2026 年 02 月 02 日 18:00"
+            },
+            "at": "2026-02-02T18:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "区域赛（初赛、复赛、决赛作品提交及评审）",
+            "phaseId": "swcontest-ai-health--competition",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-health--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/ffa406d208e541e081e00414e99a4318.pdf#page=6",
+              "label": "《关于举办第十九届全国大学生软件创新大赛的参赛通知》官方PDF（盖章件）",
+              "excerpt": "2026.02.03 ~ 2026.04.19：区域赛初赛、复赛、决赛作品提交&评审阶段"
+            },
+            "start": "2026-02-03",
+            "end": "2026-04-19"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "公布进入全国赛复赛名单",
+            "phaseId": "swcontest-ai-health--announcement",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-health--announcement",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/ffa406d208e541e081e00414e99a4318.pdf#page=6",
+              "label": "《关于举办第十九届全国大学生软件创新大赛的参赛通知》官方PDF（盖章件）",
+              "excerpt": "2026 年 04 月 20 日公布进入全国赛复赛的参赛名单"
+            },
+            "date": "2026-04-20"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "全国赛复赛作品提交截止",
+            "phaseId": "swcontest-ai-health--submission-2",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-health--submission-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/ffa406d208e541e081e00414e99a4318.pdf#page=6",
+              "label": "《关于举办第十九届全国大学生软件创新大赛的参赛通知》官方PDF（盖章件）",
+              "excerpt": "全国复赛作品提交截止时间为 2026 年 04 月 23 日 18:00"
+            },
+            "at": "2026-04-23T18:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "全国赛复赛评审及决赛名单公示",
+            "phaseId": "swcontest-ai-health--competition-2",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-health--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/ffa406d208e541e081e00414e99a4318.pdf#page=6",
+              "label": "《关于举办第十九届全国大学生软件创新大赛的参赛通知》官方PDF（盖章件）",
+              "excerpt": "2026.04.24 ~ 2026.04.30：全国赛复赛评审阶段&全国赛决赛名单公示"
+            },
+            "start": "2026-04-24",
+            "end": "2026-04-30"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "全国赛决赛作品提交截止",
+            "phaseId": "swcontest-ai-health--submission-3",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-health--submission-3",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/ffa406d208e541e081e00414e99a4318.pdf#page=6",
+              "label": "《关于举办第十九届全国大学生软件创新大赛的参赛通知》官方PDF（盖章件）",
+              "excerpt": "全国赛决赛作品提交截止时间为 2026 年 05 月 28 日 18:00"
+            },
+            "at": "2026-05-28T18:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国赛决赛与颁奖典礼",
+            "phaseId": "swcontest-ai-health--national",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-health--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/ffa406d208e541e081e00414e99a4318.pdf#page=6",
+              "label": "《关于举办第十九届全国大学生软件创新大赛的参赛通知》官方PDF（盖章件）",
+              "excerpt": "2026.05.30 ~ 2026.05.31：全国赛决赛与颁奖典礼"
+            },
+            "start": "2026-05-30",
+            "end": "2026-05-31"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "官网报名（同步提交区域赛初赛作品）",
+            "phaseId": "swcontest-ai-health--registration",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2027#swcontest-ai-health--registration",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf#page=5",
+              "label": "《关于举办第二十届全国大学生软件创新大赛的参赛通知》官方PDF",
+              "excerpt": "2026.10.30 ~ 2027.01.15：官网报名&区域赛初赛作品提交\n报名&区域赛初赛作品提交截止时间为2027 年01 月15 日18:00"
+            },
+            "start": "2026-10-30",
+            "end": "2027-01-15T18:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "区域赛（初赛、复赛、决赛作品提交及评审）",
+            "phaseId": "swcontest-ai-health--competition",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2027#swcontest-ai-health--competition",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf#page=5",
+              "label": "《关于举办第二十届全国大学生软件创新大赛的参赛通知》官方PDF",
+              "excerpt": "2027.01.15 ~ 2027.04.15：区域赛初赛、复赛、决赛作品提交&评审阶段"
+            },
+            "start": "2027-01-15",
+            "end": "2027-04-15"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "公布进入全国赛复赛名单",
+            "phaseId": "swcontest-ai-health--announcement",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2027#swcontest-ai-health--announcement",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf#page=6",
+              "label": "《关于举办第二十届全国大学生软件创新大赛的参赛通知》官方PDF",
+              "excerpt": "2027 年04 月16 日公布进入全国赛复赛的参赛名单"
+            },
+            "date": "2027-04-16"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "全国赛复赛作品提交截止",
+            "phaseId": "swcontest-ai-health--submission",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2027#swcontest-ai-health--submission",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf#page=6",
+              "label": "《关于举办第二十届全国大学生软件创新大赛的参赛通知》官方PDF",
+              "excerpt": "全国复赛作品提交截止时间为2027 年04 月19 日18:00"
+            },
+            "at": "2027-04-19T18:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "全国赛复赛评审阶段",
+            "phaseId": "swcontest-ai-health--competition-2",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2027#swcontest-ai-health--competition-2",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf#page=6",
+              "label": "《关于举办第二十届全国大学生软件创新大赛的参赛通知》官方PDF",
+              "excerpt": "2027.04.20 ~ 2027.04.29：全国赛复赛评审阶段"
+            },
+            "start": "2027-04-20",
+            "end": "2027-04-29"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "公布进入全国赛决赛名单",
+            "phaseId": "swcontest-ai-health--announcement-2",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2027#swcontest-ai-health--announcement-2",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf#page=6",
+              "label": "《关于举办第二十届全国大学生软件创新大赛的参赛通知》官方PDF",
+              "excerpt": "2027 年04 月30 日公布进入全国决赛的参赛名单"
+            },
+            "date": "2027-04-30"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "全国赛决赛作品提交截止",
+            "phaseId": "swcontest-ai-health--submission-2",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2027#swcontest-ai-health--submission-2",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf#page=6",
+              "label": "《关于举办第二十届全国大学生软件创新大赛的参赛通知》官方PDF",
+              "excerpt": "全国赛决赛作品提交截止时间为2027 年05 月18 日18:00"
+            },
+            "at": "2027-05-18T18:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国赛决赛与颁奖典礼",
+            "phaseId": "swcontest-ai-health--national",
+            "noticeId": "catalog-analysis-2023-observation-014-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2027#swcontest-ai-health--national",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf#page=6",
+              "label": "《关于举办第二十届全国大学生软件创新大赛的参赛通知》官方PDF",
+              "excerpt": "2027.05.22 ~ 2027.05.23：全国赛决赛与颁奖典礼"
+            },
+            "start": "2027-05-22",
+            "end": "2027-05-23"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-observation-014-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-014-curated-2026#swcontest-ai-health--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-014-curated-2026",
+          "catalog-analysis-2023-observation-014-curated-2027"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -31,8 +1247,8 @@
     }
   ],
   "source": {
-    "label": "届次依据通知",
-    "href": "http://www.xinhuanet.com/tech/20260602/b6168b6b81e9405ea2673aae042ab35b/c.html"
+    "label": "全国大学生软件创新大赛官网",
+    "href": "https://www.swcontest.com.cn/#/index"
   },
   "catalog": {
     "documentId": "analysis-2023-observation",

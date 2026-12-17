@@ -3,11 +3,11 @@
   "name": "第十四届全国大学生数字媒体科技作品及创意竞赛（CMIT）",
   "domain": "全国赛事",
   "status": "2026 赛季已结束",
-  "summary": "2026 年 CMIT 主赛道报名及作品提交截止 10 月 23 日；总决赛 11 月 27—29 日。设指定命题、自主选题与专项赛道。",
+  "summary": "2026 年 CMIT 主赛道报名及作品提交截止 10 月 23 日 23:59:59，总决赛 11 月 27—29 日；另设“超级个体（OPC）·数字新消费”专项赛与国际专项赛，报名及作品提交截止 11 月 6 日 23:59:59，专项选拔赛评审于 11 月 6—15 日进行，全国总决赛同为 11 月 27—29 日。",
   "stats": [
     "第十四届",
     "2026",
-    "主赛道 + 专项"
+    "主赛道 + 2 项专项赛"
   ],
   "entry": {
     "href": "https://www.cmit.cn/",
@@ -174,23 +174,206 @@
       }
     },
     {
-      "id": "cmit-2026-special",
-      "name": "专项赛道",
-      "task": "超级个体（OPC）·数字新消费专项赛、国际专项赛；截止时间存在官网公告口径冲突",
+      "id": "cmit-2026-opc",
+      "name": "超级个体（OPC）·数字新消费专项赛",
+      "task": "每队 1—5 名学生、1—2 名指导教师；设智能终端与可穿戴消费、智能机器人与具身智能服务、智能网联汽车与智慧出行、智慧生活与沉浸式新消费、OPC 工具与超级个体创新创业服务五个命题方向；专项选拔赛 → 全国总决赛，不设校赛、不占校赛名额",
       "entry": {
-        "href": "https://www.cmit.cn/",
-        "label": "查看专项赛指南"
+        "href": "https://www.cmit.cn/uploadfile/2026/1012/45828.html",
+        "label": "查看 OPC 专项赛通知"
       },
       "detail": {
-        "href": "https://www.cmit.cn/html/tongzhigonggao/show-144-45835-1.html",
-        "label": "查看材料提交规范"
+        "href": "https://www.cmit.cn/uploadfile/2026/1012/45828.html",
+        "label": "查看 OPC 专项赛赛程"
       },
       "source": {
-        "label": "CMIT 官网",
-        "href": "https://www.cmit.cn/"
+        "label": "数媒竞赛网 · OPC 专项赛",
+        "href": "https://www.cmit.cn/uploadfile/2026/1012/45828.html"
       },
       "modules": [],
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名及作品提交截止",
+            "phaseId": "cmit-2026-opc--registration",
+            "noticeId": "cmit-2026-opc-2026-schedule",
+            "noticeHref": "assets/notices/detail.html?id=cmit-2026-opc-2026-schedule#cmit-2026-opc--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.cmit.cn/uploadfile/2026/1012/45828.html",
+              "label": "数媒竞赛网 · OPC 专项赛通知",
+              "excerpt": "报名及作品提交：截止2026年11月06日 23:59:59（北京时间，UTC+8）。"
+            },
+            "at": "2026-11-06T23:59:59+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "专项选拔赛评审",
+            "phaseId": "cmit-2026-opc--competition",
+            "noticeId": "cmit-2026-opc-2026-schedule",
+            "noticeHref": "assets/notices/detail.html?id=cmit-2026-opc-2026-schedule#cmit-2026-opc--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.cmit.cn/uploadfile/2026/1012/45828.html",
+              "label": "数媒竞赛网 · OPC 专项赛通知",
+              "excerpt": "专项选拔赛评审：2026年11月6日—11月15日。"
+            },
+            "start": "2026-11-06",
+            "end": "2026-11-15"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "全国总决赛入围名单公布",
+            "phaseId": "cmit-2026-opc--announcement",
+            "noticeId": "cmit-2026-opc-2026-schedule",
+            "noticeHref": "assets/notices/detail.html?id=cmit-2026-opc-2026-schedule#cmit-2026-opc--announcement",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.cmit.cn/uploadfile/2026/1012/45828.html",
+              "label": "数媒竞赛网 · OPC 专项赛通知",
+              "excerpt": "全国总决赛入围名单公布：2026年11月19日—11月22日。"
+            },
+            "start": "2026-11-19",
+            "end": "2026-11-22"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛",
+            "phaseId": "cmit-2026-opc--national",
+            "noticeId": "cmit-2026-opc-2026-schedule",
+            "noticeHref": "assets/notices/detail.html?id=cmit-2026-opc-2026-schedule#cmit-2026-opc--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.cmit.cn/uploadfile/2026/1012/45828.html",
+              "label": "数媒竞赛网 · OPC 专项赛通知",
+              "excerpt": "全国总决赛：2026年11月27日—11月29日。"
+            },
+            "start": "2026-11-27",
+            "end": "2026-11-29"
+          }
+        ],
+        "registrationEnd": "2026-11-06T23:59:59+08:00",
+        "noticeId": "cmit-2026-opc-2026-schedule",
+        "noticeHref": "assets/notices/detail.html?id=cmit-2026-opc-2026-schedule#cmit-2026-opc--registration",
+        "noticeIds": [
+          "cmit-2026-opc-2026-schedule"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "cmit-2026-international",
+      "name": "国际专项赛",
+      "task": "每队 1—5 名学生、1—2 名指导教师；面向境外高校在校生、来华留学生及中外学生国际联合组队（国际成员比例原则上不低于 30%）；围绕数字赋能·文明互鉴设六个方向；专项选拔赛 → 全国总决赛，不设校赛、不占校赛名额",
+      "entry": {
+        "href": "https://www.cmit.cn/uploadfile/2026/1012/45827.html",
+        "label": "查看国际专项赛通知"
+      },
+      "detail": {
+        "href": "https://www.cmit.cn/uploadfile/2026/1012/45827.html",
+        "label": "查看国际专项赛赛程"
+      },
+      "source": {
+        "label": "数媒竞赛网 · 国际专项赛",
+        "href": "https://www.cmit.cn/uploadfile/2026/1012/45827.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名及作品提交截止",
+            "phaseId": "cmit-2026-international--registration",
+            "noticeId": "cmit-2026-international-2026-schedule",
+            "noticeHref": "assets/notices/detail.html?id=cmit-2026-international-2026-schedule#cmit-2026-international--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.cmit.cn/uploadfile/2026/1012/45827.html",
+              "label": "数媒竞赛网 · 国际专项赛通知",
+              "excerpt": "报名及作品提交：截止2026年11月06日23:59:59（北京时间，UTC+8）。"
+            },
+            "at": "2026-11-06T23:59:59+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "专项选拔赛评审",
+            "phaseId": "cmit-2026-international--competition",
+            "noticeId": "cmit-2026-international-2026-schedule",
+            "noticeHref": "assets/notices/detail.html?id=cmit-2026-international-2026-schedule#cmit-2026-international--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.cmit.cn/uploadfile/2026/1012/45827.html",
+              "label": "数媒竞赛网 · 国际专项赛通知",
+              "excerpt": "专项选拔赛评审：2026年11月07日—11月15日。"
+            },
+            "start": "2026-11-07",
+            "end": "2026-11-15"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "全国总决赛入围名单公布",
+            "phaseId": "cmit-2026-international--announcement",
+            "noticeId": "cmit-2026-international-2026-schedule",
+            "noticeHref": "assets/notices/detail.html?id=cmit-2026-international-2026-schedule#cmit-2026-international--announcement",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.cmit.cn/uploadfile/2026/1012/45827.html",
+              "label": "数媒竞赛网 · 国际专项赛通知",
+              "excerpt": "全国总决赛入围名单公布：2026年11月19日—11月22日。"
+            },
+            "start": "2026-11-19",
+            "end": "2026-11-22"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛",
+            "phaseId": "cmit-2026-international--national",
+            "noticeId": "cmit-2026-international-2026-schedule",
+            "noticeHref": "assets/notices/detail.html?id=cmit-2026-international-2026-schedule#cmit-2026-international--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.cmit.cn/uploadfile/2026/1012/45827.html",
+              "label": "数媒竞赛网 · 国际专项赛通知",
+              "excerpt": "全国总决赛：2026年11月27日—11月29日。"
+            },
+            "start": "2026-11-27",
+            "end": "2026-11-29"
+          }
+        ],
+        "registrationEnd": "2026-11-06T23:59:59+08:00",
+        "noticeId": "cmit-2026-international-2026-schedule",
+        "noticeHref": "assets/notices/detail.html?id=cmit-2026-international-2026-schedule#cmit-2026-international--registration",
+        "noticeIds": [
+          "cmit-2026-international-2026-schedule"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [

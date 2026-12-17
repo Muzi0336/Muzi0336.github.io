@@ -1,13 +1,13 @@
 {
-  "recordedAt": "2026-12-02T18:00:55.076Z",
+  "recordedAt": "2026-12-16T12:18:13.645Z",
   "archivedAt": "2026-12-02",
   "status": "needs-review",
   "kind": "official",
   "title": "2026年全国高校计算机能力挑战赛官网赛程",
   "url": "https://www.ncccu.org.cn/",
   "publishedAt": null,
-  "summary": "数字媒体创新设计赛报名及作品提交截止 2026-11-19；Office高级应用赛及程序设计挑战赛报名截止 2026-11-25；Office高级应用赛区域赛省赛 2026-11-28；程序设计挑战赛区域赛省赛 2026-11-29",
-  "reviewReason": "incoming-date-conflict:computer-challenge-ai--registration--registration-registration-item, incoming-date-conflict:computer-challenge-big-data--registration--registration-registration-item",
+  "summary": "全国高校计算机能力挑战赛（NCCCu）2026 官网赛程；本档案仅覆盖本赛事五个赛道。原误挂到蓝桥杯视觉艺术设计赛道的阶段已移除。",
+  "reviewReason": "incoming-date-conflict, legacy-reference-pending-review",
   "contestId": "computer-challenge",
   "trackId": "computer-challenge-ai",
   "contestName": "",
@@ -448,25 +448,9 @@
         "stage": "全部阶段"
       },
       "end": "2026-11-25"
-    },
-    {
-      "id": "ncccu-2026-official--lanqiao-visual-design--registration",
-      "contestId": "lanqiao",
-      "trackId": "lanqiao-visual-design",
-      "phase": "registration",
-      "label": "2026年全国高校计算机能力挑战赛官网赛程",
-      "status": "active",
-      "evidence": {
-        "kind": "official-notice",
-        "locator": "https://www.ncccu.org.cn/",
-        "label": "官方公告原文"
-      },
-      "text": "数字媒体创新设计赛报名及作品提交截止 2026-11-19；Office高级应用赛及程序设计挑战赛报名截止 2026-11-25；Office高级应用赛区域赛省赛 2026-11-28；程序设计挑战赛区域赛省赛 2026-11-29",
-      "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#ncccu-2026-official--lanqiao-visual-design--registration",
-      "countdownEligible": false
     }
   ],
-  "contentHash": "d40966eecd152d7a060f053bdc243ba66c7348ef84680eec8f5fa60cfc0ae2f3",
+  "contentHash": "54babfb0589fca82af6b43be88bc01454e5e8b7f5dc47513b0bd1653635ee1d6",
   "id": "ncccu-2026-official",
   "sourceId": "ncccu-2026",
   "source": {
@@ -899,22 +883,6 @@
         "stage": "全部阶段"
       },
       "end": "2026-11-25"
-    },
-    {
-      "id": "ncccu-2026-official--lanqiao-visual-design--registration",
-      "contestId": "lanqiao",
-      "trackId": "lanqiao-visual-design",
-      "phase": "registration",
-      "label": "2026年全国高校计算机能力挑战赛官网赛程",
-      "status": "active",
-      "evidence": {
-        "kind": "official-notice",
-        "locator": "https://www.ncccu.org.cn/",
-        "label": "官方公告原文"
-      },
-      "text": "数字媒体创新设计赛报名及作品提交截止 2026-11-19；Office高级应用赛及程序设计挑战赛报名截止 2026-11-25；Office高级应用赛区域赛省赛 2026-11-28；程序设计挑战赛区域赛省赛 2026-11-29",
-      "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#ncccu-2026-official--lanqiao-visual-design--registration",
-      "countdownEligible": false
     }
   ]
 }

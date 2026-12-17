@@ -2,24 +2,62 @@
   "id": "catalog-analysis-2023-main-074",
   "name": "全国高等院校数智化企业经营沙盘大赛",
   "domain": "spbk.seentao.com",
-  "status": "官网已配置，赛道与赛程待审核",
-  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "status": "组别与赛制已收录，2026 全国总决赛确切赛程待官方原文复核，2027 待官方通知",
+  "summary": "已按新道教育官方公众号《赛事通知》整理本科组、高职组、中职组三个组别及两赛段设置（本科/高职为沙盘模拟对抗+管理创新路演，中职仅沙盘模拟对抗）。原登记官网 spbk.seentao.com 已无法解析；未能取得组委会2026年原始赛程通知作证据，仅见第三方转载“新道科技官微”的总决赛落幕报道，故不写入确定日期，仅登记待审核线索，2027年无公开信息。",
   "stats": [
-    "附件1 · 2023 竞赛目录",
-    "全国目录",
-    "第 74 项"
+    "2026",
+    "3 个组别",
+    "官方公众号规则",
+    "赛程待复核"
   ],
   "entry": {
     "href": "http://spbk.seentao.com",
-    "label": "打开官网"
+    "label": "打开官网（当前无法访问）"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-074-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "seentao-2026-undergrad",
+      "name": "本科组",
+      "task": "本科组设两个赛段：第一赛段沙盘模拟对抗（成绩占比60%），第二赛段管理创新路演（占比40%），两个赛段成绩相加为最终成绩并组内排名；第一赛段前12名（小组内排名前60%）参加第二赛段答辩赛。",
+      "entry": {
+        "href": "http://spbk.seentao.com",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "新道教育官方公众号《赛事通知｜全国高等院校数智化企业经营沙盘大赛》",
+        "href": "https://mp.weixin.qq.com/s/_RixOGw5RSEFLaUzNizcNw"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "seentao-2026-vocational",
+      "name": "高职组",
+      "task": "高职组设两个赛段：沙盘模拟对抗（占比60%）与管理创新路演（占比40%），按两个赛段总成绩排名；第一赛段组内前12名（前60%）参加第二赛段。",
+      "entry": {
+        "href": "http://spbk.seentao.com",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "新道教育官方公众号《赛事通知｜全国高等院校数智化企业经营沙盘大赛》",
+        "href": "https://mp.weixin.qq.com/s/_RixOGw5RSEFLaUzNizcNw"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "seentao-2026-secondary",
+      "name": "中职组",
+      "task": "中职组竞赛内容仅为沙盘模拟对抗，使用新道数智企业经营管理沙盘平台；以学校为单位组队，每队4名选手、1–2名指导教师，不可跨校。",
+      "entry": {
+        "href": "http://spbk.seentao.com",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "新道教育官方公众号《赛事通知｜全国高等院校数智化企业经营沙盘大赛》",
+        "href": "https://mp.weixin.qq.com/s/_RixOGw5RSEFLaUzNizcNw"
+      },
+      "modules": [],
       "override": ""
     }
   ],
@@ -31,8 +69,8 @@
     }
   ],
   "source": {
-    "label": "届次依据通知",
-    "href": "https://glxy.fjut.edu.cn/_t144/2026/0929/c2322a271911/page.htm"
+    "label": "新道教育官方公众号",
+    "href": "https://mp.weixin.qq.com/s/_RixOGw5RSEFLaUzNizcNw"
   },
   "catalog": {
     "documentId": "analysis-2023-main",

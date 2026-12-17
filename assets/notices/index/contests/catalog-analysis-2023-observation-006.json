@@ -2,25 +2,479 @@
   "id": "catalog-analysis-2023-observation-006",
   "name": "中国大学生广告艺术节学院奖",
   "domain": "www.5iidea.com",
-  "status": "官网已配置，赛道与赛程待审核",
-  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "status": "2026 春季、秋季征集赛程已收录，2027 待官方通知",
+  "summary": "已收录大学生广告艺术节学院奖2026春季、秋季征集大赛官方安排：春季作品上传通道于2026年3月30日24:00开启，原定5月30日17:00截稿，官方延期通知将截稿调整至2026年6月10日17:00；秋季开放上传时间为2026年10月，截稿2026年11月20日17:00。2026秋季细则列平面类、设计类、视频类、策划类、文案类、传播类六个作品类别。2027年征集安排尚未公布。",
   "stats": [
-    "附件2 · 2023 观察目录",
-    "全国目录",
-    "第 6 项"
+    "2026",
+    "6 个作品类别",
+    "官方来源"
   ],
   "entry": {
     "href": "https://www.5iidea.com/xyj",
-    "label": "打开官网"
+    "label": "打开学院奖官网"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-observation-006-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "xyj-print",
+      "name": "平面类",
+      "task": "平面广告、创意海报等：A3（297×420mm）横竖构图均可，jpg/png/gif格式，分辨率不低于120dpi，RGB模式；系列不超过3幅，每幅不超过20MB。",
+      "entry": {
+        "href": "https://www.5iidea.com/xyj",
+        "label": "打开学院奖官网"
+      },
+      "source": {
+        "label": "大学生广告艺术节学院奖2026秋季征集大赛细则说明",
+        "href": "https://www.5iidea.com/contents/32332"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "春季征集作品提交截止（延期后）",
+            "phaseId": "xyj-print--submission",
+            "noticeId": "catalog-analysis-2023-observation-006-curated-2026-spring",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-006-curated-2026-spring#xyj-print--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.5iidea.com/contents/48187",
+              "label": "学院奖2026春季赛截稿延期通知",
+              "excerpt": "2026年6月10日（周三）下午 17:00"
+            },
+            "at": "2026-06-10T17:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "秋季征集作品提交截止",
+            "phaseId": "xyj-print--submission-2",
+            "noticeId": "catalog-analysis-2023-observation-006-curated-2026-autumn",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-006-curated-2026-autumn#xyj-print--submission-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.5iidea.com/contents/49537",
+              "label": "大广节学院奖2026秋季征集大赛上传通道开启通知",
+              "excerpt": "截稿时间：2026年11月20日下午17:00"
+            },
+            "at": "2026-11-20T17:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "秋季征集开放上传（2026年10月）",
+            "phaseId": "xyj-print--submission",
+            "noticeId": "catalog-analysis-2023-observation-006-curated-2026-autumn",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-006-curated-2026-autumn#xyj-print--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.5iidea.com/contents/49537",
+              "label": "大广节学院奖2026秋季征集大赛上传通道开启通知",
+              "excerpt": "开放上传时间：2026年10月"
+            },
+            "text": "2026年10月（官方仅公布月份）"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-observation-006-curated-2026-spring",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-006-curated-2026-spring#xyj-print--submission",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-006-curated-2026-spring",
+          "catalog-analysis-2023-observation-006-curated-2026-autumn"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "xyj-design",
+      "name": "设计类",
+      "task": "设计类作品（含漫画设计等）：竖构图，jpg格式，分辨率不低于120dpi，RGB模式；系列不超过3幅（漫画设计不少于2幅且不多于20幅），每幅不超过20MB。",
+      "entry": {
+        "href": "https://www.5iidea.com/xyj",
+        "label": "打开学院奖官网"
+      },
+      "source": {
+        "label": "大学生广告艺术节学院奖2026秋季征集大赛细则说明",
+        "href": "https://www.5iidea.com/contents/32332"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "春季征集作品提交截止（延期后）",
+            "phaseId": "xyj-design--submission",
+            "noticeId": "catalog-analysis-2023-observation-006-curated-2026-spring",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-006-curated-2026-spring#xyj-design--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.5iidea.com/contents/48187",
+              "label": "学院奖2026春季赛截稿延期通知",
+              "excerpt": "2026年6月10日（周三）下午 17:00"
+            },
+            "at": "2026-06-10T17:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "秋季征集作品提交截止",
+            "phaseId": "xyj-design--submission-2",
+            "noticeId": "catalog-analysis-2023-observation-006-curated-2026-autumn",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-006-curated-2026-autumn#xyj-design--submission-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.5iidea.com/contents/49537",
+              "label": "大广节学院奖2026秋季征集大赛上传通道开启通知",
+              "excerpt": "截稿时间：2026年11月20日下午17:00"
+            },
+            "at": "2026-11-20T17:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "秋季征集开放上传（2026年10月）",
+            "phaseId": "xyj-design--submission",
+            "noticeId": "catalog-analysis-2023-observation-006-curated-2026-autumn",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-006-curated-2026-autumn#xyj-design--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.5iidea.com/contents/49537",
+              "label": "大广节学院奖2026秋季征集大赛上传通道开启通知",
+              "excerpt": "开放上传时间：2026年10月"
+            },
+            "text": "2026年10月（官方仅公布月份）"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-observation-006-curated-2026-spring",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-006-curated-2026-spring#xyj-design--submission",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-006-curated-2026-spring",
+          "catalog-analysis-2023-observation-006-curated-2026-autumn"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "xyj-video",
+      "name": "视频类",
+      "task": "含影视广告（5—30秒）、微电影（1—3分钟）、短视频（15—60秒）等：统一MP4格式，文件不超过1000MB，按命题要求创作。",
+      "entry": {
+        "href": "https://www.5iidea.com/xyj",
+        "label": "打开学院奖官网"
+      },
+      "source": {
+        "label": "大学生广告艺术节学院奖2026秋季征集大赛细则说明",
+        "href": "https://www.5iidea.com/contents/32332"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "春季征集作品提交截止（延期后）",
+            "phaseId": "xyj-video--submission",
+            "noticeId": "catalog-analysis-2023-observation-006-curated-2026-spring",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-006-curated-2026-spring#xyj-video--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.5iidea.com/contents/48187",
+              "label": "学院奖2026春季赛截稿延期通知",
+              "excerpt": "2026年6月10日（周三）下午 17:00"
+            },
+            "at": "2026-06-10T17:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "秋季征集作品提交截止",
+            "phaseId": "xyj-video--submission-2",
+            "noticeId": "catalog-analysis-2023-observation-006-curated-2026-autumn",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-006-curated-2026-autumn#xyj-video--submission-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.5iidea.com/contents/49537",
+              "label": "大广节学院奖2026秋季征集大赛上传通道开启通知",
+              "excerpt": "截稿时间：2026年11月20日下午17:00"
+            },
+            "at": "2026-11-20T17:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "秋季征集开放上传（2026年10月）",
+            "phaseId": "xyj-video--submission",
+            "noticeId": "catalog-analysis-2023-observation-006-curated-2026-autumn",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-006-curated-2026-autumn#xyj-video--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.5iidea.com/contents/49537",
+              "label": "大广节学院奖2026秋季征集大赛上传通道开启通知",
+              "excerpt": "开放上传时间：2026年10月"
+            },
+            "text": "2026年10月（官方仅公布月份）"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-observation-006-curated-2026-spring",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-006-curated-2026-spring#xyj-video--submission",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-006-curated-2026-spring",
+          "catalog-analysis-2023-observation-006-curated-2026-autumn"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "xyj-planning",
+      "name": "策划类",
+      "task": "营销策划、活动策划等：A4幅面，每页300dpi、RGB模式jpg图片，篇幅10—30页（封面、封底、目录不计入页数）。",
+      "entry": {
+        "href": "https://www.5iidea.com/xyj",
+        "label": "打开学院奖官网"
+      },
+      "source": {
+        "label": "大学生广告艺术节学院奖2026秋季征集大赛细则说明",
+        "href": "https://www.5iidea.com/contents/32332"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "春季征集作品提交截止（延期后）",
+            "phaseId": "xyj-planning--submission",
+            "noticeId": "catalog-analysis-2023-observation-006-curated-2026-spring",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-006-curated-2026-spring#xyj-planning--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.5iidea.com/contents/48187",
+              "label": "学院奖2026春季赛截稿延期通知",
+              "excerpt": "2026年6月10日（周三）下午 17:00"
+            },
+            "at": "2026-06-10T17:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "秋季征集作品提交截止",
+            "phaseId": "xyj-planning--submission-2",
+            "noticeId": "catalog-analysis-2023-observation-006-curated-2026-autumn",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-006-curated-2026-autumn#xyj-planning--submission-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.5iidea.com/contents/49537",
+              "label": "大广节学院奖2026秋季征集大赛上传通道开启通知",
+              "excerpt": "截稿时间：2026年11月20日下午17:00"
+            },
+            "at": "2026-11-20T17:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "秋季征集开放上传（2026年10月）",
+            "phaseId": "xyj-planning--submission",
+            "noticeId": "catalog-analysis-2023-observation-006-curated-2026-autumn",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-006-curated-2026-autumn#xyj-planning--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.5iidea.com/contents/49537",
+              "label": "大广节学院奖2026秋季征集大赛上传通道开启通知",
+              "excerpt": "开放上传时间：2026年10月"
+            },
+            "text": "2026年10月（官方仅公布月份）"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-observation-006-curated-2026-spring",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-006-curated-2026-spring#xyj-planning--submission",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-006-curated-2026-spring",
+          "catalog-analysis-2023-observation-006-curated-2026-autumn"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "xyj-copy",
+      "name": "文案类",
+      "task": "以一句品牌Slogan作为总标题置于作品最上方；纯文案直接在系统中输入，也可图文创作；文案类别作者不超过3人。",
+      "entry": {
+        "href": "https://www.5iidea.com/xyj",
+        "label": "打开学院奖官网"
+      },
+      "source": {
+        "label": "大学生广告艺术节学院奖2026秋季征集大赛细则说明",
+        "href": "https://www.5iidea.com/contents/32332"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "春季征集作品提交截止（延期后）",
+            "phaseId": "xyj-copy--submission",
+            "noticeId": "catalog-analysis-2023-observation-006-curated-2026-spring",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-006-curated-2026-spring#xyj-copy--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.5iidea.com/contents/48187",
+              "label": "学院奖2026春季赛截稿延期通知",
+              "excerpt": "2026年6月10日（周三）下午 17:00"
+            },
+            "at": "2026-06-10T17:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "秋季征集作品提交截止",
+            "phaseId": "xyj-copy--submission-2",
+            "noticeId": "catalog-analysis-2023-observation-006-curated-2026-autumn",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-006-curated-2026-autumn#xyj-copy--submission-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.5iidea.com/contents/49537",
+              "label": "大广节学院奖2026秋季征集大赛上传通道开启通知",
+              "excerpt": "截稿时间：2026年11月20日下午17:00"
+            },
+            "at": "2026-11-20T17:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "秋季征集开放上传（2026年10月）",
+            "phaseId": "xyj-copy--submission",
+            "noticeId": "catalog-analysis-2023-observation-006-curated-2026-autumn",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-006-curated-2026-autumn#xyj-copy--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.5iidea.com/contents/49537",
+              "label": "大广节学院奖2026秋季征集大赛上传通道开启通知",
+              "excerpt": "开放上传时间：2026年10月"
+            },
+            "text": "2026年10月（官方仅公布月份）"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-observation-006-curated-2026-spring",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-006-curated-2026-spring#xyj-copy--submission",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-006-curated-2026-spring",
+          "catalog-analysis-2023-observation-006-curated-2026-autumn"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "xyj-communication",
+      "name": "传播类",
+      "task": "按命题策略单要求创作图文、视频等内容并发布至指定平台，按要求回传真实传播数据与截图；企业专属传播赛道还须完成指定平台内容发布。",
+      "entry": {
+        "href": "https://www.5iidea.com/xyj",
+        "label": "打开学院奖官网"
+      },
+      "source": {
+        "label": "大学生广告艺术节学院奖2026秋季征集大赛细则说明",
+        "href": "https://www.5iidea.com/contents/32332"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "春季征集作品提交截止（延期后）",
+            "phaseId": "xyj-communication--submission",
+            "noticeId": "catalog-analysis-2023-observation-006-curated-2026-spring",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-006-curated-2026-spring#xyj-communication--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.5iidea.com/contents/48187",
+              "label": "学院奖2026春季赛截稿延期通知",
+              "excerpt": "2026年6月10日（周三）下午 17:00"
+            },
+            "at": "2026-06-10T17:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "秋季征集作品提交截止",
+            "phaseId": "xyj-communication--submission-2",
+            "noticeId": "catalog-analysis-2023-observation-006-curated-2026-autumn",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-006-curated-2026-autumn#xyj-communication--submission-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.5iidea.com/contents/49537",
+              "label": "大广节学院奖2026秋季征集大赛上传通道开启通知",
+              "excerpt": "截稿时间：2026年11月20日下午17:00"
+            },
+            "at": "2026-11-20T17:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "秋季征集开放上传（2026年10月）",
+            "phaseId": "xyj-communication--submission",
+            "noticeId": "catalog-analysis-2023-observation-006-curated-2026-autumn",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-006-curated-2026-autumn#xyj-communication--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.5iidea.com/contents/49537",
+              "label": "大广节学院奖2026秋季征集大赛上传通道开启通知",
+              "excerpt": "开放上传时间：2026年10月"
+            },
+            "text": "2026年10月（官方仅公布月份）"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-observation-006-curated-2026-spring",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-006-curated-2026-spring#xyj-communication--submission",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-006-curated-2026-spring",
+          "catalog-analysis-2023-observation-006-curated-2026-autumn"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -31,7 +485,7 @@
     }
   ],
   "source": {
-    "label": "中国大学生广告艺术节学院奖官网",
+    "label": "大学生广告艺术节学院奖官网（创意星球）",
     "href": "https://www.5iidea.com/xyj"
   },
   "catalog": {

@@ -4,23 +4,45 @@
     "documentId": "analysis-2023-observation",
     "no": 4
   },
-  "status": "官网已配置，赛道与赛程待审核",
-  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "status": "2026 赛程已收录，2027 待官方通知",
+  "summary": "已收录第七届（2026）中译国青杯官方报名公告：设学生组、职业组两个组别，主题为“数字领域”，赛事时间为2026年9月16日12:00至12月31日23:59，报名截止2026年12月30日23:59，作品提交截止2026年12月31日23:59；2027年赛事尚未公布。",
   "entry": {
-    "href": "http://edu.ctpc.com.cn/cms/mnks/index.htm",
-    "label": "打开官网"
+    "href": "https://youthcup.ctpc.com.cn/",
+    "label": "打开中译国青杯官网"
   },
   "source": {
-    "label": "届次依据通知",
-    "href": "http://cn.chinadaily.com.cn/a/202609/29/WS6abb57b9e4b09a165c78d575.html"
+    "label": "中译国青杯官网（中国对外翻译有限公司）",
+    "href": "https://youthcup.ctpc.com.cn/"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-observation-004-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "ctcyc-student",
+      "name": "学生组",
+      "task": "学生组设英语、阿拉伯语、俄语、法语、西班牙语、日语与中文互译，共12个比赛项目；同组别内可任选一项报名，或同时参加多项竞赛（2026年第七届官方通知）。",
+      "entry": {
+        "href": "https://youthcup.ctpc.com.cn/",
+        "label": "打开中译国青杯官网"
+      },
+      "source": {
+        "label": "中译国青杯官网",
+        "href": "https://youthcup.ctpc.com.cn/"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "ctcyc-professional",
+      "name": "职业组",
+      "task": "职业组仅设英语与中文互译；对国际组织语言服务感兴趣的个人和单位均可报名参赛（2026年第七届官方通知）。",
+      "entry": {
+        "href": "https://youthcup.ctpc.com.cn/",
+        "label": "打开中译国青杯官网"
+      },
+      "source": {
+        "label": "中译国青杯官网",
+        "href": "https://youthcup.ctpc.com.cn/"
+      },
+      "modules": [],
       "override": ""
     }
   ],
@@ -145,5 +167,10 @@
         "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
       }
     ]
-  }
+  },
+  "stats": [
+    "2026",
+    "2 个组别",
+    "官方来源"
+  ]
 }

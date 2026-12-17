@@ -2,25 +2,321 @@
   "id": "catalog-analysis-2023-main-056",
   "name": "中华经典诵写讲大赛",
   "domain": "www.jingdiansxj.cn",
-  "status": "官网已配置，赛道与赛程待审核",
-  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "status": "2026（第八届）赛道与赛程已收录，2027 待官方通知",
+  "summary": "收录教育部、国家语委第八届（2026）中华经典诵写讲大赛通知及四个赛项官方方案：“诵读中国”诵读大赛、“诗教中国”讲解大赛、“笔墨中国”书写大赛、“印记中国”篆刻大赛。四个赛项的官方时间均为初赛截至2026年8月5日、复赛截至8月31日、决赛（半决赛、总决赛）截至9月30日；各赛项分组、类别与作品要求见赛道说明。第九届（2027）通知尚未发布。",
   "stats": [
-    "附件1 · 2023 竞赛目录",
-    "全国目录",
-    "第 56 项"
+    "2026（第八届）",
+    "4 个赛项",
+    "官方来源"
   ],
   "entry": {
-    "href": "https://www.jingdiansxj.cn/home",
-    "label": "打开官网"
+    "href": "https://jdsxj.eduyun.cn",
+    "label": "打开大赛官网"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-056-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "jdsxj-2026-songdu",
+      "name": "“诵读中国”诵读大赛",
+      "task": "由浙江传媒学院、山西传媒学院联合承办。参赛对象为海内外大中小学校在校学生、在职教师、社会人员，分小学生组、中学生组、职业学校学生组、大学生组（含研究生）、留学生组、教师组、社会人员组、港澳台组、海外组9个组别；可个人或2人以上团队（团队不超过20人）参赛，作品为2026年新创作录制的诵读视频。",
+      "entry": {
+        "href": "https://jdsxj.eduyun.cn",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "教育部通知附件1 第八届“诵读中国”诵读大赛方案",
+        "href": "http://www.moe.gov.cn/srcsite/A18/s3137/202605/W020260528387299680335.docx"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛",
+            "phaseId": "jdsxj-2026-songdu--competition",
+            "noticeId": "catalog-analysis-2023-main-056-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-056-curated-2026#jdsxj-2026-songdu--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "http://www.moe.gov.cn/srcsite/A18/s3137/202605/W020260528387299680335.docx",
+              "label": "教育部通知附件1 第八届“诵读中国”诵读大赛方案（教育部官网DOCX原文）",
+              "excerpt": "（一）初赛：2026年8月5日前"
+            },
+            "date": "2026-08-05"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "复赛",
+            "phaseId": "jdsxj-2026-songdu--competition-2",
+            "noticeId": "catalog-analysis-2023-main-056-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-056-curated-2026#jdsxj-2026-songdu--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "http://www.moe.gov.cn/srcsite/A18/s3137/202605/W020260528387299680335.docx",
+              "label": "教育部通知附件1 第八届“诵读中国”诵读大赛方案（教育部官网DOCX原文）",
+              "excerpt": "（二）复赛：2026年8月31日前"
+            },
+            "date": "2026-08-31"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "决赛（半决赛、总决赛）",
+            "phaseId": "jdsxj-2026-songdu--national",
+            "noticeId": "catalog-analysis-2023-main-056-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-056-curated-2026#jdsxj-2026-songdu--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "http://www.moe.gov.cn/srcsite/A18/s3137/202605/W020260528387299680335.docx",
+              "label": "教育部通知附件1 第八届“诵读中国”诵读大赛方案（教育部官网DOCX原文）",
+              "excerpt": "（三）决赛：2026年9月30日前"
+            },
+            "date": "2026-09-30"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-056-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-056-curated-2026#jdsxj-2026-songdu--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-main-056-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "jdsxj-2026-shijiao",
+      "name": "“诗教中国”讲解大赛",
+      "task": "由北京师范大学、东北师范大学联合承办。设讲解、演讲两个类别，每类分小学教师组、中学教师组、大学教师组、小学生组、中学生组、职业学校学生组、大学生组（含研究生）、留学生组、社会人员组、港澳台组、海外组共22个组别；讲解内容选自规范汉字、成语或经典诗词作品，演讲围绕社会主义先进文化、革命文化和中华优秀传统文化中的经典篇章及非物质文化遗产代表性项目。",
+      "entry": {
+        "href": "https://jdsxj.eduyun.cn",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "教育部通知附件2 第八届“诗教中国”讲解大赛方案",
+        "href": "http://www.moe.gov.cn/srcsite/A18/s3137/202605/W020260528387299695839.docx"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛",
+            "phaseId": "jdsxj-2026-shijiao--competition",
+            "noticeId": "catalog-analysis-2023-main-056-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-056-curated-2026#jdsxj-2026-shijiao--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "http://www.moe.gov.cn/srcsite/A18/s3137/202605/W020260528387299695839.docx",
+              "label": "教育部通知附件2 第八届“诗教中国”讲解大赛方案（教育部官网DOCX原文）",
+              "excerpt": "（一）初赛：2026年8月5日前"
+            },
+            "date": "2026-08-05"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "复赛",
+            "phaseId": "jdsxj-2026-shijiao--competition-2",
+            "noticeId": "catalog-analysis-2023-main-056-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-056-curated-2026#jdsxj-2026-shijiao--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "http://www.moe.gov.cn/srcsite/A18/s3137/202605/W020260528387299695839.docx",
+              "label": "教育部通知附件2 第八届“诗教中国”讲解大赛方案（教育部官网DOCX原文）",
+              "excerpt": "（二）复赛：2026年8月31日前"
+            },
+            "date": "2026-08-31"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "决赛（半决赛、总决赛）",
+            "phaseId": "jdsxj-2026-shijiao--national",
+            "noticeId": "catalog-analysis-2023-main-056-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-056-curated-2026#jdsxj-2026-shijiao--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "http://www.moe.gov.cn/srcsite/A18/s3137/202605/W020260528387299695839.docx",
+              "label": "教育部通知附件2 第八届“诗教中国”讲解大赛方案（教育部官网DOCX原文）",
+              "excerpt": "（三）决赛：2026年9月30日前"
+            },
+            "date": "2026-09-30"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-056-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-056-curated-2026#jdsxj-2026-shijiao--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-main-056-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "jdsxj-2026-bimo",
+      "name": "“笔墨中国”书写大赛",
+      "task": "由西泠印社出版社、河北师范大学联合承办。书法作品类设硬笔、毛笔、粉笔三个类别，硬笔、毛笔分小学生组、中学生组、大学生组（含高职学生、研究生、留学生）、教师组、社会人员组、港澳台组、海外组，粉笔类分教师组、师范院校学生组；书法文创类设硬笔、毛笔两个类别，分青少年组、成人组、港澳台组、海外组。作品应为2026年新创作的图片及书写视频。",
+      "entry": {
+        "href": "https://jdsxj.eduyun.cn",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "教育部通知附件3 第八届“笔墨中国”书写大赛方案",
+        "href": "http://www.moe.gov.cn/srcsite/A18/s3137/202605/W020260528387299694833.docx"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛",
+            "phaseId": "jdsxj-2026-bimo--competition",
+            "noticeId": "catalog-analysis-2023-main-056-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-056-curated-2026#jdsxj-2026-bimo--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "http://www.moe.gov.cn/srcsite/A18/s3137/202605/W020260528387299694833.docx",
+              "label": "教育部通知附件3 第八届“笔墨中国”书写大赛方案（教育部官网DOCX原文）",
+              "excerpt": "（一）初赛：2026年8月5日前"
+            },
+            "date": "2026-08-05"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "复赛",
+            "phaseId": "jdsxj-2026-bimo--competition-2",
+            "noticeId": "catalog-analysis-2023-main-056-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-056-curated-2026#jdsxj-2026-bimo--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "http://www.moe.gov.cn/srcsite/A18/s3137/202605/W020260528387299694833.docx",
+              "label": "教育部通知附件3 第八届“笔墨中国”书写大赛方案（教育部官网DOCX原文）",
+              "excerpt": "（二）复赛：2026年8月31日前"
+            },
+            "date": "2026-08-31"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "决赛（半决赛、总决赛）",
+            "phaseId": "jdsxj-2026-bimo--national",
+            "noticeId": "catalog-analysis-2023-main-056-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-056-curated-2026#jdsxj-2026-bimo--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "http://www.moe.gov.cn/srcsite/A18/s3137/202605/W020260528387299694833.docx",
+              "label": "教育部通知附件3 第八届“笔墨中国”书写大赛方案（教育部官网DOCX原文）",
+              "excerpt": "（三）决赛：2026年9月30日前"
+            },
+            "date": "2026-09-30"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-056-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-056-curated-2026#jdsxj-2026-bimo--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-main-056-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "jdsxj-2026-yinji",
+      "name": "“印记中国”篆刻大赛",
+      "task": "由河北大学、广东省外语艺术职业学院联合承办。设手工篆刻、机器篆刻两个类别，每类分小学生组、中学生组（含中职学生）、大学生组（含高职学生、研究生、留学生）、教师组、社会人员组、港澳台组、海外组共14个组别；参赛作品内容使用汉字、字体不限，上传印屏照片、作品释文、创作思路等。",
+      "entry": {
+        "href": "https://jdsxj.eduyun.cn",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "教育部通知附件4 第八届“印记中国”篆刻大赛方案",
+        "href": "http://www.moe.gov.cn/srcsite/A18/s3137/202605/W020260528387299705254.docx"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛",
+            "phaseId": "jdsxj-2026-yinji--competition",
+            "noticeId": "catalog-analysis-2023-main-056-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-056-curated-2026#jdsxj-2026-yinji--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "http://www.moe.gov.cn/srcsite/A18/s3137/202605/W020260528387299705254.docx",
+              "label": "教育部通知附件4 第八届“印记中国”篆刻大赛方案（教育部官网DOCX原文）",
+              "excerpt": "（一）初赛：2026年8月5日前"
+            },
+            "date": "2026-08-05"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "复赛",
+            "phaseId": "jdsxj-2026-yinji--competition-2",
+            "noticeId": "catalog-analysis-2023-main-056-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-056-curated-2026#jdsxj-2026-yinji--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "http://www.moe.gov.cn/srcsite/A18/s3137/202605/W020260528387299705254.docx",
+              "label": "教育部通知附件4 第八届“印记中国”篆刻大赛方案（教育部官网DOCX原文）",
+              "excerpt": "（二）复赛：2026年8月31日前"
+            },
+            "date": "2026-08-31"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "决赛（半决赛、总决赛）",
+            "phaseId": "jdsxj-2026-yinji--national",
+            "noticeId": "catalog-analysis-2023-main-056-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-056-curated-2026#jdsxj-2026-yinji--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "http://www.moe.gov.cn/srcsite/A18/s3137/202605/W020260528387299705254.docx",
+              "label": "教育部通知附件4 第八届“印记中国”篆刻大赛方案（教育部官网DOCX原文）",
+              "excerpt": "（三）决赛：2026年9月30日前"
+            },
+            "date": "2026-09-30"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-056-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-056-curated-2026#jdsxj-2026-yinji--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-main-056-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -31,7 +327,7 @@
     }
   ],
   "source": {
-    "label": "届次依据通知",
+    "label": "中华人民共和国教育部",
     "href": "http://www.moe.gov.cn/srcsite/A18/s3137/202605/t20260528_1437956.html"
   },
   "catalog": {

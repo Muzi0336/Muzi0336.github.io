@@ -2,12 +2,12 @@
   "id": "catalog-analysis-2023-main-076",
   "name": "全球校园人工智能算法精英大赛",
   "domain": "www.aicomp.cn",
-  "status": "官方公告采集中，赛道与赛程待审核",
-  "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
+  "status": "2026 赛道与官方赛程已收录，2027 待官方通知",
+  "summary": "已按全智赛官网2026年总决赛通知、总决赛预选赛通知、国际赛区延期通知及“韬”智能杯EDA创新大赛通知整理八大赛道/专项：算法挑战赛、算法创新赛、算法应用赛、算法主题赛、产业命题赛道、国际赛区（算法创新赛）、“AI+6G”青年创新创业大赛、“韬”智能杯EDA创新大赛；收录总决赛作品提交与全国总决赛时间、算法创新赛预选赛日程、国际赛区延期截止及EDA专项提交与决赛时间。",
   "stats": [
-    "附件1 · 2023 竞赛目录",
-    "全国目录",
-    "第 76 项"
+    "2026",
+    "8 个赛道/专项",
+    "官方通知"
   ],
   "entry": {
     "href": "https://www.aicomp.cn/",
@@ -15,27 +15,96 @@
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-076-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "aicomp-2026-algorithm-challenge",
+      "name": "算法挑战赛",
+      "task": "晋级总决赛的算法挑战赛道团队参加；2026年总决赛赛程含基于大模型的多模态视觉理解与推理、面向城市场景的视觉多模态目标检测、无人机低空航拍图像语义分割、面向噪声标签数据的细粒度图像识别鲁棒微调、基于虚拟染色的免疫组化图像生成等赛题，线下答辩。",
+      "entry": {
+        "href": "https://www.aicomp.cn/",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "全智赛组委会《关于举办2026年第八届全球校园人工智能算法精英大赛总决赛的通知》（全智赛组委会〔2026〕116号）",
+        "href": "https://www.aicomp.cn/notice/notice-1/6082.html"
+      },
       "modules": [],
-      "placeholder": true,
       "override": "",
       "schedule": {
         "events": [
           {
             "type": "submission",
             "phase": "submission",
-            "label": "预选赛答辩视频提交截止",
-            "phaseId": "submission-deadline",
-            "noticeId": "catalog-analysis-2023-main-076-official-94de4e0c6b65a1050c30",
-            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-official-94de4e0c6b65a1050c30#submission-deadline",
+            "label": "总决赛作品更新上传截止（11月30日24时）",
+            "phaseId": "aicomp-2026-algorithm-challenge--submission",
+            "noticeId": "catalog-analysis-2023-main-076-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-curated-2026-finals#aicomp-2026-algorithm-challenge--submission",
             "status": "active",
             "countdownEligible": false,
             "evidence": {
               "kind": "official-notice",
-              "locator": "https://www.aicomp.cn/notice/notice-1/5866.html#body",
-              "label": "预选赛答辩视频提交截止",
+              "locator": "https://www.aicomp.cn/notice/notice-1/6082.html",
+              "label": "全智赛组委会《关于举办2026年第八届全球校园人工智能算法精英大赛总决赛的通知》（全智赛组委会〔2026〕116号）",
+              "excerpt": "晋级总决赛团队可以继续完善作品材料，作品更新上传截止日期为11月30日24时。"
+            },
+            "date": "2026-11-30"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（东南大学九龙湖校区，具体赛题时间见官方赛程表）",
+            "phaseId": "aicomp-2026-algorithm-challenge--national",
+            "noticeId": "catalog-analysis-2023-main-076-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-curated-2026-finals#aicomp-2026-algorithm-challenge--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.aicomp.cn/notice/notice-1/6082.html",
+              "label": "全智赛组委会《关于举办2026年第八届全球校园人工智能算法精英大赛总决赛的通知》（全智赛组委会〔2026〕116号）",
+              "excerpt": "决定于12月3日至5日期间举办全国总决赛"
+            },
+            "start": "2026-12-03",
+            "end": "2026-12-05"
+          }
+        ],
+        "examStart": "2026-12-03",
+        "examEnd": "2026-12-05",
+        "noticeId": "catalog-analysis-2023-main-076-curated-2026-finals",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-curated-2026-finals#aicomp-2026-algorithm-challenge--submission",
+        "noticeIds": [
+          "catalog-analysis-2023-main-076-curated-2026-finals"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "aicomp-2026-algorithm-innovation",
+      "name": "算法创新赛",
+      "task": "设算法模型创新、AI+软件创新、AI+硬件创新、AI+学科交叉、AI+场景创新、AI+创新创业、AI+OPC创新创业等赛题；经省赛（区域赛）及总决赛预选赛（答辩视频提交、评审）选拔后参加线下总决赛，国际赛区同属算法创新赛。",
+      "entry": {
+        "href": "https://www.aicomp.cn/",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "全智赛组委会《关于举办2026年第八届全球校园人工智能算法精英大赛总决赛的通知》（全智赛组委会〔2026〕116号）",
+        "href": "https://www.aicomp.cn/notice/notice-1/6082.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "总决赛预选赛答辩视频提交截止",
+            "phaseId": "aicomp-2026-algorithm-innovation--submission",
+            "noticeId": "catalog-analysis-2023-main-076-curated-2026-innovation-preselection",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-curated-2026-innovation-preselection#aicomp-2026-algorithm-innovation--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.aicomp.cn/notice/notice-1/5866.html",
+              "label": "全智赛官网《关于举办第八届AIC算法大赛算法创新赛总决赛预选赛的通知》",
               "excerpt": "提交截止日期为 11月18日23：30"
             },
             "at": "2026-11-18T23:30:00+08:00"
@@ -43,17 +112,17 @@
           {
             "type": "exam",
             "phase": "competition",
-            "label": "预选赛评审",
-            "phaseId": "review-window",
-            "noticeId": "catalog-analysis-2023-main-076-official-94de4e0c6b65a1050c30",
-            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-official-94de4e0c6b65a1050c30#review-window",
+            "label": "总决赛预选赛评审",
+            "phaseId": "aicomp-2026-algorithm-innovation--competition",
+            "noticeId": "catalog-analysis-2023-main-076-curated-2026-innovation-preselection",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-curated-2026-innovation-preselection#aicomp-2026-algorithm-innovation--competition",
             "status": "active",
             "countdownEligible": false,
             "evidence": {
               "kind": "official-notice",
-              "locator": "https://www.aicomp.cn/notice/notice-1/5866.html#body",
-              "label": "预选赛评审",
-              "excerpt": "评审时间：2026年11月19-22日"
+              "locator": "https://www.aicomp.cn/notice/notice-1/5866.html",
+              "label": "全智赛官网《关于举办第八届AIC算法大赛算法创新赛总决赛预选赛的通知》",
+              "excerpt": "评审时间：2026年11月19-22日；"
             },
             "start": "2026-11-19",
             "end": "2026-11-22"
@@ -61,80 +130,435 @@
           {
             "type": "submission",
             "phase": "submission",
-            "label": "作品更新上传截止",
-            "phaseId": "submission-update",
-            "noticeId": "catalog-analysis-2023-main-076-official-38d16fa2a34ea05add25",
-            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-official-38d16fa2a34ea05add25#submission-update",
+            "label": "总决赛作品更新上传截止（11月30日24时）",
+            "phaseId": "aicomp-2026-algorithm-innovation--submission",
+            "noticeId": "catalog-analysis-2023-main-076-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-curated-2026-finals#aicomp-2026-algorithm-innovation--submission",
             "status": "active",
             "countdownEligible": false,
             "evidence": {
               "kind": "official-notice",
-              "locator": "https://www.aicomp.cn/notice/notice-1/6082.html#body",
-              "label": "作品更新上传截止",
-              "excerpt": "作品更新上传截止日期为11月30日24时"
+              "locator": "https://www.aicomp.cn/notice/notice-1/6082.html",
+              "label": "全智赛组委会《关于举办2026年第八届全球校园人工智能算法精英大赛总决赛的通知》（全智赛组委会〔2026〕116号）",
+              "excerpt": "晋级总决赛团队可以继续完善作品材料，作品更新上传截止日期为11月30日24时。"
             },
-            "at": "2026-11-30"
+            "date": "2026-11-30"
           },
           {
             "type": "exam",
             "phase": "national",
-            "label": "全国总决赛",
-            "phaseId": "national-finals",
-            "noticeId": "catalog-analysis-2023-main-076-official-38d16fa2a34ea05add25",
-            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-official-38d16fa2a34ea05add25#national-finals",
+            "label": "全国总决赛（东南大学九龙湖校区，具体赛题时间见官方赛程表）",
+            "phaseId": "aicomp-2026-algorithm-innovation--national",
+            "noticeId": "catalog-analysis-2023-main-076-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-curated-2026-finals#aicomp-2026-algorithm-innovation--national",
             "status": "active",
             "countdownEligible": false,
             "evidence": {
               "kind": "official-notice",
-              "locator": "https://www.aicomp.cn/notice/notice-1/6082.html#body",
-              "label": "全国总决赛",
-              "excerpt": "时间：12月3日—5日"
+              "locator": "https://www.aicomp.cn/notice/notice-1/6082.html",
+              "label": "全智赛组委会《关于举办2026年第八届全球校园人工智能算法精英大赛总决赛的通知》（全智赛组委会〔2026〕116号）",
+              "excerpt": "决定于12月3日至5日期间举办全国总决赛"
+            },
+            "start": "2026-12-03",
+            "end": "2026-12-05"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-076-curated-2026-innovation-preselection",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-curated-2026-innovation-preselection#aicomp-2026-algorithm-innovation--submission",
+        "noticeIds": [
+          "catalog-analysis-2023-main-076-curated-2026-innovation-preselection",
+          "catalog-analysis-2023-main-076-curated-2026-finals"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "aicomp-2026-algorithm-application",
+      "name": "算法应用赛",
+      "task": "赛区制赛项；2026年总决赛含视觉逻辑算法应用赛、紧急救援、巧夺天工、智能授粉、水下机器人打捞任务对抗赛、水中机器人巡检任务挑战赛、智能体对抗挑战赛、智能车视觉规划赛、simuro无人机对抗赛等赛题，以线下实操为主（simuro为线下答辩）。",
+      "entry": {
+        "href": "https://www.aicomp.cn/",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "全智赛组委会《关于举办2026年第八届全球校园人工智能算法精英大赛总决赛的通知》（全智赛组委会〔2026〕116号）",
+        "href": "https://www.aicomp.cn/notice/notice-1/6082.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "总决赛作品更新上传截止（11月30日24时）",
+            "phaseId": "aicomp-2026-algorithm-application--submission",
+            "noticeId": "catalog-analysis-2023-main-076-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-curated-2026-finals#aicomp-2026-algorithm-application--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.aicomp.cn/notice/notice-1/6082.html",
+              "label": "全智赛组委会《关于举办2026年第八届全球校园人工智能算法精英大赛总决赛的通知》（全智赛组委会〔2026〕116号）",
+              "excerpt": "晋级总决赛团队可以继续完善作品材料，作品更新上传截止日期为11月30日24时。"
+            },
+            "date": "2026-11-30"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（东南大学九龙湖校区，具体赛题时间见官方赛程表）",
+            "phaseId": "aicomp-2026-algorithm-application--national",
+            "noticeId": "catalog-analysis-2023-main-076-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-curated-2026-finals#aicomp-2026-algorithm-application--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.aicomp.cn/notice/notice-1/6082.html",
+              "label": "全智赛组委会《关于举办2026年第八届全球校园人工智能算法精英大赛总决赛的通知》（全智赛组委会〔2026〕116号）",
+              "excerpt": "决定于12月3日至5日期间举办全国总决赛"
+            },
+            "start": "2026-12-03",
+            "end": "2026-12-05"
+          }
+        ],
+        "examStart": "2026-12-03",
+        "examEnd": "2026-12-05",
+        "noticeId": "catalog-analysis-2023-main-076-curated-2026-finals",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-curated-2026-finals#aicomp-2026-algorithm-application--submission",
+        "noticeIds": [
+          "catalog-analysis-2023-main-076-curated-2026-finals"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "aicomp-2026-algorithm-theme",
+      "name": "算法主题赛",
+      "task": "2026年总决赛赛程列有AI+集成电路、AI+开源、AI伦理、人工智能+场景•建造、智能驾驶、AIGC赛道、AI+医学、数智阅读创新创意、智能体互联、智能文化、AI+心理健康、AI+能源、AI+跨境电商、AI+农业等主题/赛题，部分主题具体比赛时间另行通知。",
+      "entry": {
+        "href": "https://www.aicomp.cn/",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "全智赛组委会《关于举办2026年第八届全球校园人工智能算法精英大赛总决赛的通知》（全智赛组委会〔2026〕116号）",
+        "href": "https://www.aicomp.cn/notice/notice-1/6082.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "总决赛作品更新上传截止（11月30日24时）",
+            "phaseId": "aicomp-2026-algorithm-theme--submission",
+            "noticeId": "catalog-analysis-2023-main-076-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-curated-2026-finals#aicomp-2026-algorithm-theme--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.aicomp.cn/notice/notice-1/6082.html",
+              "label": "全智赛组委会《关于举办2026年第八届全球校园人工智能算法精英大赛总决赛的通知》（全智赛组委会〔2026〕116号）",
+              "excerpt": "晋级总决赛团队可以继续完善作品材料，作品更新上传截止日期为11月30日24时。"
+            },
+            "date": "2026-11-30"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（东南大学九龙湖校区，具体赛题时间见官方赛程表）",
+            "phaseId": "aicomp-2026-algorithm-theme--national",
+            "noticeId": "catalog-analysis-2023-main-076-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-curated-2026-finals#aicomp-2026-algorithm-theme--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.aicomp.cn/notice/notice-1/6082.html",
+              "label": "全智赛组委会《关于举办2026年第八届全球校园人工智能算法精英大赛总决赛的通知》（全智赛组委会〔2026〕116号）",
+              "excerpt": "决定于12月3日至5日期间举办全国总决赛"
+            },
+            "start": "2026-12-03",
+            "end": "2026-12-05"
+          }
+        ],
+        "examStart": "2026-12-03",
+        "examEnd": "2026-12-05",
+        "noticeId": "catalog-analysis-2023-main-076-curated-2026-finals",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-curated-2026-finals#aicomp-2026-algorithm-theme--submission",
+        "noticeIds": [
+          "catalog-analysis-2023-main-076-curated-2026-finals"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "aicomp-2026-industry",
+      "name": "产业命题赛道",
+      "task": "以企业真实命题为赛题；2026年总决赛含AI＋钢铁（棒材组合订单高效锯切优化、低碳钢金相图像无监督相区分割、煤气发电量预测与发电优化、高炉铁次预测、板材表面缺陷检测）、基于视频大模型的通用视频高光剪辑等赛题；另设数字经济分析与智能决策应用赛等产业命题专项。",
+      "entry": {
+        "href": "https://www.aicomp.cn/",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "全智赛组委会《关于举办2026年第八届全球校园人工智能算法精英大赛总决赛的通知》（全智赛组委会〔2026〕116号）",
+        "href": "https://www.aicomp.cn/notice/notice-1/6082.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "总决赛作品更新上传截止（11月30日24时）",
+            "phaseId": "aicomp-2026-industry--submission",
+            "noticeId": "catalog-analysis-2023-main-076-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-curated-2026-finals#aicomp-2026-industry--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.aicomp.cn/notice/notice-1/6082.html",
+              "label": "全智赛组委会《关于举办2026年第八届全球校园人工智能算法精英大赛总决赛的通知》（全智赛组委会〔2026〕116号）",
+              "excerpt": "晋级总决赛团队可以继续完善作品材料，作品更新上传截止日期为11月30日24时。"
+            },
+            "date": "2026-11-30"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（东南大学九龙湖校区，具体赛题时间见官方赛程表）",
+            "phaseId": "aicomp-2026-industry--national",
+            "noticeId": "catalog-analysis-2023-main-076-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-curated-2026-finals#aicomp-2026-industry--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.aicomp.cn/notice/notice-1/6082.html",
+              "label": "全智赛组委会《关于举办2026年第八届全球校园人工智能算法精英大赛总决赛的通知》（全智赛组委会〔2026〕116号）",
+              "excerpt": "决定于12月3日至5日期间举办全国总决赛"
+            },
+            "start": "2026-12-03",
+            "end": "2026-12-05"
+          }
+        ],
+        "examStart": "2026-12-03",
+        "examEnd": "2026-12-05",
+        "noticeId": "catalog-analysis-2023-main-076-curated-2026-finals",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-curated-2026-finals#aicomp-2026-industry--submission",
+        "noticeIds": [
+          "catalog-analysis-2023-main-076-curated-2026-finals"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "aicomp-2026-international",
+      "name": "国际赛区（算法创新赛）",
+      "task": "面向海外高校团队的算法创新赛国际赛区；参赛团队须按延期通知于2026年12月10日18:00（北京时间）前完成报名并提交作品，其他赛道设置、资格、评审与奖项以原通知为准。",
+      "entry": {
+        "href": "https://www.aicomp.cn/",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "全智赛组委会《关于第八届全球校园人工智能算法精英大赛国际赛区（算法创新赛）报名及作品提交截止时间延期的通知》",
+        "href": "https://www.aicomp.cn/notice/notice-1/6000.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "总决赛作品更新上传截止（11月30日24时）",
+            "phaseId": "aicomp-2026-international--submission",
+            "noticeId": "catalog-analysis-2023-main-076-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-curated-2026-finals#aicomp-2026-international--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.aicomp.cn/notice/notice-1/6082.html",
+              "label": "全智赛组委会《关于举办2026年第八届全球校园人工智能算法精英大赛总决赛的通知》（全智赛组委会〔2026〕116号）",
+              "excerpt": "晋级总决赛团队可以继续完善作品材料，作品更新上传截止日期为11月30日24时。"
+            },
+            "date": "2026-11-30"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（东南大学九龙湖校区，具体赛题时间见官方赛程表）",
+            "phaseId": "aicomp-2026-international--national",
+            "noticeId": "catalog-analysis-2023-main-076-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-curated-2026-finals#aicomp-2026-international--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.aicomp.cn/notice/notice-1/6082.html",
+              "label": "全智赛组委会《关于举办2026年第八届全球校园人工智能算法精英大赛总决赛的通知》（全智赛组委会〔2026〕116号）",
+              "excerpt": "决定于12月3日至5日期间举办全国总决赛"
             },
             "start": "2026-12-03",
             "end": "2026-12-05"
           },
           {
-            "type": "exam",
-            "phase": "national",
-            "label": "全国总决赛",
-            "phaseId": "national-finals",
-            "noticeId": "catalog-analysis-2023-main-076-official-94de4e0c6b65a1050c30",
-            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-official-94de4e0c6b65a1050c30#national-finals",
-            "status": "active",
-            "countdownEligible": false,
-            "evidence": {
-              "kind": "official-notice",
-              "locator": "https://www.aicomp.cn/notice/notice-1/5866.html#body",
-              "label": "全国总决赛",
-              "excerpt": "时间地点：12月4-6日"
-            },
-            "start": "2026-12-04",
-            "end": "2026-12-06"
-          },
-          {
             "type": "submission",
             "phase": "submission",
-            "label": "报名及作品提交截止（延期）",
-            "phaseId": "extended-submission-deadline",
-            "noticeId": "catalog-analysis-2023-main-076-official-2d5114e478f60bf221b9",
-            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-official-2d5114e478f60bf221b9#extended-submission-deadline",
+            "label": "国际赛区报名及作品提交截止（延期）",
+            "phaseId": "aicomp-2026-international--submission",
+            "noticeId": "catalog-analysis-2023-main-076-curated-2026-international",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-curated-2026-international#aicomp-2026-international--submission",
             "status": "active",
             "countdownEligible": false,
             "evidence": {
               "kind": "official-notice",
-              "locator": "https://www.aicomp.cn/notice/notice-1/6000.html#body",
-              "label": "报名及作品提交截止（延期）",
+              "locator": "https://www.aicomp.cn/notice/notice-1/6000.html",
+              "label": "全智赛官网延期通知（中英文）",
               "excerpt": "The original deadline of 18:00, November 15, 2026 (Beijing Time) is hereby extended to 18:00, December 10, 2026 (Beijing Time)."
             },
             "at": "2026-12-10T18:00:00+08:00"
           }
         ],
-        "noticeId": "catalog-analysis-2023-main-076-official-94de4e0c6b65a1050c30",
-        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-official-94de4e0c6b65a1050c30#submission-deadline",
+        "examStart": "2026-12-03",
+        "examEnd": "2026-12-05",
+        "noticeId": "catalog-analysis-2023-main-076-curated-2026-finals",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-curated-2026-finals#aicomp-2026-international--submission",
         "noticeIds": [
-          "catalog-analysis-2023-main-076-official-94de4e0c6b65a1050c30",
-          "catalog-analysis-2023-main-076-official-38d16fa2a34ea05add25",
-          "catalog-analysis-2023-main-076-official-2d5114e478f60bf221b9"
+          "catalog-analysis-2023-main-076-curated-2026-finals",
+          "catalog-analysis-2023-main-076-curated-2026-international"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "aicomp-2026-special-6g",
+      "name": "算法专项赛·人工智能+6G青年创新创业大赛",
+      "task": "2026年总决赛算法专项赛之一，设创新产品、创业项目、场景设计三个赛题，线下答辩；未参加线下答辩团队最高获国赛三等奖。",
+      "entry": {
+        "href": "https://www.aicomp.cn/",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "全智赛组委会《关于举办2026年第八届全球校园人工智能算法精英大赛总决赛的通知》（全智赛组委会〔2026〕116号）",
+        "href": "https://www.aicomp.cn/notice/notice-1/6082.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "总决赛作品更新上传截止（11月30日24时）",
+            "phaseId": "aicomp-2026-special-6g--submission",
+            "noticeId": "catalog-analysis-2023-main-076-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-curated-2026-finals#aicomp-2026-special-6g--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.aicomp.cn/notice/notice-1/6082.html",
+              "label": "全智赛组委会《关于举办2026年第八届全球校园人工智能算法精英大赛总决赛的通知》（全智赛组委会〔2026〕116号）",
+              "excerpt": "晋级总决赛团队可以继续完善作品材料，作品更新上传截止日期为11月30日24时。"
+            },
+            "date": "2026-11-30"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（东南大学九龙湖校区，具体赛题时间见官方赛程表）",
+            "phaseId": "aicomp-2026-special-6g--national",
+            "noticeId": "catalog-analysis-2023-main-076-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-curated-2026-finals#aicomp-2026-special-6g--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.aicomp.cn/notice/notice-1/6082.html",
+              "label": "全智赛组委会《关于举办2026年第八届全球校园人工智能算法精英大赛总决赛的通知》（全智赛组委会〔2026〕116号）",
+              "excerpt": "决定于12月3日至5日期间举办全国总决赛"
+            },
+            "start": "2026-12-03",
+            "end": "2026-12-05"
+          }
+        ],
+        "examStart": "2026-12-03",
+        "examEnd": "2026-12-05",
+        "noticeId": "catalog-analysis-2023-main-076-curated-2026-finals",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-curated-2026-finals#aicomp-2026-special-6g--submission",
+        "noticeIds": [
+          "catalog-analysis-2023-main-076-curated-2026-finals"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "aicomp-2026-eda",
+      "name": "“韬”智能杯EDA创新大赛",
+      "task": "首届专项赛事，由全球校园人工智能算法精英大赛、南京大学人工智能学院主办；赛题“面向3D芯片物理设计的多阶段算法协同演化”，分初赛与线下总决赛，2026年线下总决赛在南京大学仙林校区人工智能学院举行。",
+      "entry": {
+        "href": "https://www.aicomp.cn/",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "全智赛组委会《关于举办首届“韬”智能杯EDA创新大赛总决赛的通知》（全智赛组委会〔2026〕125号）",
+        "href": "https://www.aicomp.cn/notice/notice-3/6198.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "总决赛作品提交",
+            "phaseId": "aicomp-2026-eda--submission",
+            "noticeId": "catalog-analysis-2023-main-076-curated-2026-eda",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-curated-2026-eda#aicomp-2026-eda--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.aicomp.cn/notice/notice-3/6198.html",
+              "label": "全智赛官网《关于举办首届“韬”智能杯EDA创新大赛总决赛的通知》",
+              "excerpt": "决赛作品提交时间为2026年11月30日至12月9日。"
+            },
+            "start": "2026-11-30",
+            "end": "2026-12-09"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "线下总决赛（南京大学仙林校区）",
+            "phaseId": "aicomp-2026-eda--national",
+            "noticeId": "catalog-analysis-2023-main-076-curated-2026-eda",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-curated-2026-eda#aicomp-2026-eda--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.aicomp.cn/notice/notice-3/6198.html",
+              "label": "全智赛官网《关于举办首届“韬”智能杯EDA创新大赛总决赛的通知》",
+              "excerpt": "时间：2026年12月13日"
+            },
+            "date": "2026-12-13"
+          }
+        ],
+        "submissionStart": "2026-11-30",
+        "submissionEnd": "2026-12-09",
+        "examDate": "2026-12-13",
+        "noticeId": "catalog-analysis-2023-main-076-curated-2026-eda",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-076-curated-2026-eda#aicomp-2026-eda--submission",
+        "noticeIds": [
+          "catalog-analysis-2023-main-076-curated-2026-eda"
         ],
         "note": "赛程由公告档案中的当前有效阶段生成。"
       }
@@ -148,7 +572,7 @@
     }
   ],
   "source": {
-    "label": "全球校园人工智能算法精英大赛官网",
+    "label": "全球校园人工智能算法精英大赛官网（全智赛）",
     "href": "https://www.aicomp.cn/"
   },
   "catalog": {

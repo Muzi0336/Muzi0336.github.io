@@ -4,15 +4,15 @@
     "documentId": "analysis-2023-observation",
     "no": 15
   },
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026 赛程已收录并结束，2027 待官方通知",
+  "summary": "已收录全国大学生软件测试大赛2026年第十一届官方报名通知：设拓思杯开发者测试大赛、慕测杯Web应用测试大赛、凯云杯嵌入式测试大赛（三个传统赛项分个人赛和高职团队赛）及微信小微AI助手评测专项赛（仅个人赛）；报名2026年9月20日—10月30日，预选赛10月31日—11月1日，省赛11月14—15日，总决赛12月5—6日。小微专项赛产品体验11月1—5日、线上初赛11月6—13日，不设省赛。2027年赛事尚未公布。",
   "entry": {
-    "href": "https://chinasoft.ccf.org.cn/2023/notice/ruanjianceshi.html",
-    "label": "打开官网"
+    "href": "https://www.mooctest.org/",
+    "label": "打开全国大学生软件测试大赛官网"
   },
   "source": {
-    "label": "届次依据通知",
-    "href": "https://www.mooctest.org/images/1725fe0a-410e-4944-935c-5c6bd10b7c6c.pdf"
+    "label": "全国大学生软件测试大赛官网",
+    "href": "https://www.mooctest.org/"
   },
   "automation": {
     "sources": [
@@ -140,12 +140,69 @@
   "spreadsheetEvidence": "https://www.mooctest.org/images/1725fe0a-410e-4944-935c-5c6bd10b7c6c.pdf",
   "tracks": [
     {
-      "id": "catalog-analysis-2023-observation-015-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "mooctest-developer-testing",
+      "name": "拓思杯开发者测试大赛",
+      "task": "传统赛项，分个人赛和高职团队赛两个赛道；依托慕测平台，考生可自行选择IDE，基于JUnit设计、编写测试脚本完成开发者测试。",
+      "entry": {
+        "href": "https://www.mooctest.org/",
+        "label": "打开全国大学生软件测试大赛官网"
+      },
+      "source": {
+        "label": "2026年全国大学生软件测试大赛开始报名啦！（官方通知）",
+        "href": "https://www.mooctest.org/news/184.html"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "mooctest-web-testing",
+      "name": "慕测杯Web应用测试大赛",
+      "task": "传统赛项，分个人赛和高职团队赛两个赛道；综合运用多种测试方法编写功能测试用例，使用Selenium、Java、Python以及测试框架等工具编写测试脚本，提交测试用例、测试代码及截图压缩包。",
+      "entry": {
+        "href": "https://www.mooctest.org/",
+        "label": "打开全国大学生软件测试大赛官网"
+      },
+      "source": {
+        "label": "2026年全国大学生软件测试大赛开始报名啦！（官方通知）",
+        "href": "https://www.mooctest.org/news/184.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "mooctest-embedded-testing",
+      "name": "凯云杯嵌入式测试大赛",
+      "task": "传统赛项，分个人赛和高职团队赛两个赛道；结合凯云嵌入式系统测试教学实训平台（本届升级为ETest5 Web端），采用Python作为测试脚本语言完成全流程测试并提交测试报告。",
+      "entry": {
+        "href": "https://www.mooctest.org/",
+        "label": "打开全国大学生软件测试大赛官网"
+      },
+      "source": {
+        "label": "2026年全国大学生软件测试大赛开始报名啦！（官方通知）",
+        "href": "https://www.mooctest.org/news/184.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "mooctest-wechat-ai-evaluation",
+      "name": "微信小微AI助手评测专项赛",
+      "task": "特色赛项，仅设个人赛；采用腾讯自研赛事平台（小程序）报名与核验，在腾讯云CNB提交作品，需完成真实场景体验、问题发现、满意度分级和材料提交，小微专项赛不设省赛。",
+      "entry": {
+        "href": "https://www.mooctest.org/",
+        "label": "打开全国大学生软件测试大赛官网"
+      },
+      "source": {
+        "label": "2026年全国大学生软件测试大赛开始报名啦！（官方通知）",
+        "href": "https://www.mooctest.org/news/184.html"
+      },
+      "modules": [],
       "override": ""
     }
+  ],
+  "stats": [
+    "2026",
+    "4 个赛项",
+    "官方来源"
   ]
 }

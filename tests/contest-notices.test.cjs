@@ -733,7 +733,9 @@ test('2026-11-29 Chromium cohort excludes April and May 2027 fallback dates', ()
 
   assert.equal(result.all.length > 0, true);
   assert.equal(result.all.every((notice) => (
-    !notice.state.nextAt || notice.state.nextAt.getTime() <= cutoff
+    !notice.state.nextAt ||
+    notice.state.key === 'competing' ||
+    notice.state.nextAt.getTime() <= cutoff
   )), true);
   assert.equal(result.all.some((notice) => (
     notice.state.nextAt &&

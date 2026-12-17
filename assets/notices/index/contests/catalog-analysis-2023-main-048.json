@@ -2,12 +2,12 @@
   "id": "catalog-analysis-2023-main-048",
   "name": "“学创杯”全国大学生创业综合模拟大赛",
   "domain": "www.bster.cn",
-  "status": "官网已配置，赛道与赛程待审核",
-  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "status": "2026 赛项与全国总决赛时间已收录，2027 待官方通知",
+  "summary": "第十三届“学创杯”全国大学生创业综合模拟演训活动设创业综合模拟、数字营销模拟、财务决策模拟三个独立赛项。官方全国总决赛通知公布：财务决策模拟赛项 2026 年 10 月 30 日—11 月 1 日（西华师范大学华凤校区）、数字营销模拟赛项 11 月 6 日—8 日（湖北恩施学院）、创业综合模拟赛项 11 月 20 日—22 日（山东农业工程学院）。2027 年学生赛程官方尚未发布。",
   "stats": [
-    "附件1 · 2023 竞赛目录",
-    "全国目录",
-    "第 48 项"
+    "2026",
+    "3 个赛项",
+    "2027 待官方通知"
   ],
   "entry": {
     "href": "http://www.bster.cn/cyds/index",
@@ -15,12 +15,156 @@
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-048-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "xcb-2026-entrepreneurship",
+      "name": "创业综合模拟赛项",
+      "task": "三个独立赛项之一，使用《创业之星》平台开展创业综合模拟经营与市场竞争；2026 年全国总决赛在山东农业工程学院举行。",
+      "entry": {
+        "href": "http://www.xcbds.com/cyds/article/detail_view?id=2228",
+        "label": "查看赛项总决赛通知"
+      },
+      "source": {
+        "label": "学创杯全国大学生创业综合模拟演训活动组委会",
+        "href": "http://www.xcbds.com/cyds/article/detail_view?id=2228"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "总决赛参赛信息确认及模拟策略方案提交截止（11月8日24点）",
+            "phaseId": "xcb-2026-entrepreneurship--submission",
+            "noticeId": "catalog-analysis-2023-main-048-curated-2026-entrepreneurship",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-048-curated-2026-entrepreneurship#xcb-2026-entrepreneurship--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "http://www.xcbds.com/cyds/dam/userfiles/files/20261026-204930033.pdf",
+              "label": "创业综合模拟赛项全国总决赛通知官方 PDF 附件 1",
+              "excerpt": "入围总决赛团队需在11月08日24点前在大赛官网（http://www.xcbds.com）确认参赛人员信息"
+            },
+            "date": "2026-11-08"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（山东农业工程学院，11月20日报到）",
+            "phaseId": "xcb-2026-entrepreneurship--national",
+            "noticeId": "catalog-analysis-2023-main-048-curated-2026-entrepreneurship",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-048-curated-2026-entrepreneurship#xcb-2026-entrepreneurship--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "http://www.xcbds.com/cyds/dam/userfiles/files/20261026-204930033.pdf",
+              "label": "创业综合模拟赛项全国总决赛通知官方 PDF（2026 年 10 月 22 日盖章）",
+              "excerpt": "第十三届“学创杯”全国大学生创业综合模拟演训活动全国总决赛（创业综合模拟赛项）定于11月20-22日在山东农业工程学院举行"
+            },
+            "start": "2026-11-20",
+            "end": "2026-11-22"
+          }
+        ],
+        "examStart": "2026-11-20",
+        "examEnd": "2026-11-22",
+        "noticeId": "catalog-analysis-2023-main-048-curated-2026-entrepreneurship",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-048-curated-2026-entrepreneurship#xcb-2026-entrepreneurship--submission",
+        "noticeIds": [
+          "catalog-analysis-2023-main-048-curated-2026-entrepreneurship"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "xcb-2026-digital-marketing",
+      "name": "数字营销模拟赛项",
+      "task": "三个独立赛项之一，使用《营销之道》平台开展数字营销模拟竞赛；2026 年全国总决赛在湖北恩施学院举行。",
+      "entry": {
+        "href": "http://www.xcbds.com/cyds/article/detail_view?id=2226",
+        "label": "查看赛项总决赛通知"
+      },
+      "source": {
+        "label": "学创杯全国大学生创业综合模拟演训活动组委会",
+        "href": "http://www.xcbds.com/cyds/article/detail_view?id=2226"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（湖北恩施学院）",
+            "phaseId": "xcb-2026-digital-marketing--national",
+            "noticeId": "catalog-analysis-2023-main-048-curated-2026-digital-marketing",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-048-curated-2026-digital-marketing#xcb-2026-digital-marketing--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "http://www.xcbds.com/cyds/dam/userfiles/files/20261019-083003204.pdf",
+              "label": "数字营销模拟赛项全国总决赛通知官方 PDF 第 1 页",
+              "excerpt": "第十三届“学创杯”全国大学生创业综合模拟演训活动全国总决赛(数字营销模拟赛项)定于11月6-8日在湖北恩施学院举行"
+            },
+            "start": "2026-11-06",
+            "end": "2026-11-08"
+          }
+        ],
+        "examStart": "2026-11-06",
+        "examEnd": "2026-11-08",
+        "noticeId": "catalog-analysis-2023-main-048-curated-2026-digital-marketing",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-048-curated-2026-digital-marketing#xcb-2026-digital-marketing--national",
+        "noticeIds": [
+          "catalog-analysis-2023-main-048-curated-2026-digital-marketing"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "xcb-2026-finance",
+      "name": "财务决策模拟赛项",
+      "task": "三个独立赛项之一，使用《理财之道》平台开展财务决策模拟竞赛；2026 年全国总决赛在西华师范大学华凤校区举行。",
+      "entry": {
+        "href": "http://www.xcbds.com/cyds/article/detail_view?id=2225",
+        "label": "查看赛项总决赛通知"
+      },
+      "source": {
+        "label": "学创杯全国大学生创业综合模拟演训活动组委会",
+        "href": "http://www.xcbds.com/cyds/article/detail_view?id=2225"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（西华师范大学华凤校区）",
+            "phaseId": "xcb-2026-finance--national",
+            "noticeId": "catalog-analysis-2023-main-048-curated-2026-finance",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-048-curated-2026-finance#xcb-2026-finance--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "http://www.xcbds.com/cyds/dam/userfiles/files/20261016-164349286.pdf",
+              "label": "财务决策模拟赛项全国总决赛通知官方 PDF 第 1 页",
+              "excerpt": "第十三届“学创杯”全国大学生创业综合模拟演训活动全国总决赛（财务决策模拟赛项）定于10月30日——11月1日在西华师范大学（华凤校区）举行"
+            },
+            "start": "2026-10-30",
+            "end": "2026-11-01"
+          }
+        ],
+        "examStart": "2026-10-30",
+        "examEnd": "2026-11-01",
+        "noticeId": "catalog-analysis-2023-main-048-curated-2026-finance",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-048-curated-2026-finance#xcb-2026-finance--national",
+        "noticeIds": [
+          "catalog-analysis-2023-main-048-curated-2026-finance"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -31,8 +175,8 @@
     }
   ],
   "source": {
-    "label": "“学创杯”全国大学生创业综合模拟大赛官网",
-    "href": "http://www.bster.cn/cyds/index"
+    "label": "学创杯全国大学生创业综合模拟大赛官网",
+    "href": "http://www.xcbds.com/cyds/article/index_view"
   },
   "catalog": {
     "documentId": "analysis-2023-main",

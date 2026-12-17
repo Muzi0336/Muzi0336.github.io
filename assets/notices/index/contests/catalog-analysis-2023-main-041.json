@@ -2,12 +2,12 @@
   "id": "catalog-analysis-2023-main-041",
   "name": "“大唐杯”全国大学生新一代信息通信技术大赛",
   "domain": "www.ksup.cn",
-  "status": "官方公告采集中，赛道与赛程待审核",
-  "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
+  "status": "2026 赛道与总决赛时间已收录，2027 待官方通知",
+  "summary": "原“大唐杯”全国大学生新一代信息通信技术大赛于 2025 年 12 月更名为“大学生新一代信息通信科技大赛”（信科赛）。2026 年第十三届设工程实践赛、产教融合 5G+创新应用赛、ICT 基础通识赛三个赛道；官方公告显示全国总决赛于 2026 年 7 月 14 日至 18 日在武汉科技大学举行。2027 年官方通知尚未发布。",
   "stats": [
-    "附件1 · 2023 竞赛目录",
-    "全国目录",
-    "第 41 项"
+    "2026",
+    "3 个赛道",
+    "2027 待官方通知"
   ],
   "entry": {
     "href": "https://www.ksup.cn/information",
@@ -15,12 +15,139 @@
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-041-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "ksup-2026-engineering",
+      "name": "工程实践赛",
+      "task": "赛道一，面向本科 A、本科 B、中职、高职等组别；竞赛内容涵盖 5G-A 工程实践、6G 通感一体化、低空智联网、卫星互联网、人工智能+信息通信网络等方向。",
+      "entry": {
+        "href": "https://www.ksup.cn/information",
+        "label": "查看赛道官网"
+      },
+      "source": {
+        "label": "信科赛官网公告（全国总决赛落幕、奖金发放登记）",
+        "href": "https://www.ksup.cn/prod-api/content/noticeInfo/public/16"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（武汉科技大学）",
+            "phaseId": "ksup-2026-engineering--national",
+            "noticeId": "catalog-analysis-2023-main-041-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-041-curated-2026-finals#ksup-2026-engineering--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.ksup.cn/prod-api/content/noticeInfo/public/16",
+              "label": "信科赛官网全国总决赛落幕公告",
+              "excerpt": "2026年7月14日至18日，第十三届大学生新一代信息通信科技大赛（以下简称\"信科赛\"或“大赛”）全国总决赛在武汉科技大学成功举办。"
+            },
+            "start": "2026-07-14",
+            "end": "2026-07-18"
+          }
+        ],
+        "examStart": "2026-07-14",
+        "examEnd": "2026-07-18",
+        "noticeId": "catalog-analysis-2023-main-041-curated-2026-finals",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-041-curated-2026-finals#ksup-2026-engineering--national",
+        "noticeIds": [
+          "catalog-analysis-2023-main-041-curated-2026-finals"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "ksup-2026-5g-innovation",
+      "name": "产教融合5G+创新应用赛",
+      "task": "产教融合方向赛项，以企业真实工程问题与项目实践为赛题，2026 年全国总决赛设该赛项并举行颁奖。",
+      "entry": {
+        "href": "https://www.ksup.cn/information",
+        "label": "查看赛道官网"
+      },
+      "source": {
+        "label": "信科赛官网公告（全国总决赛落幕）",
+        "href": "https://www.ksup.cn/prod-api/content/noticeInfo/public/16"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（武汉科技大学）",
+            "phaseId": "ksup-2026-5g-innovation--national",
+            "noticeId": "catalog-analysis-2023-main-041-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-041-curated-2026-finals#ksup-2026-5g-innovation--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.ksup.cn/prod-api/content/noticeInfo/public/16",
+              "label": "信科赛官网全国总决赛落幕公告",
+              "excerpt": "2026年7月14日至18日，第十三届大学生新一代信息通信科技大赛（以下简称\"信科赛\"或“大赛”）全国总决赛在武汉科技大学成功举办。"
+            },
+            "start": "2026-07-14",
+            "end": "2026-07-18"
+          }
+        ],
+        "examStart": "2026-07-14",
+        "examEnd": "2026-07-18",
+        "noticeId": "catalog-analysis-2023-main-041-curated-2026-finals",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-041-curated-2026-finals#ksup-2026-5g-innovation--national",
+        "noticeIds": [
+          "catalog-analysis-2023-main-041-curated-2026-finals"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "ksup-2026-ict-general",
+      "name": "ICT基础通识赛",
+      "task": "信息通信技术基础通识类赛项，覆盖中高职、本科及研究生等多层次参赛学生，2026 年全国总决赛设该赛项并举行颁奖。",
+      "entry": {
+        "href": "https://www.ksup.cn/information",
+        "label": "查看赛道官网"
+      },
+      "source": {
+        "label": "信科赛官网公告（全国总决赛落幕）",
+        "href": "https://www.ksup.cn/prod-api/content/noticeInfo/public/16"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（武汉科技大学）",
+            "phaseId": "ksup-2026-ict-general--national",
+            "noticeId": "catalog-analysis-2023-main-041-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-041-curated-2026-finals#ksup-2026-ict-general--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.ksup.cn/prod-api/content/noticeInfo/public/16",
+              "label": "信科赛官网全国总决赛落幕公告",
+              "excerpt": "2026年7月14日至18日，第十三届大学生新一代信息通信科技大赛（以下简称\"信科赛\"或“大赛”）全国总决赛在武汉科技大学成功举办。"
+            },
+            "start": "2026-07-14",
+            "end": "2026-07-18"
+          }
+        ],
+        "examStart": "2026-07-14",
+        "examEnd": "2026-07-18",
+        "noticeId": "catalog-analysis-2023-main-041-curated-2026-finals",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-041-curated-2026-finals#ksup-2026-ict-general--national",
+        "noticeIds": [
+          "catalog-analysis-2023-main-041-curated-2026-finals"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -31,7 +158,7 @@
     }
   ],
   "source": {
-    "label": "“大唐杯”全国大学生新一代信息通信技术大赛官网",
+    "label": "大学生新一代信息通信科技大赛官网（信科赛）",
     "href": "https://www.ksup.cn/information"
   },
   "catalog": {

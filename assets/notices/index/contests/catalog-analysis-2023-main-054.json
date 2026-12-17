@@ -2,25 +2,262 @@
   "id": "catalog-analysis-2023-main-054",
   "name": "iCAN大学生创新创业大赛",
   "domain": "www.g-ican.com",
-  "status": "官网已配置，赛道与赛程待审核",
-  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "status": "2026（第二十届）赛道与赛程已收录，2027（第二十一届）学生赛程待官方通知",
+  "summary": "收录第二十届（2026）iCAN大学生创新创业大赛官方三大赛道：创新赛道、创业赛道、挑战赛道。创新赛道报名及材料提交为2026年4月1日—8月31日，校内赛9月1日—15日，区域赛9月19日—10月25日，全国总决赛安排在11月中下旬；创业赛道报名同期，初赛9月、复赛9—10月、全国总决赛11月中下旬；挑战赛道各赛项另行发布通知。官网已于2026年12月12日发布第21届（2027）赛区承办单位、院校负责人申报通知，属办赛组织申报，不含学生参赛赛程，故未写入2027阶段日期。",
   "stats": [
-    "附件1 · 2023 竞赛目录",
-    "全国目录",
-    "第 54 项"
+    "2026（第二十届）",
+    "3 个赛道",
+    "官方来源"
   ],
   "entry": {
-    "href": "http://www.g-ican.com/",
+    "href": "https://www.g-ican.com/",
     "label": "打开官网"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-054-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "ican-2026-innovation",
+      "name": "创新赛道",
+      "task": "全国高等院校及科研院所在校学生（含本科、专科、硕士研究生、博士研究生），须以团队形式参赛，根据团队任一成员所处最高学习阶段分为高职组、本科组、研究生组，每队2—5名队员；作品须为可演示操作的产品实物，方向覆盖智慧家庭、智慧农业、智慧社区、智慧医疗、智能交通、智能教育、智能硬件、智能制造、智慧文创、智能环保。",
+      "entry": {
+        "href": "https://www.g-ican.com/news/details?id=234",
+        "label": "查看官方通知及赛道方案"
+      },
+      "source": {
+        "label": "第二十届iCAN大赛通知附件1 创新赛道方案",
+        "href": "https://ican-x.oss-cn-beijing.aliyuncs.com/files/e6020f3f-e11c-4b04-9c4a-190978bf64a9.pdf"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名、作品制作与材料提交",
+            "phaseId": "ican-2026-innovation--registration",
+            "noticeId": "catalog-analysis-2023-main-054-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-054-curated-2026#ican-2026-innovation--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://ican-x.oss-cn-beijing.aliyuncs.com/files/e6020f3f-e11c-4b04-9c4a-190978bf64a9.pdf#page=2",
+              "label": "第二十届iCAN大赛通知附件1—3（创新/创业/挑战赛道方案）PDF 第2页",
+              "page": 2,
+              "excerpt": "（一）报名时间：2026年4月1日—8月31日"
+            },
+            "start": "2026-04-01",
+            "end": "2026-08-31"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "校内赛",
+            "phaseId": "ican-2026-innovation--competition",
+            "noticeId": "catalog-analysis-2023-main-054-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-054-curated-2026#ican-2026-innovation--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://ican-x.oss-cn-beijing.aliyuncs.com/files/e6020f3f-e11c-4b04-9c4a-190978bf64a9.pdf#page=4",
+              "label": "第二十届iCAN大赛通知附件1—3（创新/创业/挑战赛道方案）PDF 第4页",
+              "page": 4,
+              "excerpt": "（二）校内赛（9月1日—9月15日）"
+            },
+            "start": "2026-09-01",
+            "end": "2026-09-15"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "区域赛",
+            "phaseId": "ican-2026-innovation--competition-2",
+            "noticeId": "catalog-analysis-2023-main-054-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-054-curated-2026#ican-2026-innovation--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://ican-x.oss-cn-beijing.aliyuncs.com/files/e6020f3f-e11c-4b04-9c4a-190978bf64a9.pdf#page=4",
+              "label": "第二十届iCAN大赛通知附件1—3（创新/创业/挑战赛道方案）PDF 第4页",
+              "page": 4,
+              "excerpt": "（三）区域赛（9月19日—10月25日）"
+            },
+            "start": "2026-09-19",
+            "end": "2026-10-25"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛",
+            "phaseId": "ican-2026-innovation--national",
+            "noticeId": "catalog-analysis-2023-main-054-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-054-curated-2026#ican-2026-innovation--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://ican-x.oss-cn-beijing.aliyuncs.com/files/e6020f3f-e11c-4b04-9c4a-190978bf64a9.pdf#page=4",
+              "label": "第二十届iCAN大赛通知附件1—3（创新/创业/挑战赛道方案）PDF 第4页",
+              "page": 4,
+              "excerpt": "（四）全国总决赛（11月中下旬）"
+            },
+            "text": "2026年11月中下旬"
+          }
+        ],
+        "registrationStart": "2026-04-01",
+        "registrationEnd": "2026-08-31",
+        "noticeId": "catalog-analysis-2023-main-054-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-054-curated-2026#ican-2026-innovation--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-054-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "ican-2026-entrepreneurship",
+      "name": "创业赛道",
+      "task": "面向全国高等院校及科研院所全日制在校学生（含本科、专科、硕士研究生、博士研究生）或毕业五年内的学生；须以使用自主完成的创新项目注册公司参赛，队长为企业创始人或核心团队成员（持股比例不低于10%），每队2—5名队员；方向包括新一代信息技术、人工智能/智能机器人、生物医药/大健康、新能源/新材料、高端装备制造、文化创意及产业创新等。",
+      "entry": {
+        "href": "https://www.g-ican.com/news/details?id=234",
+        "label": "查看官方通知及赛道方案"
+      },
+      "source": {
+        "label": "第二十届iCAN大赛通知附件2 创业赛道方案",
+        "href": "https://ican-x.oss-cn-beijing.aliyuncs.com/files/e6020f3f-e11c-4b04-9c4a-190978bf64a9.pdf"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名、作品制作与材料提交",
+            "phaseId": "ican-2026-entrepreneurship--registration",
+            "noticeId": "catalog-analysis-2023-main-054-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-054-curated-2026#ican-2026-entrepreneurship--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://ican-x.oss-cn-beijing.aliyuncs.com/files/e6020f3f-e11c-4b04-9c4a-190978bf64a9.pdf#page=7",
+              "label": "第二十届iCAN大赛通知附件1—3（创新/创业/挑战赛道方案）PDF 第7页",
+              "page": 7,
+              "excerpt": "（一）报名时间：2026年4月1日—8月31日"
+            },
+            "start": "2026-04-01",
+            "end": "2026-08-31"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛",
+            "phaseId": "ican-2026-entrepreneurship--competition",
+            "noticeId": "catalog-analysis-2023-main-054-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-054-curated-2026#ican-2026-entrepreneurship--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://ican-x.oss-cn-beijing.aliyuncs.com/files/e6020f3f-e11c-4b04-9c4a-190978bf64a9.pdf#page=9",
+              "label": "第二十届iCAN大赛通知附件1—3（创新/创业/挑战赛道方案）PDF 第9页",
+              "page": 9,
+              "excerpt": "（二）初赛（9月）"
+            },
+            "text": "2026年9月"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "复赛",
+            "phaseId": "ican-2026-entrepreneurship--competition-2",
+            "noticeId": "catalog-analysis-2023-main-054-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-054-curated-2026#ican-2026-entrepreneurship--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://ican-x.oss-cn-beijing.aliyuncs.com/files/e6020f3f-e11c-4b04-9c4a-190978bf64a9.pdf#page=9",
+              "label": "第二十届iCAN大赛通知附件1—3（创新/创业/挑战赛道方案）PDF 第9页",
+              "page": 9,
+              "excerpt": "（三）复赛（9月—10月）"
+            },
+            "text": "2026年9月—10月"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛",
+            "phaseId": "ican-2026-entrepreneurship--national",
+            "noticeId": "catalog-analysis-2023-main-054-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-054-curated-2026#ican-2026-entrepreneurship--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://ican-x.oss-cn-beijing.aliyuncs.com/files/e6020f3f-e11c-4b04-9c4a-190978bf64a9.pdf#page=9",
+              "label": "第二十届iCAN大赛通知附件1—3（创新/创业/挑战赛道方案）PDF 第9页",
+              "page": 9,
+              "excerpt": "（四）全国总决赛（11月中下旬）"
+            },
+            "text": "2026年11月中下旬"
+          }
+        ],
+        "registrationStart": "2026-04-01",
+        "registrationEnd": "2026-08-31",
+        "noticeId": "catalog-analysis-2023-main-054-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-054-curated-2026#ican-2026-entrepreneurship--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-054-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "ican-2026-challenge",
+      "name": "挑战赛道",
+      "task": "面向全国高等院校及科研院所全日制在校学生（含本科、专科、硕士研究生、博士研究生），可个人或团队参赛；大赛联合企业发布前沿技术课程和赛题，由人工智能、机器人、商业管理、电子信息等赛项组成，各赛项命题方案、赛制及时间以组委会另行发布的挑战赛通知为准。",
+      "entry": {
+        "href": "https://www.g-ican.com/news/details?id=234",
+        "label": "查看官方通知及赛道方案"
+      },
+      "source": {
+        "label": "第二十届iCAN大赛通知附件3 挑战赛道方案",
+        "href": "https://ican-x.oss-cn-beijing.aliyuncs.com/files/e6020f3f-e11c-4b04-9c4a-190978bf64a9.pdf"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "挑战赛道命题与赛程安排",
+            "phaseId": "ican-2026-challenge--announcement",
+            "noticeId": "catalog-analysis-2023-main-054-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-054-curated-2026#ican-2026-challenge--announcement",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://ican-x.oss-cn-beijing.aliyuncs.com/files/e6020f3f-e11c-4b04-9c4a-190978bf64a9.pdf#page=10",
+              "label": "第二十届iCAN大赛通知附件1—3（创新/创业/挑战赛道方案）PDF 第10页",
+              "page": 10,
+              "excerpt": "挑战赛道命题方案将由大赛组委会审核后另行发布。"
+            },
+            "text": "挑战赛道命题方案由大赛组委会审核后另行发布，各赛项赛制及时间以挑战赛通知为准"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-054-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-054-curated-2026#ican-2026-challenge--announcement",
+        "noticeIds": [
+          "catalog-analysis-2023-main-054-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -32,7 +269,7 @@
   ],
   "source": {
     "label": "iCAN大学生创新创业大赛官网",
-    "href": "http://www.g-ican.com/"
+    "href": "https://www.g-ican.com/"
   },
   "catalog": {
     "documentId": "analysis-2023-main",

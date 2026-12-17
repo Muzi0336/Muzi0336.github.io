@@ -2,25 +2,341 @@
   "id": "catalog-hebei-2026-040",
   "name": "第二届大学生新文科实践创新大赛",
   "domain": "",
-  "status": "官网已配置，赛道与赛程待审核",
-  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "status": "2026 赛程已收录，2027 待官方通知",
+  "summary": "2026年大学生新文科实践创新大赛设文史哲、经管法、教育、艺术四个组别，采用初赛、决赛两级赛制；报名系统 2026年7月25日开放、9月15日截止，各校10月26日前完成初赛晋级推荐，全国总决赛现场赛于2026年12月4日—6日在重庆大学举行。",
   "stats": [
-    "附件3 · 河北省教育厅 2026 竞赛活动清单",
-    "河北省级",
-    "第 40 项"
+    "2026",
+    "4 个组别",
+    "官方来源"
   ],
   "entry": {
-    "href": "",
-    "label": "官网待核实"
+    "href": "https://xwkds.sdu.edu.cn/",
+    "label": "打开大赛官网"
   },
   "tracks": [
     {
-      "id": "catalog-hebei-2026-040-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "hebei-xwk-2026-wenshizhe",
+      "name": "文史哲组（文学、历史学、哲学组）",
+      "task": "面向普通高校全日制在校本科生、研究生（不含在职教育），以 3—15 名学生、1—3 名指导教师的团队参赛；聚焦马克思主义理论与中国实践、中华文化传承创新、数字人文、语言智能、国际传播等领域。",
+      "entry": {
+        "href": "https://xwkds.sdu.edu.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "大学生新文科实践创新大赛官网 · 2026 年大赛通知",
+        "href": "https://xwkds.sdu.edu.cn/info/1003/1031.htm"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "参赛报名（报名系统 7 月 25 日开放，截止不晚于 9 月 15 日）",
+            "phaseId": "hebei-xwk-2026-wenshizhe--registration",
+            "noticeId": "catalog-hebei-2026-040-xwk-2026-notice",
+            "noticeHref": "assets/notices/detail.html?id=catalog-hebei-2026-040-xwk-2026-notice#hebei-xwk-2026-wenshizhe--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://xwkds.sdu.edu.cn/info/1003/1031.htm",
+              "label": "大学生新文科实践创新大赛官网 · 关于举办2026年大学生新文科实践创新大赛的通知",
+              "excerpt": "报名系统开放时间为7月25日，报名截止时间由各校自行决定，但不得晚于9月15日。"
+            },
+            "start": "2026-07-25",
+            "end": "2026-09-15"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（各高校组织，晋级推荐截止 10 月 26 日）",
+            "phaseId": "hebei-xwk-2026-wenshizhe--competition",
+            "noticeId": "catalog-hebei-2026-040-xwk-2026-notice",
+            "noticeHref": "assets/notices/detail.html?id=catalog-hebei-2026-040-xwk-2026-notice#hebei-xwk-2026-wenshizhe--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://xwkds.sdu.edu.cn/info/1003/1031.htm",
+              "label": "大学生新文科实践创新大赛官网 · 关于举办2026年大学生新文科实践创新大赛的通知",
+              "excerpt": "各校登录大赛平台对参赛团队进行资格审核，并安排组织初赛，在10月26日前完成晋级团队推荐工作（推荐应有名次排序，供决赛参考）。"
+            },
+            "end": "2026-10-26"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛现场赛（重庆大学科学城校区虎溪校园）",
+            "phaseId": "hebei-xwk-2026-wenshizhe--national",
+            "noticeId": "catalog-hebei-2026-040-xwk-2026-final",
+            "noticeHref": "assets/notices/detail.html?id=catalog-hebei-2026-040-xwk-2026-final#hebei-xwk-2026-wenshizhe--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://xwkds.sdu.edu.cn/info/1003/1051.htm",
+              "label": "大学生新文科实践创新大赛官网 · 关于举办2026年大学生新文科实践创新大赛决赛的通知",
+              "excerpt": "根据2026年大学生新文科实践创新大赛赛程安排，2026年大学生新文科实践创新大赛决赛将于2026年12月4日—6日在重庆举行。"
+            },
+            "start": "2026-12-04",
+            "end": "2026-12-06"
+          }
+        ],
+        "registrationStart": "2026-07-25",
+        "registrationEnd": "2026-09-15",
+        "noticeId": "catalog-hebei-2026-040-xwk-2026-notice",
+        "noticeHref": "assets/notices/detail.html?id=catalog-hebei-2026-040-xwk-2026-notice#hebei-xwk-2026-wenshizhe--registration",
+        "noticeIds": [
+          "catalog-hebei-2026-040-xwk-2026-notice",
+          "catalog-hebei-2026-040-xwk-2026-final"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "hebei-xwk-2026-jingguanfa",
+      "name": "经管法组（经济学、管理学、法学组）",
+      "task": "面向普通高校全日制在校本科生、研究生（不含在职教育），团队参赛；聚焦党的建设、经济发展、国家治理、企业治理、乡村振兴、对外开放、全球治理、法治建设、社会保障、绿色发展、国家安全等领域。",
+      "entry": {
+        "href": "https://xwkds.sdu.edu.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "大学生新文科实践创新大赛官网 · 2026 年大赛通知",
+        "href": "https://xwkds.sdu.edu.cn/info/1003/1031.htm"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "参赛报名（报名系统 7 月 25 日开放，截止不晚于 9 月 15 日）",
+            "phaseId": "hebei-xwk-2026-jingguanfa--registration",
+            "noticeId": "catalog-hebei-2026-040-xwk-2026-notice",
+            "noticeHref": "assets/notices/detail.html?id=catalog-hebei-2026-040-xwk-2026-notice#hebei-xwk-2026-jingguanfa--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://xwkds.sdu.edu.cn/info/1003/1031.htm",
+              "label": "大学生新文科实践创新大赛官网 · 关于举办2026年大学生新文科实践创新大赛的通知",
+              "excerpt": "报名系统开放时间为7月25日，报名截止时间由各校自行决定，但不得晚于9月15日。"
+            },
+            "start": "2026-07-25",
+            "end": "2026-09-15"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（各高校组织，晋级推荐截止 10 月 26 日）",
+            "phaseId": "hebei-xwk-2026-jingguanfa--competition",
+            "noticeId": "catalog-hebei-2026-040-xwk-2026-notice",
+            "noticeHref": "assets/notices/detail.html?id=catalog-hebei-2026-040-xwk-2026-notice#hebei-xwk-2026-jingguanfa--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://xwkds.sdu.edu.cn/info/1003/1031.htm",
+              "label": "大学生新文科实践创新大赛官网 · 关于举办2026年大学生新文科实践创新大赛的通知",
+              "excerpt": "各校登录大赛平台对参赛团队进行资格审核，并安排组织初赛，在10月26日前完成晋级团队推荐工作（推荐应有名次排序，供决赛参考）。"
+            },
+            "end": "2026-10-26"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛现场赛（重庆大学科学城校区虎溪校园）",
+            "phaseId": "hebei-xwk-2026-jingguanfa--national",
+            "noticeId": "catalog-hebei-2026-040-xwk-2026-final",
+            "noticeHref": "assets/notices/detail.html?id=catalog-hebei-2026-040-xwk-2026-final#hebei-xwk-2026-jingguanfa--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://xwkds.sdu.edu.cn/info/1003/1051.htm",
+              "label": "大学生新文科实践创新大赛官网 · 关于举办2026年大学生新文科实践创新大赛决赛的通知",
+              "excerpt": "根据2026年大学生新文科实践创新大赛赛程安排，2026年大学生新文科实践创新大赛决赛将于2026年12月4日—6日在重庆举行。"
+            },
+            "start": "2026-12-04",
+            "end": "2026-12-06"
+          }
+        ],
+        "registrationStart": "2026-07-25",
+        "registrationEnd": "2026-09-15",
+        "noticeId": "catalog-hebei-2026-040-xwk-2026-notice",
+        "noticeHref": "assets/notices/detail.html?id=catalog-hebei-2026-040-xwk-2026-notice#hebei-xwk-2026-jingguanfa--registration",
+        "noticeIds": [
+          "catalog-hebei-2026-040-xwk-2026-notice",
+          "catalog-hebei-2026-040-xwk-2026-final"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "hebei-xwk-2026-jiaoyu",
+      "name": "教育组（教育学组）",
+      "task": "面向普通高校全日制在校本科生、研究生（不含在职教育），团队参赛；聚焦思想政治教育创新、教育综合改革、教育资源扩优提质、教师队伍建设、教育数字化与 AI 赋能、教育国际化等领域。",
+      "entry": {
+        "href": "https://xwkds.sdu.edu.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "大学生新文科实践创新大赛官网 · 2026 年大赛通知",
+        "href": "https://xwkds.sdu.edu.cn/info/1003/1031.htm"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "参赛报名（报名系统 7 月 25 日开放，截止不晚于 9 月 15 日）",
+            "phaseId": "hebei-xwk-2026-jiaoyu--registration",
+            "noticeId": "catalog-hebei-2026-040-xwk-2026-notice",
+            "noticeHref": "assets/notices/detail.html?id=catalog-hebei-2026-040-xwk-2026-notice#hebei-xwk-2026-jiaoyu--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://xwkds.sdu.edu.cn/info/1003/1031.htm",
+              "label": "大学生新文科实践创新大赛官网 · 关于举办2026年大学生新文科实践创新大赛的通知",
+              "excerpt": "报名系统开放时间为7月25日，报名截止时间由各校自行决定，但不得晚于9月15日。"
+            },
+            "start": "2026-07-25",
+            "end": "2026-09-15"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（各高校组织，晋级推荐截止 10 月 26 日）",
+            "phaseId": "hebei-xwk-2026-jiaoyu--competition",
+            "noticeId": "catalog-hebei-2026-040-xwk-2026-notice",
+            "noticeHref": "assets/notices/detail.html?id=catalog-hebei-2026-040-xwk-2026-notice#hebei-xwk-2026-jiaoyu--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://xwkds.sdu.edu.cn/info/1003/1031.htm",
+              "label": "大学生新文科实践创新大赛官网 · 关于举办2026年大学生新文科实践创新大赛的通知",
+              "excerpt": "各校登录大赛平台对参赛团队进行资格审核，并安排组织初赛，在10月26日前完成晋级团队推荐工作（推荐应有名次排序，供决赛参考）。"
+            },
+            "end": "2026-10-26"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛现场赛（重庆大学科学城校区虎溪校园）",
+            "phaseId": "hebei-xwk-2026-jiaoyu--national",
+            "noticeId": "catalog-hebei-2026-040-xwk-2026-final",
+            "noticeHref": "assets/notices/detail.html?id=catalog-hebei-2026-040-xwk-2026-final#hebei-xwk-2026-jiaoyu--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://xwkds.sdu.edu.cn/info/1003/1051.htm",
+              "label": "大学生新文科实践创新大赛官网 · 关于举办2026年大学生新文科实践创新大赛决赛的通知",
+              "excerpt": "根据2026年大学生新文科实践创新大赛赛程安排，2026年大学生新文科实践创新大赛决赛将于2026年12月4日—6日在重庆举行。"
+            },
+            "start": "2026-12-04",
+            "end": "2026-12-06"
+          }
+        ],
+        "registrationStart": "2026-07-25",
+        "registrationEnd": "2026-09-15",
+        "noticeId": "catalog-hebei-2026-040-xwk-2026-notice",
+        "noticeHref": "assets/notices/detail.html?id=catalog-hebei-2026-040-xwk-2026-notice#hebei-xwk-2026-jiaoyu--registration",
+        "noticeIds": [
+          "catalog-hebei-2026-040-xwk-2026-notice",
+          "catalog-hebei-2026-040-xwk-2026-final"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "hebei-xwk-2026-yishu",
+      "name": "艺术组（艺术学组）",
+      "task": "面向普通高校全日制在校本科生、研究生（不含在职教育），团队参赛；聚焦艺术研究、艺术创作、艺术管理、艺术产品制作和营销、艺术表演、艺术治疗、科技与艺术融合发展、美育浸润等领域。",
+      "entry": {
+        "href": "https://xwkds.sdu.edu.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "大学生新文科实践创新大赛官网 · 2026 年大赛通知",
+        "href": "https://xwkds.sdu.edu.cn/info/1003/1031.htm"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "参赛报名（报名系统 7 月 25 日开放，截止不晚于 9 月 15 日）",
+            "phaseId": "hebei-xwk-2026-yishu--registration",
+            "noticeId": "catalog-hebei-2026-040-xwk-2026-notice",
+            "noticeHref": "assets/notices/detail.html?id=catalog-hebei-2026-040-xwk-2026-notice#hebei-xwk-2026-yishu--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://xwkds.sdu.edu.cn/info/1003/1031.htm",
+              "label": "大学生新文科实践创新大赛官网 · 关于举办2026年大学生新文科实践创新大赛的通知",
+              "excerpt": "报名系统开放时间为7月25日，报名截止时间由各校自行决定，但不得晚于9月15日。"
+            },
+            "start": "2026-07-25",
+            "end": "2026-09-15"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（各高校组织，晋级推荐截止 10 月 26 日）",
+            "phaseId": "hebei-xwk-2026-yishu--competition",
+            "noticeId": "catalog-hebei-2026-040-xwk-2026-notice",
+            "noticeHref": "assets/notices/detail.html?id=catalog-hebei-2026-040-xwk-2026-notice#hebei-xwk-2026-yishu--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://xwkds.sdu.edu.cn/info/1003/1031.htm",
+              "label": "大学生新文科实践创新大赛官网 · 关于举办2026年大学生新文科实践创新大赛的通知",
+              "excerpt": "各校登录大赛平台对参赛团队进行资格审核，并安排组织初赛，在10月26日前完成晋级团队推荐工作（推荐应有名次排序，供决赛参考）。"
+            },
+            "end": "2026-10-26"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛现场赛（重庆大学科学城校区虎溪校园）",
+            "phaseId": "hebei-xwk-2026-yishu--national",
+            "noticeId": "catalog-hebei-2026-040-xwk-2026-final",
+            "noticeHref": "assets/notices/detail.html?id=catalog-hebei-2026-040-xwk-2026-final#hebei-xwk-2026-yishu--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://xwkds.sdu.edu.cn/info/1003/1051.htm",
+              "label": "大学生新文科实践创新大赛官网 · 关于举办2026年大学生新文科实践创新大赛决赛的通知",
+              "excerpt": "根据2026年大学生新文科实践创新大赛赛程安排，2026年大学生新文科实践创新大赛决赛将于2026年12月4日—6日在重庆举行。"
+            },
+            "start": "2026-12-04",
+            "end": "2026-12-06"
+          }
+        ],
+        "registrationStart": "2026-07-25",
+        "registrationEnd": "2026-09-15",
+        "noticeId": "catalog-hebei-2026-040-xwk-2026-notice",
+        "noticeHref": "assets/notices/detail.html?id=catalog-hebei-2026-040-xwk-2026-notice#hebei-xwk-2026-yishu--registration",
+        "noticeIds": [
+          "catalog-hebei-2026-040-xwk-2026-notice",
+          "catalog-hebei-2026-040-xwk-2026-final"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -31,8 +347,8 @@
     }
   ],
   "source": {
-    "label": "官网待核实",
-    "href": ""
+    "label": "大学生新文科实践创新大赛官网",
+    "href": "https://xwkds.sdu.edu.cn/"
   },
   "catalog": {
     "documentId": "hebei-2026",

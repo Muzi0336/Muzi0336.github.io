@@ -4,15 +4,15 @@
     "documentId": "analysis-2023-main",
     "no": 37
   },
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026 赛道与赛程已收录，2027 待官方通知",
+  "summary": "2026 中国机器人大赛暨 RoboCup 机器人世界杯中国赛设 RoboCup 赛区、中国机器人大赛赛区、职教赛道和专项赛。官方通知显示：RoboCup 赛区 2026 年 5 月 2 日至 4 日在北京首都国际会议中心举行；中国机器人大赛赛区 2026 年 10 月 16 日至 18 日在杭州白马湖国际会展中心举行；职教赛道 10 月 16 日至 18 日线上举行；专项赛 8 月 22 日至 23 日在北方工业大学举行。2027 年主赛官方通知尚未发布。",
   "entry": {
     "href": "https://www.caa.org.cn/Content/33.html",
     "label": "打开官网"
   },
   "source": {
-    "label": "届次依据通知",
-    "href": "http://robotreg.caa.org.cn/article/191/6195.html"
+    "label": "中国自动化学会机器人竞赛与培训部（大赛官网）",
+    "href": "https://rcccaa.drct-caa.org.cn/"
   },
   "automation": {
     "sources": [
@@ -93,12 +93,69 @@
   "spreadsheetEvidence": "http://robotreg.caa.org.cn/article/191/6195.html",
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-037-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "crc-2026-robocup",
+      "name": "RoboCup 赛区",
+      "task": "面向研究生、本科生、专科生及青少年组；大学生组设 RoboCup 足球机器人（类人组、仿真2D组、仿真3D组、小型组、标准平台组）、RoboCup 救援组、RoboCup@Home、救援机器人、创新创意赛等项目。",
+      "entry": {
+        "href": "https://rcccaa.drct-caa.org.cn/article_info.php?id=114",
+        "label": "查看赛区通知"
+      },
+      "source": {
+        "label": "中国自动化学会《2026 中国机器人大赛暨RoboCup机器人世界杯中国赛（RoboCup赛区）比赛通知（第一轮）》",
+        "href": "https://rcccaa.drct-caa.org.cn/article_info.php?id=114"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "crc-2026-china",
+      "name": "中国机器人大赛赛区",
+      "task": "设篮球机器人、机器人先进视觉、自动分拣、FIRA 小型组、服务机器人、机器人旅游、医疗机器人、武术擂台赛、舞蹈机器人、工程竞技类、水下机器人、四足仿生机器人、农业机器人、智能车挑战赛、无人机挑战赛、创新创意赛、公共安全赛、航天器设计与空间机器人、智能清洁机器人挑战赛、3V3 足球 AI 赛、人形机器人、具身灵巧操作等比赛项目。",
+      "entry": {
+        "href": "https://rcccaa.drct-caa.org.cn/article_info.php?id=139",
+        "label": "查看赛区通知"
+      },
+      "source": {
+        "label": "中国自动化学会《2026 中国机器人大赛暨RoboCup机器人世界杯中国赛（中国机器人大赛赛区）第一轮比赛通知》",
+        "href": "https://rcccaa.drct-caa.org.cn/article_info.php?id=139"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "crc-2026-vocational",
+      "name": "职教赛道",
+      "task": "中国机器人大赛赛区职教赛道，2026 年采用线上比赛形式；比赛项目为物流搬运机器人装配与调试、智能机器人体感竞技。",
+      "entry": {
+        "href": "https://rcccaa.drct-caa.org.cn/article_info.php?id=147",
+        "label": "查看职教赛道通知"
+      },
+      "source": {
+        "label": "中国自动化学会《2026 中国机器人大赛暨RoboCup机器人世界杯中国赛（中国机器人大赛赛区）职教赛道比赛通知》",
+        "href": "https://rcccaa.drct-caa.org.cn/article_info.php?id=147"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "crc-2026-special",
+      "name": "专项赛",
+      "task": "中国机器人大赛赛区专项赛，2026 年 8 月在北方工业大学举行；项目含机器人先进视觉、机器人旅游、武术擂台赛、舞蹈机器人、工程竞技类机器人、水下机器人、四足仿生机器人等，创新创意赛为线上。",
+      "entry": {
+        "href": "https://rcccaa.drct-caa.org.cn/article_info.php?id=135",
+        "label": "查看专项赛通知"
+      },
+      "source": {
+        "label": "中国自动化学会《2026 中国机器人大赛暨RoboCup机器人世界杯中国赛（中国机器人大赛赛区）专项赛比赛通知》",
+        "href": "https://rcccaa.drct-caa.org.cn/article_info.php?id=135"
+      },
+      "modules": [],
       "override": ""
     }
+  ],
+  "stats": [
+    "2026",
+    "4 个赛道",
+    "2027 待官方通知"
   ]
 }

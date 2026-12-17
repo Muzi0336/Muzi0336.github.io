@@ -2,12 +2,12 @@
   "id": "catalog-analysis-2023-main-049",
   "name": "中国高校智能机器人创意大赛",
   "domain": "www.robotcontest.cn",
-  "status": "官网已配置，赛道与赛程待审核",
-  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "status": "2026–2027 赛道与赛程已收录",
+  "summary": "中国高校智能机器人创意大赛设主题赛、专项赛、产教融合赛。第十届（2027）1 号通知公布报名 2027 年 3 月 1 日—4 月 1 日、未设区域赛组委会赛区作品提交 4 月 12 日—18 日、各赛区 5 月 10 日前公布选拔赛入选名单、全国赛 2027 年 6 月 15—17 日（专项赛 4、产教融合赛决赛时间另行公布）。第九届（2026）1 号通知公布报名 2026 年 3 月 1 日—5 月 8 日、未设区域赛组委会赛区作品提交 5 月 1 日—10 日、各赛区 6 月 10 日前公布入选名单；其全国赛原定时间以组委会后续通知为准。",
   "stats": [
-    "附件1 · 2023 竞赛目录",
-    "全国目录",
-    "第 49 项"
+    "2026–2027",
+    "3 个赛项",
+    "官方来源"
   ],
   "entry": {
     "href": "http://www.robotcontest.cn/",
@@ -15,12 +15,418 @@
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-049-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "robotcontest-theme",
+      "name": "主题赛",
+      "task": "含主题 1 创意设计（家用智能机器人——让生活更美好）、主题 2 创意竞技（魔方机器人——挑战更快）、主题 3 创意格斗（智能机器人对抗赛——挑战更强，设轮式格斗、仿人格斗、视觉竞技、无人机竞技、具身智能机器人竞技等竞赛项目）。",
+      "entry": {
+        "href": "https://www.robotcontest.cn/home/newsDetails?newsId=131876",
+        "label": "查看第十届大赛通知"
+      },
+      "source": {
+        "label": "中国高校智能机器人创意大赛组委会《关于举办第十届中国高校智能机器人创意大赛的通知（1号通知）》",
+        "href": "https://www.robotcontest.cn/home/newsDetails?newsId=131876"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名（2026年3月1日—5月8日，各赛区有差异）",
+            "phaseId": "robotcontest-theme--registration",
+            "noticeId": "catalog-analysis-2023-main-049-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-049-curated-2026#robotcontest-theme--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://oss.moocollege.com/competition-platform/news/file/0/2WPMSDXp_1765848755556.docx",
+              "label": "第九届大赛通知（1号通知）官方 Word 原文",
+              "excerpt": "2026年3月1日-2026年5月8日（注：各赛区有差异，请以各赛区公布的时间为准）。"
+            },
+            "start": "2026-03-01",
+            "end": "2026-05-08"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "未成立区域赛组委会的赛区作品提交（5月1日—5月10日）",
+            "phaseId": "robotcontest-theme--submission",
+            "noticeId": "catalog-analysis-2023-main-049-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-049-curated-2026#robotcontest-theme--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://oss.moocollege.com/competition-platform/news/file/0/2WPMSDXp_1765848755556.docx",
+              "label": "第九届大赛通知（1号通知）官方 Word 原文",
+              "excerpt": "未成立区域赛组委会的赛区，提交时间：2026年5月1日-2026年5月10日。"
+            },
+            "start": "2026-05-01",
+            "end": "2026-05-10"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "各赛区公布选拔赛入选名单（6月10日前）",
+            "phaseId": "robotcontest-theme--competition",
+            "noticeId": "catalog-analysis-2023-main-049-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-049-curated-2026#robotcontest-theme--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://oss.moocollege.com/competition-platform/news/file/0/2WPMSDXp_1765848755556.docx",
+              "label": "第九届大赛通知（1号通知）官方 Word 原文",
+              "excerpt": "区域赛时间：各赛区应在2026年6月10日前公布选拔赛入选名单"
+            },
+            "date": "2026-06-10"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名（2027年3月1日—4月1日，各赛区有差异）",
+            "phaseId": "robotcontest-theme--registration",
+            "noticeId": "catalog-analysis-2023-main-049-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-049-curated-2027#robotcontest-theme--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://oss.moocollege.com/competition-platform/news/file/0/RbNGLN70_1797057858057.docx",
+              "label": "第十届大赛通知（1号通知）官方 Word 原文",
+              "excerpt": "2027年3月1日-2027年4月1日（注：各赛区有差异，请以各赛区公布的时间为准）。"
+            },
+            "start": "2027-03-01",
+            "end": "2027-04-01"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "未成立区域赛组委会的赛区作品提交（2027年4月12日—18日）",
+            "phaseId": "robotcontest-theme--submission",
+            "noticeId": "catalog-analysis-2023-main-049-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-049-curated-2027#robotcontest-theme--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://oss.moocollege.com/competition-platform/news/file/0/RbNGLN70_1797057858057.docx",
+              "label": "第十届大赛通知（1号通知）官方 Word 原文",
+              "excerpt": "未成立区域赛组委会的赛区，提交时间：2027年4月12日-2027年4月18日。"
+            },
+            "start": "2027-04-12",
+            "end": "2027-04-18"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "各赛区公布选拔赛入选名单（2027年5月10日前）",
+            "phaseId": "robotcontest-theme--competition",
+            "noticeId": "catalog-analysis-2023-main-049-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-049-curated-2027#robotcontest-theme--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://oss.moocollege.com/competition-platform/news/file/0/RbNGLN70_1797057858057.docx",
+              "label": "第十届大赛通知（1号通知）官方 Word 原文",
+              "excerpt": "区域赛时间：各赛区应在2027年5月10日前公布选拔赛入选名单"
+            },
+            "date": "2027-05-10"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国赛（2027年6月15—17日）",
+            "phaseId": "robotcontest-theme--national",
+            "noticeId": "catalog-analysis-2023-main-049-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-049-curated-2027#robotcontest-theme--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://oss.moocollege.com/competition-platform/news/file/0/RbNGLN70_1797057858057.docx",
+              "label": "第十届大赛通知（1号通知）官方 Word 原文",
+              "excerpt": "全国赛时间：2027年6月15-17日。"
+            },
+            "start": "2027-06-15",
+            "end": "2027-06-17"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-049-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-049-curated-2026#robotcontest-theme--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-049-curated-2026",
+          "catalog-analysis-2023-main-049-curated-2027"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "robotcontest-special",
+      "name": "专项赛",
+      "task": "2027 年第十届设专项赛 1 基于 ROS 技术应用的机器人挑战赛、专项赛 2 足式机器人挑战赛、专项赛 3 VEX U 智能机器人对抗赛、专项赛 4 场景挑战赛（空中具身智能、具身智能机械臂、园区智能巡防、低空安全巡防、AI 照护与陪伴、AI 智能算法调优、智能康养服务、智能巡检搬运等场景）。",
+      "entry": {
+        "href": "https://www.robotcontest.cn/home/newsDetails?newsId=131876",
+        "label": "查看第十届大赛通知"
+      },
+      "source": {
+        "label": "中国高校智能机器人创意大赛组委会《关于举办第十届中国高校智能机器人创意大赛的通知（1号通知）》",
+        "href": "https://www.robotcontest.cn/home/newsDetails?newsId=131876"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名（2026年3月1日—5月8日，各赛区有差异）",
+            "phaseId": "robotcontest-special--registration",
+            "noticeId": "catalog-analysis-2023-main-049-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-049-curated-2026#robotcontest-special--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://oss.moocollege.com/competition-platform/news/file/0/2WPMSDXp_1765848755556.docx",
+              "label": "第九届大赛通知（1号通知）官方 Word 原文",
+              "excerpt": "2026年3月1日-2026年5月8日（注：各赛区有差异，请以各赛区公布的时间为准）。"
+            },
+            "start": "2026-03-01",
+            "end": "2026-05-08"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "未成立区域赛组委会的赛区作品提交（5月1日—5月10日）",
+            "phaseId": "robotcontest-special--submission",
+            "noticeId": "catalog-analysis-2023-main-049-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-049-curated-2026#robotcontest-special--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://oss.moocollege.com/competition-platform/news/file/0/2WPMSDXp_1765848755556.docx",
+              "label": "第九届大赛通知（1号通知）官方 Word 原文",
+              "excerpt": "未成立区域赛组委会的赛区，提交时间：2026年5月1日-2026年5月10日。"
+            },
+            "start": "2026-05-01",
+            "end": "2026-05-10"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "各赛区公布选拔赛入选名单（6月10日前）",
+            "phaseId": "robotcontest-special--competition",
+            "noticeId": "catalog-analysis-2023-main-049-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-049-curated-2026#robotcontest-special--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://oss.moocollege.com/competition-platform/news/file/0/2WPMSDXp_1765848755556.docx",
+              "label": "第九届大赛通知（1号通知）官方 Word 原文",
+              "excerpt": "区域赛时间：各赛区应在2026年6月10日前公布选拔赛入选名单"
+            },
+            "date": "2026-06-10"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名（2027年3月1日—4月1日，各赛区有差异）",
+            "phaseId": "robotcontest-special--registration",
+            "noticeId": "catalog-analysis-2023-main-049-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-049-curated-2027#robotcontest-special--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://oss.moocollege.com/competition-platform/news/file/0/RbNGLN70_1797057858057.docx",
+              "label": "第十届大赛通知（1号通知）官方 Word 原文",
+              "excerpt": "2027年3月1日-2027年4月1日（注：各赛区有差异，请以各赛区公布的时间为准）。"
+            },
+            "start": "2027-03-01",
+            "end": "2027-04-01"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "未成立区域赛组委会的赛区作品提交（2027年4月12日—18日）",
+            "phaseId": "robotcontest-special--submission",
+            "noticeId": "catalog-analysis-2023-main-049-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-049-curated-2027#robotcontest-special--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://oss.moocollege.com/competition-platform/news/file/0/RbNGLN70_1797057858057.docx",
+              "label": "第十届大赛通知（1号通知）官方 Word 原文",
+              "excerpt": "未成立区域赛组委会的赛区，提交时间：2027年4月12日-2027年4月18日。"
+            },
+            "start": "2027-04-12",
+            "end": "2027-04-18"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "各赛区公布选拔赛入选名单（2027年5月10日前）",
+            "phaseId": "robotcontest-special--competition",
+            "noticeId": "catalog-analysis-2023-main-049-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-049-curated-2027#robotcontest-special--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://oss.moocollege.com/competition-platform/news/file/0/RbNGLN70_1797057858057.docx",
+              "label": "第十届大赛通知（1号通知）官方 Word 原文",
+              "excerpt": "区域赛时间：各赛区应在2027年5月10日前公布选拔赛入选名单"
+            },
+            "date": "2027-05-10"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-049-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-049-curated-2026#robotcontest-special--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-049-curated-2026",
+          "catalog-analysis-2023-main-049-curated-2027"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "robotcontest-industry",
+      "name": "产教融合赛",
+      "task": "面向产业真实场景的企业命题赛道；2027 年第十届设舜宇“未来视界”创意赛、北控水务杯“智赋生态”创新赛、软件系统安全赛、中国移动“九天·梧桐”杯数智创新大赛、中兴捧月 RISC-V 开发大赛、信捷电气“数智融合”创新赛、百度 Apollo“数智星火”创新赛、菲尼克斯“菲凡未来”工业具身智能创新赛、云深处四足机器人行业应用挑战赛等赛项。",
+      "entry": {
+        "href": "https://www.robotcontest.cn/home/newsDetails?newsId=131876",
+        "label": "查看第十届大赛通知"
+      },
+      "source": {
+        "label": "中国高校智能机器人创意大赛组委会《关于举办第十届中国高校智能机器人创意大赛的通知（1号通知）》",
+        "href": "https://www.robotcontest.cn/home/newsDetails?newsId=131876"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名（2026年3月1日—5月8日，各赛区有差异）",
+            "phaseId": "robotcontest-industry--registration",
+            "noticeId": "catalog-analysis-2023-main-049-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-049-curated-2026#robotcontest-industry--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://oss.moocollege.com/competition-platform/news/file/0/2WPMSDXp_1765848755556.docx",
+              "label": "第九届大赛通知（1号通知）官方 Word 原文",
+              "excerpt": "2026年3月1日-2026年5月8日（注：各赛区有差异，请以各赛区公布的时间为准）。"
+            },
+            "start": "2026-03-01",
+            "end": "2026-05-08"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "未成立区域赛组委会的赛区作品提交（5月1日—5月10日）",
+            "phaseId": "robotcontest-industry--submission",
+            "noticeId": "catalog-analysis-2023-main-049-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-049-curated-2026#robotcontest-industry--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://oss.moocollege.com/competition-platform/news/file/0/2WPMSDXp_1765848755556.docx",
+              "label": "第九届大赛通知（1号通知）官方 Word 原文",
+              "excerpt": "未成立区域赛组委会的赛区，提交时间：2026年5月1日-2026年5月10日。"
+            },
+            "start": "2026-05-01",
+            "end": "2026-05-10"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "各赛区公布选拔赛入选名单（6月10日前）",
+            "phaseId": "robotcontest-industry--competition",
+            "noticeId": "catalog-analysis-2023-main-049-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-049-curated-2026#robotcontest-industry--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://oss.moocollege.com/competition-platform/news/file/0/2WPMSDXp_1765848755556.docx",
+              "label": "第九届大赛通知（1号通知）官方 Word 原文",
+              "excerpt": "区域赛时间：各赛区应在2026年6月10日前公布选拔赛入选名单"
+            },
+            "date": "2026-06-10"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名（2027年3月1日—4月1日，各赛区有差异）",
+            "phaseId": "robotcontest-industry--registration",
+            "noticeId": "catalog-analysis-2023-main-049-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-049-curated-2027#robotcontest-industry--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://oss.moocollege.com/competition-platform/news/file/0/RbNGLN70_1797057858057.docx",
+              "label": "第十届大赛通知（1号通知）官方 Word 原文",
+              "excerpt": "2027年3月1日-2027年4月1日（注：各赛区有差异，请以各赛区公布的时间为准）。"
+            },
+            "start": "2027-03-01",
+            "end": "2027-04-01"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "未成立区域赛组委会的赛区作品提交（2027年4月12日—18日）",
+            "phaseId": "robotcontest-industry--submission",
+            "noticeId": "catalog-analysis-2023-main-049-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-049-curated-2027#robotcontest-industry--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://oss.moocollege.com/competition-platform/news/file/0/RbNGLN70_1797057858057.docx",
+              "label": "第十届大赛通知（1号通知）官方 Word 原文",
+              "excerpt": "未成立区域赛组委会的赛区，提交时间：2027年4月12日-2027年4月18日。"
+            },
+            "start": "2027-04-12",
+            "end": "2027-04-18"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "各赛区公布选拔赛入选名单（2027年5月10日前）",
+            "phaseId": "robotcontest-industry--competition",
+            "noticeId": "catalog-analysis-2023-main-049-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-049-curated-2027#robotcontest-industry--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://oss.moocollege.com/competition-platform/news/file/0/RbNGLN70_1797057858057.docx",
+              "label": "第十届大赛通知（1号通知）官方 Word 原文",
+              "excerpt": "区域赛时间：各赛区应在2027年5月10日前公布选拔赛入选名单"
+            },
+            "date": "2027-05-10"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-049-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-049-curated-2026#robotcontest-industry--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-049-curated-2026",
+          "catalog-analysis-2023-main-049-curated-2027"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -31,8 +437,8 @@
     }
   ],
   "source": {
-    "label": "届次依据通知",
-    "href": "https://www.jxau.edu.cn/info/1040/327911.htm"
+    "label": "中国高校智能机器人创意大赛官网（摩课云赛事平台）",
+    "href": "https://www.robotcontest.cn/home/homepage"
   },
   "catalog": {
     "documentId": "analysis-2023-main",

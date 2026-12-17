@@ -4,15 +4,15 @@
     "documentId": "analysis-2023-main",
     "no": 40
   },
-  "status": "官方材料采集中，赛道与赛程待审核",
-  "summary": "工作流采集睿抗官网公开通知、正文图片及附件，年度赛道和阶段时间由原文证据审核。",
+  "status": "2026 赛道与赛程已收录，2027 待官方通知",
+  "summary": "2026 睿抗机器人开发者大赛设 CAIM 工创、CAIA 设计、CAIP 强脑、CAIR 强体 4 个赛道；官方通知公布报名、省级/区域选拔赛与总决赛的时间安排。2027 赛季官方通知尚未发布。",
   "entry": {
     "href": "https://www.raicom.com.cn/docs.html",
     "label": "打开官网"
   },
   "source": {
-    "label": "届次依据通知",
-    "href": "http://news.xust.edu.cn/info/1011/35078.htm"
+    "label": "睿抗机器人开发者大赛官网",
+    "href": "https://www.raicom.com.cn/docs.html"
   },
   "automation": {
     "sources": [
@@ -160,12 +160,69 @@
   "domain": "www.raicom.com.cn",
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-040-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "raicom-2026-caim",
+      "name": "CAIM 工创赛道",
+      "task": "工创方向赛道；官方规则目录包含 CAIM 应用仿真设计、CAIM 赛道-智能制造赛项-空中侦察等赛题，具体赛项以官方规则为准。",
+      "entry": {
+        "href": "https://www.raicom.com.cn/docs.html",
+        "label": "查看赛道官网"
+      },
+      "source": {
+        "label": "睿抗机器人开发者大赛官网（2026 赛事平台赛道数据）",
+        "href": "https://service.raicom.com.cn/api/match?matchId=99"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "raicom-2026-caia",
+      "name": "CAIA 设计赛道",
+      "task": "设计方向赛道，设相应赛项与赛题；与 CAIM 工创、CAIP 强脑、CAIR 强体并列为 2026 四大赛道。",
+      "entry": {
+        "href": "https://www.raicom.com.cn/docs.html",
+        "label": "查看赛道官网"
+      },
+      "source": {
+        "label": "睿抗机器人开发者大赛官网（2026 赛事平台赛道数据）",
+        "href": "https://service.raicom.com.cn/api/match?matchId=99"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "raicom-2026-caip",
+      "name": "CAIP 强脑赛道",
+      "task": "强脑方向赛道，设相应赛项与赛题；与 CAIM 工创、CAIA 设计、CAIR 强体并列为 2026 四大赛道。",
+      "entry": {
+        "href": "https://www.raicom.com.cn/docs.html",
+        "label": "查看赛道官网"
+      },
+      "source": {
+        "label": "睿抗机器人开发者大赛官网（2026 赛事平台赛道数据）",
+        "href": "https://service.raicom.com.cn/api/match?matchId=99"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "raicom-2026-cair",
+      "name": "CAIR 强体赛道",
+      "task": "强体方向赛道，设轮式机器人、飞行机器人（无人机）、其他结构机器人等赛项；官方规则含火星科考、康护智创、具身智伴、灵巧操作、飞行具身协同等赛题。",
+      "entry": {
+        "href": "https://www.raicom.com.cn/docs.html",
+        "label": "查看赛道官网"
+      },
+      "source": {
+        "label": "睿抗机器人开发者大赛官网（2026 赛事平台赛道数据）",
+        "href": "https://service.raicom.com.cn/api/match?matchId=99"
+      },
+      "modules": [],
       "override": ""
     }
+  ],
+  "stats": [
+    "2026",
+    "4 个赛道",
+    "2027 待官方通知"
   ]
 }

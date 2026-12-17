@@ -2,12 +2,13 @@
   "id": "catalog-analysis-2023-main-073",
   "name": "全国企业竞争模拟大赛",
   "domain": "www.ibizsim.cn",
-  "status": "官网已配置，赛道与赛程待审核",
-  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "status": "2026 赛道与规程已收录，全国赛具体赛程待官方发布，2027 待官方通知",
+  "summary": "已按官网2026年全国企业竞争模拟大赛通知与规程整理企业决策、企业运营、供应链决策、数智沙盘四个赛道及组别、竞赛平台与赛制。官方通知仅说明全国赛分校内初赛、全国复赛、全国半决赛、总决赛资格赛（备选）、全国总决赛，具体赛程将于全国复赛报名截止后发布；截至核验时官网比赛资讯最新条目为2026-04-02，未检索到2026全国赛各阶段确切日期或2027年通知，故未写入日期。",
   "stats": [
-    "附件1 · 2023 竞赛目录",
-    "全国目录",
-    "第 73 项"
+    "2026",
+    "4 个赛道",
+    "官方通知与规程",
+    "赛程待发布"
   ],
   "entry": {
     "href": "http://www.ibizsim.cn/",
@@ -15,12 +16,172 @@
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-073-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "ibizsim-2026-enterprise-decision",
+      "name": "企业决策赛道",
+      "task": "分研究生组和本科组；采用 iBizSim 企业竞争模拟系统（9级难度场景），评价指标含本期利润、市场占有率、累计纳税、累计分红、净资产、人均利润率、资本利润率等；3名学生+1–2名指导教师组队，不允许跨校；与企业运营赛道同步进行、二选一。",
+      "entry": {
+        "href": "https://www.ibizsim.cn",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "全国企业竞争模拟大赛官网《2026年全国企业竞争模拟大赛通知与规程》",
+        "href": "http://www.ibizsim.cn/main/news/275"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "全国赛具体赛程安排待官方发布",
+            "phaseId": "ibizsim-2026-enterprise-decision--announcement",
+            "noticeId": "catalog-analysis-2023-main-073-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-073-curated-2026#ibizsim-2026-enterprise-decision--announcement",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.ibizsim.cn/main/news/275",
+              "label": "全国企业竞争模拟大赛官网《2026年全国企业竞争模拟大赛通知与规程》",
+              "excerpt": "本届大赛分为校内初赛、全国复赛、全国半决赛、总决赛资格赛（备选）、全国总决赛多个阶段，具体赛程安排将于全国复赛报名截止后及时发布。"
+            },
+            "text": "具体赛程安排将于全国复赛报名截止后及时发布"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-073-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-073-curated-2026#ibizsim-2026-enterprise-decision--announcement",
+        "noticeIds": [
+          "catalog-analysis-2023-main-073-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "ibizsim-2026-enterprise-operation",
+      "name": "企业运营赛道",
+      "task": "分本科组和高职组；采用 BizWar 企业经营竞争模拟系统，评价指标含上期分数、普通股股东权益、本期销售收入、本期净利润、累计纳税、股利等；3名学生+1–2名指导教师组队；与企业决策赛道同步进行、二选一。",
+      "entry": {
+        "href": "https://www.bizwar.cn",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "全国企业竞争模拟大赛官网《2026年全国企业竞争模拟大赛通知与规程》",
+        "href": "http://www.ibizsim.cn/main/news/275"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "全国赛具体赛程安排待官方发布",
+            "phaseId": "ibizsim-2026-enterprise-operation--announcement",
+            "noticeId": "catalog-analysis-2023-main-073-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-073-curated-2026#ibizsim-2026-enterprise-operation--announcement",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.ibizsim.cn/main/news/275",
+              "label": "全国企业竞争模拟大赛官网《2026年全国企业竞争模拟大赛通知与规程》",
+              "excerpt": "本届大赛分为校内初赛、全国复赛、全国半决赛、总决赛资格赛（备选）、全国总决赛多个阶段，具体赛程安排将于全国复赛报名截止后及时发布。"
+            },
+            "text": "具体赛程安排将于全国复赛报名截止后及时发布"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-073-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-073-curated-2026#ibizsim-2026-enterprise-operation--announcement",
+        "noticeIds": [
+          "catalog-analysis-2023-main-073-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "ibizsim-2026-supply-chain",
+      "name": "供应链决策赛道",
+      "task": "分本科组和高职组；采用 BizSand 供应链决策模拟系统，评价指标为企业投资回报率（ROI）与利润总额；3名学生+1–2名指导教师组队；与数智沙盘赛道同步进行、二选一。",
+      "entry": {
+        "href": "https://sc.bizsand.cn",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "全国企业竞争模拟大赛官网《2026年全国企业竞争模拟大赛通知与规程》",
+        "href": "http://www.ibizsim.cn/main/news/275"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "全国赛具体赛程安排待官方发布",
+            "phaseId": "ibizsim-2026-supply-chain--announcement",
+            "noticeId": "catalog-analysis-2023-main-073-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-073-curated-2026#ibizsim-2026-supply-chain--announcement",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.ibizsim.cn/main/news/275",
+              "label": "全国企业竞争模拟大赛官网《2026年全国企业竞争模拟大赛通知与规程》",
+              "excerpt": "本届大赛分为校内初赛、全国复赛、全国半决赛、总决赛资格赛（备选）、全国总决赛多个阶段，具体赛程安排将于全国复赛报名截止后及时发布。"
+            },
+            "text": "具体赛程安排将于全国复赛报名截止后及时发布"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-073-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-073-curated-2026#ibizsim-2026-supply-chain--announcement",
+        "noticeIds": [
+          "catalog-analysis-2023-main-073-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "ibizsim-2026-digital-sandbox",
+      "name": "数智沙盘赛道",
+      "task": "分本科组和高职组；采用 BizSand 数智商业经营模拟系统，综合评价第4年末所有者权益、销售市场与商店、累计销售额、基金贷款与偿债能力等；数智沙盘采用3年12期或2年8期赛制；与供应链决策赛道同步进行、二选一。",
+      "entry": {
+        "href": "https://www.bizsand.cn",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "全国企业竞争模拟大赛官网《2026年全国企业竞争模拟大赛通知与规程》",
+        "href": "http://www.ibizsim.cn/main/news/275"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "全国赛具体赛程安排待官方发布",
+            "phaseId": "ibizsim-2026-digital-sandbox--announcement",
+            "noticeId": "catalog-analysis-2023-main-073-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-073-curated-2026#ibizsim-2026-digital-sandbox--announcement",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.ibizsim.cn/main/news/275",
+              "label": "全国企业竞争模拟大赛官网《2026年全国企业竞争模拟大赛通知与规程》",
+              "excerpt": "本届大赛分为校内初赛、全国复赛、全国半决赛、总决赛资格赛（备选）、全国总决赛多个阶段，具体赛程安排将于全国复赛报名截止后及时发布。"
+            },
+            "text": "具体赛程安排将于全国复赛报名截止后及时发布"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-073-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-073-curated-2026#ibizsim-2026-digital-sandbox--announcement",
+        "noticeIds": [
+          "catalog-analysis-2023-main-073-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [

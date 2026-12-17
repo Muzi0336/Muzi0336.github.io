@@ -2,12 +2,12 @@
   "id": "catalog-analysis-2023-main-043",
   "name": "全国大学生嵌入式芯片与系统设计竞赛",
   "domain": "www.socchina.net",
-  "status": "官方公告采集中，赛道与赛程待审核",
-  "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
+  "status": "2026 赛道与赛程已收录，2027 待官方通知",
+  "summary": "第九届（2026）全国大学生嵌入式芯片与系统设计竞赛设芯片应用赛道、芯片设计赛道、FPGA 创新设计赛道。官方通知公布芯片应用赛道报名截止 2026 年 4 月 20 日、作品提交截止 2026 年 7 月上旬、初赛及复赛评审 2026 年 7 月、全国总决赛评审 2026 年 8 月；芯片设计、FPGA 创新设计赛道另行通知。2027 年第十届官方通知尚未发布。",
   "stats": [
-    "附件1 · 2023 竞赛目录",
-    "全国目录",
-    "第 43 项"
+    "2026",
+    "3 个赛道",
+    "2027 待官方通知"
   ],
   "entry": {
     "href": "https://www.socchina.net/home?trackType=2",
@@ -15,11 +15,126 @@
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-043-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "socchina-2026-chip-application",
+      "name": "芯片应用赛道",
+      "task": "面向国内外高校电子电气类相关专业全日制在校研究生、本科生、高职高专生，按学籍分研究生组、本科组、高职高专组；赛程分赛区初赛、复赛及全国总决赛三阶段，参赛队以赛题指定开发平台自主设计应用系统。",
+      "entry": {
+        "href": "https://www.socchina.net/inform",
+        "label": "查看赛道官网"
+      },
+      "source": {
+        "label": "竞赛组委会《关于举办第九届（2026）全国大学生嵌入式芯片与系统设计竞赛应用赛道的通知（第一轮）》",
+        "href": "https://www.socchina.net/details?id=9e287fdec96946ecb378ebe4297db8bb"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名截止（2026年4月20日）",
+            "phaseId": "socchina-2026-chip-application--registration",
+            "noticeId": "catalog-analysis-2023-main-043-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-043-curated-2026#socchina-2026-chip-application--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "http://socoss.socchina.net/file/ueditor/image/20260210/2e475c965f404c55a6435517064a4535.pdf#page=6",
+              "label": "应用赛道通知（第一轮）官方 PDF 第 6 页“大赛安排”",
+              "excerpt": "报名截止时间：2026年4月20日"
+            },
+            "date": "2026-04-20"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛及复赛评审（2026年7月）",
+            "phaseId": "socchina-2026-chip-application--competition",
+            "noticeId": "catalog-analysis-2023-main-043-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-043-curated-2026#socchina-2026-chip-application--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "http://socoss.socchina.net/file/ueditor/image/20260210/2e475c965f404c55a6435517064a4535.pdf#page=6",
+              "label": "应用赛道通知（第一轮）官方 PDF 第 6 页“大赛安排”",
+              "excerpt": "初赛及复赛评审时间：2026年7月"
+            },
+            "text": "2026年7月"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛评审（2026年8月）",
+            "phaseId": "socchina-2026-chip-application--national",
+            "noticeId": "catalog-analysis-2023-main-043-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-043-curated-2026#socchina-2026-chip-application--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "http://socoss.socchina.net/file/ueditor/image/20260210/2e475c965f404c55a6435517064a4535.pdf#page=6",
+              "label": "应用赛道通知（第一轮）官方 PDF 第 6 页“大赛安排”",
+              "excerpt": "全国总决赛评审时间：2026年8月"
+            },
+            "text": "2026年8月"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "作品提交截止（2026年7月上旬）",
+            "phaseId": "socchina-2026-chip-application--submission",
+            "noticeId": "catalog-analysis-2023-main-043-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-043-curated-2026#socchina-2026-chip-application--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "http://socoss.socchina.net/file/ueditor/image/20260210/2e475c965f404c55a6435517064a4535.pdf#page=6",
+              "label": "应用赛道通知（第一轮）官方 PDF 第 6 页“大赛安排”",
+              "excerpt": "作品提交截止时间：2026年7月上旬"
+            },
+            "text": "2026年7月上旬"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-043-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-043-curated-2026#socchina-2026-chip-application--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-043-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "socchina-2026-chip-design",
+      "name": "芯片设计赛道",
+      "task": "第九届（2026）竞赛设置的三个独立赛道之一，与芯片应用赛道、FPGA 创新设计赛道并列，具体安排以赛道通知为准。",
+      "entry": {
+        "href": "https://www.socchina.net/inform",
+        "label": "查看赛道官网"
+      },
+      "source": {
+        "label": "竞赛组委会《关于举办第九届（2026）全国大学生嵌入式芯片与系统设计竞赛应用赛道的通知（第一轮）》",
+        "href": "https://www.socchina.net/details?id=9e287fdec96946ecb378ebe4297db8bb"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "socchina-2026-fpga",
+      "name": "FPGA创新设计赛道",
+      "task": "第九届（2026）竞赛设置的三个独立赛道之一，面向可编程逻辑器件应用与数字系统设计的创新实践，具体安排以赛道通知为准。",
+      "entry": {
+        "href": "https://www.socchina.net/inform",
+        "label": "查看赛道官网"
+      },
+      "source": {
+        "label": "竞赛组委会《关于举办第九届（2026）全国大学生嵌入式芯片与系统设计竞赛应用赛道的通知（第一轮）》",
+        "href": "https://www.socchina.net/details?id=9e287fdec96946ecb378ebe4297db8bb"
+      },
+      "modules": [],
       "override": ""
     }
   ],
@@ -32,7 +147,7 @@
   ],
   "source": {
     "label": "全国大学生嵌入式芯片与系统设计竞赛官网",
-    "href": "https://www.socchina.net/home?trackType=2"
+    "href": "https://www.socchina.net/inform"
   },
   "catalog": {
     "documentId": "analysis-2023-main",

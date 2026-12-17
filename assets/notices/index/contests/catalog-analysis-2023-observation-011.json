@@ -2,25 +2,469 @@
   "id": "catalog-analysis-2023-observation-011",
   "name": "“外教社·词达人杯”全国大学生英语词汇能力大赛",
   "domain": "wyx.tit.edu.cn",
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026 赛程已收录，2027 待官方通知",
+  "summary": "已收录第六届“外教社·词达人杯”全国大学生英语词汇能力大赛（2026）官方章程：面向全国高等学校全日制在校本专科学生，设本科非英语类、本科英语类、高职高专非英语类、高职高专英语类四个组别；学校报名2026年4月14日—27日，学生报名4月14日—30日，校赛5月10日—17日，省赛6月27日，全国决赛9月19日，均采用线上方式。2027年赛事尚未公布。",
   "stats": [
-    "附件2 · 2023 观察目录",
-    "全国目录",
-    "第 11 项"
+    "2026",
+    "4 个组别",
+    "官方来源"
   ],
   "entry": {
     "href": "https://wyx.tit.edu.cn/xkjs/bsxmjs/_wjs_cdrb_qgdxsyychnlds.htm",
-    "label": "打开官网"
+    "label": "打开大赛官网"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-observation-011-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "cida-undergraduate-non-english",
+      "name": "本科非英语类专业组",
+      "task": "面向本科非英语类专业全日制在校学生；校赛赛题范围为大学英语四、六级考试相关词汇及课程思政相关词汇。",
+      "entry": {
+        "href": "https://wyx.tit.edu.cn/xkjs/bsxmjs/_wjs_cdrb_qgdxsyychnlds.htm",
+        "label": "打开大赛官网"
+      },
+      "source": {
+        "label": "第六届大赛官方章程（PDF）",
+        "href": "https://jwc.zzife.edu.cn/attachment/sites/item/2026_04/21_10/6c6054fd0ed4db4b.pdf"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "院校报名（学校端）",
+            "phaseId": "cida-undergraduate-non-english--registration",
+            "noticeId": "catalog-analysis-2023-observation-011-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-011-curated-2026#cida-undergraduate-non-english--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://jwc.zzife.edu.cn/attachment/sites/item/2026_04/21_10/6c6054fd0ed4db4b.pdf#page=4",
+              "label": "《第六届“外教社·词达人杯”全国大学生英语词汇能力大赛章程》第4页（组委会2026年4月发布）",
+              "excerpt": "学校报名时间：2026年4月14日—4月27日"
+            },
+            "start": "2026-04-14",
+            "end": "2026-04-27"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "学生报名",
+            "phaseId": "cida-undergraduate-non-english--registration-2",
+            "noticeId": "catalog-analysis-2023-observation-011-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-011-curated-2026#cida-undergraduate-non-english--registration-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://jwc.zzife.edu.cn/attachment/sites/item/2026_04/21_10/6c6054fd0ed4db4b.pdf#page=4",
+              "label": "《第六届“外教社·词达人杯”全国大学生英语词汇能力大赛章程》第4页（组委会2026年4月发布）",
+              "excerpt": "学生报名时间：2026年4月14日—4月30日"
+            },
+            "start": "2026-04-14",
+            "end": "2026-04-30"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "校赛",
+            "phaseId": "cida-undergraduate-non-english--competition",
+            "noticeId": "catalog-analysis-2023-observation-011-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-011-curated-2026#cida-undergraduate-non-english--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://jwc.zzife.edu.cn/attachment/sites/item/2026_04/21_10/6c6054fd0ed4db4b.pdf#page=4",
+              "label": "《第六届“外教社·词达人杯”全国大学生英语词汇能力大赛章程》第4页（组委会2026年4月发布）",
+              "excerpt": "（1）校赛：2026年5月10日—5月17日"
+            },
+            "start": "2026-05-10",
+            "end": "2026-05-17"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省赛",
+            "phaseId": "cida-undergraduate-non-english--competition-2",
+            "noticeId": "catalog-analysis-2023-observation-011-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-011-curated-2026#cida-undergraduate-non-english--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://jwc.zzife.edu.cn/attachment/sites/item/2026_04/21_10/6c6054fd0ed4db4b.pdf#page=4",
+              "label": "《第六届“外教社·词达人杯”全国大学生英语词汇能力大赛章程》第4页（组委会2026年4月发布）",
+              "excerpt": "（2）省赛：2026年6月27日"
+            },
+            "date": "2026-06-27"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国决赛",
+            "phaseId": "cida-undergraduate-non-english--national",
+            "noticeId": "catalog-analysis-2023-observation-011-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-011-curated-2026#cida-undergraduate-non-english--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://jwc.zzife.edu.cn/attachment/sites/item/2026_04/21_10/6c6054fd0ed4db4b.pdf#page=4",
+              "label": "《第六届“外教社·词达人杯”全国大学生英语词汇能力大赛章程》第4页（组委会2026年4月发布）",
+              "excerpt": "（3）全国决赛：2026年9月19日"
+            },
+            "date": "2026-09-19"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-observation-011-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-011-curated-2026#cida-undergraduate-non-english--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-011-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "cida-undergraduate-english",
+      "name": "本科英语类专业组",
+      "task": "面向本科英语类专业全日制在校学生；校赛赛题范围为英语专业四、八级考试相关词汇及课程思政相关词汇。",
+      "entry": {
+        "href": "https://wyx.tit.edu.cn/xkjs/bsxmjs/_wjs_cdrb_qgdxsyychnlds.htm",
+        "label": "打开大赛官网"
+      },
+      "source": {
+        "label": "第六届大赛官方章程（PDF）",
+        "href": "https://jwc.zzife.edu.cn/attachment/sites/item/2026_04/21_10/6c6054fd0ed4db4b.pdf"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "院校报名（学校端）",
+            "phaseId": "cida-undergraduate-english--registration",
+            "noticeId": "catalog-analysis-2023-observation-011-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-011-curated-2026#cida-undergraduate-english--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://jwc.zzife.edu.cn/attachment/sites/item/2026_04/21_10/6c6054fd0ed4db4b.pdf#page=4",
+              "label": "《第六届“外教社·词达人杯”全国大学生英语词汇能力大赛章程》第4页（组委会2026年4月发布）",
+              "excerpt": "学校报名时间：2026年4月14日—4月27日"
+            },
+            "start": "2026-04-14",
+            "end": "2026-04-27"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "学生报名",
+            "phaseId": "cida-undergraduate-english--registration-2",
+            "noticeId": "catalog-analysis-2023-observation-011-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-011-curated-2026#cida-undergraduate-english--registration-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://jwc.zzife.edu.cn/attachment/sites/item/2026_04/21_10/6c6054fd0ed4db4b.pdf#page=4",
+              "label": "《第六届“外教社·词达人杯”全国大学生英语词汇能力大赛章程》第4页（组委会2026年4月发布）",
+              "excerpt": "学生报名时间：2026年4月14日—4月30日"
+            },
+            "start": "2026-04-14",
+            "end": "2026-04-30"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "校赛",
+            "phaseId": "cida-undergraduate-english--competition",
+            "noticeId": "catalog-analysis-2023-observation-011-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-011-curated-2026#cida-undergraduate-english--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://jwc.zzife.edu.cn/attachment/sites/item/2026_04/21_10/6c6054fd0ed4db4b.pdf#page=4",
+              "label": "《第六届“外教社·词达人杯”全国大学生英语词汇能力大赛章程》第4页（组委会2026年4月发布）",
+              "excerpt": "（1）校赛：2026年5月10日—5月17日"
+            },
+            "start": "2026-05-10",
+            "end": "2026-05-17"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省赛",
+            "phaseId": "cida-undergraduate-english--competition-2",
+            "noticeId": "catalog-analysis-2023-observation-011-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-011-curated-2026#cida-undergraduate-english--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://jwc.zzife.edu.cn/attachment/sites/item/2026_04/21_10/6c6054fd0ed4db4b.pdf#page=4",
+              "label": "《第六届“外教社·词达人杯”全国大学生英语词汇能力大赛章程》第4页（组委会2026年4月发布）",
+              "excerpt": "（2）省赛：2026年6月27日"
+            },
+            "date": "2026-06-27"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国决赛",
+            "phaseId": "cida-undergraduate-english--national",
+            "noticeId": "catalog-analysis-2023-observation-011-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-011-curated-2026#cida-undergraduate-english--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://jwc.zzife.edu.cn/attachment/sites/item/2026_04/21_10/6c6054fd0ed4db4b.pdf#page=4",
+              "label": "《第六届“外教社·词达人杯”全国大学生英语词汇能力大赛章程》第4页（组委会2026年4月发布）",
+              "excerpt": "（3）全国决赛：2026年9月19日"
+            },
+            "date": "2026-09-19"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-observation-011-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-011-curated-2026#cida-undergraduate-english--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-011-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "cida-vocational-non-english",
+      "name": "高职高专非英语类专业组",
+      "task": "面向高职高专非英语类专业全日制在校学生；校赛赛题范围为高等学校英语应用能力考试A、B级相关词汇及课程思政相关词汇。",
+      "entry": {
+        "href": "https://wyx.tit.edu.cn/xkjs/bsxmjs/_wjs_cdrb_qgdxsyychnlds.htm",
+        "label": "打开大赛官网"
+      },
+      "source": {
+        "label": "第六届大赛官方章程（PDF）",
+        "href": "https://jwc.zzife.edu.cn/attachment/sites/item/2026_04/21_10/6c6054fd0ed4db4b.pdf"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "院校报名（学校端）",
+            "phaseId": "cida-vocational-non-english--registration",
+            "noticeId": "catalog-analysis-2023-observation-011-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-011-curated-2026#cida-vocational-non-english--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://jwc.zzife.edu.cn/attachment/sites/item/2026_04/21_10/6c6054fd0ed4db4b.pdf#page=4",
+              "label": "《第六届“外教社·词达人杯”全国大学生英语词汇能力大赛章程》第4页（组委会2026年4月发布）",
+              "excerpt": "学校报名时间：2026年4月14日—4月27日"
+            },
+            "start": "2026-04-14",
+            "end": "2026-04-27"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "学生报名",
+            "phaseId": "cida-vocational-non-english--registration-2",
+            "noticeId": "catalog-analysis-2023-observation-011-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-011-curated-2026#cida-vocational-non-english--registration-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://jwc.zzife.edu.cn/attachment/sites/item/2026_04/21_10/6c6054fd0ed4db4b.pdf#page=4",
+              "label": "《第六届“外教社·词达人杯”全国大学生英语词汇能力大赛章程》第4页（组委会2026年4月发布）",
+              "excerpt": "学生报名时间：2026年4月14日—4月30日"
+            },
+            "start": "2026-04-14",
+            "end": "2026-04-30"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "校赛",
+            "phaseId": "cida-vocational-non-english--competition",
+            "noticeId": "catalog-analysis-2023-observation-011-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-011-curated-2026#cida-vocational-non-english--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://jwc.zzife.edu.cn/attachment/sites/item/2026_04/21_10/6c6054fd0ed4db4b.pdf#page=4",
+              "label": "《第六届“外教社·词达人杯”全国大学生英语词汇能力大赛章程》第4页（组委会2026年4月发布）",
+              "excerpt": "（1）校赛：2026年5月10日—5月17日"
+            },
+            "start": "2026-05-10",
+            "end": "2026-05-17"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省赛",
+            "phaseId": "cida-vocational-non-english--competition-2",
+            "noticeId": "catalog-analysis-2023-observation-011-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-011-curated-2026#cida-vocational-non-english--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://jwc.zzife.edu.cn/attachment/sites/item/2026_04/21_10/6c6054fd0ed4db4b.pdf#page=4",
+              "label": "《第六届“外教社·词达人杯”全国大学生英语词汇能力大赛章程》第4页（组委会2026年4月发布）",
+              "excerpt": "（2）省赛：2026年6月27日"
+            },
+            "date": "2026-06-27"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国决赛",
+            "phaseId": "cida-vocational-non-english--national",
+            "noticeId": "catalog-analysis-2023-observation-011-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-011-curated-2026#cida-vocational-non-english--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://jwc.zzife.edu.cn/attachment/sites/item/2026_04/21_10/6c6054fd0ed4db4b.pdf#page=4",
+              "label": "《第六届“外教社·词达人杯”全国大学生英语词汇能力大赛章程》第4页（组委会2026年4月发布）",
+              "excerpt": "（3）全国决赛：2026年9月19日"
+            },
+            "date": "2026-09-19"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-observation-011-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-011-curated-2026#cida-vocational-non-english--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-011-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "cida-vocational-english",
+      "name": "高职高专英语类专业组",
+      "task": "面向高职高专英语类专业全日制在校学生；校赛赛题范围为高等学校英语应用能力考试A、B级相关词汇及课程思政相关词汇。",
+      "entry": {
+        "href": "https://wyx.tit.edu.cn/xkjs/bsxmjs/_wjs_cdrb_qgdxsyychnlds.htm",
+        "label": "打开大赛官网"
+      },
+      "source": {
+        "label": "第六届大赛官方章程（PDF）",
+        "href": "https://jwc.zzife.edu.cn/attachment/sites/item/2026_04/21_10/6c6054fd0ed4db4b.pdf"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "院校报名（学校端）",
+            "phaseId": "cida-vocational-english--registration",
+            "noticeId": "catalog-analysis-2023-observation-011-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-011-curated-2026#cida-vocational-english--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://jwc.zzife.edu.cn/attachment/sites/item/2026_04/21_10/6c6054fd0ed4db4b.pdf#page=4",
+              "label": "《第六届“外教社·词达人杯”全国大学生英语词汇能力大赛章程》第4页（组委会2026年4月发布）",
+              "excerpt": "学校报名时间：2026年4月14日—4月27日"
+            },
+            "start": "2026-04-14",
+            "end": "2026-04-27"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "学生报名",
+            "phaseId": "cida-vocational-english--registration-2",
+            "noticeId": "catalog-analysis-2023-observation-011-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-011-curated-2026#cida-vocational-english--registration-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://jwc.zzife.edu.cn/attachment/sites/item/2026_04/21_10/6c6054fd0ed4db4b.pdf#page=4",
+              "label": "《第六届“外教社·词达人杯”全国大学生英语词汇能力大赛章程》第4页（组委会2026年4月发布）",
+              "excerpt": "学生报名时间：2026年4月14日—4月30日"
+            },
+            "start": "2026-04-14",
+            "end": "2026-04-30"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "校赛",
+            "phaseId": "cida-vocational-english--competition",
+            "noticeId": "catalog-analysis-2023-observation-011-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-011-curated-2026#cida-vocational-english--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://jwc.zzife.edu.cn/attachment/sites/item/2026_04/21_10/6c6054fd0ed4db4b.pdf#page=4",
+              "label": "《第六届“外教社·词达人杯”全国大学生英语词汇能力大赛章程》第4页（组委会2026年4月发布）",
+              "excerpt": "（1）校赛：2026年5月10日—5月17日"
+            },
+            "start": "2026-05-10",
+            "end": "2026-05-17"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省赛",
+            "phaseId": "cida-vocational-english--competition-2",
+            "noticeId": "catalog-analysis-2023-observation-011-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-011-curated-2026#cida-vocational-english--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://jwc.zzife.edu.cn/attachment/sites/item/2026_04/21_10/6c6054fd0ed4db4b.pdf#page=4",
+              "label": "《第六届“外教社·词达人杯”全国大学生英语词汇能力大赛章程》第4页（组委会2026年4月发布）",
+              "excerpt": "（2）省赛：2026年6月27日"
+            },
+            "date": "2026-06-27"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国决赛",
+            "phaseId": "cida-vocational-english--national",
+            "noticeId": "catalog-analysis-2023-observation-011-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-011-curated-2026#cida-vocational-english--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://jwc.zzife.edu.cn/attachment/sites/item/2026_04/21_10/6c6054fd0ed4db4b.pdf#page=4",
+              "label": "《第六届“外教社·词达人杯”全国大学生英语词汇能力大赛章程》第4页（组委会2026年4月发布）",
+              "excerpt": "（3）全国决赛：2026年9月19日"
+            },
+            "date": "2026-09-19"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-observation-011-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-011-curated-2026#cida-vocational-english--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-011-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -31,8 +475,8 @@
     }
   ],
   "source": {
-    "label": "“外教社·词达人杯”全国大学生英语词汇能力大赛官网",
-    "href": "https://wyx.tit.edu.cn/xkjs/bsxmjs/_wjs_cdrb_qgdxsyychnlds.htm"
+    "label": "《第六届“外教社·词达人杯”全国大学生英语词汇能力大赛章程》PDF",
+    "href": "https://jwc.zzife.edu.cn/attachment/sites/item/2026_04/21_10/6c6054fd0ed4db4b.pdf"
   },
   "catalog": {
     "documentId": "analysis-2023-observation",

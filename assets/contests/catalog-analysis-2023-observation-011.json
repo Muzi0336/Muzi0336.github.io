@@ -4,15 +4,15 @@
     "documentId": "analysis-2023-observation",
     "no": 11
   },
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026 赛程已收录，2027 待官方通知",
+  "summary": "已收录第六届“外教社·词达人杯”全国大学生英语词汇能力大赛（2026）官方章程：面向全国高等学校全日制在校本专科学生，设本科非英语类、本科英语类、高职高专非英语类、高职高专英语类四个组别；学校报名2026年4月14日—27日，学生报名4月14日—30日，校赛5月10日—17日，省赛6月27日，全国决赛9月19日，均采用线上方式。2027年赛事尚未公布。",
   "entry": {
     "href": "https://wyx.tit.edu.cn/xkjs/bsxmjs/_wjs_cdrb_qgdxsyychnlds.htm",
-    "label": "打开官网"
+    "label": "打开大赛官网"
   },
   "source": {
-    "label": "“外教社·词达人杯”全国大学生英语词汇能力大赛官网",
-    "href": "https://wyx.tit.edu.cn/xkjs/bsxmjs/_wjs_cdrb_qgdxsyychnlds.htm"
+    "label": "《第六届“外教社·词达人杯”全国大学生英语词汇能力大赛章程》PDF",
+    "href": "https://jwc.zzife.edu.cn/attachment/sites/item/2026_04/21_10/6c6054fd0ed4db4b.pdf"
   },
   "automation": {
     "sources": [
@@ -140,12 +140,69 @@
   "spreadsheetEvidence": "https://sfs.cueb.edu.cn/docs//2026-04/04abb44bad4f4168bb73474bf22012b2.pdf",
   "tracks": [
     {
-      "id": "catalog-analysis-2023-observation-011-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "cida-undergraduate-non-english",
+      "name": "本科非英语类专业组",
+      "task": "面向本科非英语类专业全日制在校学生；校赛赛题范围为大学英语四、六级考试相关词汇及课程思政相关词汇。",
+      "entry": {
+        "href": "https://wyx.tit.edu.cn/xkjs/bsxmjs/_wjs_cdrb_qgdxsyychnlds.htm",
+        "label": "打开大赛官网"
+      },
+      "source": {
+        "label": "第六届大赛官方章程（PDF）",
+        "href": "https://jwc.zzife.edu.cn/attachment/sites/item/2026_04/21_10/6c6054fd0ed4db4b.pdf"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "cida-undergraduate-english",
+      "name": "本科英语类专业组",
+      "task": "面向本科英语类专业全日制在校学生；校赛赛题范围为英语专业四、八级考试相关词汇及课程思政相关词汇。",
+      "entry": {
+        "href": "https://wyx.tit.edu.cn/xkjs/bsxmjs/_wjs_cdrb_qgdxsyychnlds.htm",
+        "label": "打开大赛官网"
+      },
+      "source": {
+        "label": "第六届大赛官方章程（PDF）",
+        "href": "https://jwc.zzife.edu.cn/attachment/sites/item/2026_04/21_10/6c6054fd0ed4db4b.pdf"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "cida-vocational-non-english",
+      "name": "高职高专非英语类专业组",
+      "task": "面向高职高专非英语类专业全日制在校学生；校赛赛题范围为高等学校英语应用能力考试A、B级相关词汇及课程思政相关词汇。",
+      "entry": {
+        "href": "https://wyx.tit.edu.cn/xkjs/bsxmjs/_wjs_cdrb_qgdxsyychnlds.htm",
+        "label": "打开大赛官网"
+      },
+      "source": {
+        "label": "第六届大赛官方章程（PDF）",
+        "href": "https://jwc.zzife.edu.cn/attachment/sites/item/2026_04/21_10/6c6054fd0ed4db4b.pdf"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "cida-vocational-english",
+      "name": "高职高专英语类专业组",
+      "task": "面向高职高专英语类专业全日制在校学生；校赛赛题范围为高等学校英语应用能力考试A、B级相关词汇及课程思政相关词汇。",
+      "entry": {
+        "href": "https://wyx.tit.edu.cn/xkjs/bsxmjs/_wjs_cdrb_qgdxsyychnlds.htm",
+        "label": "打开大赛官网"
+      },
+      "source": {
+        "label": "第六届大赛官方章程（PDF）",
+        "href": "https://jwc.zzife.edu.cn/attachment/sites/item/2026_04/21_10/6c6054fd0ed4db4b.pdf"
+      },
+      "modules": [],
       "override": ""
     }
+  ],
+  "stats": [
+    "2026",
+    "4 个组别",
+    "官方来源"
   ]
 }

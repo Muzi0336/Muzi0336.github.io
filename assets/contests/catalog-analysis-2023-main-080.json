@@ -4,23 +4,60 @@
     "documentId": "analysis-2023-main",
     "no": 80
   },
-  "status": "官网已配置，赛道与赛程待审核",
-  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "status": "2026–2027 赛道与阶段安排已收录（具体日期待官方通知）",
+  "summary": "已收录ROBOTAC官方第二十五届（2026）与第二十六届（2027）通知的赛道结构和阶段安排。2026年通知仅公布报名、中期检查月份，比赛时间拟于2026年5月至8月择机举行；2027年通知报名自2026年12月起陆续开放，中期检查为2027年3月至4月，比赛拟于2027年5月至8月举行，均待官方另行通知确定日期。",
   "entry": {
-    "href": "http://www.robotac.cn",
-    "label": "打开官网"
+    "href": "https://www.robotac.cn/",
+    "label": "打开ROBOTAC官网"
   },
   "source": {
-    "label": "届次依据通知",
-    "href": "https://caijing.chinadaily.com.cn/a/202607/20/WS6a5db5fea310d709c2fbe725.html"
+    "label": "全国大学生机器人大赛ROBOTAC官网",
+    "href": "https://www.robotac.cn/"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-080-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "robotac-adversarial",
+      "name": "对抗赛",
+      "task": "多台机器人组成战队进行对抗竞技；第二十六届官方已发布“热血篮球”及“人形功夫搏击赛”（击打力量专项、武术专项、大型组）规则，全国赛中对抗赛每个项目每校仅允许1支队伍报名。",
+      "entry": {
+        "href": "https://www.robotac.cn/",
+        "label": "打开ROBOTAC官网"
+      },
+      "source": {
+        "label": "关于举办第二十六届全国大学生机器人大赛ROBOTAC的通知",
+        "href": "https://www.robotac.cn/sys-nd/1424.html"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "robotac-scenario",
+      "name": "场景赛",
+      "task": "第二十六届官方大赛项目之一（第二十五届对应“挑战赛”）；按官方规则设定的场景任务进行机器人设计与竞技，第二十五届曾设侦察任务挑战赛、四足机甲挑战赛等，具体赛项以官方规则为准。",
+      "entry": {
+        "href": "https://www.robotac.cn/",
+        "label": "打开ROBOTAC官网"
+      },
+      "source": {
+        "label": "关于举办第二十六届全国大学生机器人大赛ROBOTAC的通知",
+        "href": "https://www.robotac.cn/sys-nd/1424.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "robotac-design",
+      "name": "设计赛",
+      "task": "第二十六届官方大赛项目之一；面向高校学生的机器人设计类赛项，第二十五届官方通知规定设计赛每校最多允许4支队伍报名。",
+      "entry": {
+        "href": "https://www.robotac.cn/",
+        "label": "打开ROBOTAC官网"
+      },
+      "source": {
+        "label": "关于举办第二十六届全国大学生机器人大赛ROBOTAC的通知",
+        "href": "https://www.robotac.cn/sys-nd/1424.html"
+      },
+      "modules": [],
       "override": ""
     }
   ],
@@ -147,5 +184,10 @@
         "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
       }
     ]
-  }
+  },
+  "stats": [
+    "2026–2027",
+    "3 个赛道",
+    "官方来源"
+  ]
 }

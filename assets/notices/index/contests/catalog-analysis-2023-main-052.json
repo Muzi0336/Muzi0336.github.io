@@ -2,12 +2,12 @@
   "id": "catalog-analysis-2023-main-052",
   "name": "全国大学生节能减排社会实践与科技竞赛",
   "domain": "www.jienengjianpai.org",
-  "status": "官方公告采集中，赛道与赛程待审核",
-  "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
+  "status": "2026（第十九届）赛道与赛程已收录，2027 待官方通知",
+  "summary": "收录第十九届（2026）全国大学生节能减排社会实践与科技竞赛官方三大赛道：主赛道（研究生组、本科生组；科技作品类、社会实践类分类评选）、产业命题赛道（“沈鼓杯”）、港澳台及“一带一路”国际赛道；主赛道报名截止2026年4月12日18:00，作品网上申报2026年5月10日—20日24:00，邮件确认截止5月23日18:00，各赛道全国总决赛于7月31日—8月2日举行（国际赛道线上）。第二十届（2027）全国通知尚未在官网发布。",
   "stats": [
-    "附件1 · 2023 竞赛目录",
-    "全国目录",
-    "第 52 项"
+    "2026（第十九届）",
+    "3 个赛道",
+    "官方来源"
   ],
   "entry": {
     "href": "https://www.jienengjianpai.org/",
@@ -15,12 +15,193 @@
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-052-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "jnjp-2026-main",
+      "name": "主赛道",
+      "task": "紧扣“节能减排、绿色能源”主题，作品包括实物制作（含模型）、软件、设计和社会实践调研报告等；按研究生组、本科生组分别比赛，科技作品类与社会实践类作品分赛道评选。",
+      "entry": {
+        "href": "https://www.jienengjianpai.org/sys-nd/36.html",
+        "label": "查看第一轮通知"
+      },
+      "source": {
+        "label": "第一轮通知（大赛官网）",
+        "href": "https://www.jienengjianpai.org/sys-nd/36.html"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "竞赛报名截止（高校统一报名）",
+            "phaseId": "jnjp-2026-main--registration",
+            "noticeId": "catalog-analysis-2023-main-052-curated-2026-first-round",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-052-curated-2026-first-round#jnjp-2026-main--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.jienengjianpai.org/sys-nd/36.html",
+              "label": "第一轮通知原文（大赛官网）",
+              "excerpt": "1.竞赛报名：参赛单位在2026年4月12日18:00前将加盖学校公章的《高校报名表》扫描并以电子版（PDF文件）形式通过电子邮件发送至大赛组委会邮箱。"
+            },
+            "at": "2026-04-12T18:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "作品申报（网站系统提交）",
+            "phaseId": "jnjp-2026-main--submission",
+            "noticeId": "catalog-analysis-2023-main-052-curated-2026-first-round",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-052-curated-2026-first-round#jnjp-2026-main--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.jienengjianpai.org/sys-nd/36.html",
+              "label": "第一轮通知原文（大赛官网）",
+              "excerpt": "请各参赛高校将竞赛作品申报书等材料于2026年5月10日0:00开放系统，截止时间为2026年5月20日24:00，过时系统将自动关闭，未按时在网上提交者视为自动放弃。"
+            },
+            "start": "2026-05-10T00:00:00+08:00",
+            "end": "2026-05-20T24:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "作品申报邮件确认截止（加盖公章材料）",
+            "phaseId": "jnjp-2026-main--submission-2",
+            "noticeId": "catalog-analysis-2023-main-052-curated-2026-first-round",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-052-curated-2026-first-round#jnjp-2026-main--submission-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.jienengjianpai.org/sys-nd/36.html",
+              "label": "第一轮通知原文（大赛官网）",
+              "excerpt": "请以学校为单位，将加盖学校公章的参赛作品的申报书、说明书等文字材料、校汇总表、诚信承诺书，以电子版（PDF文件）形式于2026年5月23日18:00前通过电子邮件发送至大赛组委会邮箱。"
+            },
+            "at": "2026-05-23T18:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（主赛道）",
+            "phaseId": "jnjp-2026-main--national",
+            "noticeId": "catalog-analysis-2023-main-052-curated-2026-finals-main",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-052-curated-2026-finals-main#jnjp-2026-main--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.jienengjianpai.org/sys-nd/417.html",
+              "label": "决赛通知原文（大赛官网，2026年7月3日发布）",
+              "excerpt": "决赛时间：\n\n7月31日—8月2日，7月31日19:00前完成报到注册，8月2日下午闭幕式结束之后离会"
+            },
+            "start": "2026-07-31",
+            "end": "2026-08-02"
+          }
+        ],
+        "registrationEnd": "2026-04-12T18:00:00+08:00",
+        "examStart": "2026-07-31",
+        "examEnd": "2026-08-02",
+        "noticeId": "catalog-analysis-2023-main-052-curated-2026-first-round",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-052-curated-2026-first-round#jnjp-2026-main--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-052-curated-2026-first-round",
+          "catalog-analysis-2023-main-052-curated-2026-finals-main"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "jnjp-2026-industry",
+      "name": "产业命题赛道",
+      "task": "“沈鼓杯”产业命题赛道：围绕企业产业命题开展作品申报、路演与答辩，设铂金奖、金奖、银奖、铜奖等；2026年决赛与主赛道同期（7月31日—8月2日）在大连理工大学举行。",
+      "entry": {
+        "href": "https://www.jienengjianpai.org/sys-nd/420.html",
+        "label": "查看产业命题赛道决赛通知"
+      },
+      "source": {
+        "label": "“沈鼓杯”产业命题赛道决赛通知（大赛官网）",
+        "href": "https://www.jienengjianpai.org/sys-nd/420.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（产业命题赛道）",
+            "phaseId": "jnjp-2026-industry--national",
+            "noticeId": "catalog-analysis-2023-main-052-curated-2026-finals-industry",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-052-curated-2026-finals-industry#jnjp-2026-industry--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.jienengjianpai.org/sys-nd/420.html",
+              "label": "产业命题赛道决赛通知原文（大赛官网，2026年7月4日发布）",
+              "excerpt": "决赛时间： 7月31日—8月2日，7月31日19:00前完成报到注册，8月2日下午闭幕式结束之后离会，闭幕式现场宣布获奖名单。"
+            },
+            "start": "2026-07-31",
+            "end": "2026-08-02"
+          }
+        ],
+        "examStart": "2026-07-31",
+        "examEnd": "2026-08-02",
+        "noticeId": "catalog-analysis-2023-main-052-curated-2026-finals-industry",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-052-curated-2026-finals-industry#jnjp-2026-industry--national",
+        "noticeIds": [
+          "catalog-analysis-2023-main-052-curated-2026-finals-industry"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "jnjp-2026-international",
+      "name": "港澳台及“一带一路”国际赛道",
+      "task": "面向港澳台及“一带一路”共建国家和地区高校学生的国际赛道（国际赛道）；2026年决赛以线上英文PPT汇报展示（10分钟英文汇报+5分钟英文问答）形式举行，设铂金奖、金奖、银奖、铜奖等。",
+      "entry": {
+        "href": "https://www.jienengjianpai.org/sys-nd/421.html",
+        "label": "查看国际赛道决赛通知"
+      },
+      "source": {
+        "label": "港澳台及“一带一路”国际赛道决赛通知（大赛官网）",
+        "href": "https://www.jienengjianpai.org/sys-nd/421.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（国际赛道，线上英文答辩）",
+            "phaseId": "jnjp-2026-international--national",
+            "noticeId": "catalog-analysis-2023-main-052-curated-2026-finals-international",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-052-curated-2026-finals-international#jnjp-2026-international--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.jienengjianpai.org/sys-nd/421.html",
+              "label": "国际赛道决赛通知原文（大赛官网中英文对照，2026年7月6日发布）",
+              "excerpt": "1.决赛时间：\n\n7月31日—8月2日。"
+            },
+            "start": "2026-07-31",
+            "end": "2026-08-02"
+          }
+        ],
+        "examStart": "2026-07-31",
+        "examEnd": "2026-08-02",
+        "noticeId": "catalog-analysis-2023-main-052-curated-2026-finals-international",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-052-curated-2026-finals-international#jnjp-2026-international--national",
+        "noticeIds": [
+          "catalog-analysis-2023-main-052-curated-2026-finals-international"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [

@@ -4,15 +4,15 @@
     "documentId": "analysis-2023-main",
     "no": 39
   },
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026 赛道与赛程已收录，2027 待官方通知",
+  "summary": "2026 中美青年创客大赛分主赛道与职业院校分赛道。大赛官网公布 2026 赛程：4 月中旬至 6 月下旬启动、报名及分赛区选拔赛；6 月末至 7 月中旬决赛入围团队优化作品；7 月 28 日至 31 日总决赛及颁奖仪式配套活动。2027 年官方赛程尚未发布。",
   "entry": {
     "href": "https://chinaus-maker.cscse.edu.cn/chinaus-maker/sy29/index.html",
     "label": "打开官网"
   },
   "source": {
-    "label": "届次依据通知",
-    "href": "https://www.pudong.gov.cn/0060011/20260804/831046.html"
+    "label": "中美青年创客大赛官网",
+    "href": "https://chinaus-maker.cscse.edu.cn/chinaus-maker/sy29/index.html"
   },
   "automation": {
     "sources": [
@@ -20,7 +20,7 @@
         "id": "catalog-analysis-2023-main-039-official",
         "parser": "official-list",
         "title": "中美青年创客大赛官方公告",
-      "url": "http://chinaus-maker.cscse.edu.cn/chinaus-maker/bmcs7/index.html",
+        "url": "http://chinaus-maker.cscse.edu.cn/chinaus-maker/bmcs7/index.html",
         "hosts": [
           "chinaus-maker.cscse.edu.cn"
         ],
@@ -29,10 +29,10 @@
         ],
         "family": "catalog-analysis-2023-main-039-official",
         "tier": "secondary",
-      "allowInsecureHttp": true,
+        "allowInsecureHttp": true,
         "enabled": true,
         "listing": {
-        "detailUrlRegex": "(?!)",
+          "detailUrlRegex": "(?!)",
           "includeSourceUrl": true,
           "sourceTitle": "中美青年创客大赛官网"
         },
@@ -53,8 +53,8 @@
           ]
         },
         "limits": {
-      "maxPages": 1,
-      "maxDetails": 1,
+          "maxPages": 1,
+          "maxDetails": 1,
           "timeoutMs": 20000,
           "sourceTimeoutMs": 90000,
           "maxAttachmentsPerNotice": 3,
@@ -141,12 +141,39 @@
   "spreadsheetEvidence": "https://www.pudong.gov.cn/0060011/20260804/831046.html",
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-039-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "maker-2026-main",
+      "name": "主赛道",
+      "task": "所有满足参赛条件的团队均可报名；面向中国赛区与美国赛区，鼓励中美两国青年联合组队，围绕“共创未来”主题以全新产品原型呈现创新解决方案。",
+      "entry": {
+        "href": "https://chinaus-maker.cscse.edu.cn/chinaus-maker/gyds/csyq22/index.html",
+        "label": "查看参赛要求"
+      },
+      "source": {
+        "label": "中美青年创客大赛官网·参赛要求",
+        "href": "https://chinaus-maker.cscse.edu.cn/chinaus-maker/gyds/csyq22/index.html"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "maker-2026-vocational",
+      "name": "职业院校分赛道",
+      "task": "面向职业院校学生；中国分赛区团队成员三分之二（含）以上须为职业院校全日制在读或毕业学生，美国分赛区学生须为社区学院在读或毕业学生。",
+      "entry": {
+        "href": "https://chinaus-maker.cscse.edu.cn/chinaus-maker/gyds/csyq22/index.html",
+        "label": "查看参赛要求"
+      },
+      "source": {
+        "label": "中美青年创客大赛官网·参赛要求",
+        "href": "https://chinaus-maker.cscse.edu.cn/chinaus-maker/gyds/csyq22/index.html"
+      },
+      "modules": [],
       "override": ""
     }
+  ],
+  "stats": [
+    "2026",
+    "2 个赛道",
+    "2027 待官方通知"
   ]
 }

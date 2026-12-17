@@ -4,23 +4,135 @@
     "documentId": "hebei-2026",
     "no": 3
   },
-  "status": "官网已配置，赛道与赛程待审核",
-  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "status": "2026 赛程已收录，2027 待官方通知",
+  "summary": "2026年第十三届华北五省（市、自治区）大学生机器人大赛河北赛区比赛于2026年10月16日—17日在唐山学院举办；组委会公布的9大类16小项中，强国赛仅面向北京高校，其余8大类面向河北等赛区高校。五省总决赛于2026年11月13日—14日在北京信息科技大学举行。",
   "entry": {
     "href": "https://robot.bistu.edu.cn/",
-    "label": "打开官网"
+    "label": "打开大赛官网"
   },
   "source": {
-    "label": "届次依据通知",
-    "href": "https://robot.bistu.edu.cn/tzgg/index.html"
+    "label": "华北五省（市、自治区）大学生机器人大赛官网",
+    "href": "https://robot.bistu.edu.cn/"
   },
   "tracks": [
     {
-      "id": "catalog-hebei-2026-003-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "hebei-robot-2026-wushu",
+      "name": "机器人武术擂台赛",
+      "task": "设无差别单人组、无差别双人组、对抗任务组三个小项；面向华北五省（市、自治区）高校在读研究生、本科生、专科生，每支队伍必须含本科或专科学生队员。",
+      "entry": {
+        "href": "https://robot.bistu.edu.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "华北五省（市、自治区）大学生机器人大赛官网 · 2026年报名通知（赛项设置）",
+        "href": "https://robot.bistu.edu.cn/tzgg/ce6d4ae0373c4e5cb7aa84372e4d96e2.html"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "hebei-robot-2026-renlei",
+      "name": "类人机器人竞技体育赛",
+      "task": "设田径、点球、类人足球机器人 3V3 竞赛三个小项；类人足球机器人 3V3 每队 2—8 名队员、1—2 名指导教师，其他赛项每队 2—4 名队员、1—2 名指导教师。",
+      "entry": {
+        "href": "https://robot.bistu.edu.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "华北五省（市、自治区）大学生机器人大赛官网 · 2026年报名通知（赛项设置）",
+        "href": "https://robot.bistu.edu.cn/tzgg/ce6d4ae0373c4e5cb7aa84372e4d96e2.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "hebei-robot-2026-fuwu",
+      "name": "服务机器人赛",
+      "task": "服务机器人方向赛项；每支队伍 2—4 名队员、1—2 名指导教师，每所高校参加同一赛项决赛的队伍数不超过 2 支。",
+      "entry": {
+        "href": "https://robot.bistu.edu.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "华北五省（市、自治区）大学生机器人大赛官网 · 2026年报名通知（赛项设置）",
+        "href": "https://robot.bistu.edu.cn/tzgg/ce6d4ae0373c4e5cb7aa84372e4d96e2.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "hebei-robot-2026-shuizhong",
+      "name": "水中机器人赛",
+      "task": "设海洋资源采集赛、海洋资源争夺赛两个小项；每支队伍 2—4 名队员、1—2 名指导教师。",
+      "entry": {
+        "href": "https://robot.bistu.edu.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "华北五省（市、自治区）大学生机器人大赛官网 · 2026年报名通知（赛项设置）",
+        "href": "https://robot.bistu.edu.cn/tzgg/ce6d4ae0373c4e5cb7aa84372e4d96e2.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "hebei-robot-2026-shuhua",
+      "name": "机器人书画赛",
+      "task": "机器人书画方向赛项；每支队伍 2—4 名队员、1—2 名指导教师，每所高校参加同一赛项决赛的队伍数不超过 2 支。",
+      "entry": {
+        "href": "https://robot.bistu.edu.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "华北五省（市、自治区）大学生机器人大赛官网 · 2026年报名通知（赛项设置）",
+        "href": "https://robot.bistu.edu.cn/tzgg/ce6d4ae0373c4e5cb7aa84372e4d96e2.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "hebei-robot-2026-ai-industry",
+      "name": "AI＋工业机器人数智化创新大赛",
+      "task": "面向工业机器人智能化应用的创新赛项；每支队伍 2—4 名队员、1—2 名指导教师。",
+      "entry": {
+        "href": "https://robot.bistu.edu.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "华北五省（市、自治区）大学生机器人大赛官网 · 2026年报名通知（赛项设置）",
+        "href": "https://robot.bistu.edu.cn/tzgg/ce6d4ae0373c4e5cb7aa84372e4d96e2.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "hebei-robot-2026-driverless",
+      "name": "智能机器人无人驾驶赛",
+      "task": "智能机器人无人驾驶方向赛项；每支队伍 2—4 名队员、1—2 名指导教师。",
+      "entry": {
+        "href": "https://robot.bistu.edu.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "华北五省（市、自治区）大学生机器人大赛官网 · 2026年报名通知（赛项设置）",
+        "href": "https://robot.bistu.edu.cn/tzgg/ce6d4ae0373c4e5cb7aa84372e4d96e2.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "hebei-robot-2026-dexterous",
+      "name": "灵巧手机器人专项赛",
+      "task": "设工具装配、垒砖砌筑两个小项；每支队伍 2—4 名队员、1—2 名指导教师。",
+      "entry": {
+        "href": "https://robot.bistu.edu.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "华北五省（市、自治区）大学生机器人大赛官网 · 2026年报名通知（赛项设置）",
+        "href": "https://robot.bistu.edu.cn/tzgg/ce6d4ae0373c4e5cb7aa84372e4d96e2.html"
+      },
+      "modules": [],
       "override": ""
     }
   ],
@@ -147,5 +259,10 @@
         "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
       }
     ]
-  }
+  },
+  "stats": [
+    "2026",
+    "8 个可报大类",
+    "官方来源"
+  ]
 }

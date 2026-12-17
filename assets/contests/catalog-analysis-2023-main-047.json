@@ -4,15 +4,15 @@
     "documentId": "analysis-2023-main",
     "no": 47
   },
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026 创新创业竞赛赛程与 2027 品牌策划竞赛赛程已收录",
+  "summary": "全国高校商业精英挑战赛由八项赛事组成：品牌策划、国际贸易、创新创业、会计与商业管理案例、文旅与会展创新创业、物流与供应链、商务会奖旅游策划、商务谈判，各赛事下设若干赛道。已收录 2026 年创新创业竞赛五大赛道官方赛程，以及 2027 年第十五届品牌策划竞赛（品牌策划、数字营销、在华留学生三赛道）官方赛程；其余赛事 2027 年安排待官方通知。",
   "entry": {
     "href": "https://cubec.org.cn/",
     "label": "打开官网"
   },
   "source": {
-    "label": "届次依据通知",
-    "href": "https://www.gzcc.edu.cn/sjjxzx/upload/files/2026/6/97269437d980d3f0.pdf"
+    "label": "中国国际贸易促进委员会商业行业委员会（全国高校商业精英挑战赛主办方）",
+    "href": "https://www.ccpitcsc.org/"
   },
   "automation": {
     "sources": [
@@ -135,12 +135,129 @@
   "spreadsheetEvidence": "https://www.gzcc.edu.cn/sjjxzx/upload/files/2026/6/97269437d980d3f0.pdf",
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-047-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "cubec-brand-planning",
+      "name": "品牌策划竞赛",
+      "task": "下设品牌策划赛道、数字营销赛道、在华留学生赛道（含品牌策划竞赛教师组）；2027 年第十五届官方通知已发布，面向全日制在校学生（包括在华留学生）及各院校全职教师。",
+      "entry": {
+        "href": "https://www.ccpitcsc.org/eduxq/4771",
+        "label": "查看官方赛事计划"
+      },
+      "source": {
+        "label": "中国贸促会商业行业委员会《关于印发2026年全国高校商业精英挑战赛赛事计划的函》及2027年品牌策划竞赛通知",
+        "href": "https://www.ccpitcsc.org/eduxq/4771"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "cubec-logistics",
+      "name": "物流与供应链竞赛",
+      "task": "物流与供应链方向赛事；2026 年第十三届，官方赛事计划列总决赛时间为 5 月中旬。",
+      "entry": {
+        "href": "https://www.ccpitcsc.org/eduxq/4771",
+        "label": "查看官方赛事计划"
+      },
+      "source": {
+        "label": "中国贸促会商业行业委员会《2026年全国高校商业精英挑战赛赛事计划》",
+        "href": "https://www.ccpitcsc.org/eduxq/4771"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "cubec-trade",
+      "name": "国际贸易竞赛",
+      "task": "2026 年第十六届，下设国际贸易业务模拟赛道、跨境电商赛道，以及 RCEP 国际市场开拓策划、国际贸易与商务专题、技术性贸易措施评议与标准国际化、涉外商事法律服务等赛道。",
+      "entry": {
+        "href": "https://www.ccpitcsc.org/eduxq/4771",
+        "label": "查看官方赛事计划"
+      },
+      "source": {
+        "label": "中国贸促会商业行业委员会《2026年全国高校商业精英挑战赛赛事计划》",
+        "href": "https://www.ccpitcsc.org/eduxq/4771"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "cubec-mice",
+      "name": "商务会奖旅游策划竞赛",
+      "task": "商务会奖旅游策划方向赛事；2026 年第十三届，官方赛事计划列总决赛时间为 5 月下旬。",
+      "entry": {
+        "href": "https://www.ccpitcsc.org/eduxq/4771",
+        "label": "查看官方赛事计划"
+      },
+      "source": {
+        "label": "中国贸促会商业行业委员会《2026年全国高校商业精英挑战赛赛事计划》",
+        "href": "https://www.ccpitcsc.org/eduxq/4771"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "cubec-accounting",
+      "name": "会计与商业管理案例竞赛",
+      "task": "会计与商业管理案例分析方向赛事；2026 年第十三届，官方赛事计划列总决赛时间为 6 月上旬。",
+      "entry": {
+        "href": "https://www.ccpitcsc.org/eduxq/4771",
+        "label": "查看官方赛事计划"
+      },
+      "source": {
+        "label": "中国贸促会商业行业委员会《2026年全国高校商业精英挑战赛赛事计划》",
+        "href": "https://www.ccpitcsc.org/eduxq/4771"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "cubec-innovation",
+      "name": "创新创业竞赛",
+      "task": "2026 年第十四届设创业计划赛道、流通业经营模拟赛道、营销模拟决策赛道、创业研究专题赛道和数据智能体应用赛道五大赛道，并设创新创业竞赛（教师组）；面向全日制在校大学生及教师。",
+      "entry": {
+        "href": "https://www.ccpitcsc.org/eduxq/4857",
+        "label": "查看竞赛通知"
+      },
+      "source": {
+        "label": "中国贸促会商业行业委员会《关于举办2026年全国高校商业精英挑战赛创新创业竞赛的通知》",
+        "href": "https://www.ccpitcsc.org/eduxq/4857"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "cubec-negotiation",
+      "name": "商务谈判竞赛",
+      "task": "商务谈判方向赛事；2026 年第十届，官方赛事计划列总决赛时间为 10 月底。",
+      "entry": {
+        "href": "https://www.ccpitcsc.org/eduxq/4771",
+        "label": "查看官方赛事计划"
+      },
+      "source": {
+        "label": "中国贸促会商业行业委员会《2026年全国高校商业精英挑战赛赛事计划》",
+        "href": "https://www.ccpitcsc.org/eduxq/4771"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "cubec-tourism",
+      "name": "文旅与会展创新创业实践竞赛",
+      "task": "文旅与会展创新创业实践方向赛事；2026 年第二十届，官方赛事计划列总决赛时间为 11 月中旬。",
+      "entry": {
+        "href": "https://www.ccpitcsc.org/eduxq/4771",
+        "label": "查看官方赛事计划"
+      },
+      "source": {
+        "label": "中国贸促会商业行业委员会《2026年全国高校商业精英挑战赛赛事计划》",
+        "href": "https://www.ccpitcsc.org/eduxq/4771"
+      },
+      "modules": [],
       "override": ""
     }
+  ],
+  "stats": [
+    "2026–2027",
+    "8 项赛事",
+    "官方来源"
   ]
 }

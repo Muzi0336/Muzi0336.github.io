@@ -4,23 +4,75 @@
     "documentId": "analysis-2023-observation",
     "no": 14
   },
-  "status": "官网已配置，赛道与赛程待审核",
-  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "status": "2026–2027 赛程已收录",
+  "summary": "已收录全国大学生软件创新大赛官方第十九届（2026）与第二十届（2027）参赛通知。2026年第十九届：官网报名及区域赛初赛作品提交截至2月2日18:00，区域赛评审至4月19日，全国赛复赛评审及决赛名单公示至4月30日，全国决赛与颁奖典礼5月30—31日。2027年第二十届：官网报名截至2027年1月15日18:00，区域赛至4月15日，全国赛复赛4月17—30日，决赛作品提交截至5月18日18:00，全国决赛与颁奖典礼5月22—23日；本届设AI赋能学习生产力、AI融入日常、AI+影像、AI+健康四个赛题方向。",
   "entry": {
-    "href": "https://swcontest.com.cn/#/index",
-    "label": "打开官网"
+    "href": "https://www.swcontest.com.cn/#/index",
+    "label": "打开全国大学生软件创新大赛官网"
   },
   "source": {
-    "label": "届次依据通知",
-    "href": "http://www.xinhuanet.com/tech/20260602/b6168b6b81e9405ea2673aae042ab35b/c.html"
+    "label": "全国大学生软件创新大赛官网",
+    "href": "https://www.swcontest.com.cn/#/index"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-observation-014-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "swcontest-ai-learning",
+      "name": "AI 赋能学习生产力",
+      "task": "第二十届（2027）四大赛题方向之一：聚焦AI赋能学习生产力，围绕智能终端与真实学习场景设计具有创新性、实用性和应用价值的智能应用软件。",
+      "entry": {
+        "href": "https://www.swcontest.com.cn/#/index",
+        "label": "打开全国大学生软件创新大赛官网"
+      },
+      "source": {
+        "label": "第二十届全国大学生软件创新大赛参赛通知（官方PDF）",
+        "href": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "swcontest-ai-daily",
+      "name": "AI 融入日常",
+      "task": "第二十届（2027）四大赛题方向之一：聚焦AI融入日常生活，围绕智能终端与真实生活场景设计智能应用软件。",
+      "entry": {
+        "href": "https://www.swcontest.com.cn/#/index",
+        "label": "打开全国大学生软件创新大赛官网"
+      },
+      "source": {
+        "label": "第二十届全国大学生软件创新大赛参赛通知（官方PDF）",
+        "href": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "swcontest-ai-imaging",
+      "name": "AI+影像",
+      "task": "第二十届（2027）四大赛题方向之一：围绕AI与影像技术，在智能终端等平台探索AIGC、机器学习、计算机视觉等技术的创新应用。",
+      "entry": {
+        "href": "https://www.swcontest.com.cn/#/index",
+        "label": "打开全国大学生软件创新大赛官网"
+      },
+      "source": {
+        "label": "第二十届全国大学生软件创新大赛参赛通知（官方PDF）",
+        "href": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "swcontest-ai-health",
+      "name": "AI+健康",
+      "task": "第二十届（2027）四大赛题方向之一：围绕AI与健康场景，在智能终端等平台探索人工智能、数据分析等技术的创新应用。",
+      "entry": {
+        "href": "https://www.swcontest.com.cn/#/index",
+        "label": "打开全国大学生软件创新大赛官网"
+      },
+      "source": {
+        "label": "第二十届全国大学生软件创新大赛参赛通知（官方PDF）",
+        "href": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf"
+      },
+      "modules": [],
       "override": ""
     }
   ],
@@ -145,5 +197,10 @@
         "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
       }
     ]
-  }
+  },
+  "stats": [
+    "2026–2027",
+    "4 个赛题方向",
+    "官方来源"
+  ]
 }

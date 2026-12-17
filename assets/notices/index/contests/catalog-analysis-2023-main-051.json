@@ -2,25 +2,718 @@
   "id": "catalog-analysis-2023-main-051",
   "name": "中国机器人及人工智能大赛",
   "domain": "www.caairobot.com",
-  "status": "官方公告采集中，赛道与赛程待审核",
-  "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
+  "status": "2026（第二十八届）赛道与赛程已收录，2027 待官方通知",
+  "summary": "收录第二十八届（2026）中国机器人及人工智能大赛官方赛道与赛程：设创新赛、应用赛、竞技赛、挑战赛四个方向，报名系统2026年3月1日开放（截止按各省赛区通知），省级选拔赛须于6月7日前完成；全国决赛于7月分线上（7月10日—23日）、合肥（7月18日—19日，第一阶段7月7日—10日）、哈尔滨（7月24日—25日，第一阶段7月5日—12日）及人形机器人专项赛举行。第二十九届（2027）全国通知尚未发布。",
   "stats": [
-    "附件1 · 2023 竞赛目录",
-    "全国目录",
-    "第 51 项"
+    "2026（第二十八届）",
+    "4 个赛道方向",
+    "官方来源"
   ],
   "entry": {
-    "href": "https://www.caairobot.com/tag/notification/",
+    "href": "https://www.caairobot.com/",
     "label": "打开官网"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-051-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "craic-2026-innovation",
+      "name": "创新赛",
+      "task": "面向研究生、本科生（含职教本科）和专科生（含高职）；竞赛项目包括机器人创新赛、人工智能创新赛、智能文化创意创新赛、智能家电创新赛、机器人舞蹈赛（多足异形机器人集体舞、仿人单人、仿人多人）等创新方向。",
+      "entry": {
+        "href": "https://www.caairobot.com/post/CRAIC2026-NOTIFICATION-NO1/",
+        "label": "查看第一轮通知"
+      },
+      "source": {
+        "label": "《关于举办第二十八届中国机器人及人工智能大赛的通知（第一轮）》（大赛组委〔2026〕2号）",
+        "href": "https://www.caairobot.com/post/CRAIC2026-NOTIFICATION-NO1/"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "大赛报名系统开放（开始）",
+            "phaseId": "craic-2026-innovation--registration",
+            "noticeId": "catalog-analysis-2023-main-051-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026#craic-2026-innovation--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "https://www.caairobot.com/post/CRAIC2026-NOTIFICATION-NO1/",
+              "label": "第一轮通知原件（官网图片）",
+              "page": 1,
+              "excerpt": "开始时间：2026年3月1日"
+            },
+            "date": "2026-03-01"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省级选拔赛完成截止",
+            "phaseId": "craic-2026-innovation--competition",
+            "noticeId": "catalog-analysis-2023-main-051-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026#craic-2026-innovation--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "https://www.caairobot.com/post/CRAIC2026-NOTIFICATION-NO1/",
+              "label": "第一轮通知原件（官网图片）",
+              "page": 1,
+              "excerpt": "（二）省级选拔赛完成时间\n2026年6月7日前"
+            },
+            "date": "2026-06-07"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国决赛（线上）",
+            "phaseId": "craic-2026-innovation--national",
+            "noticeId": "catalog-analysis-2023-main-051-curated-2026-online-final",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026-online-final#craic-2026-innovation--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://craic.aicomp.cn/wp-content/uploads/2026/07/关于第二十八届中国机器人及人工智能大赛全国决赛（线上）的通知.pdf#page=1",
+              "label": "大赛组委〔2026〕9号 全国决赛（线上）通知 PDF 第1页",
+              "page": 1,
+              "excerpt": "开始时间：\n2026年7月10日-2026年7月23日"
+            },
+            "start": "2026-07-10",
+            "end": "2026-07-23"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国赛完成时间（计划）",
+            "phaseId": "craic-2026-innovation--national",
+            "noticeId": "catalog-analysis-2023-main-051-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026#craic-2026-innovation--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "https://www.caairobot.com/post/CRAIC2026-NOTIFICATION-NO1/",
+              "label": "第一轮通知原件（官网图片）",
+              "page": 2,
+              "excerpt": "（三）全国赛完成时间\n2026年7月中下旬"
+            },
+            "text": "2026年7月中下旬"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名截止（具体按各省赛区通知）",
+            "phaseId": "craic-2026-innovation--registration-2",
+            "noticeId": "catalog-analysis-2023-main-051-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026#craic-2026-innovation--registration-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "https://www.caairobot.com/post/CRAIC2026-NOTIFICATION-NO1/",
+              "label": "第一轮通知原件（官网图片）",
+              "page": 1,
+              "excerpt": "截止时间：具体按各省赛区组委会发布报名截止时间为准。"
+            },
+            "text": "具体按各省赛区组委会发布报名截止时间为准"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-051-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026#craic-2026-innovation--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-051-curated-2026",
+          "catalog-analysis-2023-main-051-curated-2026-online-final"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "craic-2026-application",
+      "name": "应用赛",
+      "task": "面向研究生、本科生（含职教本科）和专科生（含高职）；机器人应用赛设置Apollo自动驾驶仿真赛、城市道路识别、智慧巡检作业、智能驾驶、智慧农业、智能家居服务、智能产线应用场景、百度智能云智能服务机器人赛、智慧零售、工业视觉智能应用赛等应用场景方向。",
+      "entry": {
+        "href": "https://www.caairobot.com/post/CRAIC2026-NOTIFICATION-NO1/",
+        "label": "查看第一轮通知"
+      },
+      "source": {
+        "label": "《关于举办第二十八届中国机器人及人工智能大赛的通知（第一轮）》（大赛组委〔2026〕2号）",
+        "href": "https://www.caairobot.com/post/CRAIC2026-NOTIFICATION-NO1/"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "大赛报名系统开放（开始）",
+            "phaseId": "craic-2026-application--registration",
+            "noticeId": "catalog-analysis-2023-main-051-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026#craic-2026-application--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "https://www.caairobot.com/post/CRAIC2026-NOTIFICATION-NO1/",
+              "label": "第一轮通知原件（官网图片）",
+              "page": 1,
+              "excerpt": "开始时间：2026年3月1日"
+            },
+            "date": "2026-03-01"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省级选拔赛完成截止",
+            "phaseId": "craic-2026-application--competition",
+            "noticeId": "catalog-analysis-2023-main-051-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026#craic-2026-application--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "https://www.caairobot.com/post/CRAIC2026-NOTIFICATION-NO1/",
+              "label": "第一轮通知原件（官网图片）",
+              "page": 1,
+              "excerpt": "（二）省级选拔赛完成时间\n2026年6月7日前"
+            },
+            "date": "2026-06-07"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国决赛（合肥）第一阶段（线上）",
+            "phaseId": "craic-2026-application--national",
+            "noticeId": "catalog-analysis-2023-main-051-curated-2026-hefei-final",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026-hefei-final#craic-2026-application--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://craic.aicomp.cn/wp-content/uploads/2026/07/关于第二十八届中国机器人及人工智能大赛全国决赛（合肥）的通知.pdf#page=1",
+              "label": "大赛组委〔2026〕10号 全国决赛（合肥）通知 PDF 第1页",
+              "page": 1,
+              "excerpt": "（一）第一阶段\n2026年7月7日-2026年7月10日"
+            },
+            "start": "2026-07-07",
+            "end": "2026-07-10"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国决赛（哈尔滨）第一阶段（线上）",
+            "phaseId": "craic-2026-application--national",
+            "noticeId": "catalog-analysis-2023-main-051-curated-2026-harbin-final",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026-harbin-final#craic-2026-application--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://craic.aicomp.cn/wp-content/uploads/2026/07/关于第二十八届中国机器人及人工智能大赛全国决赛（哈尔滨）的通知.pdf#page=2",
+              "label": "大赛组委〔2026〕8号 全国决赛（哈尔滨）通知 PDF 第2页",
+              "page": 2,
+              "excerpt": "2026年7月5日-2026年7月12日"
+            },
+            "start": "2026-07-05",
+            "end": "2026-07-12"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国决赛（合肥）第二阶段（线下）",
+            "phaseId": "craic-2026-application--national-2",
+            "noticeId": "catalog-analysis-2023-main-051-curated-2026-hefei-final",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026-hefei-final#craic-2026-application--national-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://craic.aicomp.cn/wp-content/uploads/2026/07/关于第二十八届中国机器人及人工智能大赛全国决赛（合肥）的通知.pdf#page=1",
+              "label": "大赛组委〔2026〕10号 全国决赛（合肥）通知 PDF 第1页",
+              "page": 1,
+              "excerpt": "时间：2026年7月18日至7月19日"
+            },
+            "start": "2026-07-18",
+            "end": "2026-07-19"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国决赛（线上）",
+            "phaseId": "craic-2026-application--national",
+            "noticeId": "catalog-analysis-2023-main-051-curated-2026-online-final",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026-online-final#craic-2026-application--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://craic.aicomp.cn/wp-content/uploads/2026/07/关于第二十八届中国机器人及人工智能大赛全国决赛（线上）的通知.pdf#page=1",
+              "label": "大赛组委〔2026〕9号 全国决赛（线上）通知 PDF 第1页",
+              "page": 1,
+              "excerpt": "开始时间：\n2026年7月10日-2026年7月23日"
+            },
+            "start": "2026-07-10",
+            "end": "2026-07-23"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国决赛（哈尔滨）第二阶段（线下）",
+            "phaseId": "craic-2026-application--national-2",
+            "noticeId": "catalog-analysis-2023-main-051-curated-2026-harbin-final",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026-harbin-final#craic-2026-application--national-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://craic.aicomp.cn/wp-content/uploads/2026/07/关于第二十八届中国机器人及人工智能大赛全国决赛（哈尔滨）的通知.pdf#page=1",
+              "label": "大赛组委〔2026〕8号 全国决赛（哈尔滨）通知 PDF 第1页",
+              "page": 1,
+              "excerpt": "时间：2026年7月24日至7月25日"
+            },
+            "start": "2026-07-24",
+            "end": "2026-07-25"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国赛完成时间（计划）",
+            "phaseId": "craic-2026-application--national",
+            "noticeId": "catalog-analysis-2023-main-051-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026#craic-2026-application--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "https://www.caairobot.com/post/CRAIC2026-NOTIFICATION-NO1/",
+              "label": "第一轮通知原件（官网图片）",
+              "page": 2,
+              "excerpt": "（三）全国赛完成时间\n2026年7月中下旬"
+            },
+            "text": "2026年7月中下旬"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名截止（具体按各省赛区通知）",
+            "phaseId": "craic-2026-application--registration-2",
+            "noticeId": "catalog-analysis-2023-main-051-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026#craic-2026-application--registration-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "https://www.caairobot.com/post/CRAIC2026-NOTIFICATION-NO1/",
+              "label": "第一轮通知原件（官网图片）",
+              "page": 1,
+              "excerpt": "截止时间：具体按各省赛区组委会发布报名截止时间为准。"
+            },
+            "text": "具体按各省赛区组委会发布报名截止时间为准"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-051-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026#craic-2026-application--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-051-curated-2026",
+          "catalog-analysis-2023-main-051-curated-2026-hefei-final",
+          "catalog-analysis-2023-main-051-curated-2026-harbin-final",
+          "catalog-analysis-2023-main-051-curated-2026-online-final"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "craic-2026-competition",
+      "name": "竞技赛",
+      "task": "面向研究生、本科生（含职教本科）和专科生（含高职）；包括机器人竞技赛（Simuro足球）、机器人竞技赛（格斗）、仿人短跑、仿人障碍跑、仿人点球、具身智能任务赛、机器人竞技赛（创非凡iLoboke足球）等竞技项目。",
+      "entry": {
+        "href": "https://www.caairobot.com/post/CRAIC2026-NOTIFICATION-NO1/",
+        "label": "查看第一轮通知"
+      },
+      "source": {
+        "label": "《关于举办第二十八届中国机器人及人工智能大赛的通知（第一轮）》（大赛组委〔2026〕2号）",
+        "href": "https://www.caairobot.com/post/CRAIC2026-NOTIFICATION-NO1/"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "大赛报名系统开放（开始）",
+            "phaseId": "craic-2026-competition--registration",
+            "noticeId": "catalog-analysis-2023-main-051-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026#craic-2026-competition--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "https://www.caairobot.com/post/CRAIC2026-NOTIFICATION-NO1/",
+              "label": "第一轮通知原件（官网图片）",
+              "page": 1,
+              "excerpt": "开始时间：2026年3月1日"
+            },
+            "date": "2026-03-01"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省级选拔赛完成截止",
+            "phaseId": "craic-2026-competition--competition",
+            "noticeId": "catalog-analysis-2023-main-051-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026#craic-2026-competition--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "https://www.caairobot.com/post/CRAIC2026-NOTIFICATION-NO1/",
+              "label": "第一轮通知原件（官网图片）",
+              "page": 1,
+              "excerpt": "（二）省级选拔赛完成时间\n2026年6月7日前"
+            },
+            "date": "2026-06-07"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国决赛（合肥）第一阶段（线上）",
+            "phaseId": "craic-2026-competition--national",
+            "noticeId": "catalog-analysis-2023-main-051-curated-2026-hefei-final",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026-hefei-final#craic-2026-competition--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://craic.aicomp.cn/wp-content/uploads/2026/07/关于第二十八届中国机器人及人工智能大赛全国决赛（合肥）的通知.pdf#page=1",
+              "label": "大赛组委〔2026〕10号 全国决赛（合肥）通知 PDF 第1页",
+              "page": 1,
+              "excerpt": "（一）第一阶段\n2026年7月7日-2026年7月10日"
+            },
+            "start": "2026-07-07",
+            "end": "2026-07-10"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国决赛（合肥）第二阶段（线下）",
+            "phaseId": "craic-2026-competition--national-2",
+            "noticeId": "catalog-analysis-2023-main-051-curated-2026-hefei-final",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026-hefei-final#craic-2026-competition--national-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://craic.aicomp.cn/wp-content/uploads/2026/07/关于第二十八届中国机器人及人工智能大赛全国决赛（合肥）的通知.pdf#page=1",
+              "label": "大赛组委〔2026〕10号 全国决赛（合肥）通知 PDF 第1页",
+              "page": 1,
+              "excerpt": "时间：2026年7月18日至7月19日"
+            },
+            "start": "2026-07-18",
+            "end": "2026-07-19"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国决赛（线上）",
+            "phaseId": "craic-2026-competition--national",
+            "noticeId": "catalog-analysis-2023-main-051-curated-2026-online-final",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026-online-final#craic-2026-competition--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://craic.aicomp.cn/wp-content/uploads/2026/07/关于第二十八届中国机器人及人工智能大赛全国决赛（线上）的通知.pdf#page=1",
+              "label": "大赛组委〔2026〕9号 全国决赛（线上）通知 PDF 第1页",
+              "page": 1,
+              "excerpt": "开始时间：\n2026年7月10日-2026年7月23日"
+            },
+            "start": "2026-07-10",
+            "end": "2026-07-23"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国赛完成时间（计划）",
+            "phaseId": "craic-2026-competition--national",
+            "noticeId": "catalog-analysis-2023-main-051-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026#craic-2026-competition--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "https://www.caairobot.com/post/CRAIC2026-NOTIFICATION-NO1/",
+              "label": "第一轮通知原件（官网图片）",
+              "page": 2,
+              "excerpt": "（三）全国赛完成时间\n2026年7月中下旬"
+            },
+            "text": "2026年7月中下旬"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名截止（具体按各省赛区通知）",
+            "phaseId": "craic-2026-competition--registration-2",
+            "noticeId": "catalog-analysis-2023-main-051-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026#craic-2026-competition--registration-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "https://www.caairobot.com/post/CRAIC2026-NOTIFICATION-NO1/",
+              "label": "第一轮通知原件（官网图片）",
+              "page": 1,
+              "excerpt": "截止时间：具体按各省赛区组委会发布报名截止时间为准。"
+            },
+            "text": "具体按各省赛区组委会发布报名截止时间为准"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-051-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026#craic-2026-competition--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-051-curated-2026",
+          "catalog-analysis-2023-main-051-curated-2026-hefei-final",
+          "catalog-analysis-2023-main-051-curated-2026-online-final"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "craic-2026-challenge",
+      "name": "挑战赛",
+      "task": "面向研究生、本科生（含职教本科）和专科生（含高职）；机器人任务挑战赛设置Aelos机器人挑战赛（开源鸿蒙版本/树莓派版本）、Roban机器人挑战赛、跨平台具身智能创意挑战赛、小型桌面级、人形机器人创新挑战赛、全地形协同机器人、自主巡航/目标射击、微型无人机、无人机空地协同、智慧药房、四足仿生中型/小型、无人车室外场景、复合机器人月球探索、脑机与应急机器人、智能制造数字孪生、工业具身智能机器人、工业控制及数智化系统等方向。",
+      "entry": {
+        "href": "https://www.caairobot.com/post/CRAIC2026-NOTIFICATION-NO1/",
+        "label": "查看第一轮通知"
+      },
+      "source": {
+        "label": "《关于举办第二十八届中国机器人及人工智能大赛的通知（第一轮）》（大赛组委〔2026〕2号）",
+        "href": "https://www.caairobot.com/post/CRAIC2026-NOTIFICATION-NO1/"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "大赛报名系统开放（开始）",
+            "phaseId": "craic-2026-challenge--registration",
+            "noticeId": "catalog-analysis-2023-main-051-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026#craic-2026-challenge--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "https://www.caairobot.com/post/CRAIC2026-NOTIFICATION-NO1/",
+              "label": "第一轮通知原件（官网图片）",
+              "page": 1,
+              "excerpt": "开始时间：2026年3月1日"
+            },
+            "date": "2026-03-01"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省级选拔赛完成截止",
+            "phaseId": "craic-2026-challenge--competition",
+            "noticeId": "catalog-analysis-2023-main-051-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026#craic-2026-challenge--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "https://www.caairobot.com/post/CRAIC2026-NOTIFICATION-NO1/",
+              "label": "第一轮通知原件（官网图片）",
+              "page": 1,
+              "excerpt": "（二）省级选拔赛完成时间\n2026年6月7日前"
+            },
+            "date": "2026-06-07"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国决赛（合肥）第一阶段（线上）",
+            "phaseId": "craic-2026-challenge--national",
+            "noticeId": "catalog-analysis-2023-main-051-curated-2026-hefei-final",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026-hefei-final#craic-2026-challenge--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://craic.aicomp.cn/wp-content/uploads/2026/07/关于第二十八届中国机器人及人工智能大赛全国决赛（合肥）的通知.pdf#page=1",
+              "label": "大赛组委〔2026〕10号 全国决赛（合肥）通知 PDF 第1页",
+              "page": 1,
+              "excerpt": "（一）第一阶段\n2026年7月7日-2026年7月10日"
+            },
+            "start": "2026-07-07",
+            "end": "2026-07-10"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国决赛（哈尔滨）第一阶段（线上）",
+            "phaseId": "craic-2026-challenge--national",
+            "noticeId": "catalog-analysis-2023-main-051-curated-2026-harbin-final",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026-harbin-final#craic-2026-challenge--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://craic.aicomp.cn/wp-content/uploads/2026/07/关于第二十八届中国机器人及人工智能大赛全国决赛（哈尔滨）的通知.pdf#page=2",
+              "label": "大赛组委〔2026〕8号 全国决赛（哈尔滨）通知 PDF 第2页",
+              "page": 2,
+              "excerpt": "2026年7月5日-2026年7月12日"
+            },
+            "start": "2026-07-05",
+            "end": "2026-07-12"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "人形机器人专项赛第一阶段（线上：Aelos、Roban等四项挑战赛）",
+            "phaseId": "craic-2026-challenge--national",
+            "noticeId": "catalog-analysis-2023-main-051-curated-2026-humanoid-final",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026-humanoid-final#craic-2026-challenge--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://craic.aicomp.cn/wp-content/uploads/2026/07/关于第二十八届中国机器人及人工智能大赛人形机器人专项赛全国决赛的通知.pdf#page=3",
+              "label": "大赛组委〔2026〕6号 人形机器人专项赛全国决赛通知 PDF 第3页",
+              "page": 3,
+              "excerpt": "时间：2026年7月13日-14日"
+            },
+            "start": "2026-07-13",
+            "end": "2026-07-14"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国决赛（合肥）第二阶段（线下）",
+            "phaseId": "craic-2026-challenge--national-2",
+            "noticeId": "catalog-analysis-2023-main-051-curated-2026-hefei-final",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026-hefei-final#craic-2026-challenge--national-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://craic.aicomp.cn/wp-content/uploads/2026/07/关于第二十八届中国机器人及人工智能大赛全国决赛（合肥）的通知.pdf#page=1",
+              "label": "大赛组委〔2026〕10号 全国决赛（合肥）通知 PDF 第1页",
+              "page": 1,
+              "excerpt": "时间：2026年7月18日至7月19日"
+            },
+            "start": "2026-07-18",
+            "end": "2026-07-19"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国决赛（线上）",
+            "phaseId": "craic-2026-challenge--national",
+            "noticeId": "catalog-analysis-2023-main-051-curated-2026-online-final",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026-online-final#craic-2026-challenge--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://craic.aicomp.cn/wp-content/uploads/2026/07/关于第二十八届中国机器人及人工智能大赛全国决赛（线上）的通知.pdf#page=1",
+              "label": "大赛组委〔2026〕9号 全国决赛（线上）通知 PDF 第1页",
+              "page": 1,
+              "excerpt": "开始时间：\n2026年7月10日-2026年7月23日"
+            },
+            "start": "2026-07-10",
+            "end": "2026-07-23"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国决赛（哈尔滨）第二阶段（线下）",
+            "phaseId": "craic-2026-challenge--national-2",
+            "noticeId": "catalog-analysis-2023-main-051-curated-2026-harbin-final",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026-harbin-final#craic-2026-challenge--national-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://craic.aicomp.cn/wp-content/uploads/2026/07/关于第二十八届中国机器人及人工智能大赛全国决赛（哈尔滨）的通知.pdf#page=1",
+              "label": "大赛组委〔2026〕8号 全国决赛（哈尔滨）通知 PDF 第1页",
+              "page": 1,
+              "excerpt": "时间：2026年7月24日至7月25日"
+            },
+            "start": "2026-07-24",
+            "end": "2026-07-25"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国赛完成时间（计划）",
+            "phaseId": "craic-2026-challenge--national",
+            "noticeId": "catalog-analysis-2023-main-051-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026#craic-2026-challenge--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "https://www.caairobot.com/post/CRAIC2026-NOTIFICATION-NO1/",
+              "label": "第一轮通知原件（官网图片）",
+              "page": 2,
+              "excerpt": "（三）全国赛完成时间\n2026年7月中下旬"
+            },
+            "text": "2026年7月中下旬"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "人形机器人专项赛线下决赛（第二阶段，2026年7月底）",
+            "phaseId": "craic-2026-challenge--national-2",
+            "noticeId": "catalog-analysis-2023-main-051-curated-2026-humanoid-final",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026-humanoid-final#craic-2026-challenge--national-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://craic.aicomp.cn/wp-content/uploads/2026/07/关于第二十八届中国机器人及人工智能大赛人形机器人专项赛全国决赛的通知.pdf#page=3",
+              "label": "大赛组委〔2026〕6号 人形机器人专项赛全国决赛通知 PDF 第3页",
+              "page": 3,
+              "excerpt": "时间：2026年7月底"
+            },
+            "text": "2026年7月底"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名截止（具体按各省赛区通知）",
+            "phaseId": "craic-2026-challenge--registration-2",
+            "noticeId": "catalog-analysis-2023-main-051-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026#craic-2026-challenge--registration-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "https://www.caairobot.com/post/CRAIC2026-NOTIFICATION-NO1/",
+              "label": "第一轮通知原件（官网图片）",
+              "page": 1,
+              "excerpt": "截止时间：具体按各省赛区组委会发布报名截止时间为准。"
+            },
+            "text": "具体按各省赛区组委会发布报名截止时间为准"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-051-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-051-curated-2026#craic-2026-challenge--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-051-curated-2026",
+          "catalog-analysis-2023-main-051-curated-2026-hefei-final",
+          "catalog-analysis-2023-main-051-curated-2026-harbin-final",
+          "catalog-analysis-2023-main-051-curated-2026-humanoid-final",
+          "catalog-analysis-2023-main-051-curated-2026-online-final"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -31,8 +724,8 @@
     }
   ],
   "source": {
-    "label": "中国机器人及人工智能大赛官网",
-    "href": "https://www.caairobot.com/tag/notification/"
+    "label": "中国机器人及人工智能大赛组委会官网",
+    "href": "https://www.caairobot.com/"
   },
   "catalog": {
     "documentId": "analysis-2023-main",

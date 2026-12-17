@@ -4,15 +4,15 @@
     "documentId": "analysis-2023-main",
     "no": 57
   },
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026（第九届）赛道与赛程已收录，2027 待官方通知",
+  "summary": "收录第九届（2026）“外教社杯”全国高校学生跨文化能力大赛官方章程：比赛分团队现场赛（中国学生本科院校组、中国学生职业院校组、国际学生组）和“讲述中国传播中国”短视频大赛（中国学生英语组、德语组、日语组、国际学生组）两个赛道。团队现场赛校赛2026年5—9月、省赛须于2026年11月15日前完成、全国决赛案例文本须于11月15日前提交、全国决赛（现场赛）暨全国总决赛于2026年12月3—6日在上海举行；短视频大赛中国学生英语组及国际学生组校赛2026年4—10月、省赛评审10月25日前完成、全国赛2026年11月，德语组和日语组校赛4—10月后直接参加11月全国赛。第十届（2027）全国章程尚未发布。",
   "entry": {
-    "href": "https://jwc.aufe.edu.cn/2026/1003/c10356a256328/page.htm",
-    "label": "打开官网"
+    "href": "https://ict.sflep.com/",
+    "label": "打开官方大赛页"
   },
   "source": {
-    "label": "届次依据通知",
-    "href": "https://xwzx.sbs.edu.cn/tzgg/5b8ee414207d4c498216ba125dc04385.htm"
+    "label": "跨文化能力测试中心（上海外语教育出版社）",
+    "href": "https://ict.sflep.com/index.php?m=content&c=index&a=lists&catid=51"
   },
   "automation": {
     "sources": [
@@ -140,12 +140,39 @@
   "spreadsheetEvidence": "https://xwzx.sbs.edu.cn/tzgg/5b8ee414207d4c498216ba125dc04385.htm",
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-057-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "sflep-2026-team-onsite",
+      "name": "团队现场赛",
+      "task": "设中国学生本科院校组、中国学生职业院校组、国际学生组3个组别（职业本科院校归入中国学生职业院校组）。省赛和全国赛以团队形式比赛，每队3名学生，不允许跨校组队；中国学生组参赛语种为英语，国际学生组参赛语种为汉语；分校赛、省赛、全国赛（决赛和总决赛）三级。",
+      "entry": {
+        "href": "https://ict.sflep.com/index.php?m=content&c=index&a=lists&catid=51",
+        "label": "查看官方章程"
+      },
+      "source": {
+        "label": "第九届“外教社杯”全国高校学生跨文化能力大赛章程（官方PDF）",
+        "href": "https://ictvd.oss-cn-beijing.aliyuncs.com/uploadfile/2026/0401/20260401041236519.pdf"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "sflep-2026-shortvideo",
+      "name": "“讲述中国传播中国”短视频大赛",
+      "task": "设中国学生英语组（含本科院校组、职业院校组）、中国学生德语组、中国学生日语组、国际学生组4个组别。选手可以个人或团队（每支团队不超过3人，允许跨专业组队但不得跨校组队）参赛，每位选手仅限参与一个参赛作品、不得跨组别参赛，每件作品限1名指导教师；参加短视频大赛的学生不得同时参加团队现场赛。",
+      "entry": {
+        "href": "https://ict.sflep.com/index.php?m=content&c=index&a=lists&catid=51",
+        "label": "查看官方章程"
+      },
+      "source": {
+        "label": "第九届“外教社杯”全国高校学生跨文化能力大赛章程（官方PDF）",
+        "href": "https://ictvd.oss-cn-beijing.aliyuncs.com/uploadfile/2026/0401/20260401041236519.pdf"
+      },
+      "modules": [],
       "override": ""
     }
+  ],
+  "stats": [
+    "2026（第九届）",
+    "2 个赛道",
+    "官方来源"
   ]
 }

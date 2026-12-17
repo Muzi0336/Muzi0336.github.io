@@ -4,15 +4,15 @@
     "documentId": "analysis-2023-main",
     "no": 58
   },
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026（第二十二届）组别与赛程已收录，2027 待官方通知",
+  "summary": "收录第二十二届（2026）百度之星程序设计大赛官方章程、通知及决赛安排：初赛（省赛）分两场线上举行（2026年8月23日、9月19日），每场报名截止为开赛前2小时；总决赛按大学组、高中组、小星星组排名，并于2026年10月17日14:00—19:00线上举行；另设面向定向合作院校的内训赛赛道（总计选拔200人进入决赛）。第二十三届（2027）通知尚未发布。",
   "entry": {
-    "href": "http://cst.hitwh.edu.cn/2025/0424/c371a194869/page.htm",
+    "href": "https://star.baidu.com/",
     "label": "打开官网"
   },
   "source": {
-    "label": "百度之星·程序设计大赛官网",
-    "href": "http://cst.hitwh.edu.cn/2025/0424/c371a194869/page.htm"
+    "label": "百度之星程序设计大赛官网",
+    "href": "https://star.baidu.com/"
   },
   "automation": {
     "sources": [
@@ -140,12 +140,69 @@
   "spreadsheetEvidence": "https://news.xjtu.edu.cn/info/1002/236039.htm",
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-058-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "baidu-star-2026-university",
+      "name": "大学组",
+      "task": "总决赛组别之一：高职、本科及以上在校学生（含研究生、本科生、高职高专学生）按大学组进行成绩排名并评选总决赛金银铜奖；初赛不限年龄、国家及身份，总决赛须为具有正式全日制学籍的在校学生（以初赛报名时学籍状态为准）。个人线上参赛，初赛为3小时8道算法设计题，决赛为5小时12道题，可使用C、C++、Python、Java等语言。",
+      "entry": {
+        "href": "https://star.baidu.com/#/program-design-match2026?tab=1",
+        "label": "查看2026大赛官网"
+      },
+      "source": {
+        "label": "2026年第二十二届百度之星程序设计大赛章程（官方PDF）",
+        "href": "https://astar.baidu.com/astar_index/2026年第22届百度之星程序设计大赛章程.pdf"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "baidu-star-2026-highschool",
+      "name": "高中组",
+      "task": "总决赛组别之一：高中生按高中组进行成绩排名并评选总决赛金银铜奖；初赛不限年龄、国家及身份，总决赛须为具有正式全日制学籍的在校学生（以初赛报名时学籍状态为准）。个人线上参赛，初赛与决赛均为算法设计类题型。",
+      "entry": {
+        "href": "https://star.baidu.com/#/program-design-match2026?tab=1",
+        "label": "查看2026大赛官网"
+      },
+      "source": {
+        "label": "2026年第二十二届百度之星程序设计大赛章程（官方PDF）",
+        "href": "https://astar.baidu.com/astar_index/2026年第22届百度之星程序设计大赛章程.pdf"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "baidu-star-2026-little-star",
+      "name": "小星星组",
+      "task": "总决赛组别之一：初中、小学生分组于小星星组，按小星星组进行成绩排名并评选总决赛金银铜奖；初赛不限年龄、国家及身份，总决赛须为具有正式全日制学籍的在校学生（以初赛报名时学籍状态为准）。个人线上参赛，初赛与决赛均为算法设计类题型。",
+      "entry": {
+        "href": "https://star.baidu.com/#/program-design-match2026?tab=1",
+        "label": "查看2026大赛官网"
+      },
+      "source": {
+        "label": "2026年第二十二届百度之星程序设计大赛章程（官方PDF）",
+        "href": "https://astar.baidu.com/astar_index/2026年第22届百度之星程序设计大赛章程.pdf"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "baidu-star-2026-internal-training",
+      "name": "内训赛赛道（人才专项赛道）",
+      "task": "百度面向定向合作院校开展的内训赛赛道：百度松果人才培养实践基地、百度菁英班、教育部-百度产学合作协同育人项目、全国高等学校计算机教育研究会编程实训基地等人才培养模块的优秀选手，可凭ICPC/CCPC/码蹄杯/百度日常周赛成绩获得百度之星人才专项赛道获奖证书，并总计选拔200人进入决赛。",
+      "entry": {
+        "href": "https://star.baidu.com/#/program-design-match2026?tab=1",
+        "label": "查看2026大赛官网"
+      },
+      "source": {
+        "label": "2026年第二十二届百度之星程序设计大赛章程（官方PDF）",
+        "href": "https://astar.baidu.com/astar_index/2026年第22届百度之星程序设计大赛章程.pdf"
+      },
+      "modules": [],
       "override": ""
     }
+  ],
+  "stats": [
+    "2026（第二十二届）",
+    "3 个总决赛组别＋内训赛赛道",
+    "官方来源"
   ]
 }

@@ -4,8 +4,8 @@
     "documentId": "analysis-2023-main",
     "no": 52
   },
-  "status": "官方公告采集中，赛道与赛程待审核",
-  "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
+  "status": "2026（第十九届）赛道与赛程已收录，2027 待官方通知",
+  "summary": "收录第十九届（2026）全国大学生节能减排社会实践与科技竞赛官方三大赛道：主赛道（研究生组、本科生组；科技作品类、社会实践类分类评选）、产业命题赛道（“沈鼓杯”）、港澳台及“一带一路”国际赛道；主赛道报名截止2026年4月12日18:00，作品网上申报2026年5月10日—20日24:00，邮件确认截止5月23日18:00，各赛道全国总决赛于7月31日—8月2日举行（国际赛道线上）。第二十届（2027）全国通知尚未在官网发布。",
   "entry": {
     "href": "https://www.jienengjianpai.org/",
     "label": "打开官网"
@@ -20,7 +20,7 @@
         "id": "catalog-analysis-2023-main-052-official",
         "parser": "official-list",
         "title": "全国大学生节能减排社会实践与科技竞赛官方公告",
-      "url": "https://www.jienengjianpai.org/sys-nd/36.html",
+        "url": "https://www.jienengjianpai.org/sys-nd/36.html",
         "hosts": [
           "www.jienengjianpai.org"
         ],
@@ -30,60 +30,60 @@
         "family": "catalog-analysis-2023-main-052-official",
         "tier": "primary",
         "enabled": true,
-      "noticeFilter": {
-        "includeTitleRegex": "(?:{{CURRENT_YEAR}}|{{NEXT_YEAR}}|第十九届).*(?:节能减排|沈鼓杯|大工能动杯)|(?:节能减排|沈鼓杯|大工能动杯).*(?:{{CURRENT_YEAR}}|{{NEXT_YEAR}}|第十九届)",
+        "noticeFilter": {
+          "includeTitleRegex": "(?:{{CURRENT_YEAR}}|{{NEXT_YEAR}}|第十九届).*(?:节能减排|沈鼓杯|大工能动杯)|(?:节能减排|沈鼓杯|大工能动杯).*(?:{{CURRENT_YEAR}}|{{NEXT_YEAR}}|第十九届)",
           "excludeTitleRegex": "新闻|广播|荔枝网|南京晨报|交点汇|媒体|开幕|开赛|直击|聚焦"
         },
         "listing": {
-        "detailUrlRegex": "(?!)",
-        "includeSourceUrl": true,
-        "sourceTitle": "“大工能动杯”第十九届全国大学生节能减排社会实践与科技竞赛第一轮通知",
-        "titleRegex": "(?:{{CURRENT_YEAR}}|{{NEXT_YEAR}}|第十九届).*(?:报名|通知|答疑|参赛|第一轮|决赛)|(?:报名|通知|答疑|参赛|第一轮|决赛).*(?:{{CURRENT_YEAR}}|{{NEXT_YEAR}}|第十九届)",
-        "excludeTitleRegex": "获奖|成绩|名单|公示|证书|新闻|媒体"
+          "detailUrlRegex": "(?!)",
+          "includeSourceUrl": true,
+          "sourceTitle": "“大工能动杯”第十九届全国大学生节能减排社会实践与科技竞赛第一轮通知",
+          "titleRegex": "(?:{{CURRENT_YEAR}}|{{NEXT_YEAR}}|第十九届).*(?:报名|通知|答疑|参赛|第一轮|决赛)|(?:报名|通知|答疑|参赛|第一轮|决赛).*(?:{{CURRENT_YEAR}}|{{NEXT_YEAR}}|第十九届)",
+          "excludeTitleRegex": "获奖|成绩|名单|公示|证书|新闻|媒体"
         },
-      "documentAttachments": false,
+        "documentAttachments": false,
         "extract": {
           "documentOnly": false,
           "metadataOnly": false,
           "contestId": "catalog-analysis-2023-main-052",
           "bodySchedule": true,
-        "rules": [
-          {
-            "contestId": "catalog-analysis-2023-main-052",
-            "trackId": "catalog-analysis-2023-main-052-status",
-            "phase": "registration",
-            "field": "registrationEnd",
-            "regex": "竞赛报名[\\s\\S]{0,160}?(?<year>2026)年\\s*(?<month>4)月\\s*(?<day>12)日"
-          },
-          {
-            "contestId": "catalog-analysis-2023-main-052",
-            "trackId": "catalog-analysis-2023-main-052-status",
-            "phase": "submission",
-            "field": "submissionStart",
-            "regex": "作品申报[\\s\\S]{0,300}?材料于\\s*(?<year>2026)年\\s*(?<month>5)月\\s*(?<day>10)日"
-          },
-          {
-            "contestId": "catalog-analysis-2023-main-052",
-            "trackId": "catalog-analysis-2023-main-052-status",
-            "phase": "submission",
-            "field": "submissionEnd",
-            "regex": "作品申报[\\s\\S]{0,360}?截止时间为\\s*(?<year>2026)年\\s*(?<month>5)月\\s*(?<day>20)日"
-          },
-          {
-            "contestId": "catalog-analysis-2023-main-052",
-            "trackId": "catalog-analysis-2023-main-052-status",
-            "phase": "national",
-            "field": "examStart",
-            "regex": "决赛[\\s\\S]{0,80}?初定于\\s*(?<year>2026)年\\s*(?<month>7)月\\s*(?<day>31)日"
-          },
-          {
-            "contestId": "catalog-analysis-2023-main-052",
-            "trackId": "catalog-analysis-2023-main-052-status",
-            "phase": "national",
-            "field": "examEnd",
-            "regex": "决赛[\\s\\S]{0,80}?初定于\\s*(?<year>2026)年\\s*7月31日\\s*-\\s*(?<month>8)月\\s*(?<day>2)日"
-          }
-        ],
+          "rules": [
+            {
+              "contestId": "catalog-analysis-2023-main-052",
+              "trackId": "catalog-analysis-2023-main-052-status",
+              "phase": "registration",
+              "field": "registrationEnd",
+              "regex": "竞赛报名[\\s\\S]{0,160}?(?<year>2026)年\\s*(?<month>4)月\\s*(?<day>12)日"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-052",
+              "trackId": "catalog-analysis-2023-main-052-status",
+              "phase": "submission",
+              "field": "submissionStart",
+              "regex": "作品申报[\\s\\S]{0,300}?材料于\\s*(?<year>2026)年\\s*(?<month>5)月\\s*(?<day>10)日"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-052",
+              "trackId": "catalog-analysis-2023-main-052-status",
+              "phase": "submission",
+              "field": "submissionEnd",
+              "regex": "作品申报[\\s\\S]{0,360}?截止时间为\\s*(?<year>2026)年\\s*(?<month>5)月\\s*(?<day>20)日"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-052",
+              "trackId": "catalog-analysis-2023-main-052-status",
+              "phase": "national",
+              "field": "examStart",
+              "regex": "决赛[\\s\\S]{0,80}?初定于\\s*(?<year>2026)年\\s*(?<month>7)月\\s*(?<day>31)日"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-052",
+              "trackId": "catalog-analysis-2023-main-052-status",
+              "phase": "national",
+              "field": "examEnd",
+              "regex": "决赛[\\s\\S]{0,80}?初定于\\s*(?<year>2026)年\\s*7月31日\\s*-\\s*(?<month>8)月\\s*(?<day>2)日"
+            }
+          ],
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-052",
@@ -92,8 +92,8 @@
           ]
         },
         "limits": {
-      "maxPages": 1,
-      "maxDetails": 1,
+          "maxPages": 1,
+          "maxDetails": 1,
           "timeoutMs": 12000,
           "sourceTimeoutMs": 90000,
           "maxAttachmentsPerNotice": 3,
@@ -132,12 +132,54 @@
   "domain": "www.jienengjianpai.org",
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-052-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "jnjp-2026-main",
+      "name": "主赛道",
+      "task": "紧扣“节能减排、绿色能源”主题，作品包括实物制作（含模型）、软件、设计和社会实践调研报告等；按研究生组、本科生组分别比赛，科技作品类与社会实践类作品分赛道评选。",
+      "entry": {
+        "href": "https://www.jienengjianpai.org/sys-nd/36.html",
+        "label": "查看第一轮通知"
+      },
+      "source": {
+        "label": "第一轮通知（大赛官网）",
+        "href": "https://www.jienengjianpai.org/sys-nd/36.html"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "jnjp-2026-industry",
+      "name": "产业命题赛道",
+      "task": "“沈鼓杯”产业命题赛道：围绕企业产业命题开展作品申报、路演与答辩，设铂金奖、金奖、银奖、铜奖等；2026年决赛与主赛道同期（7月31日—8月2日）在大连理工大学举行。",
+      "entry": {
+        "href": "https://www.jienengjianpai.org/sys-nd/420.html",
+        "label": "查看产业命题赛道决赛通知"
+      },
+      "source": {
+        "label": "“沈鼓杯”产业命题赛道决赛通知（大赛官网）",
+        "href": "https://www.jienengjianpai.org/sys-nd/420.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "jnjp-2026-international",
+      "name": "港澳台及“一带一路”国际赛道",
+      "task": "面向港澳台及“一带一路”共建国家和地区高校学生的国际赛道（国际赛道）；2026年决赛以线上英文PPT汇报展示（10分钟英文汇报+5分钟英文问答）形式举行，设铂金奖、金奖、银奖、铜奖等。",
+      "entry": {
+        "href": "https://www.jienengjianpai.org/sys-nd/421.html",
+        "label": "查看国际赛道决赛通知"
+      },
+      "source": {
+        "label": "港澳台及“一带一路”国际赛道决赛通知（大赛官网）",
+        "href": "https://www.jienengjianpai.org/sys-nd/421.html"
+      },
+      "modules": [],
       "override": ""
     }
+  ],
+  "stats": [
+    "2026（第十九届）",
+    "3 个赛道",
+    "官方来源"
   ]
 }

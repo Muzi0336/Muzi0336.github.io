@@ -2,25 +2,358 @@
   "id": "catalog-analysis-2023-main-067",
   "name": "全国大学生测绘学科创新创业智能大赛",
   "domain": "tmgcxy.xijing.edu.cn",
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026 赛道与国赛赛程已收录，2027 待官方通知",
+  "summary": "已按中国测绘学会教育工作委员会2026年一号、二号通知整理测绘技能竞赛、开发设计竞赛、科技论文竞赛三大赛项（含子赛项）及2026年报名的关键节点、材料提交截止、决赛与线上答辩时间。",
   "stats": [
-    "附件1 · 2023 竞赛目录",
-    "全国目录",
-    "第 67 项"
+    "2026",
+    "3 个赛项",
+    "官方通知（一号/二号）"
   ],
   "entry": {
-    "href": "https://tmgcxy.xijing.edu.cn/info/1044/3394.htm",
-    "label": "打开官网"
+    "href": "https://www.csgpc.org/detail/27080.html",
+    "label": "查看2026年一号通知"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-067-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "cehui-2026-skills",
+      "name": "测绘技能竞赛",
+      "task": "面向全国本科院校在校本科生，设专业组与非专业组（虚实协同数字测图团队赛不区分）；含数字测图仿真、无人机航测仿真、机载激光雷达仿真、测绘程序设计、虚实协同数字测图团队5个子赛项，分校赛（预赛）和国赛（决赛），决赛选手线上参赛。",
+      "entry": {
+        "href": "http://smt.whu.edu.cn",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "中国测绘学会教育工作委员会2026年一号通知",
+        "href": "https://csgpc.org/detail/27080.html"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "学校（学院）统一报名（5月16-31日）",
+            "phaseId": "cehui-2026-skills--registration",
+            "noticeId": "catalog-analysis-2023-main-067-curated-2026-no1",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-067-curated-2026-no1#cehui-2026-skills--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://csgpc.org/detail/27080.html",
+              "label": "中国测绘学会教育工作委员会2026年一号通知",
+              "excerpt": "2026年5月16-31日登录两委会网站的大赛报名系统报名，以学校（学院）为单位统一报名"
+            },
+            "start": "2026-05-16",
+            "end": "2026-05-31"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "参赛选手报名截止（含学籍证明等材料上传）",
+            "phaseId": "cehui-2026-skills--registration-2",
+            "noticeId": "catalog-analysis-2023-main-067-curated-2026-no1",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-067-curated-2026-no1#cehui-2026-skills--registration-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://csgpc.org/detail/27080.html",
+              "label": "中国测绘学会教育工作委员会2026年一号通知",
+              "excerpt": "参赛选手报名。单人赛项选手和团队赛项组长（成果第一完成人）登录大赛报名系统，选择参赛项目，录入相关信息，上传所有参赛选手的登记照和学信网学籍证明，截止时间为6月20日。"
+            },
+            "date": "2026-06-20"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "参赛单位审核截止",
+            "phaseId": "cehui-2026-skills--registration-3",
+            "noticeId": "catalog-analysis-2023-main-067-curated-2026-no1",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-067-curated-2026-no1#cehui-2026-skills--registration-3",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://csgpc.org/detail/27080.html",
+              "label": "中国测绘学会教育工作委员会2026年一号通知",
+              "excerpt": "参赛单位审核。参赛学校（学院）登录大赛报名系统，审核本单位参赛队伍信息，截止时间为6月25日。"
+            },
+            "date": "2026-06-25"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "测绘技能竞赛国赛决赛（5个子赛项，选手线上参赛）",
+            "phaseId": "cehui-2026-skills--national",
+            "noticeId": "catalog-analysis-2023-main-067-curated-2026-no2",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-067-curated-2026-no2#cehui-2026-skills--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.csgpc.org/detail/27739.html",
+              "label": "中国测绘学会教育工作委员会2026年二号通知",
+              "excerpt": "测绘技能竞赛（数字测图仿真、测绘程序设计、无人机航测仿真、机载激光雷达仿真、虚实协同数字测图团队比赛5个子赛项）：7月31日10:00-14:00；"
+            },
+            "start": "2026-07-31T10:00:00+08:00",
+            "end": "2026-07-31T14:00:00+08:00"
+          }
+        ],
+        "examStart": "2026-07-31T10:00:00+08:00",
+        "examEnd": "2026-07-31T14:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-main-067-curated-2026-no1",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-067-curated-2026-no1#cehui-2026-skills--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-067-curated-2026-no1",
+          "catalog-analysis-2023-main-067-curated-2026-no2"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "cehui-2026-development",
+      "name": "开发设计竞赛",
+      "task": "围绕测绘地理信息技术应用自主创新开发、设计或创业自由选题，含创新开发比赛、创新设计比赛、创业计划比赛3个子赛项；每队不超过4名学生（组长须为测绘类专业本科生）、1名指导教师，分初赛（网评）和决赛线上答辩。",
+      "entry": {
+        "href": "http://smt.whu.edu.cn",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "中国测绘学会教育工作委员会2026年二号通知",
+        "href": "https://csgpc.org/detail/27080.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "学校（学院）统一报名（5月16-31日）",
+            "phaseId": "cehui-2026-development--registration",
+            "noticeId": "catalog-analysis-2023-main-067-curated-2026-no1",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-067-curated-2026-no1#cehui-2026-development--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://csgpc.org/detail/27080.html",
+              "label": "中国测绘学会教育工作委员会2026年一号通知",
+              "excerpt": "2026年5月16-31日登录两委会网站的大赛报名系统报名，以学校（学院）为单位统一报名"
+            },
+            "start": "2026-05-16",
+            "end": "2026-05-31"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "参赛选手报名截止（含学籍证明等材料上传）",
+            "phaseId": "cehui-2026-development--registration-2",
+            "noticeId": "catalog-analysis-2023-main-067-curated-2026-no1",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-067-curated-2026-no1#cehui-2026-development--registration-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://csgpc.org/detail/27080.html",
+              "label": "中国测绘学会教育工作委员会2026年一号通知",
+              "excerpt": "参赛选手报名。单人赛项选手和团队赛项组长（成果第一完成人）登录大赛报名系统，选择参赛项目，录入相关信息，上传所有参赛选手的登记照和学信网学籍证明，截止时间为6月20日。"
+            },
+            "date": "2026-06-20"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "参赛单位审核截止",
+            "phaseId": "cehui-2026-development--registration-3",
+            "noticeId": "catalog-analysis-2023-main-067-curated-2026-no1",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-067-curated-2026-no1#cehui-2026-development--registration-3",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://csgpc.org/detail/27080.html",
+              "label": "中国测绘学会教育工作委员会2026年一号通知",
+              "excerpt": "参赛单位审核。参赛学校（学院）登录大赛报名系统，审核本单位参赛队伍信息，截止时间为6月25日。"
+            },
+            "date": "2026-06-25"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "开发设计竞赛参赛成果提交截止（7月10日前）",
+            "phaseId": "cehui-2026-development--submission",
+            "noticeId": "catalog-analysis-2023-main-067-curated-2026-no1",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-067-curated-2026-no1#cehui-2026-development--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://csgpc.org/detail/27080.html",
+              "label": "中国测绘学会教育工作委员会2026年一号通知",
+              "excerpt": "参赛组长于7月10日前登录大赛报名系统提交参赛成果资料。"
+            },
+            "date": "2026-07-10"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "开发设计竞赛初赛（专家网评，7月25日前完成并确定决赛名单）",
+            "phaseId": "cehui-2026-development--competition",
+            "noticeId": "catalog-analysis-2023-main-067-curated-2026-no2",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-067-curated-2026-no2#cehui-2026-development--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.csgpc.org/detail/27739.html",
+              "label": "中国测绘学会教育工作委员会2026年二号通知",
+              "excerpt": "开发设计竞赛：7月25日前完成初赛（专家网评）、确定参加决赛名单；"
+            },
+            "date": "2026-07-25"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "开发设计竞赛决赛（线上答辩）",
+            "phaseId": "cehui-2026-development--national",
+            "noticeId": "catalog-analysis-2023-main-067-curated-2026-no2",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-067-curated-2026-no2#cehui-2026-development--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.csgpc.org/detail/27739.html",
+              "label": "中国测绘学会教育工作委员会2026年二号通知",
+              "excerpt": "7月28日抽签决定决赛顺序；7月31日10:00-17:00决赛；"
+            },
+            "start": "2026-07-31T10:00:00+08:00",
+            "end": "2026-07-31T17:00:00+08:00"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-067-curated-2026-no1",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-067-curated-2026-no1#cehui-2026-development--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-067-curated-2026-no1",
+          "catalog-analysis-2023-main-067-curated-2026-no2"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "cehui-2026-papers",
+      "name": "科技论文竞赛",
+      "task": "面向全国本科院校本科生，每篇论文作者不超过3人且均为本科生；从大地测量学与测量工程、地图制图与地理信息工程、摄影测量与遥感、导航工程等方向自由选题，以网络评审为主、必要时线上答辩。",
+      "entry": {
+        "href": "http://smt.whu.edu.cn",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "中国测绘学会教育工作委员会2026年一号通知",
+        "href": "https://csgpc.org/detail/27080.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "学校（学院）统一报名（5月16-31日）",
+            "phaseId": "cehui-2026-papers--registration",
+            "noticeId": "catalog-analysis-2023-main-067-curated-2026-no1",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-067-curated-2026-no1#cehui-2026-papers--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://csgpc.org/detail/27080.html",
+              "label": "中国测绘学会教育工作委员会2026年一号通知",
+              "excerpt": "2026年5月16-31日登录两委会网站的大赛报名系统报名，以学校（学院）为单位统一报名"
+            },
+            "start": "2026-05-16",
+            "end": "2026-05-31"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "参赛选手报名截止（含学籍证明等材料上传）",
+            "phaseId": "cehui-2026-papers--registration-2",
+            "noticeId": "catalog-analysis-2023-main-067-curated-2026-no1",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-067-curated-2026-no1#cehui-2026-papers--registration-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://csgpc.org/detail/27080.html",
+              "label": "中国测绘学会教育工作委员会2026年一号通知",
+              "excerpt": "参赛选手报名。单人赛项选手和团队赛项组长（成果第一完成人）登录大赛报名系统，选择参赛项目，录入相关信息，上传所有参赛选手的登记照和学信网学籍证明，截止时间为6月20日。"
+            },
+            "date": "2026-06-20"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "参赛单位审核截止",
+            "phaseId": "cehui-2026-papers--registration-3",
+            "noticeId": "catalog-analysis-2023-main-067-curated-2026-no1",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-067-curated-2026-no1#cehui-2026-papers--registration-3",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://csgpc.org/detail/27080.html",
+              "label": "中国测绘学会教育工作委员会2026年一号通知",
+              "excerpt": "参赛单位审核。参赛学校（学院）登录大赛报名系统，审核本单位参赛队伍信息，截止时间为6月25日。"
+            },
+            "date": "2026-06-25"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "科技论文竞赛论文、视频及承诺书等材料提交截止（6月27日前）",
+            "phaseId": "cehui-2026-papers--submission",
+            "noticeId": "catalog-analysis-2023-main-067-curated-2026-no1",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-067-curated-2026-no1#cehui-2026-papers--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://csgpc.org/detail/27080.html",
+              "label": "中国测绘学会教育工作委员会2026年一号通知",
+              "excerpt": "参赛组长（成果第一完成人）于6月27日前登录大赛报名系统，将论文、视频和签字盖章的科技论文竞赛承诺书、参赛论文公示结果、审稿意见表一起投稿至大赛报名系统。"
+            },
+            "date": "2026-06-27"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "科技论文竞赛线上答辩（上午，名单与顺序另行通知）",
+            "phaseId": "cehui-2026-papers--national",
+            "noticeId": "catalog-analysis-2023-main-067-curated-2026-no2",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-067-curated-2026-no2#cehui-2026-papers--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.csgpc.org/detail/27739.html",
+              "label": "中国测绘学会教育工作委员会2026年二号通知",
+              "excerpt": "科技论文竞赛：8月1日上午线上答辩（答辩名单和顺序将于7月28日单独通知论文的第一作者或指导老师）。"
+            },
+            "date": "2026-08-01"
+          }
+        ],
+        "examDate": "2026-08-01",
+        "noticeId": "catalog-analysis-2023-main-067-curated-2026-no1",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-067-curated-2026-no1#cehui-2026-papers--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-067-curated-2026-no1",
+          "catalog-analysis-2023-main-067-curated-2026-no2"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -31,8 +364,8 @@
     }
   ],
   "source": {
-    "label": "届次依据通知",
-    "href": "https://jxcg.csu.edu.cn/info/1526/1522.htm"
+    "label": "中国测绘学会（教育工作委员会）",
+    "href": "https://www.csgpc.org/"
   },
   "catalog": {
     "documentId": "analysis-2023-main",

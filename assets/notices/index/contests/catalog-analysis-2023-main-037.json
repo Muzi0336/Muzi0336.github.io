@@ -2,12 +2,12 @@
   "id": "catalog-analysis-2023-main-037",
   "name": "中国机器人大赛暨RoboCup机器人世界杯中国赛",
   "domain": "www.caa.org.cn",
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026 赛道与赛程已收录，2027 待官方通知",
+  "summary": "2026 中国机器人大赛暨 RoboCup 机器人世界杯中国赛设 RoboCup 赛区、中国机器人大赛赛区、职教赛道和专项赛。官方通知显示：RoboCup 赛区 2026 年 5 月 2 日至 4 日在北京首都国际会议中心举行；中国机器人大赛赛区 2026 年 10 月 16 日至 18 日在杭州白马湖国际会展中心举行；职教赛道 10 月 16 日至 18 日线上举行；专项赛 8 月 22 日至 23 日在北方工业大学举行。2027 年主赛官方通知尚未发布。",
   "stats": [
-    "附件1 · 2023 竞赛目录",
-    "全国目录",
-    "第 37 项"
+    "2026",
+    "4 个赛道",
+    "2027 待官方通知"
   ],
   "entry": {
     "href": "https://www.caa.org.cn/Content/33.html",
@@ -15,12 +15,278 @@
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-037-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "crc-2026-robocup",
+      "name": "RoboCup 赛区",
+      "task": "面向研究生、本科生、专科生及青少年组；大学生组设 RoboCup 足球机器人（类人组、仿真2D组、仿真3D组、小型组、标准平台组）、RoboCup 救援组、RoboCup@Home、救援机器人、创新创意赛等项目。",
+      "entry": {
+        "href": "https://rcccaa.drct-caa.org.cn/article_info.php?id=114",
+        "label": "查看赛区通知"
+      },
+      "source": {
+        "label": "中国自动化学会《2026 中国机器人大赛暨RoboCup机器人世界杯中国赛（RoboCup赛区）比赛通知（第一轮）》",
+        "href": "https://rcccaa.drct-caa.org.cn/article_info.php?id=114"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "校赛报名系统截止（2026年3月31日）",
+            "phaseId": "crc-2026-robocup--registration",
+            "noticeId": "catalog-analysis-2023-main-037-curated-2026-robocup",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-037-curated-2026-robocup#crc-2026-robocup--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://rcccaa.drct-caa.org.cn/image/file/20260316/1773628054652466.pdf",
+              "label": "RoboCup 赛区比赛通知（第一轮）官方 PDF 第 5 页",
+              "excerpt": "所有校赛参赛队伍均须在报名系统中进行报名，系统报名截止日期为2026年3月31日；"
+            },
+            "date": "2026-03-31"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国现场比赛（首都国际会议中心，5月1日下午报到）",
+            "phaseId": "crc-2026-robocup--national",
+            "noticeId": "catalog-analysis-2023-main-037-curated-2026-robocup",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-037-curated-2026-robocup#crc-2026-robocup--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://rcccaa.drct-caa.org.cn/article_info.php?id=120",
+              "label": "官方紧急通知《关于2026中国机器人大赛暨RoboCup机器人世界杯中国赛（RoboCup赛区）比赛地点调整的紧急通知》",
+              "excerpt": "2026中国机器人大赛暨RoboCup机器人世界杯中国赛（RoboCup赛区）比赛地点调整为首都国际会议中心（北京市顺义区裕东路55号院），比赛时间不变（仍为5月2日至4日，5月1日下午报到注册）。"
+            },
+            "start": "2026-05-02",
+            "end": "2026-05-04"
+          }
+        ],
+        "examStart": "2026-05-02",
+        "examEnd": "2026-05-04",
+        "noticeId": "catalog-analysis-2023-main-037-curated-2026-robocup",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-037-curated-2026-robocup#crc-2026-robocup--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-037-curated-2026-robocup"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "crc-2026-china",
+      "name": "中国机器人大赛赛区",
+      "task": "设篮球机器人、机器人先进视觉、自动分拣、FIRA 小型组、服务机器人、机器人旅游、医疗机器人、武术擂台赛、舞蹈机器人、工程竞技类、水下机器人、四足仿生机器人、农业机器人、智能车挑战赛、无人机挑战赛、创新创意赛、公共安全赛、航天器设计与空间机器人、智能清洁机器人挑战赛、3V3 足球 AI 赛、人形机器人、具身灵巧操作等比赛项目。",
+      "entry": {
+        "href": "https://rcccaa.drct-caa.org.cn/article_info.php?id=139",
+        "label": "查看赛区通知"
+      },
+      "source": {
+        "label": "中国自动化学会《2026 中国机器人大赛暨RoboCup机器人世界杯中国赛（中国机器人大赛赛区）第一轮比赛通知》",
+        "href": "https://rcccaa.drct-caa.org.cn/article_info.php?id=139"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "校赛信息填报（8月20日至9月10日）",
+            "phaseId": "crc-2026-china--registration",
+            "noticeId": "catalog-analysis-2023-main-037-curated-2026-china",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-037-curated-2026-china#crc-2026-china--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://rcccaa.drct-caa.org.cn/image/file/20260803/1785748120164370.pdf",
+              "label": "中国机器人大赛赛区第一轮比赛通知官方 PDF",
+              "excerpt": "信息填报时间为8月20日至9月10日，所有校赛队伍须在此期间登录报名系统"
+            },
+            "start": "2026-08-20",
+            "end": "2026-09-10"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "晋级队伍上传报名表及免责声明截止（9月15日24时）",
+            "phaseId": "crc-2026-china--submission",
+            "noticeId": "catalog-analysis-2023-main-037-curated-2026-china",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-037-curated-2026-china#crc-2026-china--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://rcccaa.drct-caa.org.cn/image/file/20260803/1785748120164370.pdf",
+              "label": "中国机器人大赛赛区第一轮比赛通知官方 PDF",
+              "excerpt": "上传时间为审核结果公布后至9月15日24时。"
+            },
+            "date": "2026-09-15"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（杭州白马湖国际会展中心）",
+            "phaseId": "crc-2026-china--national",
+            "noticeId": "catalog-analysis-2023-main-037-curated-2026-china",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-037-curated-2026-china#crc-2026-china--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://rcccaa.drct-caa.org.cn/article_info.php?id=139",
+              "label": "官方第一轮比赛通知网页正文",
+              "excerpt": "2026中国机器人大赛暨RoboCup机器人世界杯中国赛（中国机器人大赛赛区）比赛将于2026年10月16日至18日在白马湖国际会展中心（浙江省杭州市滨江区长江路 336 号）举行"
+            },
+            "start": "2026-10-16",
+            "end": "2026-10-18"
+          }
+        ],
+        "registrationStart": "2026-08-20",
+        "registrationEnd": "2026-09-10",
+        "examStart": "2026-10-16",
+        "examEnd": "2026-10-18",
+        "noticeId": "catalog-analysis-2023-main-037-curated-2026-china",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-037-curated-2026-china#crc-2026-china--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-037-curated-2026-china"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "crc-2026-vocational",
+      "name": "职教赛道",
+      "task": "中国机器人大赛赛区职教赛道，2026 年采用线上比赛形式；比赛项目为物流搬运机器人装配与调试、智能机器人体感竞技。",
+      "entry": {
+        "href": "https://rcccaa.drct-caa.org.cn/article_info.php?id=147",
+        "label": "查看职教赛道通知"
+      },
+      "source": {
+        "label": "中国自动化学会《2026 中国机器人大赛暨RoboCup机器人世界杯中国赛（中国机器人大赛赛区）职教赛道比赛通知》",
+        "href": "https://rcccaa.drct-caa.org.cn/article_info.php?id=147"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "职教赛道报名（9月29日8:00至10月10日24:00）",
+            "phaseId": "crc-2026-vocational--registration",
+            "noticeId": "catalog-analysis-2023-main-037-curated-2026-vocational",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-037-curated-2026-vocational#crc-2026-vocational--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://rcccaa.drct-caa.org.cn/image/file/20261004/1791079776867873.pdf",
+              "label": "职教赛道比赛通知官方 PDF 第 4 页",
+              "excerpt": "报名时间：2026年9月29日8:00至10月10日24:00"
+            },
+            "start": "2026-09-29T08:00:00+08:00",
+            "end": "2026-10-11T00:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "职教赛道线上比赛（10月16日至18日）",
+            "phaseId": "crc-2026-vocational--national",
+            "noticeId": "catalog-analysis-2023-main-037-curated-2026-vocational",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-037-curated-2026-vocational#crc-2026-vocational--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://rcccaa.drct-caa.org.cn/image/file/20261004/1791079776867873.pdf",
+              "label": "职教赛道比赛通知官方 PDF 第 3 页",
+              "excerpt": "比赛时间：2026年10月16日至10月18日"
+            },
+            "start": "2026-10-16",
+            "end": "2026-10-18"
+          }
+        ],
+        "registrationStart": "2026-09-29T08:00:00+08:00",
+        "registrationEnd": "2026-10-11T00:00:00+08:00",
+        "examStart": "2026-10-16",
+        "examEnd": "2026-10-18",
+        "noticeId": "catalog-analysis-2023-main-037-curated-2026-vocational",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-037-curated-2026-vocational#crc-2026-vocational--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-037-curated-2026-vocational"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "crc-2026-special",
+      "name": "专项赛",
+      "task": "中国机器人大赛赛区专项赛，2026 年 8 月在北方工业大学举行；项目含机器人先进视觉、机器人旅游、武术擂台赛、舞蹈机器人、工程竞技类机器人、水下机器人、四足仿生机器人等，创新创意赛为线上。",
+      "entry": {
+        "href": "https://rcccaa.drct-caa.org.cn/article_info.php?id=135",
+        "label": "查看专项赛通知"
+      },
+      "source": {
+        "label": "中国自动化学会《2026 中国机器人大赛暨RoboCup机器人世界杯中国赛（中国机器人大赛赛区）专项赛比赛通知》",
+        "href": "https://rcccaa.drct-caa.org.cn/article_info.php?id=135"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "校赛报名（6月27日—7月15日）",
+            "phaseId": "crc-2026-special--registration",
+            "noticeId": "catalog-analysis-2023-main-037-curated-2026-special",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-037-curated-2026-special#crc-2026-special--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://rcccaa.drct-caa.org.cn/image/file/20260611/1781159377673588.pdf",
+              "label": "专项赛比赛通知官方 PDF",
+              "excerpt": "“校赛”报名时间：2026年6月27日-7月15日；"
+            },
+            "start": "2026-06-27",
+            "end": "2026-07-15"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "专项赛现场比赛（北方工业大学，8月21日报到调试）",
+            "phaseId": "crc-2026-special--competition",
+            "noticeId": "catalog-analysis-2023-main-037-curated-2026-special",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-037-curated-2026-special#crc-2026-special--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://rcccaa.drct-caa.org.cn/image/file/20260611/1781159377673588.pdf",
+              "label": "专项赛比赛通知官方 PDF 第 3 页",
+              "excerpt": "比赛时间：2026年8月22日-23日"
+            },
+            "start": "2026-08-22",
+            "end": "2026-08-23"
+          }
+        ],
+        "registrationStart": "2026-06-27",
+        "registrationEnd": "2026-07-15",
+        "examStart": "2026-08-22",
+        "examEnd": "2026-08-23",
+        "noticeId": "catalog-analysis-2023-main-037-curated-2026-special",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-037-curated-2026-special#crc-2026-special--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-037-curated-2026-special"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -31,8 +297,8 @@
     }
   ],
   "source": {
-    "label": "届次依据通知",
-    "href": "http://robotreg.caa.org.cn/article/191/6195.html"
+    "label": "中国自动化学会机器人竞赛与培训部（大赛官网）",
+    "href": "https://rcccaa.drct-caa.org.cn/"
   },
   "catalog": {
     "documentId": "analysis-2023-main",

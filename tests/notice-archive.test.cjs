@@ -911,7 +911,15 @@ test('real archive includes verified historical contests and keeps uncertain sch
 
   const cmit = byId.get('cmit-2026');
   assert.ok(cmit.tracks.find((track) => track.id === 'cmit-2026-main').schedule);
-  assert.equal(cmit.tracks.find((track) => track.id === 'cmit-2026-special').schedule, undefined);
+  assert.equal(
+    cmit.tracks.find((track) => track.id === 'cmit-2026-opc').schedule.registrationEnd,
+    '2026-11-06T23:59:59+08:00'
+  );
+  assert.equal(
+    cmit.tracks.find((track) => track.id === 'cmit-2026-international').schedule.registrationEnd,
+    '2026-11-06T23:59:59+08:00'
+  );
+  assert.equal(cmit.tracks.find((track) => track.id === 'cmit-2026-special'), undefined);
   const cmitNotice = index.notices.find((notice) => notice.id === 'cmit-2026-official');
   assert.ok(cmitNotice.phases.some((phase) =>
     phase.id === 'cmit-2026-main--announcement--finalists'));

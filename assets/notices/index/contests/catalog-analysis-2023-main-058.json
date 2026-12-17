@@ -2,25 +2,432 @@
   "id": "catalog-analysis-2023-main-058",
   "name": "百度之星·程序设计大赛",
   "domain": "cst.hitwh.edu.cn",
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026（第二十二届）组别与赛程已收录，2027 待官方通知",
+  "summary": "收录第二十二届（2026）百度之星程序设计大赛官方章程、通知及决赛安排：初赛（省赛）分两场线上举行（2026年8月23日、9月19日），每场报名截止为开赛前2小时；总决赛按大学组、高中组、小星星组排名，并于2026年10月17日14:00—19:00线上举行；另设面向定向合作院校的内训赛赛道（总计选拔200人进入决赛）。第二十三届（2027）通知尚未发布。",
   "stats": [
-    "附件1 · 2023 竞赛目录",
-    "全国目录",
-    "第 58 项"
+    "2026（第二十二届）",
+    "3 个总决赛组别＋内训赛赛道",
+    "官方来源"
   ],
   "entry": {
-    "href": "http://cst.hitwh.edu.cn/2025/0424/c371a194869/page.htm",
+    "href": "https://star.baidu.com/",
     "label": "打开官网"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-058-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "baidu-star-2026-university",
+      "name": "大学组",
+      "task": "总决赛组别之一：高职、本科及以上在校学生（含研究生、本科生、高职高专学生）按大学组进行成绩排名并评选总决赛金银铜奖；初赛不限年龄、国家及身份，总决赛须为具有正式全日制学籍的在校学生（以初赛报名时学籍状态为准）。个人线上参赛，初赛为3小时8道算法设计题，决赛为5小时12道题，可使用C、C++、Python、Java等语言。",
+      "entry": {
+        "href": "https://star.baidu.com/#/program-design-match2026?tab=1",
+        "label": "查看2026大赛官网"
+      },
+      "source": {
+        "label": "2026年第二十二届百度之星程序设计大赛章程（官方PDF）",
+        "href": "https://astar.baidu.com/astar_index/2026年第22届百度之星程序设计大赛章程.pdf"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（省赛）第一场（线上）",
+            "phaseId": "baidu-star-2026-university--competition",
+            "noticeId": "catalog-analysis-2023-main-058-curated-2026-charter",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-058-curated-2026-charter#baidu-star-2026-university--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://astar.baidu.com/astar_index/2026年第22届百度之星程序设计大赛章程.pdf#page=3",
+              "label": "《2026年第二十二届百度之星程序设计大赛章程》官方PDF 第3页",
+              "page": 3,
+              "excerpt": "第一场（线上）：2026年8月23日；第二场（线上）：2026年9月19日；"
+            },
+            "date": "2026-08-23"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（省赛）第二场（线上）",
+            "phaseId": "baidu-star-2026-university--competition-2",
+            "noticeId": "catalog-analysis-2023-main-058-curated-2026-charter",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-058-curated-2026-charter#baidu-star-2026-university--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://astar.baidu.com/astar_index/2026年第22届百度之星程序设计大赛章程.pdf#page=3",
+              "label": "《2026年第二十二届百度之星程序设计大赛章程》官方PDF 第3页",
+              "page": 3,
+              "excerpt": "第一场（线上）：2026年8月23日；第二场（线上）：2026年9月19日；"
+            },
+            "date": "2026-09-19"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（线上）",
+            "phaseId": "baidu-star-2026-university--national",
+            "noticeId": "catalog-analysis-2023-main-058-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-058-curated-2026-finals#baidu-star-2026-university--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://astar.baidu.com/#/news-info?tab=3&id=3B736C90E3D61052F9A7EABB9D9360BE",
+              "label": "官方公告《2026年百度之星程序设计大赛 模拟赛及决赛安排通知》（2026年10月13日）",
+              "excerpt": "决赛时间：2026年10月17日14:00—19:00"
+            },
+            "start": "2026-10-17T14:00:00+08:00",
+            "end": "2026-10-17T19:00:00+08:00"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "第一场初赛报名截止（开赛前2小时）",
+            "phaseId": "baidu-star-2026-university--registration",
+            "noticeId": "catalog-analysis-2023-main-058-curated-2026-registration",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-058-curated-2026-registration#baidu-star-2026-university--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://astar.baidu.com/astar_index/2026年第22届百度之星程序设计大赛报名缴费通知.pdf#page=2",
+              "label": "《2026年第二十二届百度之星程序设计大赛报名缴费通知》官方PDF 第2页",
+              "page": 2,
+              "excerpt": "截止时间按场次依次为2026年8月23日、9月19日开赛前2小时。"
+            },
+            "text": "2026年8月23日开赛前2小时"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "第二场初赛报名截止（开赛前2小时）",
+            "phaseId": "baidu-star-2026-university--registration-2",
+            "noticeId": "catalog-analysis-2023-main-058-curated-2026-registration",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-058-curated-2026-registration#baidu-star-2026-university--registration-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://astar.baidu.com/astar_index/2026年第22届百度之星程序设计大赛报名缴费通知.pdf#page=2",
+              "label": "《2026年第二十二届百度之星程序设计大赛报名缴费通知》官方PDF 第2页",
+              "page": 2,
+              "excerpt": "截止时间按场次依次为2026年8月23日、9月19日开赛前2小时。"
+            },
+            "text": "2026年9月19日开赛前2小时"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-058-curated-2026-charter",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-058-curated-2026-charter#baidu-star-2026-university--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-main-058-curated-2026-charter",
+          "catalog-analysis-2023-main-058-curated-2026-finals",
+          "catalog-analysis-2023-main-058-curated-2026-registration"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "baidu-star-2026-highschool",
+      "name": "高中组",
+      "task": "总决赛组别之一：高中生按高中组进行成绩排名并评选总决赛金银铜奖；初赛不限年龄、国家及身份，总决赛须为具有正式全日制学籍的在校学生（以初赛报名时学籍状态为准）。个人线上参赛，初赛与决赛均为算法设计类题型。",
+      "entry": {
+        "href": "https://star.baidu.com/#/program-design-match2026?tab=1",
+        "label": "查看2026大赛官网"
+      },
+      "source": {
+        "label": "2026年第二十二届百度之星程序设计大赛章程（官方PDF）",
+        "href": "https://astar.baidu.com/astar_index/2026年第22届百度之星程序设计大赛章程.pdf"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（省赛）第一场（线上）",
+            "phaseId": "baidu-star-2026-highschool--competition",
+            "noticeId": "catalog-analysis-2023-main-058-curated-2026-charter",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-058-curated-2026-charter#baidu-star-2026-highschool--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://astar.baidu.com/astar_index/2026年第22届百度之星程序设计大赛章程.pdf#page=3",
+              "label": "《2026年第二十二届百度之星程序设计大赛章程》官方PDF 第3页",
+              "page": 3,
+              "excerpt": "第一场（线上）：2026年8月23日；第二场（线上）：2026年9月19日；"
+            },
+            "date": "2026-08-23"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（省赛）第二场（线上）",
+            "phaseId": "baidu-star-2026-highschool--competition-2",
+            "noticeId": "catalog-analysis-2023-main-058-curated-2026-charter",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-058-curated-2026-charter#baidu-star-2026-highschool--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://astar.baidu.com/astar_index/2026年第22届百度之星程序设计大赛章程.pdf#page=3",
+              "label": "《2026年第二十二届百度之星程序设计大赛章程》官方PDF 第3页",
+              "page": 3,
+              "excerpt": "第一场（线上）：2026年8月23日；第二场（线上）：2026年9月19日；"
+            },
+            "date": "2026-09-19"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（线上）",
+            "phaseId": "baidu-star-2026-highschool--national",
+            "noticeId": "catalog-analysis-2023-main-058-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-058-curated-2026-finals#baidu-star-2026-highschool--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://astar.baidu.com/#/news-info?tab=3&id=3B736C90E3D61052F9A7EABB9D9360BE",
+              "label": "官方公告《2026年百度之星程序设计大赛 模拟赛及决赛安排通知》（2026年10月13日）",
+              "excerpt": "决赛时间：2026年10月17日14:00—19:00"
+            },
+            "start": "2026-10-17T14:00:00+08:00",
+            "end": "2026-10-17T19:00:00+08:00"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "第一场初赛报名截止（开赛前2小时）",
+            "phaseId": "baidu-star-2026-highschool--registration",
+            "noticeId": "catalog-analysis-2023-main-058-curated-2026-registration",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-058-curated-2026-registration#baidu-star-2026-highschool--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://astar.baidu.com/astar_index/2026年第22届百度之星程序设计大赛报名缴费通知.pdf#page=2",
+              "label": "《2026年第二十二届百度之星程序设计大赛报名缴费通知》官方PDF 第2页",
+              "page": 2,
+              "excerpt": "截止时间按场次依次为2026年8月23日、9月19日开赛前2小时。"
+            },
+            "text": "2026年8月23日开赛前2小时"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "第二场初赛报名截止（开赛前2小时）",
+            "phaseId": "baidu-star-2026-highschool--registration-2",
+            "noticeId": "catalog-analysis-2023-main-058-curated-2026-registration",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-058-curated-2026-registration#baidu-star-2026-highschool--registration-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://astar.baidu.com/astar_index/2026年第22届百度之星程序设计大赛报名缴费通知.pdf#page=2",
+              "label": "《2026年第二十二届百度之星程序设计大赛报名缴费通知》官方PDF 第2页",
+              "page": 2,
+              "excerpt": "截止时间按场次依次为2026年8月23日、9月19日开赛前2小时。"
+            },
+            "text": "2026年9月19日开赛前2小时"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-058-curated-2026-charter",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-058-curated-2026-charter#baidu-star-2026-highschool--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-main-058-curated-2026-charter",
+          "catalog-analysis-2023-main-058-curated-2026-finals",
+          "catalog-analysis-2023-main-058-curated-2026-registration"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "baidu-star-2026-little-star",
+      "name": "小星星组",
+      "task": "总决赛组别之一：初中、小学生分组于小星星组，按小星星组进行成绩排名并评选总决赛金银铜奖；初赛不限年龄、国家及身份，总决赛须为具有正式全日制学籍的在校学生（以初赛报名时学籍状态为准）。个人线上参赛，初赛与决赛均为算法设计类题型。",
+      "entry": {
+        "href": "https://star.baidu.com/#/program-design-match2026?tab=1",
+        "label": "查看2026大赛官网"
+      },
+      "source": {
+        "label": "2026年第二十二届百度之星程序设计大赛章程（官方PDF）",
+        "href": "https://astar.baidu.com/astar_index/2026年第22届百度之星程序设计大赛章程.pdf"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（省赛）第一场（线上）",
+            "phaseId": "baidu-star-2026-little-star--competition",
+            "noticeId": "catalog-analysis-2023-main-058-curated-2026-charter",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-058-curated-2026-charter#baidu-star-2026-little-star--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://astar.baidu.com/astar_index/2026年第22届百度之星程序设计大赛章程.pdf#page=3",
+              "label": "《2026年第二十二届百度之星程序设计大赛章程》官方PDF 第3页",
+              "page": 3,
+              "excerpt": "第一场（线上）：2026年8月23日；第二场（线上）：2026年9月19日；"
+            },
+            "date": "2026-08-23"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（省赛）第二场（线上）",
+            "phaseId": "baidu-star-2026-little-star--competition-2",
+            "noticeId": "catalog-analysis-2023-main-058-curated-2026-charter",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-058-curated-2026-charter#baidu-star-2026-little-star--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://astar.baidu.com/astar_index/2026年第22届百度之星程序设计大赛章程.pdf#page=3",
+              "label": "《2026年第二十二届百度之星程序设计大赛章程》官方PDF 第3页",
+              "page": 3,
+              "excerpt": "第一场（线上）：2026年8月23日；第二场（线上）：2026年9月19日；"
+            },
+            "date": "2026-09-19"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（线上）",
+            "phaseId": "baidu-star-2026-little-star--national",
+            "noticeId": "catalog-analysis-2023-main-058-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-058-curated-2026-finals#baidu-star-2026-little-star--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://astar.baidu.com/#/news-info?tab=3&id=3B736C90E3D61052F9A7EABB9D9360BE",
+              "label": "官方公告《2026年百度之星程序设计大赛 模拟赛及决赛安排通知》（2026年10月13日）",
+              "excerpt": "决赛时间：2026年10月17日14:00—19:00"
+            },
+            "start": "2026-10-17T14:00:00+08:00",
+            "end": "2026-10-17T19:00:00+08:00"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "第一场初赛报名截止（开赛前2小时）",
+            "phaseId": "baidu-star-2026-little-star--registration",
+            "noticeId": "catalog-analysis-2023-main-058-curated-2026-registration",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-058-curated-2026-registration#baidu-star-2026-little-star--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://astar.baidu.com/astar_index/2026年第22届百度之星程序设计大赛报名缴费通知.pdf#page=2",
+              "label": "《2026年第二十二届百度之星程序设计大赛报名缴费通知》官方PDF 第2页",
+              "page": 2,
+              "excerpt": "截止时间按场次依次为2026年8月23日、9月19日开赛前2小时。"
+            },
+            "text": "2026年8月23日开赛前2小时"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "第二场初赛报名截止（开赛前2小时）",
+            "phaseId": "baidu-star-2026-little-star--registration-2",
+            "noticeId": "catalog-analysis-2023-main-058-curated-2026-registration",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-058-curated-2026-registration#baidu-star-2026-little-star--registration-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://astar.baidu.com/astar_index/2026年第22届百度之星程序设计大赛报名缴费通知.pdf#page=2",
+              "label": "《2026年第二十二届百度之星程序设计大赛报名缴费通知》官方PDF 第2页",
+              "page": 2,
+              "excerpt": "截止时间按场次依次为2026年8月23日、9月19日开赛前2小时。"
+            },
+            "text": "2026年9月19日开赛前2小时"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-058-curated-2026-charter",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-058-curated-2026-charter#baidu-star-2026-little-star--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-main-058-curated-2026-charter",
+          "catalog-analysis-2023-main-058-curated-2026-finals",
+          "catalog-analysis-2023-main-058-curated-2026-registration"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "baidu-star-2026-internal-training",
+      "name": "内训赛赛道（人才专项赛道）",
+      "task": "百度面向定向合作院校开展的内训赛赛道：百度松果人才培养实践基地、百度菁英班、教育部-百度产学合作协同育人项目、全国高等学校计算机教育研究会编程实训基地等人才培养模块的优秀选手，可凭ICPC/CCPC/码蹄杯/百度日常周赛成绩获得百度之星人才专项赛道获奖证书，并总计选拔200人进入决赛。",
+      "entry": {
+        "href": "https://star.baidu.com/#/program-design-match2026?tab=1",
+        "label": "查看2026大赛官网"
+      },
+      "source": {
+        "label": "2026年第二十二届百度之星程序设计大赛章程（官方PDF）",
+        "href": "https://astar.baidu.com/astar_index/2026年第22届百度之星程序设计大赛章程.pdf"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（线上）",
+            "phaseId": "baidu-star-2026-internal-training--national",
+            "noticeId": "catalog-analysis-2023-main-058-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-058-curated-2026-finals#baidu-star-2026-internal-training--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://astar.baidu.com/#/news-info?tab=3&id=3B736C90E3D61052F9A7EABB9D9360BE",
+              "label": "官方公告《2026年百度之星程序设计大赛 模拟赛及决赛安排通知》（2026年10月13日）",
+              "excerpt": "决赛时间：2026年10月17日14:00—19:00"
+            },
+            "start": "2026-10-17T14:00:00+08:00",
+            "end": "2026-10-17T19:00:00+08:00"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "内训赛赛道选拔（定向合作院校，总计200人进决赛）",
+            "phaseId": "baidu-star-2026-internal-training--announcement",
+            "noticeId": "catalog-analysis-2023-main-058-curated-2026-charter",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-058-curated-2026-charter#baidu-star-2026-internal-training--announcement",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://astar.baidu.com/astar_index/2026年第22届百度之星程序设计大赛章程.pdf#page=4",
+              "label": "《2026年第二十二届百度之星程序设计大赛章程》官方PDF 第4页",
+              "page": 4,
+              "excerpt": "今年，百度将继续针对定向合作院校开展内训赛赛道。"
+            },
+            "text": "面向定向合作院校，凭ICPC/CCPC/码蹄杯/百度日常周赛成绩获得人才专项赛道获奖证书，总计选拔200人进入决赛"
+          }
+        ],
+        "examStart": "2026-10-17T14:00:00+08:00",
+        "examEnd": "2026-10-17T19:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-main-058-curated-2026-finals",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-058-curated-2026-finals#baidu-star-2026-internal-training--national",
+        "noticeIds": [
+          "catalog-analysis-2023-main-058-curated-2026-finals",
+          "catalog-analysis-2023-main-058-curated-2026-charter"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -31,8 +438,8 @@
     }
   ],
   "source": {
-    "label": "百度之星·程序设计大赛官网",
-    "href": "http://cst.hitwh.edu.cn/2025/0424/c371a194869/page.htm"
+    "label": "百度之星程序设计大赛官网",
+    "href": "https://star.baidu.com/"
   },
   "catalog": {
     "documentId": "analysis-2023-main",

@@ -4,23 +4,60 @@
     "documentId": "analysis-2023-main",
     "no": 54
   },
-  "status": "官网已配置，赛道与赛程待审核",
-  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "status": "2026（第二十届）赛道与赛程已收录，2027（第二十一届）学生赛程待官方通知",
+  "summary": "收录第二十届（2026）iCAN大学生创新创业大赛官方三大赛道：创新赛道、创业赛道、挑战赛道。创新赛道报名及材料提交为2026年4月1日—8月31日，校内赛9月1日—15日，区域赛9月19日—10月25日，全国总决赛安排在11月中下旬；创业赛道报名同期，初赛9月、复赛9—10月、全国总决赛11月中下旬；挑战赛道各赛项另行发布通知。官网已于2026年12月12日发布第21届（2027）赛区承办单位、院校负责人申报通知，属办赛组织申报，不含学生参赛赛程，故未写入2027阶段日期。",
   "entry": {
-    "href": "http://www.g-ican.com/",
+    "href": "https://www.g-ican.com/",
     "label": "打开官网"
   },
   "source": {
     "label": "iCAN大学生创新创业大赛官网",
-    "href": "http://www.g-ican.com/"
+    "href": "https://www.g-ican.com/"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-054-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "ican-2026-innovation",
+      "name": "创新赛道",
+      "task": "全国高等院校及科研院所在校学生（含本科、专科、硕士研究生、博士研究生），须以团队形式参赛，根据团队任一成员所处最高学习阶段分为高职组、本科组、研究生组，每队2—5名队员；作品须为可演示操作的产品实物，方向覆盖智慧家庭、智慧农业、智慧社区、智慧医疗、智能交通、智能教育、智能硬件、智能制造、智慧文创、智能环保。",
+      "entry": {
+        "href": "https://www.g-ican.com/news/details?id=234",
+        "label": "查看官方通知及赛道方案"
+      },
+      "source": {
+        "label": "第二十届iCAN大赛通知附件1 创新赛道方案",
+        "href": "https://ican-x.oss-cn-beijing.aliyuncs.com/files/e6020f3f-e11c-4b04-9c4a-190978bf64a9.pdf"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "ican-2026-entrepreneurship",
+      "name": "创业赛道",
+      "task": "面向全国高等院校及科研院所全日制在校学生（含本科、专科、硕士研究生、博士研究生）或毕业五年内的学生；须以使用自主完成的创新项目注册公司参赛，队长为企业创始人或核心团队成员（持股比例不低于10%），每队2—5名队员；方向包括新一代信息技术、人工智能/智能机器人、生物医药/大健康、新能源/新材料、高端装备制造、文化创意及产业创新等。",
+      "entry": {
+        "href": "https://www.g-ican.com/news/details?id=234",
+        "label": "查看官方通知及赛道方案"
+      },
+      "source": {
+        "label": "第二十届iCAN大赛通知附件2 创业赛道方案",
+        "href": "https://ican-x.oss-cn-beijing.aliyuncs.com/files/e6020f3f-e11c-4b04-9c4a-190978bf64a9.pdf"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "ican-2026-challenge",
+      "name": "挑战赛道",
+      "task": "面向全国高等院校及科研院所全日制在校学生（含本科、专科、硕士研究生、博士研究生），可个人或团队参赛；大赛联合企业发布前沿技术课程和赛题，由人工智能、机器人、商业管理、电子信息等赛项组成，各赛项命题方案、赛制及时间以组委会另行发布的挑战赛通知为准。",
+      "entry": {
+        "href": "https://www.g-ican.com/news/details?id=234",
+        "label": "查看官方通知及赛道方案"
+      },
+      "source": {
+        "label": "第二十届iCAN大赛通知附件3 挑战赛道方案",
+        "href": "https://ican-x.oss-cn-beijing.aliyuncs.com/files/e6020f3f-e11c-4b04-9c4a-190978bf64a9.pdf"
+      },
+      "modules": [],
       "override": ""
     }
   ],
@@ -99,5 +136,10 @@
         "reason": "官网地址与自动化来源由赛事官网清单同步。"
       }
     ]
-  }
+  },
+  "stats": [
+    "2026（第二十届）",
+    "3 个赛道",
+    "官方来源"
+  ]
 }

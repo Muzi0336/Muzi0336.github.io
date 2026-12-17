@@ -2,12 +2,12 @@
   "id": "catalog-analysis-2023-main-063",
   "name": "全国大学生计算机系统能力大赛",
   "domain": "compiler.educg.net",
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026 赛道与官方赛程已收录，2027 待官方通知",
+  "summary": "已按2026年全国大学生计算机系统能力大赛举办通知整理六大赛道（智能计算创新赛、智能系统创新赛、CPU设计赛、编译系统赛、操作系统赛、数据库系统赛），并收录官方竞赛平台发布的编译、操作系统、数据库、小米杯、先导杯等分赛道2026赛程；龙芯杯CPU设计赛具体日程以 cpu.xtnl.org.cn 为准，暂未收录。",
   "stats": [
-    "附件1 · 2023 竞赛目录",
-    "全国目录",
-    "第 63 项"
+    "2026",
+    "6 个赛道",
+    "官方竞赛平台赛程"
   ],
   "entry": {
     "href": "https://compiler.educg.net/",
@@ -15,12 +15,399 @@
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-063-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "csec-2026-intelligent-computing",
+      "name": "智能计算创新赛（先导杯）",
+      "task": "基于国产体系结构的智能计算创新设计；面向高校大学生，参赛队可1人、最多4人，允许跨校联合组队。",
+      "entry": {
+        "href": "https://pra.xtnl.org.cn/",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "大赛官方竞赛平台（CourseGrading）",
+        "href": "https://course.educg.net/pages/contest/index.jsp?contestCID=0&my=false&stat=1"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛",
+            "phaseId": "csec-2026-intelligent-computing--competition",
+            "noticeId": "catalog-analysis-2023-main-063-curated-2026-intelligent-computing",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-063-curated-2026-intelligent-computing#csec-2026-intelligent-computing--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://course.educg.net/pages/contest/contest.jsp?contestCID=0&contestID=dyN7ryomFdw&my=false",
+              "label": "官方竞赛平台赛程条目",
+              "excerpt": "基于国产科学智算生态的气象大模型推理部署优化 - 初赛 ------------------- 06/24 00:00 - 07/15 12:00"
+            },
+            "start": "2026-06-24T00:00:00+08:00",
+            "end": "2026-07-15T12:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "决赛",
+            "phaseId": "csec-2026-intelligent-computing--national",
+            "noticeId": "catalog-analysis-2023-main-063-curated-2026-intelligent-computing",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-063-curated-2026-intelligent-computing#csec-2026-intelligent-computing--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://course.educg.net/pages/contest/contest.jsp?contestCID=0&contestID=dyN7ryomFdw&my=false",
+              "label": "官方竞赛平台赛程条目",
+              "excerpt": "基于国产科学智算生态的气象大模型推理部署优化 - 决赛 ------------------- 08/13 09:00 - 08/13 21:00"
+            },
+            "start": "2026-08-13T09:00:00+08:00",
+            "end": "2026-08-13T21:00:00+08:00"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-063-curated-2026-intelligent-computing",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-063-curated-2026-intelligent-computing#csec-2026-intelligent-computing--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-main-063-curated-2026-intelligent-computing"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "csec-2026-intelligent-system",
+      "name": "智能系统创新赛（小米杯）",
+      "task": "智能系统创新设计；参赛对象为全国普通高等学校全日制在校本科生，要求作品具有“创新可展现”的特点。",
+      "entry": {
+        "href": "https://is.xtnl.org.cn/",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "大赛官方竞赛平台（CourseGrading）",
+        "href": "https://course.educg.net/pages/contest/index.jsp?contestCID=0&my=false&stat=1"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛",
+            "phaseId": "csec-2026-intelligent-system--competition",
+            "noticeId": "catalog-analysis-2023-main-063-curated-2026-intelligent-system",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-063-curated-2026-intelligent-system#csec-2026-intelligent-system--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://course.educg.net/pages/contest/contest.jsp?contestCID=0&contestID=y8uWyHEWHNo&my=false",
+              "label": "官方竞赛平台赛程条目",
+              "excerpt": "2026年全国大学生计算机系统能力大赛-智能系统创新设计赛-初赛 ------------------- 03/09 08:00 - 06/01 23:59"
+            },
+            "start": "2026-03-09T08:00:00+08:00",
+            "end": "2026-06-01T23:59:00+08:00"
+          }
+        ],
+        "examStart": "2026-03-09T08:00:00+08:00",
+        "examEnd": "2026-06-01T23:59:00+08:00",
+        "noticeId": "catalog-analysis-2023-main-063-curated-2026-intelligent-system",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-063-curated-2026-intelligent-system#csec-2026-intelligent-system--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-main-063-curated-2026-intelligent-system"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "csec-2026-cpu",
+      "name": "CPU设计赛（龙芯杯）",
+      "task": "设团体赛、个人赛；参赛选手应为全日制在校本科生且来自同一学校。",
+      "entry": {
+        "href": "https://cpu.xtnl.org.cn/#/",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "2026年全国大学生计算机系统能力大赛举办通知",
+        "href": "https://ci.tongji.edu.cn/a1/4a/c30674a368970/page.htm"
+      },
+      "modules": [],
       "override": ""
+    },
+    {
+      "id": "csec-2026-compiler",
+      "name": "编译系统赛",
+      "task": "分编译系统实现赛道（本科生，ARM、RISC-V 两个后端平台）和编译系统挑战赛道（本科生、研究生）；官方平台含编译系统实现赛、编译系统挑战赛及区域赛。",
+      "entry": {
+        "href": "https://compiler.educg.net/",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "大赛官方竞赛平台（CourseGrading）",
+        "href": "https://course.educg.net/pages/contest/index.jsp?contestCID=0&my=false&stat=1"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "挑战赛赛题提交截止（各赛题陆续开放）",
+            "phaseId": "csec-2026-compiler--competition",
+            "noticeId": "catalog-analysis-2023-main-063-curated-2026-compiler-challenge",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-063-curated-2026-compiler-challenge#csec-2026-compiler--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://course.educg.net/pages/contest/contest.jsp?contestCID=0&contestID=1mTsU6jaSZ0&my=false",
+              "label": "官方竞赛平台赛程条目",
+              "excerpt": "2026年编译挑战赛-面向LoongArch架构的二进制优化与布局工具 ------------------- 04/29 10:44 - 08/05 23:59"
+            },
+            "end": "2026-08-05T23:59:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（RISCV、ARM赛道）",
+            "phaseId": "csec-2026-compiler--competition",
+            "noticeId": "catalog-analysis-2023-main-063-curated-2026-compiler-implementation",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-063-curated-2026-compiler-implementation#csec-2026-compiler--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://course.educg.net/pages/contest/contest.jsp?contestCID=0&contestID=Zd6BcaiCWJ4&my=false",
+              "label": "官方竞赛平台赛程条目",
+              "excerpt": "2026年编译系统实现赛 - RISCV赛道-初赛 ------------------- 04/29 10:35 - 08/05 23:59"
+            },
+            "start": "2026-04-29T10:35:00+08:00",
+            "end": "2026-08-05T23:59:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国决赛（RISCV、ARM赛道）",
+            "phaseId": "csec-2026-compiler--national",
+            "noticeId": "catalog-analysis-2023-main-063-curated-2026-compiler-implementation",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-063-curated-2026-compiler-implementation#csec-2026-compiler--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://course.educg.net/pages/contest/contest.jsp?contestCID=0&contestID=Zd6BcaiCWJ4&my=false",
+              "label": "官方竞赛平台赛程条目",
+              "excerpt": "2026年编译系统设计赛-编译系统实现赛-决赛-RISCV赛道 ------------------- 08/19 08:30 - 08/19 17:30"
+            },
+            "start": "2026-08-19T08:30:00+08:00",
+            "end": "2026-08-19T17:30:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "挑战赛赛题决赛",
+            "phaseId": "csec-2026-compiler--national",
+            "noticeId": "catalog-analysis-2023-main-063-curated-2026-compiler-challenge",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-063-curated-2026-compiler-challenge#csec-2026-compiler--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://course.educg.net/pages/contest/contest.jsp?contestCID=0&contestID=1mTsU6jaSZ0&my=false",
+              "label": "官方竞赛平台赛程条目",
+              "excerpt": "面向LoongArch架构的二进制优化与布局工具赛题决赛提交 ------------------- 08/19 10:00 - 08/19 20:00"
+            },
+            "start": "2026-08-19T10:00:00+08:00",
+            "end": "2026-08-19T20:00:00+08:00"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-063-curated-2026-compiler-challenge",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-063-curated-2026-compiler-challenge#csec-2026-compiler--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-main-063-curated-2026-compiler-challenge",
+          "catalog-analysis-2023-main-063-curated-2026-compiler-implementation"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "csec-2026-os",
+      "name": "操作系统赛",
+      "task": "操作系统设计赛设“内核实现”和“功能挑战”两个赛道：内核实现面向本专科全日制在校生，功能挑战面向本专科及研究生。",
+      "entry": {
+        "href": "https://os.xtnl.org.cn/",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "大赛官方竞赛平台（CourseGrading）",
+        "href": "https://course.educg.net/pages/contest/index.jsp?contestCID=0&my=false&stat=1"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（OS功能挑战）",
+            "phaseId": "csec-2026-os--competition",
+            "noticeId": "catalog-analysis-2023-main-063-curated-2026-os-functional",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-063-curated-2026-os-functional#csec-2026-os--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://course.educg.net/pages/contest/contest.jsp?contestCID=0&contestID=Y8zmbRcqh1Q&my=false",
+              "label": "官方竞赛平台赛程条目",
+              "excerpt": "2026年操作系统设计赛-OS功能挑战-初赛 ------------------- 03/18 00:00 - 06/30 23:59"
+            },
+            "start": "2026-03-18T00:00:00+08:00",
+            "end": "2026-06-30T23:59:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（内核实现）",
+            "phaseId": "csec-2026-os--competition",
+            "noticeId": "catalog-analysis-2023-main-063-curated-2026-os-kernel",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-063-curated-2026-os-kernel#csec-2026-os--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://course.educg.net/pages/contest/contest.jsp?contestCID=0&contestID=Z7zWWwTfti0&my=false",
+              "label": "官方竞赛平台赛程条目",
+              "excerpt": "2026年操作系统设计赛(全国赛) 内核实现-初赛 ------------------- 03/18 00:00 - 06/30 23:59"
+            },
+            "start": "2026-03-18T00:00:00+08:00",
+            "end": "2026-06-30T23:59:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "决赛阶段1（OS功能挑战）",
+            "phaseId": "csec-2026-os--national",
+            "noticeId": "catalog-analysis-2023-main-063-curated-2026-os-functional",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-063-curated-2026-os-functional#csec-2026-os--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://course.educg.net/pages/contest/contest.jsp?contestCID=0&contestID=Y8zmbRcqh1Q&my=false",
+              "label": "官方竞赛平台赛程条目",
+              "excerpt": "2026年操作系统设计赛（全国赛 ）-OS功能挑战-决赛阶段1 ------------------- 07/17 21:51 - 08/18 23:59"
+            },
+            "start": "2026-07-17T21:51:00+08:00",
+            "end": "2026-08-18T23:59:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "线上决赛（内核实现）",
+            "phaseId": "csec-2026-os--national",
+            "noticeId": "catalog-analysis-2023-main-063-curated-2026-os-kernel",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-063-curated-2026-os-kernel#csec-2026-os--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://course.educg.net/pages/contest/contest.jsp?contestCID=0&contestID=Z7zWWwTfti0&my=false",
+              "label": "官方竞赛平台赛程条目",
+              "excerpt": "2026年操作系统设计赛(全国赛) 内核实现-线上决赛 ------------------- 07/17 22:25 - 08/18 23:59"
+            },
+            "start": "2026-07-17T22:25:00+08:00",
+            "end": "2026-08-18T23:59:00+08:00"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-063-curated-2026-os-functional",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-063-curated-2026-os-functional#csec-2026-os--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-main-063-curated-2026-os-functional",
+          "catalog-analysis-2023-main-063-curated-2026-os-kernel"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "csec-2026-db",
+      "name": "数据库系统赛",
+      "task": "数据库管理系统设计赛；面向全国普通高校全日制在校本科生，每队1~3人，同一学校参赛队数不限，不可跨校组队。",
+      "entry": {
+        "href": "https://db.educg.net/",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "大赛官方竞赛平台（CourseGrading）",
+        "href": "https://course.educg.net/pages/contest/index.jsp?contestCID=0&my=false&stat=1"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛",
+            "phaseId": "csec-2026-db--competition",
+            "noticeId": "catalog-analysis-2023-main-063-curated-2026-database",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-063-curated-2026-database#csec-2026-db--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://course.educg.net/pages/contest/contest.jsp?contestCID=0&contestID=6gutcJNDUrw&my=false",
+              "label": "官方竞赛平台赛程条目",
+              "excerpt": "2026年数据库管理系统设计赛-初赛 ------------------- 05/20 10:03 - 07/13 23:59"
+            },
+            "start": "2026-05-20T10:03:00+08:00",
+            "end": "2026-07-13T23:59:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "决赛（线上作品提交与并发测试）",
+            "phaseId": "csec-2026-db--national",
+            "noticeId": "catalog-analysis-2023-main-063-curated-2026-database",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-063-curated-2026-database#csec-2026-db--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://course.educg.net/pages/contest/contest.jsp?contestCID=0&contestID=6gutcJNDUrw&my=false",
+              "label": "官方竞赛平台赛程条目",
+              "excerpt": "2026年数据库管理系统设计赛-决赛 ------------------- 07/27 12:00 - 08/15 23:59"
+            },
+            "start": "2026-07-27T12:00:00+08:00",
+            "end": "2026-08-15T23:59:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "线下决赛",
+            "phaseId": "csec-2026-db--national-2",
+            "noticeId": "catalog-analysis-2023-main-063-curated-2026-database",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-063-curated-2026-database#csec-2026-db--national-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://course.educg.net/pages/contest/contest.jsp?contestCID=0&contestID=6gutcJNDUrw&my=false",
+              "label": "官方竞赛平台赛程条目",
+              "excerpt": "2026年数据库管理系统设计赛-线下决赛 ------------------- 08/17 14:00 - 08/17 18:00"
+            },
+            "start": "2026-08-17T14:00:00+08:00",
+            "end": "2026-08-17T18:00:00+08:00"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-063-curated-2026-database",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-063-curated-2026-database#csec-2026-db--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-main-063-curated-2026-database"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -31,8 +418,8 @@
     }
   ],
   "source": {
-    "label": "届次依据通知",
-    "href": "https://www.nscscc.com/?paged=2"
+    "label": "全国大学生计算机系统能力大赛官方竞赛平台",
+    "href": "https://course.educg.net/pages/contest/index.jsp?contestCID=0&my=false&stat=1"
   },
   "catalog": {
     "documentId": "analysis-2023-main",

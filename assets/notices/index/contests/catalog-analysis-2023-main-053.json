@@ -2,12 +2,12 @@
   "id": "catalog-analysis-2023-main-053",
   "name": "“21世纪杯”全国英语演讲比赛",
   "domain": "contest.i21st.cn",
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026（第31届）赛道与赛程已收录，2027 待官方通知",
+  "summary": "收录2026年第31届中国日报社“21世纪杯”全国英语演讲比赛及同期青年组官方赛道与赛程：大学组报名和校园选拔赛/地区初赛为2026年1—4月、地区半决赛/决赛为4—7月；青年组报名和初赛为1—4月、网络决赛和单位选拔赛为7—8月；两组全国总决赛实际于2026年11月24日—28日在天津举行（原通知拟2026年10月）。官网另设国际组（BRESC）入口，第八届“一带一路”青少年英语演讲比赛全球总决赛同期举行。第32届（2027）通知尚未发布。",
   "stats": [
-    "附件1 · 2023 竞赛目录",
-    "全国目录",
-    "第 53 项"
+    "2026（第31届）",
+    "3 个组别/赛道",
+    "官方来源"
   ],
   "entry": {
     "href": "https://contest.i21st.cn/",
@@ -15,12 +15,205 @@
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-053-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "i21st-2026-college",
+      "name": "大学组",
+      "task": "第31届中国日报社“21世纪杯”全国英语演讲比赛大学组：面向国家承认的具有高等学历教育招生资格的普通高等学校在校本、专科学生（年龄、专业不限，须为中国国籍）；个人报名并提交已备演讲演讲稿及演讲录像，经校园选拔赛/地区初赛、地区半决赛/决赛晋级全国半决赛/总决赛。",
+      "entry": {
+        "href": "https://contest.i21st.cn/college/",
+        "label": "查看大学组官网"
+      },
+      "source": {
+        "label": "第31届中国日报社“21世纪杯”全国英语演讲比赛通知",
+        "href": "https://contest.i21st.cn/college/article/6991.html"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（大学组，实际举办）",
+            "phaseId": "i21st-2026-college--national",
+            "noticeId": "catalog-analysis-2023-main-053-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-053-curated-2026-finals#i21st-2026-college--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://contest.i21st.cn/college/article/7101.html",
+              "label": "官方赛事报道（2026年12月1日发布）",
+              "excerpt": "11月24日至11月28日，由中国日报社指导、21世纪报社主办的第31届中国日报社“21世纪杯”全国英语演讲比赛总决赛暨第八届“一带一路”青少年英语演讲比赛全球总决赛在天津成功举办。"
+            },
+            "start": "2026-11-24",
+            "end": "2026-11-28"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "地区半决赛/决赛",
+            "phaseId": "i21st-2026-college--competition",
+            "noticeId": "catalog-analysis-2023-main-053-curated-2026-college",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-053-curated-2026-college#i21st-2026-college--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://contest.i21st.cn/college/article/6991.html",
+              "label": "第31届大学组通知原文",
+              "excerpt": "2．地区半决赛/决赛：2026年4月 ~ 7月"
+            },
+            "text": "2026年4月~7月"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名和校园选拔赛/地区初赛",
+            "phaseId": "i21st-2026-college--registration",
+            "noticeId": "catalog-analysis-2023-main-053-curated-2026-college",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-053-curated-2026-college#i21st-2026-college--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://contest.i21st.cn/college/article/6991.html",
+              "label": "第31届大学组通知原文",
+              "excerpt": "1．报名和校园选拔赛/地区初赛：2026年1月 ~ 4月"
+            },
+            "text": "2026年1月~4月"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-053-curated-2026-finals",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-053-curated-2026-finals#i21st-2026-college--national",
+        "noticeIds": [
+          "catalog-analysis-2023-main-053-curated-2026-finals",
+          "catalog-analysis-2023-main-053-curated-2026-college"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "i21st-2026-youth",
+      "name": "青年组",
+      "task": "第九届中国日报社“21世纪杯”全国青年英语演讲比赛（官网“青年组”）：面向全国范围内18周岁以上（含18周岁）的在读人员（硕士研究生、博士、博士后）及社会在职人士（须为中国国籍）；个人报名并上传已备演讲作品，经报名和初赛、网络决赛和单位选拔赛晋级全国总决赛。",
+      "entry": {
+        "href": "https://contest.i21st.cn/youth/",
+        "label": "查看青年组官网"
+      },
+      "source": {
+        "label": "第九届中国日报社“21世纪杯”全国青年英语演讲比赛通知",
+        "href": "https://contest.i21st.cn/youth/article/6992.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（青年组，实际举办）",
+            "phaseId": "i21st-2026-youth--national",
+            "noticeId": "catalog-analysis-2023-main-053-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-053-curated-2026-finals#i21st-2026-youth--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://contest.i21st.cn/college/article/7101.html",
+              "label": "官方赛事报道（2026年12月1日发布）",
+              "excerpt": "11月24日至11月28日，由中国日报社指导、21世纪报社主办的第31届中国日报社“21世纪杯”全国英语演讲比赛总决赛暨第八届“一带一路”青少年英语演讲比赛全球总决赛在天津成功举办。"
+            },
+            "start": "2026-11-24",
+            "end": "2026-11-28"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "网络决赛和单位选拔赛",
+            "phaseId": "i21st-2026-youth--competition",
+            "noticeId": "catalog-analysis-2023-main-053-curated-2026-youth",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-053-curated-2026-youth#i21st-2026-youth--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://contest.i21st.cn/youth/article/6992.html",
+              "label": "第九届全国青年英语演讲比赛通知原文",
+              "excerpt": "2．网络决赛和单位选拔赛：2026年7月 ~ 8月"
+            },
+            "text": "2026年7月~8月"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名和初赛",
+            "phaseId": "i21st-2026-youth--registration",
+            "noticeId": "catalog-analysis-2023-main-053-curated-2026-youth",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-053-curated-2026-youth#i21st-2026-youth--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://contest.i21st.cn/youth/article/6992.html",
+              "label": "第九届全国青年英语演讲比赛通知原文",
+              "excerpt": "1．报名和初赛：2026年1月 ~ 4月"
+            },
+            "text": "2026年1月~4月"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-053-curated-2026-finals",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-053-curated-2026-finals#i21st-2026-youth--national",
+        "noticeIds": [
+          "catalog-analysis-2023-main-053-curated-2026-finals",
+          "catalog-analysis-2023-main-053-curated-2026-youth"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "i21st-2026-international",
+      "name": "国际组",
+      "task": "官网“国际组”入口（BRESC英文站）面向全球青少年的国际演讲交流组别；官方英文站介绍其始于2019年，致力于搭建各国青少年互动学习平台。第31届大赛总决赛期间，第八届“一带一路”青少年英语演讲比赛全球总决赛同期在天津举行。",
+      "entry": {
+        "href": "https://bresc.i21st.cn/",
+        "label": "查看国际组官网（英文）"
+      },
+      "source": {
+        "label": "BRESC官方英文站（“21世纪杯”官网国际组入口）",
+        "href": "https://bresc.i21st.cn/"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "国际组全球总决赛（第八届“一带一路”青少年英语演讲比赛）",
+            "phaseId": "i21st-2026-international--national",
+            "noticeId": "catalog-analysis-2023-main-053-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-053-curated-2026-finals#i21st-2026-international--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://contest.i21st.cn/college/article/7101.html",
+              "label": "官方赛事报道（2026年12月1日发布）",
+              "excerpt": "11月24日至11月28日，由中国日报社指导、21世纪报社主办的第31届中国日报社“21世纪杯”全国英语演讲比赛总决赛暨第八届“一带一路”青少年英语演讲比赛全球总决赛在天津成功举办。"
+            },
+            "start": "2026-11-24",
+            "end": "2026-11-28"
+          }
+        ],
+        "examStart": "2026-11-24",
+        "examEnd": "2026-11-28",
+        "noticeId": "catalog-analysis-2023-main-053-curated-2026-finals",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-053-curated-2026-finals#i21st-2026-international--national",
+        "noticeIds": [
+          "catalog-analysis-2023-main-053-curated-2026-finals"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -31,8 +224,8 @@
     }
   ],
   "source": {
-    "label": "届次依据通知",
-    "href": "http://contest.i21st.cn/primary/article.php?aid=7101"
+    "label": "“21世纪杯”全国英语演讲比赛官方网站",
+    "href": "https://contest.i21st.cn/"
   },
   "catalog": {
     "documentId": "analysis-2023-main",

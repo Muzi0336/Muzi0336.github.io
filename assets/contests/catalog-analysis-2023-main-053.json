@@ -4,15 +4,15 @@
     "documentId": "analysis-2023-main",
     "no": 53
   },
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026（第31届）赛道与赛程已收录，2027 待官方通知",
+  "summary": "收录2026年第31届中国日报社“21世纪杯”全国英语演讲比赛及同期青年组官方赛道与赛程：大学组报名和校园选拔赛/地区初赛为2026年1—4月、地区半决赛/决赛为4—7月；青年组报名和初赛为1—4月、网络决赛和单位选拔赛为7—8月；两组全国总决赛实际于2026年11月24日—28日在天津举行（原通知拟2026年10月）。官网另设国际组（BRESC）入口，第八届“一带一路”青少年英语演讲比赛全球总决赛同期举行。第32届（2027）通知尚未发布。",
   "entry": {
     "href": "https://contest.i21st.cn/",
     "label": "打开官网"
   },
   "source": {
-    "label": "届次依据通知",
-    "href": "http://contest.i21st.cn/primary/article.php?aid=7101"
+    "label": "“21世纪杯”全国英语演讲比赛官方网站",
+    "href": "https://contest.i21st.cn/"
   },
   "automation": {
     "sources": [
@@ -135,12 +135,54 @@
   "spreadsheetEvidence": "http://contest.i21st.cn/primary/article.php?aid=7101",
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-053-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "i21st-2026-college",
+      "name": "大学组",
+      "task": "第31届中国日报社“21世纪杯”全国英语演讲比赛大学组：面向国家承认的具有高等学历教育招生资格的普通高等学校在校本、专科学生（年龄、专业不限，须为中国国籍）；个人报名并提交已备演讲演讲稿及演讲录像，经校园选拔赛/地区初赛、地区半决赛/决赛晋级全国半决赛/总决赛。",
+      "entry": {
+        "href": "https://contest.i21st.cn/college/",
+        "label": "查看大学组官网"
+      },
+      "source": {
+        "label": "第31届中国日报社“21世纪杯”全国英语演讲比赛通知",
+        "href": "https://contest.i21st.cn/college/article/6991.html"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "i21st-2026-youth",
+      "name": "青年组",
+      "task": "第九届中国日报社“21世纪杯”全国青年英语演讲比赛（官网“青年组”）：面向全国范围内18周岁以上（含18周岁）的在读人员（硕士研究生、博士、博士后）及社会在职人士（须为中国国籍）；个人报名并上传已备演讲作品，经报名和初赛、网络决赛和单位选拔赛晋级全国总决赛。",
+      "entry": {
+        "href": "https://contest.i21st.cn/youth/",
+        "label": "查看青年组官网"
+      },
+      "source": {
+        "label": "第九届中国日报社“21世纪杯”全国青年英语演讲比赛通知",
+        "href": "https://contest.i21st.cn/youth/article/6992.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "i21st-2026-international",
+      "name": "国际组",
+      "task": "官网“国际组”入口（BRESC英文站）面向全球青少年的国际演讲交流组别；官方英文站介绍其始于2019年，致力于搭建各国青少年互动学习平台。第31届大赛总决赛期间，第八届“一带一路”青少年英语演讲比赛全球总决赛同期在天津举行。",
+      "entry": {
+        "href": "https://bresc.i21st.cn/",
+        "label": "查看国际组官网（英文）"
+      },
+      "source": {
+        "label": "BRESC官方英文站（“21世纪杯”官网国际组入口）",
+        "href": "https://bresc.i21st.cn/"
+      },
+      "modules": [],
       "override": ""
     }
+  ],
+  "stats": [
+    "2026（第31届）",
+    "3 个组别/赛道",
+    "官方来源"
   ]
 }

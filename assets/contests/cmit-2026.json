@@ -3,11 +3,11 @@
   "name": "第十四届全国大学生数字媒体科技作品及创意竞赛（CMIT）",
   "domain": "全国赛事",
   "status": "2026 赛季已结束",
-  "summary": "2026 年 CMIT 主赛道报名及作品提交截止 10 月 23 日；总决赛 11 月 27—29 日。设指定命题、自主选题与专项赛道。",
+  "summary": "2026 年 CMIT 主赛道报名及作品提交截止 10 月 23 日 23:59:59，总决赛 11 月 27—29 日；另设“超级个体（OPC）·数字新消费”专项赛与国际专项赛，报名及作品提交截止 11 月 6 日 23:59:59，专项选拔赛评审于 11 月 6—15 日进行，全国总决赛同为 11 月 27—29 日。",
   "stats": [
     "第十四届",
     "2026",
-    "主赛道 + 专项"
+    "主赛道 + 2 项专项赛"
   ],
   "entry": {
     "href": "https://www.cmit.cn/",
@@ -34,20 +34,39 @@
       "override": ""
     },
     {
-      "id": "cmit-2026-special",
-      "name": "专项赛道",
-      "task": "超级个体（OPC）·数字新消费专项赛、国际专项赛；截止时间存在官网公告口径冲突",
+      "id": "cmit-2026-opc",
+      "name": "超级个体（OPC）·数字新消费专项赛",
+      "task": "每队 1—5 名学生、1—2 名指导教师；设智能终端与可穿戴消费、智能机器人与具身智能服务、智能网联汽车与智慧出行、智慧生活与沉浸式新消费、OPC 工具与超级个体创新创业服务五个命题方向；专项选拔赛 → 全国总决赛，不设校赛、不占校赛名额",
       "entry": {
-        "href": "https://www.cmit.cn/",
-        "label": "查看专项赛指南"
+        "href": "https://www.cmit.cn/uploadfile/2026/1012/45828.html",
+        "label": "查看 OPC 专项赛通知"
       },
       "detail": {
-        "href": "https://www.cmit.cn/html/tongzhigonggao/show-144-45835-1.html",
-        "label": "查看材料提交规范"
+        "href": "https://www.cmit.cn/uploadfile/2026/1012/45828.html",
+        "label": "查看 OPC 专项赛赛程"
       },
       "source": {
-        "label": "CMIT 官网",
-        "href": "https://www.cmit.cn/"
+        "label": "数媒竞赛网 · OPC 专项赛",
+        "href": "https://www.cmit.cn/uploadfile/2026/1012/45828.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "cmit-2026-international",
+      "name": "国际专项赛",
+      "task": "每队 1—5 名学生、1—2 名指导教师；面向境外高校在校生、来华留学生及中外学生国际联合组队（国际成员比例原则上不低于 30%）；围绕数字赋能·文明互鉴设六个方向；专项选拔赛 → 全国总决赛，不设校赛、不占校赛名额",
+      "entry": {
+        "href": "https://www.cmit.cn/uploadfile/2026/1012/45827.html",
+        "label": "查看国际专项赛通知"
+      },
+      "detail": {
+        "href": "https://www.cmit.cn/uploadfile/2026/1012/45827.html",
+        "label": "查看国际专项赛赛程"
+      },
+      "source": {
+        "label": "数媒竞赛网 · 国际专项赛",
+        "href": "https://www.cmit.cn/uploadfile/2026/1012/45827.html"
       },
       "modules": [],
       "override": ""

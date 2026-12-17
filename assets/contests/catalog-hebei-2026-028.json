@@ -4,23 +4,60 @@
     "documentId": "hebei-2026",
     "no": 28
   },
-  "status": "官网已配置，赛道与赛程待审核",
-  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "status": "2026 赛程已收录，2027 待官方通知",
+  "summary": "2026年“高教社杯”河北省大学生“用外语讲好中国故事”短视频比赛以“五年之约，青春共赴”为主题，由河北省教育厅主办，设“足迹：新征程”“科技：新镜像”“聚力：新赛场”三个创作板块；学生须在高等教育出版社赛事平台注册并上传英语短视频，作品上传于2026年5月20日9:00截止，省级获奖名单于2026年8月24日公布。",
   "entry": {
-    "href": "https://tsc.edu.cn/col/1687742675056/2026/09/11/1789102828239.html",
-    "label": "查看届次依据"
+    "href": "https://icontest.hep.com.cn/",
+    "label": "打开大赛官网"
   },
   "source": {
-    "label": "届次依据通知",
-    "href": "https://tsc.edu.cn/col/1687742675056/2026/09/11/1789102828239.html"
+    "label": "高等教育出版社赛事平台（高教社杯短视频比赛官网）",
+    "href": "https://icontest.hep.com.cn/"
   },
   "tracks": [
     {
-      "id": "catalog-hebei-2026-028-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "hebei-waiyu-2026-xinzhengcheng",
+      "name": "足迹：新征程",
+      "task": "围绕长征精神传承、“十四五”身边变化、对下一个五年的期待、科研攻关与乡村振兴等平凡奋斗者故事创作英语短视频；视频 4—6 分钟，配中英双语字幕。",
+      "entry": {
+        "href": "https://icontest.hep.com.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "2026年比赛实施方案（河北经贸大学经济管理学院文法系发布）",
+        "href": "https://jgwfx.hueb.edu.cn/col/1742266480410/2026/03/27/1774610690738.html"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "hebei-waiyu-2026-xinyingxiang",
+      "name": "科技：新镜像",
+      "task": "聚焦人工智能、大数据等前沿科技与中华文明的创造性融合，用英语短视频呈现科技赋能文化传承创新与文明交流互鉴；视频 4—6 分钟，配中英双语字幕。",
+      "entry": {
+        "href": "https://icontest.hep.com.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "2026年比赛实施方案（河北经贸大学经济管理学院文法系发布）",
+        "href": "https://jgwfx.hueb.edu.cn/col/1742266480410/2026/03/27/1774610690738.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "hebei-waiyu-2026-xinsaichang",
+      "name": "聚力：新赛场",
+      "task": "记录“村BA”“城超”、广场舞、马拉松等群众体育的蓬勃生机与体育促进民心相通的故事；视频 4—6 分钟，配中英双语字幕。",
+      "entry": {
+        "href": "https://icontest.hep.com.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "2026年比赛实施方案（河北经贸大学经济管理学院文法系发布）",
+        "href": "https://jgwfx.hueb.edu.cn/col/1742266480410/2026/03/27/1774610690738.html"
+      },
+      "modules": [],
       "override": ""
     }
   ],
@@ -99,5 +136,10 @@
         "reason": "官网清单未提供官网，使用届次依据通知作为次级来源，等待官网补充。"
       }
     ]
-  }
+  },
+  "stats": [
+    "2026",
+    "3 个创作板块",
+    "官方来源"
+  ]
 }

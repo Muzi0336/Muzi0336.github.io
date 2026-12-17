@@ -4,8 +4,8 @@
     "documentId": "analysis-2023-main",
     "no": 68
   },
-  "status": "官方公告采集中，赛道与赛程待审核",
-  "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
+  "status": "2026 组别与赛程框架已收录，2027 待官方通知",
+  "summary": "已按大赛官网2026年第十二届通知整理本科生组、研究生组两个组别及年度赛程框架：各校选拔推荐省赛队伍5月17日前，省赛6月中旬（各赛区自定），国赛通讯与会议评审7月—8月，现场答辩另行通知。官网《国赛现场答辩赛的通知》正文未公开抽取到具体日期，故未写入确切答辩日；2027年通知尚未发布。",
   "entry": {
     "href": "https://www.cmathc.org.cn/tjjmds/",
     "label": "打开官网"
@@ -94,12 +94,39 @@
   "domain": "www.cmathc.org.cn",
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-068-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "tjjmds-2026-undergrad",
+      "name": "本科生组",
+      "task": "面向全日制在校本科生，专业不限；每队3人组队、不可跨校、每队1名指导教师，围绕大赛主题“服务国家战略 创新统计赋能”自拟题目撰写论文，本科生与研究生单独组队、不可跨组别组队。",
+      "entry": {
+        "href": "https://www.cmathc.org.cn/tjjmds/",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "全国大学生统计建模大赛官网《关于举办2026年（第十二届）全国大学生统计建模大赛的通知》",
+        "href": "https://www.cmathc.org.cn/tjjmds/news/412.html"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "tjjmds-2026-grad",
+      "name": "研究生组",
+      "task": "面向全日制在校研究生，专业不限；每队3人组队、不可跨校、每队1名指导教师，围绕大赛主题“服务国家战略 创新统计赋能”自拟题目撰写论文，本科生与研究生单独组队、不可跨组别组队。",
+      "entry": {
+        "href": "https://www.cmathc.org.cn/tjjmds/",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "全国大学生统计建模大赛官网《关于举办2026年（第十二届）全国大学生统计建模大赛的通知》",
+        "href": "https://www.cmathc.org.cn/tjjmds/news/412.html"
+      },
+      "modules": [],
       "override": ""
     }
+  ],
+  "stats": [
+    "2026",
+    "2 个组别",
+    "官方通知"
   ]
 }

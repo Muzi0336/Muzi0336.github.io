@@ -327,26 +327,78 @@
       "schedule": {
         "events": [
           {
-            "type": "registration",
-            "phase": "registration",
-            "label": "2026年全国高校计算机能力挑战赛官网赛程",
-            "phaseId": "ncccu-2026-official--lanqiao-visual-design--registration",
-            "noticeId": "ncccu-2026-official",
-            "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#ncccu-2026-official--lanqiao-visual-design--registration",
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "选拔赛奖项发布",
+            "phaseId": "lanqiao-visual-design--announcement--announcement-announcement-item",
+            "noticeId": "lanqiao-visual-design-official",
+            "noticeHref": "assets/notices/detail.html?id=lanqiao-visual-design-official#lanqiao-visual-design--announcement--announcement-announcement-item",
             "status": "active",
             "countdownEligible": false,
             "evidence": {
               "kind": "official-notice",
-              "locator": "https://www.ncccu.org.cn/",
-              "label": "官方公告原文"
+              "locator": "https://design.lanqiao.cn/",
+              "label": "蓝桥杯设计赛官网 · 第十八届赛事日程",
+              "excerpt": "18届赛事日程：2026年10月-2027年4月；2027年5月；2027年5月-6月；2027年6月"
             },
-            "text": "数字媒体创新设计赛报名及作品提交截止 2026-11-19；Office高级应用赛及程序设计挑战赛报名截止 2026-11-25；Office高级应用赛区域赛省赛 2026-11-28；程序设计挑战赛区域赛省赛 2026-11-29"
+            "text": "2027 年 5 月—6 月"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "决赛奖项发布",
+            "phaseId": "lanqiao-visual-design--announcement--award-announcement-item",
+            "noticeId": "lanqiao-visual-design-official",
+            "noticeHref": "assets/notices/detail.html?id=lanqiao-visual-design-official#lanqiao-visual-design--announcement--award-announcement-item",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://design.lanqiao.cn/",
+              "label": "蓝桥杯设计赛官网 · 第十八届赛事日程",
+              "excerpt": "18届赛事日程：2026年10月-2027年4月；2027年5月；2027年5月-6月；2027年6月"
+            },
+            "text": "2027 年 6 月"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "奖项评审",
+            "phaseId": "lanqiao-visual-design--announcement--qualification-announcement-item",
+            "noticeId": "lanqiao-visual-design-official",
+            "noticeHref": "assets/notices/detail.html?id=lanqiao-visual-design-official#lanqiao-visual-design--announcement--qualification-announcement-item",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://design.lanqiao.cn/",
+              "label": "蓝桥杯设计赛官网 · 第十八届赛事日程",
+              "excerpt": "18届赛事日程：2026年10月-2027年4月；2027年5月；2027年5月-6月；2027年6月"
+            },
+            "text": "2027 年 5 月"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名时间",
+            "phaseId": "lanqiao-visual-design--registration--registration-registration-item",
+            "noticeId": "lanqiao-visual-design-official",
+            "noticeHref": "assets/notices/detail.html?id=lanqiao-visual-design-official#lanqiao-visual-design--registration--registration-registration-item",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://design.lanqiao.cn/",
+              "label": "蓝桥杯设计赛官网 · 第十八届赛事日程",
+              "excerpt": "18届赛事日程：2026年10月-2027年4月；2027年5月；2027年5月-6月；2027年6月"
+            },
+            "text": "2026 年 10 月—2027 年 4 月"
           }
         ],
-        "noticeId": "ncccu-2026-official",
-        "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#ncccu-2026-official--lanqiao-visual-design--registration",
+        "noticeId": "lanqiao-visual-design-official",
+        "noticeHref": "assets/notices/detail.html?id=lanqiao-visual-design-official#lanqiao-visual-design--announcement--announcement-announcement-item",
         "noticeIds": [
-          "ncccu-2026-official"
+          "lanqiao-visual-design-official"
         ],
         "note": "赛程由公告档案中的当前有效阶段生成。"
       }

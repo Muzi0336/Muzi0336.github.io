@@ -4,23 +4,45 @@
     "documentId": "analysis-2023-main",
     "no": 65
   },
-  "status": "官网已配置，赛道与赛程待审核",
-  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "status": "2026 赛道与主赛道赛程已收录，2027 待官方通知",
+  "summary": "已按2026年（第十三届）全国大学生物联网设计竞赛通知整理主赛道（本科生、研究生及混合组队）与独立评审的高职赛道，并收录主赛道报名、作品提交、分赛区评审/决赛与全国总决赛时间。竞赛官网 iot.sjtu.edu.cn 抓取时连接超时，赛程依据官网通知PDF索引及高校官方转发的同一通知全文核对。",
   "entry": {
-    "href": "https://developer.huaweicloud.com/college/wulianwang.html",
+    "href": "https://iot.sjtu.edu.cn/",
     "label": "打开官网"
   },
   "source": {
-    "label": "全国大学生物联网设计竞赛官网",
-    "href": "https://developer.huaweicloud.com/college/wulianwang.html"
+    "label": "2026年全国大学生物联网设计竞赛通知（官方PDF）",
+    "href": "https://iot.sjtu.edu.cn/ueditor/net/upload/file/20260326/6391013243710844328303068.pdf"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-065-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "iot-2026-main",
+      "name": "主赛道（本科生、研究生及混合组队）",
+      "task": "面向普通高校全日制在校学生，本科生、研究生可单独或混合组队（每队学生不超过4人、指导教师不超过2人）；可选择企业命题赛道或自拟物联网应用主题，按线上预赛、分赛区决赛、全国总决赛晋级。",
+      "entry": {
+        "href": "https://iot.sjtu.edu.cn/",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "2026年全国大学生物联网设计竞赛通知（官方PDF）",
+        "href": "https://iot.sjtu.edu.cn/ueditor/net/upload/file/20260326/6391013243710844328303068.pdf"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "iot-2026-vocational",
+      "name": "高职赛道",
+      "task": "专门面向职业学校全日制在校学生，独立安排评审；参赛队须基于物联网技术完成应用设计方案与实物演示。",
+      "entry": {
+        "href": "https://iot.sjtu.edu.cn/",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "2026年全国大学生物联网设计竞赛通知（官方PDF）",
+        "href": "https://iot.sjtu.edu.cn/ueditor/net/upload/file/20260326/6391013243710844328303068.pdf"
+      },
+      "modules": [],
       "override": ""
     }
   ],
@@ -147,5 +169,10 @@
         "reason": "官网地址与自动化来源由赛事官网清单同步。"
       }
     ]
-  }
+  },
+  "stats": [
+    "2026",
+    "2 个赛道",
+    "官方通知（PDF）"
+  ]
 }

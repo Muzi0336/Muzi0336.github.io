@@ -2,25 +2,145 @@
   "id": "catalog-analysis-2023-main-055",
   "name": "“工行杯”全国大学生金融科技创新大赛",
   "domain": "www.gonghangbei.com",
-  "status": "官网已配置，赛道与赛程待审核",
-  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "status": "2026（第十七届）赛道与赛程已收录，2027 待官方通知",
+  "summary": "收录第十七届（2026）“工行杯”全国大学生金融科技创新大赛官方赛道与赛程：主体赛面向境内外高校在校本科生、硕士研究生、博士研究生，设十大金融科技创新方向。大赛2026年5月启动，省赛安排在10月、全国半决赛11月、全国总决赛12月；官方重要通知明确作品提交截止中国大陆地区2026年10月8日24:00、中国港澳台地区2026年10月19日24:00。第十八届（2027）通知尚未发布。",
   "stats": [
-    "附件1 · 2023 竞赛目录",
-    "全国目录",
-    "第 55 项"
+    "2026（第十七届）",
+    "1 个主体赛",
+    "官方来源"
   ],
   "entry": {
-    "href": "https://www.gonghangbei.com/index/Lists/index.html?id=1",
+    "href": "https://www.gonghangbei.com/",
     "label": "打开官网"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-055-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "icbc-2026-fintech",
+      "name": "金融科技创新作品赛（主体赛）",
+      "task": "面向境内外高等院校在校本科生、硕士研究生、博士研究生的金融科技创新作品赛，参赛作品可由个人或团队（团队总人数不超过3人）完成，每名参赛选手最多提交一个作品；设科技金融、绿色金融、普惠金融、养老金融、数字金融及金融安全服务、特色金融服务、财富管理服务、青年群体服务、开放创新服务等十大参赛方向，分省赛、全国半决赛、全国总决赛晋级。",
+      "entry": {
+        "href": "https://www.gonghangbei.com/dsjs.html",
+        "label": "查看大赛介绍"
+      },
+      "source": {
+        "label": "第十七届“工行杯”全国大学生金融科技创新大赛官网·大赛介绍",
+        "href": "https://www.gonghangbei.com/index/Lists/index.html?id=1"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "作品提交截止（中国大陆地区，2026年10月8日24:00）",
+            "phaseId": "icbc-2026-fintech--submission",
+            "noticeId": "catalog-analysis-2023-main-055-curated-2026-deadline",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-055-curated-2026-deadline#icbc-2026-fintech--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.gonghangbei.com/index/Details/index.html?id=131",
+              "label": "官方重要通知《作品提交截止日期》（2026年9月20日）",
+              "excerpt": "中国大陆地区：2026年10月8日 24:00截止"
+            },
+            "at": "2026-10-08T24:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "作品提交截止（中国港澳台地区，2026年10月19日24:00）",
+            "phaseId": "icbc-2026-fintech--submission-2",
+            "noticeId": "catalog-analysis-2023-main-055-curated-2026-deadline",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-055-curated-2026-deadline#icbc-2026-fintech--submission-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.gonghangbei.com/index/Details/index.html?id=131",
+              "label": "官方重要通知《作品提交截止日期》（2026年9月20日）",
+              "excerpt": "中国港澳台地区：2026年10月19日 24:00截止"
+            },
+            "at": "2026-10-19T24:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省赛阶段",
+            "phaseId": "icbc-2026-fintech--competition",
+            "noticeId": "catalog-analysis-2023-main-055-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-055-curated-2026#icbc-2026-fintech--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.gonghangbei.com/index/Details/index.html?id=130",
+              "label": "官方启动公告《第十七届“工行杯”全国大学生金融科技创新大赛正式启动！》（2026年5月27日）",
+              "excerpt": "省赛阶段\n2026年10月"
+            },
+            "text": "2026年10月"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "全国半决赛",
+            "phaseId": "icbc-2026-fintech--competition-2",
+            "noticeId": "catalog-analysis-2023-main-055-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-055-curated-2026#icbc-2026-fintech--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.gonghangbei.com/index/Details/index.html?id=130",
+              "label": "官方启动公告《第十七届“工行杯”全国大学生金融科技创新大赛正式启动！》（2026年5月27日）",
+              "excerpt": "全国半决赛\n2026年11月"
+            },
+            "text": "2026年11月"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛",
+            "phaseId": "icbc-2026-fintech--national",
+            "noticeId": "catalog-analysis-2023-main-055-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-055-curated-2026#icbc-2026-fintech--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.gonghangbei.com/index/Details/index.html?id=130",
+              "label": "官方启动公告《第十七届“工行杯”全国大学生金融科技创新大赛正式启动！》（2026年5月27日）",
+              "excerpt": "全国总决赛\n2026年12月"
+            },
+            "text": "2026年12月"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "大赛启动（开始报名）",
+            "phaseId": "icbc-2026-fintech--registration",
+            "noticeId": "catalog-analysis-2023-main-055-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-055-curated-2026#icbc-2026-fintech--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.gonghangbei.com/index/Details/index.html?id=130",
+              "label": "官方启动公告《第十七届“工行杯”全国大学生金融科技创新大赛正式启动！》（2026年5月27日）",
+              "excerpt": "大赛启动\n2026年5月"
+            },
+            "text": "2026年5月"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-055-curated-2026-deadline",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-055-curated-2026-deadline#icbc-2026-fintech--submission",
+        "noticeIds": [
+          "catalog-analysis-2023-main-055-curated-2026-deadline",
+          "catalog-analysis-2023-main-055-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -32,7 +152,7 @@
   ],
   "source": {
     "label": "“工行杯”全国大学生金融科技创新大赛官网",
-    "href": "https://www.gonghangbei.com/index/Lists/index.html?id=1"
+    "href": "https://www.gonghangbei.com/"
   },
   "catalog": {
     "documentId": "analysis-2023-main",

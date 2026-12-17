@@ -2,25 +2,107 @@
   "id": "catalog-hebei-2026-004",
   "name": "华北五省（市、自治区）大学生人文知识竞赛（河北赛区）",
   "domain": "",
-  "status": "官网已配置，赛道与赛程待审核",
-  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "status": "2026 赛程已收录，2027 待官方通知",
+  "summary": "2026年河北省大学生人文知识竞赛暨华北五省（市、自治区）大学生人文知识竞赛河北赛区选拔赛由河北省教育厅主办、河北师范大学承办，于2026年11月13日至15日在河北师范大学举办；设个人赛、团队赛两个组别，全省32所高校232名选手、31支队伍参与。",
   "stats": [
-    "附件3 · 河北省教育厅 2026 竞赛活动清单",
-    "区域赛事",
-    "第 4 项"
+    "2026",
+    "2 个组别",
+    "省赛已结束"
   ],
   "entry": {
-    "href": "https://jwc.hebtu.edu.cn/a/2026/11/24/19EAB8C6177443CAA940FE61274BA9ED.html",
-    "label": "查看届次依据"
+    "href": "https://www.hebtu.edu.cn/",
+    "label": "查看承办高校官网"
   },
   "tracks": [
     {
-      "id": "catalog-hebei-2026-004-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "hebei-renwen-2026-individual",
+      "name": "个人赛",
+      "task": "面向全省高校学生的个人组别；省级决赛分为机考笔试与视频创作两个环节，设个人赛一、二、三等奖。",
+      "entry": {
+        "href": "https://www.hebtu.edu.cn/",
+        "label": "查看承办高校官网"
+      },
+      "source": {
+        "label": "河北师范大学新闻网 · 2026年河北省大学生人文知识竞赛在我校举办",
+        "href": "https://news.hebtu.edu.cn/a/2026/11/23/69D08EAF17984E929360F720B7E06EF0.html"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "河北赛区选拔赛（省级决赛，河北师范大学）",
+            "phaseId": "hebei-renwen-2026-individual--competition",
+            "noticeId": "catalog-hebei-2026-004-renwen-2026-news",
+            "noticeHref": "assets/notices/detail.html?id=catalog-hebei-2026-004-renwen-2026-news#hebei-renwen-2026-individual--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://news.hebtu.edu.cn/a/2026/11/23/69D08EAF17984E929360F720B7E06EF0.html",
+              "label": "河北师范大学新闻网 · 2026年河北省大学生人文知识竞赛在我校举办",
+              "excerpt": "11月13日至15日，2026年河北省大学生人文知识竞赛暨华北五省（自治区、直辖市）大学生人文知识竞赛河北赛区选拔赛在我校举办。"
+            },
+            "start": "2026-11-13",
+            "end": "2026-11-15"
+          }
+        ],
+        "examStart": "2026-11-13",
+        "examEnd": "2026-11-15",
+        "noticeId": "catalog-hebei-2026-004-renwen-2026-news",
+        "noticeHref": "assets/notices/detail.html?id=catalog-hebei-2026-004-renwen-2026-news#hebei-renwen-2026-individual--competition",
+        "noticeIds": [
+          "catalog-hebei-2026-004-renwen-2026-news"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "hebei-renwen-2026-team",
+      "name": "团队赛",
+      "task": "面向全省高校团队的组别；省级决赛包含古诗创作及誊抄、知识问答、经史策问及人文表演四个环节，设团队赛一、二、三等奖。",
+      "entry": {
+        "href": "https://www.hebtu.edu.cn/",
+        "label": "查看承办高校官网"
+      },
+      "source": {
+        "label": "河北师范大学新闻网 · 2026年河北省大学生人文知识竞赛在我校举办",
+        "href": "https://news.hebtu.edu.cn/a/2026/11/23/69D08EAF17984E929360F720B7E06EF0.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "河北赛区选拔赛（省级决赛，河北师范大学）",
+            "phaseId": "hebei-renwen-2026-team--competition",
+            "noticeId": "catalog-hebei-2026-004-renwen-2026-news",
+            "noticeHref": "assets/notices/detail.html?id=catalog-hebei-2026-004-renwen-2026-news#hebei-renwen-2026-team--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://news.hebtu.edu.cn/a/2026/11/23/69D08EAF17984E929360F720B7E06EF0.html",
+              "label": "河北师范大学新闻网 · 2026年河北省大学生人文知识竞赛在我校举办",
+              "excerpt": "11月13日至15日，2026年河北省大学生人文知识竞赛暨华北五省（自治区、直辖市）大学生人文知识竞赛河北赛区选拔赛在我校举办。"
+            },
+            "start": "2026-11-13",
+            "end": "2026-11-15"
+          }
+        ],
+        "examStart": "2026-11-13",
+        "examEnd": "2026-11-15",
+        "noticeId": "catalog-hebei-2026-004-renwen-2026-news",
+        "noticeHref": "assets/notices/detail.html?id=catalog-hebei-2026-004-renwen-2026-news#hebei-renwen-2026-team--competition",
+        "noticeIds": [
+          "catalog-hebei-2026-004-renwen-2026-news"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -31,8 +113,8 @@
     }
   ],
   "source": {
-    "label": "届次依据通知",
-    "href": "https://jwc.hebtu.edu.cn/a/2026/11/24/19EAB8C6177443CAA940FE61274BA9ED.html"
+    "label": "河北师范大学新闻网 · 竞赛举办报道",
+    "href": "https://news.hebtu.edu.cn/a/2026/11/23/69D08EAF17984E929360F720B7E06EF0.html"
   },
   "catalog": {
     "documentId": "hebei-2026",

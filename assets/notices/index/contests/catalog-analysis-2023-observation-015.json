@@ -2,25 +2,411 @@
   "id": "catalog-analysis-2023-observation-015",
   "name": "全国大学生软件测试大赛",
   "domain": "chinasoft.ccf.org.cn",
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026 赛程已收录并结束，2027 待官方通知",
+  "summary": "已收录全国大学生软件测试大赛2026年第十一届官方报名通知：设拓思杯开发者测试大赛、慕测杯Web应用测试大赛、凯云杯嵌入式测试大赛（三个传统赛项分个人赛和高职团队赛）及微信小微AI助手评测专项赛（仅个人赛）；报名2026年9月20日—10月30日，预选赛10月31日—11月1日，省赛11月14—15日，总决赛12月5—6日。小微专项赛产品体验11月1—5日、线上初赛11月6—13日，不设省赛。2027年赛事尚未公布。",
   "stats": [
-    "附件2 · 2023 观察目录",
-    "全国目录",
-    "第 15 项"
+    "2026",
+    "4 个赛项",
+    "官方来源"
   ],
   "entry": {
-    "href": "https://chinasoft.ccf.org.cn/2023/notice/ruanjianceshi.html",
-    "label": "打开官网"
+    "href": "https://www.mooctest.org/",
+    "label": "打开全国大学生软件测试大赛官网"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-observation-015-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "mooctest-developer-testing",
+      "name": "拓思杯开发者测试大赛",
+      "task": "传统赛项，分个人赛和高职团队赛两个赛道；依托慕测平台，考生可自行选择IDE，基于JUnit设计、编写测试脚本完成开发者测试。",
+      "entry": {
+        "href": "https://www.mooctest.org/",
+        "label": "打开全国大学生软件测试大赛官网"
+      },
+      "source": {
+        "label": "2026年全国大学生软件测试大赛开始报名啦！（官方通知）",
+        "href": "https://www.mooctest.org/news/184.html"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名",
+            "phaseId": "mooctest-developer-testing--registration",
+            "noticeId": "catalog-analysis-2023-observation-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-015-curated-2026#mooctest-developer-testing--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.mooctest.org/news/184.html",
+              "label": "2026年全国大学生软件测试大赛开始报名啦！（官网2026-09-18）",
+              "excerpt": "01报名阶段：2026.09.20-10.30"
+            },
+            "start": "2026-09-20",
+            "end": "2026-10-30"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "预选赛",
+            "phaseId": "mooctest-developer-testing--competition",
+            "noticeId": "catalog-analysis-2023-observation-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-015-curated-2026#mooctest-developer-testing--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.mooctest.org/news/184.html",
+              "label": "2026年全国大学生软件测试大赛开始报名啦！（官网2026-09-18）",
+              "excerpt": "02预选赛阶段：2026.10.31-11.01"
+            },
+            "start": "2026-10-31",
+            "end": "2026-11-01"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省赛",
+            "phaseId": "mooctest-developer-testing--competition-2",
+            "noticeId": "catalog-analysis-2023-observation-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-015-curated-2026#mooctest-developer-testing--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.mooctest.org/news/184.html",
+              "label": "2026年全国大学生软件测试大赛开始报名啦！（官网2026-09-18）",
+              "excerpt": "03省赛阶段：2026.11.14-11.15"
+            },
+            "start": "2026-11-14",
+            "end": "2026-11-15"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "总决赛",
+            "phaseId": "mooctest-developer-testing--national",
+            "noticeId": "catalog-analysis-2023-observation-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-015-curated-2026#mooctest-developer-testing--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.mooctest.org/news/184.html",
+              "label": "2026年全国大学生软件测试大赛开始报名啦！（官网2026-09-18）",
+              "excerpt": "04总决赛阶段：2026.12.05-12.06"
+            },
+            "start": "2026-12-05",
+            "end": "2026-12-06"
+          }
+        ],
+        "registrationStart": "2026-09-20",
+        "registrationEnd": "2026-10-30",
+        "noticeId": "catalog-analysis-2023-observation-015-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-015-curated-2026#mooctest-developer-testing--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-015-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "mooctest-web-testing",
+      "name": "慕测杯Web应用测试大赛",
+      "task": "传统赛项，分个人赛和高职团队赛两个赛道；综合运用多种测试方法编写功能测试用例，使用Selenium、Java、Python以及测试框架等工具编写测试脚本，提交测试用例、测试代码及截图压缩包。",
+      "entry": {
+        "href": "https://www.mooctest.org/",
+        "label": "打开全国大学生软件测试大赛官网"
+      },
+      "source": {
+        "label": "2026年全国大学生软件测试大赛开始报名啦！（官方通知）",
+        "href": "https://www.mooctest.org/news/184.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名",
+            "phaseId": "mooctest-web-testing--registration",
+            "noticeId": "catalog-analysis-2023-observation-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-015-curated-2026#mooctest-web-testing--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.mooctest.org/news/184.html",
+              "label": "2026年全国大学生软件测试大赛开始报名啦！（官网2026-09-18）",
+              "excerpt": "01报名阶段：2026.09.20-10.30"
+            },
+            "start": "2026-09-20",
+            "end": "2026-10-30"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "预选赛",
+            "phaseId": "mooctest-web-testing--competition",
+            "noticeId": "catalog-analysis-2023-observation-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-015-curated-2026#mooctest-web-testing--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.mooctest.org/news/184.html",
+              "label": "2026年全国大学生软件测试大赛开始报名啦！（官网2026-09-18）",
+              "excerpt": "02预选赛阶段：2026.10.31-11.01"
+            },
+            "start": "2026-10-31",
+            "end": "2026-11-01"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省赛",
+            "phaseId": "mooctest-web-testing--competition-2",
+            "noticeId": "catalog-analysis-2023-observation-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-015-curated-2026#mooctest-web-testing--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.mooctest.org/news/184.html",
+              "label": "2026年全国大学生软件测试大赛开始报名啦！（官网2026-09-18）",
+              "excerpt": "03省赛阶段：2026.11.14-11.15"
+            },
+            "start": "2026-11-14",
+            "end": "2026-11-15"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "总决赛",
+            "phaseId": "mooctest-web-testing--national",
+            "noticeId": "catalog-analysis-2023-observation-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-015-curated-2026#mooctest-web-testing--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.mooctest.org/news/184.html",
+              "label": "2026年全国大学生软件测试大赛开始报名啦！（官网2026-09-18）",
+              "excerpt": "04总决赛阶段：2026.12.05-12.06"
+            },
+            "start": "2026-12-05",
+            "end": "2026-12-06"
+          }
+        ],
+        "registrationStart": "2026-09-20",
+        "registrationEnd": "2026-10-30",
+        "noticeId": "catalog-analysis-2023-observation-015-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-015-curated-2026#mooctest-web-testing--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-015-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "mooctest-embedded-testing",
+      "name": "凯云杯嵌入式测试大赛",
+      "task": "传统赛项，分个人赛和高职团队赛两个赛道；结合凯云嵌入式系统测试教学实训平台（本届升级为ETest5 Web端），采用Python作为测试脚本语言完成全流程测试并提交测试报告。",
+      "entry": {
+        "href": "https://www.mooctest.org/",
+        "label": "打开全国大学生软件测试大赛官网"
+      },
+      "source": {
+        "label": "2026年全国大学生软件测试大赛开始报名啦！（官方通知）",
+        "href": "https://www.mooctest.org/news/184.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名",
+            "phaseId": "mooctest-embedded-testing--registration",
+            "noticeId": "catalog-analysis-2023-observation-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-015-curated-2026#mooctest-embedded-testing--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.mooctest.org/news/184.html",
+              "label": "2026年全国大学生软件测试大赛开始报名啦！（官网2026-09-18）",
+              "excerpt": "01报名阶段：2026.09.20-10.30"
+            },
+            "start": "2026-09-20",
+            "end": "2026-10-30"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "预选赛",
+            "phaseId": "mooctest-embedded-testing--competition",
+            "noticeId": "catalog-analysis-2023-observation-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-015-curated-2026#mooctest-embedded-testing--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.mooctest.org/news/184.html",
+              "label": "2026年全国大学生软件测试大赛开始报名啦！（官网2026-09-18）",
+              "excerpt": "02预选赛阶段：2026.10.31-11.01"
+            },
+            "start": "2026-10-31",
+            "end": "2026-11-01"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省赛",
+            "phaseId": "mooctest-embedded-testing--competition-2",
+            "noticeId": "catalog-analysis-2023-observation-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-015-curated-2026#mooctest-embedded-testing--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.mooctest.org/news/184.html",
+              "label": "2026年全国大学生软件测试大赛开始报名啦！（官网2026-09-18）",
+              "excerpt": "03省赛阶段：2026.11.14-11.15"
+            },
+            "start": "2026-11-14",
+            "end": "2026-11-15"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "总决赛",
+            "phaseId": "mooctest-embedded-testing--national",
+            "noticeId": "catalog-analysis-2023-observation-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-015-curated-2026#mooctest-embedded-testing--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.mooctest.org/news/184.html",
+              "label": "2026年全国大学生软件测试大赛开始报名啦！（官网2026-09-18）",
+              "excerpt": "04总决赛阶段：2026.12.05-12.06"
+            },
+            "start": "2026-12-05",
+            "end": "2026-12-06"
+          }
+        ],
+        "registrationStart": "2026-09-20",
+        "registrationEnd": "2026-10-30",
+        "noticeId": "catalog-analysis-2023-observation-015-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-015-curated-2026#mooctest-embedded-testing--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-015-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "mooctest-wechat-ai-evaluation",
+      "name": "微信小微AI助手评测专项赛",
+      "task": "特色赛项，仅设个人赛；采用腾讯自研赛事平台（小程序）报名与核验，在腾讯云CNB提交作品，需完成真实场景体验、问题发现、满意度分级和材料提交，小微专项赛不设省赛。",
+      "entry": {
+        "href": "https://www.mooctest.org/",
+        "label": "打开全国大学生软件测试大赛官网"
+      },
+      "source": {
+        "label": "2026年全国大学生软件测试大赛开始报名啦！（官方通知）",
+        "href": "https://www.mooctest.org/news/184.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名",
+            "phaseId": "mooctest-wechat-ai-evaluation--registration",
+            "noticeId": "catalog-analysis-2023-observation-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-015-curated-2026#mooctest-wechat-ai-evaluation--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.mooctest.org/news/184.html",
+              "label": "2026年全国大学生软件测试大赛开始报名啦！（官网2026-09-18）",
+              "excerpt": "01报名阶段：2026.09.20-10.30"
+            },
+            "start": "2026-09-20",
+            "end": "2026-10-30"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "总决赛",
+            "phaseId": "mooctest-wechat-ai-evaluation--national",
+            "noticeId": "catalog-analysis-2023-observation-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-015-curated-2026#mooctest-wechat-ai-evaluation--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.mooctest.org/news/184.html",
+              "label": "2026年全国大学生软件测试大赛开始报名啦！（官网2026-09-18）",
+              "excerpt": "04总决赛阶段：2026.12.05-12.06"
+            },
+            "start": "2026-12-05",
+            "end": "2026-12-06"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "产品体验（官方原文：11月1日—5日）",
+            "phaseId": "mooctest-wechat-ai-evaluation--competition",
+            "noticeId": "catalog-analysis-2023-observation-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-015-curated-2026#mooctest-wechat-ai-evaluation--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.mooctest.org/news/184.html",
+              "label": "2026年全国大学生软件测试大赛开始报名啦！（官网2026-09-18）",
+              "excerpt": "参赛者微信AI小微体验时间为11月1日—5日"
+            },
+            "text": "11月1日—5日"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "线上初赛（官方原文：11月6日—13日）",
+            "phaseId": "mooctest-wechat-ai-evaluation--competition-2",
+            "noticeId": "catalog-analysis-2023-observation-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-015-curated-2026#mooctest-wechat-ai-evaluation--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.mooctest.org/news/184.html",
+              "label": "2026年全国大学生软件测试大赛开始报名啦！（官网2026-09-18）",
+              "excerpt": "线上初赛为11月6日—13日"
+            },
+            "text": "11月6日—13日"
+          }
+        ],
+        "registrationStart": "2026-09-20",
+        "registrationEnd": "2026-10-30",
+        "noticeId": "catalog-analysis-2023-observation-015-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-015-curated-2026#mooctest-wechat-ai-evaluation--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-015-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -31,8 +417,8 @@
     }
   ],
   "source": {
-    "label": "届次依据通知",
-    "href": "https://www.mooctest.org/images/1725fe0a-410e-4944-935c-5c6bd10b7c6c.pdf"
+    "label": "全国大学生软件测试大赛官网",
+    "href": "https://www.mooctest.org/"
   },
   "catalog": {
     "documentId": "analysis-2023-observation",

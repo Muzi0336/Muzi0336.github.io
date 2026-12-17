@@ -4,23 +4,30 @@
     "documentId": "analysis-2023-main",
     "no": 55
   },
-  "status": "官网已配置，赛道与赛程待审核",
-  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "status": "2026（第十七届）赛道与赛程已收录，2027 待官方通知",
+  "summary": "收录第十七届（2026）“工行杯”全国大学生金融科技创新大赛官方赛道与赛程：主体赛面向境内外高校在校本科生、硕士研究生、博士研究生，设十大金融科技创新方向。大赛2026年5月启动，省赛安排在10月、全国半决赛11月、全国总决赛12月；官方重要通知明确作品提交截止中国大陆地区2026年10月8日24:00、中国港澳台地区2026年10月19日24:00。第十八届（2027）通知尚未发布。",
   "entry": {
-    "href": "https://www.gonghangbei.com/index/Lists/index.html?id=1",
+    "href": "https://www.gonghangbei.com/",
     "label": "打开官网"
   },
   "source": {
     "label": "“工行杯”全国大学生金融科技创新大赛官网",
-    "href": "https://www.gonghangbei.com/index/Lists/index.html?id=1"
+    "href": "https://www.gonghangbei.com/"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-055-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "icbc-2026-fintech",
+      "name": "金融科技创新作品赛（主体赛）",
+      "task": "面向境内外高等院校在校本科生、硕士研究生、博士研究生的金融科技创新作品赛，参赛作品可由个人或团队（团队总人数不超过3人）完成，每名参赛选手最多提交一个作品；设科技金融、绿色金融、普惠金融、养老金融、数字金融及金融安全服务、特色金融服务、财富管理服务、青年群体服务、开放创新服务等十大参赛方向，分省赛、全国半决赛、全国总决赛晋级。",
+      "entry": {
+        "href": "https://www.gonghangbei.com/dsjs.html",
+        "label": "查看大赛介绍"
+      },
+      "source": {
+        "label": "第十七届“工行杯”全国大学生金融科技创新大赛官网·大赛介绍",
+        "href": "https://www.gonghangbei.com/index/Lists/index.html?id=1"
+      },
       "modules": [],
-      "placeholder": true,
       "override": ""
     }
   ],
@@ -147,5 +154,10 @@
         "reason": "官网地址与自动化来源由赛事官网清单同步。"
       }
     ]
-  }
+  },
+  "stats": [
+    "2026（第十七届）",
+    "1 个主体赛",
+    "官方来源"
+  ]
 }

@@ -2,25 +2,183 @@
   "id": "catalog-analysis-2023-observation-004",
   "name": "“中译国青杯”国际组织文件翻译大赛",
   "domain": "edu.ctpc.com.cn",
-  "status": "官网已配置，赛道与赛程待审核",
-  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "status": "2026 赛程已收录，2027 待官方通知",
+  "summary": "已收录第七届（2026）中译国青杯官方报名公告：设学生组、职业组两个组别，主题为“数字领域”，赛事时间为2026年9月16日12:00至12月31日23:59，报名截止2026年12月30日23:59，作品提交截止2026年12月31日23:59；2027年赛事尚未公布。",
   "stats": [
-    "附件2 · 2023 观察目录",
-    "全国目录",
-    "第 4 项"
+    "2026",
+    "2 个组别",
+    "官方来源"
   ],
   "entry": {
-    "href": "http://edu.ctpc.com.cn/cms/mnks/index.htm",
-    "label": "打开官网"
+    "href": "https://youthcup.ctpc.com.cn/",
+    "label": "打开中译国青杯官网"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-observation-004-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "ctcyc-student",
+      "name": "学生组",
+      "task": "学生组设英语、阿拉伯语、俄语、法语、西班牙语、日语与中文互译，共12个比赛项目；同组别内可任选一项报名，或同时参加多项竞赛（2026年第七届官方通知）。",
+      "entry": {
+        "href": "https://youthcup.ctpc.com.cn/",
+        "label": "打开中译国青杯官网"
+      },
+      "source": {
+        "label": "中译国青杯官网",
+        "href": "https://youthcup.ctpc.com.cn/"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名",
+            "phaseId": "ctcyc-student--registration",
+            "noticeId": "catalog-analysis-2023-observation-004-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-004-curated-2026#ctcyc-student--registration",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://youthcup.ctpc.com.cn/prod-api/ctcyc/api_v1/competition/news?pageNum=1&pageSize=50",
+              "label": "中译国青杯官网公告数据（中译公司发布，2026-09-16）",
+              "excerpt": "赛事时间\n2026年9月16日12:00—12月31日23:59\n* 报名截止时间为12月30日23:59\n* 作品提交截止时间为12月31日23:59"
+            },
+            "start": "2026-09-16T12:00:00+08:00",
+            "end": "2026-12-30T23:59:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "在线答题（赛事时间）",
+            "phaseId": "ctcyc-student--competition",
+            "noticeId": "catalog-analysis-2023-observation-004-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-004-curated-2026#ctcyc-student--competition",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://youthcup.ctpc.com.cn/prod-api/ctcyc/api_v1/competition/news?pageNum=1&pageSize=50",
+              "label": "中译国青杯官网公告数据（中译公司发布，2026-09-16）",
+              "excerpt": "赛事时间\n2026年9月16日12:00—12月31日23:59\n* 报名截止时间为12月30日23:59\n* 作品提交截止时间为12月31日23:59"
+            },
+            "start": "2026-09-16T12:00:00+08:00",
+            "end": "2026-12-31T23:59:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "译文提交截止",
+            "phaseId": "ctcyc-student--submission",
+            "noticeId": "catalog-analysis-2023-observation-004-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-004-curated-2026#ctcyc-student--submission",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://youthcup.ctpc.com.cn/prod-api/ctcyc/api_v1/competition/news?pageNum=1&pageSize=50",
+              "label": "中译国青杯官网公告数据（中译公司发布，2026-09-16）",
+              "excerpt": "请注意，译文提交功能将于2026年12月31日23:59准时关闭，届时仍未提交译文的参赛者将被视为自动放弃参赛资格；"
+            },
+            "at": "2026-12-31T23:59:00+08:00"
+          }
+        ],
+        "registrationStart": "2026-09-16T12:00:00+08:00",
+        "registrationEnd": "2026-12-30T23:59:00+08:00",
+        "submissionEnd": "2026-12-31T23:59:00+08:00",
+        "examStart": "2026-09-16T12:00:00+08:00",
+        "examEnd": "2026-12-31T23:59:00+08:00",
+        "noticeId": "catalog-analysis-2023-observation-004-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-004-curated-2026#ctcyc-student--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-004-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "ctcyc-professional",
+      "name": "职业组",
+      "task": "职业组仅设英语与中文互译；对国际组织语言服务感兴趣的个人和单位均可报名参赛（2026年第七届官方通知）。",
+      "entry": {
+        "href": "https://youthcup.ctpc.com.cn/",
+        "label": "打开中译国青杯官网"
+      },
+      "source": {
+        "label": "中译国青杯官网",
+        "href": "https://youthcup.ctpc.com.cn/"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名",
+            "phaseId": "ctcyc-professional--registration",
+            "noticeId": "catalog-analysis-2023-observation-004-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-004-curated-2026#ctcyc-professional--registration",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://youthcup.ctpc.com.cn/prod-api/ctcyc/api_v1/competition/news?pageNum=1&pageSize=50",
+              "label": "中译国青杯官网公告数据（中译公司发布，2026-09-16）",
+              "excerpt": "赛事时间\n2026年9月16日12:00—12月31日23:59\n* 报名截止时间为12月30日23:59\n* 作品提交截止时间为12月31日23:59"
+            },
+            "start": "2026-09-16T12:00:00+08:00",
+            "end": "2026-12-30T23:59:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "在线答题（赛事时间）",
+            "phaseId": "ctcyc-professional--competition",
+            "noticeId": "catalog-analysis-2023-observation-004-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-004-curated-2026#ctcyc-professional--competition",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://youthcup.ctpc.com.cn/prod-api/ctcyc/api_v1/competition/news?pageNum=1&pageSize=50",
+              "label": "中译国青杯官网公告数据（中译公司发布，2026-09-16）",
+              "excerpt": "赛事时间\n2026年9月16日12:00—12月31日23:59\n* 报名截止时间为12月30日23:59\n* 作品提交截止时间为12月31日23:59"
+            },
+            "start": "2026-09-16T12:00:00+08:00",
+            "end": "2026-12-31T23:59:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "译文提交截止",
+            "phaseId": "ctcyc-professional--submission",
+            "noticeId": "catalog-analysis-2023-observation-004-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-004-curated-2026#ctcyc-professional--submission",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://youthcup.ctpc.com.cn/prod-api/ctcyc/api_v1/competition/news?pageNum=1&pageSize=50",
+              "label": "中译国青杯官网公告数据（中译公司发布，2026-09-16）",
+              "excerpt": "请注意，译文提交功能将于2026年12月31日23:59准时关闭，届时仍未提交译文的参赛者将被视为自动放弃参赛资格；"
+            },
+            "at": "2026-12-31T23:59:00+08:00"
+          }
+        ],
+        "registrationStart": "2026-09-16T12:00:00+08:00",
+        "registrationEnd": "2026-12-30T23:59:00+08:00",
+        "submissionEnd": "2026-12-31T23:59:00+08:00",
+        "examStart": "2026-09-16T12:00:00+08:00",
+        "examEnd": "2026-12-31T23:59:00+08:00",
+        "noticeId": "catalog-analysis-2023-observation-004-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-004-curated-2026#ctcyc-professional--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-004-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -31,8 +189,8 @@
     }
   ],
   "source": {
-    "label": "届次依据通知",
-    "href": "http://cn.chinadaily.com.cn/a/202609/29/WS6abb57b9e4b09a165c78d575.html"
+    "label": "中译国青杯官网（中国对外翻译有限公司）",
+    "href": "https://youthcup.ctpc.com.cn/"
   },
   "catalog": {
     "documentId": "analysis-2023-observation",

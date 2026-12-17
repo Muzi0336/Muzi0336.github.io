@@ -2,24 +2,263 @@
   "id": "catalog-analysis-2023-observation-013",
   "name": "全国大学生计算机应用能力与信息素养大赛",
   "domain": "xkjs.xhu.edu.cn",
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026–2027 部分赛道赛程已收录，其余待官方发布",
+  "summary": "大赛自2024年第十四届起由“全国大学生计算机应用能力与信息素养大赛”更名为“全国大学生计算机应用能力与数字素养大赛”。已收录官方赛道结构及可核验赛程：2026年第十六届数字农林赛道院校赛截止5月30日、区域赛评选6月20—21日、全国赛计划8月中旬；中华民族文化传承数字艺术赛道初赛（院校赛）2025年10月28日—2026年4月30日、复赛2026年5月16—17日（决赛另行通知）；2027年第十七届信息技术基础赛道初赛2026年10月—2027年4月30日、复赛评奖公布2027年5月6日、决赛2027年5月22—23日。2026年信息技术基础赛道的具体日程、2027年其余赛道日程尚未见官方公开确定信息。",
   "stats": [
-    "附件2 · 2023 观察目录",
-    "全国目录",
-    "第 13 项"
+    "2026–2027",
+    "4 个赛道",
+    "官方来源"
   ],
   "entry": {
-    "href": "http://xkjs.xhu.edu.cn/8c/4e/c6093a232526/page.htm",
-    "label": "打开官网"
+    "href": "https://www.51ds.org.cn/",
+    "label": "打开大赛官网（51ds.org.cn）"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-observation-013-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "ds-information-literacy",
+      "name": "信息技术基础赛道",
+      "task": "面向本科组、专科组，分初赛（院校赛）、复赛（区域赛）、决赛（国赛）；第十七届设信息技术与素养、WPS AI智能办公、Microsoft Office智能办公、数据分析与可视化、人工智能应用、计算机行业技术用语、C语言程序设计、医学AI通识应用、医学AI专业技术等赛项。",
+      "entry": {
+        "href": "https://www.51ds.org.cn/",
+        "label": "打开大赛官网（51ds.org.cn）"
+      },
+      "source": {
+        "label": "信息技术基础赛道官网",
+        "href": "https://www.51ds.org.cn/page159"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "复赛评奖公布",
+            "phaseId": "ds-information-literacy--announcement",
+            "noticeId": "catalog-analysis-2023-observation-013-curated-2027-information-literacy",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-013-curated-2027-information-literacy#ds-information-literacy--announcement",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://aosspic10001.websiteonline.cn/prod9a86c/doc/信息技术基础赛道竞赛规程（一）.pdf#page=2",
+              "label": "《第十七届全国大学生计算机应用能力与数字素养大赛信息技术基础赛道竞赛规程（一）》第2页（官方PDF）",
+              "excerpt": "复赛评奖公布：2027 年5 月6 日"
+            },
+            "date": "2027-05-06"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "决赛（国赛）",
+            "phaseId": "ds-information-literacy--national",
+            "noticeId": "catalog-analysis-2023-observation-013-curated-2027-information-literacy",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-013-curated-2027-information-literacy#ds-information-literacy--national",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://aosspic10001.websiteonline.cn/prod9a86c/doc/信息技术基础赛道竞赛规程（一）.pdf#page=2",
+              "label": "《第十七届全国大学生计算机应用能力与数字素养大赛信息技术基础赛道竞赛规程（一）》第2页（官方PDF）",
+              "excerpt": "决赛：2027 年5 月22—23 日"
+            },
+            "start": "2027-05-22",
+            "end": "2027-05-23"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（院校赛）",
+            "phaseId": "ds-information-literacy--competition",
+            "noticeId": "catalog-analysis-2023-observation-013-curated-2027-information-literacy",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-013-curated-2027-information-literacy#ds-information-literacy--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://aosspic10001.websiteonline.cn/prod9a86c/doc/信息技术基础赛道竞赛规程（一）.pdf#page=2",
+              "label": "《第十七届全国大学生计算机应用能力与数字素养大赛信息技术基础赛道竞赛规程（一）》第2页（官方PDF）",
+              "excerpt": "初赛：2026 年10 月—2027 年4 月30 日"
+            },
+            "text": "2026年10月—2027年4月30日"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-observation-013-curated-2027-information-literacy",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-013-curated-2027-information-literacy#ds-information-literacy--announcement",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-013-curated-2027-information-literacy"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "ds-digital-agriculture",
+      "name": "数字农林赛道",
+      "task": "面向高校在校本科生、研究生、高职高专学生的团队赛（每队不超过5人、指导教师不超过2名）；设系统应用开发、AIGC、具身智能、智能体赛项，竞赛分院校赛、区域赛、全国赛。",
+      "entry": {
+        "href": "https://www.51ds.org.cn/",
+        "label": "打开大赛官网（51ds.org.cn）"
+      },
+      "source": {
+        "label": "数字农林赛道官网",
+        "href": "https://www.51ds.org.cn/page160"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "院校赛（材料提交截止）",
+            "phaseId": "ds-digital-agriculture--competition",
+            "noticeId": "catalog-analysis-2023-observation-013-curated-2026-digital-agriculture",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-013-curated-2026-digital-agriculture#ds-digital-agriculture--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.51ds.org.cn/page160",
+              "label": "数字农林赛道官网竞赛规程",
+              "excerpt": "2026年5月30日截止提交材料给各学校，由团队所在学校负责推选。"
+            },
+            "date": "2026-05-30"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "区域赛评选",
+            "phaseId": "ds-digital-agriculture--competition-2",
+            "noticeId": "catalog-analysis-2023-observation-013-curated-2026-digital-agriculture",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-013-curated-2026-digital-agriculture#ds-digital-agriculture--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.51ds.org.cn/page160",
+              "label": "数字农林赛道官网竞赛规程",
+              "excerpt": "各区域赛组委会于2026年6月20日~21日进行评选。"
+            },
+            "start": "2026-06-20",
+            "end": "2026-06-21"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国赛（2026年8月中旬，具体日期待通知）",
+            "phaseId": "ds-digital-agriculture--national",
+            "noticeId": "catalog-analysis-2023-observation-013-curated-2026-digital-agriculture",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-013-curated-2026-digital-agriculture#ds-digital-agriculture--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.51ds.org.cn/page160",
+              "label": "数字农林赛道官网竞赛规程",
+              "excerpt": "2026年8月中旬，"
+            },
+            "text": "2026年8月中旬（全国赛详情见后续通知）"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-observation-013-curated-2026-digital-agriculture",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-013-curated-2026-digital-agriculture#ds-digital-agriculture--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-013-curated-2026-digital-agriculture"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "ds-heritage-digital-art",
+      "name": "中华民族文化传承数字艺术赛道",
+      "task": "设民族非遗文创设计、民族数字绘画、数字音乐创作、虚拟展览设计四个赛项，分本科院校组、高职院校组；竞赛分初赛（院校赛）、复赛、决赛。",
+      "entry": {
+        "href": "https://www.51ds.org.cn/",
+        "label": "打开大赛官网（51ds.org.cn）"
+      },
+      "source": {
+        "label": "中华民族文化传承数字艺术赛道官网",
+        "href": "https://www.51ds.org.cn/page161"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（院校赛）",
+            "phaseId": "ds-heritage-digital-art--competition",
+            "noticeId": "catalog-analysis-2023-observation-013-curated-2026-heritage-arts",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-013-curated-2026-heritage-arts#ds-heritage-digital-art--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.51ds.org.cn/page161",
+              "label": "中华民族文化传承数字艺术赛道官网竞赛规程",
+              "excerpt": "2025年10月28日～2026年4月30日"
+            },
+            "start": "2025-10-28",
+            "end": "2026-04-30"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "复赛",
+            "phaseId": "ds-heritage-digital-art--competition-2",
+            "noticeId": "catalog-analysis-2023-observation-013-curated-2026-heritage-arts",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-013-curated-2026-heritage-arts#ds-heritage-digital-art--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.51ds.org.cn/page161",
+              "label": "中华民族文化传承数字艺术赛道官网竞赛规程",
+              "excerpt": "2026年5月16~17日"
+            },
+            "start": "2026-05-16",
+            "end": "2026-05-17"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "决赛（具体日期另行通知）",
+            "phaseId": "ds-heritage-digital-art--announcement",
+            "noticeId": "catalog-analysis-2023-observation-013-curated-2026-heritage-arts",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-013-curated-2026-heritage-arts#ds-heritage-digital-art--announcement",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.51ds.org.cn/page161",
+              "label": "中华民族文化传承数字艺术赛道官网竞赛规程",
+              "excerpt": "具体日期另行通知"
+            },
+            "text": "具体日期另行通知"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-observation-013-curated-2026-heritage-arts",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-013-curated-2026-heritage-arts#ds-heritage-digital-art--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-013-curated-2026-heritage-arts"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "ds-medical-ai",
+      "name": "医学AI赛项",
+      "task": "第十七届恢复升级，含医学AI通识应用、医学AI专业技术两个赛项，面向全国职业院校（含职业本科）全日制在校学生，不限专业年级；分初赛（校园赛）、复赛（区域赛）、决赛（国赛，含线上预赛、线下总决赛）。",
+      "entry": {
+        "href": "https://www.51ds.org.cn/",
+        "label": "打开大赛官网（51ds.org.cn）"
+      },
+      "source": {
+        "label": "医学AI赛道官网",
+        "href": "https://www.51ds.org.cn/page187"
+      },
+      "modules": [],
       "override": ""
     }
   ],
@@ -31,8 +270,8 @@
     }
   ],
   "source": {
-    "label": "届次依据通知",
-    "href": "https://www.scrc.edu.cn/ggjxb/upload/files/2026/10/cc866fd3b3ebd27a.pdf"
+    "label": "全国大学生计算机应用能力与数字素养大赛官网",
+    "href": "https://www.51ds.org.cn/"
   },
   "catalog": {
     "documentId": "analysis-2023-observation",

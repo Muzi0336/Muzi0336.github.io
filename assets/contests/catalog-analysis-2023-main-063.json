@@ -4,15 +4,15 @@
     "documentId": "analysis-2023-main",
     "no": 63
   },
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026 赛道与官方赛程已收录，2027 待官方通知",
+  "summary": "已按2026年全国大学生计算机系统能力大赛举办通知整理六大赛道（智能计算创新赛、智能系统创新赛、CPU设计赛、编译系统赛、操作系统赛、数据库系统赛），并收录官方竞赛平台发布的编译、操作系统、数据库、小米杯、先导杯等分赛道2026赛程；龙芯杯CPU设计赛具体日程以 cpu.xtnl.org.cn 为准，暂未收录。",
   "entry": {
     "href": "https://compiler.educg.net/",
     "label": "打开官网"
   },
   "source": {
-    "label": "届次依据通知",
-    "href": "https://www.nscscc.com/?paged=2"
+    "label": "全国大学生计算机系统能力大赛官方竞赛平台",
+    "href": "https://course.educg.net/pages/contest/index.jsp?contestCID=0&my=false&stat=1"
   },
   "automation": {
     "sources": [
@@ -135,12 +135,99 @@
   "spreadsheetEvidence": "https://www.nscscc.com/?paged=2",
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-063-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "csec-2026-intelligent-computing",
+      "name": "智能计算创新赛（先导杯）",
+      "task": "基于国产体系结构的智能计算创新设计；面向高校大学生，参赛队可1人、最多4人，允许跨校联合组队。",
+      "entry": {
+        "href": "https://pra.xtnl.org.cn/",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "大赛官方竞赛平台（CourseGrading）",
+        "href": "https://course.educg.net/pages/contest/index.jsp?contestCID=0&my=false&stat=1"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "csec-2026-intelligent-system",
+      "name": "智能系统创新赛（小米杯）",
+      "task": "智能系统创新设计；参赛对象为全国普通高等学校全日制在校本科生，要求作品具有“创新可展现”的特点。",
+      "entry": {
+        "href": "https://is.xtnl.org.cn/",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "大赛官方竞赛平台（CourseGrading）",
+        "href": "https://course.educg.net/pages/contest/index.jsp?contestCID=0&my=false&stat=1"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "csec-2026-cpu",
+      "name": "CPU设计赛（龙芯杯）",
+      "task": "设团体赛、个人赛；参赛选手应为全日制在校本科生且来自同一学校。",
+      "entry": {
+        "href": "https://cpu.xtnl.org.cn/#/",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "2026年全国大学生计算机系统能力大赛举办通知",
+        "href": "https://ci.tongji.edu.cn/a1/4a/c30674a368970/page.htm"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "csec-2026-compiler",
+      "name": "编译系统赛",
+      "task": "分编译系统实现赛道（本科生，ARM、RISC-V 两个后端平台）和编译系统挑战赛道（本科生、研究生）；官方平台含编译系统实现赛、编译系统挑战赛及区域赛。",
+      "entry": {
+        "href": "https://compiler.educg.net/",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "大赛官方竞赛平台（CourseGrading）",
+        "href": "https://course.educg.net/pages/contest/index.jsp?contestCID=0&my=false&stat=1"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "csec-2026-os",
+      "name": "操作系统赛",
+      "task": "操作系统设计赛设“内核实现”和“功能挑战”两个赛道：内核实现面向本专科全日制在校生，功能挑战面向本专科及研究生。",
+      "entry": {
+        "href": "https://os.xtnl.org.cn/",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "大赛官方竞赛平台（CourseGrading）",
+        "href": "https://course.educg.net/pages/contest/index.jsp?contestCID=0&my=false&stat=1"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "csec-2026-db",
+      "name": "数据库系统赛",
+      "task": "数据库管理系统设计赛；面向全国普通高校全日制在校本科生，每队1~3人，同一学校参赛队数不限，不可跨校组队。",
+      "entry": {
+        "href": "https://db.educg.net/",
+        "label": "查看官方赛道/平台"
+      },
+      "source": {
+        "label": "大赛官方竞赛平台（CourseGrading）",
+        "href": "https://course.educg.net/pages/contest/index.jsp?contestCID=0&my=false&stat=1"
+      },
+      "modules": [],
       "override": ""
     }
+  ],
+  "stats": [
+    "2026",
+    "6 个赛道",
+    "官方竞赛平台赛程"
   ]
 }

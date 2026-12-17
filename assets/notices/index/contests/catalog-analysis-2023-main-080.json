@@ -2,25 +2,367 @@
   "id": "catalog-analysis-2023-main-080",
   "name": "全国大学生机器人大赛-RoboTac",
   "domain": "www.robotac.cn",
-  "status": "官网已配置，赛道与赛程待审核",
-  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "status": "2026–2027 赛道与阶段安排已收录（具体日期待官方通知）",
+  "summary": "已收录ROBOTAC官方第二十五届（2026）与第二十六届（2027）通知的赛道结构和阶段安排。2026年通知仅公布报名、中期检查月份，比赛时间拟于2026年5月至8月择机举行；2027年通知报名自2026年12月起陆续开放，中期检查为2027年3月至4月，比赛拟于2027年5月至8月举行，均待官方另行通知确定日期。",
   "stats": [
-    "附件1 · 2023 竞赛目录",
-    "全国目录",
-    "第 80 项"
+    "2026–2027",
+    "3 个赛道",
+    "官方来源"
   ],
   "entry": {
-    "href": "http://www.robotac.cn",
-    "label": "打开官网"
+    "href": "https://www.robotac.cn/",
+    "label": "打开ROBOTAC官网"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-080-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "robotac-adversarial",
+      "name": "对抗赛",
+      "task": "多台机器人组成战队进行对抗竞技；第二十六届官方已发布“热血篮球”及“人形功夫搏击赛”（击打力量专项、武术专项、大型组）规则，全国赛中对抗赛每个项目每校仅允许1支队伍报名。",
+      "entry": {
+        "href": "https://www.robotac.cn/",
+        "label": "打开ROBOTAC官网"
+      },
+      "source": {
+        "label": "关于举办第二十六届全国大学生机器人大赛ROBOTAC的通知",
+        "href": "https://www.robotac.cn/sys-nd/1424.html"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "中期检查（2026年3月至4月）",
+            "phaseId": "robotac-adversarial--competition",
+            "noticeId": "catalog-analysis-2023-main-080-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-080-curated-2026#robotac-adversarial--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.robotac.cn/sys-nd/1307.html",
+              "label": "第二十五届ROBOTAC官方通知原文",
+              "excerpt": "对抗赛、挑战赛定于2026年3月至4月对各参赛高校进行中期检查。"
+            },
+            "text": "2026年3月至4月"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "中期检查（2027年3月至4月）",
+            "phaseId": "robotac-adversarial--competition",
+            "noticeId": "catalog-analysis-2023-main-080-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-080-curated-2027#robotac-adversarial--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://27794517.s21i.faiusr.com/61/6/ABUIABA9GAAg-tSE2QYo6Oe5Zg.pdf#page=3",
+              "label": "第二十六届ROBOTAC官方通知PDF（第3页）",
+              "excerpt": "对抗赛、场景赛定于2027年3月至4月对各参赛高校进行中期检查。"
+            },
+            "text": "2027年3月至4月"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "比赛时间（拟定，2026年5月至8月）",
+            "phaseId": "robotac-adversarial--national",
+            "noticeId": "catalog-analysis-2023-main-080-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-080-curated-2026#robotac-adversarial--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.robotac.cn/sys-nd/1307.html",
+              "label": "第二十五届ROBOTAC官方通知原文",
+              "excerpt": "比赛时间拟于2026年5月至8月择机举行，详情另行通知，敬请留意赛前工作文件通知。"
+            },
+            "text": "拟于2026年5月至8月择机举行，详情另行通知（非确定日期）"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "比赛时间（拟定，2027年5月至8月）",
+            "phaseId": "robotac-adversarial--national",
+            "noticeId": "catalog-analysis-2023-main-080-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-080-curated-2027#robotac-adversarial--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://27794517.s21i.faiusr.com/61/6/ABUIABA9GAAg-tSE2QYo6Oe5Zg.pdf#page=3",
+              "label": "第二十六届ROBOTAC官方通知PDF（第3页）",
+              "excerpt": "比赛时间拟于2027年5月至8月择机举行，详情另行通知，敬请留意赛前通知。"
+            },
+            "text": "拟于2027年5月至8月择机举行，详情另行通知（非确定日期）"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "官网在线报名（2025年11月）",
+            "phaseId": "robotac-adversarial--registration",
+            "noticeId": "catalog-analysis-2023-main-080-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-080-curated-2026#robotac-adversarial--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.robotac.cn/sys-nd/1307.html",
+              "label": "第二十五届ROBOTAC官方通知原文",
+              "excerpt": "各参赛高校需在2025年11月登录ROBOTAC赛事官方网站，完成在线填写报名信息、查询详细比赛规则、阅读报名须知等要求。"
+            },
+            "text": "2025年11月（官网在线报名）"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "官网在线报名（2026年12月起陆续开放）",
+            "phaseId": "robotac-adversarial--registration",
+            "noticeId": "catalog-analysis-2023-main-080-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-080-curated-2027#robotac-adversarial--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://27794517.s21i.faiusr.com/61/6/ABUIABA9GAAg-tSE2QYo6Oe5Zg.pdf#page=3",
+              "label": "第二十六届ROBOTAC官方通知PDF（第3页）",
+              "excerpt": "2026年12月起，各赛项在ROBOTAC官方网站陆续开放报名"
+            },
+            "text": "2026年12月起陆续开放（各赛项具体报名时间待官方通知）"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-080-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-080-curated-2026#robotac-adversarial--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-main-080-curated-2026",
+          "catalog-analysis-2023-main-080-curated-2027"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "robotac-scenario",
+      "name": "场景赛",
+      "task": "第二十六届官方大赛项目之一（第二十五届对应“挑战赛”）；按官方规则设定的场景任务进行机器人设计与竞技，第二十五届曾设侦察任务挑战赛、四足机甲挑战赛等，具体赛项以官方规则为准。",
+      "entry": {
+        "href": "https://www.robotac.cn/",
+        "label": "打开ROBOTAC官网"
+      },
+      "source": {
+        "label": "关于举办第二十六届全国大学生机器人大赛ROBOTAC的通知",
+        "href": "https://www.robotac.cn/sys-nd/1424.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "中期检查（2026年3月至4月）",
+            "phaseId": "robotac-scenario--competition",
+            "noticeId": "catalog-analysis-2023-main-080-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-080-curated-2026#robotac-scenario--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.robotac.cn/sys-nd/1307.html",
+              "label": "第二十五届ROBOTAC官方通知原文",
+              "excerpt": "对抗赛、挑战赛定于2026年3月至4月对各参赛高校进行中期检查。"
+            },
+            "text": "2026年3月至4月"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "中期检查（2027年3月至4月）",
+            "phaseId": "robotac-scenario--competition",
+            "noticeId": "catalog-analysis-2023-main-080-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-080-curated-2027#robotac-scenario--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://27794517.s21i.faiusr.com/61/6/ABUIABA9GAAg-tSE2QYo6Oe5Zg.pdf#page=3",
+              "label": "第二十六届ROBOTAC官方通知PDF（第3页）",
+              "excerpt": "对抗赛、场景赛定于2027年3月至4月对各参赛高校进行中期检查。"
+            },
+            "text": "2027年3月至4月"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "比赛时间（拟定，2026年5月至8月）",
+            "phaseId": "robotac-scenario--national",
+            "noticeId": "catalog-analysis-2023-main-080-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-080-curated-2026#robotac-scenario--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.robotac.cn/sys-nd/1307.html",
+              "label": "第二十五届ROBOTAC官方通知原文",
+              "excerpt": "比赛时间拟于2026年5月至8月择机举行，详情另行通知，敬请留意赛前工作文件通知。"
+            },
+            "text": "拟于2026年5月至8月择机举行，详情另行通知（非确定日期）"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "比赛时间（拟定，2027年5月至8月）",
+            "phaseId": "robotac-scenario--national",
+            "noticeId": "catalog-analysis-2023-main-080-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-080-curated-2027#robotac-scenario--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://27794517.s21i.faiusr.com/61/6/ABUIABA9GAAg-tSE2QYo6Oe5Zg.pdf#page=3",
+              "label": "第二十六届ROBOTAC官方通知PDF（第3页）",
+              "excerpt": "比赛时间拟于2027年5月至8月择机举行，详情另行通知，敬请留意赛前通知。"
+            },
+            "text": "拟于2027年5月至8月择机举行，详情另行通知（非确定日期）"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "官网在线报名（2025年11月）",
+            "phaseId": "robotac-scenario--registration",
+            "noticeId": "catalog-analysis-2023-main-080-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-080-curated-2026#robotac-scenario--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.robotac.cn/sys-nd/1307.html",
+              "label": "第二十五届ROBOTAC官方通知原文",
+              "excerpt": "各参赛高校需在2025年11月登录ROBOTAC赛事官方网站，完成在线填写报名信息、查询详细比赛规则、阅读报名须知等要求。"
+            },
+            "text": "2025年11月（官网在线报名）"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "官网在线报名（2026年12月起陆续开放）",
+            "phaseId": "robotac-scenario--registration",
+            "noticeId": "catalog-analysis-2023-main-080-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-080-curated-2027#robotac-scenario--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://27794517.s21i.faiusr.com/61/6/ABUIABA9GAAg-tSE2QYo6Oe5Zg.pdf#page=3",
+              "label": "第二十六届ROBOTAC官方通知PDF（第3页）",
+              "excerpt": "2026年12月起，各赛项在ROBOTAC官方网站陆续开放报名"
+            },
+            "text": "2026年12月起陆续开放（各赛项具体报名时间待官方通知）"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-080-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-080-curated-2026#robotac-scenario--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-main-080-curated-2026",
+          "catalog-analysis-2023-main-080-curated-2027"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "robotac-design",
+      "name": "设计赛",
+      "task": "第二十六届官方大赛项目之一；面向高校学生的机器人设计类赛项，第二十五届官方通知规定设计赛每校最多允许4支队伍报名。",
+      "entry": {
+        "href": "https://www.robotac.cn/",
+        "label": "打开ROBOTAC官网"
+      },
+      "source": {
+        "label": "关于举办第二十六届全国大学生机器人大赛ROBOTAC的通知",
+        "href": "https://www.robotac.cn/sys-nd/1424.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "比赛时间（拟定，2026年5月至8月）",
+            "phaseId": "robotac-design--national",
+            "noticeId": "catalog-analysis-2023-main-080-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-080-curated-2026#robotac-design--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.robotac.cn/sys-nd/1307.html",
+              "label": "第二十五届ROBOTAC官方通知原文",
+              "excerpt": "比赛时间拟于2026年5月至8月择机举行，详情另行通知，敬请留意赛前工作文件通知。"
+            },
+            "text": "拟于2026年5月至8月择机举行，详情另行通知（非确定日期）"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "比赛时间（拟定，2027年5月至8月）",
+            "phaseId": "robotac-design--national",
+            "noticeId": "catalog-analysis-2023-main-080-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-080-curated-2027#robotac-design--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://27794517.s21i.faiusr.com/61/6/ABUIABA9GAAg-tSE2QYo6Oe5Zg.pdf#page=3",
+              "label": "第二十六届ROBOTAC官方通知PDF（第3页）",
+              "excerpt": "比赛时间拟于2027年5月至8月择机举行，详情另行通知，敬请留意赛前通知。"
+            },
+            "text": "拟于2027年5月至8月择机举行，详情另行通知（非确定日期）"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "官网在线报名（2025年11月）",
+            "phaseId": "robotac-design--registration",
+            "noticeId": "catalog-analysis-2023-main-080-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-080-curated-2026#robotac-design--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.robotac.cn/sys-nd/1307.html",
+              "label": "第二十五届ROBOTAC官方通知原文",
+              "excerpt": "各参赛高校需在2025年11月登录ROBOTAC赛事官方网站，完成在线填写报名信息、查询详细比赛规则、阅读报名须知等要求。"
+            },
+            "text": "2025年11月（官网在线报名）"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "官网在线报名（2026年12月起陆续开放）",
+            "phaseId": "robotac-design--registration",
+            "noticeId": "catalog-analysis-2023-main-080-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-080-curated-2027#robotac-design--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://27794517.s21i.faiusr.com/61/6/ABUIABA9GAAg-tSE2QYo6Oe5Zg.pdf#page=3",
+              "label": "第二十六届ROBOTAC官方通知PDF（第3页）",
+              "excerpt": "2026年12月起，各赛项在ROBOTAC官方网站陆续开放报名"
+            },
+            "text": "2026年12月起陆续开放（各赛项具体报名时间待官方通知）"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-080-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-080-curated-2026#robotac-design--national",
+        "noticeIds": [
+          "catalog-analysis-2023-main-080-curated-2026",
+          "catalog-analysis-2023-main-080-curated-2027"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -31,8 +373,8 @@
     }
   ],
   "source": {
-    "label": "届次依据通知",
-    "href": "https://caijing.chinadaily.com.cn/a/202607/20/WS6a5db5fea310d709c2fbe725.html"
+    "label": "全国大学生机器人大赛ROBOTAC官网",
+    "href": "https://www.robotac.cn/"
   },
   "catalog": {
     "documentId": "analysis-2023-main",

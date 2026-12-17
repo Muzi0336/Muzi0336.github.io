@@ -2,12 +2,12 @@
   "id": "catalog-analysis-2023-main-040",
   "name": "睿抗机器人开发者大赛（RAICOM）",
   "domain": "www.raicom.com.cn",
-  "status": "官方材料采集中，赛道与赛程待审核",
-  "summary": "工作流采集睿抗官网公开通知、正文图片及附件，年度赛道和阶段时间由原文证据审核。",
+  "status": "2026 赛道与赛程已收录，2027 待官方通知",
+  "summary": "2026 睿抗机器人开发者大赛设 CAIM 工创、CAIA 设计、CAIP 强脑、CAIR 强体 4 个赛道；官方通知公布报名、省级/区域选拔赛与总决赛的时间安排。2027 赛季官方通知尚未发布。",
   "stats": [
-    "附件1 · 2023 竞赛目录",
-    "全国目录",
-    "第 40 项"
+    "2026",
+    "4 个赛道",
+    "2027 待官方通知"
   ],
   "entry": {
     "href": "https://www.raicom.com.cn/docs.html",
@@ -15,12 +15,308 @@
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-040-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "raicom-2026-caim",
+      "name": "CAIM 工创赛道",
+      "task": "工创方向赛道；官方规则目录包含 CAIM 应用仿真设计、CAIM 赛道-智能制造赛项-空中侦察等赛题，具体赛项以官方规则为准。",
+      "entry": {
+        "href": "https://www.raicom.com.cn/docs.html",
+        "label": "查看赛道官网"
+      },
+      "source": {
+        "label": "睿抗机器人开发者大赛官网（2026 赛事平台赛道数据）",
+        "href": "https://service.raicom.com.cn/api/match?matchId=99"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省级/区域选拔赛（2026年4月—9月）",
+            "phaseId": "raicom-2026-caim--competition",
+            "noticeId": "catalog-analysis-2023-main-040-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-040-curated-2026#raicom-2026-caim--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://raicom-caia1caim2.oss-cn-hangzhou.aliyuncs.com/930a3d38e93a4ad1861ad2bf9079cfcc.pdf#page=2",
+              "label": "睿抗官方通知 PDF（扫描件 OCR 原文）",
+              "excerpt": "2026年4月一9月"
+            },
+            "text": "2026年4月—9月"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "总决赛（2026年7月—10月）",
+            "phaseId": "raicom-2026-caim--national",
+            "noticeId": "catalog-analysis-2023-main-040-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-040-curated-2026#raicom-2026-caim--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://raicom-caia1caim2.oss-cn-hangzhou.aliyuncs.com/930a3d38e93a4ad1861ad2bf9079cfcc.pdf#page=2",
+              "label": "睿抗官方通知 PDF（扫描件 OCR 原文）",
+              "excerpt": "2026年7月一10月"
+            },
+            "text": "2026年7月—10月"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名（2026年4月—7月）",
+            "phaseId": "raicom-2026-caim--registration",
+            "noticeId": "catalog-analysis-2023-main-040-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-040-curated-2026#raicom-2026-caim--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://raicom-caia1caim2.oss-cn-hangzhou.aliyuncs.com/930a3d38e93a4ad1861ad2bf9079cfcc.pdf#page=2",
+              "label": "睿抗官方通知 PDF（扫描件 OCR 原文）",
+              "excerpt": "2026年4月一7月。"
+            },
+            "text": "2026年4月—7月"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-040-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-040-curated-2026#raicom-2026-caim--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-main-040-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "raicom-2026-caia",
+      "name": "CAIA 设计赛道",
+      "task": "设计方向赛道，设相应赛项与赛题；与 CAIM 工创、CAIP 强脑、CAIR 强体并列为 2026 四大赛道。",
+      "entry": {
+        "href": "https://www.raicom.com.cn/docs.html",
+        "label": "查看赛道官网"
+      },
+      "source": {
+        "label": "睿抗机器人开发者大赛官网（2026 赛事平台赛道数据）",
+        "href": "https://service.raicom.com.cn/api/match?matchId=99"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省级/区域选拔赛（2026年4月—9月）",
+            "phaseId": "raicom-2026-caia--competition",
+            "noticeId": "catalog-analysis-2023-main-040-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-040-curated-2026#raicom-2026-caia--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://raicom-caia1caim2.oss-cn-hangzhou.aliyuncs.com/930a3d38e93a4ad1861ad2bf9079cfcc.pdf#page=2",
+              "label": "睿抗官方通知 PDF（扫描件 OCR 原文）",
+              "excerpt": "2026年4月一9月"
+            },
+            "text": "2026年4月—9月"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "总决赛（2026年7月—10月）",
+            "phaseId": "raicom-2026-caia--national",
+            "noticeId": "catalog-analysis-2023-main-040-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-040-curated-2026#raicom-2026-caia--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://raicom-caia1caim2.oss-cn-hangzhou.aliyuncs.com/930a3d38e93a4ad1861ad2bf9079cfcc.pdf#page=2",
+              "label": "睿抗官方通知 PDF（扫描件 OCR 原文）",
+              "excerpt": "2026年7月一10月"
+            },
+            "text": "2026年7月—10月"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名（2026年4月—7月）",
+            "phaseId": "raicom-2026-caia--registration",
+            "noticeId": "catalog-analysis-2023-main-040-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-040-curated-2026#raicom-2026-caia--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://raicom-caia1caim2.oss-cn-hangzhou.aliyuncs.com/930a3d38e93a4ad1861ad2bf9079cfcc.pdf#page=2",
+              "label": "睿抗官方通知 PDF（扫描件 OCR 原文）",
+              "excerpt": "2026年4月一7月。"
+            },
+            "text": "2026年4月—7月"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-040-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-040-curated-2026#raicom-2026-caia--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-main-040-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "raicom-2026-caip",
+      "name": "CAIP 强脑赛道",
+      "task": "强脑方向赛道，设相应赛项与赛题；与 CAIM 工创、CAIA 设计、CAIR 强体并列为 2026 四大赛道。",
+      "entry": {
+        "href": "https://www.raicom.com.cn/docs.html",
+        "label": "查看赛道官网"
+      },
+      "source": {
+        "label": "睿抗机器人开发者大赛官网（2026 赛事平台赛道数据）",
+        "href": "https://service.raicom.com.cn/api/match?matchId=99"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省级/区域选拔赛（2026年4月—9月）",
+            "phaseId": "raicom-2026-caip--competition",
+            "noticeId": "catalog-analysis-2023-main-040-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-040-curated-2026#raicom-2026-caip--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://raicom-caia1caim2.oss-cn-hangzhou.aliyuncs.com/930a3d38e93a4ad1861ad2bf9079cfcc.pdf#page=2",
+              "label": "睿抗官方通知 PDF（扫描件 OCR 原文）",
+              "excerpt": "2026年4月一9月"
+            },
+            "text": "2026年4月—9月"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "总决赛（2026年7月—10月）",
+            "phaseId": "raicom-2026-caip--national",
+            "noticeId": "catalog-analysis-2023-main-040-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-040-curated-2026#raicom-2026-caip--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://raicom-caia1caim2.oss-cn-hangzhou.aliyuncs.com/930a3d38e93a4ad1861ad2bf9079cfcc.pdf#page=2",
+              "label": "睿抗官方通知 PDF（扫描件 OCR 原文）",
+              "excerpt": "2026年7月一10月"
+            },
+            "text": "2026年7月—10月"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名（2026年4月—7月）",
+            "phaseId": "raicom-2026-caip--registration",
+            "noticeId": "catalog-analysis-2023-main-040-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-040-curated-2026#raicom-2026-caip--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://raicom-caia1caim2.oss-cn-hangzhou.aliyuncs.com/930a3d38e93a4ad1861ad2bf9079cfcc.pdf#page=2",
+              "label": "睿抗官方通知 PDF（扫描件 OCR 原文）",
+              "excerpt": "2026年4月一7月。"
+            },
+            "text": "2026年4月—7月"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-040-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-040-curated-2026#raicom-2026-caip--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-main-040-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "raicom-2026-cair",
+      "name": "CAIR 强体赛道",
+      "task": "强体方向赛道，设轮式机器人、飞行机器人（无人机）、其他结构机器人等赛项；官方规则含火星科考、康护智创、具身智伴、灵巧操作、飞行具身协同等赛题。",
+      "entry": {
+        "href": "https://www.raicom.com.cn/docs.html",
+        "label": "查看赛道官网"
+      },
+      "source": {
+        "label": "睿抗机器人开发者大赛官网（2026 赛事平台赛道数据）",
+        "href": "https://service.raicom.com.cn/api/match?matchId=99"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省级/区域选拔赛（2026年4月—9月）",
+            "phaseId": "raicom-2026-cair--competition",
+            "noticeId": "catalog-analysis-2023-main-040-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-040-curated-2026#raicom-2026-cair--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://raicom-caia1caim2.oss-cn-hangzhou.aliyuncs.com/930a3d38e93a4ad1861ad2bf9079cfcc.pdf#page=2",
+              "label": "睿抗官方通知 PDF（扫描件 OCR 原文）",
+              "excerpt": "2026年4月一9月"
+            },
+            "text": "2026年4月—9月"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "总决赛（2026年7月—10月）",
+            "phaseId": "raicom-2026-cair--national",
+            "noticeId": "catalog-analysis-2023-main-040-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-040-curated-2026#raicom-2026-cair--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://raicom-caia1caim2.oss-cn-hangzhou.aliyuncs.com/930a3d38e93a4ad1861ad2bf9079cfcc.pdf#page=2",
+              "label": "睿抗官方通知 PDF（扫描件 OCR 原文）",
+              "excerpt": "2026年7月一10月"
+            },
+            "text": "2026年7月—10月"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名（2026年4月—7月）",
+            "phaseId": "raicom-2026-cair--registration",
+            "noticeId": "catalog-analysis-2023-main-040-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-040-curated-2026#raicom-2026-cair--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://raicom-caia1caim2.oss-cn-hangzhou.aliyuncs.com/930a3d38e93a4ad1861ad2bf9079cfcc.pdf#page=2",
+              "label": "睿抗官方通知 PDF（扫描件 OCR 原文）",
+              "excerpt": "2026年4月一7月。"
+            },
+            "text": "2026年4月—7月"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-040-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-040-curated-2026#raicom-2026-cair--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-main-040-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -31,8 +327,8 @@
     }
   ],
   "source": {
-    "label": "届次依据通知",
-    "href": "http://news.xust.edu.cn/info/1011/35078.htm"
+    "label": "睿抗机器人开发者大赛官网",
+    "href": "https://www.raicom.com.cn/docs.html"
   },
   "catalog": {
     "documentId": "analysis-2023-main",

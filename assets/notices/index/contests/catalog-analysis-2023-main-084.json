@@ -2,24 +2,639 @@
   "id": "catalog-analysis-2023-main-084",
   "name": "码蹄杯全国职业院校程序设计大赛",
   "domain": "matiji.net",
-  "status": "官网已配置，赛道与赛程待审核",
-  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "status": "2026–2027 赛道与赛程已收录",
+  "summary": "已收录码蹄杯官方赛事页的赛道设置与比赛时间：2026年第八届设本科院校、职业院校、青少年挑战（入门组/提高组）及AI辅助编程赛道，三场初赛（省赛）为3—5月，国赛为8月1—2日；2027年第九届三场初赛（省赛）为3—5月，国赛及AI辅助编程赛道时间待官方通知。",
   "stats": [
-    "附件1 · 2023 竞赛目录",
-    "全国目录",
-    "第 84 项"
+    "2026–2027",
+    "5 个赛道",
+    "官方来源"
   ],
   "entry": {
     "href": "https://matiji.net/matibei",
-    "label": "打开官网"
+    "label": "打开码蹄集大赛官网"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-084-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "matibei-undergraduate",
+      "name": "本科院校赛道",
+      "task": "各类本科院校全日制在籍学生（含本科生、硕士研究生、博士研究生等）；与青少年挑战赛道提高组共享一套题、同台竞技、分开评奖，省奖按各省级行政区分开评奖。",
+      "entry": {
+        "href": "https://matiji.net/matibei",
+        "label": "打开码蹄集大赛官网"
+      },
+      "source": {
+        "label": "码蹄集官方赛事页（2026年第八届）",
+        "href": "https://www.matiji.net/exam/contest/topic2026?id=68"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（省赛）第一场",
+            "phaseId": "matibei-undergraduate--competition",
+            "noticeId": "catalog-analysis-2023-main-084-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-084-curated-2026#matibei-undergraduate--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://www.matiji.net/exam/contest/topic2026?id=68",
+              "label": "码蹄集官方赛事页（2026年第八届）",
+              "excerpt": "2026-03-22 14:00 ~ 2026-03-22 17:00"
+            },
+            "start": "2026-03-22T14:00:00+08:00",
+            "end": "2026-03-22T17:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（省赛）第二场",
+            "phaseId": "matibei-undergraduate--competition-2",
+            "noticeId": "catalog-analysis-2023-main-084-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-084-curated-2026#matibei-undergraduate--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://www.matiji.net/exam/contest/topic2026?id=68",
+              "label": "码蹄集官方赛事页（2026年第八届）",
+              "excerpt": "2026-04-26 14:00 ~ 2026-04-26 17:00"
+            },
+            "start": "2026-04-26T14:00:00+08:00",
+            "end": "2026-04-26T17:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（省赛）第三场",
+            "phaseId": "matibei-undergraduate--competition-3",
+            "noticeId": "catalog-analysis-2023-main-084-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-084-curated-2026#matibei-undergraduate--competition-3",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://www.matiji.net/exam/contest/topic2026?id=68",
+              "label": "码蹄集官方赛事页（2026年第八届）",
+              "excerpt": "2026-05-24 16:00 ~ 2026-05-24 19:00"
+            },
+            "start": "2026-05-24T16:00:00+08:00",
+            "end": "2026-05-24T19:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "国赛",
+            "phaseId": "matibei-undergraduate--national",
+            "noticeId": "catalog-analysis-2023-main-084-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-084-curated-2026#matibei-undergraduate--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://www.matiji.net/exam/contest/topic2026?id=68",
+              "label": "码蹄集官方赛事页（2026年第八届）",
+              "excerpt": "2026-08-02 14:00 ~ 2026-08-02 19:00"
+            },
+            "start": "2026-08-02T14:00:00+08:00",
+            "end": "2026-08-02T19:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（省赛）第一场",
+            "phaseId": "matibei-undergraduate--competition",
+            "noticeId": "catalog-analysis-2023-main-084-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-084-curated-2027#matibei-undergraduate--competition",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://www.matiji.net/exam/contest/topic2027?id=126",
+              "label": "码蹄集官方赛事页（2027年第九届）",
+              "excerpt": "2027-03-07 14:00 ~ 2027-03-07 17:00"
+            },
+            "start": "2027-03-07T14:00:00+08:00",
+            "end": "2027-03-07T17:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（省赛）第二场",
+            "phaseId": "matibei-undergraduate--competition-2",
+            "noticeId": "catalog-analysis-2023-main-084-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-084-curated-2027#matibei-undergraduate--competition-2",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://www.matiji.net/exam/contest/topic2027?id=126",
+              "label": "码蹄集官方赛事页（2027年第九届）",
+              "excerpt": "2027-04-04 14:00 ~ 2027-04-04 17:00"
+            },
+            "start": "2027-04-04T14:00:00+08:00",
+            "end": "2027-04-04T17:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（省赛）第三场",
+            "phaseId": "matibei-undergraduate--competition-3",
+            "noticeId": "catalog-analysis-2023-main-084-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-084-curated-2027#matibei-undergraduate--competition-3",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://www.matiji.net/exam/contest/topic2027?id=126",
+              "label": "码蹄集官方赛事页（2027年第九届）",
+              "excerpt": "2027-05-16 14:00 ~ 2027-05-16 17:00"
+            },
+            "start": "2027-05-16T14:00:00+08:00",
+            "end": "2027-05-16T17:00:00+08:00"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-084-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-084-curated-2026#matibei-undergraduate--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-main-084-curated-2026",
+          "catalog-analysis-2023-main-084-curated-2027"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "matibei-vocational",
+      "name": "职业院校赛道",
+      "task": "各类职业教育类型院校（含职教本科、高职高专、技师学院、中职院校、技工技校等）全日制在籍学生；与青少年挑战赛道入门组共享一套题、同台竞技、分开评奖，省奖按区域评奖。",
+      "entry": {
+        "href": "https://matiji.net/matibei",
+        "label": "打开码蹄集大赛官网"
+      },
+      "source": {
+        "label": "码蹄集官方赛事页（2026年第八届）",
+        "href": "https://www.matiji.net/exam/contest/topic2026?id=68"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（省赛）第一场",
+            "phaseId": "matibei-vocational--competition",
+            "noticeId": "catalog-analysis-2023-main-084-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-084-curated-2026#matibei-vocational--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://www.matiji.net/exam/contest/topic2026?id=68",
+              "label": "码蹄集官方赛事页（2026年第八届）",
+              "excerpt": "2026-03-21 14:00 ~ 2026-03-21 17:00"
+            },
+            "start": "2026-03-21T14:00:00+08:00",
+            "end": "2026-03-21T17:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（省赛）第二场",
+            "phaseId": "matibei-vocational--competition-2",
+            "noticeId": "catalog-analysis-2023-main-084-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-084-curated-2026#matibei-vocational--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://www.matiji.net/exam/contest/topic2026?id=68",
+              "label": "码蹄集官方赛事页（2026年第八届）",
+              "excerpt": "2026-04-25 14:00 ~ 2026-04-25 17:00"
+            },
+            "start": "2026-04-25T14:00:00+08:00",
+            "end": "2026-04-25T17:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（省赛）第三场",
+            "phaseId": "matibei-vocational--competition-3",
+            "noticeId": "catalog-analysis-2023-main-084-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-084-curated-2026#matibei-vocational--competition-3",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://www.matiji.net/exam/contest/topic2026?id=68",
+              "label": "码蹄集官方赛事页（2026年第八届）",
+              "excerpt": "2026-05-23 14:00 ~ 2026-05-23 17:00"
+            },
+            "start": "2026-05-23T14:00:00+08:00",
+            "end": "2026-05-23T17:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "国赛",
+            "phaseId": "matibei-vocational--national",
+            "noticeId": "catalog-analysis-2023-main-084-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-084-curated-2026#matibei-vocational--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://www.matiji.net/exam/contest/topic2026?id=68",
+              "label": "码蹄集官方赛事页（2026年第八届）",
+              "excerpt": "2026-08-01 14:00 ~ 2026-08-01 19:00"
+            },
+            "start": "2026-08-01T14:00:00+08:00",
+            "end": "2026-08-01T19:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（省赛）第一场",
+            "phaseId": "matibei-vocational--competition",
+            "noticeId": "catalog-analysis-2023-main-084-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-084-curated-2027#matibei-vocational--competition",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://www.matiji.net/exam/contest/topic2027?id=126",
+              "label": "码蹄集官方赛事页（2027年第九届）",
+              "excerpt": "2027-03-06 14:00 ~ 2027-03-06 17:00"
+            },
+            "start": "2027-03-06T14:00:00+08:00",
+            "end": "2027-03-06T17:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（省赛）第二场",
+            "phaseId": "matibei-vocational--competition-2",
+            "noticeId": "catalog-analysis-2023-main-084-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-084-curated-2027#matibei-vocational--competition-2",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://www.matiji.net/exam/contest/topic2027?id=126",
+              "label": "码蹄集官方赛事页（2027年第九届）",
+              "excerpt": "2027-04-03 14:00 ~ 2027-04-03 17:00"
+            },
+            "start": "2027-04-03T14:00:00+08:00",
+            "end": "2027-04-03T17:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（省赛）第三场",
+            "phaseId": "matibei-vocational--competition-3",
+            "noticeId": "catalog-analysis-2023-main-084-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-084-curated-2027#matibei-vocational--competition-3",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://www.matiji.net/exam/contest/topic2027?id=126",
+              "label": "码蹄集官方赛事页（2027年第九届）",
+              "excerpt": "2027-05-15 14:00 ~ 2027-05-15 17:00"
+            },
+            "start": "2027-05-15T14:00:00+08:00",
+            "end": "2027-05-15T17:00:00+08:00"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-084-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-084-curated-2026#matibei-vocational--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-main-084-curated-2026",
+          "catalog-analysis-2023-main-084-curated-2027"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "matibei-youth-advanced",
+      "name": "青少年挑战赛道提高组",
+      "task": "未进入大学学习阶段的中小学学生可选报；与本科院校赛道共享一套题、同台竞技、分开评奖。",
+      "entry": {
+        "href": "https://matiji.net/matibei",
+        "label": "打开码蹄集大赛官网"
+      },
+      "source": {
+        "label": "码蹄集官方赛事页（2026年第八届）",
+        "href": "https://www.matiji.net/exam/contest/topic2026?id=68"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（省赛）第一场",
+            "phaseId": "matibei-youth-advanced--competition",
+            "noticeId": "catalog-analysis-2023-main-084-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-084-curated-2026#matibei-youth-advanced--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://www.matiji.net/exam/contest/topic2026?id=68",
+              "label": "码蹄集官方赛事页（2026年第八届）",
+              "excerpt": "2026-03-22 14:00 ~ 2026-03-22 17:00"
+            },
+            "start": "2026-03-22T14:00:00+08:00",
+            "end": "2026-03-22T17:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（省赛）第二场",
+            "phaseId": "matibei-youth-advanced--competition-2",
+            "noticeId": "catalog-analysis-2023-main-084-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-084-curated-2026#matibei-youth-advanced--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://www.matiji.net/exam/contest/topic2026?id=68",
+              "label": "码蹄集官方赛事页（2026年第八届）",
+              "excerpt": "2026-04-26 14:00 ~ 2026-04-26 17:00"
+            },
+            "start": "2026-04-26T14:00:00+08:00",
+            "end": "2026-04-26T17:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（省赛）第三场",
+            "phaseId": "matibei-youth-advanced--competition-3",
+            "noticeId": "catalog-analysis-2023-main-084-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-084-curated-2026#matibei-youth-advanced--competition-3",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://www.matiji.net/exam/contest/topic2026?id=68",
+              "label": "码蹄集官方赛事页（2026年第八届）",
+              "excerpt": "2026-05-24 16:00 ~ 2026-05-24 19:00"
+            },
+            "start": "2026-05-24T16:00:00+08:00",
+            "end": "2026-05-24T19:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "国赛",
+            "phaseId": "matibei-youth-advanced--national",
+            "noticeId": "catalog-analysis-2023-main-084-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-084-curated-2026#matibei-youth-advanced--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://www.matiji.net/exam/contest/topic2026?id=68",
+              "label": "码蹄集官方赛事页（2026年第八届）",
+              "excerpt": "2026-08-02 14:00 ~ 2026-08-02 19:00"
+            },
+            "start": "2026-08-02T14:00:00+08:00",
+            "end": "2026-08-02T19:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（省赛）第一场",
+            "phaseId": "matibei-youth-advanced--competition",
+            "noticeId": "catalog-analysis-2023-main-084-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-084-curated-2027#matibei-youth-advanced--competition",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://www.matiji.net/exam/contest/topic2027?id=126",
+              "label": "码蹄集官方赛事页（2027年第九届）",
+              "excerpt": "2027-03-07 14:00 ~ 2027-03-07 17:00"
+            },
+            "start": "2027-03-07T14:00:00+08:00",
+            "end": "2027-03-07T17:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（省赛）第二场",
+            "phaseId": "matibei-youth-advanced--competition-2",
+            "noticeId": "catalog-analysis-2023-main-084-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-084-curated-2027#matibei-youth-advanced--competition-2",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://www.matiji.net/exam/contest/topic2027?id=126",
+              "label": "码蹄集官方赛事页（2027年第九届）",
+              "excerpt": "2027-04-04 14:00 ~ 2027-04-04 17:00"
+            },
+            "start": "2027-04-04T14:00:00+08:00",
+            "end": "2027-04-04T17:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（省赛）第三场",
+            "phaseId": "matibei-youth-advanced--competition-3",
+            "noticeId": "catalog-analysis-2023-main-084-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-084-curated-2027#matibei-youth-advanced--competition-3",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://www.matiji.net/exam/contest/topic2027?id=126",
+              "label": "码蹄集官方赛事页（2027年第九届）",
+              "excerpt": "2027-05-16 14:00 ~ 2027-05-16 17:00"
+            },
+            "start": "2027-05-16T14:00:00+08:00",
+            "end": "2027-05-16T17:00:00+08:00"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-084-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-084-curated-2026#matibei-youth-advanced--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-main-084-curated-2026",
+          "catalog-analysis-2023-main-084-curated-2027"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "matibei-youth-basic",
+      "name": "青少年挑战赛道入门组",
+      "task": "未进入大学学习阶段的中小学学生可选报；与职业院校赛道共享一套题、同台竞技、分开评奖。",
+      "entry": {
+        "href": "https://matiji.net/matibei",
+        "label": "打开码蹄集大赛官网"
+      },
+      "source": {
+        "label": "码蹄集官方赛事页（2026年第八届）",
+        "href": "https://www.matiji.net/exam/contest/topic2026?id=68"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（省赛）第一场",
+            "phaseId": "matibei-youth-basic--competition",
+            "noticeId": "catalog-analysis-2023-main-084-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-084-curated-2026#matibei-youth-basic--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://www.matiji.net/exam/contest/topic2026?id=68",
+              "label": "码蹄集官方赛事页（2026年第八届）",
+              "excerpt": "2026-03-21 14:00 ~ 2026-03-21 17:00"
+            },
+            "start": "2026-03-21T14:00:00+08:00",
+            "end": "2026-03-21T17:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（省赛）第二场",
+            "phaseId": "matibei-youth-basic--competition-2",
+            "noticeId": "catalog-analysis-2023-main-084-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-084-curated-2026#matibei-youth-basic--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://www.matiji.net/exam/contest/topic2026?id=68",
+              "label": "码蹄集官方赛事页（2026年第八届）",
+              "excerpt": "2026-04-25 14:00 ~ 2026-04-25 17:00"
+            },
+            "start": "2026-04-25T14:00:00+08:00",
+            "end": "2026-04-25T17:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（省赛）第三场",
+            "phaseId": "matibei-youth-basic--competition-3",
+            "noticeId": "catalog-analysis-2023-main-084-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-084-curated-2026#matibei-youth-basic--competition-3",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://www.matiji.net/exam/contest/topic2026?id=68",
+              "label": "码蹄集官方赛事页（2026年第八届）",
+              "excerpt": "2026-05-23 14:00 ~ 2026-05-23 17:00"
+            },
+            "start": "2026-05-23T14:00:00+08:00",
+            "end": "2026-05-23T17:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "国赛",
+            "phaseId": "matibei-youth-basic--national",
+            "noticeId": "catalog-analysis-2023-main-084-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-084-curated-2026#matibei-youth-basic--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://www.matiji.net/exam/contest/topic2026?id=68",
+              "label": "码蹄集官方赛事页（2026年第八届）",
+              "excerpt": "2026-08-01 14:00 ~ 2026-08-01 19:00"
+            },
+            "start": "2026-08-01T14:00:00+08:00",
+            "end": "2026-08-01T19:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（省赛）第一场",
+            "phaseId": "matibei-youth-basic--competition",
+            "noticeId": "catalog-analysis-2023-main-084-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-084-curated-2027#matibei-youth-basic--competition",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://www.matiji.net/exam/contest/topic2027?id=126",
+              "label": "码蹄集官方赛事页（2027年第九届）",
+              "excerpt": "2027-03-06 14:00 ~ 2027-03-06 17:00"
+            },
+            "start": "2027-03-06T14:00:00+08:00",
+            "end": "2027-03-06T17:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（省赛）第二场",
+            "phaseId": "matibei-youth-basic--competition-2",
+            "noticeId": "catalog-analysis-2023-main-084-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-084-curated-2027#matibei-youth-basic--competition-2",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://www.matiji.net/exam/contest/topic2027?id=126",
+              "label": "码蹄集官方赛事页（2027年第九届）",
+              "excerpt": "2027-04-03 14:00 ~ 2027-04-03 17:00"
+            },
+            "start": "2027-04-03T14:00:00+08:00",
+            "end": "2027-04-03T17:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（省赛）第三场",
+            "phaseId": "matibei-youth-basic--competition-3",
+            "noticeId": "catalog-analysis-2023-main-084-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-084-curated-2027#matibei-youth-basic--competition-3",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-structured",
+              "locator": "https://www.matiji.net/exam/contest/topic2027?id=126",
+              "label": "码蹄集官方赛事页（2027年第九届）",
+              "excerpt": "2027-05-15 14:00 ~ 2027-05-15 17:00"
+            },
+            "start": "2027-05-15T14:00:00+08:00",
+            "end": "2027-05-15T17:00:00+08:00"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-084-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-084-curated-2026#matibei-youth-basic--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-main-084-curated-2026",
+          "catalog-analysis-2023-main-084-curated-2027"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "matibei-ai-assisted",
+      "name": "AI辅助编程赛道",
+      "task": "官方赛事页列出的赛道之一；2027年第九届页面标注其初赛时间待定，2026年页面未列出该赛道的比赛场次。",
+      "entry": {
+        "href": "https://matiji.net/matibei",
+        "label": "打开码蹄集大赛官网"
+      },
+      "source": {
+        "label": "码蹄集官方赛事页（2027年第九届）",
+        "href": "https://www.matiji.net/exam/contest/topic2027?id=126"
+      },
+      "modules": [],
       "override": ""
     }
   ],
@@ -31,8 +646,8 @@
     }
   ],
   "source": {
-    "label": "届次依据通知",
-    "href": "https://se.xjtu.edu.cn/info/1101/3987.htm"
+    "label": "码蹄集（码蹄杯官方赛事平台）",
+    "href": "https://www.matiji.net/exam/contest/topic2027?id=126"
   },
   "catalog": {
     "documentId": "analysis-2023-main",
