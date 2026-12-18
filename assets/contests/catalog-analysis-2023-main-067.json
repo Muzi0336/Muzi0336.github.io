@@ -47,7 +47,15 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-067",
-              "trackId": "catalog-analysis-2023-main-067-status"
+              "trackId": "cehui-2026-skills"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-067",
+              "trackId": "cehui-2026-development"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-067",
+              "trackId": "cehui-2026-papers"
             }
           ]
         },
@@ -88,7 +96,15 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-067",
-              "trackId": "catalog-analysis-2023-main-067-status"
+              "trackId": "cehui-2026-skills"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-067",
+              "trackId": "cehui-2026-development"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-067",
+              "trackId": "cehui-2026-papers"
             }
           ],
           "attachmentKinds": [
@@ -111,16 +127,61 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-067",
-        "trackId": "catalog-analysis-2023-main-067-status",
+        "trackId": "cehui-2026-skills",
         "aliases": [
-          "全国大学生测绘学科创新创业智能大赛 赛事信息"
+          "测绘技能竞赛",
+          "cehui-2026-skills"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-067",
+        "trackId": "cehui-2026-development",
+        "aliases": [
+          "开发设计竞赛",
+          "cehui-2026-development"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-067",
+        "trackId": "cehui-2026-papers",
+        "aliases": [
+          "科技论文竞赛",
+          "cehui-2026-papers"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-067",
-        "trackId": "catalog-analysis-2023-main-067-status",
+        "trackId": "cehui-2026-skills",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-067-official",
+          "catalog-analysis-2023-main-067-sheet-evidence"
+        ],
+        "urls": [
+          "https://tmgcxy.xijing.edu.cn/info/1044/3394.htm",
+          "https://jxcg.csu.edu.cn/info/1526/1522.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-067",
+        "trackId": "cehui-2026-development",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-067-official",
+          "catalog-analysis-2023-main-067-sheet-evidence"
+        ],
+        "urls": [
+          "https://tmgcxy.xijing.edu.cn/info/1044/3394.htm",
+          "https://jxcg.csu.edu.cn/info/1526/1522.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-067",
+        "trackId": "cehui-2026-papers",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-067-official",

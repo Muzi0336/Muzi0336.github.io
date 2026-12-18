@@ -54,7 +54,15 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-043",
-              "trackId": "catalog-analysis-2023-main-043-status"
+              "trackId": "socchina-2026-chip-application"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-043",
+              "trackId": "socchina-2026-chip-design"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-043",
+              "trackId": "socchina-2026-fpga"
             }
           ]
         },
@@ -72,16 +80,57 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-043",
-        "trackId": "catalog-analysis-2023-main-043-status",
+        "trackId": "socchina-2026-chip-application",
         "aliases": [
-          "全国大学生嵌入式芯片与系统设计竞赛 赛事信息"
+          "芯片应用赛道",
+          "socchina-2026-chip-application"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-043",
+        "trackId": "socchina-2026-chip-design",
+        "aliases": [
+          "芯片设计赛道",
+          "socchina-2026-chip-design"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-043",
+        "trackId": "socchina-2026-fpga",
+        "aliases": [
+          "FPGA创新设计赛道",
+          "socchina-2026-fpga"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-043",
-        "trackId": "catalog-analysis-2023-main-043-status",
+        "trackId": "socchina-2026-chip-application",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-043-official"
+        ],
+        "urls": [
+          "https://www.socchina.net/inform"
+        ],
+        "reason": "Official content collector enabled; full information and all track coverage remain subject to audit."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-043",
+        "trackId": "socchina-2026-chip-design",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-043-official"
+        ],
+        "urls": [
+          "https://www.socchina.net/inform"
+        ],
+        "reason": "Official content collector enabled; full information and all track coverage remain subject to audit."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-043",
+        "trackId": "socchina-2026-fpga",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-043-official"

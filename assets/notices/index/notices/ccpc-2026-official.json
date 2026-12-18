@@ -1,5 +1,5 @@
 {
-  "recordedAt": null,
+  "recordedAt": "2026-12-18T18:01:32.444Z",
   "archivedAt": "2026-11-29",
   "status": "active",
   "kind": "official",
@@ -133,25 +133,9 @@
       "countdownEligible": false,
       "start": "2026-04-24T00:00:00+08:00",
       "end": "2026-04-26T23:59:59+08:00"
-    },
-    {
-      "id": "ccpc-2026--announcement--rules",
-      "contestId": "ccpc-2026",
-      "trackId": "ccpc-2026-network",
-      "phase": "announcement",
-      "label": "赛制与资格",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "official-notice",
-        "locator": "https://ccpc.io/a/376.html",
-        "label": "2026 CCPC 基本规则与网络赛参赛手册"
-      },
-      "noticeHref": "assets/notices/detail.html?id=ccpc-2026-official#ccpc-2026--announcement--rules",
-      "countdownEligible": false,
-      "text": "每队 3 名在籍本科生或专科生、1 名本校在职教师教练；现场赛共用一台电脑、比赛 5 小时、题目不少于 11 题；网络赛每位队员独立使用电脑"
     }
   ],
-  "contentHash": "121b0808859465a8eaac70dd2d22a700c561152aa4ddae25e29cd2aaa4552dd6",
+  "contentHash": "f6e3d42c223a9fcaea0f9cb741b3e8beddc9641f0f2c472ae2594a940c3a0270",
   "id": "ccpc-2026-official",
   "sourceId": "ccpc-official",
   "source": {
@@ -281,22 +265,6 @@
       "countdownEligible": false,
       "start": "2026-04-24T00:00:00+08:00",
       "end": "2026-04-26T23:59:59+08:00"
-    },
-    {
-      "id": "ccpc-2026--announcement--rules",
-      "contestId": "ccpc-2026",
-      "trackId": "ccpc-2026-network",
-      "phase": "announcement",
-      "label": "赛制与资格",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "official-notice",
-        "locator": "https://ccpc.io/a/376.html",
-        "label": "2026 CCPC 基本规则与网络赛参赛手册"
-      },
-      "noticeHref": "assets/notices/detail.html?id=ccpc-2026-official#ccpc-2026--announcement--rules",
-      "countdownEligible": false,
-      "text": "每队 3 名在籍本科生或专科生、1 名本校在职教师教练；现场赛共用一台电脑、比赛 5 小时、题目不少于 11 题；网络赛每位队员独立使用电脑"
     }
   ]
 }

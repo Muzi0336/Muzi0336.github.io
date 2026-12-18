@@ -57,7 +57,15 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-041",
-              "trackId": "catalog-analysis-2023-main-041-status"
+              "trackId": "ksup-2026-engineering"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-041",
+              "trackId": "ksup-2026-5g-innovation"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-041",
+              "trackId": "ksup-2026-ict-general"
             }
           ]
         },
@@ -94,7 +102,15 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-041",
-              "trackId": "catalog-analysis-2023-main-041-status"
+              "trackId": "ksup-2026-engineering"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-041",
+              "trackId": "ksup-2026-5g-innovation"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-041",
+              "trackId": "ksup-2026-ict-general"
             }
           ]
         },
@@ -112,16 +128,59 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-041",
-        "trackId": "catalog-analysis-2023-main-041-status",
+        "trackId": "ksup-2026-engineering",
         "aliases": [
-          "“大唐杯”全国大学生新一代信息通信技术大赛 赛事信息"
+          "工程实践赛",
+          "ksup-2026-engineering"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-041",
+        "trackId": "ksup-2026-5g-innovation",
+        "aliases": [
+          "产教融合5G+创新应用赛",
+          "ksup-2026-5g-innovation"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-041",
+        "trackId": "ksup-2026-ict-general",
+        "aliases": [
+          "ICT基础通识赛",
+          "ksup-2026-ict-general"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-041",
-        "trackId": "catalog-analysis-2023-main-041-status",
+        "trackId": "ksup-2026-engineering",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-041-official",
+          "catalog-analysis-2023-main-041-rules"
+        ],
+        "urls": [
+          "https://www.ksup.cn/information"
+        ],
+        "reason": "Official public announcement API plus the charter linked by the official navigation; track and schedule review remains pending."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-041",
+        "trackId": "ksup-2026-5g-innovation",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-041-official",
+          "catalog-analysis-2023-main-041-rules"
+        ],
+        "urls": [
+          "https://www.ksup.cn/information"
+        ],
+        "reason": "Official public announcement API plus the charter linked by the official navigation; track and schedule review remains pending."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-041",
+        "trackId": "ksup-2026-ict-general",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-041-official",

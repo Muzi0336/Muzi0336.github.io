@@ -2,25 +2,436 @@
   "id": "catalog-analysis-2023-observation-018",
   "name": "全国大学生商务谈判大赛",
   "domain": "www.en84.com",
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026 赛道与赛程已收录，2027 待官方通知",
+  "summary": "赛事实际主办方为全国经济管理院校工业技术学研究会沟通与谈判委员会，2026年“商谈赢家杯”全国大学生商务谈判大赛设中文赛研究生、本科生组、中文赛高职组、英文赛、MBA专项赛四个比赛组别，并设现场赛、网络赛两种形式。已据主办方官网通知与官方获奖名单收录报名（5月15日至6月25日）、策划书提交（6月28日至8月30日）、区域赛/校内模拟（9月至10月）及总决赛各轮实际日期（网络赛第一轮11月7-8日、现场赛第一轮11月14日、第二轮11月15日）；2027年赛事通知尚未发布。",
   "stats": [
-    "附件2 · 2023 观察目录",
-    "全国目录",
-    "第 18 项"
+    "2026",
+    "4 个比赛组别",
+    "官方来源"
   ],
   "entry": {
-    "href": "https://www.en84.com/ncbnc/",
+    "href": "https://www.negotiationchina.com/",
     "label": "打开官网"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-observation-018-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "negotiation-2026-chinese-graduate-undergraduate",
+      "name": "中文赛研究生、本科生组",
+      "task": "全国高校在读研究生、本科生均可参赛（MBA专项赛另文通知），报名材料、案例策划材料、比赛过程均使用中文；2026年设现场赛（浙江横店）和网络赛两种形式，团队赛每队学生4人、指导老师不超过3人。",
+      "entry": {
+        "href": "https://www.negotiationchina.com/mobile/newsxx.aspx?newsid=493",
+        "label": "查看赛事通知"
+      },
+      "source": {
+        "label": "关于举办2026年“商谈赢家杯”全国大学生商务谈判大赛的通知（大赛官网）",
+        "href": "https://www.negotiationchina.com/mobile/newsxx.aspx?newsid=493"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名（2026年5月15日至6月25日）",
+            "phaseId": "negotiation-2026-chinese-graduate-undergraduate--registration",
+            "noticeId": "catalog-analysis-2023-observation-018-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-018-curated-2026#negotiation-2026-chinese-graduate-undergraduate--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.negotiationchina.com/mobile/newsxx.aspx?newsid=493",
+              "label": "关于举办2026年“商谈赢家杯”全国大学生商务谈判大赛的通知（大赛官网）",
+              "excerpt": "（一）报名时间：2026年5月15日至6月25日"
+            },
+            "start": "2026-05-15",
+            "end": "2026-06-25"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "策划准备及提交商务谈判策划书（2026年6月28日至8月30日）",
+            "phaseId": "negotiation-2026-chinese-graduate-undergraduate--submission",
+            "noticeId": "catalog-analysis-2023-observation-018-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-018-curated-2026#negotiation-2026-chinese-graduate-undergraduate--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.negotiationchina.com/mobile/newsxx.aspx?newsid=493",
+              "label": "关于举办2026年“商谈赢家杯”全国大学生商务谈判大赛的通知（大赛官网）",
+              "excerpt": "（二）策划准备时间：2026年6月28日至8月30日"
+            },
+            "start": "2026-06-28",
+            "end": "2026-08-30"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "网络赛第一轮（2026年11月7-8日）",
+            "phaseId": "negotiation-2026-chinese-graduate-undergraduate--national",
+            "noticeId": "catalog-analysis-2023-observation-018-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-018-curated-2026-finals#negotiation-2026-chinese-graduate-undergraduate--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.negotiationchina.com/up2/20261123223132_4600.pdf#page=1",
+              "label": "2026年“商谈赢家杯”全国大学生商务谈判大赛-本科、研究生组获奖名单官方PDF第1页（盖章扫描件）",
+              "page": 1,
+              "excerpt": "2026年11月7-8日网络赛第一轮"
+            },
+            "start": "2026-11-07",
+            "end": "2026-11-08"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "现场赛第一轮（2026年11月14日）",
+            "phaseId": "negotiation-2026-chinese-graduate-undergraduate--national-2",
+            "noticeId": "catalog-analysis-2023-observation-018-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-018-curated-2026-finals#negotiation-2026-chinese-graduate-undergraduate--national-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.negotiationchina.com/up2/20261123223132_4600.pdf#page=1",
+              "label": "2026年“商谈赢家杯”全国大学生商务谈判大赛-本科、研究生组获奖名单官方PDF第1页（盖章扫描件）",
+              "page": 1,
+              "excerpt": "2026年11月14日现场赛第一轮"
+            },
+            "date": "2026-11-14"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "第二轮：现场赛与网络赛同步举行（2026年11月15日）",
+            "phaseId": "negotiation-2026-chinese-graduate-undergraduate--national-3",
+            "noticeId": "catalog-analysis-2023-observation-018-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-018-curated-2026-finals#negotiation-2026-chinese-graduate-undergraduate--national-3",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.negotiationchina.com/up2/20261123223132_4600.pdf#page=1",
+              "label": "2026年“商谈赢家杯”全国大学生商务谈判大赛-本科、研究生组获奖名单官方PDF第1页（盖章扫描件）",
+              "page": 1,
+              "excerpt": "2026年11月15日现场赛与网络赛第二轮同步开展"
+            },
+            "date": "2026-11-15"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "校内模拟/区域赛（省赛）（2026年9月至10月）",
+            "phaseId": "negotiation-2026-chinese-graduate-undergraduate--competition",
+            "noticeId": "catalog-analysis-2023-observation-018-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-018-curated-2026#negotiation-2026-chinese-graduate-undergraduate--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.negotiationchina.com/mobile/newsxx.aspx?newsid=493",
+              "label": "关于举办2026年“商谈赢家杯”全国大学生商务谈判大赛的通知（大赛官网）",
+              "excerpt": "（三）校内模拟/区域赛时间：2026年9月至10月"
+            },
+            "text": "2026年9月至10月"
+          }
+        ],
+        "registrationStart": "2026-05-15",
+        "registrationEnd": "2026-06-25",
+        "submissionStart": "2026-06-28",
+        "submissionEnd": "2026-08-30",
+        "noticeId": "catalog-analysis-2023-observation-018-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-018-curated-2026#negotiation-2026-chinese-graduate-undergraduate--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-018-curated-2026",
+          "catalog-analysis-2023-observation-018-curated-2026-finals"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "negotiation-2026-chinese-vocational",
+      "name": "中文赛高职组",
+      "task": "仅限高职学生参赛，报名材料、案例策划材料、比赛过程均使用中文；2026年设现场赛（浙江横店）和网络赛两种形式，团队赛每队学生4人、指导老师不超过3人。",
+      "entry": {
+        "href": "https://www.negotiationchina.com/mobile/newsxx.aspx?newsid=493",
+        "label": "查看赛事通知"
+      },
+      "source": {
+        "label": "关于举办2026年“商谈赢家杯”全国大学生商务谈判大赛的通知（大赛官网）",
+        "href": "https://www.negotiationchina.com/mobile/newsxx.aspx?newsid=493"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名（2026年5月15日至6月25日）",
+            "phaseId": "negotiation-2026-chinese-vocational--registration",
+            "noticeId": "catalog-analysis-2023-observation-018-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-018-curated-2026#negotiation-2026-chinese-vocational--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.negotiationchina.com/mobile/newsxx.aspx?newsid=493",
+              "label": "关于举办2026年“商谈赢家杯”全国大学生商务谈判大赛的通知（大赛官网）",
+              "excerpt": "（一）报名时间：2026年5月15日至6月25日"
+            },
+            "start": "2026-05-15",
+            "end": "2026-06-25"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "策划准备及提交商务谈判策划书（2026年6月28日至8月30日）",
+            "phaseId": "negotiation-2026-chinese-vocational--submission",
+            "noticeId": "catalog-analysis-2023-observation-018-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-018-curated-2026#negotiation-2026-chinese-vocational--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.negotiationchina.com/mobile/newsxx.aspx?newsid=493",
+              "label": "关于举办2026年“商谈赢家杯”全国大学生商务谈判大赛的通知（大赛官网）",
+              "excerpt": "（二）策划准备时间：2026年6月28日至8月30日"
+            },
+            "start": "2026-06-28",
+            "end": "2026-08-30"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "网络赛第一轮（2026年11月7-8日）",
+            "phaseId": "negotiation-2026-chinese-vocational--national",
+            "noticeId": "catalog-analysis-2023-observation-018-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-018-curated-2026-finals#negotiation-2026-chinese-vocational--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.negotiationchina.com/up2/20261123223009_2696.pdf#page=1",
+              "label": "2026年“商谈赢家杯”全国大学生商务谈判大赛-高职组获奖名单官方PDF第1页（盖章扫描件）",
+              "page": 1,
+              "excerpt": "2026年11月7-8日网络赛第一轮"
+            },
+            "start": "2026-11-07",
+            "end": "2026-11-08"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "现场赛第一轮（2026年11月14日）",
+            "phaseId": "negotiation-2026-chinese-vocational--national-2",
+            "noticeId": "catalog-analysis-2023-observation-018-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-018-curated-2026-finals#negotiation-2026-chinese-vocational--national-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.negotiationchina.com/up2/20261123223009_2696.pdf#page=1",
+              "label": "2026年“商谈赢家杯”全国大学生商务谈判大赛-高职组获奖名单官方PDF第1页（盖章扫描件）",
+              "page": 1,
+              "excerpt": "2026年11月14日现场赛第一轮"
+            },
+            "date": "2026-11-14"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "第二轮：现场赛与网络赛同步举行（2026年11月15日）",
+            "phaseId": "negotiation-2026-chinese-vocational--national-3",
+            "noticeId": "catalog-analysis-2023-observation-018-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-018-curated-2026-finals#negotiation-2026-chinese-vocational--national-3",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.negotiationchina.com/up2/20261123223009_2696.pdf#page=1",
+              "label": "2026年“商谈赢家杯”全国大学生商务谈判大赛-高职组获奖名单官方PDF第1页（盖章扫描件）",
+              "page": 1,
+              "excerpt": "2026年11月15日现场赛与网络赛第二轮同步开展"
+            },
+            "date": "2026-11-15"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "校内模拟/区域赛（省赛）（2026年9月至10月）",
+            "phaseId": "negotiation-2026-chinese-vocational--competition",
+            "noticeId": "catalog-analysis-2023-observation-018-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-018-curated-2026#negotiation-2026-chinese-vocational--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.negotiationchina.com/mobile/newsxx.aspx?newsid=493",
+              "label": "关于举办2026年“商谈赢家杯”全国大学生商务谈判大赛的通知（大赛官网）",
+              "excerpt": "（三）校内模拟/区域赛时间：2026年9月至10月"
+            },
+            "text": "2026年9月至10月"
+          }
+        ],
+        "registrationStart": "2026-05-15",
+        "registrationEnd": "2026-06-25",
+        "submissionStart": "2026-06-28",
+        "submissionEnd": "2026-08-30",
+        "noticeId": "catalog-analysis-2023-observation-018-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-018-curated-2026#negotiation-2026-chinese-vocational--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-018-curated-2026",
+          "catalog-analysis-2023-observation-018-curated-2026-finals"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "negotiation-2026-english",
+      "name": "英文赛",
+      "task": "全国高校在读研究生、本科生、高职生均可参赛，报名材料、案例策划材料、比赛过程均使用英文；英文赛在 negotiationcontest.com 报名，全英文通知另文发布，比赛于2026年10月至11月在浙江横店举行。",
+      "entry": {
+        "href": "http://www.negotiationcontest.com/",
+        "label": "查看英文赛官网"
+      },
+      "source": {
+        "label": "International Negotiation Contest for College Students in 2026（英文赛官网通知）",
+        "href": "http://www.negotiationcontest.com/newsxx.aspx?newsid=269"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名（2026年5月15日至6月25日）",
+            "phaseId": "negotiation-2026-english--registration",
+            "noticeId": "catalog-analysis-2023-observation-018-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-018-curated-2026#negotiation-2026-english--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.negotiationchina.com/mobile/newsxx.aspx?newsid=493",
+              "label": "关于举办2026年“商谈赢家杯”全国大学生商务谈判大赛的通知（大赛官网）",
+              "excerpt": "（一）报名时间：2026年5月15日至6月25日"
+            },
+            "start": "2026-05-15",
+            "end": "2026-06-25"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "策划准备及提交商务谈判策划书（2026年6月28日至8月30日）",
+            "phaseId": "negotiation-2026-english--submission",
+            "noticeId": "catalog-analysis-2023-observation-018-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-018-curated-2026#negotiation-2026-english--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.negotiationchina.com/mobile/newsxx.aspx?newsid=493",
+              "label": "关于举办2026年“商谈赢家杯”全国大学生商务谈判大赛的通知（大赛官网）",
+              "excerpt": "（二）策划准备时间：2026年6月28日至8月30日"
+            },
+            "start": "2026-06-28",
+            "end": "2026-08-30"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "英文赛比赛（2026年10月至11月，浙江横店）",
+            "phaseId": "negotiation-2026-english--national",
+            "noticeId": "catalog-analysis-2023-observation-018-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-018-curated-2026#negotiation-2026-english--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.negotiationchina.com/mobile/newsxx.aspx?newsid=493",
+              "label": "关于举办2026年“商谈赢家杯”全国大学生商务谈判大赛的通知（大赛官网）",
+              "excerpt": "（四）总决赛比赛时间：2026年10月至11月，将择日在浙江横店采取现场赛形式进行（网络赛在网上举行）。"
+            },
+            "text": "2026年10月至11月"
+          }
+        ],
+        "registrationStart": "2026-05-15",
+        "registrationEnd": "2026-06-25",
+        "submissionStart": "2026-06-28",
+        "submissionEnd": "2026-08-30",
+        "noticeId": "catalog-analysis-2023-observation-018-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-018-curated-2026#negotiation-2026-english--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-018-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "negotiation-2026-mba",
+      "name": "MBA专项赛",
+      "task": "2026年MBA专项赛采取邀请赛制，仅受邀高校MBA学生参赛，只设现场赛（浙江横店），赛程另文通知；据主办方2026年11月23日公布的MBA专项赛获奖名单，第一轮于2026年11月14日、第二轮于2026年11月15日举行。",
+      "entry": {
+        "href": "https://www.negotiationchina.com/mobile/newsxx.aspx?newsid=495",
+        "label": "查看成绩公布"
+      },
+      "source": {
+        "label": "2026年“商谈赢家杯”全国大学生商务谈判大赛-MBA专项赛获奖名单（官方PDF）",
+        "href": "https://www.negotiationchina.com/up2/20261123223238_5564.pdf"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "MBA专项赛第一轮（现场赛，2026年11月14日）",
+            "phaseId": "negotiation-2026-mba--national",
+            "noticeId": "catalog-analysis-2023-observation-018-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-018-curated-2026-finals#negotiation-2026-mba--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.negotiationchina.com/up2/20261123223238_5564.pdf#page=1",
+              "label": "2026年“商谈赢家杯”全国大学生商务谈判大赛-MBA专项赛获奖名单官方PDF第1页（盖章扫描件）",
+              "page": 1,
+              "excerpt": "2026年11月14日开展第一轮比赛"
+            },
+            "date": "2026-11-14"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "MBA专项赛第二轮（现场赛，2026年11月15日）",
+            "phaseId": "negotiation-2026-mba--national-2",
+            "noticeId": "catalog-analysis-2023-observation-018-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-018-curated-2026-finals#negotiation-2026-mba--national-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.negotiationchina.com/up2/20261123223238_5564.pdf#page=1",
+              "label": "2026年“商谈赢家杯”全国大学生商务谈判大赛-MBA专项赛获奖名单官方PDF第1页（盖章扫描件）",
+              "page": 1,
+              "excerpt": "2026年11月15日开展第二轮比赛"
+            },
+            "date": "2026-11-15"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-observation-018-curated-2026-finals",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-018-curated-2026-finals#negotiation-2026-mba--national",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-018-curated-2026-finals"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -31,8 +442,8 @@
     }
   ],
   "source": {
-    "label": "届次依据通知",
-    "href": "https://mba.chd.edu.cn/info/1038/1764.htm"
+    "label": "全国大学生商务谈判大赛官网（全国经济管理院校工业技术学研究会沟通与谈判委员会）",
+    "href": "https://www.negotiationchina.com/mobile/newsxx.aspx?newsid=493"
   },
   "catalog": {
     "documentId": "analysis-2023-observation",

@@ -44,7 +44,27 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-063",
-              "trackId": "catalog-analysis-2023-main-063-status"
+              "trackId": "csec-2026-intelligent-computing"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-063",
+              "trackId": "csec-2026-intelligent-system"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-063",
+              "trackId": "csec-2026-cpu"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-063",
+              "trackId": "csec-2026-compiler"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-063",
+              "trackId": "csec-2026-os"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-063",
+              "trackId": "csec-2026-db"
             }
           ]
         },
@@ -89,7 +109,27 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-063",
-              "trackId": "catalog-analysis-2023-main-063-status"
+              "trackId": "csec-2026-intelligent-computing"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-063",
+              "trackId": "csec-2026-intelligent-system"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-063",
+              "trackId": "csec-2026-cpu"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-063",
+              "trackId": "csec-2026-compiler"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-063",
+              "trackId": "csec-2026-os"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-063",
+              "trackId": "csec-2026-db"
             }
           ]
         },
@@ -108,16 +148,117 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-063",
-        "trackId": "catalog-analysis-2023-main-063-status",
+        "trackId": "csec-2026-intelligent-computing",
         "aliases": [
-          "全国大学生计算机系统能力大赛 赛事信息"
+          "智能计算创新赛（先导杯）",
+          "csec-2026-intelligent-computing"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-063",
+        "trackId": "csec-2026-intelligent-system",
+        "aliases": [
+          "智能系统创新赛（小米杯）",
+          "csec-2026-intelligent-system"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-063",
+        "trackId": "csec-2026-cpu",
+        "aliases": [
+          "CPU设计赛（龙芯杯）",
+          "csec-2026-cpu"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-063",
+        "trackId": "csec-2026-compiler",
+        "aliases": [
+          "编译系统赛",
+          "csec-2026-compiler"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-063",
+        "trackId": "csec-2026-os",
+        "aliases": [
+          "操作系统赛",
+          "csec-2026-os"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-063",
+        "trackId": "csec-2026-db",
+        "aliases": [
+          "数据库系统赛",
+          "csec-2026-db"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-063",
-        "trackId": "catalog-analysis-2023-main-063-status",
+        "trackId": "csec-2026-intelligent-computing",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-063-evidence"
+        ],
+        "urls": [
+          "https://www.nscscc.com/?paged=2"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-063",
+        "trackId": "csec-2026-intelligent-system",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-063-evidence"
+        ],
+        "urls": [
+          "https://www.nscscc.com/?paged=2"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-063",
+        "trackId": "csec-2026-cpu",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-063-evidence"
+        ],
+        "urls": [
+          "https://www.nscscc.com/?paged=2"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-063",
+        "trackId": "csec-2026-compiler",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-063-evidence"
+        ],
+        "urls": [
+          "https://www.nscscc.com/?paged=2"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-063",
+        "trackId": "csec-2026-os",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-063-evidence"
+        ],
+        "urls": [
+          "https://www.nscscc.com/?paged=2"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-063",
+        "trackId": "csec-2026-db",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-063-evidence"

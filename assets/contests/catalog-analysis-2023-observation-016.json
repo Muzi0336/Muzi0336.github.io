@@ -4,15 +4,15 @@
     "documentId": "analysis-2023-observation",
     "no": 16
   },
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026 赛道与赛程已收录，2027 待官方通知",
+  "summary": "已据大赛官网整理 2026 年第八届大学生语言文字能力大赛：设专业组、非专业组、专科生组三个正式组别，以及诵读、规范字、写作三项学生专项赛；收录报名、省赛、全国决赛时间及专项赛报名、作品提交与 2027 年 1 月获奖公示安排。2027 年第九届赛事通知尚未发布（青年教师语言文字教学专项赛面向教师，不计入学生赛道）。",
   "entry": {
-    "href": "http://www.yywz.org.cn/",
+    "href": "https://www.yywz.org.cn/",
     "label": "打开官网"
   },
   "source": {
-    "label": "届次依据通知",
-    "href": "https://jwc.zisu.edu.cn/info/1203/9004.htm"
+    "label": "大学生语言文字能力大赛官网",
+    "href": "https://www.yywz.org.cn/"
   },
   "automation": {
     "sources": [
@@ -50,7 +50,27 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-observation-016",
-              "trackId": "catalog-analysis-2023-observation-016-status"
+              "trackId": "yywz-2026-main-professional"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-016",
+              "trackId": "yywz-2026-main-nonprofessional"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-016",
+              "trackId": "yywz-2026-main-vocational"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-016",
+              "trackId": "yywz-2026-special-recitation"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-016",
+              "trackId": "yywz-2026-special-handwriting"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-016",
+              "trackId": "yywz-2026-special-writing"
             }
           ]
         },
@@ -95,7 +115,27 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-observation-016",
-              "trackId": "catalog-analysis-2023-observation-016-status"
+              "trackId": "yywz-2026-main-professional"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-016",
+              "trackId": "yywz-2026-main-nonprofessional"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-016",
+              "trackId": "yywz-2026-main-vocational"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-016",
+              "trackId": "yywz-2026-special-recitation"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-016",
+              "trackId": "yywz-2026-special-handwriting"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-016",
+              "trackId": "yywz-2026-special-writing"
             }
           ]
         },
@@ -114,16 +154,127 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-observation-016",
-        "trackId": "catalog-analysis-2023-observation-016-status",
+        "trackId": "yywz-2026-main-professional",
         "aliases": [
-          "全国大学生语言文字能力大赛 赛事信息"
+          "专业组",
+          "yywz-2026-main-professional"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-016",
+        "trackId": "yywz-2026-main-nonprofessional",
+        "aliases": [
+          "非专业组",
+          "yywz-2026-main-nonprofessional"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-016",
+        "trackId": "yywz-2026-main-vocational",
+        "aliases": [
+          "专科生组",
+          "yywz-2026-main-vocational"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-016",
+        "trackId": "yywz-2026-special-recitation",
+        "aliases": [
+          "诵读专项赛",
+          "yywz-2026-special-recitation"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-016",
+        "trackId": "yywz-2026-special-handwriting",
+        "aliases": [
+          "规范字专项赛",
+          "yywz-2026-special-handwriting"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-016",
+        "trackId": "yywz-2026-special-writing",
+        "aliases": [
+          "写作专项赛",
+          "yywz-2026-special-writing"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-observation-016",
-        "trackId": "catalog-analysis-2023-observation-016-status",
+        "trackId": "yywz-2026-main-professional",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-016-evidence",
+          "catalog-analysis-2023-observation-016-official"
+        ],
+        "urls": [
+          "https://jwc.zisu.edu.cn/info/1203/9004.htm",
+          "http://www.yywz.org.cn/student/special/detail/type/1"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-016",
+        "trackId": "yywz-2026-main-nonprofessional",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-016-evidence",
+          "catalog-analysis-2023-observation-016-official"
+        ],
+        "urls": [
+          "https://jwc.zisu.edu.cn/info/1203/9004.htm",
+          "http://www.yywz.org.cn/student/special/detail/type/1"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-016",
+        "trackId": "yywz-2026-main-vocational",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-016-evidence",
+          "catalog-analysis-2023-observation-016-official"
+        ],
+        "urls": [
+          "https://jwc.zisu.edu.cn/info/1203/9004.htm",
+          "http://www.yywz.org.cn/student/special/detail/type/1"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-016",
+        "trackId": "yywz-2026-special-recitation",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-016-evidence",
+          "catalog-analysis-2023-observation-016-official"
+        ],
+        "urls": [
+          "https://jwc.zisu.edu.cn/info/1203/9004.htm",
+          "http://www.yywz.org.cn/student/special/detail/type/1"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-016",
+        "trackId": "yywz-2026-special-handwriting",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-016-evidence",
+          "catalog-analysis-2023-observation-016-official"
+        ],
+        "urls": [
+          "https://jwc.zisu.edu.cn/info/1203/9004.htm",
+          "http://www.yywz.org.cn/student/special/detail/type/1"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-016",
+        "trackId": "yywz-2026-special-writing",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-observation-016-evidence",
@@ -143,12 +294,99 @@
   "spreadsheetEvidence": "https://jwc.zisu.edu.cn/info/1203/9004.htm",
   "tracks": [
     {
-      "id": "catalog-analysis-2023-observation-016-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "yywz-2026-main-professional",
+      "name": "专业组",
+      "task": "本科及以上学历的中国语言文学类相关专业学生；参与省赛与全国决赛，三个组别分开评奖。省赛考选词填空、文言文阅读、判断、单选及多选题；决赛考命题写作、普通话朗读、硬笔字书写。",
+      "entry": {
+        "href": "https://www.yywz.org.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "2026年第八届大学生语言文字能力大赛报名通知（官网）",
+        "href": "https://www.yywz.org.cn/index/index/newinfo/id/373"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "yywz-2026-main-nonprofessional",
+      "name": "非专业组",
+      "task": "本科及以上学历的非中国语言文学类相关专业学生；参与省赛与全国决赛，三个组别分开评奖。省赛考选词填空、文言文阅读、判断、单选及多选题；决赛考命题写作、普通话朗读、硬笔字书写。",
+      "entry": {
+        "href": "https://www.yywz.org.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "2026年第八届大学生语言文字能力大赛报名通知（官网）",
+        "href": "https://www.yywz.org.cn/index/index/newinfo/id/373"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "yywz-2026-main-vocational",
+      "name": "专科生组",
+      "task": "专科学生；参与省赛与全国决赛，三个组别分开评奖。省赛考选词填空、文言文阅读、判断、单选及多选题；决赛考命题写作、普通话朗读、硬笔字书写。",
+      "entry": {
+        "href": "https://www.yywz.org.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "2026年第八届大学生语言文字能力大赛报名通知（官网）",
+        "href": "https://www.yywz.org.cn/index/index/newinfo/id/373"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "yywz-2026-special-recitation",
+      "name": "诵读专项赛",
+      "task": "2026 年第八届大赛下半年三大学生专项赛之一。面向全国高校在校生（分研究生组、本科专业组、本科非专业组、专科生组），个人参赛，提交本人脱稿诵读视频及诵读原文。",
+      "entry": {
+        "href": "https://www.yywz.org.cn/index/index/newinfo/id/415",
+        "label": "查看专项赛通知"
+      },
+      "source": {
+        "label": "2026年第八届大学生语言文字能力大赛专项赛报名通知（官网）",
+        "href": "https://www.yywz.org.cn/index/index/newinfo/id/415"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "yywz-2026-special-handwriting",
+      "name": "规范字专项赛",
+      "task": "2026 年第八届大赛下半年三大学生专项赛之一。面向全国高校在校生（分研究生组、本科专业组、本科非专业组、专科生组），个人参赛，以规范汉字书写经典诗文并提交书写作品及过程视频。",
+      "entry": {
+        "href": "https://www.yywz.org.cn/index/index/newinfo/id/416",
+        "label": "查看专项赛通知"
+      },
+      "source": {
+        "label": "2026年第八届大学生语言文字能力大赛专项赛报名通知（官网）",
+        "href": "https://www.yywz.org.cn/index/index/newinfo/id/416"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "yywz-2026-special-writing",
+      "name": "写作专项赛",
+      "task": "2026 年第八届大赛下半年三大学生专项赛之一。面向全国高校在校生（分研究生组、本科专业组、本科非专业组、专科生组），个人参赛，按给定材料限时在线完成命题写作。",
+      "entry": {
+        "href": "https://www.yywz.org.cn/index/index/newinfo/id/417",
+        "label": "查看专项赛通知"
+      },
+      "source": {
+        "label": "2026年第八届大学生语言文字能力大赛专项赛报名通知（官网）",
+        "href": "https://www.yywz.org.cn/index/index/newinfo/id/417"
+      },
+      "modules": [],
       "override": ""
     }
+  ],
+  "stats": [
+    "2026–2027",
+    "6 个赛道",
+    "官方来源"
   ]
 }

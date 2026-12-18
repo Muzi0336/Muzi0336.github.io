@@ -4,15 +4,15 @@
     "documentId": "analysis-2023-main",
     "no": 19
   },
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026–2027 赛道与官方赛程已收录（ROBOCON、ROBOMASTER）",
+  "summary": "按全国大学生机器人大赛官方架构收录ROBOCON与ROBOMASTER两大赛事。ROBOCON：2026年第二十五届设武林探秘、仿生足式挑战赛、沙排之王三个赛项，2026年7月9日至16日在南京理工大学江阴校区比赛；2027年第二十六届设“女娲补天”机器人竞技赛及技能赛、足式机器人挑战赛（含障碍赛和任务赛）、“沙排之王”机器人排球挑战赛、智慧农业“长乐未秧”任务赛与“五谷丰登”对抗赛四个赛项，预报名至2027年1月31日、正式报名至2027年3月30日，前三个赛项2027年6月12日至18日在济南举行、智慧农业赛项6月4日至8日在潍坊科技学院体育馆举行。ROBOMASTER：2026赛季高校联盟赛9站点于2026年3月19日至4月5日分三期举行，超级对抗赛区域赛于5月10日至6月2日分南部/东部/北部赛区举行，全国总决赛2026年8月9日在深圳收官；2027赛季官方通知仅公布高校联盟赛、超级对抗赛区域赛与全国总决赛的宏观阶段，具体排期以官方后续细则为准。",
   "entry": {
-    "href": "https://www.robocon.org.cn/sys-index/",
-    "label": "打开官网"
+    "href": "https://www.robocon.org.cn/",
+    "label": "打开ROBOCON官网"
   },
   "source": {
-    "label": "届次依据通知",
-    "href": "https://neunews.neu.edu.cn/info/1002/981781.htm"
+    "label": "全国大学生机器人大赛ROBOCON官网（ROBOMASTER为并列赛事，见各赛道官方来源）",
+    "href": "https://www.robocon.org.cn/"
   },
   "automation": {
     "sources": [
@@ -47,7 +47,27 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-019",
-              "trackId": "catalog-analysis-2023-main-019-status"
+              "trackId": "robocon-arena"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-019",
+              "trackId": "robocon-footed"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-019",
+              "trackId": "robocon-volleyball"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-019",
+              "trackId": "robocon-smart-agriculture"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-019",
+              "trackId": "robomaster-rmuc"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-019",
+              "trackId": "robomaster-rmul"
             }
           ]
         },
@@ -88,7 +108,27 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-019",
-              "trackId": "catalog-analysis-2023-main-019-status"
+              "trackId": "robocon-arena"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-019",
+              "trackId": "robocon-footed"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-019",
+              "trackId": "robocon-volleyball"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-019",
+              "trackId": "robocon-smart-agriculture"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-019",
+              "trackId": "robomaster-rmuc"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-019",
+              "trackId": "robomaster-rmul"
             }
           ],
           "attachmentKinds": [
@@ -111,16 +151,127 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-019",
-        "trackId": "catalog-analysis-2023-main-019-status",
+        "trackId": "robocon-arena",
         "aliases": [
-          "全国大学生机器人大赛（RoboMaster、RoboCon） 赛事信息"
+          "ROBOCON机器人竞技赛",
+          "robocon-arena"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-019",
+        "trackId": "robocon-footed",
+        "aliases": [
+          "ROBOCON足式机器人挑战赛",
+          "robocon-footed"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-019",
+        "trackId": "robocon-volleyball",
+        "aliases": [
+          "ROBOCON机器人排球挑战赛",
+          "robocon-volleyball"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-019",
+        "trackId": "robocon-smart-agriculture",
+        "aliases": [
+          "ROBOCON智慧农业机器人赛",
+          "robocon-smart-agriculture"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-019",
+        "trackId": "robomaster-rmuc",
+        "aliases": [
+          "ROBOMASTER超级对抗赛（RMUC）",
+          "robomaster-rmuc"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-019",
+        "trackId": "robomaster-rmul",
+        "aliases": [
+          "ROBOMASTER高校联盟赛（RMUL）",
+          "robomaster-rmul"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-019",
-        "trackId": "catalog-analysis-2023-main-019-status",
+        "trackId": "robocon-arena",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-019-official",
+          "catalog-analysis-2023-main-019-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.robocon.org.cn/sys-index/",
+          "https://neunews.neu.edu.cn/info/1002/981781.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-019",
+        "trackId": "robocon-footed",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-019-official",
+          "catalog-analysis-2023-main-019-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.robocon.org.cn/sys-index/",
+          "https://neunews.neu.edu.cn/info/1002/981781.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-019",
+        "trackId": "robocon-volleyball",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-019-official",
+          "catalog-analysis-2023-main-019-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.robocon.org.cn/sys-index/",
+          "https://neunews.neu.edu.cn/info/1002/981781.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-019",
+        "trackId": "robocon-smart-agriculture",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-019-official",
+          "catalog-analysis-2023-main-019-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.robocon.org.cn/sys-index/",
+          "https://neunews.neu.edu.cn/info/1002/981781.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-019",
+        "trackId": "robomaster-rmuc",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-019-official",
+          "catalog-analysis-2023-main-019-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.robocon.org.cn/sys-index/",
+          "https://neunews.neu.edu.cn/info/1002/981781.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-019",
+        "trackId": "robomaster-rmul",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-019-official",
@@ -140,12 +291,100 @@
   "spreadsheetEvidence": "https://neunews.neu.edu.cn/info/1002/981781.htm",
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-019-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "robocon-arena",
+      "name": "ROBOCON机器人竞技赛",
+      "task": "ROBOCON赛事核心赛项：第二十五届（2026）为“武林探秘”，第二十六届（2027）为“女娲补天”机器人竞技赛及技能赛；面向全日制普通高等学校在校研究生、本科生、专科生，按官方规则设计机器人完成竞技与技能任务。",
+      "entry": {
+        "href": "https://www.robocon.org.cn/",
+        "label": "打开ROBOCON官网"
+      },
+      "source": {
+        "label": "关于举办第二十六届全国大学生机器人大赛ROBOCON暨ABU ROBOCON 2027国内选拔赛的通知",
+        "href": "https://www.robocon.org.cn/sys-nd/141.html"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "robocon-footed",
+      "name": "ROBOCON足式机器人挑战赛",
+      "task": "ROBOCON赛事赛项：第二十五届（2026）官方名为“仿生足式挑战赛”，第二十六届（2027）官方名为“足式机器人挑战赛（含障碍赛和任务赛）”，面向高校在校学生开展足式机器人竞技。",
+      "entry": {
+        "href": "https://www.robocon.org.cn/",
+        "label": "打开ROBOCON官网"
+      },
+      "source": {
+        "label": "关于举办第二十六届全国大学生机器人大赛ROBOCON暨ABU ROBOCON 2027国内选拔赛的通知",
+        "href": "https://www.robocon.org.cn/sys-nd/141.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "robocon-volleyball",
+      "name": "ROBOCON机器人排球挑战赛",
+      "task": "ROBOCON赛事赛项“沙排之王”：第二十五届（2026）赛项名为“沙排之王”，第二十六届（2027）官方名为“沙排之王”机器人排球挑战赛。",
+      "entry": {
+        "href": "https://www.robocon.org.cn/",
+        "label": "打开ROBOCON官网"
+      },
+      "source": {
+        "label": "关于举办第二十六届全国大学生机器人大赛ROBOCON暨ABU ROBOCON 2027国内选拔赛的通知",
+        "href": "https://www.robocon.org.cn/sys-nd/141.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "robocon-smart-agriculture",
+      "name": "ROBOCON智慧农业机器人赛",
+      "task": "第二十六届（2027）ROBOCON赛事官方设置的第四个赛项：包含智慧农业“长乐未秧”机器人任务赛和智慧农业“五谷丰登”机器人对抗赛，2027年6月4日至8日在潍坊科技学院体育馆举行；2026年第二十五届未设该赛项。",
+      "entry": {
+        "href": "https://www.robocon.org.cn/",
+        "label": "打开ROBOCON官网"
+      },
+      "source": {
+        "label": "关于举办第二十六届全国大学生机器人大赛ROBOCON暨ABU ROBOCON 2027国内选拔赛的通知",
+        "href": "https://www.robocon.org.cn/sys-nd/141.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "robomaster-rmuc",
+      "name": "ROBOMASTER超级对抗赛（RMUC）",
+      "task": "全国大学生机器人大赛ROBOMASTER赛事下设的两项赛事之一。第二十五届（2026赛季）每校仅允许一支队伍报名参加超级对抗赛，赛事分校内赛、区域赛、全国赛（复活赛与总决赛）；第二十六届（2027赛季）技术评审通过后方可获得区域赛名额，各赛区具体排期及晋级名额分配规则以官方后续细则为准。",
+      "entry": {
+        "href": "https://www.robomaster.com/zh-CN/",
+        "label": "打开ROBOMASTER官网"
+      },
+      "source": {
+        "label": "关于举办第二十六届全国大学生机器人大赛ROBOMASTER赛事的通知（RoboMaster官网）",
+        "href": "https://www.robomaster.com/zh-CN/resource/pages/announcement/1933"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "robomaster-rmul",
+      "name": "ROBOMASTER高校联盟赛（RMUL）",
+      "task": "全国大学生机器人大赛ROBOMASTER赛事下设的两项赛事之一。第二十五届（2026赛季）高校联盟赛含3V3对抗赛、步兵对抗赛、工程挑战赛三个项目，在全国设9个站点举行；第二十六届（2027赛季）将在全国设立多个区域性比赛站点，各站点具体举办日期、比赛场馆及详细赛程以官方后续发布的细则为准。",
+      "entry": {
+        "href": "https://www.robomaster.com/zh-CN/",
+        "label": "打开ROBOMASTER官网"
+      },
+      "source": {
+        "label": "关于举办第二十六届全国大学生机器人大赛ROBOMASTER赛事的通知（RoboMaster官网）",
+        "href": "https://www.robomaster.com/zh-CN/resource/pages/announcement/1933"
+      },
+      "modules": [],
       "override": ""
     }
+  ],
+  "stats": [
+    "2026–2027",
+    "6 个赛道",
+    "ROBOCON + ROBOMASTER",
+    "官方来源"
   ]
 }

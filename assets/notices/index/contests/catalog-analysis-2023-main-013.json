@@ -2,25 +2,251 @@
   "id": "catalog-analysis-2023-main-013",
   "name": "中国大学生工程实践与创新能力大赛",
   "domain": "gcxl.dlut.edu.cn",
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2027（第十届）赛道与赛程已收录；2026 仅有省级选拔赛官方记录",
+  "summary": "收录2027年第十届中国大学生工程实践与创新能力大赛官方3个赛道9个赛项：工程实践赛道（太阳能电动车、生物质能电动车）、智能+工程创新赛道（智能搬运、智能分拣、智能救援）、虚拟仿真赛道（飞行器设计仿真、智能网联汽车设计、工程场景数字化、企业运营仿真）。大赛采用校级初赛、省级复赛、全国总决赛三级赛制；2027年全国总决赛预计于2027年7—8月举办（具体时间、地点另行通知），各省组委会须于2027年5月10日前完成省级复赛组织及参赛数据报送。2026年无全国赛，大赛官网报道2026年辽宁省选拔赛暨第十届大赛选拔赛于2026年11月6—8日举行（省级，非全国赛）。",
   "stats": [
-    "附件1 · 2023 竞赛目录",
-    "全国目录",
-    "第 13 项"
+    "2027（第十届）",
+    "3 个赛道 · 9 个赛项",
+    "官方来源"
   ],
   "entry": {
-    "href": "http://gcxl.dlut.edu.cn/new/index.html",
+    "href": "https://gcxl.dlut.edu.cn/new/index.html",
     "label": "打开官网"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-013-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "gcxl-engineering-practice",
+      "name": "工程实践赛道",
+      "task": "设太阳能电动车、生物质能电动车2个赛项。参赛选手须为普通高等教育本科院校全日制在校本科生；每支参赛队由不超过4名学生、不超过2名指导教师组成，每名参赛学生仅限参加一个赛项、加入一支参赛队。",
+      "entry": {
+        "href": "https://gcxl.dlut.edu.cn/new/res/engineering_practice20261027.pdf",
+        "label": "查看工程实践赛道命题文件"
+      },
+      "source": {
+        "label": "2027年第十届工创大赛工程实践赛道命题与运行（官方PDF，2026-10-27更新）",
+        "href": "https://gcxl.dlut.edu.cn/new/res/engineering_practice20261027.pdf"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "辽宁省省级复赛（2027年第十届大赛选拔赛，2026年11月6—8日）",
+            "phaseId": "gcxl-engineering-practice--competition",
+            "noticeId": "catalog-analysis-2023-main-013-curated-2026-liaoning",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-013-curated-2026-liaoning#gcxl-engineering-practice--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://gcxl.dlut.edu.cn/new/match_news.html?id=163",
+              "label": "大赛官网省级赛动态《开赛了！2026年辽宁省大学生工程实践与创新能力大赛在辽宁石油化工大学成功举办》（2026-11-15）",
+              "excerpt": "2026年11月6日至8日，由辽宁省教育厅主办，辽宁石油化工大学与辽宁省大学生工程训练综合能力竞赛秘书处联合承办，辽宁省高教学会高校工程训练教学研究分会协办的2026年辽宁省大学生工程实践与创新能力大赛暨2027年第十届中国大学生工程实践与创新能力大赛选拔赛在辽宁石油化工大学举行。"
+            },
+            "start": "2026-11-06",
+            "end": "2026-11-08"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省级复赛完成及参赛数据报送截止（2027年5月10日前，并提交入围全国总决赛名单）",
+            "phaseId": "gcxl-engineering-practice--competition",
+            "noticeId": "catalog-analysis-2023-main-013-curated-2027-pre",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-013-curated-2027-pre#gcxl-engineering-practice--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://gcxl.dlut.edu.cn/new/match_news.html?id=165",
+              "label": "关于举办2027年第十届中国大学生工程实践与创新能力大赛预通知（大赛官网，2026-05-10）",
+              "excerpt": "各省组委会须于2027年5月10日前完成省级复赛组织及参赛详细数据报送工作，并在大赛组委会指定大赛报名平台上按时提交入围全国总决赛的参赛队名单。"
+            },
+            "date": "2027-05-10"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（预计2027年7—8月举办，具体时间、地点另行通知）",
+            "phaseId": "gcxl-engineering-practice--national",
+            "noticeId": "catalog-analysis-2023-main-013-curated-2027-pre",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-013-curated-2027-pre#gcxl-engineering-practice--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://gcxl.dlut.edu.cn/new/match_news.html?id=165",
+              "label": "关于举办2027年第十届中国大学生工程实践与创新能力大赛预通知（大赛官网，2026-05-10）",
+              "excerpt": "2027年第十届中国大学生工程实践与创新能力大赛（简称：第十届中国大学生工创大赛）预计将于2027年7-8月举办（具体时间、地点另行通知）。"
+            },
+            "text": "预计于2027年7-8月举办（具体时间、地点另行通知）"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-013-curated-2026-liaoning",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-013-curated-2026-liaoning#gcxl-engineering-practice--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-main-013-curated-2026-liaoning",
+          "catalog-analysis-2023-main-013-curated-2027-pre"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "gcxl-intelligent-innovation",
+      "name": "智能+工程创新赛道",
+      "task": "设智能搬运、智能分拣、智能救援3个赛项；全国总决赛阶段参赛队须在创新实践环节按决赛命题完成机械零部件或电路设计制作及程序设计等任务。",
+      "entry": {
+        "href": "https://gcxl.dlut.edu.cn/new/res/intelligence20260617.pdf",
+        "label": "查看智能+工程创新赛道命题文件"
+      },
+      "source": {
+        "label": "2027年第十届工创大赛智能+工程创新赛道命题与运行（官方PDF）",
+        "href": "https://gcxl.dlut.edu.cn/new/res/intelligence20260617.pdf"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "辽宁省省级复赛（2027年第十届大赛选拔赛，2026年11月6—8日）",
+            "phaseId": "gcxl-intelligent-innovation--competition",
+            "noticeId": "catalog-analysis-2023-main-013-curated-2026-liaoning",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-013-curated-2026-liaoning#gcxl-intelligent-innovation--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://gcxl.dlut.edu.cn/new/match_news.html?id=163",
+              "label": "大赛官网省级赛动态《开赛了！2026年辽宁省大学生工程实践与创新能力大赛在辽宁石油化工大学成功举办》（2026-11-15）",
+              "excerpt": "2026年11月6日至8日，由辽宁省教育厅主办，辽宁石油化工大学与辽宁省大学生工程训练综合能力竞赛秘书处联合承办，辽宁省高教学会高校工程训练教学研究分会协办的2026年辽宁省大学生工程实践与创新能力大赛暨2027年第十届中国大学生工程实践与创新能力大赛选拔赛在辽宁石油化工大学举行。"
+            },
+            "start": "2026-11-06",
+            "end": "2026-11-08"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省级复赛完成及参赛数据报送截止（2027年5月10日前，并提交入围全国总决赛名单）",
+            "phaseId": "gcxl-intelligent-innovation--competition",
+            "noticeId": "catalog-analysis-2023-main-013-curated-2027-pre",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-013-curated-2027-pre#gcxl-intelligent-innovation--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://gcxl.dlut.edu.cn/new/match_news.html?id=165",
+              "label": "关于举办2027年第十届中国大学生工程实践与创新能力大赛预通知（大赛官网，2026-05-10）",
+              "excerpt": "各省组委会须于2027年5月10日前完成省级复赛组织及参赛详细数据报送工作，并在大赛组委会指定大赛报名平台上按时提交入围全国总决赛的参赛队名单。"
+            },
+            "date": "2027-05-10"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（预计2027年7—8月举办，具体时间、地点另行通知）",
+            "phaseId": "gcxl-intelligent-innovation--national",
+            "noticeId": "catalog-analysis-2023-main-013-curated-2027-pre",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-013-curated-2027-pre#gcxl-intelligent-innovation--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://gcxl.dlut.edu.cn/new/match_news.html?id=165",
+              "label": "关于举办2027年第十届中国大学生工程实践与创新能力大赛预通知（大赛官网，2026-05-10）",
+              "excerpt": "2027年第十届中国大学生工程实践与创新能力大赛（简称：第十届中国大学生工创大赛）预计将于2027年7-8月举办（具体时间、地点另行通知）。"
+            },
+            "text": "预计于2027年7-8月举办（具体时间、地点另行通知）"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-013-curated-2026-liaoning",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-013-curated-2026-liaoning#gcxl-intelligent-innovation--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-main-013-curated-2026-liaoning",
+          "catalog-analysis-2023-main-013-curated-2027-pre"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "gcxl-virtual-simulation",
+      "name": "虚拟仿真赛道",
+      "task": "设飞行器设计仿真、智能网联汽车设计、工程场景数字化、企业运营仿真4个赛项。",
+      "entry": {
+        "href": "https://gcxl.dlut.edu.cn/new/res/virtual_simulation20260617.pdf",
+        "label": "查看虚拟仿真赛道命题文件"
+      },
+      "source": {
+        "label": "2027年第十届工创大赛虚拟仿真赛道命题与运行（官方PDF）",
+        "href": "https://gcxl.dlut.edu.cn/new/res/virtual_simulation20260617.pdf"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "辽宁省省级复赛（2027年第十届大赛选拔赛，2026年11月6—8日）",
+            "phaseId": "gcxl-virtual-simulation--competition",
+            "noticeId": "catalog-analysis-2023-main-013-curated-2026-liaoning",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-013-curated-2026-liaoning#gcxl-virtual-simulation--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://gcxl.dlut.edu.cn/new/match_news.html?id=163",
+              "label": "大赛官网省级赛动态《开赛了！2026年辽宁省大学生工程实践与创新能力大赛在辽宁石油化工大学成功举办》（2026-11-15）",
+              "excerpt": "2026年11月6日至8日，由辽宁省教育厅主办，辽宁石油化工大学与辽宁省大学生工程训练综合能力竞赛秘书处联合承办，辽宁省高教学会高校工程训练教学研究分会协办的2026年辽宁省大学生工程实践与创新能力大赛暨2027年第十届中国大学生工程实践与创新能力大赛选拔赛在辽宁石油化工大学举行。"
+            },
+            "start": "2026-11-06",
+            "end": "2026-11-08"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省级复赛完成及参赛数据报送截止（2027年5月10日前，并提交入围全国总决赛名单）",
+            "phaseId": "gcxl-virtual-simulation--competition",
+            "noticeId": "catalog-analysis-2023-main-013-curated-2027-pre",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-013-curated-2027-pre#gcxl-virtual-simulation--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://gcxl.dlut.edu.cn/new/match_news.html?id=165",
+              "label": "关于举办2027年第十届中国大学生工程实践与创新能力大赛预通知（大赛官网，2026-05-10）",
+              "excerpt": "各省组委会须于2027年5月10日前完成省级复赛组织及参赛详细数据报送工作，并在大赛组委会指定大赛报名平台上按时提交入围全国总决赛的参赛队名单。"
+            },
+            "date": "2027-05-10"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（预计2027年7—8月举办，具体时间、地点另行通知）",
+            "phaseId": "gcxl-virtual-simulation--national",
+            "noticeId": "catalog-analysis-2023-main-013-curated-2027-pre",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-013-curated-2027-pre#gcxl-virtual-simulation--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://gcxl.dlut.edu.cn/new/match_news.html?id=165",
+              "label": "关于举办2027年第十届中国大学生工程实践与创新能力大赛预通知（大赛官网，2026-05-10）",
+              "excerpt": "2027年第十届中国大学生工程实践与创新能力大赛（简称：第十届中国大学生工创大赛）预计将于2027年7-8月举办（具体时间、地点另行通知）。"
+            },
+            "text": "预计于2027年7-8月举办（具体时间、地点另行通知）"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-013-curated-2026-liaoning",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-013-curated-2026-liaoning#gcxl-virtual-simulation--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-main-013-curated-2026-liaoning",
+          "catalog-analysis-2023-main-013-curated-2027-pre"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -31,8 +257,8 @@
     }
   ],
   "source": {
-    "label": "届次依据通知",
-    "href": "http://gcxl.edu.cn/new/more_matchNews.html"
+    "label": "中国大学生工程实践与创新能力大赛组委会官网",
+    "href": "https://gcxl.dlut.edu.cn/new/index.html"
   },
   "catalog": {
     "documentId": "analysis-2023-main",

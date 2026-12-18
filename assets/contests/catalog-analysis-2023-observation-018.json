@@ -4,63 +4,18 @@
     "documentId": "analysis-2023-observation",
     "no": 18
   },
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026 赛道与赛程已收录，2027 待官方通知",
+  "summary": "赛事实际主办方为全国经济管理院校工业技术学研究会沟通与谈判委员会，2026年“商谈赢家杯”全国大学生商务谈判大赛设中文赛研究生、本科生组、中文赛高职组、英文赛、MBA专项赛四个比赛组别，并设现场赛、网络赛两种形式。已据主办方官网通知与官方获奖名单收录报名（5月15日至6月25日）、策划书提交（6月28日至8月30日）、区域赛/校内模拟（9月至10月）及总决赛各轮实际日期（网络赛第一轮11月7-8日、现场赛第一轮11月14日、第二轮11月15日）；2027年赛事通知尚未发布。",
   "entry": {
-    "href": "https://www.en84.com/ncbnc/",
+    "href": "https://www.negotiationchina.com/",
     "label": "打开官网"
   },
   "source": {
-    "label": "届次依据通知",
-    "href": "https://mba.chd.edu.cn/info/1038/1764.htm"
+    "label": "全国大学生商务谈判大赛官网（全国经济管理院校工业技术学研究会沟通与谈判委员会）",
+    "href": "https://www.negotiationchina.com/mobile/newsxx.aspx?newsid=493"
   },
   "automation": {
     "sources": [
-      {
-        "id": "catalog-analysis-2023-observation-018-official",
-        "parser": "official-list",
-        "title": "全国大学生商务谈判大赛官方公告",
-        "url": "https://www.en84.com/ncbnc/",
-        "hosts": [
-          "www.en84.com"
-        ],
-        "attachmentHosts": [
-          "www.en84.com"
-        ],
-        "family": "catalog-analysis-2023-observation-018-official",
-        "tier": "primary",
-        "allowInsecureHttp": false,
-        "enabled": true,
-        "listing": {
-          "includeSourceUrl": true,
-          "sourceTitle": "全国高校商务谈判大赛 | 英文巴士"
-        },
-        "extract": {
-          "documentOnly": false,
-          "metadataOnly": false,
-          "contestId": "catalog-analysis-2023-observation-018",
-          "attachmentKinds": [
-            "pdf",
-            "file"
-          ],
-          "bodySchedule": true,
-          "matchTargets": [
-            {
-              "contestId": "catalog-analysis-2023-observation-018",
-              "trackId": "catalog-analysis-2023-observation-018-status"
-            }
-          ]
-        },
-        "limits": {
-          "maxPages": 2,
-          "maxDetails": 8,
-          "timeoutMs": 20000,
-          "sourceTimeoutMs": 90000,
-          "maxAttachmentsPerNotice": 3,
-          "maxPdfPages": 20,
-          "maxOcrPages": 6
-        }
-      },
       {
         "id": "catalog-analysis-2023-observation-018-sheet-evidence",
         "parser": "html",
@@ -75,7 +30,7 @@
         "family": "catalog-analysis-2023-observation-018-sheet-evidence",
         "tier": "secondary",
         "allowInsecureHttp": false,
-        "enabled": true,
+        "enabled": false,
         "listing": {
           "includeSourceUrl": true,
           "sourceTitle": "全国大学生商务谈判大赛官方通知依据"
@@ -88,7 +43,19 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-observation-018",
-              "trackId": "catalog-analysis-2023-observation-018-status"
+              "trackId": "negotiation-2026-chinese-graduate-undergraduate"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-018",
+              "trackId": "negotiation-2026-chinese-vocational"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-018",
+              "trackId": "negotiation-2026-english"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-018",
+              "trackId": "negotiation-2026-mba"
             }
           ],
           "attachmentKinds": [
@@ -111,26 +78,85 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-observation-018",
-        "trackId": "catalog-analysis-2023-observation-018-status",
+        "trackId": "negotiation-2026-chinese-graduate-undergraduate",
         "aliases": [
-          "全国大学生商务谈判大赛 赛事信息"
+          "中文赛研究生、本科生组",
+          "negotiation-2026-chinese-graduate-undergraduate"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-018",
+        "trackId": "negotiation-2026-chinese-vocational",
+        "aliases": [
+          "中文赛高职组",
+          "negotiation-2026-chinese-vocational"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-018",
+        "trackId": "negotiation-2026-english",
+        "aliases": [
+          "英文赛",
+          "negotiation-2026-english"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-018",
+        "trackId": "negotiation-2026-mba",
+        "aliases": [
+          "MBA专项赛",
+          "negotiation-2026-mba"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-observation-018",
-        "trackId": "catalog-analysis-2023-observation-018-status",
-        "status": "enabled",
+        "trackId": "negotiation-2026-chinese-graduate-undergraduate",
+        "status": "disabled",
         "sourceIds": [
-          "catalog-analysis-2023-observation-018-official",
           "catalog-analysis-2023-observation-018-sheet-evidence"
         ],
         "urls": [
-          "https://www.en84.com/ncbnc/",
           "https://mba.chd.edu.cn/info/1038/1764.htm"
         ],
-        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+        "reason": "原主源指向第三方英文巴士另一赛事，已停用；改以主办方 negotiationchina.com 官方通知人工归档，自动采集规则待重新配置。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-018",
+        "trackId": "negotiation-2026-chinese-vocational",
+        "status": "disabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-018-sheet-evidence"
+        ],
+        "urls": [
+          "https://mba.chd.edu.cn/info/1038/1764.htm"
+        ],
+        "reason": "原主源指向第三方英文巴士另一赛事，已停用；改以主办方 negotiationchina.com 官方通知人工归档，自动采集规则待重新配置。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-018",
+        "trackId": "negotiation-2026-english",
+        "status": "disabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-018-sheet-evidence"
+        ],
+        "urls": [
+          "https://mba.chd.edu.cn/info/1038/1764.htm"
+        ],
+        "reason": "原主源指向第三方英文巴士另一赛事，已停用；改以主办方 negotiationchina.com 官方通知人工归档，自动采集规则待重新配置。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-018",
+        "trackId": "negotiation-2026-mba",
+        "status": "disabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-018-sheet-evidence"
+        ],
+        "urls": [
+          "https://mba.chd.edu.cn/info/1038/1764.htm"
+        ],
+        "reason": "原主源指向第三方英文巴士另一赛事，已停用；改以主办方 negotiationchina.com 官方通知人工归档，自动采集规则待重新配置。"
       }
     ]
   },
@@ -140,12 +166,69 @@
   "spreadsheetEvidence": "https://mba.chd.edu.cn/info/1038/1764.htm",
   "tracks": [
     {
-      "id": "catalog-analysis-2023-observation-018-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "negotiation-2026-chinese-graduate-undergraduate",
+      "name": "中文赛研究生、本科生组",
+      "task": "全国高校在读研究生、本科生均可参赛（MBA专项赛另文通知），报名材料、案例策划材料、比赛过程均使用中文；2026年设现场赛（浙江横店）和网络赛两种形式，团队赛每队学生4人、指导老师不超过3人。",
+      "entry": {
+        "href": "https://www.negotiationchina.com/mobile/newsxx.aspx?newsid=493",
+        "label": "查看赛事通知"
+      },
+      "source": {
+        "label": "关于举办2026年“商谈赢家杯”全国大学生商务谈判大赛的通知（大赛官网）",
+        "href": "https://www.negotiationchina.com/mobile/newsxx.aspx?newsid=493"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "negotiation-2026-chinese-vocational",
+      "name": "中文赛高职组",
+      "task": "仅限高职学生参赛，报名材料、案例策划材料、比赛过程均使用中文；2026年设现场赛（浙江横店）和网络赛两种形式，团队赛每队学生4人、指导老师不超过3人。",
+      "entry": {
+        "href": "https://www.negotiationchina.com/mobile/newsxx.aspx?newsid=493",
+        "label": "查看赛事通知"
+      },
+      "source": {
+        "label": "关于举办2026年“商谈赢家杯”全国大学生商务谈判大赛的通知（大赛官网）",
+        "href": "https://www.negotiationchina.com/mobile/newsxx.aspx?newsid=493"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "negotiation-2026-english",
+      "name": "英文赛",
+      "task": "全国高校在读研究生、本科生、高职生均可参赛，报名材料、案例策划材料、比赛过程均使用英文；英文赛在 negotiationcontest.com 报名，全英文通知另文发布，比赛于2026年10月至11月在浙江横店举行。",
+      "entry": {
+        "href": "http://www.negotiationcontest.com/",
+        "label": "查看英文赛官网"
+      },
+      "source": {
+        "label": "International Negotiation Contest for College Students in 2026（英文赛官网通知）",
+        "href": "http://www.negotiationcontest.com/newsxx.aspx?newsid=269"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "negotiation-2026-mba",
+      "name": "MBA专项赛",
+      "task": "2026年MBA专项赛采取邀请赛制，仅受邀高校MBA学生参赛，只设现场赛（浙江横店），赛程另文通知；据主办方2026年11月23日公布的MBA专项赛获奖名单，第一轮于2026年11月14日、第二轮于2026年11月15日举行。",
+      "entry": {
+        "href": "https://www.negotiationchina.com/mobile/newsxx.aspx?newsid=495",
+        "label": "查看成绩公布"
+      },
+      "source": {
+        "label": "2026年“商谈赢家杯”全国大学生商务谈判大赛-MBA专项赛获奖名单（官方PDF）",
+        "href": "https://www.negotiationchina.com/up2/20261123223238_5564.pdf"
+      },
+      "modules": [],
       "override": ""
     }
+  ],
+  "stats": [
+    "2026",
+    "4 个比赛组别",
+    "官方来源"
   ]
 }

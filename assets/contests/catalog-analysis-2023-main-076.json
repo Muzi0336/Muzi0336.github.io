@@ -44,7 +44,35 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-076",
-              "trackId": "catalog-analysis-2023-main-076-status"
+              "trackId": "aicomp-2026-algorithm-challenge"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-076",
+              "trackId": "aicomp-2026-algorithm-innovation"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-076",
+              "trackId": "aicomp-2026-algorithm-application"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-076",
+              "trackId": "aicomp-2026-algorithm-theme"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-076",
+              "trackId": "aicomp-2026-industry"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-076",
+              "trackId": "aicomp-2026-international"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-076",
+              "trackId": "aicomp-2026-special-6g"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-076",
+              "trackId": "aicomp-2026-eda"
             }
           ]
         },
@@ -62,16 +90,157 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-076",
-        "trackId": "catalog-analysis-2023-main-076-status",
+        "trackId": "aicomp-2026-algorithm-challenge",
         "aliases": [
-          "全球校园人工智能算法精英大赛 赛事信息"
+          "算法挑战赛",
+          "aicomp-2026-algorithm-challenge"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-076",
+        "trackId": "aicomp-2026-algorithm-innovation",
+        "aliases": [
+          "算法创新赛",
+          "aicomp-2026-algorithm-innovation"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-076",
+        "trackId": "aicomp-2026-algorithm-application",
+        "aliases": [
+          "算法应用赛",
+          "aicomp-2026-algorithm-application"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-076",
+        "trackId": "aicomp-2026-algorithm-theme",
+        "aliases": [
+          "算法主题赛",
+          "aicomp-2026-algorithm-theme"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-076",
+        "trackId": "aicomp-2026-industry",
+        "aliases": [
+          "产业命题赛道",
+          "aicomp-2026-industry"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-076",
+        "trackId": "aicomp-2026-international",
+        "aliases": [
+          "国际赛区（算法创新赛）",
+          "aicomp-2026-international"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-076",
+        "trackId": "aicomp-2026-special-6g",
+        "aliases": [
+          "算法专项赛·人工智能+6G青年创新创业大赛",
+          "aicomp-2026-special-6g"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-076",
+        "trackId": "aicomp-2026-eda",
+        "aliases": [
+          "“韬”智能杯EDA创新大赛",
+          "aicomp-2026-eda"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-076",
-        "trackId": "catalog-analysis-2023-main-076-status",
+        "trackId": "aicomp-2026-algorithm-challenge",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-076-official"
+        ],
+        "urls": [
+          "https://www.aicomp.cn/"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-076",
+        "trackId": "aicomp-2026-algorithm-innovation",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-076-official"
+        ],
+        "urls": [
+          "https://www.aicomp.cn/"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-076",
+        "trackId": "aicomp-2026-algorithm-application",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-076-official"
+        ],
+        "urls": [
+          "https://www.aicomp.cn/"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-076",
+        "trackId": "aicomp-2026-algorithm-theme",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-076-official"
+        ],
+        "urls": [
+          "https://www.aicomp.cn/"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-076",
+        "trackId": "aicomp-2026-industry",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-076-official"
+        ],
+        "urls": [
+          "https://www.aicomp.cn/"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-076",
+        "trackId": "aicomp-2026-international",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-076-official"
+        ],
+        "urls": [
+          "https://www.aicomp.cn/"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-076",
+        "trackId": "aicomp-2026-special-6g",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-076-official"
+        ],
+        "urls": [
+          "https://www.aicomp.cn/"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-076",
+        "trackId": "aicomp-2026-eda",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-076-official"

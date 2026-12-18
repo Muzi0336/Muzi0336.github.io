@@ -4,15 +4,15 @@
     "documentId": "analysis-2023-main",
     "no": 11
   },
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026（第二十一届）赛道与赛程已收录；2027（第二十二届）规则已发布、赛期待官方通知",
+  "summary": "收录全国大学生智能汽车竞赛官方三大赛道类别：竞速赛、创意赛、室外赛（室外赛含室外ROS无人车赛、室外5G远程驾驶无人车赛、RISC-V轻量无人车赛、室外无人驾驶自行车挑战赛、室外双轮无人车越障赛、室外智能驾驶挑战赛6个赛项）。2026年第二十一届竞速类、创意类全国总决赛于8月21—23日在安徽大学磬苑校区举行；室外赛报名8月25日—10月20日，省赛/区域赛2026年11月中旬，全国总决赛2026年12月中下旬。2027年第二十二届规则已发布：竞速类设13个组别，分赛区比赛和全国总决赛将于2027年暑期（7—8月）举行，各赛区及总决赛具体日期待定，将于2027年6月中旬公布。",
   "entry": {
-    "href": "https://www.caa.org.cn/Content/260.html",
+    "href": "https://www.smartcarrace.com/",
     "label": "打开官网"
   },
   "source": {
-    "label": "届次依据通知",
-    "href": "https://www.ahu.edu.cn/2026/0831/c15129a399348/page.htm"
+    "label": "中国自动化学会·全国大学生智能汽车竞赛",
+    "href": "https://www.caa.org.cn/Content/260.html"
   },
   "automation": {
     "sources": [
@@ -47,7 +47,15 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-011",
-              "trackId": "catalog-analysis-2023-main-011-status"
+              "trackId": "smartcar-racing"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-011",
+              "trackId": "smartcar-creative"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-011",
+              "trackId": "smartcar-outdoor"
             }
           ]
         },
@@ -88,7 +96,15 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-011",
-              "trackId": "catalog-analysis-2023-main-011-status"
+              "trackId": "smartcar-racing"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-011",
+              "trackId": "smartcar-creative"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-011",
+              "trackId": "smartcar-outdoor"
             }
           ],
           "attachmentKinds": [
@@ -111,16 +127,61 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-011",
-        "trackId": "catalog-analysis-2023-main-011-status",
+        "trackId": "smartcar-racing",
         "aliases": [
-          "全国大学生智能汽车竞赛 赛事信息"
+          "竞速赛",
+          "smartcar-racing"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-011",
+        "trackId": "smartcar-creative",
+        "aliases": [
+          "创意赛",
+          "smartcar-creative"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-011",
+        "trackId": "smartcar-outdoor",
+        "aliases": [
+          "室外赛",
+          "smartcar-outdoor"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-011",
-        "trackId": "catalog-analysis-2023-main-011-status",
+        "trackId": "smartcar-racing",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-011-official",
+          "catalog-analysis-2023-main-011-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.caa.org.cn/Content/260.html",
+          "https://www.ahu.edu.cn/2026/0831/c15129a399348/page.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-011",
+        "trackId": "smartcar-creative",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-011-official",
+          "catalog-analysis-2023-main-011-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.caa.org.cn/Content/260.html",
+          "https://www.ahu.edu.cn/2026/0831/c15129a399348/page.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-011",
+        "trackId": "smartcar-outdoor",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-011-official",
@@ -140,12 +201,54 @@
   "spreadsheetEvidence": "https://www.ahu.edu.cn/2026/0831/c15129a399348/page.htm",
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-011-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "smartcar-racing",
+      "name": "竞速赛",
+      "task": "全国大学生智能汽车竞赛三大类别之一，面向全国高校学生；第二十一届（2026）竞速类设飞檐走壁、疯狂电路、蚂蚁搬家、飞跃雷区、走马观碑、雁过留痕、人工智能视觉、人工智能模型、卡丁快跑、轮腿穿越、单车定向等组别（以官方规则为准）；第二十二届（2027）竞速类规则已发布13个组别，包括穿针引线、楚河寻宝、曲径通幽、双驰合璧、金鸡独立、珠走玉盘、凌空飞渡、绿野仙踪、黄金矿工、雾镜驰援（龙芯）、协作方舟、牵云逐光、鲤跃龙门等。",
+      "entry": {
+        "href": "https://www.caa.org.cn/Content/260.html",
+        "label": "查看竞赛简介（中国自动化学会）"
+      },
+      "source": {
+        "label": "中国自动化学会·全国大学生智能汽车竞赛",
+        "href": "https://www.caa.org.cn/Content/260.html"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "smartcar-creative",
+      "name": "创意赛",
+      "task": "全国大学生智能汽车竞赛三大类别之一，与竞速赛并列；第二十一届（2026）全国总决赛创意类设智慧农业、人工智能模型、人工智能视觉3个组别，并同期举办创意组相关活动；具体赛项与赛程以组委会通知为准。",
+      "entry": {
+        "href": "https://www.caa.org.cn/Content/260.html",
+        "label": "查看竞赛简介（中国自动化学会）"
+      },
+      "source": {
+        "label": "中国自动化学会·全国大学生智能汽车竞赛",
+        "href": "https://www.caa.org.cn/Content/260.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "smartcar-outdoor",
+      "name": "室外赛",
+      "task": "第二十一届（2026）室外赛设6个赛项：室外ROS无人车赛、室外5G远程驾驶无人车赛、RISC-V轻量无人车赛、室外无人驾驶自行车挑战赛、室外双轮无人车越障赛、室外智能驾驶挑战赛；分普通高等教育组（本科生、研究生）和职业教育组（中职、高职/高专、职业本科）；赛制为校赛—省赛/区域赛—全国总决赛。",
+      "entry": {
+        "href": "https://www.smartcar.zone/contents/1152/1169.html",
+        "label": "查看室外赛通知"
+      },
+      "source": {
+        "label": "智能车官网（室外赛官网）·第二十一届室外赛比赛通知",
+        "href": "https://www.smartcar.zone/contents/1152/1169.html"
+      },
+      "modules": [],
       "override": ""
     }
+  ],
+  "stats": [
+    "2026（第二十一届）",
+    "3 个赛道类别",
+    "官方来源"
   ]
 }

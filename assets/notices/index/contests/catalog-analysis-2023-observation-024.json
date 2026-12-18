@@ -2,25 +2,517 @@
   "id": "catalog-analysis-2023-observation-024",
   "name": "全国高校经济决策虚仿实验大赛",
   "domain": "bms2021.jiecl.com",
-  "status": "官网已配置，赛道与赛程待审核",
-  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "status": "2026 赛道与赛程已收录，2027 待官方通知",
+  "summary": "依据中国商业经济学会《第九届全国高校经济决策虚仿实验大赛通知》（中商学会字〔2026〕1号，承办单位新疆财经大学），整理 2026 年第九届 AI大数据与建模、经济学综合博弈实验、财政学与公共管理决策、智慧银行数字化运营决策、国际经济分析与决策五个主题，以及报名（6月4日18:00截止）、区域赛（6月7日）、作品或报告提交（主题一8月10日24点、主题二至五8月17日24点）、全国总决赛（9月19日）时间。2027 年第十届仅检索到高校校内选拔赛及省级选拔通知，未检索到组委会全国赛程官方原文，故不写入确定日期。",
   "stats": [
-    "附件2 · 2023 观察目录",
-    "全国目录",
-    "第 24 项"
+    "2026",
+    "5 个主题赛道",
+    "官方来源"
   ],
   "entry": {
-    "href": "http://bms2021.jiecl.com/",
-    "label": "打开官网"
+    "href": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf",
+    "label": "查看官方通知（PDF）"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-observation-024-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "bms-2026-theme1-ai-bigdata",
+      "name": "主题一：AI大数据与建模竞赛",
+      "task": "第九届（2026）五个主题之一，AI大数据与建模竞赛，详细规则见大赛实施细则。仅面向本科生和研究生报名；每队1～3人、须有1～2位指导老师，单个主题每人只能参加一支团队且仅能参加一个主题。",
+      "entry": {
+        "href": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf",
+        "label": "查看官方通知（PDF）"
+      },
+      "source": {
+        "label": "中国商业经济学会第九届全国高校经济决策虚仿实验大赛通知官方PDF（中商学会字〔2026〕1号）",
+        "href": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名截止（2026年6月4日18:00）",
+            "phaseId": "bms-2026-theme1-ai-bigdata--registration",
+            "noticeId": "catalog-analysis-2023-observation-024-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-024-curated-2026#bms-2026-theme1-ai-bigdata--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf#page=2",
+              "label": "中国商业经济学会第九届大赛通知官方PDF第2页",
+              "page": 2,
+              "excerpt": "2.报名截止时间：6月4日18:00"
+            },
+            "at": "2026-06-04T18:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "区域赛（校内现场集中比赛，2026年6月7日9:00-17:00）",
+            "phaseId": "bms-2026-theme1-ai-bigdata--competition",
+            "noticeId": "catalog-analysis-2023-observation-024-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-024-curated-2026#bms-2026-theme1-ai-bigdata--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf#page=3",
+              "label": "中国商业经济学会第九届大赛通知官方PDF第3页",
+              "page": 3,
+              "excerpt": "3.区域赛时间(校内现场集中比赛):6月7日9:00-17:00"
+            },
+            "start": "2026-06-07T09:00:00+08:00",
+            "end": "2026-06-07T17:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "主题一作品提交截止（2026年8月10日24点）",
+            "phaseId": "bms-2026-theme1-ai-bigdata--submission",
+            "noticeId": "catalog-analysis-2023-observation-024-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-024-curated-2026#bms-2026-theme1-ai-bigdata--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf#page=3",
+              "label": "中国商业经济学会第九届大赛通知官方PDF第3页",
+              "page": 3,
+              "excerpt": "4. 主题一作品提交截止时间：8月10日24点"
+            },
+            "date": "2026-08-10"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（校内现场集中比赛，2026年9月19日9:00-17:00）",
+            "phaseId": "bms-2026-theme1-ai-bigdata--national",
+            "noticeId": "catalog-analysis-2023-observation-024-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-024-curated-2026#bms-2026-theme1-ai-bigdata--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf#page=3",
+              "label": "中国商业经济学会第九届大赛通知官方PDF第3页",
+              "page": 3,
+              "excerpt": "6.总决赛时间(校内现场集中比赛):9月19日9:00-17:00"
+            },
+            "start": "2026-09-19T09:00:00+08:00",
+            "end": "2026-09-19T17:00:00+08:00"
+          }
+        ],
+        "registrationEnd": "2026-06-04T18:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-observation-024-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-024-curated-2026#bms-2026-theme1-ai-bigdata--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-024-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "bms-2026-theme2-economics-game",
+      "name": "主题二：经济学综合博弈实验竞赛",
+      "task": "第九届（2026）五个主题之一，线上虚仿实验决策仿真并提交虚仿实验决策数据分析报告（或论文，占全国总决赛成绩20%）。面向本科生、专科生或研究生，每队1～3人、须有1～2位指导老师，每人仅能参加一个主题。",
+      "entry": {
+        "href": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf",
+        "label": "查看官方通知（PDF）"
+      },
+      "source": {
+        "label": "中国商业经济学会第九届全国高校经济决策虚仿实验大赛通知官方PDF（中商学会字〔2026〕1号）",
+        "href": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名截止（2026年6月4日18:00）",
+            "phaseId": "bms-2026-theme2-economics-game--registration",
+            "noticeId": "catalog-analysis-2023-observation-024-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-024-curated-2026#bms-2026-theme2-economics-game--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf#page=2",
+              "label": "中国商业经济学会第九届大赛通知官方PDF第2页",
+              "page": 2,
+              "excerpt": "2.报名截止时间：6月4日18:00"
+            },
+            "at": "2026-06-04T18:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "区域赛（校内现场集中比赛，2026年6月7日9:00-17:00）",
+            "phaseId": "bms-2026-theme2-economics-game--competition",
+            "noticeId": "catalog-analysis-2023-observation-024-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-024-curated-2026#bms-2026-theme2-economics-game--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf#page=3",
+              "label": "中国商业经济学会第九届大赛通知官方PDF第3页",
+              "page": 3,
+              "excerpt": "3.区域赛时间(校内现场集中比赛):6月7日9:00-17:00"
+            },
+            "start": "2026-06-07T09:00:00+08:00",
+            "end": "2026-06-07T17:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "虚仿实验决策数据分析报告（或论文）提交截止（2026年8月17日24点）",
+            "phaseId": "bms-2026-theme2-economics-game--submission",
+            "noticeId": "catalog-analysis-2023-observation-024-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-024-curated-2026#bms-2026-theme2-economics-game--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf#page=3",
+              "label": "中国商业经济学会第九届大赛通知官方PDF第3页",
+              "page": 3,
+              "excerpt": "5.主题二至主题五在线提交虚仿实验决策数据分析报告或论文截止时间：8月17日24点"
+            },
+            "date": "2026-08-17"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（校内现场集中比赛，2026年9月19日9:00-17:00）",
+            "phaseId": "bms-2026-theme2-economics-game--national",
+            "noticeId": "catalog-analysis-2023-observation-024-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-024-curated-2026#bms-2026-theme2-economics-game--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf#page=3",
+              "label": "中国商业经济学会第九届大赛通知官方PDF第3页",
+              "page": 3,
+              "excerpt": "6.总决赛时间(校内现场集中比赛):9月19日9:00-17:00"
+            },
+            "start": "2026-09-19T09:00:00+08:00",
+            "end": "2026-09-19T17:00:00+08:00"
+          }
+        ],
+        "registrationEnd": "2026-06-04T18:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-observation-024-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-024-curated-2026#bms-2026-theme2-economics-game--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-024-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "bms-2026-theme3-public-finance",
+      "name": "主题三：财政学与公共管理决策竞赛",
+      "task": "第九届（2026）五个主题之一，线上虚仿实验决策仿真并提交虚仿实验决策数据分析报告（或论文，占全国总决赛成绩20%）。面向本科生、专科生或研究生，每队1～3人、须有1～2位指导老师，每人仅能参加一个主题。",
+      "entry": {
+        "href": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf",
+        "label": "查看官方通知（PDF）"
+      },
+      "source": {
+        "label": "中国商业经济学会第九届全国高校经济决策虚仿实验大赛通知官方PDF（中商学会字〔2026〕1号）",
+        "href": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名截止（2026年6月4日18:00）",
+            "phaseId": "bms-2026-theme3-public-finance--registration",
+            "noticeId": "catalog-analysis-2023-observation-024-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-024-curated-2026#bms-2026-theme3-public-finance--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf#page=2",
+              "label": "中国商业经济学会第九届大赛通知官方PDF第2页",
+              "page": 2,
+              "excerpt": "2.报名截止时间：6月4日18:00"
+            },
+            "at": "2026-06-04T18:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "区域赛（校内现场集中比赛，2026年6月7日9:00-17:00）",
+            "phaseId": "bms-2026-theme3-public-finance--competition",
+            "noticeId": "catalog-analysis-2023-observation-024-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-024-curated-2026#bms-2026-theme3-public-finance--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf#page=3",
+              "label": "中国商业经济学会第九届大赛通知官方PDF第3页",
+              "page": 3,
+              "excerpt": "3.区域赛时间(校内现场集中比赛):6月7日9:00-17:00"
+            },
+            "start": "2026-06-07T09:00:00+08:00",
+            "end": "2026-06-07T17:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "虚仿实验决策数据分析报告（或论文）提交截止（2026年8月17日24点）",
+            "phaseId": "bms-2026-theme3-public-finance--submission",
+            "noticeId": "catalog-analysis-2023-observation-024-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-024-curated-2026#bms-2026-theme3-public-finance--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf#page=3",
+              "label": "中国商业经济学会第九届大赛通知官方PDF第3页",
+              "page": 3,
+              "excerpt": "5.主题二至主题五在线提交虚仿实验决策数据分析报告或论文截止时间：8月17日24点"
+            },
+            "date": "2026-08-17"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（校内现场集中比赛，2026年9月19日9:00-17:00）",
+            "phaseId": "bms-2026-theme3-public-finance--national",
+            "noticeId": "catalog-analysis-2023-observation-024-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-024-curated-2026#bms-2026-theme3-public-finance--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf#page=3",
+              "label": "中国商业经济学会第九届大赛通知官方PDF第3页",
+              "page": 3,
+              "excerpt": "6.总决赛时间(校内现场集中比赛):9月19日9:00-17:00"
+            },
+            "start": "2026-09-19T09:00:00+08:00",
+            "end": "2026-09-19T17:00:00+08:00"
+          }
+        ],
+        "registrationEnd": "2026-06-04T18:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-observation-024-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-024-curated-2026#bms-2026-theme3-public-finance--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-024-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "bms-2026-theme4-smart-banking",
+      "name": "主题四：智慧银行数字化运营决策竞赛",
+      "task": "第九届（2026）五个主题之一，线上虚仿实验决策仿真并提交虚仿实验决策数据分析报告（或论文，占全国总决赛成绩20%）。面向本科生、专科生或研究生，每队1～3人、须有1～2位指导老师，每人仅能参加一个主题。",
+      "entry": {
+        "href": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf",
+        "label": "查看官方通知（PDF）"
+      },
+      "source": {
+        "label": "中国商业经济学会第九届全国高校经济决策虚仿实验大赛通知官方PDF（中商学会字〔2026〕1号）",
+        "href": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名截止（2026年6月4日18:00）",
+            "phaseId": "bms-2026-theme4-smart-banking--registration",
+            "noticeId": "catalog-analysis-2023-observation-024-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-024-curated-2026#bms-2026-theme4-smart-banking--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf#page=2",
+              "label": "中国商业经济学会第九届大赛通知官方PDF第2页",
+              "page": 2,
+              "excerpt": "2.报名截止时间：6月4日18:00"
+            },
+            "at": "2026-06-04T18:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "区域赛（校内现场集中比赛，2026年6月7日9:00-17:00）",
+            "phaseId": "bms-2026-theme4-smart-banking--competition",
+            "noticeId": "catalog-analysis-2023-observation-024-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-024-curated-2026#bms-2026-theme4-smart-banking--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf#page=3",
+              "label": "中国商业经济学会第九届大赛通知官方PDF第3页",
+              "page": 3,
+              "excerpt": "3.区域赛时间(校内现场集中比赛):6月7日9:00-17:00"
+            },
+            "start": "2026-06-07T09:00:00+08:00",
+            "end": "2026-06-07T17:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "虚仿实验决策数据分析报告（或论文）提交截止（2026年8月17日24点）",
+            "phaseId": "bms-2026-theme4-smart-banking--submission",
+            "noticeId": "catalog-analysis-2023-observation-024-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-024-curated-2026#bms-2026-theme4-smart-banking--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf#page=3",
+              "label": "中国商业经济学会第九届大赛通知官方PDF第3页",
+              "page": 3,
+              "excerpt": "5.主题二至主题五在线提交虚仿实验决策数据分析报告或论文截止时间：8月17日24点"
+            },
+            "date": "2026-08-17"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（校内现场集中比赛，2026年9月19日9:00-17:00）",
+            "phaseId": "bms-2026-theme4-smart-banking--national",
+            "noticeId": "catalog-analysis-2023-observation-024-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-024-curated-2026#bms-2026-theme4-smart-banking--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf#page=3",
+              "label": "中国商业经济学会第九届大赛通知官方PDF第3页",
+              "page": 3,
+              "excerpt": "6.总决赛时间(校内现场集中比赛):9月19日9:00-17:00"
+            },
+            "start": "2026-09-19T09:00:00+08:00",
+            "end": "2026-09-19T17:00:00+08:00"
+          }
+        ],
+        "registrationEnd": "2026-06-04T18:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-observation-024-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-024-curated-2026#bms-2026-theme4-smart-banking--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-024-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "bms-2026-theme5-international-economics",
+      "name": "主题五：国际经济分析与决策竞赛",
+      "task": "第九届（2026）五个主题之一，线上虚仿实验决策仿真并提交虚仿实验决策数据分析报告（或论文，占全国总决赛成绩20%）。面向本科生、专科生或研究生，每队1～3人、须有1～2位指导老师，每人仅能参加一个主题。",
+      "entry": {
+        "href": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf",
+        "label": "查看官方通知（PDF）"
+      },
+      "source": {
+        "label": "中国商业经济学会第九届全国高校经济决策虚仿实验大赛通知官方PDF（中商学会字〔2026〕1号）",
+        "href": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名截止（2026年6月4日18:00）",
+            "phaseId": "bms-2026-theme5-international-economics--registration",
+            "noticeId": "catalog-analysis-2023-observation-024-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-024-curated-2026#bms-2026-theme5-international-economics--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf#page=2",
+              "label": "中国商业经济学会第九届大赛通知官方PDF第2页",
+              "page": 2,
+              "excerpt": "2.报名截止时间：6月4日18:00"
+            },
+            "at": "2026-06-04T18:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "区域赛（校内现场集中比赛，2026年6月7日9:00-17:00）",
+            "phaseId": "bms-2026-theme5-international-economics--competition",
+            "noticeId": "catalog-analysis-2023-observation-024-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-024-curated-2026#bms-2026-theme5-international-economics--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf#page=3",
+              "label": "中国商业经济学会第九届大赛通知官方PDF第3页",
+              "page": 3,
+              "excerpt": "3.区域赛时间(校内现场集中比赛):6月7日9:00-17:00"
+            },
+            "start": "2026-06-07T09:00:00+08:00",
+            "end": "2026-06-07T17:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "虚仿实验决策数据分析报告（或论文）提交截止（2026年8月17日24点）",
+            "phaseId": "bms-2026-theme5-international-economics--submission",
+            "noticeId": "catalog-analysis-2023-observation-024-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-024-curated-2026#bms-2026-theme5-international-economics--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf#page=3",
+              "label": "中国商业经济学会第九届大赛通知官方PDF第3页",
+              "page": 3,
+              "excerpt": "5.主题二至主题五在线提交虚仿实验决策数据分析报告或论文截止时间：8月17日24点"
+            },
+            "date": "2026-08-17"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（校内现场集中比赛，2026年9月19日9:00-17:00）",
+            "phaseId": "bms-2026-theme5-international-economics--national",
+            "noticeId": "catalog-analysis-2023-observation-024-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-024-curated-2026#bms-2026-theme5-international-economics--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf#page=3",
+              "label": "中国商业经济学会第九届大赛通知官方PDF第3页",
+              "page": 3,
+              "excerpt": "6.总决赛时间(校内现场集中比赛):9月19日9:00-17:00"
+            },
+            "start": "2026-09-19T09:00:00+08:00",
+            "end": "2026-09-19T17:00:00+08:00"
+          }
+        ],
+        "registrationEnd": "2026-06-04T18:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-observation-024-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-024-curated-2026#bms-2026-theme5-international-economics--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-024-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -31,7 +523,7 @@
     }
   ],
   "source": {
-    "label": "届次依据通知",
+    "label": "中国商业经济学会第九届全国高校经济决策虚仿实验大赛通知官方PDF（中商学会字〔2026〕1号）",
     "href": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf"
   },
   "catalog": {

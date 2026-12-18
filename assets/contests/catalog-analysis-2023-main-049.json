@@ -98,7 +98,15 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-049",
-              "trackId": "catalog-analysis-2023-main-049-status"
+              "trackId": "robotcontest-theme"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-049",
+              "trackId": "robotcontest-special"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-049",
+              "trackId": "robotcontest-industry"
             }
           ]
         },
@@ -143,7 +151,15 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-049",
-              "trackId": "catalog-analysis-2023-main-049-status"
+              "trackId": "robotcontest-theme"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-049",
+              "trackId": "robotcontest-special"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-049",
+              "trackId": "robotcontest-industry"
             }
           ]
         },
@@ -162,16 +178,57 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-049",
-        "trackId": "catalog-analysis-2023-main-049-status",
+        "trackId": "robotcontest-theme",
         "aliases": [
-          "中国高校智能机器人创意大赛 赛事信息"
+          "主题赛",
+          "robotcontest-theme"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-049",
+        "trackId": "robotcontest-special",
+        "aliases": [
+          "专项赛",
+          "robotcontest-special"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-049",
+        "trackId": "robotcontest-industry",
+        "aliases": [
+          "产教融合赛",
+          "robotcontest-industry"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-049",
-        "trackId": "catalog-analysis-2023-main-049-status",
+        "trackId": "robotcontest-theme",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-049-evidence"
+        ],
+        "urls": [
+          "https://www.jxau.edu.cn/info/1040/327911.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-049",
+        "trackId": "robotcontest-special",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-049-evidence"
+        ],
+        "urls": [
+          "https://www.jxau.edu.cn/info/1040/327911.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-049",
+        "trackId": "robotcontest-industry",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-049-evidence"

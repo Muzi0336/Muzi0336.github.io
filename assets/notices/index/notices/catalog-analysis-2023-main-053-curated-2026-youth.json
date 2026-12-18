@@ -1,5 +1,5 @@
 {
-  "recordedAt": "2026-12-16T12:20:16.447Z",
+  "recordedAt": "2026-12-18T18:01:32.387Z",
   "archivedAt": "2026-12-16",
   "status": "active",
   "kind": "official",
@@ -50,26 +50,9 @@
       "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-053-curated-2026-youth#i21st-2026-youth--competition",
       "countdownEligible": false,
       "text": "2026年7月~8月"
-    },
-    {
-      "id": "i21st-2026-youth--national",
-      "contestId": "catalog-analysis-2023-main-053",
-      "trackId": "i21st-2026-youth",
-      "phase": "national",
-      "label": "全国总决赛（原通知拟定）",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "official-notice",
-        "locator": "https://contest.i21st.cn/youth/article/6992.html",
-        "label": "第九届全国青年英语演讲比赛通知原文",
-        "excerpt": "3．全国总决赛：2026年10月（拟）"
-      },
-      "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-053-curated-2026-youth#i21st-2026-youth--national",
-      "countdownEligible": false,
-      "text": "2026年10月（拟）"
     }
   ],
-  "contentHash": "773a50e5061df9cf0c31f595406828e3a2296fe364e6ab8fcfa44e677e915f70",
+  "contentHash": "e1f36223bf7d7a203f659fba9a489a52ee9680b9c4eb2e866c935f1c6d69a609",
   "id": "catalog-analysis-2023-main-053-curated-2026-youth",
   "sourceId": "catalog-analysis-2023-main-053-curated-2026-youth",
   "source": {
@@ -114,23 +97,6 @@
       "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-053-curated-2026-youth#i21st-2026-youth--competition",
       "countdownEligible": false,
       "text": "2026年7月~8月"
-    },
-    {
-      "id": "i21st-2026-youth--national",
-      "contestId": "catalog-analysis-2023-main-053",
-      "trackId": "i21st-2026-youth",
-      "phase": "national",
-      "label": "全国总决赛（原通知拟定）",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "official-notice",
-        "locator": "https://contest.i21st.cn/youth/article/6992.html",
-        "label": "第九届全国青年英语演讲比赛通知原文",
-        "excerpt": "3．全国总决赛：2026年10月（拟）"
-      },
-      "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-053-curated-2026-youth#i21st-2026-youth--national",
-      "countdownEligible": false,
-      "text": "2026年10月（拟）"
     }
   ]
 }

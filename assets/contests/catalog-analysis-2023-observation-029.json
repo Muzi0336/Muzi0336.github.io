@@ -4,23 +4,90 @@
     "documentId": "analysis-2023-observation",
     "no": 29
   },
-  "status": "官网已配置，赛道与赛程待审核",
-  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "status": "2026（第十九届）赛道与国赛时间部分收录，2027 待官方发布",
+  "summary": "第十九届先进机器人及仿真技术大赛（RST大赛，2026）由中国仿真学会主办，设智慧海洋、仿真技术、智能制造、创新创业四个团队赛道及个人赛。官方通知明确2026年4月7日开通报名，各赛项省赛、国赛具体时间地点滚动确认；官网及主办学会另公布智慧海洋国赛（威海站，10月31日）、仿真技术赛道常州站（10月17日）及太空目标识别仿真组国赛（10月25日）、智能制造国赛（泉州站，7月22日）、创新创业国赛（雄安站，7月28日）时间。官网公开信息中暂未见其余组别的明确赛程及2027年第二十届安排。",
   "entry": {
     "href": "http://urc.ilur.org/",
     "label": "打开官网"
   },
   "source": {
-    "label": "届次依据通知",
-    "href": "http://urc.ilur.org/news/428"
+    "label": "中国仿真学会 · 先进机器人及仿真技术大赛官网",
+    "href": "http://urc.ilur.org/"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-observation-029-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "rst-2026-ocean",
+      "name": "智慧海洋赛道",
+      "task": "团队赛。设全局视觉组、工程项目组、仿生水中机器人创新组、水中智能装备创新设计组、水下操控组、自主视觉组、水中机器人仿真组、水面机器人组、水面打击组、集群任务组、水下资源争夺组、水下工程作业组等12个组别。",
+      "entry": {
+        "href": "http://urc.ilur.org/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "中国仿真学会《关于举办第十九届先进机器人及仿真技术大赛的通知》（大赛官网）",
+        "href": "http://urc.ilur.org/news/428"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "rst-2026-simulation",
+      "name": "仿真技术赛道",
+      "task": "团队赛。设太空目标监测识别仿真组、集群智能算法、元宇宙创新应用设计组、工程仿真组、仿真技术应用组、智能工厂仿真与制造组等组别；各组别国赛分站滚动安排。",
+      "entry": {
+        "href": "http://urc.ilur.org/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "中国仿真学会《关于举办第十九届先进机器人及仿真技术大赛的通知》（大赛官网）",
+        "href": "http://urc.ilur.org/news/428"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "rst-2026-intelligent-manufacturing",
+      "name": "智能制造赛道",
+      "task": "团队赛。设机器人格斗与仿真组、仿生视觉机器人组、机器人算法与控制设计组、三维数字化制造组、人形机器人组、脑机与应急机器人组、智能装备设计与制造组、足式机器人组、无人机组、无人车组等组别。",
+      "entry": {
+        "href": "http://urc.ilur.org/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "中国仿真学会《关于举办第十九届先进机器人及仿真技术大赛的通知》（大赛官网）",
+        "href": "http://urc.ilur.org/news/428"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "rst-2026-innovation",
+      "name": "创新创业赛道",
+      "task": "团队赛。设创新创意组、创业组、前沿技术挑战组、机器人与未来组、科普项目设计组、科技艺术融合组、技术应用组等组别。",
+      "entry": {
+        "href": "http://urc.ilur.org/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "中国仿真学会《关于举办第十九届先进机器人及仿真技术大赛的通知》（大赛官网）",
+        "href": "http://urc.ilur.org/news/428"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "rst-2026-individual",
+      "name": "个人赛",
+      "task": "个人赛，以个人形式报名参赛，每所学校报名参赛数不设上限。设轮式机器人足球仿真组、仿真技术毕业设计组、DeepSeek专项组、豆包智慧创作组、通义千问应用挑战组、水中机器鱼仿真组等组别。",
+      "entry": {
+        "href": "http://urc.ilur.org/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "中国仿真学会《关于举办第十九届先进机器人及仿真技术大赛的通知》（大赛官网）",
+        "href": "http://urc.ilur.org/news/428"
+      },
+      "modules": [],
       "override": ""
     }
   ],
@@ -61,7 +128,23 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-observation-029",
-              "trackId": "catalog-analysis-2023-observation-029-status"
+              "trackId": "rst-2026-ocean"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-029",
+              "trackId": "rst-2026-simulation"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-029",
+              "trackId": "rst-2026-intelligent-manufacturing"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-029",
+              "trackId": "rst-2026-innovation"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-029",
+              "trackId": "rst-2026-individual"
             }
           ]
         },
@@ -106,7 +189,23 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-observation-029",
-              "trackId": "catalog-analysis-2023-observation-029-status"
+              "trackId": "rst-2026-ocean"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-029",
+              "trackId": "rst-2026-simulation"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-029",
+              "trackId": "rst-2026-intelligent-manufacturing"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-029",
+              "trackId": "rst-2026-innovation"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-029",
+              "trackId": "rst-2026-individual"
             }
           ]
         },
@@ -125,16 +224,105 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-observation-029",
-        "trackId": "catalog-analysis-2023-observation-029-status",
+        "trackId": "rst-2026-ocean",
         "aliases": [
-          "国际先进机器人及仿真技术大赛 赛事信息"
+          "智慧海洋赛道",
+          "rst-2026-ocean"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-029",
+        "trackId": "rst-2026-simulation",
+        "aliases": [
+          "仿真技术赛道",
+          "rst-2026-simulation"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-029",
+        "trackId": "rst-2026-intelligent-manufacturing",
+        "aliases": [
+          "智能制造赛道",
+          "rst-2026-intelligent-manufacturing"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-029",
+        "trackId": "rst-2026-innovation",
+        "aliases": [
+          "创新创业赛道",
+          "rst-2026-innovation"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-029",
+        "trackId": "rst-2026-individual",
+        "aliases": [
+          "个人赛",
+          "rst-2026-individual"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-observation-029",
-        "trackId": "catalog-analysis-2023-observation-029-status",
+        "trackId": "rst-2026-ocean",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-029-evidence",
+          "catalog-analysis-2023-observation-029-official"
+        ],
+        "urls": [
+          "http://urc.ilur.org/news/428",
+          "http://urc.ilur.org/news"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-029",
+        "trackId": "rst-2026-simulation",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-029-evidence",
+          "catalog-analysis-2023-observation-029-official"
+        ],
+        "urls": [
+          "http://urc.ilur.org/news/428",
+          "http://urc.ilur.org/news"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-029",
+        "trackId": "rst-2026-intelligent-manufacturing",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-029-evidence",
+          "catalog-analysis-2023-observation-029-official"
+        ],
+        "urls": [
+          "http://urc.ilur.org/news/428",
+          "http://urc.ilur.org/news"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-029",
+        "trackId": "rst-2026-innovation",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-029-evidence",
+          "catalog-analysis-2023-observation-029-official"
+        ],
+        "urls": [
+          "http://urc.ilur.org/news/428",
+          "http://urc.ilur.org/news"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-029",
+        "trackId": "rst-2026-individual",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-observation-029-evidence",
@@ -147,5 +335,10 @@
         "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
       }
     ]
-  }
+  },
+  "stats": [
+    "2026（第十九届）",
+    "4 个团队赛道 + 个人赛",
+    "2027 待官方发布"
+  ]
 }

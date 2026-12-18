@@ -47,7 +47,19 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-058",
-              "trackId": "catalog-analysis-2023-main-058-status"
+              "trackId": "baidu-star-2026-university"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-058",
+              "trackId": "baidu-star-2026-highschool"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-058",
+              "trackId": "baidu-star-2026-little-star"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-058",
+              "trackId": "baidu-star-2026-internal-training"
             }
           ]
         },
@@ -88,7 +100,19 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-058",
-              "trackId": "catalog-analysis-2023-main-058-status"
+              "trackId": "baidu-star-2026-university"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-058",
+              "trackId": "baidu-star-2026-highschool"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-058",
+              "trackId": "baidu-star-2026-little-star"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-058",
+              "trackId": "baidu-star-2026-internal-training"
             }
           ],
           "attachmentKinds": [
@@ -111,16 +135,83 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-058",
-        "trackId": "catalog-analysis-2023-main-058-status",
+        "trackId": "baidu-star-2026-university",
         "aliases": [
-          "百度之星·程序设计大赛 赛事信息"
+          "大学组",
+          "baidu-star-2026-university"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-058",
+        "trackId": "baidu-star-2026-highschool",
+        "aliases": [
+          "高中组",
+          "baidu-star-2026-highschool"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-058",
+        "trackId": "baidu-star-2026-little-star",
+        "aliases": [
+          "小星星组",
+          "baidu-star-2026-little-star"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-058",
+        "trackId": "baidu-star-2026-internal-training",
+        "aliases": [
+          "内训赛赛道（人才专项赛道）",
+          "baidu-star-2026-internal-training"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-058",
-        "trackId": "catalog-analysis-2023-main-058-status",
+        "trackId": "baidu-star-2026-university",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-058-official",
+          "catalog-analysis-2023-main-058-sheet-evidence"
+        ],
+        "urls": [
+          "http://cst.hitwh.edu.cn/2025/0424/c371a194869/page.htm",
+          "https://news.xjtu.edu.cn/info/1002/236039.htm"
+        ],
+        "reason": "Official institutional notice used as a backup source while an organizer primary source is pending; dates and tracks remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-058",
+        "trackId": "baidu-star-2026-highschool",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-058-official",
+          "catalog-analysis-2023-main-058-sheet-evidence"
+        ],
+        "urls": [
+          "http://cst.hitwh.edu.cn/2025/0424/c371a194869/page.htm",
+          "https://news.xjtu.edu.cn/info/1002/236039.htm"
+        ],
+        "reason": "Official institutional notice used as a backup source while an organizer primary source is pending; dates and tracks remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-058",
+        "trackId": "baidu-star-2026-little-star",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-058-official",
+          "catalog-analysis-2023-main-058-sheet-evidence"
+        ],
+        "urls": [
+          "http://cst.hitwh.edu.cn/2025/0424/c371a194869/page.htm",
+          "https://news.xjtu.edu.cn/info/1002/236039.htm"
+        ],
+        "reason": "Official institutional notice used as a backup source while an organizer primary source is pending; dates and tracks remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-058",
+        "trackId": "baidu-star-2026-internal-training",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-058-official",

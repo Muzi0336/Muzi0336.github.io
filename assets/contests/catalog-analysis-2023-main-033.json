@@ -4,8 +4,8 @@
     "documentId": "analysis-2023-main",
     "no": 33
   },
-  "status": "官网已配置，赛道与赛程待审核",
-  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "status": "2026 全赛道赛程已收录；2027 创新实践能力赛赛程已公布、作品赛待官方通知",
+  "summary": "竞赛设作品赛（自由作品赛、命题挑战赛两项赛道）与创新实践能力赛（暨“长城杯”网数智安全大赛防护赛）。2026年第十九届作品赛：报名与在线提交作品均为2026年5月29日—7月5日，线上初评7月11日—25日，线下决赛8月19日报到、8月20—21日比赛、8月22日颁奖（哈尔滨工业大学一校区）；命题挑战赛研究生也可参赛。第十九届创新实践能力赛：报名截止2025年12月21日0时，线上初赛2025年12月28日，半决赛2026年3月22日，全国总决赛2026年8月29日—30日（济南），同期长城杯防护赛总决赛2026年4月28日（福州）。2027年第二十届：创新实践能力赛报名截止2026年12月13日24时、线上初赛2026年12月27日9:00—17:00、半决赛拟于2027年3月21日、总决赛时间为2027年6—7月（具体另行通知），长城杯防护赛总决赛拟于2027年4月下旬（福州）；2027年作品赛通知尚未发布，未写入时间。",
   "entry": {
     "href": "http://www.ciscn.cn/",
     "label": "打开官网"
@@ -16,11 +16,48 @@
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-033-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "ciscn-free-works",
+      "name": "作品赛·自由作品赛",
+      "task": "开放式自主命题、自主设计，参赛作品可以是软件、硬件等，以信息安全技术与应用设计为主要内容，建议推广使用国产密码技术、国产软硬件。2026年（第十九届）面向全国全日制在校大学生（含本科生、专科生，不含研究生）；每队不超过4名学生、限1名指导教师，不允许跨校组队。2027年（第二十届）作品赛通知尚未发布。",
+      "entry": {
+        "href": "http://www.ciscn.cn/competition/securityCompetition?compet_id=45",
+        "label": "查看自由作品赛赛道入口（2026）"
+      },
+      "source": {
+        "label": "第十九届作品赛通知（2026-05-29）",
+        "href": "http://www.ciscn.cn/announcement/view/412"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "ciscn-themed-challenge",
+      "name": "作品赛·命题挑战赛",
+      "task": "大赛发布技术创新中存在的安全挑战及难题，参赛队伍从中选择命题进行自主设计，题目和成果要求见官方附件赛题；研究生也可参赛。每队不超过4名学生（含1名队长）、限1名指导教师，每名学生限参加1支赛队，不允许跨校组队。同一作品只能选择自由作品赛或命题挑战赛一个赛道报名。2027年（第二十届）作品赛通知尚未发布。",
+      "entry": {
+        "href": "http://www.ciscn.cn/competition/securityCompetition?compet_id=46",
+        "label": "查看命题挑战赛赛道入口（2026）"
+      },
+      "source": {
+        "label": "第十九届作品赛通知（2026-05-29）",
+        "href": "http://www.ciscn.cn/announcement/view/412"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "ciscn-innovation-practice",
+      "name": "创新实践能力赛（暨“长城杯”网数智安全大赛防护赛）",
+      "task": "面向高校全日制在校生，采用线上初赛、分赛区半决赛、全国总决赛三级赛程。2026年第十九届：2025年12月28日线上初赛，2026年3月22日六赛区线下半决赛，2026年8月29日至30日在山东济南举行创新实践能力赛全国总决赛（8月28日报到）；同期第三届“长城杯”防护赛总决赛于2026年4月28日在福州举行。2027年第二十届：初赛2026年12月27日9:00—17:00，半决赛拟于2027年3月21日，创新实践能力赛总决赛时间为2027年6—7月（具体另行通知），第四届“长城杯”防护赛总决赛拟于2027年4月下旬在福州举行。",
+      "entry": {
+        "href": "http://www.ciscn.cn/competition/securityCompetition?compet_id=47",
+        "label": "查看第二十届创新实践能力赛（进行中）"
+      },
+      "source": {
+        "label": "第二十届创新实践能力赛通知及参赛规程",
+        "href": "http://www.ciscn.cn/announcement/view/426"
+      },
+      "modules": [],
       "override": ""
     }
   ],
@@ -61,7 +98,15 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-033",
-              "trackId": "catalog-analysis-2023-main-033-status"
+              "trackId": "ciscn-free-works"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-033",
+              "trackId": "ciscn-themed-challenge"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-033",
+              "trackId": "ciscn-innovation-practice"
             }
           ]
         },
@@ -97,29 +142,65 @@
         "extract": {
           "documentOnly": false,
           "metadataOnly": false,
-        "bodySchedule": false,
-        "year": "2026",
+          "bodySchedule": false,
+          "year": "2026",
           "contestId": "catalog-analysis-2023-main-033",
-        "rules": [
-          {
-            "contestId": "catalog-analysis-2023-main-033",
-            "trackId": "catalog-analysis-2023-main-033-status",
-            "phase": "registration",
-            "field": "registrationStart",
-            "regex": "报名\\s*(?<month>5)月(?<day>29)日"
-          },
-          {
-            "contestId": "catalog-analysis-2023-main-033",
-            "trackId": "catalog-analysis-2023-main-033-status",
-            "phase": "registration",
-            "field": "registrationEnd",
-            "regex": "报名[\\s\\S]{0,30}?-\\s*(?<month>7)月(?<day>5)日"
-          }
-        ],
+          "rules": [
+            {
+              "contestId": "catalog-analysis-2023-main-033",
+              "trackId": "ciscn-free-works",
+              "phase": "registration",
+              "field": "registrationStart",
+              "regex": "报名\\s*(?<month>5)月(?<day>29)日"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-033",
+              "trackId": "ciscn-themed-challenge",
+              "phase": "registration",
+              "field": "registrationStart",
+              "regex": "报名\\s*(?<month>5)月(?<day>29)日"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-033",
+              "trackId": "ciscn-innovation-practice",
+              "phase": "registration",
+              "field": "registrationStart",
+              "regex": "报名\\s*(?<month>5)月(?<day>29)日"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-033",
+              "trackId": "ciscn-free-works",
+              "phase": "registration",
+              "field": "registrationEnd",
+              "regex": "报名[\\s\\S]{0,30}?-\\s*(?<month>7)月(?<day>5)日"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-033",
+              "trackId": "ciscn-themed-challenge",
+              "phase": "registration",
+              "field": "registrationEnd",
+              "regex": "报名[\\s\\S]{0,30}?-\\s*(?<month>7)月(?<day>5)日"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-033",
+              "trackId": "ciscn-innovation-practice",
+              "phase": "registration",
+              "field": "registrationEnd",
+              "regex": "报名[\\s\\S]{0,30}?-\\s*(?<month>7)月(?<day>5)日"
+            }
+          ],
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-033",
-              "trackId": "catalog-analysis-2023-main-033-status"
+              "trackId": "ciscn-free-works"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-033",
+              "trackId": "ciscn-themed-challenge"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-033",
+              "trackId": "ciscn-innovation-practice"
             }
           ],
           "attachmentKinds": [
@@ -142,16 +223,61 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-033",
-        "trackId": "catalog-analysis-2023-main-033-status",
+        "trackId": "ciscn-free-works",
         "aliases": [
-          "全国大学生信息安全竞赛 赛事信息"
+          "作品赛·自由作品赛",
+          "ciscn-free-works"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-033",
+        "trackId": "ciscn-themed-challenge",
+        "aliases": [
+          "作品赛·命题挑战赛",
+          "ciscn-themed-challenge"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-033",
+        "trackId": "ciscn-innovation-practice",
+        "aliases": [
+          "创新实践能力赛（暨“长城杯”网数智安全大赛防护赛）",
+          "ciscn-innovation-practice"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-033",
-        "trackId": "catalog-analysis-2023-main-033-status",
+        "trackId": "ciscn-free-works",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-033-official",
+          "catalog-analysis-2023-main-033-sheet-evidence"
+        ],
+        "urls": [
+          "http://www.ciscn.cn/",
+          "https://cybersec.xjtu.edu.cn/info/1017/2188.htm"
+        ],
+        "reason": "官网地址与自动化来源由赛事官网清单同步。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-033",
+        "trackId": "ciscn-themed-challenge",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-033-official",
+          "catalog-analysis-2023-main-033-sheet-evidence"
+        ],
+        "urls": [
+          "http://www.ciscn.cn/",
+          "https://cybersec.xjtu.edu.cn/info/1017/2188.htm"
+        ],
+        "reason": "官网地址与自动化来源由赛事官网清单同步。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-033",
+        "trackId": "ciscn-innovation-practice",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-033-official",
@@ -164,5 +290,10 @@
         "reason": "官网地址与自动化来源由赛事官网清单同步。"
       }
     ]
-  }
+  },
+  "stats": [
+    "2026–2027",
+    "3 个赛道",
+    "官方通知/官方截图"
+  ]
 }

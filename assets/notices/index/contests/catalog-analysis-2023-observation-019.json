@@ -2,25 +2,243 @@
   "id": "catalog-analysis-2023-observation-019",
   "name": "全国大学生数学竞赛",
   "domain": "www.cms.org.cn",
-  "status": "官方公告采集中，赛道与赛程待审核",
-  "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
+  "status": "2026–2027 赛道与赛程已收录",
+  "summary": "依据中国数学会《关于举办第十八届全国大学生数学竞赛的通知》及官方盖章的第十七届决赛获奖名单，整理数学专业类、非数学专业类、高职高专类三个官方竞赛类别。已收录第十七届决赛（2026年4月18日，四川大学、成都理工大学）、第十八届报名（2026年10月19日前）与初赛（2026年11月14日上午9:00—11:30），以及第十八届决赛预计安排（2027年4月在大连理工大学举行，具体时间2027年1月另行通知，列为待核实）。",
   "stats": [
-    "附件2 · 2023 观察目录",
-    "全国目录",
-    "第 19 项"
+    "2026–2027",
+    "3 个赛道",
+    "官方来源"
   ],
   "entry": {
-    "href": "https://www.cms.org.cn/article/getlist.html?cid=34&page=1&pageSize=12",
+    "href": "https://www.cms.org.cn/competition.html",
     "label": "打开官网"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-observation-019-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "ncsm-math-major",
+      "name": "数学专业类",
+      "task": "普通高校数学类本科专业（代码0701）学生；初赛分数学专业A类、B类，考数学分析、高等代数和解析几何；决赛试卷分低年级组（大一、大二）和高年级组（大三、大四），高年级组在低年级组内容基础上增加实变函数、复变函数、抽象代数、数值分析、微分几何、概率论等选做内容。",
+      "entry": {
+        "href": "https://www.cms.org.cn/competition.html",
+        "label": "查看竞赛官网"
+      },
+      "source": {
+        "label": "关于举办第十八届全国大学生数学竞赛的通知（中国数学会官方PDF）",
+        "href": "https://www.cms.org.cn/Uploads/20260702/35e54e88a20625150d47ca69b6aff1c6.pdf"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "第十七届全国大学生数学竞赛决赛（2026年4月18日，四川大学、成都理工大学）",
+            "phaseId": "ncsm-math-major--national",
+            "noticeId": "catalog-analysis-2023-observation-019-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-019-curated-2026-finals#ncsm-math-major--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "https://www.cms.org.cn/upload/image/20260422/1776842442100027.jpg",
+              "label": "中国数学会《第十七届全国大学生数学竞赛决赛获奖名单》盖章通知图片（2026年4月19日）",
+              "image": "https://www.cms.org.cn/upload/image/20260422/1776842442100027.jpg",
+              "excerpt": "第十七届全国大学生数学竞赛决赛于2026年4月18日在四川大学和成都理工大学成功举行。"
+            },
+            "date": "2026-04-18"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名截止（2026年10月19日前）",
+            "phaseId": "ncsm-math-major--registration",
+            "noticeId": "catalog-analysis-2023-observation-019-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-019-curated-2026#ncsm-math-major--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.cms.org.cn/Uploads/20260702/35e54e88a20625150d47ca69b6aff1c6.pdf#page=2",
+              "label": "关于举办第十八届全国大学生数学竞赛的通知官方PDF第2页",
+              "page": 2,
+              "excerpt": "2026年10月19日前，按所在省、自治区、直辖市数学会"
+            },
+            "date": "2026-10-19"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "第十八届初赛（2026年11月14日上午9:00—11:30）",
+            "phaseId": "ncsm-math-major--competition",
+            "noticeId": "catalog-analysis-2023-observation-019-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-019-curated-2026#ncsm-math-major--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.cms.org.cn/Uploads/20260702/35e54e88a20625150d47ca69b6aff1c6.pdf#page=1",
+              "label": "关于举办第十八届全国大学生数学竞赛的通知官方PDF第1页",
+              "page": 1,
+              "excerpt": "本届竞赛初赛定于2026年11月14日（星期六）上午9：00—11：30举行"
+            },
+            "start": "2026-11-14T09:00:00+08:00",
+            "end": "2026-11-14T11:30:00+08:00"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-observation-019-curated-2026-finals",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-019-curated-2026-finals#ncsm-math-major--national",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-019-curated-2026-finals",
+          "catalog-analysis-2023-observation-019-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "ncsm-nonmath-major",
+      "name": "非数学专业类",
+      "task": "普通高校非数学类本科专业学生；初赛分非数学专业A类（理工类）和非数学专业B类（经管文史类），初赛考高等数学；决赛考高等数学和线性代数。",
+      "entry": {
+        "href": "https://www.cms.org.cn/competition.html",
+        "label": "查看竞赛官网"
+      },
+      "source": {
+        "label": "关于举办第十八届全国大学生数学竞赛的通知（中国数学会官方PDF）",
+        "href": "https://www.cms.org.cn/Uploads/20260702/35e54e88a20625150d47ca69b6aff1c6.pdf"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "第十七届全国大学生数学竞赛决赛（2026年4月18日，四川大学、成都理工大学）",
+            "phaseId": "ncsm-nonmath-major--national",
+            "noticeId": "catalog-analysis-2023-observation-019-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-019-curated-2026-finals#ncsm-nonmath-major--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "https://www.cms.org.cn/upload/image/20260422/1776842442100027.jpg",
+              "label": "中国数学会《第十七届全国大学生数学竞赛决赛获奖名单》盖章通知图片（2026年4月19日）",
+              "image": "https://www.cms.org.cn/upload/image/20260422/1776842442100027.jpg",
+              "excerpt": "第十七届全国大学生数学竞赛决赛于2026年4月18日在四川大学和成都理工大学成功举行。"
+            },
+            "date": "2026-04-18"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名截止（2026年10月19日前）",
+            "phaseId": "ncsm-nonmath-major--registration",
+            "noticeId": "catalog-analysis-2023-observation-019-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-019-curated-2026#ncsm-nonmath-major--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.cms.org.cn/Uploads/20260702/35e54e88a20625150d47ca69b6aff1c6.pdf#page=2",
+              "label": "关于举办第十八届全国大学生数学竞赛的通知官方PDF第2页",
+              "page": 2,
+              "excerpt": "2026年10月19日前，按所在省、自治区、直辖市数学会"
+            },
+            "date": "2026-10-19"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "第十八届初赛（2026年11月14日上午9:00—11:30）",
+            "phaseId": "ncsm-nonmath-major--competition",
+            "noticeId": "catalog-analysis-2023-observation-019-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-019-curated-2026#ncsm-nonmath-major--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.cms.org.cn/Uploads/20260702/35e54e88a20625150d47ca69b6aff1c6.pdf#page=1",
+              "label": "关于举办第十八届全国大学生数学竞赛的通知官方PDF第1页",
+              "page": 1,
+              "excerpt": "本届竞赛初赛定于2026年11月14日（星期六）上午9：00—11：30举行"
+            },
+            "start": "2026-11-14T09:00:00+08:00",
+            "end": "2026-11-14T11:30:00+08:00"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-observation-019-curated-2026-finals",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-019-curated-2026-finals#ncsm-nonmath-major--national",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-019-curated-2026-finals",
+          "catalog-analysis-2023-observation-019-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "ncsm-vocational",
+      "name": "高职高专类",
+      "task": "高职高专类学生；初赛考一元函数微积分和常微分方程，决赛考试内容详见决赛通知。",
+      "entry": {
+        "href": "https://www.cms.org.cn/competition.html",
+        "label": "查看竞赛官网"
+      },
+      "source": {
+        "label": "关于举办第十八届全国大学生数学竞赛的通知（中国数学会官方PDF）",
+        "href": "https://www.cms.org.cn/Uploads/20260702/35e54e88a20625150d47ca69b6aff1c6.pdf"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名截止（2026年10月19日前）",
+            "phaseId": "ncsm-vocational--registration",
+            "noticeId": "catalog-analysis-2023-observation-019-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-019-curated-2026#ncsm-vocational--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.cms.org.cn/Uploads/20260702/35e54e88a20625150d47ca69b6aff1c6.pdf#page=2",
+              "label": "关于举办第十八届全国大学生数学竞赛的通知官方PDF第2页",
+              "page": 2,
+              "excerpt": "2026年10月19日前，按所在省、自治区、直辖市数学会"
+            },
+            "date": "2026-10-19"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "第十八届初赛（2026年11月14日上午9:00—11:30）",
+            "phaseId": "ncsm-vocational--competition",
+            "noticeId": "catalog-analysis-2023-observation-019-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-019-curated-2026#ncsm-vocational--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.cms.org.cn/Uploads/20260702/35e54e88a20625150d47ca69b6aff1c6.pdf#page=1",
+              "label": "关于举办第十八届全国大学生数学竞赛的通知官方PDF第1页",
+              "page": 1,
+              "excerpt": "本届竞赛初赛定于2026年11月14日（星期六）上午9：00—11：30举行"
+            },
+            "start": "2026-11-14T09:00:00+08:00",
+            "end": "2026-11-14T11:30:00+08:00"
+          }
+        ],
+        "examStart": "2026-11-14T09:00:00+08:00",
+        "examEnd": "2026-11-14T11:30:00+08:00",
+        "noticeId": "catalog-analysis-2023-observation-019-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-019-curated-2026#ncsm-vocational--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-019-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -31,8 +249,8 @@
     }
   ],
   "source": {
-    "label": "全国大学生数学竞赛官网",
-    "href": "https://www.cms.org.cn/article/getlist.html?cid=34&page=1&pageSize=12"
+    "label": "中国数学会",
+    "href": "https://www.cms.org.cn/Uploads/20260702/35e54e88a20625150d47ca69b6aff1c6.pdf"
   },
   "catalog": {
     "documentId": "analysis-2023-observation",

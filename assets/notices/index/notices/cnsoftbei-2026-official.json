@@ -1,5 +1,5 @@
 {
-  "recordedAt": "2026-12-02T18:00:55.076Z",
+  "recordedAt": "2026-12-18T18:01:32.454Z",
   "archivedAt": "2026-12-02",
   "status": "needs-review",
   "kind": "official",
@@ -29,22 +29,6 @@
   },
   "relations": [],
   "phases": [
-    {
-      "id": "cnsoftbei-2026-main--competition--preliminary",
-      "contestId": "cnsoftbei-2026",
-      "trackId": "cnsoftbei-2026-main",
-      "phase": "competition",
-      "label": "初赛评审",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "official-notice",
-        "locator": "https://www.cnsoftbei.com/content-1-1250-1.html",
-        "label": "第十五届大赛通知"
-      },
-      "noticeHref": "assets/notices/detail.html?id=cnsoftbei-2026-official#cnsoftbei-2026-main--competition--preliminary",
-      "countdownEligible": false,
-      "text": "2026 年 7 月完成初赛评审，未公布统一固定日期"
-    },
     {
       "id": "cnsoftbei-2026-main--national--online-final",
       "contestId": "cnsoftbei-2026",
@@ -141,7 +125,7 @@
       "end": "2026-08-18T23:59:59+08:00"
     }
   ],
-  "contentHash": "13a80acb8a92ad0e56ba0c5c09c5964c9f76f095393f2f0f4e0b15e608f502d7",
+  "contentHash": "5a20300ebf9c7ebea4f086e260e640ed95a509784cf2510ecc6ccbebd99b7416",
   "id": "cnsoftbei-2026-official",
   "sourceId": "cnsoftbei-2026",
   "source": {
@@ -155,22 +139,6 @@
     "tier": "primary"
   },
   "stages": [
-    {
-      "id": "cnsoftbei-2026-main--competition--preliminary",
-      "contestId": "cnsoftbei-2026",
-      "trackId": "cnsoftbei-2026-main",
-      "phase": "competition",
-      "label": "初赛评审",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "official-notice",
-        "locator": "https://www.cnsoftbei.com/content-1-1250-1.html",
-        "label": "第十五届大赛通知"
-      },
-      "noticeHref": "assets/notices/detail.html?id=cnsoftbei-2026-official#cnsoftbei-2026-main--competition--preliminary",
-      "countdownEligible": false,
-      "text": "2026 年 7 月完成初赛评审，未公布统一固定日期"
-    },
     {
       "id": "cnsoftbei-2026-main--national--online-final",
       "contestId": "cnsoftbei-2026",

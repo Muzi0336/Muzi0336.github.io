@@ -98,7 +98,15 @@
           "matchTargets": [
             {
               "contestId": "catalog-hebei-2026-028",
-              "trackId": "catalog-hebei-2026-028-status"
+              "trackId": "hebei-waiyu-2026-xinzhengcheng"
+            },
+            {
+              "contestId": "catalog-hebei-2026-028",
+              "trackId": "hebei-waiyu-2026-xinyingxiang"
+            },
+            {
+              "contestId": "catalog-hebei-2026-028",
+              "trackId": "hebei-waiyu-2026-xinsaichang"
             }
           ]
         },
@@ -116,16 +124,57 @@
     "trackTargets": [
       {
         "contestId": "catalog-hebei-2026-028",
-        "trackId": "catalog-hebei-2026-028-status",
+        "trackId": "hebei-waiyu-2026-xinzhengcheng",
         "aliases": [
-          "河北省大学生“用外语讲好中国故事”短视频比赛 赛事信息"
+          "足迹：新征程",
+          "hebei-waiyu-2026-xinzhengcheng"
+        ]
+      },
+      {
+        "contestId": "catalog-hebei-2026-028",
+        "trackId": "hebei-waiyu-2026-xinyingxiang",
+        "aliases": [
+          "科技：新镜像",
+          "hebei-waiyu-2026-xinyingxiang"
+        ]
+      },
+      {
+        "contestId": "catalog-hebei-2026-028",
+        "trackId": "hebei-waiyu-2026-xinsaichang",
+        "aliases": [
+          "聚力：新赛场",
+          "hebei-waiyu-2026-xinsaichang"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-hebei-2026-028",
-        "trackId": "catalog-hebei-2026-028-status",
+        "trackId": "hebei-waiyu-2026-xinzhengcheng",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-hebei-2026-028-official"
+        ],
+        "urls": [
+          "https://tsc.edu.cn/col/1687742675056/2026/09/11/1789102828239.html"
+        ],
+        "reason": "官网清单未提供官网，使用届次依据通知作为次级来源，等待官网补充。"
+      },
+      {
+        "contestId": "catalog-hebei-2026-028",
+        "trackId": "hebei-waiyu-2026-xinyingxiang",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-hebei-2026-028-official"
+        ],
+        "urls": [
+          "https://tsc.edu.cn/col/1687742675056/2026/09/11/1789102828239.html"
+        ],
+        "reason": "官网清单未提供官网，使用届次依据通知作为次级来源，等待官网补充。"
+      },
+      {
+        "contestId": "catalog-hebei-2026-028",
+        "trackId": "hebei-waiyu-2026-xinsaichang",
         "status": "enabled",
         "sourceIds": [
           "catalog-hebei-2026-028-official"

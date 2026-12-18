@@ -2,12 +2,12 @@
   "id": "catalog-analysis-2023-main-010",
   "name": "全国大学生广告艺术大赛",
   "domain": "www.sun-ada.net",
-  "status": "官方公告采集中，赛道与赛程待审核",
-  "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
+  "status": "2026 赛道与赛程已收录；2027 营销创客单元指南已发布，其余类别待官方通知",
+  "summary": "全国大学生广告艺术大赛第18届（2026）设平面类、视频类、动画类、互动类、广播类、策划案类、文案类、UI类、科技类、营销创客单元、公益单元 11 个官方作品类别；官方参赛指南公布线上提交时间为 2026 年 5 月 10 日至 6 月 12 日 16:00，营销创客单元海选提交为 3 月 10 日至 4 月 10 日 22:00，各赛区报送全国截止 7 月 5 日；官网综述确认全国总评审于 2026 年 7 月 17 日至 8 月 2 日举行。2027 年第19届目前仅发布《营销创客单元竞赛指南》（2026-12-18），其官方附图公布区域选拔赛、实战竞技赛和全国总决赛分方向时间；其余类别的 2027 年安排尚未发布。",
   "stats": [
-    "附件1 · 2023 竞赛目录",
-    "全国目录",
-    "第 10 项"
+    "2026–2027",
+    "11 个赛道",
+    "官方来源"
   ],
   "entry": {
     "href": "https://www.sun-ada.net/",
@@ -15,12 +15,1057 @@
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-010-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "ada-print",
+      "name": "平面类（A）",
+      "task": "Aa 平面广告、Ab 产品与包装、Ac IP与创意周边；收取单幅或系列作品（系列不超过3张），线上提交 jpg 格式。",
+      "entry": {
+        "href": "https://www.sun-ada.net/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "全国大学生广告艺术大赛官网《第18届参赛指南》（2026-04-01修订版）",
+        "href": "https://www.sun-ada.net/home/about_intrs2.html"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "线上作品提交（第18届大广赛，5月10日—6月12日16:00）",
+            "phaseId": "ada-print--submission",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026#ada-print--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.sun-ada.net/home/about_intrs2.html",
+              "label": "全国大学生广告艺术大赛官网《第18届参赛指南》·六、作品提交及报送时间",
+              "excerpt": "第18届大广赛线上提交：2026年5月10日至6月12日16:00。"
+            },
+            "start": "2026-05-10",
+            "end": "2026-06-12T16:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "各赛区评审后报送全国参评作品截止（赛区统一报送，7月5日）",
+            "phaseId": "ada-print--competition",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026#ada-print--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.sun-ada.net/home/about_intrs2.html",
+              "label": "全国大学生广告艺术大赛官网《第18届参赛指南》·六、作品提交及报送时间",
+              "excerpt": "各赛区报送全国大广赛组委会参评作品的截止时间为2026年7月5日，邮寄日期以邮戳为准。"
+            },
+            "date": "2026-07-05"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总评审（线上初评+线下终评两阶段，7月17日—8月2日）",
+            "phaseId": "ada-print--national",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2026-review",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026-review#ada-print--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.sun-ada.net/news/3307.html",
+              "label": "全国大学生广告艺术大赛官网新闻《第18届全国大学生广告艺术大赛全国总评审综述》（2026-08-14）",
+              "excerpt": "2026年7月17日至8月2日，第18届全国大学生广告艺术大赛（以下简称“大广赛”）全国总评审分两阶段有序展开，采用线上与线下相结合的方式圆满完成各项评审任务。"
+            },
+            "start": "2026-07-17",
+            "end": "2026-08-02"
+          }
+        ],
+        "submissionStart": "2026-05-10",
+        "submissionEnd": "2026-06-12T16:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-main-010-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026#ada-print--submission",
+        "noticeIds": [
+          "catalog-analysis-2023-main-010-curated-2026",
+          "catalog-analysis-2023-main-010-curated-2026-review"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "ada-video",
+      "name": "视频类（B）",
+      "task": "Ba 影视广告、Bb 微电影广告（含系列短剧）、Bc 短视频广告；线上提交 mp4 格式。",
+      "entry": {
+        "href": "https://www.sun-ada.net/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "全国大学生广告艺术大赛官网《第18届参赛指南》（2026-04-01修订版）",
+        "href": "https://www.sun-ada.net/home/about_intrs2.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "线上作品提交（第18届大广赛，5月10日—6月12日16:00）",
+            "phaseId": "ada-video--submission",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026#ada-video--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.sun-ada.net/home/about_intrs2.html",
+              "label": "全国大学生广告艺术大赛官网《第18届参赛指南》·六、作品提交及报送时间",
+              "excerpt": "第18届大广赛线上提交：2026年5月10日至6月12日16:00。"
+            },
+            "start": "2026-05-10",
+            "end": "2026-06-12T16:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "各赛区评审后报送全国参评作品截止（赛区统一报送，7月5日）",
+            "phaseId": "ada-video--competition",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026#ada-video--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.sun-ada.net/home/about_intrs2.html",
+              "label": "全国大学生广告艺术大赛官网《第18届参赛指南》·六、作品提交及报送时间",
+              "excerpt": "各赛区报送全国大广赛组委会参评作品的截止时间为2026年7月5日，邮寄日期以邮戳为准。"
+            },
+            "date": "2026-07-05"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总评审（线上初评+线下终评两阶段，7月17日—8月2日）",
+            "phaseId": "ada-video--national",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2026-review",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026-review#ada-video--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.sun-ada.net/news/3307.html",
+              "label": "全国大学生广告艺术大赛官网新闻《第18届全国大学生广告艺术大赛全国总评审综述》（2026-08-14）",
+              "excerpt": "2026年7月17日至8月2日，第18届全国大学生广告艺术大赛（以下简称“大广赛”）全国总评审分两阶段有序展开，采用线上与线下相结合的方式圆满完成各项评审任务。"
+            },
+            "start": "2026-07-17",
+            "end": "2026-08-02"
+          }
+        ],
+        "submissionStart": "2026-05-10",
+        "submissionEnd": "2026-06-12T16:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-main-010-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026#ada-video--submission",
+        "noticeIds": [
+          "catalog-analysis-2023-main-010-curated-2026",
+          "catalog-analysis-2023-main-010-curated-2026-review"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "ada-animation",
+      "name": "动画类（C）",
+      "task": "15秒或30秒两种规格，24帧/秒，须有配音、配乐，线上提交 mp4 格式。",
+      "entry": {
+        "href": "https://www.sun-ada.net/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "全国大学生广告艺术大赛官网《第18届参赛指南》（2026-04-01修订版）",
+        "href": "https://www.sun-ada.net/home/about_intrs2.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "线上作品提交（第18届大广赛，5月10日—6月12日16:00）",
+            "phaseId": "ada-animation--submission",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026#ada-animation--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.sun-ada.net/home/about_intrs2.html",
+              "label": "全国大学生广告艺术大赛官网《第18届参赛指南》·六、作品提交及报送时间",
+              "excerpt": "第18届大广赛线上提交：2026年5月10日至6月12日16:00。"
+            },
+            "start": "2026-05-10",
+            "end": "2026-06-12T16:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "各赛区评审后报送全国参评作品截止（赛区统一报送，7月5日）",
+            "phaseId": "ada-animation--competition",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026#ada-animation--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.sun-ada.net/home/about_intrs2.html",
+              "label": "全国大学生广告艺术大赛官网《第18届参赛指南》·六、作品提交及报送时间",
+              "excerpt": "各赛区报送全国大广赛组委会参评作品的截止时间为2026年7月5日，邮寄日期以邮戳为准。"
+            },
+            "date": "2026-07-05"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总评审（线上初评+线下终评两阶段，7月17日—8月2日）",
+            "phaseId": "ada-animation--national",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2026-review",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026-review#ada-animation--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.sun-ada.net/news/3307.html",
+              "label": "全国大学生广告艺术大赛官网新闻《第18届全国大学生广告艺术大赛全国总评审综述》（2026-08-14）",
+              "excerpt": "2026年7月17日至8月2日，第18届全国大学生广告艺术大赛（以下简称“大广赛”）全国总评审分两阶段有序展开，采用线上与线下相结合的方式圆满完成各项评审任务。"
+            },
+            "start": "2026-07-17",
+            "end": "2026-08-02"
+          }
+        ],
+        "submissionStart": "2026-05-10",
+        "submissionEnd": "2026-06-12T16:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-main-010-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026#ada-animation--submission",
+        "noticeIds": [
+          "catalog-analysis-2023-main-010-curated-2026",
+          "catalog-analysis-2023-main-010-curated-2026-review"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "ada-interactive",
+      "name": "互动类（D）",
+      "task": "Da 线上互动广告（含H5、AR/VR、体验、点击、小程序互动等）、Db 线下互动广告。",
+      "entry": {
+        "href": "https://www.sun-ada.net/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "全国大学生广告艺术大赛官网《第18届参赛指南》（2026-04-01修订版）",
+        "href": "https://www.sun-ada.net/home/about_intrs2.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "线上作品提交（第18届大广赛，5月10日—6月12日16:00）",
+            "phaseId": "ada-interactive--submission",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026#ada-interactive--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.sun-ada.net/home/about_intrs2.html",
+              "label": "全国大学生广告艺术大赛官网《第18届参赛指南》·六、作品提交及报送时间",
+              "excerpt": "第18届大广赛线上提交：2026年5月10日至6月12日16:00。"
+            },
+            "start": "2026-05-10",
+            "end": "2026-06-12T16:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "各赛区评审后报送全国参评作品截止（赛区统一报送，7月5日）",
+            "phaseId": "ada-interactive--competition",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026#ada-interactive--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.sun-ada.net/home/about_intrs2.html",
+              "label": "全国大学生广告艺术大赛官网《第18届参赛指南》·六、作品提交及报送时间",
+              "excerpt": "各赛区报送全国大广赛组委会参评作品的截止时间为2026年7月5日，邮寄日期以邮戳为准。"
+            },
+            "date": "2026-07-05"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总评审（线上初评+线下终评两阶段，7月17日—8月2日）",
+            "phaseId": "ada-interactive--national",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2026-review",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026-review#ada-interactive--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.sun-ada.net/news/3307.html",
+              "label": "全国大学生广告艺术大赛官网新闻《第18届全国大学生广告艺术大赛全国总评审综述》（2026-08-14）",
+              "excerpt": "2026年7月17日至8月2日，第18届全国大学生广告艺术大赛（以下简称“大广赛”）全国总评审分两阶段有序展开，采用线上与线下相结合的方式圆满完成各项评审任务。"
+            },
+            "start": "2026-07-17",
+            "end": "2026-08-02"
+          }
+        ],
+        "submissionStart": "2026-05-10",
+        "submissionEnd": "2026-06-12T16:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-main-010-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026#ada-interactive--submission",
+        "noticeIds": [
+          "catalog-analysis-2023-main-010-curated-2026",
+          "catalog-analysis-2023-main-010-curated-2026-review"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "ada-radio",
+      "name": "广播类（E）",
+      "task": "Ea 15秒广播广告、Eb 30秒广播广告；线上提交 mp3 格式。",
+      "entry": {
+        "href": "https://www.sun-ada.net/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "全国大学生广告艺术大赛官网《第18届参赛指南》（2026-04-01修订版）",
+        "href": "https://www.sun-ada.net/home/about_intrs2.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "线上作品提交（第18届大广赛，5月10日—6月12日16:00）",
+            "phaseId": "ada-radio--submission",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026#ada-radio--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.sun-ada.net/home/about_intrs2.html",
+              "label": "全国大学生广告艺术大赛官网《第18届参赛指南》·六、作品提交及报送时间",
+              "excerpt": "第18届大广赛线上提交：2026年5月10日至6月12日16:00。"
+            },
+            "start": "2026-05-10",
+            "end": "2026-06-12T16:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "各赛区评审后报送全国参评作品截止（赛区统一报送，7月5日）",
+            "phaseId": "ada-radio--competition",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026#ada-radio--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.sun-ada.net/home/about_intrs2.html",
+              "label": "全国大学生广告艺术大赛官网《第18届参赛指南》·六、作品提交及报送时间",
+              "excerpt": "各赛区报送全国大广赛组委会参评作品的截止时间为2026年7月5日，邮寄日期以邮戳为准。"
+            },
+            "date": "2026-07-05"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总评审（线上初评+线下终评两阶段，7月17日—8月2日）",
+            "phaseId": "ada-radio--national",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2026-review",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026-review#ada-radio--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.sun-ada.net/news/3307.html",
+              "label": "全国大学生广告艺术大赛官网新闻《第18届全国大学生广告艺术大赛全国总评审综述》（2026-08-14）",
+              "excerpt": "2026年7月17日至8月2日，第18届全国大学生广告艺术大赛（以下简称“大广赛”）全国总评审分两阶段有序展开，采用线上与线下相结合的方式圆满完成各项评审任务。"
+            },
+            "start": "2026-07-17",
+            "end": "2026-08-02"
+          }
+        ],
+        "submissionStart": "2026-05-10",
+        "submissionEnd": "2026-06-12T16:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-main-010-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026#ada-radio--submission",
+        "noticeIds": [
+          "catalog-analysis-2023-main-010-curated-2026",
+          "catalog-analysis-2023-main-010-curated-2026-review"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "ada-planning",
+      "name": "策划案类（F）",
+      "task": "根据命题策略单进行广告策划案创作；全国一等奖通过现场提案形式产生。",
+      "entry": {
+        "href": "https://www.sun-ada.net/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "全国大学生广告艺术大赛官网《第18届参赛指南》（2026-04-01修订版）",
+        "href": "https://www.sun-ada.net/home/about_intrs2.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "线上作品提交（第18届大广赛，5月10日—6月12日16:00）",
+            "phaseId": "ada-planning--submission",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026#ada-planning--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.sun-ada.net/home/about_intrs2.html",
+              "label": "全国大学生广告艺术大赛官网《第18届参赛指南》·六、作品提交及报送时间",
+              "excerpt": "第18届大广赛线上提交：2026年5月10日至6月12日16:00。"
+            },
+            "start": "2026-05-10",
+            "end": "2026-06-12T16:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "各赛区评审后报送全国参评作品截止（赛区统一报送，7月5日）",
+            "phaseId": "ada-planning--competition",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026#ada-planning--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.sun-ada.net/home/about_intrs2.html",
+              "label": "全国大学生广告艺术大赛官网《第18届参赛指南》·六、作品提交及报送时间",
+              "excerpt": "各赛区报送全国大广赛组委会参评作品的截止时间为2026年7月5日，邮寄日期以邮戳为准。"
+            },
+            "date": "2026-07-05"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总评审（线上初评+线下终评两阶段，7月17日—8月2日）",
+            "phaseId": "ada-planning--national",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2026-review",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026-review#ada-planning--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.sun-ada.net/news/3307.html",
+              "label": "全国大学生广告艺术大赛官网新闻《第18届全国大学生广告艺术大赛全国总评审综述》（2026-08-14）",
+              "excerpt": "2026年7月17日至8月2日，第18届全国大学生广告艺术大赛（以下简称“大广赛”）全国总评审分两阶段有序展开，采用线上与线下相结合的方式圆满完成各项评审任务。"
+            },
+            "start": "2026-07-17",
+            "end": "2026-08-02"
+          }
+        ],
+        "submissionStart": "2026-05-10",
+        "submissionEnd": "2026-06-12T16:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-main-010-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026#ada-planning--submission",
+        "noticeIds": [
+          "catalog-analysis-2023-main-010-curated-2026",
+          "catalog-analysis-2023-main-010-curated-2026-review"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "ada-copywriting",
+      "name": "文案类（G）",
+      "task": "创意长文案或种草长文案，字数 100—500 字（含标点），按具体命题要求创作。",
+      "entry": {
+        "href": "https://www.sun-ada.net/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "全国大学生广告艺术大赛官网《第18届参赛指南》（2026-04-01修订版）",
+        "href": "https://www.sun-ada.net/home/about_intrs2.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "线上作品提交（第18届大广赛，5月10日—6月12日16:00）",
+            "phaseId": "ada-copywriting--submission",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026#ada-copywriting--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.sun-ada.net/home/about_intrs2.html",
+              "label": "全国大学生广告艺术大赛官网《第18届参赛指南》·六、作品提交及报送时间",
+              "excerpt": "第18届大广赛线上提交：2026年5月10日至6月12日16:00。"
+            },
+            "start": "2026-05-10",
+            "end": "2026-06-12T16:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "各赛区评审后报送全国参评作品截止（赛区统一报送，7月5日）",
+            "phaseId": "ada-copywriting--competition",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026#ada-copywriting--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.sun-ada.net/home/about_intrs2.html",
+              "label": "全国大学生广告艺术大赛官网《第18届参赛指南》·六、作品提交及报送时间",
+              "excerpt": "各赛区报送全国大广赛组委会参评作品的截止时间为2026年7月5日，邮寄日期以邮戳为准。"
+            },
+            "date": "2026-07-05"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总评审（线上初评+线下终评两阶段，7月17日—8月2日）",
+            "phaseId": "ada-copywriting--national",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2026-review",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026-review#ada-copywriting--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.sun-ada.net/news/3307.html",
+              "label": "全国大学生广告艺术大赛官网新闻《第18届全国大学生广告艺术大赛全国总评审综述》（2026-08-14）",
+              "excerpt": "2026年7月17日至8月2日，第18届全国大学生广告艺术大赛（以下简称“大广赛”）全国总评审分两阶段有序展开，采用线上与线下相结合的方式圆满完成各项评审任务。"
+            },
+            "start": "2026-07-17",
+            "end": "2026-08-02"
+          }
+        ],
+        "submissionStart": "2026-05-10",
+        "submissionEnd": "2026-06-12T16:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-main-010-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026#ada-copywriting--submission",
+        "noticeIds": [
+          "catalog-analysis-2023-main-010-curated-2026",
+          "catalog-analysis-2023-main-010-curated-2026-review"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "ada-ui",
+      "name": "UI类（H）",
+      "task": "移动端（APP界面、电商详情页、小程序、可穿戴设备等）与 PC 端（网页、数字智能电视界面、车载 HMI 等）界面设计。",
+      "entry": {
+        "href": "https://www.sun-ada.net/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "全国大学生广告艺术大赛官网《第18届参赛指南》（2026-04-01修订版）",
+        "href": "https://www.sun-ada.net/home/about_intrs2.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "线上作品提交（第18届大广赛，5月10日—6月12日16:00）",
+            "phaseId": "ada-ui--submission",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026#ada-ui--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.sun-ada.net/home/about_intrs2.html",
+              "label": "全国大学生广告艺术大赛官网《第18届参赛指南》·六、作品提交及报送时间",
+              "excerpt": "第18届大广赛线上提交：2026年5月10日至6月12日16:00。"
+            },
+            "start": "2026-05-10",
+            "end": "2026-06-12T16:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "各赛区评审后报送全国参评作品截止（赛区统一报送，7月5日）",
+            "phaseId": "ada-ui--competition",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026#ada-ui--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.sun-ada.net/home/about_intrs2.html",
+              "label": "全国大学生广告艺术大赛官网《第18届参赛指南》·六、作品提交及报送时间",
+              "excerpt": "各赛区报送全国大广赛组委会参评作品的截止时间为2026年7月5日，邮寄日期以邮戳为准。"
+            },
+            "date": "2026-07-05"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总评审（线上初评+线下终评两阶段，7月17日—8月2日）",
+            "phaseId": "ada-ui--national",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2026-review",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026-review#ada-ui--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.sun-ada.net/news/3307.html",
+              "label": "全国大学生广告艺术大赛官网新闻《第18届全国大学生广告艺术大赛全国总评审综述》（2026-08-14）",
+              "excerpt": "2026年7月17日至8月2日，第18届全国大学生广告艺术大赛（以下简称“大广赛”）全国总评审分两阶段有序展开，采用线上与线下相结合的方式圆满完成各项评审任务。"
+            },
+            "start": "2026-07-17",
+            "end": "2026-08-02"
+          }
+        ],
+        "submissionStart": "2026-05-10",
+        "submissionEnd": "2026-06-12T16:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-main-010-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026#ada-ui--submission",
+        "noticeIds": [
+          "catalog-analysis-2023-main-010-curated-2026",
+          "catalog-analysis-2023-main-010-curated-2026-review"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "ada-tech-ai",
+      "name": "科技类（I）",
+      "task": "生成式AI设计方向；仅限大广赛设置的“AI无界 创意赋新章”命题，须使用AI工具辅助完成并提交原始输出与工具使用说明。",
+      "entry": {
+        "href": "https://www.sun-ada.net/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "全国大学生广告艺术大赛官网《第18届参赛指南》（2026-04-01修订版）",
+        "href": "https://www.sun-ada.net/home/about_intrs2.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "线上作品提交（第18届大广赛，5月10日—6月12日16:00）",
+            "phaseId": "ada-tech-ai--submission",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026#ada-tech-ai--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.sun-ada.net/home/about_intrs2.html",
+              "label": "全国大学生广告艺术大赛官网《第18届参赛指南》·六、作品提交及报送时间",
+              "excerpt": "第18届大广赛线上提交：2026年5月10日至6月12日16:00。"
+            },
+            "start": "2026-05-10",
+            "end": "2026-06-12T16:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "各赛区评审后报送全国参评作品截止（赛区统一报送，7月5日）",
+            "phaseId": "ada-tech-ai--competition",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026#ada-tech-ai--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.sun-ada.net/home/about_intrs2.html",
+              "label": "全国大学生广告艺术大赛官网《第18届参赛指南》·六、作品提交及报送时间",
+              "excerpt": "各赛区报送全国大广赛组委会参评作品的截止时间为2026年7月5日，邮寄日期以邮戳为准。"
+            },
+            "date": "2026-07-05"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总评审（线上初评+线下终评两阶段，7月17日—8月2日）",
+            "phaseId": "ada-tech-ai--national",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2026-review",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026-review#ada-tech-ai--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.sun-ada.net/news/3307.html",
+              "label": "全国大学生广告艺术大赛官网新闻《第18届全国大学生广告艺术大赛全国总评审综述》（2026-08-14）",
+              "excerpt": "2026年7月17日至8月2日，第18届全国大学生广告艺术大赛（以下简称“大广赛”）全国总评审分两阶段有序展开，采用线上与线下相结合的方式圆满完成各项评审任务。"
+            },
+            "start": "2026-07-17",
+            "end": "2026-08-02"
+          }
+        ],
+        "submissionStart": "2026-05-10",
+        "submissionEnd": "2026-06-12T16:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-main-010-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026#ada-tech-ai--submission",
+        "noticeIds": [
+          "catalog-analysis-2023-main-010-curated-2026",
+          "catalog-analysis-2023-main-010-curated-2026-review"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "ada-marketing-maker",
+      "name": "营销创客单元（J）",
+      "task": "含微短剧、AIGC微短剧、AIGC微视频、网络直播等方向；分区域选拔赛、实战竞技赛、全国总决赛三部分。2026 年为海选提交，2027 年官方指南已公布分方向赛程。",
+      "entry": {
+        "href": "https://www.sun-ada.net/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "全国大学生广告艺术大赛官网《第18届参赛指南》（2026-04-01修订版）",
+        "href": "https://www.sun-ada.net/home/about_intrs2.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "营销创客单元海选提交（3月10日—4月10日22:00；后续环节另行通知）",
+            "phaseId": "ada-marketing-maker--submission",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026#ada-marketing-maker--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.sun-ada.net/home/about_intrs2.html",
+              "label": "全国大学生广告艺术大赛官网《第18届参赛指南》·六、作品提交及报送时间",
+              "excerpt": "第18届大广赛营销创客单元海选提交时间：2026年3月10日至4月10日22:00"
+            },
+            "start": "2026-03-10",
+            "end": "2026-04-10T22:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总评审（线上初评+线下终评两阶段，7月17日—8月2日）",
+            "phaseId": "ada-marketing-maker--national",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2026-review",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026-review#ada-marketing-maker--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.sun-ada.net/news/3307.html",
+              "label": "全国大学生广告艺术大赛官网新闻《第18届全国大学生广告艺术大赛全国总评审综述》（2026-08-14）",
+              "excerpt": "2026年7月17日至8月2日，第18届全国大学生广告艺术大赛（以下简称“大广赛”）全国总评审分两阶段有序展开，采用线上与线下相结合的方式圆满完成各项评审任务。"
+            },
+            "start": "2026-07-17",
+            "end": "2026-08-02"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "区域选拔赛作品提交（微短剧、AIGC微短剧、AIGC微视频、网络直播；2月26日—3月30日22:00）",
+            "phaseId": "ada-marketing-maker--submission",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2027-marketing",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2027-marketing#ada-marketing-maker--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "https://file.sun-ada.net/uploads/image/20261218/e010fa1ba67b399db13b9117a9c98c3b.jpg",
+              "label": "官方《第19届大广赛营销创客单元竞赛指南》所附时间安排图·区域选拔赛",
+              "excerpt": "2027年2月26日—3月30日 22:00 截止"
+            },
+            "start": "2027-02-26",
+            "end": "2027-03-30T22:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "实战初赛·微短剧/AIGC微短剧/AIGC微视频（创作4月15日—5月10日，提交截止5月15日22:00）",
+            "phaseId": "ada-marketing-maker--competition",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2027-marketing",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2027-marketing#ada-marketing-maker--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "https://file.sun-ada.net/uploads/image/20261218/3ea47a160c73b2246d172be198da31b3.jpg",
+              "label": "官方《第19届大广赛营销创客单元竞赛指南》所附时间安排图·实战竞技赛",
+              "excerpt": "4月15日—5月10日（创作）；5月10日—5月15日22:00截止（提交）。"
+            },
+            "start": "2027-04-15",
+            "end": "2027-05-15T22:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "实战初赛·网络直播（实战4月30日—5月15日22:00）",
+            "phaseId": "ada-marketing-maker--competition-2",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2027-marketing",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2027-marketing#ada-marketing-maker--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "https://file.sun-ada.net/uploads/image/20261218/3ea47a160c73b2246d172be198da31b3.jpg",
+              "label": "官方《第19届大广赛营销创客单元竞赛指南》所附时间安排图·实战竞技赛",
+              "excerpt": "实战：4月30日—5月15日22:00；提交：5月15日—5月20日22:00。"
+            },
+            "start": "2027-04-30",
+            "end": "2027-05-15T22:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "实战初赛·网络直播作品提交（5月15日—5月20日22:00）",
+            "phaseId": "ada-marketing-maker--submission-2",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2027-marketing",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2027-marketing#ada-marketing-maker--submission-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "https://file.sun-ada.net/uploads/image/20261218/3ea47a160c73b2246d172be198da31b3.jpg",
+              "label": "官方《第19届大广赛营销创客单元竞赛指南》所附时间安排图·实战竞技赛",
+              "excerpt": "实战：4月30日—5月15日22:00；提交：5月15日—5月20日22:00。"
+            },
+            "start": "2027-05-15",
+            "end": "2027-05-20T22:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "实战决赛·网络直播（实战6月5日—6月20日22:00）",
+            "phaseId": "ada-marketing-maker--competition-6",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2027-marketing",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2027-marketing#ada-marketing-maker--competition-6",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "https://file.sun-ada.net/uploads/image/20261218/3ea47a160c73b2246d172be198da31b3.jpg",
+              "label": "官方《第19届大广赛营销创客单元竞赛指南》所附时间安排图·实战竞技赛",
+              "excerpt": "实战：6月5日—6月20日22:00；提交：6月20日—6月25日22:00。"
+            },
+            "start": "2027-06-05",
+            "end": "2027-06-20T22:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "实战决赛·网络直播作品提交（6月20日—6月25日22:00）",
+            "phaseId": "ada-marketing-maker--submission-3",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2027-marketing",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2027-marketing#ada-marketing-maker--submission-3",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "https://file.sun-ada.net/uploads/image/20261218/3ea47a160c73b2246d172be198da31b3.jpg",
+              "label": "官方《第19届大广赛营销创客单元竞赛指南》所附时间安排图·实战竞技赛",
+              "excerpt": "实战：6月5日—6月20日22:00；提交：6月20日—6月25日22:00。"
+            },
+            "start": "2027-06-20",
+            "end": "2027-06-25T22:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "实战决赛·微短剧（创作5月25日—7月5日，提交截止7月10日22:00）",
+            "phaseId": "ada-marketing-maker--competition-3",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2027-marketing",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2027-marketing#ada-marketing-maker--competition-3",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "https://file.sun-ada.net/uploads/image/20261218/3ea47a160c73b2246d172be198da31b3.jpg",
+              "label": "官方《第19届大广赛营销创客单元竞赛指南》所附时间安排图·实战竞技赛",
+              "excerpt": "5月25日—7月5日（创作）；7月5日—7月10日22:00截止（提交；AIGC微短剧为7月15日）。"
+            },
+            "start": "2027-05-25",
+            "end": "2027-07-10T22:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "实战决赛·AIGC微视频（创作5月25日—7月5日，提交截止7月10日22:00）",
+            "phaseId": "ada-marketing-maker--competition-5",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2027-marketing",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2027-marketing#ada-marketing-maker--competition-5",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "https://file.sun-ada.net/uploads/image/20261218/3ea47a160c73b2246d172be198da31b3.jpg",
+              "label": "官方《第19届大广赛营销创客单元竞赛指南》所附时间安排图·实战竞技赛",
+              "excerpt": "5月25日—7月5日（创作）；7月5日—7月10日22:00截止（提交；AIGC微短剧为7月15日）。"
+            },
+            "start": "2027-05-25",
+            "end": "2027-07-10T22:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "实战决赛·AIGC微短剧（创作5月25日—7月5日，提交截止7月15日22:00）",
+            "phaseId": "ada-marketing-maker--competition-4",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2027-marketing",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2027-marketing#ada-marketing-maker--competition-4",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "https://file.sun-ada.net/uploads/image/20261218/3ea47a160c73b2246d172be198da31b3.jpg",
+              "label": "官方《第19届大广赛营销创客单元竞赛指南》所附时间安排图·实战竞技赛",
+              "excerpt": "5月25日—7月5日（创作）；7月5日—7月10日22:00截止（提交；AIGC微短剧为7月15日）。"
+            },
+            "start": "2027-05-25",
+            "end": "2027-07-15T22:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（线下现场评比，8月20日—30日）",
+            "phaseId": "ada-marketing-maker--national",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2027-marketing",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2027-marketing#ada-marketing-maker--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "https://file.sun-ada.net/uploads/image/20261218/3ea47a160c73b2246d172be198da31b3.jpg",
+              "label": "官方《第19届大广赛营销创客单元竞赛指南》所附时间安排图·实战竞技赛",
+              "excerpt": "8月20日—30日"
+            },
+            "start": "2027-08-20",
+            "end": "2027-08-30"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-010-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026#ada-marketing-maker--submission",
+        "noticeIds": [
+          "catalog-analysis-2023-main-010-curated-2026",
+          "catalog-analysis-2023-main-010-curated-2026-review",
+          "catalog-analysis-2023-main-010-curated-2027-marketing"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "ada-public-welfare",
+      "name": "公益单元（K）",
+      "task": "根据公益命题具体要求，从所征集类别中自选类别进行创作，作品规格、提交方式及要求按相关类别标准执行。",
+      "entry": {
+        "href": "https://www.sun-ada.net/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "全国大学生广告艺术大赛官网《第18届参赛指南》（2026-04-01修订版）",
+        "href": "https://www.sun-ada.net/home/about_intrs2.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "线上作品提交（第18届大广赛，5月10日—6月12日16:00）",
+            "phaseId": "ada-public-welfare--submission",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026#ada-public-welfare--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.sun-ada.net/home/about_intrs2.html",
+              "label": "全国大学生广告艺术大赛官网《第18届参赛指南》·六、作品提交及报送时间",
+              "excerpt": "第18届大广赛线上提交：2026年5月10日至6月12日16:00。"
+            },
+            "start": "2026-05-10",
+            "end": "2026-06-12T16:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "各赛区评审后报送全国参评作品截止（赛区统一报送，7月5日）",
+            "phaseId": "ada-public-welfare--competition",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026#ada-public-welfare--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.sun-ada.net/home/about_intrs2.html",
+              "label": "全国大学生广告艺术大赛官网《第18届参赛指南》·六、作品提交及报送时间",
+              "excerpt": "各赛区报送全国大广赛组委会参评作品的截止时间为2026年7月5日，邮寄日期以邮戳为准。"
+            },
+            "date": "2026-07-05"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总评审（线上初评+线下终评两阶段，7月17日—8月2日）",
+            "phaseId": "ada-public-welfare--national",
+            "noticeId": "catalog-analysis-2023-main-010-curated-2026-review",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026-review#ada-public-welfare--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.sun-ada.net/news/3307.html",
+              "label": "全国大学生广告艺术大赛官网新闻《第18届全国大学生广告艺术大赛全国总评审综述》（2026-08-14）",
+              "excerpt": "2026年7月17日至8月2日，第18届全国大学生广告艺术大赛（以下简称“大广赛”）全国总评审分两阶段有序展开，采用线上与线下相结合的方式圆满完成各项评审任务。"
+            },
+            "start": "2026-07-17",
+            "end": "2026-08-02"
+          }
+        ],
+        "submissionStart": "2026-05-10",
+        "submissionEnd": "2026-06-12T16:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-main-010-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-010-curated-2026#ada-public-welfare--submission",
+        "noticeIds": [
+          "catalog-analysis-2023-main-010-curated-2026",
+          "catalog-analysis-2023-main-010-curated-2026-review"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -31,8 +1076,8 @@
     }
   ],
   "source": {
-    "label": "届次依据通知",
-    "href": "https://jwc.wids.edu.cn/upload/20260507/69fc433a40a0f.pdf"
+    "label": "全国大学生广告艺术大赛官方网站（大广赛组委会）",
+    "href": "https://www.sun-ada.net/home/about_intrs2.html"
   },
   "catalog": {
     "documentId": "analysis-2023-main",

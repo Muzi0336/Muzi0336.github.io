@@ -1,5 +1,5 @@
 {
-  "recordedAt": "2026-12-02T18:00:55.076Z",
+  "recordedAt": "2026-12-18T18:01:32.464Z",
   "archivedAt": "2026-12-02",
   "status": "active",
   "kind": "official",
@@ -29,72 +29,6 @@
   },
   "relations": [],
   "phases": [
-    {
-      "id": "lanqiao-electronics--competition--exam-competition-9-00-14-00-5g-9-00-13-00",
-      "contestId": "lanqiao",
-      "trackId": "lanqiao-electronics",
-      "phase": "competition",
-      "label": "省赛：物联网 9:00—14:00；5G 9:00—13:00",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "legacy-reference",
-        "locator": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html",
-        "label": "原目录参考资料"
-      },
-      "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-electronics--competition--exam-competition-9-00-14-00-5g-9-00-13-00",
-      "countdownEligible": false,
-      "start": "2027-04-24T09:00:00+08:00",
-      "end": "2027-04-24T14:00:00+08:00"
-    },
-    {
-      "id": "lanqiao-electronics--competition--exam-competition-eda-fpga",
-      "contestId": "lanqiao",
-      "trackId": "lanqiao-electronics",
-      "phase": "competition",
-      "label": "省赛：单片机、嵌入式、EDA、FPGA",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "legacy-reference",
-        "locator": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html",
-        "label": "原目录参考资料"
-      },
-      "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-electronics--competition--exam-competition-eda-fpga",
-      "countdownEligible": false,
-      "start": "2027-04-11T09:00:00+08:00",
-      "end": "2027-04-11T14:00:00+08:00"
-    },
-    {
-      "id": "lanqiao-electronics--national--announcement-national-5g",
-      "contestId": "lanqiao",
-      "trackId": "lanqiao-electronics",
-      "phase": "national",
-      "label": "5G 全国总决赛",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "unknown",
-        "locator": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html",
-        "label": "原目录未给出精确阶段日期"
-      },
-      "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-electronics--national--announcement-national-5g",
-      "countdownEligible": false,
-      "text": "时间待官网后续通知"
-    },
-    {
-      "id": "lanqiao-electronics--national--exam-national-item",
-      "contestId": "lanqiao",
-      "trackId": "lanqiao-electronics",
-      "phase": "national",
-      "label": "全国总决赛（多数电子科目）",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "legacy-reference",
-        "locator": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html",
-        "label": "原目录参考资料"
-      },
-      "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-electronics--national--exam-national-item",
-      "countdownEligible": false,
-      "date": "2027-06-12"
-    },
     {
       "id": "lanqiao-electronics--registration--registration-registration-item",
       "contestId": "lanqiao",
@@ -130,72 +64,6 @@
       "end": "2026-12-18T14:00:00+08:00"
     },
     {
-      "id": "lanqiao-software--competition--exam-competition-c-c-java-python-web",
-      "contestId": "lanqiao",
-      "trackId": "lanqiao-software",
-      "phase": "competition",
-      "label": "省赛：C/C++、Java、Python、Web",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "legacy-reference",
-        "locator": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html",
-        "label": "原目录参考资料"
-      },
-      "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-software--competition--exam-competition-c-c-java-python-web",
-      "countdownEligible": false,
-      "start": "2027-04-10T09:00:00+08:00",
-      "end": "2027-04-10T13:00:00+08:00"
-    },
-    {
-      "id": "lanqiao-software--competition--exam-competition-item",
-      "contestId": "lanqiao",
-      "trackId": "lanqiao-software",
-      "phase": "competition",
-      "label": "省赛：软件测试、网络安全",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "legacy-reference",
-        "locator": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html",
-        "label": "原目录参考资料"
-      },
-      "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-software--competition--exam-competition-item",
-      "countdownEligible": false,
-      "start": "2027-04-24T09:00:00+08:00",
-      "end": "2027-04-24T13:00:00+08:00"
-    },
-    {
-      "id": "lanqiao-software--national--announcement-national-item",
-      "contestId": "lanqiao",
-      "trackId": "lanqiao-software",
-      "phase": "national",
-      "label": "其他软件科目决赛",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "unknown",
-        "locator": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html",
-        "label": "原目录未给出精确阶段日期"
-      },
-      "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-software--national--announcement-national-item",
-      "countdownEligible": false,
-      "text": "软件测试、网络安全总决赛时间待官网后续通知"
-    },
-    {
-      "id": "lanqiao-software--national--exam-national-item",
-      "contestId": "lanqiao",
-      "trackId": "lanqiao-software",
-      "phase": "national",
-      "label": "全国总决赛（多数软件科目）",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "legacy-reference",
-        "locator": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html",
-        "label": "原目录参考资料"
-      },
-      "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-software--national--exam-national-item",
-      "countdownEligible": false,
-      "date": "2027-06-12"
-    },
-    {
       "id": "lanqiao-software--registration--registration-registration-item",
       "contestId": "lanqiao",
       "trackId": "lanqiao-software",
@@ -228,39 +96,6 @@
       },
       "start": "2026-10-08T10:00:00+08:00",
       "end": "2026-12-18T14:00:00+08:00"
-    },
-    {
-      "id": "lanqiao-special--competition--exam-competition-item",
-      "contestId": "lanqiao",
-      "trackId": "lanqiao-special",
-      "phase": "competition",
-      "label": "省赛 / 全国选拔赛：鸿蒙应用开发",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "legacy-reference",
-        "locator": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html",
-        "label": "原目录参考资料"
-      },
-      "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-special--competition--exam-competition-item",
-      "countdownEligible": false,
-      "start": "2027-04-24T09:00:00+08:00",
-      "end": "2027-04-24T13:00:00+08:00"
-    },
-    {
-      "id": "lanqiao-special--national--announcement-national-item",
-      "contestId": "lanqiao",
-      "trackId": "lanqiao-special",
-      "phase": "national",
-      "label": "全国总决赛",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "unknown",
-        "locator": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html",
-        "label": "原目录未给出精确阶段日期"
-      },
-      "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-special--national--announcement-national-item",
-      "countdownEligible": false,
-      "text": "时间待官网后续通知"
     },
     {
       "id": "lanqiao-special--registration--registration-registration-item",
@@ -297,7 +132,7 @@
       "end": "2026-12-18T14:00:00+08:00"
     }
   ],
-  "contentHash": "edd5a9b1118c05b35fba0d1030f21892f9629bfd7f01e18c529b171fa4c91664",
+  "contentHash": "39dafbfa35e73025e091d70ac2c970772a5fe30ede893894c742b52f7be9e4d6",
   "id": "lanqiao-individual-official",
   "sourceId": "lanqiao-individual",
   "source": {
@@ -311,72 +146,6 @@
     "tier": "primary"
   },
   "stages": [
-    {
-      "id": "lanqiao-electronics--competition--exam-competition-9-00-14-00-5g-9-00-13-00",
-      "contestId": "lanqiao",
-      "trackId": "lanqiao-electronics",
-      "phase": "competition",
-      "label": "省赛：物联网 9:00—14:00；5G 9:00—13:00",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "legacy-reference",
-        "locator": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html",
-        "label": "原目录参考资料"
-      },
-      "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-electronics--competition--exam-competition-9-00-14-00-5g-9-00-13-00",
-      "countdownEligible": false,
-      "start": "2027-04-24T09:00:00+08:00",
-      "end": "2027-04-24T14:00:00+08:00"
-    },
-    {
-      "id": "lanqiao-electronics--competition--exam-competition-eda-fpga",
-      "contestId": "lanqiao",
-      "trackId": "lanqiao-electronics",
-      "phase": "competition",
-      "label": "省赛：单片机、嵌入式、EDA、FPGA",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "legacy-reference",
-        "locator": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html",
-        "label": "原目录参考资料"
-      },
-      "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-electronics--competition--exam-competition-eda-fpga",
-      "countdownEligible": false,
-      "start": "2027-04-11T09:00:00+08:00",
-      "end": "2027-04-11T14:00:00+08:00"
-    },
-    {
-      "id": "lanqiao-electronics--national--announcement-national-5g",
-      "contestId": "lanqiao",
-      "trackId": "lanqiao-electronics",
-      "phase": "national",
-      "label": "5G 全国总决赛",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "unknown",
-        "locator": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html",
-        "label": "原目录未给出精确阶段日期"
-      },
-      "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-electronics--national--announcement-national-5g",
-      "countdownEligible": false,
-      "text": "时间待官网后续通知"
-    },
-    {
-      "id": "lanqiao-electronics--national--exam-national-item",
-      "contestId": "lanqiao",
-      "trackId": "lanqiao-electronics",
-      "phase": "national",
-      "label": "全国总决赛（多数电子科目）",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "legacy-reference",
-        "locator": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html",
-        "label": "原目录参考资料"
-      },
-      "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-electronics--national--exam-national-item",
-      "countdownEligible": false,
-      "date": "2027-06-12"
-    },
     {
       "id": "lanqiao-electronics--registration--registration-registration-item",
       "contestId": "lanqiao",
@@ -412,72 +181,6 @@
       "end": "2026-12-18T14:00:00+08:00"
     },
     {
-      "id": "lanqiao-software--competition--exam-competition-c-c-java-python-web",
-      "contestId": "lanqiao",
-      "trackId": "lanqiao-software",
-      "phase": "competition",
-      "label": "省赛：C/C++、Java、Python、Web",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "legacy-reference",
-        "locator": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html",
-        "label": "原目录参考资料"
-      },
-      "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-software--competition--exam-competition-c-c-java-python-web",
-      "countdownEligible": false,
-      "start": "2027-04-10T09:00:00+08:00",
-      "end": "2027-04-10T13:00:00+08:00"
-    },
-    {
-      "id": "lanqiao-software--competition--exam-competition-item",
-      "contestId": "lanqiao",
-      "trackId": "lanqiao-software",
-      "phase": "competition",
-      "label": "省赛：软件测试、网络安全",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "legacy-reference",
-        "locator": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html",
-        "label": "原目录参考资料"
-      },
-      "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-software--competition--exam-competition-item",
-      "countdownEligible": false,
-      "start": "2027-04-24T09:00:00+08:00",
-      "end": "2027-04-24T13:00:00+08:00"
-    },
-    {
-      "id": "lanqiao-software--national--announcement-national-item",
-      "contestId": "lanqiao",
-      "trackId": "lanqiao-software",
-      "phase": "national",
-      "label": "其他软件科目决赛",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "unknown",
-        "locator": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html",
-        "label": "原目录未给出精确阶段日期"
-      },
-      "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-software--national--announcement-national-item",
-      "countdownEligible": false,
-      "text": "软件测试、网络安全总决赛时间待官网后续通知"
-    },
-    {
-      "id": "lanqiao-software--national--exam-national-item",
-      "contestId": "lanqiao",
-      "trackId": "lanqiao-software",
-      "phase": "national",
-      "label": "全国总决赛（多数软件科目）",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "legacy-reference",
-        "locator": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html",
-        "label": "原目录参考资料"
-      },
-      "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-software--national--exam-national-item",
-      "countdownEligible": false,
-      "date": "2027-06-12"
-    },
-    {
       "id": "lanqiao-software--registration--registration-registration-item",
       "contestId": "lanqiao",
       "trackId": "lanqiao-software",
@@ -510,39 +213,6 @@
       },
       "start": "2026-10-08T10:00:00+08:00",
       "end": "2026-12-18T14:00:00+08:00"
-    },
-    {
-      "id": "lanqiao-special--competition--exam-competition-item",
-      "contestId": "lanqiao",
-      "trackId": "lanqiao-special",
-      "phase": "competition",
-      "label": "省赛 / 全国选拔赛：鸿蒙应用开发",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "legacy-reference",
-        "locator": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html",
-        "label": "原目录参考资料"
-      },
-      "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-special--competition--exam-competition-item",
-      "countdownEligible": false,
-      "start": "2027-04-24T09:00:00+08:00",
-      "end": "2027-04-24T13:00:00+08:00"
-    },
-    {
-      "id": "lanqiao-special--national--announcement-national-item",
-      "contestId": "lanqiao",
-      "trackId": "lanqiao-special",
-      "phase": "national",
-      "label": "全国总决赛",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "unknown",
-        "locator": "https://dasai.lanqiao.cn/pages/v7/dasai/competition/individual_competition.html",
-        "label": "原目录未给出精确阶段日期"
-      },
-      "noticeHref": "assets/notices/detail.html?id=lanqiao-individual-official#lanqiao-special--national--announcement-national-item",
-      "countdownEligible": false,
-      "text": "时间待官网后续通知"
     },
     {
       "id": "lanqiao-special--registration--registration-registration-item",

@@ -2,24 +2,425 @@
   "id": "catalog-analysis-2023-main-031",
   "name": "全国大学生集成电路创新创业大赛",
   "domain": "univ.ciciec.com",
-  "status": "官方公告采集中，赛道与赛程待审核",
-  "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
+  "status": "2026–2027 主赛项赛程已收录；职业技能赛项另行通知",
+  "summary": "集创赛主赛项分企业命题与芯创成果赛道（四项开放命题），另设职业技能赛项。第十届（2026）：报名2026年1—3月31日，初赛作品提交截止2026年5月7日23:59，分赛区决赛6—7月，全国总决赛拟于7月下旬。第十一届（2027）：报名2026年12月—2027年3月5日，初赛作品提交截止2027年4月1日，分赛区决赛2027年5月，全国总决赛拟于2027年7月上旬。职业技能赛项赛程由组委会另行通知。",
   "stats": [
-    "附件1 · 2023 竞赛目录",
-    "全国目录",
-    "第 31 项"
+    "2026–2027",
+    "3 个赛道/赛项",
+    "官方通知 PDF"
   ],
   "entry": {
-    "href": "https://univ.ciciec.com/col.jsp?id=265",
+    "href": "https://univ.ciciec.com/",
     "label": "打开官网"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-031-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "cicc-enterprise-topics",
+      "name": "企业命题（主赛项）",
+      "task": "面向集成电路、微电子、电子科学与技术及相关专业在校专科生、本科生、硕士研究生和博士研究生；团队成员均为本科生及以下划入A组，含研究生（硕士/博士）划入B组。企业命题三十余项，每位同学限选一项；若企业命题有特殊要求，以企业命题要求为准。",
+      "entry": {
+        "href": "https://univ.ciciec.com/h-col-115.html",
+        "label": "查看报名参赛说明"
+      },
+      "source": {
+        "label": "关于举办第十一届全国大学生集成电路创新创业大赛的通知（工信人才〔2026〕258号）",
+        "href": "https://univ.ciciec.com/h-nd-1150.html"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名（2026年1月—3月31日）",
+            "phaseId": "cicc-enterprise-topics--registration",
+            "noticeId": "catalog-analysis-2023-main-031-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-031-curated-2026#cicc-enterprise-topics--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://download.s21i.co99.net/14901018/0/0/ABUIABA9GAAgwYPgywYowLuurAc.pdf#page=5",
+              "label": "第十届集创赛举办通知 PDF 第5页",
+              "excerpt": "报名时间：2026年1月—2026年3月31日"
+            },
+            "end": "2026-03-31"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "初赛作品及中期报告提交截止（2026年5月7日23:59）",
+            "phaseId": "cicc-enterprise-topics--submission",
+            "noticeId": "catalog-analysis-2023-main-031-curated-2026-preliminary",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-031-curated-2026-preliminary#cicc-enterprise-topics--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://univ.ciciec.com/h-nd-1049.html",
+              "label": "官网《第十届集创赛初赛通知》正文",
+              "excerpt": "请参赛团队根据初赛作品内容要求（详见附件1）和提交要求（详见附件2）在2026年5月7日23:59前提交初赛作品及中期报告调查（详见附件3）。"
+            },
+            "at": "2026-05-07T23:59:00+08:00"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名（2026年12月—2027年3月5日）",
+            "phaseId": "cicc-enterprise-topics--registration",
+            "noticeId": "catalog-analysis-2023-main-031-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-031-curated-2027#cicc-enterprise-topics--registration",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://download.s21i.co99.net/14901018/0/0/ABUIABA9GAAgna-u2AYogOWO6QM.pdf#page=6",
+              "label": "第十一届集创赛举办通知 PDF 第6页",
+              "excerpt": "报名时间：2026年12月—2027年3月5日"
+            },
+            "end": "2027-03-05"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "初赛作品提交截止（2027年4月1日）",
+            "phaseId": "cicc-enterprise-topics--submission",
+            "noticeId": "catalog-analysis-2023-main-031-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-031-curated-2027#cicc-enterprise-topics--submission",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://download.s21i.co99.net/14901018/0/0/ABUIABA9GAAgna-u2AYogOWO6QM.pdf#page=4",
+              "label": "第十一届集创赛举办通知 PDF 第4页·（三）初赛阶段",
+              "excerpt": "初赛作品提交截止日期：2027年4月1日"
+            },
+            "end": "2027-04-01"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛作品评审（2026年5月）",
+            "phaseId": "cicc-enterprise-topics--competition",
+            "noticeId": "catalog-analysis-2023-main-031-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-031-curated-2026#cicc-enterprise-topics--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://download.s21i.co99.net/14901018/0/0/ABUIABA9GAAgwYPgywYowLuurAc.pdf#page=4",
+              "label": "第十届集创赛举办通知 PDF 第4页",
+              "excerpt": "初赛作品评审时间：2026年5月"
+            },
+            "text": "2026年5月"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛作品评审（2027年4月）",
+            "phaseId": "cicc-enterprise-topics--competition",
+            "noticeId": "catalog-analysis-2023-main-031-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-031-curated-2027#cicc-enterprise-topics--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://download.s21i.co99.net/14901018/0/0/ABUIABA9GAAgna-u2AYogOWO6QM.pdf#page=4",
+              "label": "第十一届集创赛举办通知 PDF 第4页",
+              "excerpt": "初赛作品评审时间：2027年4月"
+            },
+            "text": "2027年4月"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "分赛区决赛（2026年6月—7月）",
+            "phaseId": "cicc-enterprise-topics--competition-2",
+            "noticeId": "catalog-analysis-2023-main-031-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-031-curated-2026#cicc-enterprise-topics--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://download.s21i.co99.net/14901018/0/0/ABUIABA9GAAgwYPgywYowLuurAc.pdf#page=4",
+              "label": "第十届集创赛举办通知 PDF 第4页·（三）分赛区决赛阶段",
+              "excerpt": "（三）分赛区决赛阶段\n时间：2026年6月—7月"
+            },
+            "text": "2026年6月—7月"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "分赛区决赛（2027年5月）",
+            "phaseId": "cicc-enterprise-topics--competition-2",
+            "noticeId": "catalog-analysis-2023-main-031-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-031-curated-2027#cicc-enterprise-topics--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://download.s21i.co99.net/14901018/0/0/ABUIABA9GAAgna-u2AYogOWO6QM.pdf#page=4",
+              "label": "第十一届集创赛举办通知 PDF 第4页·（四）分赛区决赛阶段",
+              "excerpt": "（四）分赛区决赛阶段\n时间：2027年5月"
+            },
+            "text": "2027年5月"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（2026年7月下旬，拟）",
+            "phaseId": "cicc-enterprise-topics--national",
+            "noticeId": "catalog-analysis-2023-main-031-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-031-curated-2026#cicc-enterprise-topics--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://download.s21i.co99.net/14901018/0/0/ABUIABA9GAAgwYPgywYowLuurAc.pdf#page=4",
+              "label": "第十届集创赛举办通知 PDF 第4页·（四）全国总决赛阶段",
+              "excerpt": "（四）全国总决赛阶段\n时间：2026年7月下旬（拟）"
+            },
+            "text": "2026年7月下旬（拟）"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（2027年7月上旬，拟）",
+            "phaseId": "cicc-enterprise-topics--national",
+            "noticeId": "catalog-analysis-2023-main-031-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-031-curated-2027#cicc-enterprise-topics--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://download.s21i.co99.net/14901018/0/0/ABUIABA9GAAgna-u2AYogOWO6QM.pdf#page=5",
+              "label": "第十一届集创赛举办通知 PDF 第5页·（五）全国总决赛阶段",
+              "excerpt": "（五）全国总决赛阶段\n时间：2027年7月上旬（拟）"
+            },
+            "text": "2027年7月上旬（拟）"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-031-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-031-curated-2026#cicc-enterprise-topics--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-031-curated-2026",
+          "catalog-analysis-2023-main-031-curated-2026-preliminary",
+          "catalog-analysis-2023-main-031-curated-2027"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "cicc-xinchuang-open",
+      "name": "芯创成果赛道（四项开放命题）",
+      "task": "设芯片设计成果、芯片应用成果、产业链创新成果、AI+EDA与产业链算法工具创新成果四项开放命题，每项独立报名；每队限选一项，并允许同时报名一个其他赛道命题。参赛组别为A组、B组。",
+      "entry": {
+        "href": "https://univ.ciciec.com/h-nr.html?g=56",
+        "label": "查看第十一届赛题"
+      },
+      "source": {
+        "label": "第十一届集创赛赛题——芯片设计成果命题",
+        "href": "https://univ.ciciec.com/11th-chip-design-research-innovation.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名（2026年1月—3月31日）",
+            "phaseId": "cicc-xinchuang-open--registration",
+            "noticeId": "catalog-analysis-2023-main-031-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-031-curated-2026#cicc-xinchuang-open--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://download.s21i.co99.net/14901018/0/0/ABUIABA9GAAgwYPgywYowLuurAc.pdf#page=5",
+              "label": "第十届集创赛举办通知 PDF 第5页",
+              "excerpt": "报名时间：2026年1月—2026年3月31日"
+            },
+            "end": "2026-03-31"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "初赛作品及中期报告提交截止（2026年5月7日23:59）",
+            "phaseId": "cicc-xinchuang-open--submission",
+            "noticeId": "catalog-analysis-2023-main-031-curated-2026-preliminary",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-031-curated-2026-preliminary#cicc-xinchuang-open--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://univ.ciciec.com/h-nd-1049.html",
+              "label": "官网《第十届集创赛初赛通知》正文",
+              "excerpt": "请参赛团队根据初赛作品内容要求（详见附件1）和提交要求（详见附件2）在2026年5月7日23:59前提交初赛作品及中期报告调查（详见附件3）。"
+            },
+            "at": "2026-05-07T23:59:00+08:00"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名（2026年12月—2027年3月5日）",
+            "phaseId": "cicc-xinchuang-open--registration",
+            "noticeId": "catalog-analysis-2023-main-031-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-031-curated-2027#cicc-xinchuang-open--registration",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://download.s21i.co99.net/14901018/0/0/ABUIABA9GAAgna-u2AYogOWO6QM.pdf#page=6",
+              "label": "第十一届集创赛举办通知 PDF 第6页",
+              "excerpt": "报名时间：2026年12月—2027年3月5日"
+            },
+            "end": "2027-03-05"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "初赛作品提交截止（2027年4月1日）",
+            "phaseId": "cicc-xinchuang-open--submission",
+            "noticeId": "catalog-analysis-2023-main-031-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-031-curated-2027#cicc-xinchuang-open--submission",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://download.s21i.co99.net/14901018/0/0/ABUIABA9GAAgna-u2AYogOWO6QM.pdf#page=4",
+              "label": "第十一届集创赛举办通知 PDF 第4页·（三）初赛阶段",
+              "excerpt": "初赛作品提交截止日期：2027年4月1日"
+            },
+            "end": "2027-04-01"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛作品评审（2026年5月）",
+            "phaseId": "cicc-xinchuang-open--competition",
+            "noticeId": "catalog-analysis-2023-main-031-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-031-curated-2026#cicc-xinchuang-open--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://download.s21i.co99.net/14901018/0/0/ABUIABA9GAAgwYPgywYowLuurAc.pdf#page=4",
+              "label": "第十届集创赛举办通知 PDF 第4页",
+              "excerpt": "初赛作品评审时间：2026年5月"
+            },
+            "text": "2026年5月"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛作品评审（2027年4月）",
+            "phaseId": "cicc-xinchuang-open--competition",
+            "noticeId": "catalog-analysis-2023-main-031-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-031-curated-2027#cicc-xinchuang-open--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://download.s21i.co99.net/14901018/0/0/ABUIABA9GAAgna-u2AYogOWO6QM.pdf#page=4",
+              "label": "第十一届集创赛举办通知 PDF 第4页",
+              "excerpt": "初赛作品评审时间：2027年4月"
+            },
+            "text": "2027年4月"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "分赛区决赛（2026年6月—7月）",
+            "phaseId": "cicc-xinchuang-open--competition-2",
+            "noticeId": "catalog-analysis-2023-main-031-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-031-curated-2026#cicc-xinchuang-open--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://download.s21i.co99.net/14901018/0/0/ABUIABA9GAAgwYPgywYowLuurAc.pdf#page=4",
+              "label": "第十届集创赛举办通知 PDF 第4页·（三）分赛区决赛阶段",
+              "excerpt": "（三）分赛区决赛阶段\n时间：2026年6月—7月"
+            },
+            "text": "2026年6月—7月"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "分赛区决赛（2027年5月）",
+            "phaseId": "cicc-xinchuang-open--competition-2",
+            "noticeId": "catalog-analysis-2023-main-031-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-031-curated-2027#cicc-xinchuang-open--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://download.s21i.co99.net/14901018/0/0/ABUIABA9GAAgna-u2AYogOWO6QM.pdf#page=4",
+              "label": "第十一届集创赛举办通知 PDF 第4页·（四）分赛区决赛阶段",
+              "excerpt": "（四）分赛区决赛阶段\n时间：2027年5月"
+            },
+            "text": "2027年5月"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（2026年7月下旬，拟）",
+            "phaseId": "cicc-xinchuang-open--national",
+            "noticeId": "catalog-analysis-2023-main-031-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-031-curated-2026#cicc-xinchuang-open--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://download.s21i.co99.net/14901018/0/0/ABUIABA9GAAgwYPgywYowLuurAc.pdf#page=4",
+              "label": "第十届集创赛举办通知 PDF 第4页·（四）全国总决赛阶段",
+              "excerpt": "（四）全国总决赛阶段\n时间：2026年7月下旬（拟）"
+            },
+            "text": "2026年7月下旬（拟）"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（2027年7月上旬，拟）",
+            "phaseId": "cicc-xinchuang-open--national",
+            "noticeId": "catalog-analysis-2023-main-031-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-031-curated-2027#cicc-xinchuang-open--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://download.s21i.co99.net/14901018/0/0/ABUIABA9GAAgna-u2AYogOWO6QM.pdf#page=5",
+              "label": "第十一届集创赛举办通知 PDF 第5页·（五）全国总决赛阶段",
+              "excerpt": "（五）全国总决赛阶段\n时间：2027年7月上旬（拟）"
+            },
+            "text": "2027年7月上旬（拟）"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-031-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-031-curated-2026#cicc-xinchuang-open--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-031-curated-2026",
+          "catalog-analysis-2023-main-031-curated-2026-preliminary",
+          "catalog-analysis-2023-main-031-curated-2027"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "cicc-vocational-skills",
+      "name": "职业技能赛项",
+      "task": "面向中高职、应用型本科、职业本科等院校的集成电路技能型人才培养赛项，与主赛项分开通知与报名；2026、2027年具体赛程由组委会另行通知。",
+      "entry": {
+        "href": "https://univ.ciciec.com/h-col-264.html",
+        "label": "查看职业技能赛项"
+      },
+      "source": {
+        "label": "全国大学生集成电路创新创业大赛官网·职业技能赛项",
+        "href": "https://univ.ciciec.com/h-col-264.html"
+      },
+      "modules": [],
       "override": ""
     }
   ],
@@ -32,7 +433,7 @@
   ],
   "source": {
     "label": "全国大学生集成电路创新创业大赛官网",
-    "href": "https://univ.ciciec.com/col.jsp?id=265"
+    "href": "https://univ.ciciec.com/"
   },
   "catalog": {
     "documentId": "analysis-2023-main",

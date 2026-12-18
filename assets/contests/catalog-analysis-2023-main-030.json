@@ -4,23 +4,45 @@
     "documentId": "analysis-2023-main",
     "no": 30
   },
-  "status": "官网已配置，赛道与赛程待审核",
-  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "status": "2026 赛程已收录；2027 赛题已公布、正式赛程待官方通知",
+  "summary": "全国大学生光电设计竞赛由中国光学学会主办。第十四届（2026）设创意设计赛道（创意组、初创组）与“宇瞳杯”光学设计赛道：创意设计赛道采用区赛晋级国赛制，各赛区须在2026年5月底前举办区赛，全国竞赛定于2026年6月下旬在吉林省长春市举行（具体时间另行通知）；光学设计赛道报名与作品提交通道2026年3月16日开启，报名和设计报告提交截止2026年5月8日24:00，分初赛、复赛两阶段。第十五届（2027）已于2026年7月公布两道正式赛题，正式报名与赛程尚未发布。",
   "entry": {
-    "href": "http://gd.p.moocollege.com/",
+    "href": "http://gd.moocollege.com/",
     "label": "打开官网"
   },
   "source": {
-    "label": "届次依据通知",
-    "href": "http://gd.moocollege.com/home/newsDetails?newsId=130957"
+    "label": "全国大学生光电设计竞赛官网",
+    "href": "http://gd.moocollege.com/"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-030-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "gd-opto-creative-design",
+      "name": "创意设计赛道（创意组、初创组）",
+      "task": "设创意组、初创组，采用“区赛晋级国赛制”：各赛区先举办区赛，再推荐优胜队参与国赛。第十四届（2026）各赛区区赛须在2026年5月底之前举办，全国竞赛定于2026年6月下旬在吉林省长春市举行（具体时间另行通知）。第十五届（2027）已公布“智能车光电象棋对抗”“基于光电技术的复杂目标物体体积高精度测量”赛题。",
+      "entry": {
+        "href": "http://gd.moocollege.com/home/newsDetails?newsId=123043",
+        "label": "查看第十四届竞赛通知"
+      },
+      "source": {
+        "label": "全国大学生光电设计竞赛委员会〔2026〕1号通知",
+        "href": "http://gd.moocollege.com/home/newsDetails?newsId=123043"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "gd-opto-optical-design",
+      "name": "“宇瞳杯”光学设计赛道",
+      "task": "第十四届（2026）设赛题1“微光夜视观察物镜设计”、赛题2“AR眼镜拍摄镜头设计”；赛道竞赛分初赛、复赛两个阶段，采用全国统一初赛、决赛两级赛制。每队3名学生、每队限选1道赛题，指导教师不超过2名、研究生不多于1名且不能担任队长；允许同时报名创意设计赛道和光学设计赛道。",
+      "entry": {
+        "href": "https://gxsjsd.moocollege.com/home",
+        "label": "查看光学设计赛道官网"
+      },
+      "source": {
+        "label": "第十四届全国大学生光电设计竞赛光学设计赛道分委员会〔2026〕1号通知",
+        "href": "http://gd.moocollege.com/home/newsDetails?newsId=123045"
+      },
+      "modules": [],
       "override": ""
     }
   ],
@@ -61,7 +83,11 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-030",
-              "trackId": "catalog-analysis-2023-main-030-status"
+              "trackId": "gd-opto-creative-design"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-030",
+              "trackId": "gd-opto-optical-design"
             }
           ]
         },
@@ -106,7 +132,11 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-030",
-              "trackId": "catalog-analysis-2023-main-030-status"
+              "trackId": "gd-opto-creative-design"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-030",
+              "trackId": "gd-opto-optical-design"
             }
           ]
         },
@@ -125,16 +155,37 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-030",
-        "trackId": "catalog-analysis-2023-main-030-status",
+        "trackId": "gd-opto-creative-design",
         "aliases": [
-          "全国大学生光电设计竞赛 赛事信息"
+          "创意设计赛道（创意组、初创组）",
+          "gd-opto-creative-design"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-030",
+        "trackId": "gd-opto-optical-design",
+        "aliases": [
+          "“宇瞳杯”光学设计赛道",
+          "gd-opto-optical-design"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-030",
-        "trackId": "catalog-analysis-2023-main-030-status",
+        "trackId": "gd-opto-creative-design",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-030-evidence"
+        ],
+        "urls": [
+          "http://gd.moocollege.com/home/newsDetails?newsId=130957"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-030",
+        "trackId": "gd-opto-optical-design",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-030-evidence"
@@ -145,5 +196,10 @@
         "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
       }
     ]
-  }
+  },
+  "stats": [
+    "2026–2027",
+    "2 个赛道",
+    "官方通知/PDF"
+  ]
 }

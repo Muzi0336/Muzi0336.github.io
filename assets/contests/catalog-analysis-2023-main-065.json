@@ -83,7 +83,11 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-065",
-              "trackId": "catalog-analysis-2023-main-065-status"
+              "trackId": "iot-2026-main"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-065",
+              "trackId": "iot-2026-vocational"
             }
           ]
         },
@@ -124,7 +128,11 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-065",
-              "trackId": "catalog-analysis-2023-main-065-status"
+              "trackId": "iot-2026-main"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-065",
+              "trackId": "iot-2026-vocational"
             }
           ],
           "attachmentKinds": [
@@ -147,16 +155,39 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-065",
-        "trackId": "catalog-analysis-2023-main-065-status",
+        "trackId": "iot-2026-main",
         "aliases": [
-          "全国大学生物联网设计竞赛 赛事信息"
+          "主赛道（本科生、研究生及混合组队）",
+          "iot-2026-main"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-065",
+        "trackId": "iot-2026-vocational",
+        "aliases": [
+          "高职赛道",
+          "iot-2026-vocational"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-065",
-        "trackId": "catalog-analysis-2023-main-065-status",
+        "trackId": "iot-2026-main",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-065-official",
+          "catalog-analysis-2023-main-065-sheet-evidence"
+        ],
+        "urls": [
+          "https://developer.huaweicloud.com/college/wulianwang.html",
+          "https://dean.xjtu.edu.cn/info/1172/10071.htm"
+        ],
+        "reason": "官网地址与自动化来源由赛事官网清单同步。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-065",
+        "trackId": "iot-2026-vocational",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-065-official",

@@ -113,7 +113,19 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-056",
-              "trackId": "catalog-analysis-2023-main-056-status"
+              "trackId": "jdsxj-2026-songdu"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-056",
+              "trackId": "jdsxj-2026-shijiao"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-056",
+              "trackId": "jdsxj-2026-bimo"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-056",
+              "trackId": "jdsxj-2026-yinji"
             }
           ]
         },
@@ -158,7 +170,19 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-056",
-              "trackId": "catalog-analysis-2023-main-056-status"
+              "trackId": "jdsxj-2026-songdu"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-056",
+              "trackId": "jdsxj-2026-shijiao"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-056",
+              "trackId": "jdsxj-2026-bimo"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-056",
+              "trackId": "jdsxj-2026-yinji"
             }
           ]
         },
@@ -177,16 +201,77 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-056",
-        "trackId": "catalog-analysis-2023-main-056-status",
+        "trackId": "jdsxj-2026-songdu",
         "aliases": [
-          "中华经典诵写讲大赛 赛事信息"
+          "“诵读中国”诵读大赛",
+          "jdsxj-2026-songdu"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-056",
+        "trackId": "jdsxj-2026-shijiao",
+        "aliases": [
+          "“诗教中国”讲解大赛",
+          "jdsxj-2026-shijiao"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-056",
+        "trackId": "jdsxj-2026-bimo",
+        "aliases": [
+          "“笔墨中国”书写大赛",
+          "jdsxj-2026-bimo"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-056",
+        "trackId": "jdsxj-2026-yinji",
+        "aliases": [
+          "“印记中国”篆刻大赛",
+          "jdsxj-2026-yinji"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-056",
-        "trackId": "catalog-analysis-2023-main-056-status",
+        "trackId": "jdsxj-2026-songdu",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-056-evidence"
+        ],
+        "urls": [
+          "http://www.moe.gov.cn/srcsite/A18/s3137/202605/t20260528_1437956.html"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-056",
+        "trackId": "jdsxj-2026-shijiao",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-056-evidence"
+        ],
+        "urls": [
+          "http://www.moe.gov.cn/srcsite/A18/s3137/202605/t20260528_1437956.html"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-056",
+        "trackId": "jdsxj-2026-bimo",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-056-evidence"
+        ],
+        "urls": [
+          "http://www.moe.gov.cn/srcsite/A18/s3137/202605/t20260528_1437956.html"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-056",
+        "trackId": "jdsxj-2026-yinji",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-056-evidence"

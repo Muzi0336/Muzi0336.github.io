@@ -85,16 +85,71 @@
     "trackTargets": [
       {
         "contestId": "catalog-hebei-2026-040",
-        "trackId": "catalog-hebei-2026-040-status",
+        "trackId": "hebei-xwk-2026-wenshizhe",
         "aliases": [
-          "第二届大学生新文科实践创新大赛 赛事信息"
+          "文史哲组（文学、历史学、哲学组）",
+          "hebei-xwk-2026-wenshizhe"
+        ]
+      },
+      {
+        "contestId": "catalog-hebei-2026-040",
+        "trackId": "hebei-xwk-2026-jingguanfa",
+        "aliases": [
+          "经管法组（经济学、管理学、法学组）",
+          "hebei-xwk-2026-jingguanfa"
+        ]
+      },
+      {
+        "contestId": "catalog-hebei-2026-040",
+        "trackId": "hebei-xwk-2026-jiaoyu",
+        "aliases": [
+          "教育组（教育学组）",
+          "hebei-xwk-2026-jiaoyu"
+        ]
+      },
+      {
+        "contestId": "catalog-hebei-2026-040",
+        "trackId": "hebei-xwk-2026-yishu",
+        "aliases": [
+          "艺术组（艺术学组）",
+          "hebei-xwk-2026-yishu"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-hebei-2026-040",
-        "trackId": "catalog-hebei-2026-040-status",
+        "trackId": "hebei-xwk-2026-wenshizhe",
+        "status": "disabled",
+        "sourceIds": [],
+        "urls": [
+          "无官网"
+        ],
+        "reason": "赛事官网清单标记为无官网，等待可靠官方来源。"
+      },
+      {
+        "contestId": "catalog-hebei-2026-040",
+        "trackId": "hebei-xwk-2026-jingguanfa",
+        "status": "disabled",
+        "sourceIds": [],
+        "urls": [
+          "无官网"
+        ],
+        "reason": "赛事官网清单标记为无官网，等待可靠官方来源。"
+      },
+      {
+        "contestId": "catalog-hebei-2026-040",
+        "trackId": "hebei-xwk-2026-jiaoyu",
+        "status": "disabled",
+        "sourceIds": [],
+        "urls": [
+          "无官网"
+        ],
+        "reason": "赛事官网清单标记为无官网，等待可靠官方来源。"
+      },
+      {
+        "contestId": "catalog-hebei-2026-040",
+        "trackId": "hebei-xwk-2026-yishu",
         "status": "disabled",
         "sourceIds": [],
         "urls": [

@@ -69,8 +69,8 @@ test('catalog merge reuses configured contests and reports missing official sour
     contests: configured
   });
   assert.deepEqual(report.summary, {
-    enabled: 61,
-    disabled: 3,
+    enabled: 60,
+    disabled: 4,
     'not-configured': 0,
     documents: 3,
     catalogEntries: 64,

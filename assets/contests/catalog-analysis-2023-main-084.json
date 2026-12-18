@@ -128,7 +128,23 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-084",
-              "trackId": "catalog-analysis-2023-main-084-status"
+              "trackId": "matibei-undergraduate"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-084",
+              "trackId": "matibei-vocational"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-084",
+              "trackId": "matibei-youth-advanced"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-084",
+              "trackId": "matibei-youth-basic"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-084",
+              "trackId": "matibei-ai-assisted"
             }
           ]
         },
@@ -173,7 +189,23 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-084",
-              "trackId": "catalog-analysis-2023-main-084-status"
+              "trackId": "matibei-undergraduate"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-084",
+              "trackId": "matibei-vocational"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-084",
+              "trackId": "matibei-youth-advanced"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-084",
+              "trackId": "matibei-youth-basic"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-084",
+              "trackId": "matibei-ai-assisted"
             }
           ]
         },
@@ -192,16 +224,97 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-084",
-        "trackId": "catalog-analysis-2023-main-084-status",
+        "trackId": "matibei-undergraduate",
         "aliases": [
-          "码蹄杯全国职业院校程序设计大赛 赛事信息"
+          "本科院校赛道",
+          "matibei-undergraduate"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-084",
+        "trackId": "matibei-vocational",
+        "aliases": [
+          "职业院校赛道",
+          "matibei-vocational"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-084",
+        "trackId": "matibei-youth-advanced",
+        "aliases": [
+          "青少年挑战赛道提高组",
+          "matibei-youth-advanced"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-084",
+        "trackId": "matibei-youth-basic",
+        "aliases": [
+          "青少年挑战赛道入门组",
+          "matibei-youth-basic"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-084",
+        "trackId": "matibei-ai-assisted",
+        "aliases": [
+          "AI辅助编程赛道",
+          "matibei-ai-assisted"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-084",
-        "trackId": "catalog-analysis-2023-main-084-status",
+        "trackId": "matibei-undergraduate",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-084-evidence"
+        ],
+        "urls": [
+          "https://se.xjtu.edu.cn/info/1101/3987.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-084",
+        "trackId": "matibei-vocational",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-084-evidence"
+        ],
+        "urls": [
+          "https://se.xjtu.edu.cn/info/1101/3987.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-084",
+        "trackId": "matibei-youth-advanced",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-084-evidence"
+        ],
+        "urls": [
+          "https://se.xjtu.edu.cn/info/1101/3987.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-084",
+        "trackId": "matibei-youth-basic",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-084-evidence"
+        ],
+        "urls": [
+          "https://se.xjtu.edu.cn/info/1101/3987.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-084",
+        "trackId": "matibei-ai-assisted",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-084-evidence"

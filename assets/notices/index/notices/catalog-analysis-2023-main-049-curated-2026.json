@@ -1,5 +1,5 @@
 {
-  "recordedAt": "2026-12-16T12:21:38.206Z",
+  "recordedAt": "2026-12-18T18:01:32.371Z",
   "archivedAt": "2026-12-16",
   "status": "active",
   "kind": "official",
@@ -69,23 +69,6 @@
       "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-049-curated-2026#robotcontest-theme--competition",
       "countdownEligible": false,
       "date": "2026-06-10"
-    },
-    {
-      "id": "robotcontest-theme--national",
-      "contestId": "catalog-analysis-2023-main-049",
-      "trackId": "robotcontest-theme",
-      "phase": "national",
-      "label": "全国赛（1号通知原定2026年7月12—13日，以组委会后续通知为准）",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "official-document",
-        "locator": "https://oss.moocollege.com/competition-platform/news/file/0/2WPMSDXp_1765848755556.docx",
-        "label": "第九届大赛通知（1号通知）官方 Word 原文",
-        "excerpt": "全国赛时间：2026年7月12-13日。（注：产教融合赛的决赛时间另行公布，请参赛队及时查看官方网站的通知）"
-      },
-      "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-049-curated-2026#robotcontest-theme--national",
-      "countdownEligible": false,
-      "text": "2026年7月12-13日（1号通知原定）"
     },
     {
       "id": "robotcontest-special--registration",
@@ -194,7 +177,7 @@
       "date": "2026-06-10"
     }
   ],
-  "contentHash": "c50573fc2baa2f3430387473adac800640e29b1f248d528c4c9642f1ef004900",
+  "contentHash": "4ca18a64a52204e522dc300a228b8cf8509f4f5a651d8ec623059ee61335bd2b",
   "id": "catalog-analysis-2023-main-049-curated-2026",
   "sourceId": "catalog-analysis-2023-main-049-curated-2026",
   "source": {
@@ -258,23 +241,6 @@
       "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-049-curated-2026#robotcontest-theme--competition",
       "countdownEligible": false,
       "date": "2026-06-10"
-    },
-    {
-      "id": "robotcontest-theme--national",
-      "contestId": "catalog-analysis-2023-main-049",
-      "trackId": "robotcontest-theme",
-      "phase": "national",
-      "label": "全国赛（1号通知原定2026年7月12—13日，以组委会后续通知为准）",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "official-document",
-        "locator": "https://oss.moocollege.com/competition-platform/news/file/0/2WPMSDXp_1765848755556.docx",
-        "label": "第九届大赛通知（1号通知）官方 Word 原文",
-        "excerpt": "全国赛时间：2026年7月12-13日。（注：产教融合赛的决赛时间另行公布，请参赛队及时查看官方网站的通知）"
-      },
-      "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-049-curated-2026#robotcontest-theme--national",
-      "countdownEligible": false,
-      "text": "2026年7月12-13日（1号通知原定）"
     },
     {
       "id": "robotcontest-special--registration",

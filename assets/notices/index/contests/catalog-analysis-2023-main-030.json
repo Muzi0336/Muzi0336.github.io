@@ -2,25 +2,175 @@
   "id": "catalog-analysis-2023-main-030",
   "name": "全国大学生光电设计竞赛",
   "domain": "gd.p.moocollege.com",
-  "status": "官网已配置，赛道与赛程待审核",
-  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "status": "2026 赛程已收录；2027 赛题已公布、正式赛程待官方通知",
+  "summary": "全国大学生光电设计竞赛由中国光学学会主办。第十四届（2026）设创意设计赛道（创意组、初创组）与“宇瞳杯”光学设计赛道：创意设计赛道采用区赛晋级国赛制，各赛区须在2026年5月底前举办区赛，全国竞赛定于2026年6月下旬在吉林省长春市举行（具体时间另行通知）；光学设计赛道报名与作品提交通道2026年3月16日开启，报名和设计报告提交截止2026年5月8日24:00，分初赛、复赛两阶段。第十五届（2027）已于2026年7月公布两道正式赛题，正式报名与赛程尚未发布。",
   "stats": [
-    "附件1 · 2023 竞赛目录",
-    "全国目录",
-    "第 30 项"
+    "2026–2027",
+    "2 个赛道",
+    "官方通知/PDF"
   ],
   "entry": {
-    "href": "http://gd.p.moocollege.com/",
+    "href": "http://gd.moocollege.com/",
     "label": "打开官网"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-030-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "gd-opto-creative-design",
+      "name": "创意设计赛道（创意组、初创组）",
+      "task": "设创意组、初创组，采用“区赛晋级国赛制”：各赛区先举办区赛，再推荐优胜队参与国赛。第十四届（2026）各赛区区赛须在2026年5月底之前举办，全国竞赛定于2026年6月下旬在吉林省长春市举行（具体时间另行通知）。第十五届（2027）已公布“智能车光电象棋对抗”“基于光电技术的复杂目标物体体积高精度测量”赛题。",
+      "entry": {
+        "href": "http://gd.moocollege.com/home/newsDetails?newsId=123043",
+        "label": "查看第十四届竞赛通知"
+      },
+      "source": {
+        "label": "全国大学生光电设计竞赛委员会〔2026〕1号通知",
+        "href": "http://gd.moocollege.com/home/newsDetails?newsId=123043"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "第十五届赛题公布；正式报名与赛程待官方通知",
+            "phaseId": "gd-opto-creative-design--announcement",
+            "noticeId": "catalog-analysis-2023-main-030-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-030-curated-2027#gd-opto-creative-design--announcement",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://oss.moocollege.com/competition-platform/news/0/0uVJcyIk_1784623039304.pdf#page=1",
+              "label": "《关于公布第十五届全国大学生光电设计竞赛赛题和优秀应征赛题奖的通知》第1页",
+              "excerpt": "选出第十五届全国大学生光电设计竞赛正式赛题“智能车光电象棋对抗”“基于光电技术的复杂目标物体体积高精度测量”，经提请主任委员办公会议审议，现予以公布（详见附件）。"
+            },
+            "text": "正式报名与赛程待官方通知"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "各赛区区赛（2026年5月底之前）",
+            "phaseId": "gd-opto-creative-design--competition",
+            "noticeId": "catalog-analysis-2023-main-030-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-030-curated-2026#gd-opto-creative-design--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://oss.moocollege.com/competition-platform/news/0/YnxlWaai_1773130380265.pdf#page=1",
+              "label": "《关于举办第十四届全国大学生光电设计竞赛的通知》第1页",
+              "excerpt": "创意设计赛道包含创意组和初创组，采用“区赛晋级国赛制”，即各赛区在2026年5月底之前先举办区赛，再推荐各区赛优胜队参与国赛的模式"
+            },
+            "text": "2026年5月底之前"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国竞赛（2026年6月下旬，具体时间另行通知）",
+            "phaseId": "gd-opto-creative-design--national",
+            "noticeId": "catalog-analysis-2023-main-030-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-030-curated-2026#gd-opto-creative-design--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://oss.moocollege.com/competition-platform/news/0/YnxlWaai_1773130380265.pdf#page=1",
+              "label": "《关于举办第十四届全国大学生光电设计竞赛的通知》第1页",
+              "excerpt": "第十四届全国光电竞赛将于2026年6月下旬（具体时间另行通知）在吉林省长春市举行"
+            },
+            "text": "2026年6月下旬（具体时间另行通知）"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-030-curated-2027",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-030-curated-2027#gd-opto-creative-design--announcement",
+        "noticeIds": [
+          "catalog-analysis-2023-main-030-curated-2027",
+          "catalog-analysis-2023-main-030-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "gd-opto-optical-design",
+      "name": "“宇瞳杯”光学设计赛道",
+      "task": "第十四届（2026）设赛题1“微光夜视观察物镜设计”、赛题2“AR眼镜拍摄镜头设计”；赛道竞赛分初赛、复赛两个阶段，采用全国统一初赛、决赛两级赛制。每队3名学生、每队限选1道赛题，指导教师不超过2名、研究生不多于1名且不能担任队长；允许同时报名创意设计赛道和光学设计赛道。",
+      "entry": {
+        "href": "https://gxsjsd.moocollege.com/home",
+        "label": "查看光学设计赛道官网"
+      },
+      "source": {
+        "label": "第十四届全国大学生光电设计竞赛光学设计赛道分委员会〔2026〕1号通知",
+        "href": "http://gd.moocollege.com/home/newsDetails?newsId=123045"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名（2026年3月16日开启，5月8日24:00截止）",
+            "phaseId": "gd-opto-optical-design--registration",
+            "noticeId": "catalog-analysis-2023-main-030-curated-2026-optical",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-030-curated-2026-optical#gd-opto-optical-design--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://oss.moocollege.com/competition-platform/news/0/sYVD0BAq_1773130948304.pdf#page=2",
+              "label": "《关于第十四届全国大学生光电设计竞赛“宇瞳杯”光学设计赛道的通知》第2页",
+              "excerpt": "第十四届全国大学生光电设计竞赛“宇瞳杯”光学设计赛道的报名通道和作品提交通道自2026年3月16日开启，选手应在赛道官网上（http：//gxsjsd.moocollege.com/home）完成报名和作品提交。2026年5月8日24：00前，选手需完成报名和设计报告的提交，逾期提交的报告无效"
+            },
+            "start": "2026-03-16",
+            "end": "2026-05-09T00:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "设计报告提交截止（2026年5月8日24:00）",
+            "phaseId": "gd-opto-optical-design--submission",
+            "noticeId": "catalog-analysis-2023-main-030-curated-2026-optical",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-030-curated-2026-optical#gd-opto-optical-design--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://oss.moocollege.com/competition-platform/news/0/sYVD0BAq_1773130948304.pdf#page=2",
+              "label": "《关于第十四届全国大学生光电设计竞赛“宇瞳杯”光学设计赛道的通知》第2页",
+              "excerpt": "2026年5月8日24：00前，选手需完成报名和设计报告的提交，逾期提交的报告无效"
+            },
+            "at": "2026-05-09T00:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国竞赛（2026年6月下旬，具体时间另行通知）",
+            "phaseId": "gd-opto-optical-design--national",
+            "noticeId": "catalog-analysis-2023-main-030-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-030-curated-2026#gd-opto-optical-design--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://oss.moocollege.com/competition-platform/news/0/YnxlWaai_1773130380265.pdf#page=1",
+              "label": "《关于举办第十四届全国大学生光电设计竞赛的通知》第1页",
+              "excerpt": "第十四届全国光电竞赛将于2026年6月下旬（具体时间另行通知）在吉林省长春市举行"
+            },
+            "text": "2026年6月下旬（具体时间另行通知）"
+          }
+        ],
+        "registrationStart": "2026-03-16",
+        "registrationEnd": "2026-05-09T00:00:00+08:00",
+        "submissionEnd": "2026-05-09T00:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-main-030-curated-2026-optical",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-030-curated-2026-optical#gd-opto-optical-design--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-030-curated-2026-optical",
+          "catalog-analysis-2023-main-030-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -31,8 +181,8 @@
     }
   ],
   "source": {
-    "label": "届次依据通知",
-    "href": "http://gd.moocollege.com/home/newsDetails?newsId=130957"
+    "label": "全国大学生光电设计竞赛官网",
+    "href": "http://gd.moocollege.com/"
   },
   "catalog": {
     "documentId": "analysis-2023-main",

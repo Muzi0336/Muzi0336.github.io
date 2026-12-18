@@ -4,15 +4,15 @@
     "documentId": "analysis-2023-main",
     "no": 10
   },
-  "status": "官方公告采集中，赛道与赛程待审核",
-  "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
+  "status": "2026 赛道与赛程已收录；2027 营销创客单元指南已发布，其余类别待官方通知",
+  "summary": "全国大学生广告艺术大赛第18届（2026）设平面类、视频类、动画类、互动类、广播类、策划案类、文案类、UI类、科技类、营销创客单元、公益单元 11 个官方作品类别；官方参赛指南公布线上提交时间为 2026 年 5 月 10 日至 6 月 12 日 16:00，营销创客单元海选提交为 3 月 10 日至 4 月 10 日 22:00，各赛区报送全国截止 7 月 5 日；官网综述确认全国总评审于 2026 年 7 月 17 日至 8 月 2 日举行。2027 年第19届目前仅发布《营销创客单元竞赛指南》（2026-12-18），其官方附图公布区域选拔赛、实战竞技赛和全国总决赛分方向时间；其余类别的 2027 年安排尚未发布。",
   "entry": {
     "href": "https://www.sun-ada.net/",
     "label": "打开官网"
   },
   "source": {
-    "label": "届次依据通知",
-    "href": "https://jwc.wids.edu.cn/upload/20260507/69fc433a40a0f.pdf"
+    "label": "全国大学生广告艺术大赛官方网站（大广赛组委会）",
+    "href": "https://www.sun-ada.net/home/about_intrs2.html"
   },
   "automation": {
     "sources": [
@@ -42,7 +42,47 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-010",
-              "trackId": "catalog-analysis-2023-main-010-status"
+              "trackId": "ada-print"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-010",
+              "trackId": "ada-video"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-010",
+              "trackId": "ada-animation"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-010",
+              "trackId": "ada-interactive"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-010",
+              "trackId": "ada-radio"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-010",
+              "trackId": "ada-planning"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-010",
+              "trackId": "ada-copywriting"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-010",
+              "trackId": "ada-ui"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-010",
+              "trackId": "ada-tech-ai"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-010",
+              "trackId": "ada-marketing-maker"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-010",
+              "trackId": "ada-public-welfare"
             }
           ]
         },
@@ -83,7 +123,47 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-010",
-              "trackId": "catalog-analysis-2023-main-010-status"
+              "trackId": "ada-print"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-010",
+              "trackId": "ada-video"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-010",
+              "trackId": "ada-animation"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-010",
+              "trackId": "ada-interactive"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-010",
+              "trackId": "ada-radio"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-010",
+              "trackId": "ada-planning"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-010",
+              "trackId": "ada-copywriting"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-010",
+              "trackId": "ada-ui"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-010",
+              "trackId": "ada-tech-ai"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-010",
+              "trackId": "ada-marketing-maker"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-010",
+              "trackId": "ada-public-welfare"
             }
           ],
           "attachmentKinds": [
@@ -106,16 +186,237 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-010",
-        "trackId": "catalog-analysis-2023-main-010-status",
+        "trackId": "ada-print",
         "aliases": [
-          "全国大学生广告艺术大赛 赛事信息"
+          "平面类（A）",
+          "ada-print"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-010",
+        "trackId": "ada-video",
+        "aliases": [
+          "视频类（B）",
+          "ada-video"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-010",
+        "trackId": "ada-animation",
+        "aliases": [
+          "动画类（C）",
+          "ada-animation"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-010",
+        "trackId": "ada-interactive",
+        "aliases": [
+          "互动类（D）",
+          "ada-interactive"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-010",
+        "trackId": "ada-radio",
+        "aliases": [
+          "广播类（E）",
+          "ada-radio"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-010",
+        "trackId": "ada-planning",
+        "aliases": [
+          "策划案类（F）",
+          "ada-planning"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-010",
+        "trackId": "ada-copywriting",
+        "aliases": [
+          "文案类（G）",
+          "ada-copywriting"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-010",
+        "trackId": "ada-ui",
+        "aliases": [
+          "UI类（H）",
+          "ada-ui"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-010",
+        "trackId": "ada-tech-ai",
+        "aliases": [
+          "科技类（I）",
+          "ada-tech-ai"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-010",
+        "trackId": "ada-marketing-maker",
+        "aliases": [
+          "营销创客单元（J）",
+          "ada-marketing-maker"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-010",
+        "trackId": "ada-public-welfare",
+        "aliases": [
+          "公益单元（K）",
+          "ada-public-welfare"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-010",
-        "trackId": "catalog-analysis-2023-main-010-status",
+        "trackId": "ada-print",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-010-official",
+          "catalog-analysis-2023-main-010-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.sun-ada.net/",
+          "https://jwc.wids.edu.cn/upload/20260507/69fc433a40a0f.pdf"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-010",
+        "trackId": "ada-video",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-010-official",
+          "catalog-analysis-2023-main-010-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.sun-ada.net/",
+          "https://jwc.wids.edu.cn/upload/20260507/69fc433a40a0f.pdf"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-010",
+        "trackId": "ada-animation",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-010-official",
+          "catalog-analysis-2023-main-010-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.sun-ada.net/",
+          "https://jwc.wids.edu.cn/upload/20260507/69fc433a40a0f.pdf"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-010",
+        "trackId": "ada-interactive",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-010-official",
+          "catalog-analysis-2023-main-010-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.sun-ada.net/",
+          "https://jwc.wids.edu.cn/upload/20260507/69fc433a40a0f.pdf"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-010",
+        "trackId": "ada-radio",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-010-official",
+          "catalog-analysis-2023-main-010-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.sun-ada.net/",
+          "https://jwc.wids.edu.cn/upload/20260507/69fc433a40a0f.pdf"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-010",
+        "trackId": "ada-planning",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-010-official",
+          "catalog-analysis-2023-main-010-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.sun-ada.net/",
+          "https://jwc.wids.edu.cn/upload/20260507/69fc433a40a0f.pdf"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-010",
+        "trackId": "ada-copywriting",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-010-official",
+          "catalog-analysis-2023-main-010-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.sun-ada.net/",
+          "https://jwc.wids.edu.cn/upload/20260507/69fc433a40a0f.pdf"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-010",
+        "trackId": "ada-ui",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-010-official",
+          "catalog-analysis-2023-main-010-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.sun-ada.net/",
+          "https://jwc.wids.edu.cn/upload/20260507/69fc433a40a0f.pdf"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-010",
+        "trackId": "ada-tech-ai",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-010-official",
+          "catalog-analysis-2023-main-010-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.sun-ada.net/",
+          "https://jwc.wids.edu.cn/upload/20260507/69fc433a40a0f.pdf"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-010",
+        "trackId": "ada-marketing-maker",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-010-official",
+          "catalog-analysis-2023-main-010-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.sun-ada.net/",
+          "https://jwc.wids.edu.cn/upload/20260507/69fc433a40a0f.pdf"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-010",
+        "trackId": "ada-public-welfare",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-010-official",
@@ -135,12 +436,174 @@
   "domain": "www.sun-ada.net",
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-010-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "ada-print",
+      "name": "平面类（A）",
+      "task": "Aa 平面广告、Ab 产品与包装、Ac IP与创意周边；收取单幅或系列作品（系列不超过3张），线上提交 jpg 格式。",
+      "entry": {
+        "href": "https://www.sun-ada.net/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "全国大学生广告艺术大赛官网《第18届参赛指南》（2026-04-01修订版）",
+        "href": "https://www.sun-ada.net/home/about_intrs2.html"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "ada-video",
+      "name": "视频类（B）",
+      "task": "Ba 影视广告、Bb 微电影广告（含系列短剧）、Bc 短视频广告；线上提交 mp4 格式。",
+      "entry": {
+        "href": "https://www.sun-ada.net/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "全国大学生广告艺术大赛官网《第18届参赛指南》（2026-04-01修订版）",
+        "href": "https://www.sun-ada.net/home/about_intrs2.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "ada-animation",
+      "name": "动画类（C）",
+      "task": "15秒或30秒两种规格，24帧/秒，须有配音、配乐，线上提交 mp4 格式。",
+      "entry": {
+        "href": "https://www.sun-ada.net/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "全国大学生广告艺术大赛官网《第18届参赛指南》（2026-04-01修订版）",
+        "href": "https://www.sun-ada.net/home/about_intrs2.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "ada-interactive",
+      "name": "互动类（D）",
+      "task": "Da 线上互动广告（含H5、AR/VR、体验、点击、小程序互动等）、Db 线下互动广告。",
+      "entry": {
+        "href": "https://www.sun-ada.net/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "全国大学生广告艺术大赛官网《第18届参赛指南》（2026-04-01修订版）",
+        "href": "https://www.sun-ada.net/home/about_intrs2.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "ada-radio",
+      "name": "广播类（E）",
+      "task": "Ea 15秒广播广告、Eb 30秒广播广告；线上提交 mp3 格式。",
+      "entry": {
+        "href": "https://www.sun-ada.net/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "全国大学生广告艺术大赛官网《第18届参赛指南》（2026-04-01修订版）",
+        "href": "https://www.sun-ada.net/home/about_intrs2.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "ada-planning",
+      "name": "策划案类（F）",
+      "task": "根据命题策略单进行广告策划案创作；全国一等奖通过现场提案形式产生。",
+      "entry": {
+        "href": "https://www.sun-ada.net/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "全国大学生广告艺术大赛官网《第18届参赛指南》（2026-04-01修订版）",
+        "href": "https://www.sun-ada.net/home/about_intrs2.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "ada-copywriting",
+      "name": "文案类（G）",
+      "task": "创意长文案或种草长文案，字数 100—500 字（含标点），按具体命题要求创作。",
+      "entry": {
+        "href": "https://www.sun-ada.net/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "全国大学生广告艺术大赛官网《第18届参赛指南》（2026-04-01修订版）",
+        "href": "https://www.sun-ada.net/home/about_intrs2.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "ada-ui",
+      "name": "UI类（H）",
+      "task": "移动端（APP界面、电商详情页、小程序、可穿戴设备等）与 PC 端（网页、数字智能电视界面、车载 HMI 等）界面设计。",
+      "entry": {
+        "href": "https://www.sun-ada.net/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "全国大学生广告艺术大赛官网《第18届参赛指南》（2026-04-01修订版）",
+        "href": "https://www.sun-ada.net/home/about_intrs2.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "ada-tech-ai",
+      "name": "科技类（I）",
+      "task": "生成式AI设计方向；仅限大广赛设置的“AI无界 创意赋新章”命题，须使用AI工具辅助完成并提交原始输出与工具使用说明。",
+      "entry": {
+        "href": "https://www.sun-ada.net/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "全国大学生广告艺术大赛官网《第18届参赛指南》（2026-04-01修订版）",
+        "href": "https://www.sun-ada.net/home/about_intrs2.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "ada-marketing-maker",
+      "name": "营销创客单元（J）",
+      "task": "含微短剧、AIGC微短剧、AIGC微视频、网络直播等方向；分区域选拔赛、实战竞技赛、全国总决赛三部分。2026 年为海选提交，2027 年官方指南已公布分方向赛程。",
+      "entry": {
+        "href": "https://www.sun-ada.net/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "全国大学生广告艺术大赛官网《第18届参赛指南》（2026-04-01修订版）",
+        "href": "https://www.sun-ada.net/home/about_intrs2.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "ada-public-welfare",
+      "name": "公益单元（K）",
+      "task": "根据公益命题具体要求，从所征集类别中自选类别进行创作，作品规格、提交方式及要求按相关类别标准执行。",
+      "entry": {
+        "href": "https://www.sun-ada.net/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "全国大学生广告艺术大赛官网《第18届参赛指南》（2026-04-01修订版）",
+        "href": "https://www.sun-ada.net/home/about_intrs2.html"
+      },
+      "modules": [],
       "override": ""
     }
+  ],
+  "stats": [
+    "2026–2027",
+    "11 个赛道",
+    "官方来源"
   ]
 }

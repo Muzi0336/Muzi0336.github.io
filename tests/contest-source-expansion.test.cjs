@@ -40,7 +40,8 @@ test('new official source ids are configured and enabled for their tracks', () =
     'lanqiao:lanqiao-visual-design',
     'lanqiao:lanqiao-digital-tech',
     'challenge-cup:challenge-cup-20',
-    'cmit-2026:cmit-2026-special',
+    'cmit-2026:cmit-2026-opc',
+    'cmit-2026:cmit-2026-international',
     'huawei-ict-2026:huawei-ict-2026-practice',
     'huawei-ict-2026:huawei-ict-2026-teaching'
   ]) {

@@ -2,25 +2,850 @@
   "id": "catalog-analysis-2023-main-020",
   "name": "全国大学生市场调查与分析大赛",
   "domain": "gs.shmtu.edu.cn",
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026–2027 赛道与赛程已收录（第十六、十七届官方通知）",
+  "summary": "已收录全国大学生市场调查与分析大赛官方第十六届（“正大杯”，2025年9月启动、2026年上半年完赛）与第十七届（2026年9月启动、2027年5月总决赛）通知，赛道按官方四个组别（专科组、本科组、研究生组、在华留学生组）设置，阶段时间均取自中国商业统计学会官方通知原文。",
   "stats": [
-    "附件1 · 2023 竞赛目录",
-    "全国目录",
-    "第 20 项"
+    "2026–2027",
+    "4 个组别",
+    "两届官方通知",
+    "官方来源"
   ],
   "entry": {
-    "href": "https://gs.shmtu.edu.cn/2021/1028/c8059a164168/page.psp",
-    "label": "打开官网"
+    "href": "http://www.china-cssc.org/",
+    "label": "打开中国商业统计学会官网"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-020-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "market-survey-vocational",
+      "name": "专科组",
+      "task": "面向全日制在校专科生，团队成员均为专科生，每队3–5名学生；需先通过知识赛（个人在线理论考试）才能组队参加实践赛，实践赛含校赛、企业命题赛、省赛及全国总决赛。",
+      "entry": {
+        "href": "http://www.china-cssc.org/",
+        "label": "打开中国商业统计学会官网"
+      },
+      "source": {
+        "label": "全国大学生市场调查与分析大赛组委会通知（中国商业统计学会）",
+        "href": "http://www.china-cssc.org/show-304-2179-1.html"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "校赛（2026年3月25日前完成）",
+            "phaseId": "market-survey-vocational--competition",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2026#market-survey-vocational--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-568-1912-1.html",
+              "label": "“正大杯”第十六届全国大学生市场调查与分析大赛通知原文（中国商业统计学会）",
+              "excerpt": "校赛：2026年3月25日前完成。"
+            },
+            "date": "2026-03-25"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "企业命题赛（2026年4月10日前完成）",
+            "phaseId": "market-survey-vocational--competition-2",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2026#market-survey-vocational--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-568-1912-1.html",
+              "label": "“正大杯”第十六届全国大学生市场调查与分析大赛通知原文（中国商业统计学会）",
+              "excerpt": "企业命题赛：2026年4月10日前完成。"
+            },
+            "date": "2026-04-10"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省赛（2026年4月20日前组织完成）",
+            "phaseId": "market-survey-vocational--competition-3",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2026#market-survey-vocational--competition-3",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-568-1912-1.html",
+              "label": "“正大杯”第十六届全国大学生市场调查与分析大赛通知原文（中国商业统计学会）",
+              "excerpt": "专科组、研究生组：由省赛组委会于2026年4月20日前组织完成；"
+            },
+            "date": "2026-04-20"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "全国赛初赛（报告+PPT评审，2026年4月30日前结束）",
+            "phaseId": "market-survey-vocational--competition-4",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2026#market-survey-vocational--competition-4",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-568-1912-1.html",
+              "label": "“正大杯”第十六届全国大学生市场调查与分析大赛通知原文（中国商业统计学会）",
+              "excerpt": "专科组、在华留学生组及研究生组：2026年4月30日前结束；"
+            },
+            "date": "2026-04-30"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛·专科组现场答辩（2026年5月9日至10日，武汉工商学院）",
+            "phaseId": "market-survey-vocational--national",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2026#market-survey-vocational--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-568-1912-1.html",
+              "label": "“正大杯”第十六届全国大学生市场调查与分析大赛通知原文（中国商业统计学会）",
+              "excerpt": "专科组总决赛：2026年5月9日至10日在武汉工商学院举办；"
+            },
+            "start": "2026-05-09",
+            "end": "2026-05-10"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "参赛报名（即日起至2026年10月31日）",
+            "phaseId": "market-survey-vocational--registration",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2027#market-survey-vocational--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-304-2179-1.html",
+              "label": "关于第十七届全国大学生市场调查与分析大赛的通知原文（中国商业统计学会）",
+              "excerpt": "参赛报名：即日起至2026年10月31日。"
+            },
+            "end": "2026-10-31"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "知识赛·个人在线理论考试（2026年11月1日–11月20日）",
+            "phaseId": "market-survey-vocational--competition",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2027#market-survey-vocational--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-304-2179-1.html",
+              "label": "关于第十七届全国大学生市场调查与分析大赛的通知原文（中国商业统计学会）",
+              "excerpt": "时间：2026年11月1日–11月20日。"
+            },
+            "start": "2026-11-01",
+            "end": "2026-11-20"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "校赛（2027年3月22日前完成）",
+            "phaseId": "market-survey-vocational--competition-2",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2027#market-survey-vocational--competition-2",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-304-2179-1.html",
+              "label": "关于第十七届全国大学生市场调查与分析大赛的通知原文（中国商业统计学会）",
+              "excerpt": "校赛：2027年3月22日前完成。"
+            },
+            "date": "2027-03-22"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "企业命题赛（2027年4月10日前完成）",
+            "phaseId": "market-survey-vocational--competition-3",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2027#market-survey-vocational--competition-3",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-304-2179-1.html",
+              "label": "关于第十七届全国大学生市场调查与分析大赛的通知原文（中国商业统计学会）",
+              "excerpt": "企业命题赛：2027年4月10日前完成。"
+            },
+            "date": "2027-04-10"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省赛（2027年4月12日前组织完成）",
+            "phaseId": "market-survey-vocational--competition-4",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2027#market-survey-vocational--competition-4",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-304-2179-1.html",
+              "label": "关于第十七届全国大学生市场调查与分析大赛的通知原文（中国商业统计学会）",
+              "excerpt": "专科组：由省赛组委会于2027年4月12日前组织完成；"
+            },
+            "date": "2027-04-12"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "全国赛初赛·报告+PPT评审（2027年4月20日前结束）",
+            "phaseId": "market-survey-vocational--competition-5",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2027#market-survey-vocational--competition-5",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-304-2179-1.html",
+              "label": "关于第十七届全国大学生市场调查与分析大赛的通知原文（中国商业统计学会）",
+              "excerpt": "专科组、在华留学生组于2027年4月20日前结束；"
+            },
+            "date": "2027-04-20"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛·专科组现场答辩（2027年5月8日至9日，江苏经贸职业技术学院）",
+            "phaseId": "market-survey-vocational--national",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2027#market-survey-vocational--national",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-304-2179-1.html",
+              "label": "关于第十七届全国大学生市场调查与分析大赛的通知原文（中国商业统计学会）",
+              "excerpt": "专科组总决赛：2027年5月8日至9日在江苏经贸职业技术学院举办；"
+            },
+            "start": "2027-05-08",
+            "end": "2027-05-09"
+          }
+        ],
+        "registrationEnd": "2026-10-31",
+        "noticeId": "catalog-analysis-2023-main-020-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2026#market-survey-vocational--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-main-020-curated-2026",
+          "catalog-analysis-2023-main-020-curated-2027"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "market-survey-undergraduate",
+      "name": "本科组",
+      "task": "面向全日制在校本科生，团队成员均为本科生，每队3–5名学生；需先通过知识赛（个人在线理论考试）才能组队参加实践赛，实践赛含校赛、企业命题赛、省赛及全国总决赛。",
+      "entry": {
+        "href": "http://www.china-cssc.org/",
+        "label": "打开中国商业统计学会官网"
+      },
+      "source": {
+        "label": "全国大学生市场调查与分析大赛组委会通知（中国商业统计学会）",
+        "href": "http://www.china-cssc.org/show-304-2179-1.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "校赛（2026年3月25日前完成）",
+            "phaseId": "market-survey-undergraduate--competition",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2026#market-survey-undergraduate--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-568-1912-1.html",
+              "label": "“正大杯”第十六届全国大学生市场调查与分析大赛通知原文（中国商业统计学会）",
+              "excerpt": "校赛：2026年3月25日前完成。"
+            },
+            "date": "2026-03-25"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "企业命题赛（2026年4月10日前完成）",
+            "phaseId": "market-survey-undergraduate--competition-2",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2026#market-survey-undergraduate--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-568-1912-1.html",
+              "label": "“正大杯”第十六届全国大学生市场调查与分析大赛通知原文（中国商业统计学会）",
+              "excerpt": "企业命题赛：2026年4月10日前完成。"
+            },
+            "date": "2026-04-10"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省赛（2026年4月30日前组织完成）",
+            "phaseId": "market-survey-undergraduate--competition-3",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2026#market-survey-undergraduate--competition-3",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-568-1912-1.html",
+              "label": "“正大杯”第十六届全国大学生市场调查与分析大赛通知原文（中国商业统计学会）",
+              "excerpt": "本科组：由省赛组委会于2026年4月30日前组织完成；"
+            },
+            "date": "2026-04-30"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "全国赛初赛（报告+PPT评审，2026年5月18日前结束）",
+            "phaseId": "market-survey-undergraduate--competition-4",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2026#market-survey-undergraduate--competition-4",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-568-1912-1.html",
+              "label": "“正大杯”第十六届全国大学生市场调查与分析大赛通知原文（中国商业统计学会）",
+              "excerpt": "本科组：2026年5月18日前结束。"
+            },
+            "date": "2026-05-18"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛·本科组现场答辩（2026年5月30日至31日，大连理工大学）",
+            "phaseId": "market-survey-undergraduate--national",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2026#market-survey-undergraduate--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-568-1912-1.html",
+              "label": "“正大杯”第十六届全国大学生市场调查与分析大赛通知原文（中国商业统计学会）",
+              "excerpt": "本科组总决赛：2026年5月30日至31日在大连理工大学举办。"
+            },
+            "start": "2026-05-30",
+            "end": "2026-05-31"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "参赛报名（即日起至2026年10月31日）",
+            "phaseId": "market-survey-undergraduate--registration",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2027#market-survey-undergraduate--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-304-2179-1.html",
+              "label": "关于第十七届全国大学生市场调查与分析大赛的通知原文（中国商业统计学会）",
+              "excerpt": "参赛报名：即日起至2026年10月31日。"
+            },
+            "end": "2026-10-31"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "知识赛·个人在线理论考试（2026年11月1日–11月20日）",
+            "phaseId": "market-survey-undergraduate--competition",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2027#market-survey-undergraduate--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-304-2179-1.html",
+              "label": "关于第十七届全国大学生市场调查与分析大赛的通知原文（中国商业统计学会）",
+              "excerpt": "时间：2026年11月1日–11月20日。"
+            },
+            "start": "2026-11-01",
+            "end": "2026-11-20"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "校赛（2027年3月22日前完成）",
+            "phaseId": "market-survey-undergraduate--competition-2",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2027#market-survey-undergraduate--competition-2",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-304-2179-1.html",
+              "label": "关于第十七届全国大学生市场调查与分析大赛的通知原文（中国商业统计学会）",
+              "excerpt": "校赛：2027年3月22日前完成。"
+            },
+            "date": "2027-03-22"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "企业命题赛（2027年4月10日前完成）",
+            "phaseId": "market-survey-undergraduate--competition-3",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2027#market-survey-undergraduate--competition-3",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-304-2179-1.html",
+              "label": "关于第十七届全国大学生市场调查与分析大赛的通知原文（中国商业统计学会）",
+              "excerpt": "企业命题赛：2027年4月10日前完成。"
+            },
+            "date": "2027-04-10"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省赛（2027年4月30日前组织完成）",
+            "phaseId": "market-survey-undergraduate--competition-4",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2027#market-survey-undergraduate--competition-4",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-304-2179-1.html",
+              "label": "关于第十七届全国大学生市场调查与分析大赛的通知原文（中国商业统计学会）",
+              "excerpt": "本科组：由省赛组委会于2027年4月30日前组织完成；"
+            },
+            "date": "2027-04-30"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "全国赛初赛·报告+PPT评审（2027年5月14日前结束）",
+            "phaseId": "market-survey-undergraduate--competition-5",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2027#market-survey-undergraduate--competition-5",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-304-2179-1.html",
+              "label": "关于第十七届全国大学生市场调查与分析大赛的通知原文（中国商业统计学会）",
+              "excerpt": "本科组于2027年5月14日前结束。"
+            },
+            "date": "2027-05-14"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛·本科组现场答辩（2027年5月29日至30日，上海财经大学）",
+            "phaseId": "market-survey-undergraduate--national",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2027#market-survey-undergraduate--national",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-304-2179-1.html",
+              "label": "关于第十七届全国大学生市场调查与分析大赛的通知原文（中国商业统计学会）",
+              "excerpt": "本科组总决赛：2027年5月29日至30日在上海财经大学举办。"
+            },
+            "start": "2027-05-29",
+            "end": "2027-05-30"
+          }
+        ],
+        "registrationEnd": "2026-10-31",
+        "noticeId": "catalog-analysis-2023-main-020-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2026#market-survey-undergraduate--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-main-020-curated-2026",
+          "catalog-analysis-2023-main-020-curated-2027"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "market-survey-graduate",
+      "name": "研究生组",
+      "task": "面向全日制在校研究生，团队成员均为研究生，每队3–5名学生；不设知识赛，直接参加实践赛（校赛、企业命题赛、省赛及全国总决赛）；第十七届学生报名截止可延至2026年11月15日。",
+      "entry": {
+        "href": "http://www.china-cssc.org/",
+        "label": "打开中国商业统计学会官网"
+      },
+      "source": {
+        "label": "全国大学生市场调查与分析大赛组委会通知（中国商业统计学会）",
+        "href": "http://www.china-cssc.org/show-304-2179-1.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "校赛（2026年3月25日前完成）",
+            "phaseId": "market-survey-graduate--competition",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2026#market-survey-graduate--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-568-1912-1.html",
+              "label": "“正大杯”第十六届全国大学生市场调查与分析大赛通知原文（中国商业统计学会）",
+              "excerpt": "校赛：2026年3月25日前完成。"
+            },
+            "date": "2026-03-25"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "企业命题赛（2026年4月10日前完成）",
+            "phaseId": "market-survey-graduate--competition-2",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2026#market-survey-graduate--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-568-1912-1.html",
+              "label": "“正大杯”第十六届全国大学生市场调查与分析大赛通知原文（中国商业统计学会）",
+              "excerpt": "企业命题赛：2026年4月10日前完成。"
+            },
+            "date": "2026-04-10"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省赛（2026年4月20日前组织完成）",
+            "phaseId": "market-survey-graduate--competition-3",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2026#market-survey-graduate--competition-3",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-568-1912-1.html",
+              "label": "“正大杯”第十六届全国大学生市场调查与分析大赛通知原文（中国商业统计学会）",
+              "excerpt": "专科组、研究生组：由省赛组委会于2026年4月20日前组织完成；"
+            },
+            "date": "2026-04-20"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "全国赛初赛（报告+PPT评审，2026年4月30日前结束）",
+            "phaseId": "market-survey-graduate--competition-4",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2026#market-survey-graduate--competition-4",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-568-1912-1.html",
+              "label": "“正大杯”第十六届全国大学生市场调查与分析大赛通知原文（中国商业统计学会）",
+              "excerpt": "专科组、在华留学生组及研究生组：2026年4月30日前结束；"
+            },
+            "date": "2026-04-30"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛·研究生组现场答辩（2026年5月16日至17日，郑州大学）",
+            "phaseId": "market-survey-graduate--national",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2026#market-survey-graduate--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-568-1912-1.html",
+              "label": "“正大杯”第十六届全国大学生市场调查与分析大赛通知原文（中国商业统计学会）",
+              "excerpt": "研究生&在华留学生组总决赛：2026年5月16日至17日在郑州大学举办；"
+            },
+            "start": "2026-05-16",
+            "end": "2026-05-17"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "学生参赛报名（截止日期可延至2026年11月15日）",
+            "phaseId": "market-survey-graduate--registration",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2027#market-survey-graduate--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-304-2179-1.html",
+              "label": "关于第十七届全国大学生市场调查与分析大赛的通知原文（中国商业统计学会）",
+              "excerpt": "研究生组&在华留学生组，学生参赛报名截止日期可延到2026年11月15日。"
+            },
+            "end": "2026-11-15"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "校赛（2027年3月22日前完成）",
+            "phaseId": "market-survey-graduate--competition",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2027#market-survey-graduate--competition",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-304-2179-1.html",
+              "label": "关于第十七届全国大学生市场调查与分析大赛的通知原文（中国商业统计学会）",
+              "excerpt": "校赛：2027年3月22日前完成。"
+            },
+            "date": "2027-03-22"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "企业命题赛（2027年4月10日前完成）",
+            "phaseId": "market-survey-graduate--competition-2",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2027#market-survey-graduate--competition-2",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-304-2179-1.html",
+              "label": "关于第十七届全国大学生市场调查与分析大赛的通知原文（中国商业统计学会）",
+              "excerpt": "企业命题赛：2027年4月10日前完成。"
+            },
+            "date": "2027-04-10"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省赛（2027年4月20日前组织完成）",
+            "phaseId": "market-survey-graduate--competition-3",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2027#market-survey-graduate--competition-3",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-304-2179-1.html",
+              "label": "关于第十七届全国大学生市场调查与分析大赛的通知原文（中国商业统计学会）",
+              "excerpt": "研究生组：由省赛组委会于2027年4月20日前组织完成；"
+            },
+            "date": "2027-04-20"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "全国赛初赛·报告+PPT评审（2027年4月30日前结束）",
+            "phaseId": "market-survey-graduate--competition-4",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2027#market-survey-graduate--competition-4",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-304-2179-1.html",
+              "label": "关于第十七届全国大学生市场调查与分析大赛的通知原文（中国商业统计学会）",
+              "excerpt": "研究生组于2027年4月30日前结束；"
+            },
+            "date": "2027-04-30"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛·研究生组现场答辩（2027年5月15日至16日，上海工程技术大学）",
+            "phaseId": "market-survey-graduate--national",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2027#market-survey-graduate--national",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-304-2179-1.html",
+              "label": "关于第十七届全国大学生市场调查与分析大赛的通知原文（中国商业统计学会）",
+              "excerpt": "研究生&在华留学生组总决赛：2027年5月15日至16日在上海工程技术大学举办；"
+            },
+            "start": "2027-05-15",
+            "end": "2027-05-16"
+          }
+        ],
+        "registrationEnd": "2026-11-15",
+        "noticeId": "catalog-analysis-2023-main-020-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2026#market-survey-graduate--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-main-020-curated-2026",
+          "catalog-analysis-2023-main-020-curated-2027"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "market-survey-international",
+      "name": "在华留学生组",
+      "task": "团队成员以在华留学生占多数（3人团队至少2名留学生、4或5人团队至少3名留学生），不设企业命题赛和省赛，经校赛选拔进入全国赛初赛；团队须以中文撰写参赛报告；第十七届学生报名截止可延至2026年11月15日。",
+      "entry": {
+        "href": "http://www.china-cssc.org/",
+        "label": "打开中国商业统计学会官网"
+      },
+      "source": {
+        "label": "全国大学生市场调查与分析大赛组委会通知（中国商业统计学会）",
+        "href": "http://www.china-cssc.org/show-304-2179-1.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "校赛（2026年4月20日前完成）",
+            "phaseId": "market-survey-international--competition",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2026#market-survey-international--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-568-1912-1.html",
+              "label": "“正大杯”第十六届全国大学生市场调查与分析大赛通知原文（中国商业统计学会）",
+              "excerpt": "在华留学生组：不设省赛，由校赛选拔优秀团队参加全国赛初赛，校赛于2026年4月20日前完成。"
+            },
+            "date": "2026-04-20"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "全国赛初赛（报告+PPT评审，2026年4月30日前结束）",
+            "phaseId": "market-survey-international--competition-2",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2026#market-survey-international--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-568-1912-1.html",
+              "label": "“正大杯”第十六届全国大学生市场调查与分析大赛通知原文（中国商业统计学会）",
+              "excerpt": "专科组、在华留学生组及研究生组：2026年4月30日前结束；"
+            },
+            "date": "2026-04-30"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛·在华留学生组现场答辩（2026年5月16日至17日，郑州大学）",
+            "phaseId": "market-survey-international--national",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2026#market-survey-international--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-568-1912-1.html",
+              "label": "“正大杯”第十六届全国大学生市场调查与分析大赛通知原文（中国商业统计学会）",
+              "excerpt": "研究生&在华留学生组总决赛：2026年5月16日至17日在郑州大学举办；"
+            },
+            "start": "2026-05-16",
+            "end": "2026-05-17"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "学生参赛报名（截止日期可延至2026年11月15日）",
+            "phaseId": "market-survey-international--registration",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2027#market-survey-international--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-304-2179-1.html",
+              "label": "关于第十七届全国大学生市场调查与分析大赛的通知原文（中国商业统计学会）",
+              "excerpt": "研究生组&在华留学生组，学生参赛报名截止日期可延到2026年11月15日。"
+            },
+            "end": "2026-11-15"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "校赛（2027年3月30日前完成）",
+            "phaseId": "market-survey-international--competition",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2027#market-survey-international--competition",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-304-2179-1.html",
+              "label": "关于第十七届全国大学生市场调查与分析大赛的通知原文（中国商业统计学会）",
+              "excerpt": "在华留学生组：不设省赛，由校赛选拔优秀团队参加全国赛初赛，校赛于2027年3月30日前完成。"
+            },
+            "date": "2027-03-30"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "全国赛初赛·报告+PPT评审（2027年4月20日前结束）",
+            "phaseId": "market-survey-international--competition-2",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2027#market-survey-international--competition-2",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-304-2179-1.html",
+              "label": "关于第十七届全国大学生市场调查与分析大赛的通知原文（中国商业统计学会）",
+              "excerpt": "专科组、在华留学生组于2027年4月20日前结束；"
+            },
+            "date": "2027-04-20"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛·在华留学生组现场答辩（2027年5月15日至16日，上海工程技术大学）",
+            "phaseId": "market-survey-international--national",
+            "noticeId": "catalog-analysis-2023-main-020-curated-2027",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2027#market-survey-international--national",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.china-cssc.org/show-304-2179-1.html",
+              "label": "关于第十七届全国大学生市场调查与分析大赛的通知原文（中国商业统计学会）",
+              "excerpt": "研究生&在华留学生组总决赛：2027年5月15日至16日在上海工程技术大学举办；"
+            },
+            "start": "2027-05-15",
+            "end": "2027-05-16"
+          }
+        ],
+        "registrationEnd": "2026-11-15",
+        "noticeId": "catalog-analysis-2023-main-020-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-020-curated-2026#market-survey-international--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-main-020-curated-2026",
+          "catalog-analysis-2023-main-020-curated-2027"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -31,8 +856,8 @@
     }
   ],
   "source": {
-    "label": "届次依据通知",
-    "href": "https://jwc.cufe.edu.cn/info/1101/8225.htm"
+    "label": "中国商业统计学会 · 全国大学生市场调查与分析大赛通知",
+    "href": "http://www.china-cssc.org/show-304-2179-1.html"
   },
   "catalog": {
     "documentId": "analysis-2023-main",

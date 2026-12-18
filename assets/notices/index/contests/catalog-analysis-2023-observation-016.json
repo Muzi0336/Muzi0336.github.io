@@ -2,25 +2,539 @@
   "id": "catalog-analysis-2023-observation-016",
   "name": "全国大学生语言文字能力大赛",
   "domain": "www.yywz.org.cn",
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026 赛道与赛程已收录，2027 待官方通知",
+  "summary": "已据大赛官网整理 2026 年第八届大学生语言文字能力大赛：设专业组、非专业组、专科生组三个正式组别，以及诵读、规范字、写作三项学生专项赛；收录报名、省赛、全国决赛时间及专项赛报名、作品提交与 2027 年 1 月获奖公示安排。2027 年第九届赛事通知尚未发布（青年教师语言文字教学专项赛面向教师，不计入学生赛道）。",
   "stats": [
-    "附件2 · 2023 观察目录",
-    "全国目录",
-    "第 16 项"
+    "2026–2027",
+    "6 个赛道",
+    "官方来源"
   ],
   "entry": {
-    "href": "http://www.yywz.org.cn/",
+    "href": "https://www.yywz.org.cn/",
     "label": "打开官网"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-observation-016-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "yywz-2026-main-professional",
+      "name": "专业组",
+      "task": "本科及以上学历的中国语言文学类相关专业学生；参与省赛与全国决赛，三个组别分开评奖。省赛考选词填空、文言文阅读、判断、单选及多选题；决赛考命题写作、普通话朗读、硬笔字书写。",
+      "entry": {
+        "href": "https://www.yywz.org.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "2026年第八届大学生语言文字能力大赛报名通知（官网）",
+        "href": "https://www.yywz.org.cn/index/index/newinfo/id/373"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名截止（即日起至2026年6月5日下午5点）",
+            "phaseId": "yywz-2026-main-professional--registration",
+            "noticeId": "catalog-analysis-2023-observation-016-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-016-curated-2026#yywz-2026-main-professional--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.yywz.org.cn/index/index/newinfo/id/373",
+              "label": "2026年第八届大学生语言文字能力大赛报名通知（官网）",
+              "excerpt": "（三）报名时间：即日起至2026年6月5日下午5点；"
+            },
+            "at": "2026-06-05T17:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省赛（2026年6月6日至6月7日）",
+            "phaseId": "yywz-2026-main-professional--competition",
+            "noticeId": "catalog-analysis-2023-observation-016-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-016-curated-2026#yywz-2026-main-professional--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.yywz.org.cn/index/index/newinfo/id/373",
+              "label": "2026年第八届大学生语言文字能力大赛报名通知（官网）",
+              "excerpt": "（五）省赛时间：2026年6月6日至6月7日；"
+            },
+            "start": "2026-06-06",
+            "end": "2026-06-07"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国决赛（2026年6月28日；第一场10:00-12:00、第二场14:00-16:00）",
+            "phaseId": "yywz-2026-main-professional--national",
+            "noticeId": "catalog-analysis-2023-observation-016-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-016-curated-2026-finals#yywz-2026-main-professional--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.yywz.org.cn/student/finals/notice",
+              "label": "2026年第八届大学生语言文字能力大赛全国决赛通知（官网）",
+              "excerpt": "全国决赛将于2026年6月28日进行"
+            },
+            "date": "2026-06-28"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "决赛获奖公布（2026年8月上旬）",
+            "phaseId": "yywz-2026-main-professional--announcement",
+            "noticeId": "catalog-analysis-2023-observation-016-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-016-curated-2026#yywz-2026-main-professional--announcement",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.yywz.org.cn/index/index/newinfo/id/373",
+              "label": "2026年第八届大学生语言文字能力大赛报名通知（官网）",
+              "excerpt": "（九）决赛获奖公布时间：2026年8月上旬；"
+            },
+            "text": "2026年8月上旬"
+          }
+        ],
+        "registrationEnd": "2026-06-05T17:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-observation-016-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-016-curated-2026#yywz-2026-main-professional--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-016-curated-2026",
+          "catalog-analysis-2023-observation-016-curated-2026-finals"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "yywz-2026-main-nonprofessional",
+      "name": "非专业组",
+      "task": "本科及以上学历的非中国语言文学类相关专业学生；参与省赛与全国决赛，三个组别分开评奖。省赛考选词填空、文言文阅读、判断、单选及多选题；决赛考命题写作、普通话朗读、硬笔字书写。",
+      "entry": {
+        "href": "https://www.yywz.org.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "2026年第八届大学生语言文字能力大赛报名通知（官网）",
+        "href": "https://www.yywz.org.cn/index/index/newinfo/id/373"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名截止（即日起至2026年6月5日下午5点）",
+            "phaseId": "yywz-2026-main-nonprofessional--registration",
+            "noticeId": "catalog-analysis-2023-observation-016-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-016-curated-2026#yywz-2026-main-nonprofessional--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.yywz.org.cn/index/index/newinfo/id/373",
+              "label": "2026年第八届大学生语言文字能力大赛报名通知（官网）",
+              "excerpt": "（三）报名时间：即日起至2026年6月5日下午5点；"
+            },
+            "at": "2026-06-05T17:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省赛（2026年6月6日至6月7日）",
+            "phaseId": "yywz-2026-main-nonprofessional--competition",
+            "noticeId": "catalog-analysis-2023-observation-016-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-016-curated-2026#yywz-2026-main-nonprofessional--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.yywz.org.cn/index/index/newinfo/id/373",
+              "label": "2026年第八届大学生语言文字能力大赛报名通知（官网）",
+              "excerpt": "（五）省赛时间：2026年6月6日至6月7日；"
+            },
+            "start": "2026-06-06",
+            "end": "2026-06-07"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国决赛（2026年6月28日；第一场10:00-12:00、第二场14:00-16:00）",
+            "phaseId": "yywz-2026-main-nonprofessional--national",
+            "noticeId": "catalog-analysis-2023-observation-016-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-016-curated-2026-finals#yywz-2026-main-nonprofessional--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.yywz.org.cn/student/finals/notice",
+              "label": "2026年第八届大学生语言文字能力大赛全国决赛通知（官网）",
+              "excerpt": "全国决赛将于2026年6月28日进行"
+            },
+            "date": "2026-06-28"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "决赛获奖公布（2026年8月上旬）",
+            "phaseId": "yywz-2026-main-nonprofessional--announcement",
+            "noticeId": "catalog-analysis-2023-observation-016-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-016-curated-2026#yywz-2026-main-nonprofessional--announcement",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.yywz.org.cn/index/index/newinfo/id/373",
+              "label": "2026年第八届大学生语言文字能力大赛报名通知（官网）",
+              "excerpt": "（九）决赛获奖公布时间：2026年8月上旬；"
+            },
+            "text": "2026年8月上旬"
+          }
+        ],
+        "registrationEnd": "2026-06-05T17:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-observation-016-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-016-curated-2026#yywz-2026-main-nonprofessional--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-016-curated-2026",
+          "catalog-analysis-2023-observation-016-curated-2026-finals"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "yywz-2026-main-vocational",
+      "name": "专科生组",
+      "task": "专科学生；参与省赛与全国决赛，三个组别分开评奖。省赛考选词填空、文言文阅读、判断、单选及多选题；决赛考命题写作、普通话朗读、硬笔字书写。",
+      "entry": {
+        "href": "https://www.yywz.org.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "2026年第八届大学生语言文字能力大赛报名通知（官网）",
+        "href": "https://www.yywz.org.cn/index/index/newinfo/id/373"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名截止（即日起至2026年6月5日下午5点）",
+            "phaseId": "yywz-2026-main-vocational--registration",
+            "noticeId": "catalog-analysis-2023-observation-016-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-016-curated-2026#yywz-2026-main-vocational--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.yywz.org.cn/index/index/newinfo/id/373",
+              "label": "2026年第八届大学生语言文字能力大赛报名通知（官网）",
+              "excerpt": "（三）报名时间：即日起至2026年6月5日下午5点；"
+            },
+            "at": "2026-06-05T17:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省赛（2026年6月6日至6月7日）",
+            "phaseId": "yywz-2026-main-vocational--competition",
+            "noticeId": "catalog-analysis-2023-observation-016-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-016-curated-2026#yywz-2026-main-vocational--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.yywz.org.cn/index/index/newinfo/id/373",
+              "label": "2026年第八届大学生语言文字能力大赛报名通知（官网）",
+              "excerpt": "（五）省赛时间：2026年6月6日至6月7日；"
+            },
+            "start": "2026-06-06",
+            "end": "2026-06-07"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国决赛（2026年6月28日；第一场10:00-12:00、第二场14:00-16:00）",
+            "phaseId": "yywz-2026-main-vocational--national",
+            "noticeId": "catalog-analysis-2023-observation-016-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-016-curated-2026-finals#yywz-2026-main-vocational--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.yywz.org.cn/student/finals/notice",
+              "label": "2026年第八届大学生语言文字能力大赛全国决赛通知（官网）",
+              "excerpt": "全国决赛将于2026年6月28日进行"
+            },
+            "date": "2026-06-28"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "决赛获奖公布（2026年8月上旬）",
+            "phaseId": "yywz-2026-main-vocational--announcement",
+            "noticeId": "catalog-analysis-2023-observation-016-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-016-curated-2026#yywz-2026-main-vocational--announcement",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.yywz.org.cn/index/index/newinfo/id/373",
+              "label": "2026年第八届大学生语言文字能力大赛报名通知（官网）",
+              "excerpt": "（九）决赛获奖公布时间：2026年8月上旬；"
+            },
+            "text": "2026年8月上旬"
+          }
+        ],
+        "registrationEnd": "2026-06-05T17:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-observation-016-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-016-curated-2026#yywz-2026-main-vocational--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-016-curated-2026",
+          "catalog-analysis-2023-observation-016-curated-2026-finals"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "yywz-2026-special-recitation",
+      "name": "诵读专项赛",
+      "task": "2026 年第八届大赛下半年三大学生专项赛之一。面向全国高校在校生（分研究生组、本科专业组、本科非专业组、专科生组），个人参赛，提交本人脱稿诵读视频及诵读原文。",
+      "entry": {
+        "href": "https://www.yywz.org.cn/index/index/newinfo/id/415",
+        "label": "查看专项赛通知"
+      },
+      "source": {
+        "label": "2026年第八届大学生语言文字能力大赛专项赛报名通知（官网）",
+        "href": "https://www.yywz.org.cn/index/index/newinfo/id/415"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名截止（2026年11月13日中午12点）",
+            "phaseId": "yywz-2026-special-recitation--registration",
+            "noticeId": "catalog-analysis-2023-observation-016-curated-2026-recitation",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-016-curated-2026-recitation#yywz-2026-special-recitation--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.yywz.org.cn/index/index/newinfo/id/415",
+              "label": "2026年第八届大学生语言文字能力大赛诵读专项赛报名通知（官网）",
+              "excerpt": "报名截止时间：2026年11月13日中午12点"
+            },
+            "at": "2026-11-13T12:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "作品提交截止（2026年11月13日下午5点）",
+            "phaseId": "yywz-2026-special-recitation--submission",
+            "noticeId": "catalog-analysis-2023-observation-016-curated-2026-recitation",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-016-curated-2026-recitation#yywz-2026-special-recitation--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.yywz.org.cn/index/index/newinfo/id/415",
+              "label": "2026年第八届大学生语言文字能力大赛诵读专项赛报名通知（官网）",
+              "excerpt": "作品提交时间：2026年11月13日下午5点截止"
+            },
+            "at": "2026-11-13T17:00:00+08:00"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "获奖公示（2027年1月初）",
+            "phaseId": "yywz-2026-special-recitation--announcement",
+            "noticeId": "catalog-analysis-2023-observation-016-curated-2026-recitation",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-016-curated-2026-recitation#yywz-2026-special-recitation--announcement",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.yywz.org.cn/index/index/newinfo/id/415",
+              "label": "2026年第八届大学生语言文字能力大赛诵读专项赛报名通知（官网）",
+              "excerpt": "获奖公示时间：2027年1月初"
+            },
+            "text": "2027年1月初"
+          }
+        ],
+        "registrationEnd": "2026-11-13T12:00:00+08:00",
+        "submissionEnd": "2026-11-13T17:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-observation-016-curated-2026-recitation",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-016-curated-2026-recitation#yywz-2026-special-recitation--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-016-curated-2026-recitation"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "yywz-2026-special-handwriting",
+      "name": "规范字专项赛",
+      "task": "2026 年第八届大赛下半年三大学生专项赛之一。面向全国高校在校生（分研究生组、本科专业组、本科非专业组、专科生组），个人参赛，以规范汉字书写经典诗文并提交书写作品及过程视频。",
+      "entry": {
+        "href": "https://www.yywz.org.cn/index/index/newinfo/id/416",
+        "label": "查看专项赛通知"
+      },
+      "source": {
+        "label": "2026年第八届大学生语言文字能力大赛专项赛报名通知（官网）",
+        "href": "https://www.yywz.org.cn/index/index/newinfo/id/416"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名截止（2026年11月20日中午12点）",
+            "phaseId": "yywz-2026-special-handwriting--registration",
+            "noticeId": "catalog-analysis-2023-observation-016-curated-2026-handwriting",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-016-curated-2026-handwriting#yywz-2026-special-handwriting--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.yywz.org.cn/index/index/newinfo/id/416",
+              "label": "2026年第八届大学生语言文字能力大赛规范字专项赛报名通知（官网）",
+              "excerpt": "报名截止时间：2026年11月20日中午12点"
+            },
+            "at": "2026-11-20T12:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "作品提交截止（2026年11月20日下午5点）",
+            "phaseId": "yywz-2026-special-handwriting--submission",
+            "noticeId": "catalog-analysis-2023-observation-016-curated-2026-handwriting",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-016-curated-2026-handwriting#yywz-2026-special-handwriting--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.yywz.org.cn/index/index/newinfo/id/416",
+              "label": "2026年第八届大学生语言文字能力大赛规范字专项赛报名通知（官网）",
+              "excerpt": "作品提交时间：2026年11月20日下午5点截止"
+            },
+            "at": "2026-11-20T17:00:00+08:00"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "获奖公示（2027年1月上旬）",
+            "phaseId": "yywz-2026-special-handwriting--announcement",
+            "noticeId": "catalog-analysis-2023-observation-016-curated-2026-handwriting",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-016-curated-2026-handwriting#yywz-2026-special-handwriting--announcement",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.yywz.org.cn/index/index/newinfo/id/416",
+              "label": "2026年第八届大学生语言文字能力大赛规范字专项赛报名通知（官网）",
+              "excerpt": "获奖公示时间：2027年1月上旬"
+            },
+            "text": "2027年1月上旬"
+          }
+        ],
+        "registrationEnd": "2026-11-20T12:00:00+08:00",
+        "submissionEnd": "2026-11-20T17:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-observation-016-curated-2026-handwriting",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-016-curated-2026-handwriting#yywz-2026-special-handwriting--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-016-curated-2026-handwriting"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "yywz-2026-special-writing",
+      "name": "写作专项赛",
+      "task": "2026 年第八届大赛下半年三大学生专项赛之一。面向全国高校在校生（分研究生组、本科专业组、本科非专业组、专科生组），个人参赛，按给定材料限时在线完成命题写作。",
+      "entry": {
+        "href": "https://www.yywz.org.cn/index/index/newinfo/id/417",
+        "label": "查看专项赛通知"
+      },
+      "source": {
+        "label": "2026年第八届大学生语言文字能力大赛专项赛报名通知（官网）",
+        "href": "https://www.yywz.org.cn/index/index/newinfo/id/417"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名截止（2026年11月27日中午12点）",
+            "phaseId": "yywz-2026-special-writing--registration",
+            "noticeId": "catalog-analysis-2023-observation-016-curated-2026-writing",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-016-curated-2026-writing#yywz-2026-special-writing--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.yywz.org.cn/index/index/newinfo/id/417",
+              "label": "2026年第八届大学生语言文字能力大赛写作专项赛报名通知（官网）",
+              "excerpt": "报名截止时间：2026年11月27日中午12点"
+            },
+            "at": "2026-11-27T12:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "作品提交截止（2026年11月27日下午5点）",
+            "phaseId": "yywz-2026-special-writing--submission",
+            "noticeId": "catalog-analysis-2023-observation-016-curated-2026-writing",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-016-curated-2026-writing#yywz-2026-special-writing--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.yywz.org.cn/index/index/newinfo/id/417",
+              "label": "2026年第八届大学生语言文字能力大赛写作专项赛报名通知（官网）",
+              "excerpt": "作品提交时间：2026年11月27日下午5点截止"
+            },
+            "at": "2026-11-27T17:00:00+08:00"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "获奖公示（2027年1月）",
+            "phaseId": "yywz-2026-special-writing--announcement",
+            "noticeId": "catalog-analysis-2023-observation-016-curated-2026-writing",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-016-curated-2026-writing#yywz-2026-special-writing--announcement",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.yywz.org.cn/index/index/newinfo/id/417",
+              "label": "2026年第八届大学生语言文字能力大赛写作专项赛报名通知（官网）",
+              "excerpt": "获奖公示时间：2027年1月"
+            },
+            "text": "2027年1月"
+          }
+        ],
+        "registrationEnd": "2026-11-27T12:00:00+08:00",
+        "submissionEnd": "2026-11-27T17:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-observation-016-curated-2026-writing",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-016-curated-2026-writing#yywz-2026-special-writing--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-016-curated-2026-writing"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -31,8 +545,8 @@
     }
   ],
   "source": {
-    "label": "届次依据通知",
-    "href": "https://jwc.zisu.edu.cn/info/1203/9004.htm"
+    "label": "大学生语言文字能力大赛官网",
+    "href": "https://www.yywz.org.cn/"
   },
   "catalog": {
     "documentId": "analysis-2023-observation",

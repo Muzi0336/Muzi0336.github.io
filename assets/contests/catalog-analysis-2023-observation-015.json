@@ -47,7 +47,19 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-observation-015",
-              "trackId": "catalog-analysis-2023-observation-015-status"
+              "trackId": "mooctest-developer-testing"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-015",
+              "trackId": "mooctest-web-testing"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-015",
+              "trackId": "mooctest-embedded-testing"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-015",
+              "trackId": "mooctest-wechat-ai-evaluation"
             }
           ]
         },
@@ -88,7 +100,19 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-observation-015",
-              "trackId": "catalog-analysis-2023-observation-015-status"
+              "trackId": "mooctest-developer-testing"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-015",
+              "trackId": "mooctest-web-testing"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-015",
+              "trackId": "mooctest-embedded-testing"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-015",
+              "trackId": "mooctest-wechat-ai-evaluation"
             }
           ],
           "attachmentKinds": [
@@ -111,16 +135,83 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-observation-015",
-        "trackId": "catalog-analysis-2023-observation-015-status",
+        "trackId": "mooctest-developer-testing",
         "aliases": [
-          "全国大学生软件测试大赛 赛事信息"
+          "拓思杯开发者测试大赛",
+          "mooctest-developer-testing"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-015",
+        "trackId": "mooctest-web-testing",
+        "aliases": [
+          "慕测杯Web应用测试大赛",
+          "mooctest-web-testing"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-015",
+        "trackId": "mooctest-embedded-testing",
+        "aliases": [
+          "凯云杯嵌入式测试大赛",
+          "mooctest-embedded-testing"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-015",
+        "trackId": "mooctest-wechat-ai-evaluation",
+        "aliases": [
+          "微信小微AI助手评测专项赛",
+          "mooctest-wechat-ai-evaluation"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-observation-015",
-        "trackId": "catalog-analysis-2023-observation-015-status",
+        "trackId": "mooctest-developer-testing",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-015-official",
+          "catalog-analysis-2023-observation-015-sheet-evidence"
+        ],
+        "urls": [
+          "https://chinasoft.ccf.org.cn/2023/notice/ruanjianceshi.html",
+          "https://www.mooctest.org/images/1725fe0a-410e-4944-935c-5c6bd10b7c6c.pdf"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-015",
+        "trackId": "mooctest-web-testing",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-015-official",
+          "catalog-analysis-2023-observation-015-sheet-evidence"
+        ],
+        "urls": [
+          "https://chinasoft.ccf.org.cn/2023/notice/ruanjianceshi.html",
+          "https://www.mooctest.org/images/1725fe0a-410e-4944-935c-5c6bd10b7c6c.pdf"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-015",
+        "trackId": "mooctest-embedded-testing",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-015-official",
+          "catalog-analysis-2023-observation-015-sheet-evidence"
+        ],
+        "urls": [
+          "https://chinasoft.ccf.org.cn/2023/notice/ruanjianceshi.html",
+          "https://www.mooctest.org/images/1725fe0a-410e-4944-935c-5c6bd10b7c6c.pdf"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-015",
+        "trackId": "mooctest-wechat-ai-evaluation",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-observation-015-official",

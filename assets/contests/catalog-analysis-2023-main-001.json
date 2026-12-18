@@ -4,23 +4,90 @@
     "documentId": "analysis-2023-main",
     "no": 1
   },
-  "status": "官网已配置，赛道与赛程待审核",
-  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "status": "2026 赛道与赛程已收录（总决赛日期待官方更新），2027 待官方通知",
+  "summary": "中国国际大学生创新大赛（2026）设高教主赛道、“青年红色筑梦之旅”赛道、职教赛道、产业赛道和萌芽赛道 5 个赛道；教育部通知公布报名系统 2026 年 8 月 10 日开放、9 月 25 日 12 时截止，初赛复赛 2026 年 8—10 月举行。原通知列总决赛 2026 年 11 月，组委会 2026 年 12 月 15 日仍通知报送总决赛项目（12 月 21 日 12 时截止），实际总决赛日期以官方更新为准。2027 年官方通知尚未发布。",
   "entry": {
     "href": "https://cy.ncss.cn/",
     "label": "打开官网"
   },
   "source": {
-    "label": "届次依据通知",
-    "href": "http://kw.beijing.gov.cn/xwdt/kcyx/kcyxkchd/202610/t20261029_4922968.html"
+    "label": "中华人民共和国教育部政府门户网站（教高函〔2026〕26号）",
+    "href": "http://www.moe.gov.cn/srcsite/A08/s5672/202607/t20260731_1445670.html"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-001-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "nsic-main-higher-edu",
+      "name": "高教主赛道",
+      "task": "设本科生组、研究生组，每组均分创意组、创业组；参赛项目类别包括新工科类、新医科类、新农科类、新文科类、人工智能+，并含中国港澳台及国际项目。",
+      "entry": {
+        "href": "https://cy.ncss.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "教育部《关于举办中国国际大学生创新大赛（2026）的通知》及大赛官网",
+        "href": "http://www.moe.gov.cn/srcsite/A08/s5672/202607/t20260731_1445670.html"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "nsic-main-red-travel",
+      "name": "“青年红色筑梦之旅”赛道",
+      "task": "设公益组、创意组、创业组；项目方向包括现代农业、制造业、信息技术服务、文化创意服务、社会服务。",
+      "entry": {
+        "href": "https://cy.ncss.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "教育部《关于举办中国国际大学生创新大赛（2026）的通知》及大赛官网",
+        "href": "http://www.moe.gov.cn/srcsite/A08/s5672/202607/t20260731_1445670.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "nsic-main-vocational",
+      "name": "职教赛道",
+      "task": "设创意组、创业组；参赛类别包括创新类、商业类、工匠类。",
+      "entry": {
+        "href": "https://cy.ncss.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "教育部《关于举办中国国际大学生创新大赛（2026）的通知》及大赛官网",
+        "href": "http://www.moe.gov.cn/srcsite/A08/s5672/202607/t20260731_1445670.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "nsic-main-industry",
+      "name": "产业赛道",
+      "task": "设企业命题组（产教协同创新组、区域特色产业组、国产操作系统软件组）和成果转化组；2026 年总决赛该赛道计划产生 650 个入围项目。",
+      "entry": {
+        "href": "https://cy.ncss.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "教育部《关于举办中国国际大学生创新大赛（2026）的通知》及大赛官网",
+        "href": "http://www.moe.gov.cn/srcsite/A08/s5672/202607/t20260731_1445670.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "nsic-main-sprout",
+      "name": "萌芽赛道",
+      "task": "大赛单列的创新项目赛道，不适用校级初赛、省级复赛三级赛制；2026 年总决赛计划产生 200 个入围项目，设置创新潜力奖。",
+      "entry": {
+        "href": "https://cy.ncss.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "教育部《关于举办中国国际大学生创新大赛（2026）的通知》及大赛官网",
+        "href": "http://www.moe.gov.cn/srcsite/A08/s5672/202607/t20260731_1445670.html"
+      },
+      "modules": [],
       "override": ""
     }
   ],
@@ -61,7 +128,23 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-001",
-              "trackId": "catalog-analysis-2023-main-001-status"
+              "trackId": "nsic-main-higher-edu"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-001",
+              "trackId": "nsic-main-red-travel"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-001",
+              "trackId": "nsic-main-vocational"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-001",
+              "trackId": "nsic-main-industry"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-001",
+              "trackId": "nsic-main-sprout"
             }
           ]
         },
@@ -102,7 +185,23 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-001",
-              "trackId": "catalog-analysis-2023-main-001-status"
+              "trackId": "nsic-main-higher-edu"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-001",
+              "trackId": "nsic-main-red-travel"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-001",
+              "trackId": "nsic-main-vocational"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-001",
+              "trackId": "nsic-main-industry"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-001",
+              "trackId": "nsic-main-sprout"
             }
           ],
           "attachmentKinds": [
@@ -125,16 +224,105 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-001",
-        "trackId": "catalog-analysis-2023-main-001-status",
+        "trackId": "nsic-main-higher-edu",
         "aliases": [
-          "中国国际“互联网+”大学生创新创业大赛 赛事信息"
+          "高教主赛道",
+          "nsic-main-higher-edu"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-001",
+        "trackId": "nsic-main-red-travel",
+        "aliases": [
+          "“青年红色筑梦之旅”赛道",
+          "nsic-main-red-travel"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-001",
+        "trackId": "nsic-main-vocational",
+        "aliases": [
+          "职教赛道",
+          "nsic-main-vocational"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-001",
+        "trackId": "nsic-main-industry",
+        "aliases": [
+          "产业赛道",
+          "nsic-main-industry"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-001",
+        "trackId": "nsic-main-sprout",
+        "aliases": [
+          "萌芽赛道",
+          "nsic-main-sprout"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-001",
-        "trackId": "catalog-analysis-2023-main-001-status",
+        "trackId": "nsic-main-higher-edu",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-001-official",
+          "catalog-analysis-2023-main-001-sheet-evidence"
+        ],
+        "urls": [
+          "https://cy.ncss.cn/userhome",
+          "http://kw.beijing.gov.cn/xwdt/kcyx/kcyxkchd/202610/t20261029_4922968.html"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-001",
+        "trackId": "nsic-main-red-travel",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-001-official",
+          "catalog-analysis-2023-main-001-sheet-evidence"
+        ],
+        "urls": [
+          "https://cy.ncss.cn/userhome",
+          "http://kw.beijing.gov.cn/xwdt/kcyx/kcyxkchd/202610/t20261029_4922968.html"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-001",
+        "trackId": "nsic-main-vocational",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-001-official",
+          "catalog-analysis-2023-main-001-sheet-evidence"
+        ],
+        "urls": [
+          "https://cy.ncss.cn/userhome",
+          "http://kw.beijing.gov.cn/xwdt/kcyx/kcyxkchd/202610/t20261029_4922968.html"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-001",
+        "trackId": "nsic-main-industry",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-001-official",
+          "catalog-analysis-2023-main-001-sheet-evidence"
+        ],
+        "urls": [
+          "https://cy.ncss.cn/userhome",
+          "http://kw.beijing.gov.cn/xwdt/kcyx/kcyxkchd/202610/t20261029_4922968.html"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-001",
+        "trackId": "nsic-main-sprout",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-001-official",
@@ -147,5 +335,10 @@
         "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
       }
     ]
-  }
+  },
+  "stats": [
+    "2026",
+    "5 个赛道",
+    "2027 待官方通知"
+  ]
 }

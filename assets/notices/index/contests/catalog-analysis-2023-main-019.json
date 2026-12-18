@@ -2,25 +2,698 @@
   "id": "catalog-analysis-2023-main-019",
   "name": "全国大学生机器人大赛（RoboMaster、RoboCon）",
   "domain": "www.robocon.org.cn",
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026–2027 赛道与官方赛程已收录（ROBOCON、ROBOMASTER）",
+  "summary": "按全国大学生机器人大赛官方架构收录ROBOCON与ROBOMASTER两大赛事。ROBOCON：2026年第二十五届设武林探秘、仿生足式挑战赛、沙排之王三个赛项，2026年7月9日至16日在南京理工大学江阴校区比赛；2027年第二十六届设“女娲补天”机器人竞技赛及技能赛、足式机器人挑战赛（含障碍赛和任务赛）、“沙排之王”机器人排球挑战赛、智慧农业“长乐未秧”任务赛与“五谷丰登”对抗赛四个赛项，预报名至2027年1月31日、正式报名至2027年3月30日，前三个赛项2027年6月12日至18日在济南举行、智慧农业赛项6月4日至8日在潍坊科技学院体育馆举行。ROBOMASTER：2026赛季高校联盟赛9站点于2026年3月19日至4月5日分三期举行，超级对抗赛区域赛于5月10日至6月2日分南部/东部/北部赛区举行，全国总决赛2026年8月9日在深圳收官；2027赛季官方通知仅公布高校联盟赛、超级对抗赛区域赛与全国总决赛的宏观阶段，具体排期以官方后续细则为准。",
   "stats": [
-    "附件1 · 2023 竞赛目录",
-    "全国目录",
-    "第 19 项"
+    "2026–2027",
+    "6 个赛道",
+    "ROBOCON + ROBOMASTER",
+    "官方来源"
   ],
   "entry": {
-    "href": "https://www.robocon.org.cn/sys-index/",
-    "label": "打开官网"
+    "href": "https://www.robocon.org.cn/",
+    "label": "打开ROBOCON官网"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-019-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "robocon-arena",
+      "name": "ROBOCON机器人竞技赛",
+      "task": "ROBOCON赛事核心赛项：第二十五届（2026）为“武林探秘”，第二十六届（2027）为“女娲补天”机器人竞技赛及技能赛；面向全日制普通高等学校在校研究生、本科生、专科生，按官方规则设计机器人完成竞技与技能任务。",
+      "entry": {
+        "href": "https://www.robocon.org.cn/",
+        "label": "打开ROBOCON官网"
+      },
+      "source": {
+        "label": "关于举办第二十六届全国大学生机器人大赛ROBOCON暨ABU ROBOCON 2027国内选拔赛的通知",
+        "href": "https://www.robocon.org.cn/sys-nd/141.html"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "通过中期检查队伍的线上报名（截止2026年6月10日23:59）",
+            "phaseId": "robocon-arena--registration",
+            "noticeId": "catalog-analysis-2023-main-019-curated-2026-robocon",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-019-curated-2026-robocon#robocon-arena--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://30049936.s21i.faiusr.com/61/1/ABUIABA9GAAgqf6I0QYo7-ypugI.pdf#page=2",
+              "label": "第二十五届全国大学生机器人大赛ROBOCON比赛通知PDF（2026-06-05，第2页）",
+              "excerpt": "1.报名时间：自本通知发布之日起至2026年6月10日23点59分止（逾期不予受理）。",
+              "page": 2
+            },
+            "at": "2026-06-10T23:59:00+08:00",
+            "text": "报名时间：自本通知发布之日起至2026年6月10日23:59止；仅面向通过中期检查的队伍"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国赛暨ABU ROBOCON 2026国内选拔赛（2026年7月9日至16日，南京理工大学江阴校区）",
+            "phaseId": "robocon-arena--national",
+            "noticeId": "catalog-analysis-2023-main-019-curated-2026-robocon",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-019-curated-2026-robocon#robocon-arena--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://30049936.s21i.faiusr.com/61/1/ABUIABA9GAAgqf6I0QYo7-ypugI.pdf#page=1",
+              "label": "第二十五届全国大学生机器人大赛ROBOCON比赛通知PDF（2026-06-05，第1页）",
+              "excerpt": "比赛时间：2026年7月9日至16日 比赛地点：南京理工大学江阴校区（江苏省无锡市江阴市临港经济开发区福星路8号）",
+              "page": 1
+            },
+            "start": "2026-07-09",
+            "end": "2026-07-16"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "预报名（自2026年12月16日通知发布之日起至2027年1月31日）",
+            "phaseId": "robocon-arena--registration",
+            "noticeId": "catalog-analysis-2023-main-019-curated-2027-robocon",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-019-curated-2027-robocon#robocon-arena--registration",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://30049936.s21i.faiusr.com/61/1/ABUIABA9GAAg_pOJ2QYok_qZ9wM.pdf#page=2",
+              "label": "关于举办第二十六届全国大学生机器人大赛ROBOCON暨ABU ROBOCON 2027国内选拔赛的通知PDF（2026-12-16，第2页）",
+              "excerpt": "1)预报名：自本通知发布之日起至2027年1月31日。",
+              "page": 2
+            },
+            "end": "2027-01-31",
+            "text": "预报名：自本通知发布之日起至2027年1月31日"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "正式报名（截止2027年3月30日，中期检查材料提交时间同步截止）",
+            "phaseId": "robocon-arena--registration-2",
+            "noticeId": "catalog-analysis-2023-main-019-curated-2027-robocon",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-019-curated-2027-robocon#robocon-arena--registration-2",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://30049936.s21i.faiusr.com/61/1/ABUIABA9GAAg_pOJ2QYok_qZ9wM.pdf#page=2",
+              "label": "关于举办第二十六届全国大学生机器人大赛ROBOCON暨ABU ROBOCON 2027国内选拔赛的通知PDF（2026-12-16，第2页）",
+              "excerpt": "2)正式报名：2027年3月30日截止（中期检查材料提交时间同步截止）。",
+              "page": 2
+            },
+            "date": "2027-03-30",
+            "text": "正式报名：2027年3月30日截止，中期检查材料提交时间同步截止"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "“女娲补天”机器人竞技赛及技能赛（2027年6月12日至18日，山东省体育中心篮球馆）",
+            "phaseId": "robocon-arena--national",
+            "noticeId": "catalog-analysis-2023-main-019-curated-2027-robocon",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-019-curated-2027-robocon#robocon-arena--national",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://30049936.s21i.faiusr.com/61/1/ABUIABA9GAAg_pOJ2QYok_qZ9wM.pdf#page=2",
+              "label": "关于举办第二十六届全国大学生机器人大赛ROBOCON暨ABU ROBOCON 2027国内选拔赛的通知PDF（2026-12-16，第2页）",
+              "excerpt": "“女娲补天”机器人竞技赛及技能赛 2027年6月12日至6月18日 山东省体育中心篮球馆，济南市市中区经十路20286号",
+              "page": 2
+            },
+            "start": "2027-06-12",
+            "end": "2027-06-18"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-019-curated-2026-robocon",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-019-curated-2026-robocon#robocon-arena--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-019-curated-2026-robocon",
+          "catalog-analysis-2023-main-019-curated-2027-robocon"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "robocon-footed",
+      "name": "ROBOCON足式机器人挑战赛",
+      "task": "ROBOCON赛事赛项：第二十五届（2026）官方名为“仿生足式挑战赛”，第二十六届（2027）官方名为“足式机器人挑战赛（含障碍赛和任务赛）”，面向高校在校学生开展足式机器人竞技。",
+      "entry": {
+        "href": "https://www.robocon.org.cn/",
+        "label": "打开ROBOCON官网"
+      },
+      "source": {
+        "label": "关于举办第二十六届全国大学生机器人大赛ROBOCON暨ABU ROBOCON 2027国内选拔赛的通知",
+        "href": "https://www.robocon.org.cn/sys-nd/141.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "通过中期检查队伍的线上报名（截止2026年6月10日23:59）",
+            "phaseId": "robocon-footed--registration",
+            "noticeId": "catalog-analysis-2023-main-019-curated-2026-robocon",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-019-curated-2026-robocon#robocon-footed--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://30049936.s21i.faiusr.com/61/1/ABUIABA9GAAgqf6I0QYo7-ypugI.pdf#page=2",
+              "label": "第二十五届全国大学生机器人大赛ROBOCON比赛通知PDF（2026-06-05，第2页）",
+              "excerpt": "1.报名时间：自本通知发布之日起至2026年6月10日23点59分止（逾期不予受理）。",
+              "page": 2
+            },
+            "at": "2026-06-10T23:59:00+08:00",
+            "text": "报名时间：自本通知发布之日起至2026年6月10日23:59止；仅面向通过中期检查的队伍"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国赛暨ABU ROBOCON 2026国内选拔赛（2026年7月9日至16日，南京理工大学江阴校区）",
+            "phaseId": "robocon-footed--national",
+            "noticeId": "catalog-analysis-2023-main-019-curated-2026-robocon",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-019-curated-2026-robocon#robocon-footed--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://30049936.s21i.faiusr.com/61/1/ABUIABA9GAAgqf6I0QYo7-ypugI.pdf#page=1",
+              "label": "第二十五届全国大学生机器人大赛ROBOCON比赛通知PDF（2026-06-05，第1页）",
+              "excerpt": "比赛时间：2026年7月9日至16日 比赛地点：南京理工大学江阴校区（江苏省无锡市江阴市临港经济开发区福星路8号）",
+              "page": 1
+            },
+            "start": "2026-07-09",
+            "end": "2026-07-16"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "预报名（自2026年12月16日通知发布之日起至2027年1月31日）",
+            "phaseId": "robocon-footed--registration",
+            "noticeId": "catalog-analysis-2023-main-019-curated-2027-robocon",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-019-curated-2027-robocon#robocon-footed--registration",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://30049936.s21i.faiusr.com/61/1/ABUIABA9GAAg_pOJ2QYok_qZ9wM.pdf#page=2",
+              "label": "关于举办第二十六届全国大学生机器人大赛ROBOCON暨ABU ROBOCON 2027国内选拔赛的通知PDF（2026-12-16，第2页）",
+              "excerpt": "1)预报名：自本通知发布之日起至2027年1月31日。",
+              "page": 2
+            },
+            "end": "2027-01-31",
+            "text": "预报名：自本通知发布之日起至2027年1月31日"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "正式报名（截止2027年3月30日，中期检查材料提交时间同步截止）",
+            "phaseId": "robocon-footed--registration-2",
+            "noticeId": "catalog-analysis-2023-main-019-curated-2027-robocon",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-019-curated-2027-robocon#robocon-footed--registration-2",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://30049936.s21i.faiusr.com/61/1/ABUIABA9GAAg_pOJ2QYok_qZ9wM.pdf#page=2",
+              "label": "关于举办第二十六届全国大学生机器人大赛ROBOCON暨ABU ROBOCON 2027国内选拔赛的通知PDF（2026-12-16，第2页）",
+              "excerpt": "2)正式报名：2027年3月30日截止（中期检查材料提交时间同步截止）。",
+              "page": 2
+            },
+            "date": "2027-03-30",
+            "text": "正式报名：2027年3月30日截止，中期检查材料提交时间同步截止"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "足式机器人挑战赛（含障碍赛和任务赛，2027年6月12日至18日，济南市全民健身中心）",
+            "phaseId": "robocon-footed--national",
+            "noticeId": "catalog-analysis-2023-main-019-curated-2027-robocon",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-019-curated-2027-robocon#robocon-footed--national",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://30049936.s21i.faiusr.com/61/1/ABUIABA9GAAg_pOJ2QYok_qZ9wM.pdf#page=2",
+              "label": "关于举办第二十六届全国大学生机器人大赛ROBOCON暨ABU ROBOCON 2027国内选拔赛的通知PDF（2026-12-16，第2页）",
+              "excerpt": "足式机器人挑战赛(含障碍赛和任务赛) 2027年6月12日至6月18日 济南市全民健身中心，济南市经十路19166号",
+              "page": 2
+            },
+            "start": "2027-06-12",
+            "end": "2027-06-18"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-019-curated-2026-robocon",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-019-curated-2026-robocon#robocon-footed--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-019-curated-2026-robocon",
+          "catalog-analysis-2023-main-019-curated-2027-robocon"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "robocon-volleyball",
+      "name": "ROBOCON机器人排球挑战赛",
+      "task": "ROBOCON赛事赛项“沙排之王”：第二十五届（2026）赛项名为“沙排之王”，第二十六届（2027）官方名为“沙排之王”机器人排球挑战赛。",
+      "entry": {
+        "href": "https://www.robocon.org.cn/",
+        "label": "打开ROBOCON官网"
+      },
+      "source": {
+        "label": "关于举办第二十六届全国大学生机器人大赛ROBOCON暨ABU ROBOCON 2027国内选拔赛的通知",
+        "href": "https://www.robocon.org.cn/sys-nd/141.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "通过中期检查队伍的线上报名（截止2026年6月10日23:59）",
+            "phaseId": "robocon-volleyball--registration",
+            "noticeId": "catalog-analysis-2023-main-019-curated-2026-robocon",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-019-curated-2026-robocon#robocon-volleyball--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://30049936.s21i.faiusr.com/61/1/ABUIABA9GAAgqf6I0QYo7-ypugI.pdf#page=2",
+              "label": "第二十五届全国大学生机器人大赛ROBOCON比赛通知PDF（2026-06-05，第2页）",
+              "excerpt": "1.报名时间：自本通知发布之日起至2026年6月10日23点59分止（逾期不予受理）。",
+              "page": 2
+            },
+            "at": "2026-06-10T23:59:00+08:00",
+            "text": "报名时间：自本通知发布之日起至2026年6月10日23:59止；仅面向通过中期检查的队伍"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国赛暨ABU ROBOCON 2026国内选拔赛（2026年7月9日至16日，南京理工大学江阴校区）",
+            "phaseId": "robocon-volleyball--national",
+            "noticeId": "catalog-analysis-2023-main-019-curated-2026-robocon",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-019-curated-2026-robocon#robocon-volleyball--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://30049936.s21i.faiusr.com/61/1/ABUIABA9GAAgqf6I0QYo7-ypugI.pdf#page=1",
+              "label": "第二十五届全国大学生机器人大赛ROBOCON比赛通知PDF（2026-06-05，第1页）",
+              "excerpt": "比赛时间：2026年7月9日至16日 比赛地点：南京理工大学江阴校区（江苏省无锡市江阴市临港经济开发区福星路8号）",
+              "page": 1
+            },
+            "start": "2026-07-09",
+            "end": "2026-07-16"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "预报名（自2026年12月16日通知发布之日起至2027年1月31日）",
+            "phaseId": "robocon-volleyball--registration",
+            "noticeId": "catalog-analysis-2023-main-019-curated-2027-robocon",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-019-curated-2027-robocon#robocon-volleyball--registration",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://30049936.s21i.faiusr.com/61/1/ABUIABA9GAAg_pOJ2QYok_qZ9wM.pdf#page=2",
+              "label": "关于举办第二十六届全国大学生机器人大赛ROBOCON暨ABU ROBOCON 2027国内选拔赛的通知PDF（2026-12-16，第2页）",
+              "excerpt": "1)预报名：自本通知发布之日起至2027年1月31日。",
+              "page": 2
+            },
+            "end": "2027-01-31",
+            "text": "预报名：自本通知发布之日起至2027年1月31日"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "正式报名（截止2027年3月30日，中期检查材料提交时间同步截止）",
+            "phaseId": "robocon-volleyball--registration-2",
+            "noticeId": "catalog-analysis-2023-main-019-curated-2027-robocon",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-019-curated-2027-robocon#robocon-volleyball--registration-2",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://30049936.s21i.faiusr.com/61/1/ABUIABA9GAAg_pOJ2QYok_qZ9wM.pdf#page=2",
+              "label": "关于举办第二十六届全国大学生机器人大赛ROBOCON暨ABU ROBOCON 2027国内选拔赛的通知PDF（2026-12-16，第2页）",
+              "excerpt": "2)正式报名：2027年3月30日截止（中期检查材料提交时间同步截止）。",
+              "page": 2
+            },
+            "date": "2027-03-30",
+            "text": "正式报名：2027年3月30日截止，中期检查材料提交时间同步截止"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "“沙排之王”机器人排球挑战赛（2027年6月12日至18日，山东省体育中心羽毛球馆）",
+            "phaseId": "robocon-volleyball--national",
+            "noticeId": "catalog-analysis-2023-main-019-curated-2027-robocon",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-019-curated-2027-robocon#robocon-volleyball--national",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://30049936.s21i.faiusr.com/61/1/ABUIABA9GAAg_pOJ2QYok_qZ9wM.pdf#page=2",
+              "label": "关于举办第二十六届全国大学生机器人大赛ROBOCON暨ABU ROBOCON 2027国内选拔赛的通知PDF（2026-12-16，第2页）",
+              "excerpt": "“沙排之王”机器人排球挑战赛 2027年6月12日至6月18日 山东省体育中心羽毛球馆，济南市市中区经十路20286号",
+              "page": 2
+            },
+            "start": "2027-06-12",
+            "end": "2027-06-18"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-019-curated-2026-robocon",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-019-curated-2026-robocon#robocon-volleyball--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-019-curated-2026-robocon",
+          "catalog-analysis-2023-main-019-curated-2027-robocon"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "robocon-smart-agriculture",
+      "name": "ROBOCON智慧农业机器人赛",
+      "task": "第二十六届（2027）ROBOCON赛事官方设置的第四个赛项：包含智慧农业“长乐未秧”机器人任务赛和智慧农业“五谷丰登”机器人对抗赛，2027年6月4日至8日在潍坊科技学院体育馆举行；2026年第二十五届未设该赛项。",
+      "entry": {
+        "href": "https://www.robocon.org.cn/",
+        "label": "打开ROBOCON官网"
+      },
+      "source": {
+        "label": "关于举办第二十六届全国大学生机器人大赛ROBOCON暨ABU ROBOCON 2027国内选拔赛的通知",
+        "href": "https://www.robocon.org.cn/sys-nd/141.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "预报名（自2026年12月16日通知发布之日起至2027年1月31日）",
+            "phaseId": "robocon-smart-agriculture--registration",
+            "noticeId": "catalog-analysis-2023-main-019-curated-2027-robocon",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-019-curated-2027-robocon#robocon-smart-agriculture--registration",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://30049936.s21i.faiusr.com/61/1/ABUIABA9GAAg_pOJ2QYok_qZ9wM.pdf#page=2",
+              "label": "关于举办第二十六届全国大学生机器人大赛ROBOCON暨ABU ROBOCON 2027国内选拔赛的通知PDF（2026-12-16，第2页）",
+              "excerpt": "1)预报名：自本通知发布之日起至2027年1月31日。",
+              "page": 2
+            },
+            "end": "2027-01-31",
+            "text": "预报名：自本通知发布之日起至2027年1月31日"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "正式报名（截止2027年3月30日，中期检查材料提交时间同步截止）",
+            "phaseId": "robocon-smart-agriculture--registration-2",
+            "noticeId": "catalog-analysis-2023-main-019-curated-2027-robocon",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-019-curated-2027-robocon#robocon-smart-agriculture--registration-2",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://30049936.s21i.faiusr.com/61/1/ABUIABA9GAAg_pOJ2QYok_qZ9wM.pdf#page=2",
+              "label": "关于举办第二十六届全国大学生机器人大赛ROBOCON暨ABU ROBOCON 2027国内选拔赛的通知PDF（2026-12-16，第2页）",
+              "excerpt": "2)正式报名：2027年3月30日截止（中期检查材料提交时间同步截止）。",
+              "page": 2
+            },
+            "date": "2027-03-30",
+            "text": "正式报名：2027年3月30日截止，中期检查材料提交时间同步截止"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "智慧农业“长乐未秧”机器人任务赛、智慧农业“五谷丰登”机器人对抗赛（2027年6月4日至8日，潍坊科技学院体育馆）",
+            "phaseId": "robocon-smart-agriculture--national",
+            "noticeId": "catalog-analysis-2023-main-019-curated-2027-robocon",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-019-curated-2027-robocon#robocon-smart-agriculture--national",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://30049936.s21i.faiusr.com/61/1/ABUIABA9GAAg_pOJ2QYok_qZ9wM.pdf#page=2",
+              "label": "关于举办第二十六届全国大学生机器人大赛ROBOCON暨ABU ROBOCON 2027国内选拔赛的通知PDF（2026-12-16，第2页）",
+              "excerpt": "智慧农业“长乐未秧”机器人任务赛；智慧农业“五谷丰登”机器人对抗赛 2027年6月4日至6月8日 潍坊科技学院体育馆，山东省寿光市金光街1299号",
+              "page": 2
+            },
+            "start": "2027-06-04",
+            "end": "2027-06-08"
+          }
+        ],
+        "examStart": "2027-06-04",
+        "examEnd": "2027-06-08",
+        "noticeId": "catalog-analysis-2023-main-019-curated-2027-robocon",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-019-curated-2027-robocon#robocon-smart-agriculture--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-019-curated-2027-robocon"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "robomaster-rmuc",
+      "name": "ROBOMASTER超级对抗赛（RMUC）",
+      "task": "全国大学生机器人大赛ROBOMASTER赛事下设的两项赛事之一。第二十五届（2026赛季）每校仅允许一支队伍报名参加超级对抗赛，赛事分校内赛、区域赛、全国赛（复活赛与总决赛）；第二十六届（2027赛季）技术评审通过后方可获得区域赛名额，各赛区具体排期及晋级名额分配规则以官方后续细则为准。",
+      "entry": {
+        "href": "https://www.robomaster.com/zh-CN/",
+        "label": "打开ROBOMASTER官网"
+      },
+      "source": {
+        "label": "关于举办第二十六届全国大学生机器人大赛ROBOMASTER赛事的通知（RoboMaster官网）",
+        "href": "https://www.robomaster.com/zh-CN/resource/pages/announcement/1933"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "超级对抗赛·区域赛南部赛区（2026年5月10日-5月17日，湖南省长沙市湖南贺龙体育馆）",
+            "phaseId": "robomaster-rmuc--competition",
+            "noticeId": "catalog-analysis-2023-main-019-curated-2026-robomaster-rmuc-regions",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-019-curated-2026-robomaster-rmuc-regions#robomaster-rmuc--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.robomaster.com/zh-CN/resource/pages/announcement/1910",
+              "label": "RoboMaster官方公告：RoboMaster 2026机甲大师超级对抗赛·区域赛参赛反馈（2026-04-08）",
+              "excerpt": "2026年5月10日-5月17日 南部赛区 32支/赛区 湖南省长沙市 湖南贺龙体育馆 长沙理工大学"
+            },
+            "start": "2026-05-10",
+            "end": "2026-05-17"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "超级对抗赛·区域赛东部赛区（2026年5月18日-5月25日，山东省济南市济南奥体中心体育馆）",
+            "phaseId": "robomaster-rmuc--competition-2",
+            "noticeId": "catalog-analysis-2023-main-019-curated-2026-robomaster-rmuc-regions",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-019-curated-2026-robomaster-rmuc-regions#robomaster-rmuc--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.robomaster.com/zh-CN/resource/pages/announcement/1910",
+              "label": "RoboMaster官方公告：RoboMaster 2026机甲大师超级对抗赛·区域赛参赛反馈（2026-04-08）",
+              "excerpt": "2026年5月18日-5月25日 东部赛区 山东省济南市 济南奥体中心体育馆 齐鲁工业大学"
+            },
+            "start": "2026-05-18",
+            "end": "2026-05-25"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "超级对抗赛·区域赛北部赛区（2026年5月26日-6月2日，辽宁省沈阳市东北大学刘长春体育馆）",
+            "phaseId": "robomaster-rmuc--competition-3",
+            "noticeId": "catalog-analysis-2023-main-019-curated-2026-robomaster-rmuc-regions",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-019-curated-2026-robomaster-rmuc-regions#robomaster-rmuc--competition-3",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.robomaster.com/zh-CN/resource/pages/announcement/1910",
+              "label": "RoboMaster官方公告：RoboMaster 2026机甲大师超级对抗赛·区域赛参赛反馈（2026-04-08）",
+              "excerpt": "2026年5月26日-6月2日 北部赛区 辽宁省沈阳市 东北大学刘长春体育馆 东北大学"
+            },
+            "start": "2026-05-26",
+            "end": "2026-06-02"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛·深圳（2026年8月9日收官）",
+            "phaseId": "robomaster-rmuc--national",
+            "noticeId": "catalog-analysis-2023-main-019-curated-2026-robomaster-rmuc-final",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-019-curated-2026-robomaster-rmuc-final#robomaster-rmuc--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.robomaster.com/zh-CN/resource/pages/announcement/1935",
+              "label": "RoboMaster官网新闻：RoboMaster 2026机甲大师超级对抗赛·全国总决赛收官",
+              "excerpt": "第二十五届全国大学生机器人大赛——RoboMaster 2026机甲大师超级对抗赛·全国赛8月9日在深圳收官，东北大学TDT战队获得全国总冠军"
+            },
+            "date": "2026-08-09",
+            "text": "官方新闻称全国赛8月9日在深圳收官；仅收官日期，开赛日期未据此推断"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "超级对抗赛·区域赛（各赛区具体排期及晋级名额分配规则待官方后续细则）",
+            "phaseId": "robomaster-rmuc--competition",
+            "noticeId": "catalog-analysis-2023-main-019-curated-2027-robomaster",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-019-curated-2027-robomaster#robomaster-rmuc--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "ocr",
+              "locator": "https://terra-1-g.djicdn.com/b2a076471c6c4b72b574a977334d3e05/%E5%85%B3%E4%BA%8E%E4%B8%BE%E5%8A%9E%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AD%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9B%20ROBOMASTER%20%E8%B5%9B%E4%BA%8B%E7%9A%84%E9%80%9A%E7%9F%A5.pdf#page=2",
+              "label": "关于举办第二十六届全国大学生机器人大赛ROBOMASTER赛事的通知PDF（2026-10-22，第2页；官方PDF内嵌图像文字经OCR并逐句核对页面）",
+              "excerpt": "超级对抗赛将划分多个大赛区开展区域赛。各参赛队伍需通过前期的技术评审体系方可获得区域赛的参赛名额。各赛区的具体排期及晋级名额分配规则，以官方后续公布的细则为准。",
+              "page": 2
+            },
+            "text": "2027赛季超级对抗赛将划分多个大赛区开展区域赛；各参赛队伍需通过前期技术评审方可获得区域赛参赛名额；各赛区具体排期及晋级名额分配规则以官方后续公布的细则为准（通知发布时未公布日期）"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "超级对抗赛·全国总决赛（具体排期及参赛地点待官方后续细则）",
+            "phaseId": "robomaster-rmuc--national",
+            "noticeId": "catalog-analysis-2023-main-019-curated-2027-robomaster",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-019-curated-2027-robomaster#robomaster-rmuc--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "ocr",
+              "locator": "https://terra-1-g.djicdn.com/b2a076471c6c4b72b574a977334d3e05/%E5%85%B3%E4%BA%8E%E4%B8%BE%E5%8A%9E%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AD%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9B%20ROBOMASTER%20%E8%B5%9B%E4%BA%8B%E7%9A%84%E9%80%9A%E7%9F%A5.pdf#page=2",
+              "label": "关于举办第二十六届全国大学生机器人大赛ROBOMASTER赛事的通知PDF（2026-10-22，第2页；官方PDF内嵌图像文字经OCR并逐句核对页面）",
+              "excerpt": "全国总决赛，将按赛事实际情况，根据区域赛的排名确定全国总决赛的参赛名单。全国总决赛的具体排期及参赛地点，以官方后续公布的细则为准。",
+              "page": 2
+            },
+            "text": "2027赛季全国总决赛将按赛事实际情况根据区域赛排名确定参赛名单；具体排期及参赛地点以官方后续公布的细则为准（通知发布时未公布日期）"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-019-curated-2026-robomaster-rmuc-regions",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-019-curated-2026-robomaster-rmuc-regions#robomaster-rmuc--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-main-019-curated-2026-robomaster-rmuc-regions",
+          "catalog-analysis-2023-main-019-curated-2026-robomaster-rmuc-final",
+          "catalog-analysis-2023-main-019-curated-2027-robomaster"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "robomaster-rmul",
+      "name": "ROBOMASTER高校联盟赛（RMUL）",
+      "task": "全国大学生机器人大赛ROBOMASTER赛事下设的两项赛事之一。第二十五届（2026赛季）高校联盟赛含3V3对抗赛、步兵对抗赛、工程挑战赛三个项目，在全国设9个站点举行；第二十六届（2027赛季）将在全国设立多个区域性比赛站点，各站点具体举办日期、比赛场馆及详细赛程以官方后续发布的细则为准。",
+      "entry": {
+        "href": "https://www.robomaster.com/zh-CN/",
+        "label": "打开ROBOMASTER官网"
+      },
+      "source": {
+        "label": "关于举办第二十六届全国大学生机器人大赛ROBOMASTER赛事的通知（RoboMaster官网）",
+        "href": "https://www.robomaster.com/zh-CN/resource/pages/announcement/1933"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "高校联盟赛·安徽站、华南站、山东站（2026年3月19日-3月22日）",
+            "phaseId": "robomaster-rmul--competition",
+            "noticeId": "catalog-analysis-2023-main-019-curated-2026-robomaster-rmul",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-019-curated-2026-robomaster-rmul#robomaster-rmul--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.robomaster.com/zh-CN/resource/pages/announcement/1903",
+              "label": "RoboMaster官方公告：RoboMaster 2026机甲大师高校联盟赛参赛反馈须知（2026-01-28）",
+              "excerpt": "2026年3月19日-3月22日 安徽站 安徽省合肥市 瑶海全民健身中心体育馆 中国科学技术大学 华南站 广东省珠海市 北京理工大学（珠海）文体中心 北京理工大学（珠海） 山东站 山东省济南市 齐鲁工业大学艺体中心体育馆 齐鲁工业大学"
+            },
+            "start": "2026-03-19",
+            "end": "2026-03-22"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "高校联盟赛·重庆站、东北站、江苏站（2026年3月26日-3月29日）",
+            "phaseId": "robomaster-rmul--competition-2",
+            "noticeId": "catalog-analysis-2023-main-019-curated-2026-robomaster-rmul",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-019-curated-2026-robomaster-rmul#robomaster-rmul--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.robomaster.com/zh-CN/resource/pages/announcement/1903",
+              "label": "RoboMaster官方公告：RoboMaster 2026机甲大师高校联盟赛参赛反馈须知（2026-01-28）",
+              "excerpt": "2026年3月26日-3月29日 重庆站 重庆市 重庆大学科学城校区虎溪校园体育中心 重庆大学 东北站 辽宁省沈阳市 沈阳理工大学文体E馆 沈阳理工大学 江苏站 江苏省江阴市 江阴体育馆 南京理工大学"
+            },
+            "start": "2026-03-26",
+            "end": "2026-03-29"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "高校联盟赛·华北站、上海站、四川站（2026年4月2日-4月5日）",
+            "phaseId": "robomaster-rmul--competition-3",
+            "noticeId": "catalog-analysis-2023-main-019-curated-2026-robomaster-rmul",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-019-curated-2026-robomaster-rmul#robomaster-rmul--competition-3",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.robomaster.com/zh-CN/resource/pages/announcement/1903",
+              "label": "RoboMaster官方公告：RoboMaster 2026机甲大师高校联盟赛参赛反馈须知（2026-01-28）",
+              "excerpt": "2026年4月2日-4月5日 华北站 内蒙古自治区包头市 内蒙古科技大学西区体育馆 内蒙古科技大学 上海站 上海市 上海工程技术大学（松江校区）体育馆 上海工程技术大学 四川站 四川省成都市 成都大学体育馆 成都大学"
+            },
+            "start": "2026-04-02",
+            "end": "2026-04-05"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "高校联盟赛（各站点具体举办日期、比赛场馆及详细赛程待官方后续细则）",
+            "phaseId": "robomaster-rmul--competition",
+            "noticeId": "catalog-analysis-2023-main-019-curated-2027-robomaster",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-019-curated-2027-robomaster#robomaster-rmul--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "ocr",
+              "locator": "https://terra-1-g.djicdn.com/b2a076471c6c4b72b574a977334d3e05/%E5%85%B3%E4%BA%8E%E4%B8%BE%E5%8A%9E%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AD%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9B%20ROBOMASTER%20%E8%B5%9B%E4%BA%8B%E7%9A%84%E9%80%9A%E7%9F%A5.pdf#page=2",
+              "label": "关于举办第二十六届全国大学生机器人大赛ROBOMASTER赛事的通知PDF（2026-10-22，第2页；官方PDF内嵌图像文字经OCR并逐句核对页面）",
+              "excerpt": "高校联盟赛将在全国设立多个区域性比赛站点，下沉至各高校举办。各参赛队伍需通过前期的技术评审体系，并根据组委会发布的站点划分规则参赛。各站点的具体举办日期、比赛场馆及详细赛程，以官方后续发布的细则为准。",
+              "page": 2
+            },
+            "text": "2027赛季高校联盟赛将在全国设立多个区域性比赛站点下沉至各高校举办；各站点具体举办日期、比赛场馆及详细赛程以官方后续发布的细则为准（通知发布时未公布日期）"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-019-curated-2026-robomaster-rmul",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-019-curated-2026-robomaster-rmul#robomaster-rmul--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-main-019-curated-2026-robomaster-rmul",
+          "catalog-analysis-2023-main-019-curated-2027-robomaster"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -31,8 +704,8 @@
     }
   ],
   "source": {
-    "label": "届次依据通知",
-    "href": "https://neunews.neu.edu.cn/info/1002/981781.htm"
+    "label": "全国大学生机器人大赛ROBOCON官网（ROBOMASTER为并列赛事，见各赛道官方来源）",
+    "href": "https://www.robocon.org.cn/"
   },
   "catalog": {
     "documentId": "analysis-2023-main",

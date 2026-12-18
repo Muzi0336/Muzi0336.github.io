@@ -2,25 +2,362 @@
   "id": "catalog-analysis-2023-main-017",
   "name": "全国大学生创新创业训练计划年会展示",
   "domain": "jwch.xsyu.edu.cn",
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026（第十九届）赛道与赛程已收录，2027 待官方通知",
+  "summary": "收录第十九届（2026）全国大学生创新年会官方三类赛道：大学生创新学术论文交流（约200篇）、大学生创新创业项目改革成果展示（约250项）、大学生创业推介项目交流（约60项）。中央部委所属高校网上填报推荐材料截止2026年10月23日、各省（区、市）教育厅（教委）截止10月30日；入选项目材料上传截止12月18日；参会会议注册截止12月20日前；年会定于2026年12月25—27日在西南交通大学犀浦校区举行。第二十届（2027）通知尚未发布。",
   "stats": [
-    "附件1 · 2023 竞赛目录",
-    "全国目录",
-    "第 17 项"
+    "2026（第十九届）",
+    "3 个赛道",
+    "官方来源"
   ],
   "entry": {
-    "href": "https://jwch.xsyu.edu.cn/info/1093/3487.htm",
+    "href": "https://www.gjcxcy.cn/",
     "label": "打开官网"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-017-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "cxcynh-academic-paper",
+      "name": "大学生创新学术论文交流",
+      "task": "面向“国创计划”中创新训练项目学生的学术论文（约200篇），以学术报告形式进行学术交流；按学科分10组，每组由专家点评并遴选本组2项优秀论文，共选出20篇优秀论文。",
+      "entry": {
+        "href": "https://www.gjcxcy.cn/PublicColumn/Notice/ea09170f-2f01-4f7f-b34d-ec11441b4779",
+        "label": "查看遴选要求"
+      },
+      "source": {
+        "label": "全国大学生创新年会官网（遴选要求，2026-09-22）",
+        "href": "https://www.gjcxcy.cn/PublicColumn/Notice/ea09170f-2f01-4f7f-b34d-ec11441b4779"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "网上填报推荐项目材料截止（中央部委所属高校，10月23日）",
+            "phaseId": "cxcynh-academic-paper--submission",
+            "noticeId": "catalog-analysis-2023-main-017-curated-2026-preparation",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-017-curated-2026-preparation#cxcynh-academic-paper--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.gjcxcy.cn/PublicColumn/Notice/ea09170e-3609-4ca3-9b9d-aaa79fc04d68",
+              "label": "教育部高教司通知原文（全国大学生创新年会官网，2026-09-22）",
+              "excerpt": "各中央部委所属高校填报截止日期为10月23日，各省（区、市）教育厅（教委）填报截止日期为10月30日。"
+            },
+            "date": "2026-10-23"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "网上填报推荐项目材料截止（各省、区、市教育厅/教委，10月30日）",
+            "phaseId": "cxcynh-academic-paper--submission-2",
+            "noticeId": "catalog-analysis-2023-main-017-curated-2026-preparation",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-017-curated-2026-preparation#cxcynh-academic-paper--submission-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.gjcxcy.cn/PublicColumn/Notice/ea09170e-3609-4ca3-9b9d-aaa79fc04d68",
+              "label": "教育部高教司通知原文（全国大学生创新年会官网，2026-09-22）",
+              "excerpt": "各中央部委所属高校填报截止日期为10月23日，各省（区、市）教育厅（教委）填报截止日期为10月30日。"
+            },
+            "date": "2026-10-30"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "入选项目材料上传截止（国家级大学生创新训练计划平台，12月18日）",
+            "phaseId": "cxcynh-academic-paper--submission",
+            "noticeId": "catalog-analysis-2023-main-017-curated-2026-materials",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-017-curated-2026-materials#cxcynh-academic-paper--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.gjcxcy.cn/PublicColumn/Notice/ea0c0b0e-351f-4c9e-83c4-aedfc92161db",
+              "label": "第十九届国创年会组委会通知原文（全国大学生创新年会官网，2026-12-11）",
+              "excerpt": "上传时间：即日起至12月18日。"
+            },
+            "date": "2026-12-18"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "参会会议注册截止（高校年会管理员为本校参会师生注册，12月20日前）",
+            "phaseId": "cxcynh-academic-paper--registration",
+            "noticeId": "catalog-analysis-2023-main-017-curated-2026-annual-meeting",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-017-curated-2026-annual-meeting#cxcynh-academic-paper--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.gjcxcy.cn/PublicColumn/Notice/ea0c0e12-0901-425f-abc5-68d0b289d446",
+              "label": "第十九届国创年会组委会通知原文（全国大学生创新年会官网，2026-12-14）",
+              "excerpt": "会议注册：请于12月20日前，打开“国家级大学生创新训练计划平台”（http://gjcxcy.bjtu.edu.cn），点击“第十九届全国大学生创新年会项目成果提交和参会注册”栏目后，使用高校年会管理员账号登录进入“参会人员注册”界面，并为本校所有参会师生进行注册。"
+            },
+            "date": "2026-12-20"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "第十九届全国大学生创新年会（西南交通大学犀浦校区）",
+            "phaseId": "cxcynh-academic-paper--national",
+            "noticeId": "catalog-analysis-2023-main-017-curated-2026-annual-meeting",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-017-curated-2026-annual-meeting#cxcynh-academic-paper--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.gjcxcy.cn/PublicColumn/Notice/ea0c0e12-0901-425f-abc5-68d0b289d446",
+              "label": "第十九届国创年会组委会通知原文（全国大学生创新年会官网，2026-12-14）",
+              "excerpt": "第十九届全国大学生创新年会定于2026年12月25-27日在西南交通大学犀浦校区举行，现将有关事项通知如下。"
+            },
+            "start": "2026-12-25",
+            "end": "2026-12-27"
+          }
+        ],
+        "examStart": "2026-12-25",
+        "examEnd": "2026-12-27",
+        "noticeId": "catalog-analysis-2023-main-017-curated-2026-preparation",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-017-curated-2026-preparation#cxcynh-academic-paper--submission",
+        "noticeIds": [
+          "catalog-analysis-2023-main-017-curated-2026-preparation",
+          "catalog-analysis-2023-main-017-curated-2026-materials",
+          "catalog-analysis-2023-main-017-curated-2026-annual-meeting"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "cxcynh-achievement",
+      "name": "大学生创新创业项目改革成果展示",
+      "task": "面向“国创计划”中创新训练项目、创业训练项目和创业实践项目（约250项），以展板、实物现场展示和网络数字展示等形式进行项目交流；由学生代表投票选出20项“我最喜爱的项目”，由高校教师和参会专家投票结合评审专家投票选出20项“最佳创意项目”。",
+      "entry": {
+        "href": "https://www.gjcxcy.cn/PublicColumn/Notice/ea09170f-2f01-4f7f-b34d-ec11441b4779",
+        "label": "查看遴选要求"
+      },
+      "source": {
+        "label": "全国大学生创新年会官网（遴选要求，2026-09-22）",
+        "href": "https://www.gjcxcy.cn/PublicColumn/Notice/ea09170f-2f01-4f7f-b34d-ec11441b4779"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "网上填报推荐项目材料截止（中央部委所属高校，10月23日）",
+            "phaseId": "cxcynh-achievement--submission",
+            "noticeId": "catalog-analysis-2023-main-017-curated-2026-preparation",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-017-curated-2026-preparation#cxcynh-achievement--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.gjcxcy.cn/PublicColumn/Notice/ea09170e-3609-4ca3-9b9d-aaa79fc04d68",
+              "label": "教育部高教司通知原文（全国大学生创新年会官网，2026-09-22）",
+              "excerpt": "各中央部委所属高校填报截止日期为10月23日，各省（区、市）教育厅（教委）填报截止日期为10月30日。"
+            },
+            "date": "2026-10-23"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "网上填报推荐项目材料截止（各省、区、市教育厅/教委，10月30日）",
+            "phaseId": "cxcynh-achievement--submission-2",
+            "noticeId": "catalog-analysis-2023-main-017-curated-2026-preparation",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-017-curated-2026-preparation#cxcynh-achievement--submission-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.gjcxcy.cn/PublicColumn/Notice/ea09170e-3609-4ca3-9b9d-aaa79fc04d68",
+              "label": "教育部高教司通知原文（全国大学生创新年会官网，2026-09-22）",
+              "excerpt": "各中央部委所属高校填报截止日期为10月23日，各省（区、市）教育厅（教委）填报截止日期为10月30日。"
+            },
+            "date": "2026-10-30"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "入选项目材料上传截止（国家级大学生创新训练计划平台，12月18日）",
+            "phaseId": "cxcynh-achievement--submission",
+            "noticeId": "catalog-analysis-2023-main-017-curated-2026-materials",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-017-curated-2026-materials#cxcynh-achievement--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.gjcxcy.cn/PublicColumn/Notice/ea0c0b0e-351f-4c9e-83c4-aedfc92161db",
+              "label": "第十九届国创年会组委会通知原文（全国大学生创新年会官网，2026-12-11）",
+              "excerpt": "上传时间：即日起至12月18日。"
+            },
+            "date": "2026-12-18"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "参会会议注册截止（高校年会管理员为本校参会师生注册，12月20日前）",
+            "phaseId": "cxcynh-achievement--registration",
+            "noticeId": "catalog-analysis-2023-main-017-curated-2026-annual-meeting",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-017-curated-2026-annual-meeting#cxcynh-achievement--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.gjcxcy.cn/PublicColumn/Notice/ea0c0e12-0901-425f-abc5-68d0b289d446",
+              "label": "第十九届国创年会组委会通知原文（全国大学生创新年会官网，2026-12-14）",
+              "excerpt": "会议注册：请于12月20日前，打开“国家级大学生创新训练计划平台”（http://gjcxcy.bjtu.edu.cn），点击“第十九届全国大学生创新年会项目成果提交和参会注册”栏目后，使用高校年会管理员账号登录进入“参会人员注册”界面，并为本校所有参会师生进行注册。"
+            },
+            "date": "2026-12-20"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "第十九届全国大学生创新年会（西南交通大学犀浦校区）",
+            "phaseId": "cxcynh-achievement--national",
+            "noticeId": "catalog-analysis-2023-main-017-curated-2026-annual-meeting",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-017-curated-2026-annual-meeting#cxcynh-achievement--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.gjcxcy.cn/PublicColumn/Notice/ea0c0e12-0901-425f-abc5-68d0b289d446",
+              "label": "第十九届国创年会组委会通知原文（全国大学生创新年会官网，2026-12-14）",
+              "excerpt": "第十九届全国大学生创新年会定于2026年12月25-27日在西南交通大学犀浦校区举行，现将有关事项通知如下。"
+            },
+            "start": "2026-12-25",
+            "end": "2026-12-27"
+          }
+        ],
+        "examStart": "2026-12-25",
+        "examEnd": "2026-12-27",
+        "noticeId": "catalog-analysis-2023-main-017-curated-2026-preparation",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-017-curated-2026-preparation#cxcynh-achievement--submission",
+        "noticeIds": [
+          "catalog-analysis-2023-main-017-curated-2026-preparation",
+          "catalog-analysis-2023-main-017-curated-2026-materials",
+          "catalog-analysis-2023-main-017-curated-2026-annual-meeting"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "cxcynh-entrepreneurship",
+      "name": "大学生创业推介项目交流",
+      "task": "面向“国创计划”中创业训练项目和创业实践项目（约60项），以展板展示和现场路演、推介宣传交流相结合；年会将遴选12项左右优秀创业推介项目，直接晋级下一年度中国国际大学生创新大赛总决赛。",
+      "entry": {
+        "href": "https://www.gjcxcy.cn/PublicColumn/Notice/ea09170f-2f01-4f7f-b34d-ec11441b4779",
+        "label": "查看遴选要求"
+      },
+      "source": {
+        "label": "全国大学生创新年会官网（遴选要求，2026-09-22）",
+        "href": "https://www.gjcxcy.cn/PublicColumn/Notice/ea09170f-2f01-4f7f-b34d-ec11441b4779"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "网上填报推荐项目材料截止（中央部委所属高校，10月23日）",
+            "phaseId": "cxcynh-entrepreneurship--submission",
+            "noticeId": "catalog-analysis-2023-main-017-curated-2026-preparation",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-017-curated-2026-preparation#cxcynh-entrepreneurship--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.gjcxcy.cn/PublicColumn/Notice/ea09170e-3609-4ca3-9b9d-aaa79fc04d68",
+              "label": "教育部高教司通知原文（全国大学生创新年会官网，2026-09-22）",
+              "excerpt": "各中央部委所属高校填报截止日期为10月23日，各省（区、市）教育厅（教委）填报截止日期为10月30日。"
+            },
+            "date": "2026-10-23"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "网上填报推荐项目材料截止（各省、区、市教育厅/教委，10月30日）",
+            "phaseId": "cxcynh-entrepreneurship--submission-2",
+            "noticeId": "catalog-analysis-2023-main-017-curated-2026-preparation",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-017-curated-2026-preparation#cxcynh-entrepreneurship--submission-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.gjcxcy.cn/PublicColumn/Notice/ea09170e-3609-4ca3-9b9d-aaa79fc04d68",
+              "label": "教育部高教司通知原文（全国大学生创新年会官网，2026-09-22）",
+              "excerpt": "各中央部委所属高校填报截止日期为10月23日，各省（区、市）教育厅（教委）填报截止日期为10月30日。"
+            },
+            "date": "2026-10-30"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "入选项目材料上传截止（国家级大学生创新训练计划平台，12月18日）",
+            "phaseId": "cxcynh-entrepreneurship--submission",
+            "noticeId": "catalog-analysis-2023-main-017-curated-2026-materials",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-017-curated-2026-materials#cxcynh-entrepreneurship--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.gjcxcy.cn/PublicColumn/Notice/ea0c0b0e-351f-4c9e-83c4-aedfc92161db",
+              "label": "第十九届国创年会组委会通知原文（全国大学生创新年会官网，2026-12-11）",
+              "excerpt": "上传时间：即日起至12月18日。"
+            },
+            "date": "2026-12-18"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "参会会议注册截止（高校年会管理员为本校参会师生注册，12月20日前）",
+            "phaseId": "cxcynh-entrepreneurship--registration",
+            "noticeId": "catalog-analysis-2023-main-017-curated-2026-annual-meeting",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-017-curated-2026-annual-meeting#cxcynh-entrepreneurship--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.gjcxcy.cn/PublicColumn/Notice/ea0c0e12-0901-425f-abc5-68d0b289d446",
+              "label": "第十九届国创年会组委会通知原文（全国大学生创新年会官网，2026-12-14）",
+              "excerpt": "会议注册：请于12月20日前，打开“国家级大学生创新训练计划平台”（http://gjcxcy.bjtu.edu.cn），点击“第十九届全国大学生创新年会项目成果提交和参会注册”栏目后，使用高校年会管理员账号登录进入“参会人员注册”界面，并为本校所有参会师生进行注册。"
+            },
+            "date": "2026-12-20"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "第十九届全国大学生创新年会（西南交通大学犀浦校区）",
+            "phaseId": "cxcynh-entrepreneurship--national",
+            "noticeId": "catalog-analysis-2023-main-017-curated-2026-annual-meeting",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-017-curated-2026-annual-meeting#cxcynh-entrepreneurship--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.gjcxcy.cn/PublicColumn/Notice/ea0c0e12-0901-425f-abc5-68d0b289d446",
+              "label": "第十九届国创年会组委会通知原文（全国大学生创新年会官网，2026-12-14）",
+              "excerpt": "第十九届全国大学生创新年会定于2026年12月25-27日在西南交通大学犀浦校区举行，现将有关事项通知如下。"
+            },
+            "start": "2026-12-25",
+            "end": "2026-12-27"
+          }
+        ],
+        "examStart": "2026-12-25",
+        "examEnd": "2026-12-27",
+        "noticeId": "catalog-analysis-2023-main-017-curated-2026-preparation",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-017-curated-2026-preparation#cxcynh-entrepreneurship--submission",
+        "noticeIds": [
+          "catalog-analysis-2023-main-017-curated-2026-preparation",
+          "catalog-analysis-2023-main-017-curated-2026-materials",
+          "catalog-analysis-2023-main-017-curated-2026-annual-meeting"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -31,8 +368,8 @@
     }
   ],
   "source": {
-    "label": "届次依据通知",
-    "href": "http://gjcxcy.bjtu.edu.cn/NoticeBulletinList.aspx"
+    "label": "全国大学生创新年会官网",
+    "href": "https://www.gjcxcy.cn/"
   },
   "catalog": {
     "documentId": "analysis-2023-main",

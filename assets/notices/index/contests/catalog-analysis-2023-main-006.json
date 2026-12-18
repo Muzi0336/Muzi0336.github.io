@@ -2,12 +2,12 @@
   "id": "catalog-analysis-2023-main-006",
   "name": "全国大学生电子设计竞赛",
   "domain": "www.nuedc-training.com.cn",
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026 专题赛赛道与赛程已收录，2027 主赛通知待官方发布",
+  "summary": "全国大学生电子设计竞赛主体全国竞赛在单数年举办；2026 年组委会继续组织模拟电子系统设计专题赛（TI杯）、信息科技前沿专题赛（瑞萨杯）、嵌入式AI专题赛（英特尔杯）三项专题赛。官方通知已公布 TI杯初赛（2026年7月29日8:00—8月1日20:00）及决赛（8月23日—27日，武汉大学），信息科技前沿专题赛分区初选报名、提交、评审及全国决赛（8月20日—23日，长春理工大学），嵌入式AI专题赛报名、初选、分区评审及实际全国评审（7月21日—22日）等时间。2027 年全国竞赛正式通知尚未发布，培训网“2027电赛专区”为备赛培训月历，不作为正式竞赛日期。",
   "stats": [
-    "附件1 · 2023 竞赛目录",
-    "全国目录",
-    "第 6 项"
+    "2026–2027",
+    "4 个赛道",
+    "2027 正式通知待发布"
   ],
   "entry": {
     "href": "https://www.nuedc-training.com.cn/index/news",
@@ -15,27 +15,49 @@
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-006-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "nuedc-main",
+      "name": "全国大学生电子设计竞赛（全国竞赛/赛区赛）",
+      "task": "面向大学生的电子信息类学科竞赛。主体全国竞赛在单数年举办；双数年由各赛区组织赛区大学生电子设计竞赛，各赛区双数年开展的半封闭形式赛区竞赛可同时纳入模拟电子系统设计专题赛（TI杯）初赛。",
+      "entry": {
+        "href": "https://www.nuedc-training.com.cn/index/news",
+        "label": "查看官方公告"
+      },
+      "source": {
+        "label": "全国大学生电子设计竞赛组委会《关于组织2026年全国大学生电子设计竞赛专题竞赛的通知》",
+        "href": "https://www.nuedc-training.com.cn/index/news/details/new_id/343"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "nuedc-ti-cup",
+      "name": "全国大学生电子设计竞赛模拟电子系统设计专题赛（TI杯）",
+      "task": "双数年举办的专题竞赛；2026 年由全国大学生电子设计竞赛组委会主办，东南大学、武汉大学承办，德州仪器（TI）协办。竞赛分初赛和决赛，初赛与双数年省级大学生电子设计竞赛合并（2026 年名称为“赛区赛暨模拟电子系统设计专题赛选拔赛”），决赛在武汉大学举行。",
+      "entry": {
+        "href": "https://www.nuedc-training.com.cn/index/news/details/new_id/353",
+        "label": "查看赛道通知"
+      },
+      "source": {
+        "label": "全国大学生电子设计竞赛模拟电子系统设计专题赛分组委会《关于开展2026年全国大学生电子设计竞赛模拟电子系统设计专题赛的第二次通知》",
+        "href": "https://www.nuedc-training.com.cn/index/news/details/new_id/353"
+      },
+      "modules": [],
       "override": "",
       "schedule": {
         "events": [
           {
             "type": "exam",
             "phase": "competition",
-            "label": "专题赛初赛",
-            "phaseId": "preliminary-competition",
-            "noticeId": "catalog-analysis-2023-main-006-official-20864209d500d3ab88ed",
-            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-006-official-20864209d500d3ab88ed#preliminary-competition",
+            "label": "专题赛初赛（全国大学生电子设计竞赛赛区赛暨选拔赛）",
+            "phaseId": "nuedc-ti-cup--competition",
+            "noticeId": "catalog-analysis-2023-main-006-curated-2026-ti",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-006-curated-2026-ti#nuedc-ti-cup--competition",
             "status": "active",
             "countdownEligible": false,
             "evidence": {
               "kind": "official-notice",
-              "locator": "https://www.nuedc-training.com.cn/index/news/details/new_id/353#body",
-              "label": "专题赛初赛",
+              "locator": "https://www.nuedc-training.com.cn/index/news/details/new_id/353",
+              "label": "官方第二次通知原文·5.时间地点",
               "excerpt": "初赛竞赛时间为2026年7月29日8:00-2026年8月1日20:00"
             },
             "start": "2026-07-29T08:00:00+08:00",
@@ -44,26 +66,270 @@
           {
             "type": "exam",
             "phase": "national",
-            "label": "专题赛决赛",
-            "phaseId": "national-finals",
-            "noticeId": "catalog-analysis-2023-main-006-official-20864209d500d3ab88ed",
-            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-006-official-20864209d500d3ab88ed#national-finals",
+            "label": "专题赛决赛（武汉大学）",
+            "phaseId": "nuedc-ti-cup--national",
+            "noticeId": "catalog-analysis-2023-main-006-curated-2026-ti",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-006-curated-2026-ti#nuedc-ti-cup--national",
             "status": "active",
             "countdownEligible": false,
             "evidence": {
               "kind": "official-notice",
-              "locator": "https://www.nuedc-training.com.cn/index/news/details/new_id/353#body",
-              "label": "专题赛决赛",
+              "locator": "https://www.nuedc-training.com.cn/index/news/details/new_id/353",
+              "label": "官方第二次通知原文·5.时间地点",
               "excerpt": "专题赛决赛将于2026年8月23日—27日在武汉大学举行"
             },
             "start": "2026-08-23",
             "end": "2026-08-27"
           }
         ],
-        "noticeId": "catalog-analysis-2023-main-006-official-20864209d500d3ab88ed",
-        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-006-official-20864209d500d3ab88ed#preliminary-competition",
+        "noticeId": "catalog-analysis-2023-main-006-curated-2026-ti",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-006-curated-2026-ti#nuedc-ti-cup--competition",
         "noticeIds": [
-          "catalog-analysis-2023-main-006-official-20864209d500d3ab88ed"
+          "catalog-analysis-2023-main-006-curated-2026-ti"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "nuedc-info-frontier",
+      "name": "全国大学生电子设计竞赛信息科技前沿专题赛（瑞萨杯）",
+      "task": "面向普通高校全日制在校本科生的专题竞赛；2026 年主题为“瑞萨MCU助力新兴产业和未来产业”，采取“分区初选+全国决赛”方式，决赛由长春理工大学承担组织工作，围绕智能感知、低空经济、机器人作业、AI超算装置等方向命题。",
+      "entry": {
+        "href": "https://www.nuedc-training.com.cn/index/news/details/new_id/342",
+        "label": "查看赛道通知"
+      },
+      "source": {
+        "label": "全国大学生电子设计竞赛组委会《关于组织2026年全国大学生电子设计竞赛信息科技前沿专题赛的通知》",
+        "href": "https://www.nuedc-training.com.cn/index/news/details/new_id/342"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "分区初选报名截止（参赛学校统一向分区报名）",
+            "phaseId": "nuedc-info-frontier--registration",
+            "noticeId": "catalog-analysis-2023-main-006-curated-2026-info-frontier",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-006-curated-2026-info-frontier#nuedc-info-frontier--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.nuedc-training.com.cn/index/news/details/new_id/342",
+              "label": "官方通知原文·五、竞赛报名",
+              "excerpt": "参赛学校须于 2026年 1月15日17:00前完成本校分区初选参赛队的报名工作。"
+            },
+            "at": "2026-01-15T17:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "分区初选作品设计报告截止（17:00）",
+            "phaseId": "nuedc-info-frontier--submission",
+            "noticeId": "catalog-analysis-2023-main-006-curated-2026-info-frontier",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-006-curated-2026-info-frontier#nuedc-info-frontier--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.nuedc-training.com.cn/index/news/details/new_id/342",
+              "label": "官方通知原文·四、竞赛时间安排",
+              "excerpt": "分区初选作品设计报告截止时间：2026年3月20日17点。"
+            },
+            "at": "2026-03-20T17:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "分区初选作品评审（分区线上评审）",
+            "phaseId": "nuedc-info-frontier--competition",
+            "noticeId": "catalog-analysis-2023-main-006-curated-2026-info-frontier",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-006-curated-2026-info-frontier#nuedc-info-frontier--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.nuedc-training.com.cn/index/news/details/new_id/342",
+              "label": "官方通知原文·四、竞赛时间安排",
+              "excerpt": "分区初选作品评审时间：2026年3月27日～29日。"
+            },
+            "start": "2026-03-27",
+            "end": "2026-03-29"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "全国决赛参赛作品设计报告提交截止（17:00）",
+            "phaseId": "nuedc-info-frontier--submission-2",
+            "noticeId": "catalog-analysis-2023-main-006-curated-2026-info-frontier",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-006-curated-2026-info-frontier#nuedc-info-frontier--submission-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.nuedc-training.com.cn/index/news/details/new_id/342",
+              "label": "官方通知原文·八、竞赛评审",
+              "excerpt": "竞赛将于2026年7月31日17点准时结束。"
+            },
+            "at": "2026-07-31T17:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国决赛评审（长春理工大学）",
+            "phaseId": "nuedc-info-frontier--national",
+            "noticeId": "catalog-analysis-2023-main-006-curated-2026-info-frontier",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-006-curated-2026-info-frontier#nuedc-info-frontier--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.nuedc-training.com.cn/index/news/details/new_id/342",
+              "label": "官方通知原文·四、竞赛时间安排",
+              "excerpt": "全国决赛参赛作品评审时间及地点：2026年8月20日～23日，长春理工大学。"
+            },
+            "start": "2026-08-20",
+            "end": "2026-08-23"
+          }
+        ],
+        "registrationEnd": "2026-01-15T17:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-main-006-curated-2026-info-frontier",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-006-curated-2026-info-frontier#nuedc-info-frontier--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-006-curated-2026-info-frontier"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "nuedc-embedded-ai",
+      "name": "英特尔杯大学生电子设计竞赛嵌入式AI专题赛",
+      "task": "原“英特尔杯大学生电子设计竞赛嵌入式系统专题邀请赛”，2026 年更名并举办第十三届，主题“AI创新与应用”。面向普通高校全日制在校本科生，每队 3 人、限 1 名指导教师，报名机制为“选拔+邀请”，采用设计方案初选、分区评审及全国评审形式。",
+      "entry": {
+        "href": "https://www.nuedc-training.com.cn/index/news/details/new_id/344",
+        "label": "查看赛道通知"
+      },
+      "source": {
+        "label": "全国大学生电子设计竞赛组委会、全国大学生嵌入式系统专题竞赛组委会《关于组织2026年（第十三届）英特尔杯大学生电子设计竞赛嵌入式AI专题赛的通知》",
+        "href": "https://www.nuedc-training.com.cn/index/news/details/new_id/344"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名截止（参赛学校向所属分区联络员报名）",
+            "phaseId": "nuedc-embedded-ai--registration",
+            "noticeId": "catalog-analysis-2023-main-006-curated-2026-embedded-ai",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-006-curated-2026-embedded-ai#nuedc-embedded-ai--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.nuedc-training.com.cn/index/news/details/new_id/344",
+              "label": "官方通知原文·四、竞赛时间安排",
+              "excerpt": "参赛学校须于2026年1月20日前向所属分区联络员完成报名工作"
+            },
+            "date": "2026-01-20"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "初选参赛作品设计方案提交截止",
+            "phaseId": "nuedc-embedded-ai--submission",
+            "noticeId": "catalog-analysis-2023-main-006-curated-2026-embedded-ai",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-006-curated-2026-embedded-ai#nuedc-embedded-ai--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.nuedc-training.com.cn/index/news/details/new_id/344",
+              "label": "官方通知原文·四、竞赛时间安排",
+              "excerpt": "各报名队伍须于2026年3月25日前根据竞赛网站提示向所属分区提交参赛作品设计方案。"
+            },
+            "date": "2026-03-25"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "参赛作品设计方案初选评审",
+            "phaseId": "nuedc-embedded-ai--competition",
+            "noticeId": "catalog-analysis-2023-main-006-curated-2026-embedded-ai",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-006-curated-2026-embedded-ai#nuedc-embedded-ai--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.nuedc-training.com.cn/index/news/details/new_id/344",
+              "label": "官方通知原文·四、竞赛时间安排",
+              "excerpt": "参赛作品设计方案初选评审时间：2026年3月26~31日，评选方式另行通知。"
+            },
+            "start": "2026-03-26",
+            "end": "2026-03-31"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "竞赛作品材料上报截止",
+            "phaseId": "nuedc-embedded-ai--submission-2",
+            "noticeId": "catalog-analysis-2023-main-006-curated-2026-embedded-ai",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-006-curated-2026-embedded-ai#nuedc-embedded-ai--submission-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.nuedc-training.com.cn/index/news/details/new_id/344",
+              "label": "官方通知原文·四、竞赛时间安排",
+              "excerpt": "参赛队上报竞赛作品材料截止时间：2026年6月30日。"
+            },
+            "date": "2026-06-30"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "分区评审（各区）",
+            "phaseId": "nuedc-embedded-ai--competition-2",
+            "noticeId": "catalog-analysis-2023-main-006-curated-2026-embedded-ai",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-006-curated-2026-embedded-ai#nuedc-embedded-ai--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.nuedc-training.com.cn/index/news/details/new_id/344",
+              "label": "官方通知原文·四、竞赛时间安排",
+              "excerpt": "各区评审时间2026年7月10日~15日"
+            },
+            "start": "2026-07-10",
+            "end": "2026-07-15"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国评审（上海，官方获奖结果通知确认的实际评审日期）",
+            "phaseId": "nuedc-embedded-ai--national",
+            "noticeId": "catalog-analysis-2023-main-006-curated-2026-embedded-ai-result",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-006-curated-2026-embedded-ai-result#nuedc-embedded-ai--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.nuedc-training.com.cn/index/news/details/new_id/356",
+              "label": "官方获奖结果通知原文",
+              "excerpt": "全国专家组于2026年7月21日至22日对参赛作品进行了认真评审"
+            },
+            "start": "2026-07-21",
+            "end": "2026-07-22"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-006-curated-2026-embedded-ai",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-006-curated-2026-embedded-ai#nuedc-embedded-ai--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-006-curated-2026-embedded-ai",
+          "catalog-analysis-2023-main-006-curated-2026-embedded-ai-result"
         ],
         "note": "赛程由公告档案中的当前有效阶段生成。"
       }
@@ -77,8 +343,8 @@
     }
   ],
   "source": {
-    "label": "届次依据通知",
-    "href": "https://nuedc.org/problems/"
+    "label": "全国大学生电子设计竞赛培训网（全国大学生电子设计竞赛组织委员会）",
+    "href": "https://www.nuedc-training.com.cn/index/news"
   },
   "catalog": {
     "documentId": "analysis-2023-main",

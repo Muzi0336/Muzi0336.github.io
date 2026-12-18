@@ -44,7 +44,35 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-047",
-              "trackId": "catalog-analysis-2023-main-047-status"
+              "trackId": "cubec-brand-planning"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-047",
+              "trackId": "cubec-logistics"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-047",
+              "trackId": "cubec-trade"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-047",
+              "trackId": "cubec-mice"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-047",
+              "trackId": "cubec-accounting"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-047",
+              "trackId": "cubec-innovation"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-047",
+              "trackId": "cubec-negotiation"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-047",
+              "trackId": "cubec-tourism"
             }
           ]
         },
@@ -89,7 +117,35 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-047",
-              "trackId": "catalog-analysis-2023-main-047-status"
+              "trackId": "cubec-brand-planning"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-047",
+              "trackId": "cubec-logistics"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-047",
+              "trackId": "cubec-trade"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-047",
+              "trackId": "cubec-mice"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-047",
+              "trackId": "cubec-accounting"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-047",
+              "trackId": "cubec-innovation"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-047",
+              "trackId": "cubec-negotiation"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-047",
+              "trackId": "cubec-tourism"
             }
           ]
         },
@@ -108,16 +164,157 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-047",
-        "trackId": "catalog-analysis-2023-main-047-status",
+        "trackId": "cubec-brand-planning",
         "aliases": [
-          "全国高校商业精英挑战赛 赛事信息"
+          "品牌策划竞赛",
+          "cubec-brand-planning"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-047",
+        "trackId": "cubec-logistics",
+        "aliases": [
+          "物流与供应链竞赛",
+          "cubec-logistics"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-047",
+        "trackId": "cubec-trade",
+        "aliases": [
+          "国际贸易竞赛",
+          "cubec-trade"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-047",
+        "trackId": "cubec-mice",
+        "aliases": [
+          "商务会奖旅游策划竞赛",
+          "cubec-mice"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-047",
+        "trackId": "cubec-accounting",
+        "aliases": [
+          "会计与商业管理案例竞赛",
+          "cubec-accounting"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-047",
+        "trackId": "cubec-innovation",
+        "aliases": [
+          "创新创业竞赛",
+          "cubec-innovation"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-047",
+        "trackId": "cubec-negotiation",
+        "aliases": [
+          "商务谈判竞赛",
+          "cubec-negotiation"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-047",
+        "trackId": "cubec-tourism",
+        "aliases": [
+          "文旅与会展创新创业实践竞赛",
+          "cubec-tourism"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-047",
-        "trackId": "catalog-analysis-2023-main-047-status",
+        "trackId": "cubec-brand-planning",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-047-evidence"
+        ],
+        "urls": [
+          "https://www.gzcc.edu.cn/sjjxzx/upload/files/2026/6/97269437d980d3f0.pdf"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-047",
+        "trackId": "cubec-logistics",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-047-evidence"
+        ],
+        "urls": [
+          "https://www.gzcc.edu.cn/sjjxzx/upload/files/2026/6/97269437d980d3f0.pdf"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-047",
+        "trackId": "cubec-trade",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-047-evidence"
+        ],
+        "urls": [
+          "https://www.gzcc.edu.cn/sjjxzx/upload/files/2026/6/97269437d980d3f0.pdf"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-047",
+        "trackId": "cubec-mice",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-047-evidence"
+        ],
+        "urls": [
+          "https://www.gzcc.edu.cn/sjjxzx/upload/files/2026/6/97269437d980d3f0.pdf"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-047",
+        "trackId": "cubec-accounting",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-047-evidence"
+        ],
+        "urls": [
+          "https://www.gzcc.edu.cn/sjjxzx/upload/files/2026/6/97269437d980d3f0.pdf"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-047",
+        "trackId": "cubec-innovation",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-047-evidence"
+        ],
+        "urls": [
+          "https://www.gzcc.edu.cn/sjjxzx/upload/files/2026/6/97269437d980d3f0.pdf"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-047",
+        "trackId": "cubec-negotiation",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-047-evidence"
+        ],
+        "urls": [
+          "https://www.gzcc.edu.cn/sjjxzx/upload/files/2026/6/97269437d980d3f0.pdf"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-047",
+        "trackId": "cubec-tourism",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-047-evidence"

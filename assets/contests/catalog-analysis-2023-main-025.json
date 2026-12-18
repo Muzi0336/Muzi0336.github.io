@@ -4,8 +4,8 @@
     "documentId": "analysis-2023-main",
     "no": 25
   },
-  "status": "官方公告采集中，赛道与赛程待审核",
-  "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
+  "status": "2026 国赛时间已收录；2027 待官方通知",
+  "summary": "中国大学生计算机设计大赛（4C）2026年（第19届）以校级赛、省级赛、国家级赛三级开展，面向全国普通高校2026年在籍本科生（含港澳台学生、来华留学生）。2026年设11个大类，国赛组合为上海、杭州、南京南、南京东2、济南、南京东1六个决赛区，均线下答辩：上海2026年7月17—21日（大数据应用、数媒静态设计），杭州7月22—26日（物联网应用与物联网创新转化（创业实践）、计算机音乐创作、国际生“汉学”），南京南7月27—31日（微课与AI辅助教学，安徽合肥），南京东2 8月6—10日（信息可视化设计、数媒动漫与短片，吉林长春），济南8月11—15日（软件应用与开发，山东青岛），南京东1 8月16—20日（人工智能应用、数媒游戏与交互设计，江苏无锡）。截至2026-12-19官网尚未发布2027年（第20届）赛事通知，未写入2027时间。",
   "entry": {
     "href": "https://jsjds.blcu.edu.cn/",
     "label": "打开官网"
@@ -45,7 +45,47 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-025",
-              "trackId": "catalog-analysis-2023-main-025-status"
+              "trackId": "jsjds-software-development"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-025",
+              "trackId": "jsjds-microteaching-ai"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-025",
+              "trackId": "jsjds-iot-application"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-025",
+              "trackId": "jsjds-big-data"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-025",
+              "trackId": "jsjds-ai-application"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-025",
+              "trackId": "jsjds-info-visualization"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-025",
+              "trackId": "jsjds-digital-media-static"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-025",
+              "trackId": "jsjds-digital-media-animation"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-025",
+              "trackId": "jsjds-digital-media-game"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-025",
+              "trackId": "jsjds-computer-music"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-025",
+              "trackId": "jsjds-intl-sinology"
             }
           ]
         },
@@ -64,16 +104,217 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-025",
-        "trackId": "catalog-analysis-2023-main-025-status",
+        "trackId": "jsjds-software-development",
         "aliases": [
-          "中国大学生计算机设计大赛 赛事信息"
+          "软件应用与开发",
+          "jsjds-software-development"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-025",
+        "trackId": "jsjds-microteaching-ai",
+        "aliases": [
+          "微课与AI辅助教学",
+          "jsjds-microteaching-ai"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-025",
+        "trackId": "jsjds-iot-application",
+        "aliases": [
+          "物联网应用与物联网创新转化（创业实践）",
+          "jsjds-iot-application"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-025",
+        "trackId": "jsjds-big-data",
+        "aliases": [
+          "大数据应用",
+          "jsjds-big-data"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-025",
+        "trackId": "jsjds-ai-application",
+        "aliases": [
+          "人工智能应用",
+          "jsjds-ai-application"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-025",
+        "trackId": "jsjds-info-visualization",
+        "aliases": [
+          "信息可视化设计",
+          "jsjds-info-visualization"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-025",
+        "trackId": "jsjds-digital-media-static",
+        "aliases": [
+          "数媒静态设计",
+          "jsjds-digital-media-static"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-025",
+        "trackId": "jsjds-digital-media-animation",
+        "aliases": [
+          "数媒动漫与短片",
+          "jsjds-digital-media-animation"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-025",
+        "trackId": "jsjds-digital-media-game",
+        "aliases": [
+          "数媒游戏与交互设计",
+          "jsjds-digital-media-game"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-025",
+        "trackId": "jsjds-computer-music",
+        "aliases": [
+          "计算机音乐创作",
+          "jsjds-computer-music"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-025",
+        "trackId": "jsjds-intl-sinology",
+        "aliases": [
+          "国际生“汉学”",
+          "jsjds-intl-sinology"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-025",
-        "trackId": "catalog-analysis-2023-main-025-status",
+        "trackId": "jsjds-software-development",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-025-official"
+        ],
+        "urls": [
+          "https://jsjds.blcu.edu.cn/dsdt.htm"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-025",
+        "trackId": "jsjds-microteaching-ai",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-025-official"
+        ],
+        "urls": [
+          "https://jsjds.blcu.edu.cn/dsdt.htm"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-025",
+        "trackId": "jsjds-iot-application",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-025-official"
+        ],
+        "urls": [
+          "https://jsjds.blcu.edu.cn/dsdt.htm"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-025",
+        "trackId": "jsjds-big-data",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-025-official"
+        ],
+        "urls": [
+          "https://jsjds.blcu.edu.cn/dsdt.htm"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-025",
+        "trackId": "jsjds-ai-application",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-025-official"
+        ],
+        "urls": [
+          "https://jsjds.blcu.edu.cn/dsdt.htm"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-025",
+        "trackId": "jsjds-info-visualization",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-025-official"
+        ],
+        "urls": [
+          "https://jsjds.blcu.edu.cn/dsdt.htm"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-025",
+        "trackId": "jsjds-digital-media-static",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-025-official"
+        ],
+        "urls": [
+          "https://jsjds.blcu.edu.cn/dsdt.htm"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-025",
+        "trackId": "jsjds-digital-media-animation",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-025-official"
+        ],
+        "urls": [
+          "https://jsjds.blcu.edu.cn/dsdt.htm"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-025",
+        "trackId": "jsjds-digital-media-game",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-025-official"
+        ],
+        "urls": [
+          "https://jsjds.blcu.edu.cn/dsdt.htm"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-025",
+        "trackId": "jsjds-computer-music",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-025-official"
+        ],
+        "urls": [
+          "https://jsjds.blcu.edu.cn/dsdt.htm"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-025",
+        "trackId": "jsjds-intl-sinology",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-025-official"
@@ -91,12 +332,174 @@
   "domain": "jsjds.blcu.edu.cn",
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-025-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "jsjds-software-development",
+      "name": "软件应用与开发",
+      "task": "软件应用与开发大类。参赛对象为全国普通高校2026年在籍本科生（含港澳台学生、来华留学生），经校级赛、省级赛上推参加国赛。2026年国赛属济南决赛区（山东青岛），由山东大学、北京语言大学承办，青岛农业大学承办实施。",
+      "entry": {
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm",
+        "label": "查看4C2026通知"
+      },
+      "source": {
+        "label": "4C2026通知（中大计赛函〔2026〕1号）",
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "jsjds-microteaching-ai",
+      "name": "微课与AI辅助教学",
+      "task": "微课与AI辅助教学大类。参赛对象为全国普通高校2026年在籍本科生（含港澳台学生、来华留学生），经校级赛、省级赛上推参加国赛。2026年国赛属南京南决赛区（安徽合肥），由南京大学、东北大学、江苏省计算机学会承办，安徽大学承办实施。",
+      "entry": {
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm",
+        "label": "查看4C2026通知"
+      },
+      "source": {
+        "label": "4C2026通知（中大计赛函〔2026〕1号）",
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "jsjds-iot-application",
+      "name": "物联网应用与物联网创新转化（创业实践）",
+      "task": "物联网应用与物联网创新转化（创业实践）大类，含物联网应用及物联网创新转化（创业实践）专项赛方向。参赛对象为全国普通高校2026年在籍本科生，经校级赛、省级赛上推参加国赛。2026年国赛属杭州决赛区（浙江杭州），由浙江大学、厦门大学、杭州电子科技大学、浙江音乐学院、中国创造学会创新转化分会承办，浙江音乐学院承办实施。",
+      "entry": {
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm",
+        "label": "查看4C2026通知"
+      },
+      "source": {
+        "label": "4C2026通知（中大计赛函〔2026〕1号）",
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "jsjds-big-data",
+      "name": "大数据应用",
+      "task": "大数据应用大类。参赛对象为全国普通高校2026年在籍本科生（含港澳台学生、来华留学生），经校级赛、省级赛上推参加国赛。2026年国赛属上海决赛区（上海），由中国人民大学、华东师范大学、东北大学、东华大学、华东理工大学、上海大学、上海电力大学承办，东华大学承办实施。",
+      "entry": {
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm",
+        "label": "查看4C2026通知"
+      },
+      "source": {
+        "label": "4C2026通知（中大计赛函〔2026〕1号）",
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "jsjds-ai-application",
+      "name": "人工智能应用",
+      "task": "人工智能应用大类。参赛对象为全国普通高校2026年在籍本科生（含港澳台学生、来华留学生），经校级赛、省级赛上推参加国赛。2026年国赛属南京东1决赛区（江苏无锡），由东南大学、江南大学、苏州大学承办，江南大学承办实施。",
+      "entry": {
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm",
+        "label": "查看4C2026通知"
+      },
+      "source": {
+        "label": "4C2026通知（中大计赛函〔2026〕1号）",
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "jsjds-info-visualization",
+      "name": "信息可视化设计",
+      "task": "信息可视化设计大类，2026年作品主题为“中国古代建筑成就——中华优秀传统文化系列之六”。参赛对象为全国普通高校2026年在籍本科生，经校级赛、省级赛上推参加国赛。2026年国赛属南京东2决赛区（吉林长春），由东南大学、厦门大学、东北师范大学、安徽大学承办，东北师范大学承办实施。",
+      "entry": {
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm",
+        "label": "查看4C2026通知"
+      },
+      "source": {
+        "label": "4C2026通知（中大计赛函〔2026〕1号）",
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "jsjds-digital-media-static",
+      "name": "数媒静态设计",
+      "task": "数媒静态设计大类，2026年作品主题为“中国古代建筑成就——中华优秀传统文化系列之六”。参赛对象为全国普通高校2026年在籍本科生，经校级赛、省级赛上推参加国赛。2026年国赛属上海决赛区（上海），东华大学承办实施。",
+      "entry": {
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm",
+        "label": "查看4C2026通知"
+      },
+      "source": {
+        "label": "4C2026通知（中大计赛函〔2026〕1号）",
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "jsjds-digital-media-animation",
+      "name": "数媒动漫与短片",
+      "task": "数媒动漫与短片大类，2026年作品主题为“中国古代建筑成就——中华优秀传统文化系列之六”。参赛对象为全国普通高校2026年在籍本科生，经校级赛、省级赛上推参加国赛。2026年国赛属南京东2决赛区（吉林长春），东北师范大学承办实施。",
+      "entry": {
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm",
+        "label": "查看4C2026通知"
+      },
+      "source": {
+        "label": "4C2026通知（中大计赛函〔2026〕1号）",
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "jsjds-digital-media-game",
+      "name": "数媒游戏与交互设计",
+      "task": "数媒游戏与交互设计大类，2026年作品主题为“中国古代建筑成就——中华优秀传统文化系列之六”。参赛对象为全国普通高校2026年在籍本科生，经校级赛、省级赛上推参加国赛。2026年国赛属南京东1决赛区（江苏无锡），江南大学承办实施。",
+      "entry": {
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm",
+        "label": "查看4C2026通知"
+      },
+      "source": {
+        "label": "4C2026通知（中大计赛函〔2026〕1号）",
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "jsjds-computer-music",
+      "name": "计算机音乐创作",
+      "task": "计算机音乐创作大类，2026年作品主题为“中国古代建筑成就——中华优秀传统文化系列之六”。参赛对象为全国普通高校2026年在籍本科生，经校级赛、省级赛上推参加国赛。2026年国赛属杭州决赛区（浙江杭州），浙江音乐学院承办实施。",
+      "entry": {
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm",
+        "label": "查看4C2026通知"
+      },
+      "source": {
+        "label": "4C2026通知（中大计赛函〔2026〕1号）",
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "jsjds-intl-sinology",
+      "name": "国际生“汉学”",
+      "task": "国际生“汉学”（“中华优秀传统文化”数智创作）大类，2026年作品主题为“中国古代建筑成就——中华优秀传统文化系列之六”。参赛对象含来华留学生，经校级赛、省级赛上推参加国赛。2026年国赛属杭州决赛区（浙江杭州），浙江音乐学院承办实施。",
+      "entry": {
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm",
+        "label": "查看4C2026通知"
+      },
+      "source": {
+        "label": "4C2026通知（中大计赛函〔2026〕1号）",
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm"
+      },
+      "modules": [],
       "override": ""
     }
+  ],
+  "stats": [
+    "2026",
+    "11 个赛道（大类）",
+    "官方通知"
   ]
 }

@@ -4,15 +4,15 @@
     "documentId": "analysis-2023-main",
     "no": 17
   },
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026（第十九届）赛道与赛程已收录，2027 待官方通知",
+  "summary": "收录第十九届（2026）全国大学生创新年会官方三类赛道：大学生创新学术论文交流（约200篇）、大学生创新创业项目改革成果展示（约250项）、大学生创业推介项目交流（约60项）。中央部委所属高校网上填报推荐材料截止2026年10月23日、各省（区、市）教育厅（教委）截止10月30日；入选项目材料上传截止12月18日；参会会议注册截止12月20日前；年会定于2026年12月25—27日在西南交通大学犀浦校区举行。第二十届（2027）通知尚未发布。",
   "entry": {
-    "href": "https://jwch.xsyu.edu.cn/info/1093/3487.htm",
+    "href": "https://www.gjcxcy.cn/",
     "label": "打开官网"
   },
   "source": {
-    "label": "届次依据通知",
-    "href": "http://gjcxcy.bjtu.edu.cn/NoticeBulletinList.aspx"
+    "label": "全国大学生创新年会官网",
+    "href": "https://www.gjcxcy.cn/"
   },
   "automation": {
     "sources": [
@@ -46,7 +46,15 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-017",
-              "trackId": "catalog-analysis-2023-main-017-status"
+              "trackId": "cxcynh-academic-paper"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-017",
+              "trackId": "cxcynh-achievement"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-017",
+              "trackId": "cxcynh-entrepreneurship"
             }
           ]
         },
@@ -88,7 +96,7 @@
           "rules": [
             {
               "contestId": "catalog-analysis-2023-main-017",
-              "trackId": "catalog-analysis-2023-main-017-status",
+              "trackId": "cxcynh-academic-paper",
               "phase": "submission",
               "field": "submissionEnd",
               "regex": "各中央部委所属高校填报截止日期为\\s*(?<month>10)\\s*月\\s*(?<day>23)\\s*日",
@@ -98,7 +106,47 @@
             },
             {
               "contestId": "catalog-analysis-2023-main-017",
-              "trackId": "catalog-analysis-2023-main-017-status",
+              "trackId": "cxcynh-achievement",
+              "phase": "submission",
+              "field": "submissionEnd",
+              "regex": "各中央部委所属高校填报截止日期为\\s*(?<month>10)\\s*月\\s*(?<day>23)\\s*日",
+              "scope": {
+                "group": "中央部委所属高校"
+              }
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-017",
+              "trackId": "cxcynh-entrepreneurship",
+              "phase": "submission",
+              "field": "submissionEnd",
+              "regex": "各中央部委所属高校填报截止日期为\\s*(?<month>10)\\s*月\\s*(?<day>23)\\s*日",
+              "scope": {
+                "group": "中央部委所属高校"
+              }
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-017",
+              "trackId": "cxcynh-academic-paper",
+              "phase": "submission",
+              "field": "submissionEnd",
+              "regex": "各省[\\s\\S]{0,60}?填报截止日期为\\s*(?<month>10)\\s*月\\s*(?<day>30)\\s*日",
+              "scope": {
+                "group": "地方所属高校"
+              }
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-017",
+              "trackId": "cxcynh-achievement",
+              "phase": "submission",
+              "field": "submissionEnd",
+              "regex": "各省[\\s\\S]{0,60}?填报截止日期为\\s*(?<month>10)\\s*月\\s*(?<day>30)\\s*日",
+              "scope": {
+                "group": "地方所属高校"
+              }
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-017",
+              "trackId": "cxcynh-entrepreneurship",
               "phase": "submission",
               "field": "submissionEnd",
               "regex": "各省[\\s\\S]{0,60}?填报截止日期为\\s*(?<month>10)\\s*月\\s*(?<day>30)\\s*日",
@@ -110,7 +158,15 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-017",
-              "trackId": "catalog-analysis-2023-main-017-status"
+              "trackId": "cxcynh-academic-paper"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-017",
+              "trackId": "cxcynh-achievement"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-017",
+              "trackId": "cxcynh-entrepreneurship"
             }
           ],
           "attachmentKinds": [
@@ -159,7 +215,7 @@
           "rules": [
             {
               "contestId": "catalog-analysis-2023-main-017",
-              "trackId": "catalog-analysis-2023-main-017-status",
+              "trackId": "cxcynh-academic-paper",
               "phase": "submission",
               "field": "submissionEnd",
               "regex": "各中央部委所属高校填报截止日期为\\s*(?<month>10)\\s*月\\s*(?<day>23)\\s*日",
@@ -169,7 +225,47 @@
             },
             {
               "contestId": "catalog-analysis-2023-main-017",
-              "trackId": "catalog-analysis-2023-main-017-status",
+              "trackId": "cxcynh-achievement",
+              "phase": "submission",
+              "field": "submissionEnd",
+              "regex": "各中央部委所属高校填报截止日期为\\s*(?<month>10)\\s*月\\s*(?<day>23)\\s*日",
+              "scope": {
+                "group": "中央部委所属高校"
+              }
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-017",
+              "trackId": "cxcynh-entrepreneurship",
+              "phase": "submission",
+              "field": "submissionEnd",
+              "regex": "各中央部委所属高校填报截止日期为\\s*(?<month>10)\\s*月\\s*(?<day>23)\\s*日",
+              "scope": {
+                "group": "中央部委所属高校"
+              }
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-017",
+              "trackId": "cxcynh-academic-paper",
+              "phase": "submission",
+              "field": "submissionEnd",
+              "regex": "各省[\\s\\S]{0,60}?填报截止日期为\\s*(?<month>10)\\s*月\\s*(?<day>30)\\s*日",
+              "scope": {
+                "group": "地方所属高校"
+              }
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-017",
+              "trackId": "cxcynh-achievement",
+              "phase": "submission",
+              "field": "submissionEnd",
+              "regex": "各省[\\s\\S]{0,60}?填报截止日期为\\s*(?<month>10)\\s*月\\s*(?<day>30)\\s*日",
+              "scope": {
+                "group": "地方所属高校"
+              }
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-017",
+              "trackId": "cxcynh-entrepreneurship",
               "phase": "submission",
               "field": "submissionEnd",
               "regex": "各省[\\s\\S]{0,60}?填报截止日期为\\s*(?<month>10)\\s*月\\s*(?<day>30)\\s*日",
@@ -181,7 +277,15 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-017",
-              "trackId": "catalog-analysis-2023-main-017-status"
+              "trackId": "cxcynh-academic-paper"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-017",
+              "trackId": "cxcynh-achievement"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-017",
+              "trackId": "cxcynh-entrepreneurship"
             }
           ],
           "attachmentKinds": [
@@ -203,16 +307,63 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-017",
-        "trackId": "catalog-analysis-2023-main-017-status",
+        "trackId": "cxcynh-academic-paper",
         "aliases": [
-          "全国大学生创新创业训练计划年会展示 赛事信息"
+          "大学生创新学术论文交流",
+          "cxcynh-academic-paper"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-017",
+        "trackId": "cxcynh-achievement",
+        "aliases": [
+          "大学生创新创业项目改革成果展示",
+          "cxcynh-achievement"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-017",
+        "trackId": "cxcynh-entrepreneurship",
+        "aliases": [
+          "大学生创业推介项目交流",
+          "cxcynh-entrepreneurship"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-017",
-        "trackId": "catalog-analysis-2023-main-017-status",
+        "trackId": "cxcynh-academic-paper",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-017-official",
+          "catalog-analysis-2023-main-017-sheet-evidence",
+          "catalog-analysis-2023-main-017-national-platform"
+        ],
+        "urls": [
+          "https://jwch.xsyu.edu.cn/info/1093/3487.htm",
+          "http://gjcxcy.bjtu.edu.cn/NoticeBulletinList.aspx"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-017",
+        "trackId": "cxcynh-achievement",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-017-official",
+          "catalog-analysis-2023-main-017-sheet-evidence",
+          "catalog-analysis-2023-main-017-national-platform"
+        ],
+        "urls": [
+          "https://jwch.xsyu.edu.cn/info/1093/3487.htm",
+          "http://gjcxcy.bjtu.edu.cn/NoticeBulletinList.aspx"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-017",
+        "trackId": "cxcynh-entrepreneurship",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-017-official",
@@ -233,12 +384,54 @@
   "spreadsheetEvidence": "http://gjcxcy.bjtu.edu.cn/NoticeBulletinList.aspx",
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-017-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "cxcynh-academic-paper",
+      "name": "大学生创新学术论文交流",
+      "task": "面向“国创计划”中创新训练项目学生的学术论文（约200篇），以学术报告形式进行学术交流；按学科分10组，每组由专家点评并遴选本组2项优秀论文，共选出20篇优秀论文。",
+      "entry": {
+        "href": "https://www.gjcxcy.cn/PublicColumn/Notice/ea09170f-2f01-4f7f-b34d-ec11441b4779",
+        "label": "查看遴选要求"
+      },
+      "source": {
+        "label": "全国大学生创新年会官网（遴选要求，2026-09-22）",
+        "href": "https://www.gjcxcy.cn/PublicColumn/Notice/ea09170f-2f01-4f7f-b34d-ec11441b4779"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "cxcynh-achievement",
+      "name": "大学生创新创业项目改革成果展示",
+      "task": "面向“国创计划”中创新训练项目、创业训练项目和创业实践项目（约250项），以展板、实物现场展示和网络数字展示等形式进行项目交流；由学生代表投票选出20项“我最喜爱的项目”，由高校教师和参会专家投票结合评审专家投票选出20项“最佳创意项目”。",
+      "entry": {
+        "href": "https://www.gjcxcy.cn/PublicColumn/Notice/ea09170f-2f01-4f7f-b34d-ec11441b4779",
+        "label": "查看遴选要求"
+      },
+      "source": {
+        "label": "全国大学生创新年会官网（遴选要求，2026-09-22）",
+        "href": "https://www.gjcxcy.cn/PublicColumn/Notice/ea09170f-2f01-4f7f-b34d-ec11441b4779"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "cxcynh-entrepreneurship",
+      "name": "大学生创业推介项目交流",
+      "task": "面向“国创计划”中创业训练项目和创业实践项目（约60项），以展板展示和现场路演、推介宣传交流相结合；年会将遴选12项左右优秀创业推介项目，直接晋级下一年度中国国际大学生创新大赛总决赛。",
+      "entry": {
+        "href": "https://www.gjcxcy.cn/PublicColumn/Notice/ea09170f-2f01-4f7f-b34d-ec11441b4779",
+        "label": "查看遴选要求"
+      },
+      "source": {
+        "label": "全国大学生创新年会官网（遴选要求，2026-09-22）",
+        "href": "https://www.gjcxcy.cn/PublicColumn/Notice/ea09170f-2f01-4f7f-b34d-ec11441b4779"
+      },
+      "modules": [],
       "override": ""
     }
+  ],
+  "stats": [
+    "2026（第十九届）",
+    "3 个赛道",
+    "官方来源"
   ]
 }

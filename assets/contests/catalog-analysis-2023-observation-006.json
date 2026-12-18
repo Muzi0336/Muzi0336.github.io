@@ -143,7 +143,27 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-observation-006",
-              "trackId": "catalog-analysis-2023-observation-006-status"
+              "trackId": "xyj-print"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-006",
+              "trackId": "xyj-design"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-006",
+              "trackId": "xyj-video"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-006",
+              "trackId": "xyj-planning"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-006",
+              "trackId": "xyj-copy"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-006",
+              "trackId": "xyj-communication"
             }
           ]
         },
@@ -184,7 +204,27 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-observation-006",
-              "trackId": "catalog-analysis-2023-observation-006-status"
+              "trackId": "xyj-print"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-006",
+              "trackId": "xyj-design"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-006",
+              "trackId": "xyj-video"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-006",
+              "trackId": "xyj-planning"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-006",
+              "trackId": "xyj-copy"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-006",
+              "trackId": "xyj-communication"
             }
           ],
           "attachmentKinds": [
@@ -207,16 +247,127 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-observation-006",
-        "trackId": "catalog-analysis-2023-observation-006-status",
+        "trackId": "xyj-print",
         "aliases": [
-          "中国大学生广告艺术节学院奖 赛事信息"
+          "平面类",
+          "xyj-print"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-006",
+        "trackId": "xyj-design",
+        "aliases": [
+          "设计类",
+          "xyj-design"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-006",
+        "trackId": "xyj-video",
+        "aliases": [
+          "视频类",
+          "xyj-video"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-006",
+        "trackId": "xyj-planning",
+        "aliases": [
+          "策划类",
+          "xyj-planning"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-006",
+        "trackId": "xyj-copy",
+        "aliases": [
+          "文案类",
+          "xyj-copy"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-006",
+        "trackId": "xyj-communication",
+        "aliases": [
+          "传播类",
+          "xyj-communication"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-observation-006",
-        "trackId": "catalog-analysis-2023-observation-006-status",
+        "trackId": "xyj-print",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-006-official",
+          "catalog-analysis-2023-observation-006-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.5iidea.com/xyj",
+          "https://www.huanghuai.edu.cn/xww/xxyw0W/2fabe955ea8a48fbb29dc97f83df866d.htm"
+        ],
+        "reason": "官网地址与自动化来源由赛事官网清单同步。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-006",
+        "trackId": "xyj-design",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-006-official",
+          "catalog-analysis-2023-observation-006-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.5iidea.com/xyj",
+          "https://www.huanghuai.edu.cn/xww/xxyw0W/2fabe955ea8a48fbb29dc97f83df866d.htm"
+        ],
+        "reason": "官网地址与自动化来源由赛事官网清单同步。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-006",
+        "trackId": "xyj-video",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-006-official",
+          "catalog-analysis-2023-observation-006-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.5iidea.com/xyj",
+          "https://www.huanghuai.edu.cn/xww/xxyw0W/2fabe955ea8a48fbb29dc97f83df866d.htm"
+        ],
+        "reason": "官网地址与自动化来源由赛事官网清单同步。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-006",
+        "trackId": "xyj-planning",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-006-official",
+          "catalog-analysis-2023-observation-006-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.5iidea.com/xyj",
+          "https://www.huanghuai.edu.cn/xww/xxyw0W/2fabe955ea8a48fbb29dc97f83df866d.htm"
+        ],
+        "reason": "官网地址与自动化来源由赛事官网清单同步。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-006",
+        "trackId": "xyj-copy",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-006-official",
+          "catalog-analysis-2023-observation-006-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.5iidea.com/xyj",
+          "https://www.huanghuai.edu.cn/xww/xxyw0W/2fabe955ea8a48fbb29dc97f83df866d.htm"
+        ],
+        "reason": "官网地址与自动化来源由赛事官网清单同步。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-006",
+        "trackId": "xyj-communication",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-observation-006-official",

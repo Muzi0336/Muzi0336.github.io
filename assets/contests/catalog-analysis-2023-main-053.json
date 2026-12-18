@@ -44,7 +44,15 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-053",
-              "trackId": "catalog-analysis-2023-main-053-status"
+              "trackId": "i21st-2026-college"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-053",
+              "trackId": "i21st-2026-youth"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-053",
+              "trackId": "i21st-2026-international"
             }
           ]
         },
@@ -89,7 +97,15 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-053",
-              "trackId": "catalog-analysis-2023-main-053-status"
+              "trackId": "i21st-2026-college"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-053",
+              "trackId": "i21st-2026-youth"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-053",
+              "trackId": "i21st-2026-international"
             }
           ]
         },
@@ -108,16 +124,57 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-053",
-        "trackId": "catalog-analysis-2023-main-053-status",
+        "trackId": "i21st-2026-college",
         "aliases": [
-          "“21世纪杯”全国英语演讲比赛 赛事信息"
+          "大学组",
+          "i21st-2026-college"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-053",
+        "trackId": "i21st-2026-youth",
+        "aliases": [
+          "青年组",
+          "i21st-2026-youth"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-053",
+        "trackId": "i21st-2026-international",
+        "aliases": [
+          "国际组",
+          "i21st-2026-international"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-053",
-        "trackId": "catalog-analysis-2023-main-053-status",
+        "trackId": "i21st-2026-college",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-053-evidence"
+        ],
+        "urls": [
+          "http://contest.i21st.cn/primary/article.php?aid=7101"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-053",
+        "trackId": "i21st-2026-youth",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-053-evidence"
+        ],
+        "urls": [
+          "http://contest.i21st.cn/primary/article.php?aid=7101"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-053",
+        "trackId": "i21st-2026-international",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-053-evidence"

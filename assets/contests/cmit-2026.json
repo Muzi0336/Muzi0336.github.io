@@ -184,7 +184,11 @@
           "matchTargets": [
             {
               "contestId": "cmit-2026",
-              "trackId": "cmit-2026-special"
+              "trackId": "cmit-2026-opc"
+            },
+            {
+              "contestId": "cmit-2026",
+              "trackId": "cmit-2026-international"
             }
           ],
           "scope": {
@@ -210,9 +214,20 @@
       },
       {
         "contestId": "cmit-2026",
-        "trackId": "cmit-2026-special",
+        "trackId": "cmit-2026-opc",
         "aliases": [
-          "第十四届全国大学生数字媒体科技作品及创意竞赛（CMIT） 专项赛道"
+          "OPC 专项赛",
+          "超级个体（OPC）·数字新消费专项赛",
+          "超级个体",
+          "数字新消费专项赛"
+        ]
+      },
+      {
+        "contestId": "cmit-2026",
+        "trackId": "cmit-2026-international",
+        "aliases": [
+          "国际专项赛",
+          "国际赛道"
         ]
       }
     ],
@@ -231,15 +246,27 @@
       },
       {
         "contestId": "cmit-2026",
-        "trackId": "cmit-2026-special",
+        "trackId": "cmit-2026-opc",
         "status": "enabled",
         "sourceIds": [
           "cmit-2026-special-spec"
         ],
         "urls": [
-          "https://www.cmit.cn/html/tongzhigonggao/show-144-45835-1.html"
+          "https://www.cmit.cn/uploadfile/2026/1012/45828.html"
         ],
-        "reason": "官方材料规范已配置；专项赛截止时间仍等待独立赛项文件"
+        "reason": "cmit-2026-special-spec 自动化材料规范来源已配置；官方专项赛通知已人工归档核验"
+      },
+      {
+        "contestId": "cmit-2026",
+        "trackId": "cmit-2026-international",
+        "status": "enabled",
+        "sourceIds": [
+          "cmit-2026-special-spec"
+        ],
+        "urls": [
+          "https://www.cmit.cn/uploadfile/2026/1012/45827.html"
+        ],
+        "reason": "cmit-2026-special-spec 自动化材料规范来源已配置；官方专项赛通知已人工归档核验"
       }
     ]
   },

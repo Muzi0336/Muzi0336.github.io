@@ -2,12 +2,12 @@
   "id": "catalog-analysis-2023-observation-033",
   "name": "新华三杯全国大学生数字技术大赛",
   "domain": "www.h3c.com",
-  "status": "官网已配置，赛道与赛程待审核",
-  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "status": "2026（第十五届）赛道与赛程已收录，2027 待官方发布",
+  "summary": "第十五届“新华三杯”全国大学生数字技术大赛（2026）设网络赛道、安全赛道：网络赛道分本科组与职业组，为个人赛；安全赛道不区分组别，为三人团队赛。官方赛项日程显示报名时间为2025年12月至2026年3月31日，预赛2026年4月11日，复赛2026年5月30日；官方决赛通知明确全国总决赛于2026年10月30日至11月2日在杭州举行。2027年第十六届信息尚未发布。",
   "stats": [
-    "附件2 · 2023 观察目录",
-    "全国目录",
-    "第 33 项"
+    "2026（第十五届）",
+    "2 个赛道",
+    "2027 待官方发布"
   ],
   "entry": {
     "href": "https://www.h3c.com/cn/pub/2026_Event/h3c_cup2026/",
@@ -15,12 +15,196 @@
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-observation-033-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "h3c-cup-2026-network",
+      "name": "网络赛道",
+      "task": "个人赛，分为本科组与职业组；包含预赛、复赛和决赛，本科组与职业组独立排名。每位参赛选手需指定且仅能指定1名指导老师，每名选手只能选择一个赛道报名。",
+      "entry": {
+        "href": "https://www.h3c.com/cn/pub/2026_Event/h3c_cup2026/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "第十五届新华三杯全国大学生数字技术大赛官网",
+        "href": "https://www.h3c.com/cn/pub/2026_Event/h3c_cup2026/"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "预赛（2026年4月11日）",
+            "phaseId": "h3c-cup-2026-network--competition",
+            "noticeId": "catalog-analysis-2023-observation-033-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-033-curated-2026#h3c-cup-2026-network--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.h3c.com/cn/pub/2026_Event/h3c_cup2026/",
+              "label": "第十五届新华三杯全国大学生数字技术大赛官网 · 赛项日程 · 预赛时间轴",
+              "excerpt": "2026年4月11日"
+            },
+            "date": "2026-04-11"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "复赛（2026年5月30日）",
+            "phaseId": "h3c-cup-2026-network--competition-2",
+            "noticeId": "catalog-analysis-2023-observation-033-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-033-curated-2026#h3c-cup-2026-network--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.h3c.com/cn/pub/2026_Event/h3c_cup2026/",
+              "label": "第十五届新华三杯全国大学生数字技术大赛官网 · 赛项日程 · 复赛时间轴",
+              "excerpt": "2026年5月30日"
+            },
+            "date": "2026-05-30"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（2026年10月30日—2026年11月2日，杭州）",
+            "phaseId": "h3c-cup-2026-network--national",
+            "noticeId": "catalog-analysis-2023-observation-033-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-033-curated-2026-finals#h3c-cup-2026-network--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "ocr",
+              "locator": "https://www.h3c.com/cn/pub/2026_Event/h3c_cup2026/download/szjsdsjstz-xh.pdf#page=1",
+              "label": "《关于第十五届新华三杯全国大学生数字技术大赛决赛的通知》PDF 第1页（官方扫描件 OCR 原文）",
+              "excerpt": "2026年10月30日一2026年11月2日",
+              "page": 1
+            },
+            "start": "2026-10-30",
+            "end": "2026-11-02"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名（2025年12月至2026年3月31日）",
+            "phaseId": "h3c-cup-2026-network--registration",
+            "noticeId": "catalog-analysis-2023-observation-033-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-033-curated-2026#h3c-cup-2026-network--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.h3c.com/cn/pub/2026_Event/h3c_cup2026/",
+              "label": "第十五届新华三杯全国大学生数字技术大赛官网 · 赛项日程 · 报名时间轴（2025年12月起，至2026年3月31日）",
+              "excerpt": "2025年12月2026年3月31日"
+            },
+            "text": "2025年12月至2026年3月31日"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-observation-033-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-033-curated-2026#h3c-cup-2026-network--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-033-curated-2026",
+          "catalog-analysis-2023-observation-033-curated-2026-finals"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "h3c-cup-2026-security",
+      "name": "安全赛道",
+      "task": "团队赛，不区分组别，三人组成1个团队；包含预赛、复赛和决赛，均为团队赛，每队需指定且仅能指定1名指导老师。",
+      "entry": {
+        "href": "https://www.h3c.com/cn/pub/2026_Event/h3c_cup2026/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "第十五届新华三杯全国大学生数字技术大赛官网",
+        "href": "https://www.h3c.com/cn/pub/2026_Event/h3c_cup2026/"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "预赛（2026年4月11日）",
+            "phaseId": "h3c-cup-2026-security--competition",
+            "noticeId": "catalog-analysis-2023-observation-033-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-033-curated-2026#h3c-cup-2026-security--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.h3c.com/cn/pub/2026_Event/h3c_cup2026/",
+              "label": "第十五届新华三杯全国大学生数字技术大赛官网 · 赛项日程 · 预赛时间轴",
+              "excerpt": "2026年4月11日"
+            },
+            "date": "2026-04-11"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "复赛（2026年5月30日）",
+            "phaseId": "h3c-cup-2026-security--competition-2",
+            "noticeId": "catalog-analysis-2023-observation-033-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-033-curated-2026#h3c-cup-2026-security--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.h3c.com/cn/pub/2026_Event/h3c_cup2026/",
+              "label": "第十五届新华三杯全国大学生数字技术大赛官网 · 赛项日程 · 复赛时间轴",
+              "excerpt": "2026年5月30日"
+            },
+            "date": "2026-05-30"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（2026年10月30日—2026年11月2日，杭州）",
+            "phaseId": "h3c-cup-2026-security--national",
+            "noticeId": "catalog-analysis-2023-observation-033-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-033-curated-2026-finals#h3c-cup-2026-security--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "ocr",
+              "locator": "https://www.h3c.com/cn/pub/2026_Event/h3c_cup2026/download/szjsdsjstz-xh.pdf#page=1",
+              "label": "《关于第十五届新华三杯全国大学生数字技术大赛决赛的通知》PDF 第1页（官方扫描件 OCR 原文）",
+              "excerpt": "2026年10月30日一2026年11月2日",
+              "page": 1
+            },
+            "start": "2026-10-30",
+            "end": "2026-11-02"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名（2025年12月至2026年3月31日）",
+            "phaseId": "h3c-cup-2026-security--registration",
+            "noticeId": "catalog-analysis-2023-observation-033-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-033-curated-2026#h3c-cup-2026-security--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.h3c.com/cn/pub/2026_Event/h3c_cup2026/",
+              "label": "第十五届新华三杯全国大学生数字技术大赛官网 · 赛项日程 · 报名时间轴（2025年12月起，至2026年3月31日）",
+              "excerpt": "2025年12月2026年3月31日"
+            },
+            "text": "2025年12月至2026年3月31日"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-observation-033-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-observation-033-curated-2026#h3c-cup-2026-security--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-observation-033-curated-2026",
+          "catalog-analysis-2023-observation-033-curated-2026-finals"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -31,8 +215,8 @@
     }
   ],
   "source": {
-    "label": "届次依据通知",
-    "href": "https://www.h3c.com/cn/pub/2026_Event/h3c_cup2026/download/tz.pdf"
+    "label": "第十五届新华三杯全国大学生数字技术大赛官网",
+    "href": "https://www.h3c.com/cn/pub/2026_Event/h3c_cup2026/"
   },
   "catalog": {
     "documentId": "analysis-2023-observation",

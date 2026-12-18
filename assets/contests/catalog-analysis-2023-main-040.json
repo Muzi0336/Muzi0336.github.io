@@ -63,7 +63,19 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-040",
-              "trackId": "catalog-analysis-2023-main-040-status"
+              "trackId": "raicom-2026-caim"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-040",
+              "trackId": "raicom-2026-caia"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-040",
+              "trackId": "raicom-2026-caip"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-040",
+              "trackId": "raicom-2026-cair"
             }
           ]
         },
@@ -108,7 +120,19 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-040",
-              "trackId": "catalog-analysis-2023-main-040-status"
+              "trackId": "raicom-2026-caim"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-040",
+              "trackId": "raicom-2026-caia"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-040",
+              "trackId": "raicom-2026-caip"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-040",
+              "trackId": "raicom-2026-cair"
             }
           ],
           "attachmentKinds": [
@@ -131,16 +155,83 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-040",
-        "trackId": "catalog-analysis-2023-main-040-status",
+        "trackId": "raicom-2026-caim",
         "aliases": [
-          "睿抗机器人开发者大赛（RAICOM） 赛事信息"
+          "CAIM 工创赛道",
+          "raicom-2026-caim"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-040",
+        "trackId": "raicom-2026-caia",
+        "aliases": [
+          "CAIA 设计赛道",
+          "raicom-2026-caia"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-040",
+        "trackId": "raicom-2026-caip",
+        "aliases": [
+          "CAIP 强脑赛道",
+          "raicom-2026-caip"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-040",
+        "trackId": "raicom-2026-cair",
+        "aliases": [
+          "CAIR 强体赛道",
+          "raicom-2026-cair"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-040",
-        "trackId": "catalog-analysis-2023-main-040-status",
+        "trackId": "raicom-2026-caim",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-040-official",
+          "catalog-analysis-2023-main-040-sheet-evidence"
+        ],
+        "urls": [
+          "https://service.raicom.com.cn/doc/list?docType=9",
+          "http://news.xust.edu.cn/info/1011/35078.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-040",
+        "trackId": "raicom-2026-caia",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-040-official",
+          "catalog-analysis-2023-main-040-sheet-evidence"
+        ],
+        "urls": [
+          "https://service.raicom.com.cn/doc/list?docType=9",
+          "http://news.xust.edu.cn/info/1011/35078.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-040",
+        "trackId": "raicom-2026-caip",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-040-official",
+          "catalog-analysis-2023-main-040-sheet-evidence"
+        ],
+        "urls": [
+          "https://service.raicom.com.cn/doc/list?docType=9",
+          "http://news.xust.edu.cn/info/1011/35078.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-040",
+        "trackId": "raicom-2026-cair",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-040-official",

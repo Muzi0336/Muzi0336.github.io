@@ -2,12 +2,12 @@
   "id": "catalog-analysis-2023-main-033",
   "name": "全国大学生信息安全竞赛",
   "domain": "www.ciscn.cn",
-  "status": "官网已配置，赛道与赛程待审核",
-  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "status": "2026 全赛道赛程已收录；2027 创新实践能力赛赛程已公布、作品赛待官方通知",
+  "summary": "竞赛设作品赛（自由作品赛、命题挑战赛两项赛道）与创新实践能力赛（暨“长城杯”网数智安全大赛防护赛）。2026年第十九届作品赛：报名与在线提交作品均为2026年5月29日—7月5日，线上初评7月11日—25日，线下决赛8月19日报到、8月20—21日比赛、8月22日颁奖（哈尔滨工业大学一校区）；命题挑战赛研究生也可参赛。第十九届创新实践能力赛：报名截止2025年12月21日0时，线上初赛2025年12月28日，半决赛2026年3月22日，全国总决赛2026年8月29日—30日（济南），同期长城杯防护赛总决赛2026年4月28日（福州）。2027年第二十届：创新实践能力赛报名截止2026年12月13日24时、线上初赛2026年12月27日9:00—17:00、半决赛拟于2027年3月21日、总决赛时间为2027年6—7月（具体另行通知），长城杯防护赛总决赛拟于2027年4月下旬（福州）；2027年作品赛通知尚未发布，未写入时间。",
   "stats": [
-    "附件1 · 2023 竞赛目录",
-    "全国目录",
-    "第 33 项"
+    "2026–2027",
+    "3 个赛道",
+    "官方通知/官方截图"
   ],
   "entry": {
     "href": "http://www.ciscn.cn/",
@@ -15,12 +15,405 @@
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-033-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "ciscn-free-works",
+      "name": "作品赛·自由作品赛",
+      "task": "开放式自主命题、自主设计，参赛作品可以是软件、硬件等，以信息安全技术与应用设计为主要内容，建议推广使用国产密码技术、国产软硬件。2026年（第十九届）面向全国全日制在校大学生（含本科生、专科生，不含研究生）；每队不超过4名学生、限1名指导教师，不允许跨校组队。2027年（第二十届）作品赛通知尚未发布。",
+      "entry": {
+        "href": "http://www.ciscn.cn/competition/securityCompetition?compet_id=45",
+        "label": "查看自由作品赛赛道入口（2026）"
+      },
+      "source": {
+        "label": "第十九届作品赛通知（2026-05-29）",
+        "href": "http://www.ciscn.cn/announcement/view/412"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名（2026年5月29日–7月5日）",
+            "phaseId": "ciscn-free-works--registration",
+            "noticeId": "catalog-analysis-2023-main-033-curated-2026-works",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-033-curated-2026-works#ciscn-free-works--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "http://www.ciscn.cn/ueditor/php/upload/image/20260529/1780056433727561.png",
+              "label": "第十九届作品赛通知官方截图第2页·四、赛程安排",
+              "excerpt": "报名　5月29日–7月5日"
+            },
+            "start": "2026-05-29",
+            "end": "2026-07-05"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "在线提交作品（2026年5月29日–7月5日）",
+            "phaseId": "ciscn-free-works--submission",
+            "noticeId": "catalog-analysis-2023-main-033-curated-2026-works",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-033-curated-2026-works#ciscn-free-works--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "http://www.ciscn.cn/ueditor/php/upload/image/20260529/1780056433727561.png",
+              "label": "第十九届作品赛通知官方截图第2页·四、赛程安排",
+              "excerpt": "在线提交作品　5月29日–7月5日"
+            },
+            "start": "2026-05-29",
+            "end": "2026-07-05"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "线上初评（2026年7月11日–7月25日）",
+            "phaseId": "ciscn-free-works--competition",
+            "noticeId": "catalog-analysis-2023-main-033-curated-2026-works",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-033-curated-2026-works#ciscn-free-works--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "http://www.ciscn.cn/ueditor/php/upload/image/20260529/1780056433727561.png",
+              "label": "第十九届作品赛通知官方截图第2页·四、赛程安排",
+              "excerpt": "线上初评　7月11日–7月25日"
+            },
+            "start": "2026-07-11",
+            "end": "2026-07-25"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "线下决赛会评（2026年8月19日报到、8月20—21日比赛、8月22日颁奖，哈尔滨工业大学一校区）",
+            "phaseId": "ciscn-free-works--national",
+            "noticeId": "catalog-analysis-2023-main-033-curated-2026-works",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-033-curated-2026-works#ciscn-free-works--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "http://www.ciscn.cn/announcement/view/416",
+              "label": "官网《第十九届作品赛决赛开赛通知》（2026-08-07）官方截图",
+              "excerpt": "本届决赛将于哈尔滨工业大学一校区举行，具体时间安排为：8月19日报到，8月20日至21日比赛，8月22日颁奖。"
+            },
+            "start": "2026-08-19",
+            "end": "2026-08-22"
+          }
+        ],
+        "registrationStart": "2026-05-29",
+        "registrationEnd": "2026-07-05",
+        "submissionStart": "2026-05-29",
+        "submissionEnd": "2026-07-05",
+        "noticeId": "catalog-analysis-2023-main-033-curated-2026-works",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-033-curated-2026-works#ciscn-free-works--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-033-curated-2026-works"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "ciscn-themed-challenge",
+      "name": "作品赛·命题挑战赛",
+      "task": "大赛发布技术创新中存在的安全挑战及难题，参赛队伍从中选择命题进行自主设计，题目和成果要求见官方附件赛题；研究生也可参赛。每队不超过4名学生（含1名队长）、限1名指导教师，每名学生限参加1支赛队，不允许跨校组队。同一作品只能选择自由作品赛或命题挑战赛一个赛道报名。2027年（第二十届）作品赛通知尚未发布。",
+      "entry": {
+        "href": "http://www.ciscn.cn/competition/securityCompetition?compet_id=46",
+        "label": "查看命题挑战赛赛道入口（2026）"
+      },
+      "source": {
+        "label": "第十九届作品赛通知（2026-05-29）",
+        "href": "http://www.ciscn.cn/announcement/view/412"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名（2026年5月29日–7月5日）",
+            "phaseId": "ciscn-themed-challenge--registration",
+            "noticeId": "catalog-analysis-2023-main-033-curated-2026-works",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-033-curated-2026-works#ciscn-themed-challenge--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "http://www.ciscn.cn/ueditor/php/upload/image/20260529/1780056433727561.png",
+              "label": "第十九届作品赛通知官方截图第2页·四、赛程安排",
+              "excerpt": "报名　5月29日–7月5日"
+            },
+            "start": "2026-05-29",
+            "end": "2026-07-05"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "在线提交作品（2026年5月29日–7月5日）",
+            "phaseId": "ciscn-themed-challenge--submission",
+            "noticeId": "catalog-analysis-2023-main-033-curated-2026-works",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-033-curated-2026-works#ciscn-themed-challenge--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "http://www.ciscn.cn/ueditor/php/upload/image/20260529/1780056433727561.png",
+              "label": "第十九届作品赛通知官方截图第2页·四、赛程安排",
+              "excerpt": "在线提交作品　5月29日–7月5日"
+            },
+            "start": "2026-05-29",
+            "end": "2026-07-05"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "线上初评（2026年7月11日–7月25日）",
+            "phaseId": "ciscn-themed-challenge--competition",
+            "noticeId": "catalog-analysis-2023-main-033-curated-2026-works",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-033-curated-2026-works#ciscn-themed-challenge--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "http://www.ciscn.cn/ueditor/php/upload/image/20260529/1780056433727561.png",
+              "label": "第十九届作品赛通知官方截图第2页·四、赛程安排",
+              "excerpt": "线上初评　7月11日–7月25日"
+            },
+            "start": "2026-07-11",
+            "end": "2026-07-25"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "线下决赛会评（2026年8月19日报到、8月20—21日比赛、8月22日颁奖，哈尔滨工业大学一校区）",
+            "phaseId": "ciscn-themed-challenge--national",
+            "noticeId": "catalog-analysis-2023-main-033-curated-2026-works",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-033-curated-2026-works#ciscn-themed-challenge--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "http://www.ciscn.cn/announcement/view/416",
+              "label": "官网《第十九届作品赛决赛开赛通知》（2026-08-07）官方截图",
+              "excerpt": "本届决赛将于哈尔滨工业大学一校区举行，具体时间安排为：8月19日报到，8月20日至21日比赛，8月22日颁奖。"
+            },
+            "start": "2026-08-19",
+            "end": "2026-08-22"
+          }
+        ],
+        "registrationStart": "2026-05-29",
+        "registrationEnd": "2026-07-05",
+        "submissionStart": "2026-05-29",
+        "submissionEnd": "2026-07-05",
+        "noticeId": "catalog-analysis-2023-main-033-curated-2026-works",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-033-curated-2026-works#ciscn-themed-challenge--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-033-curated-2026-works"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "ciscn-innovation-practice",
+      "name": "创新实践能力赛（暨“长城杯”网数智安全大赛防护赛）",
+      "task": "面向高校全日制在校生，采用线上初赛、分赛区半决赛、全国总决赛三级赛程。2026年第十九届：2025年12月28日线上初赛，2026年3月22日六赛区线下半决赛，2026年8月29日至30日在山东济南举行创新实践能力赛全国总决赛（8月28日报到）；同期第三届“长城杯”防护赛总决赛于2026年4月28日在福州举行。2027年第二十届：初赛2026年12月27日9:00—17:00，半决赛拟于2027年3月21日，创新实践能力赛总决赛时间为2027年6—7月（具体另行通知），第四届“长城杯”防护赛总决赛拟于2027年4月下旬在福州举行。",
+      "entry": {
+        "href": "http://www.ciscn.cn/competition/securityCompetition?compet_id=47",
+        "label": "查看第二十届创新实践能力赛（进行中）"
+      },
+      "source": {
+        "label": "第二十届创新实践能力赛通知及参赛规程",
+        "href": "http://www.ciscn.cn/announcement/view/426"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名截止（2025年12月21日0时）",
+            "phaseId": "ciscn-innovation-practice--registration",
+            "noticeId": "catalog-analysis-2023-main-033-curated-2026-innovation",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-033-curated-2026-innovation#ciscn-innovation-practice--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.ciscn.cn/announcement/view/395",
+              "label": "官网《报名进入最后倒计时》（2025-12-18）正文",
+              "excerpt": "赛事报名将于12月21日0时正式截止，各赛区初赛也将于12月28日以线上形式举行。"
+            },
+            "at": "2025-12-21T00:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "线上初赛（2025年12月28日9:00—17:00）",
+            "phaseId": "ciscn-innovation-practice--competition",
+            "noticeId": "catalog-analysis-2023-main-033-curated-2026-innovation",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-033-curated-2026-innovation#ciscn-innovation-practice--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.ciscn.cn/announcement/view/396",
+              "label": "官网《第十九届创新实践能力赛参赛规程》正文·一、线上初赛",
+              "excerpt": "线上初赛时间\n2025年12月28日9:00-17:00。"
+            },
+            "start": "2025-12-28T09:00:00+08:00",
+            "end": "2025-12-28T17:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "分赛区半决赛（2026年3月22日，线下六赛区）",
+            "phaseId": "ciscn-innovation-practice--competition-2",
+            "noticeId": "catalog-analysis-2023-main-033-curated-2026-innovation",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-033-curated-2026-innovation#ciscn-innovation-practice--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.ciscn.cn/announcement/view/396",
+              "label": "官网《第十九届创新实践能力赛参赛规程》正文·二、半决赛",
+              "excerpt": "2026年3月22日，半决赛采用线下比赛模式，食宿及相关费用由参赛学校自理。"
+            },
+            "date": "2026-03-22"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "第三届“长城杯”网数智安全大赛（防护赛）总决赛（2026年4月28日，福州）",
+            "phaseId": "ciscn-innovation-practice--national",
+            "noticeId": "catalog-analysis-2023-main-033-curated-2026-innovation",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-033-curated-2026-innovation#ciscn-innovation-practice--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.ciscn.cn/announcement/view/408",
+              "label": "官网《第十九届创新实践能力赛半决赛圆满举办》（2026-03-23）正文",
+              "excerpt": "第三届“长城杯”网数智安全大赛（防护赛）决赛将于2026年4月28日在福州与第九届数字中国建设峰会同期举行。"
+            },
+            "date": "2026-04-28"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "创新实践能力赛全国总决赛（2026年8月29日—30日，山东济南；8月28日报到）",
+            "phaseId": "ciscn-innovation-practice--national-2",
+            "noticeId": "catalog-analysis-2023-main-033-curated-2026-innovation",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-033-curated-2026-innovation#ciscn-innovation-practice--national-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.ciscn.cn/announcement/view/417",
+              "label": "官网《第十九届创新实践能力赛总决赛通知》（2026-08-08）正文",
+              "excerpt": "本届总决赛由教育部高等学校网络空间安全专业教学指导委员会主办，齐鲁工业大学（山东省科学院）承办，定于2026年8月29日至30日在山东省济南市举行，参赛队伍须于8月28日报到。"
+            },
+            "start": "2026-08-29",
+            "end": "2026-08-30"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名截止（2026年12月13日24时）",
+            "phaseId": "ciscn-innovation-practice--registration",
+            "noticeId": "catalog-analysis-2023-main-033-curated-2027-innovation",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-033-curated-2027-innovation#ciscn-innovation-practice--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "http://www.ciscn.cn/ueditor/php/upload/image/20261112/1794472492645519.png",
+              "label": "第二十届创新实践能力赛通知官方截图第2页",
+              "excerpt": "初赛拟于2026年12月27日举办，报名截止时间为12月13日24时。"
+            },
+            "at": "2026-12-14T00:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "线上初赛（2026年12月27日9:00—17:00）",
+            "phaseId": "ciscn-innovation-practice--competition",
+            "noticeId": "catalog-analysis-2023-main-033-curated-2027-innovation",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-033-curated-2027-innovation#ciscn-innovation-practice--competition",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "http://www.ciscn.cn/ueditor/php/upload/image/20261218/1797584417407109.png",
+              "label": "第二十届创新实践能力赛参赛规程官方截图第2页·一、初赛（一）初赛时间",
+              "excerpt": "2026年12月27日9:00-17:00。"
+            },
+            "start": "2026-12-27T09:00:00+08:00",
+            "end": "2026-12-27T17:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "分赛区半决赛（拟于2027年3月21日，线下五赛区）",
+            "phaseId": "ciscn-innovation-practice--competition-2",
+            "noticeId": "catalog-analysis-2023-main-033-curated-2027-innovation",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-033-curated-2027-innovation#ciscn-innovation-practice--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "http://www.ciscn.cn/ueditor/php/upload/image/20261218/1797584437193183.png",
+              "label": "第二十届创新实践能力赛参赛规程官方截图第3页·二、半决赛",
+              "excerpt": "半决赛拟于2027年3月21日采用线下比赛模式在全国5个城市同步开展，参赛学生、教师食宿费、交通费自理，请所在高校给予支持。"
+            },
+            "text": "2027年3月21日（拟）"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "第四届“长城杯”网数智安全大赛（防护赛）总决赛（拟于2027年4月下旬，福州）",
+            "phaseId": "ciscn-innovation-practice--national",
+            "noticeId": "catalog-analysis-2023-main-033-curated-2027-innovation",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-033-curated-2027-innovation#ciscn-innovation-practice--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "http://www.ciscn.cn/ueditor/php/upload/image/20261218/1797584478930975.png",
+              "label": "第二十届创新实践能力赛参赛规程官方截图第5页·三、总决赛",
+              "excerpt": "第四届“长城杯”网数智安全大赛（防护赛）总决赛拟于2027年4月下旬在福州市与第十届数字中国建设峰会同期举办。"
+            },
+            "text": "2027年4月下旬（拟）"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "第二十届创新实践能力赛全国总决赛（2027年6-7月，具体时间另行通知）",
+            "phaseId": "ciscn-innovation-practice--national-2",
+            "noticeId": "catalog-analysis-2023-main-033-curated-2027-innovation",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-033-curated-2027-innovation#ciscn-innovation-practice--national-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-image",
+              "locator": "http://www.ciscn.cn/ueditor/php/upload/image/20261218/1797584478930975.png",
+              "label": "第二十届创新实践能力赛参赛规程官方截图第5页·三、总决赛",
+              "excerpt": "第二十届全国大学生信息安全竞赛（创新实践能力赛）总决赛时间为2027年6-7月。详细时间、地点、赛程安排将通过大赛官网等渠道另行通知。"
+            },
+            "text": "2027年6-7月"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-033-curated-2026-innovation",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-033-curated-2026-innovation#ciscn-innovation-practice--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-033-curated-2026-innovation",
+          "catalog-analysis-2023-main-033-curated-2027-innovation"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [

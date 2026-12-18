@@ -4,15 +4,15 @@
     "documentId": "analysis-2023-main",
     "no": 13
   },
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2027（第十届）赛道与赛程已收录；2026 仅有省级选拔赛官方记录",
+  "summary": "收录2027年第十届中国大学生工程实践与创新能力大赛官方3个赛道9个赛项：工程实践赛道（太阳能电动车、生物质能电动车）、智能+工程创新赛道（智能搬运、智能分拣、智能救援）、虚拟仿真赛道（飞行器设计仿真、智能网联汽车设计、工程场景数字化、企业运营仿真）。大赛采用校级初赛、省级复赛、全国总决赛三级赛制；2027年全国总决赛预计于2027年7—8月举办（具体时间、地点另行通知），各省组委会须于2027年5月10日前完成省级复赛组织及参赛数据报送。2026年无全国赛，大赛官网报道2026年辽宁省选拔赛暨第十届大赛选拔赛于2026年11月6—8日举行（省级，非全国赛）。",
   "entry": {
-    "href": "http://gcxl.dlut.edu.cn/new/index.html",
+    "href": "https://gcxl.dlut.edu.cn/new/index.html",
     "label": "打开官网"
   },
   "source": {
-    "label": "届次依据通知",
-    "href": "http://gcxl.edu.cn/new/more_matchNews.html"
+    "label": "中国大学生工程实践与创新能力大赛组委会官网",
+    "href": "https://gcxl.dlut.edu.cn/new/index.html"
   },
   "automation": {
     "sources": [
@@ -47,7 +47,15 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-013",
-              "trackId": "catalog-analysis-2023-main-013-status"
+              "trackId": "gcxl-engineering-practice"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-013",
+              "trackId": "gcxl-intelligent-innovation"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-013",
+              "trackId": "gcxl-virtual-simulation"
             }
           ]
         },
@@ -88,7 +96,15 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-013",
-              "trackId": "catalog-analysis-2023-main-013-status"
+              "trackId": "gcxl-engineering-practice"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-013",
+              "trackId": "gcxl-intelligent-innovation"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-013",
+              "trackId": "gcxl-virtual-simulation"
             }
           ],
           "attachmentKinds": [
@@ -111,16 +127,61 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-013",
-        "trackId": "catalog-analysis-2023-main-013-status",
+        "trackId": "gcxl-engineering-practice",
         "aliases": [
-          "中国大学生工程实践与创新能力大赛 赛事信息"
+          "工程实践赛道",
+          "gcxl-engineering-practice"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-013",
+        "trackId": "gcxl-intelligent-innovation",
+        "aliases": [
+          "智能+工程创新赛道",
+          "gcxl-intelligent-innovation"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-013",
+        "trackId": "gcxl-virtual-simulation",
+        "aliases": [
+          "虚拟仿真赛道",
+          "gcxl-virtual-simulation"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-013",
-        "trackId": "catalog-analysis-2023-main-013-status",
+        "trackId": "gcxl-engineering-practice",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-013-official",
+          "catalog-analysis-2023-main-013-sheet-evidence"
+        ],
+        "urls": [
+          "http://gcxl.dlut.edu.cn/new/index.html",
+          "http://gcxl.edu.cn/new/more_matchNews.html"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-013",
+        "trackId": "gcxl-intelligent-innovation",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-013-official",
+          "catalog-analysis-2023-main-013-sheet-evidence"
+        ],
+        "urls": [
+          "http://gcxl.dlut.edu.cn/new/index.html",
+          "http://gcxl.edu.cn/new/more_matchNews.html"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-013",
+        "trackId": "gcxl-virtual-simulation",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-013-official",
@@ -140,12 +201,54 @@
   "spreadsheetEvidence": "http://gcxl.edu.cn/new/more_matchNews.html",
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-013-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "gcxl-engineering-practice",
+      "name": "工程实践赛道",
+      "task": "设太阳能电动车、生物质能电动车2个赛项。参赛选手须为普通高等教育本科院校全日制在校本科生；每支参赛队由不超过4名学生、不超过2名指导教师组成，每名参赛学生仅限参加一个赛项、加入一支参赛队。",
+      "entry": {
+        "href": "https://gcxl.dlut.edu.cn/new/res/engineering_practice20261027.pdf",
+        "label": "查看工程实践赛道命题文件"
+      },
+      "source": {
+        "label": "2027年第十届工创大赛工程实践赛道命题与运行（官方PDF，2026-10-27更新）",
+        "href": "https://gcxl.dlut.edu.cn/new/res/engineering_practice20261027.pdf"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "gcxl-intelligent-innovation",
+      "name": "智能+工程创新赛道",
+      "task": "设智能搬运、智能分拣、智能救援3个赛项；全国总决赛阶段参赛队须在创新实践环节按决赛命题完成机械零部件或电路设计制作及程序设计等任务。",
+      "entry": {
+        "href": "https://gcxl.dlut.edu.cn/new/res/intelligence20260617.pdf",
+        "label": "查看智能+工程创新赛道命题文件"
+      },
+      "source": {
+        "label": "2027年第十届工创大赛智能+工程创新赛道命题与运行（官方PDF）",
+        "href": "https://gcxl.dlut.edu.cn/new/res/intelligence20260617.pdf"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "gcxl-virtual-simulation",
+      "name": "虚拟仿真赛道",
+      "task": "设飞行器设计仿真、智能网联汽车设计、工程场景数字化、企业运营仿真4个赛项。",
+      "entry": {
+        "href": "https://gcxl.dlut.edu.cn/new/res/virtual_simulation20260617.pdf",
+        "label": "查看虚拟仿真赛道命题文件"
+      },
+      "source": {
+        "label": "2027年第十届工创大赛虚拟仿真赛道命题与运行（官方PDF）",
+        "href": "https://gcxl.dlut.edu.cn/new/res/virtual_simulation20260617.pdf"
+      },
+      "modules": [],
       "override": ""
     }
+  ],
+  "stats": [
+    "2027（第十届）",
+    "3 个赛道 · 9 个赛项",
+    "官方来源"
   ]
 }

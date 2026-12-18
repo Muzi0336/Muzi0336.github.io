@@ -4,15 +4,15 @@
     "documentId": "analysis-2023-main",
     "no": 24
   },
-  "status": "官方公告采集中，赛道与赛程待审核",
-  "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
+  "status": "2026 赛道与赛程已收录，2027 官方日程待公布",
+  "summary": "已收录第十七届中国大学生服务外包创新创业大赛（2026年）官方通知、延长通知、区域赛决赛手册与全国赛决赛手册：赛道按官方竞赛类型设为A类企业命题类、B类创业实践类、C类OPC创客类、D类人工智能专项赛道（D类含D01—D06等赛题）。2026年报名及选题延长至3月31日16:00，初赛作品提交4月11日—27日按类别分时进行，初赛线上评审4月28日—5月12日，西部/东部/北部/中部区域赛决赛6月5日—7日（西部、北部为6月6日—7日），全国赛决赛（A类、B类、C类及D类D01、D04、D05、D06赛题，无锡场）8月20日—22日在无锡举行。2027年（第十八届）官方仅发布D赛道征集说明等筹备文件，尚无竞赛通知、报名或比赛日期，未写入猜测日期。",
   "entry": {
-    "href": "https://www.fwwb.org.cn/public/index",
-    "label": "打开官网"
+    "href": "https://www.fwwb.org.cn/",
+    "label": "打开服创大赛官网"
   },
   "source": {
-    "label": "中国大学生服务外包创新创业大赛官网",
-    "href": "https://www.fwwb.org.cn/public/index"
+    "label": "中国大学生服务外包创新创业大赛组委会",
+    "href": "https://www.fwwb.org.cn/news/show/597"
   },
   "automation": {
     "sources": [
@@ -32,11 +32,11 @@
         "enabled": true,
         "listing": {
           "detailUrlRegex": "/news/show/\\d+",
-        "titleRegex": "关于举办|报名|参赛|赛程|日程|决赛通知|初赛|区域赛|比赛时间|竞赛时间|评审",
-        "excludeTitleRegex": "获奖|证书|名单|公示|结果|新闻|手册|花絮",
+          "titleRegex": "关于举办|报名|参赛|赛程|日程|决赛通知|初赛|区域赛|比赛时间|竞赛时间|评审",
+          "excludeTitleRegex": "获奖|证书|名单|公示|结果|新闻|手册|花絮",
           "contentPattern": "<div class=\"show-content\">([\\s\\S]*?)<div class=\"content\">\\s*<div class=\"copy\">"
         },
-      "documentAttachments": false,
+        "documentAttachments": false,
         "extract": {
           "documentOnly": false,
           "metadataOnly": false,
@@ -45,13 +45,25 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-024",
-              "trackId": "catalog-analysis-2023-main-024-status"
+              "trackId": "fwwb-category-a"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-024",
+              "trackId": "fwwb-category-b"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-024",
+              "trackId": "fwwb-category-c"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-024",
+              "trackId": "fwwb-category-d"
             }
           ]
         },
         "limits": {
-      "maxPages": 12,
-      "maxDetails": 24,
+          "maxPages": 12,
+          "maxDetails": 24,
           "timeoutMs": 12000,
           "sourceTimeoutMs": 90000,
           "maxAttachmentsPerNotice": 3,
@@ -63,16 +75,77 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-024",
-        "trackId": "catalog-analysis-2023-main-024-status",
+        "trackId": "fwwb-category-a",
         "aliases": [
-          "中国大学生服务外包创新创业大赛 赛事信息"
+          "A类 企业命题类",
+          "fwwb-category-a"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-024",
+        "trackId": "fwwb-category-b",
+        "aliases": [
+          "B类 创业实践类",
+          "fwwb-category-b"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-024",
+        "trackId": "fwwb-category-c",
+        "aliases": [
+          "C类 OPC创客类",
+          "fwwb-category-c"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-024",
+        "trackId": "fwwb-category-d",
+        "aliases": [
+          "D类 人工智能专项赛道",
+          "fwwb-category-d"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-024",
-        "trackId": "catalog-analysis-2023-main-024-status",
+        "trackId": "fwwb-category-a",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-024-official"
+        ],
+        "urls": [
+          "https://www.fwwb.org.cn/public/index"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-024",
+        "trackId": "fwwb-category-b",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-024-official"
+        ],
+        "urls": [
+          "https://www.fwwb.org.cn/public/index"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-024",
+        "trackId": "fwwb-category-c",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-024-official"
+        ],
+        "urls": [
+          "https://www.fwwb.org.cn/public/index"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-024",
+        "trackId": "fwwb-category-d",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-024-official"
@@ -90,12 +163,70 @@
   "domain": "www.fwwb.org.cn",
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-024-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "fwwb-category-a",
+      "name": "A类 企业命题类",
+      "task": "企业命题类：聚焦产业真实需求，参赛团队基于企业发布的命题提供解决方案；每校参赛团队数量不限，每队队员上限5人、指导老师上限2人；参加区域赛与全国赛。",
+      "entry": {
+        "href": "https://www.fwwb.org.cn/",
+        "label": "打开服创大赛官网"
+      },
+      "source": {
+        "label": "关于举办第十七届“中国大学生服务外包创新创业大赛”的通知",
+        "href": "https://www.fwwb.org.cn/news/show/597"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "fwwb-category-b",
+      "name": "B类 创业实践类",
+      "task": "创业实践类：面向已具备一定基础的创业项目，考察商业模式与市场潜力；每校限报2队，每校报名团队超过2支时须通过校内选拔赛/推选方式产生参赛资格；参加区域赛与全国赛。",
+      "entry": {
+        "href": "https://www.fwwb.org.cn/",
+        "label": "打开服创大赛官网"
+      },
+      "source": {
+        "label": "关于举办第十七届“中国大学生服务外包创新创业大赛”的通知",
+        "href": "https://www.fwwb.org.cn/news/show/597"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "fwwb-category-c",
+      "name": "C类 OPC创客类",
+      "task": "OPC创客类：面向创意萌芽阶段，注重创新性和技术实现能力（第十八届官方说明中C赛道亦称创客类）；每校参赛团队数量不限；单独组织评审，不参加区域赛，入选团队参加全国赛决赛。",
+      "entry": {
+        "href": "https://www.fwwb.org.cn/",
+        "label": "打开服创大赛官网"
+      },
+      "source": {
+        "label": "关于举办第十七届“中国大学生服务外包创新创业大赛”的通知",
+        "href": "https://www.fwwb.org.cn/news/show/597"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "fwwb-category-d",
+      "name": "D类 人工智能专项赛道",
+      "task": "人工智能专项赛道：第十七届官方全称“D类：人工智能专项赛道暨2026腾讯开悟人工智能全球公开赛”，聚焦人工智能技术前沿应用与交叉融合，设D01—D06等赛题；每校参赛团队数量不限，参加区域赛与全国赛。第十八届官方征集说明明确自第十七届起增设D赛道（人工智能专业赛道），第十八届继续开通D赛道。",
+      "entry": {
+        "href": "https://www.fwwb.org.cn/",
+        "label": "打开服创大赛官网"
+      },
+      "source": {
+        "label": "关于举办第十七届“中国大学生服务外包创新创业大赛”的通知（另见十八届服创大赛D赛道开通征集及招标说明）",
+        "href": "https://www.fwwb.org.cn/news/show/597"
+      },
+      "modules": [],
       "override": ""
     }
+  ],
+  "stats": [
+    "2026 已收录",
+    "2027 待公布",
+    "4 个赛道",
+    "官方来源"
   ]
 }

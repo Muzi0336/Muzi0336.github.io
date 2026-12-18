@@ -48,7 +48,11 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-039",
-              "trackId": "catalog-analysis-2023-main-039-status"
+              "trackId": "maker-2026-main"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-039",
+              "trackId": "maker-2026-vocational"
             }
           ]
         },
@@ -93,7 +97,11 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-039",
-              "trackId": "catalog-analysis-2023-main-039-status"
+              "trackId": "maker-2026-main"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-039",
+              "trackId": "maker-2026-vocational"
             }
           ]
         },
@@ -112,16 +120,39 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-039",
-        "trackId": "catalog-analysis-2023-main-039-status",
+        "trackId": "maker-2026-main",
         "aliases": [
-          "中美青年创客大赛 赛事信息"
+          "主赛道",
+          "maker-2026-main"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-039",
+        "trackId": "maker-2026-vocational",
+        "aliases": [
+          "职业院校分赛道",
+          "maker-2026-vocational"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-039",
-        "trackId": "catalog-analysis-2023-main-039-status",
+        "trackId": "maker-2026-main",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-039-evidence",
+          "catalog-analysis-2023-main-039-official"
+        ],
+        "urls": [
+          "https://www.pudong.gov.cn/0060011/20260804/831046.html",
+          "https://chinaus-maker.cscse.edu.cn/chinaus-maker/bmcs7/index.html"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-039",
+        "trackId": "maker-2026-vocational",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-039-evidence",

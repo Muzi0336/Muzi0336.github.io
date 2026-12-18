@@ -11,15 +11,6 @@
 
 ## 阶段
 
-### 初赛评审
-
-- 阶段 ID：`cnsoftbei-2026-main--competition--preliminary`
-- 赛事/赛道：`cnsoftbei-2026` / `cnsoftbei-2026-main`
-- 类型：`competition`
-- 时间：2026 年 7 月完成初赛评审，未公布统一固定日期
-- 状态：`needs-review`；倒计时：`禁止`
-- 依据：第十五届大赛通知（`official-notice`，`https://www.cnsoftbei.com/content-1-1250-1.html`）
-
 ### 全国总决赛（线上）
 
 - 阶段 ID：`cnsoftbei-2026-main--national--online-final`
@@ -74,7 +65,7 @@
     "family": "cnsoftbei",
     "tier": "primary"
   },
-  "currentRevision": 4,
+  "currentRevision": 5,
   "revisions": [
     {
       "revision": 1,
@@ -600,6 +591,136 @@
         }
       ],
       "contentHash": "13a80acb8a92ad0e56ba0c5c09c5964c9f76f095393f2f0f4e0b15e608f502d7"
+    },
+    {
+      "revision": 5,
+      "recordedAt": "2026-12-18T18:01:32.454Z",
+      "archivedAt": "2026-12-02",
+      "status": "needs-review",
+      "kind": "official",
+      "title": "中国软件杯官网 · 第十五届大赛通知",
+      "url": "https://www.cnsoftbei.com/content-1-1250-1.html",
+      "publishedAt": null,
+      "summary": "各级教育主管部门、各院校： 第十五届\"中国软件杯\"大学生软件设计大赛(简称\"大赛\")报名工作已于近期启动。今年全国两会期间，习近平总书记在参加他所在的十四届全国人大三次会议江苏代表团审议时强调，抓科技创新，要着眼建设现代化产业体系，坚持教育、科技、人才一起抓，既多出科技成果，又把科技成果转化为实实在在的生产力。&ldquo;中国软件杯&rdquo;大赛是加强产教融合、科教融汇的桥梁纽带，是教育、科技、人才&ldquo;三位一体&rdquo;协同、融合发展的重要力量。继续办好第十五届&ldquo;中国软件杯&rdquo;大赛，将为推动我国软件产业高质量发展、发展新质生产力贡献力量。现将第十五届大赛有关事项通知如下: 一、 大赛目的 大赛旨在落实《特色化示范性软件学院建设指南(试行)》和《工业和信息化部关于加强和改进工业和信息化人才队伍建设的实施意见》，推动实施科教兴国战略、人才强国战略和创新驱动发展战略，科学引导高校学子参加科研活动，探索产教融合育人路径，推动软件产业高质量发展。 通过搭建富有自由、开放、创新精神的软件设计大赛平台，加强高校人才培养和新兴信息产业需求的有效衔接，推动产教深",
+      "reviewReason": "incoming-date-conflict:cnsoftbei-2026-main--registration--deadline, tentative-date-needs-review:1",
+      "contestId": "cnsoftbei-2026",
+      "trackId": "cnsoftbei-2026-main",
+      "contestName": "",
+      "trackName": "",
+      "attachments": [],
+      "materials": [
+        {
+          "label": "公告正文",
+          "locator": "https://www.cnsoftbei.com/content-1-1250-1.html",
+          "path": "materials/d7f276c477cc43277216e9b9e947782f1a0fe2d18f5d8ffa3a961108c395101a.json",
+          "sha256": "d7f276c477cc43277216e9b9e947782f1a0fe2d18f5d8ffa3a961108c395101a"
+        }
+      ],
+      "scope": {
+        "season": "2026",
+        "region": "全国",
+        "group": "本科",
+        "stage": "全部阶段"
+      },
+      "relations": [],
+      "phases": [
+        {
+          "id": "cnsoftbei-2026-main--national--online-final",
+          "contestId": "cnsoftbei-2026",
+          "trackId": "cnsoftbei-2026-main",
+          "phase": "national",
+          "label": "全国总决赛（线上）",
+          "status": "active",
+          "evidence": {
+            "kind": "official-notice",
+            "locator": "https://www.cnsoftbei.com/content-1-1357-1.html",
+            "label": "全国总决赛通知"
+          },
+          "noticeHref": "assets/notices/detail.html?id=cnsoftbei-2026-official#cnsoftbei-2026-main--national--online-final",
+          "countdownEligible": false,
+          "start": "2026-08-21T00:00:00+08:00",
+          "end": "2026-08-23T23:59:59+08:00"
+        },
+        {
+          "id": "cnsoftbei-2026-main--registration--deadline",
+          "contestId": "cnsoftbei-2026",
+          "trackId": "cnsoftbei-2026-main",
+          "phase": "registration",
+          "label": "报名截止",
+          "status": "active",
+          "evidence": {
+            "kind": "official-notice",
+            "locator": "https://www.cnsoftbei.com/content-1-1349-1.html",
+            "label": "报名和作品提交截止时间通知"
+          },
+          "noticeHref": "assets/notices/detail.html?id=cnsoftbei-2026-official#cnsoftbei-2026-main--registration--deadline",
+          "countdownEligible": false,
+          "at": "2026-07-20T15:00:00+08:00",
+          "sourceConflict": {
+            "conflicts": [
+              {
+                "field": "at",
+                "existing": "2026-07-20T15:00:00+08:00"
+              },
+              {
+                "field": "end",
+                "incoming": "2026-07-20"
+              }
+            ],
+            "incomingEvidence": {
+              "kind": "official-notice",
+              "locator": "https://www.cnsoftbei.com/content-1-1250-1.html#generic-rule-1",
+              "label": "中国软件杯官网 · 第十五届大赛通知",
+              "excerpt": "报名阶段(2026年3月24日-7月20日)",
+              "verification": {
+                "status": "single-source",
+                "sourceIds": [
+                  "cnsoftbei-2026"
+                ],
+                "families": [
+                  "cnsoftbei"
+                ]
+              },
+              "value": "2026-07-20"
+            },
+            "incomingStatus": "needs-review"
+          }
+        },
+        {
+          "id": "cnsoftbei-2026-main--submission--deadline",
+          "contestId": "cnsoftbei-2026",
+          "trackId": "cnsoftbei-2026-main",
+          "phase": "submission",
+          "label": "作品提交截止",
+          "status": "active",
+          "evidence": {
+            "kind": "official-notice",
+            "locator": "https://www.cnsoftbei.com/content-1-1350-1.html",
+            "label": "作品提交方式说明"
+          },
+          "noticeHref": "assets/notices/detail.html?id=cnsoftbei-2026-official#cnsoftbei-2026-main--submission--deadline",
+          "countdownEligible": false,
+          "at": "2026-07-20T15:00:00+08:00"
+        },
+        {
+          "id": "cnsoftbei-2026-main--submission--final-update",
+          "contestId": "cnsoftbei-2026",
+          "trackId": "cnsoftbei-2026-main",
+          "phase": "submission",
+          "label": "决赛作品完善提交",
+          "status": "active",
+          "evidence": {
+            "kind": "official-notice",
+            "locator": "https://www.cnsoftbei.com/content-1-1357-1.html",
+            "label": "全国总决赛通知"
+          },
+          "noticeHref": "assets/notices/detail.html?id=cnsoftbei-2026-official#cnsoftbei-2026-main--submission--final-update",
+          "countdownEligible": false,
+          "start": "2026-08-15T09:00:00+08:00",
+          "end": "2026-08-18T23:59:59+08:00"
+        }
+      ],
+      "contentHash": "5a20300ebf9c7ebea4f086e260e640ed95a509784cf2510ecc6ccbebd99b7416"
     }
   ]
 }

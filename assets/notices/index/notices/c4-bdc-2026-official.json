@@ -1,5 +1,5 @@
 {
-  "recordedAt": "2026-12-02T18:00:55.076Z",
+  "recordedAt": "2026-12-18T18:01:32.316Z",
   "archivedAt": "2026-12-02",
   "status": "active",
   "kind": "official",
@@ -29,22 +29,6 @@
   },
   "relations": [],
   "phases": [
-    {
-      "id": "c4-bdc--announcement--rules",
-      "contestId": "c4",
-      "trackId": "c4-big-data",
-      "phase": "announcement",
-      "label": "赛题与组队",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "official-notice",
-        "locator": "https://nercbds.tsinghua.edu.cn/bdc/stms.html",
-        "label": "清华官方赛题说明"
-      },
-      "noticeHref": "assets/notices/detail.html?id=c4-bdc-2026-official#c4-bdc--announcement--rules",
-      "countdownEligible": false,
-      "text": "基于沪深 300 成分股历史数据预测未来一周收益最大的股票组合；可单人，或 2—3 人组队；同校要求仅影响在校学生队伍奖项"
-    },
     {
       "id": "c4-bdc--competition--online",
       "contestId": "c4",
@@ -130,7 +114,7 @@
       "end": "2026-07-15T12:00:00+08:00"
     }
   ],
-  "contentHash": "ec9a9dbea54a47cb07c6fd188864e761089baa63f924c594828d25a237e363ec",
+  "contentHash": "bd4c7ffefdfd5ac5f223dc2b7416335d5c940add5ec26fd1326141eebf42ec1b",
   "id": "c4-bdc-2026-official",
   "sourceId": "c4-bdc-2026",
   "source": {
@@ -144,22 +128,6 @@
     "tier": "primary"
   },
   "stages": [
-    {
-      "id": "c4-bdc--announcement--rules",
-      "contestId": "c4",
-      "trackId": "c4-big-data",
-      "phase": "announcement",
-      "label": "赛题与组队",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "official-notice",
-        "locator": "https://nercbds.tsinghua.edu.cn/bdc/stms.html",
-        "label": "清华官方赛题说明"
-      },
-      "noticeHref": "assets/notices/detail.html?id=c4-bdc-2026-official#c4-bdc--announcement--rules",
-      "countdownEligible": false,
-      "text": "基于沪深 300 成分股历史数据预测未来一周收益最大的股票组合；可单人，或 2—3 人组队；同校要求仅影响在校学生队伍奖项"
-    },
     {
       "id": "c4-bdc--competition--online",
       "contestId": "c4",

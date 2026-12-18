@@ -4,15 +4,15 @@
     "documentId": "analysis-2023-main",
     "no": 6
   },
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026 专题赛赛道与赛程已收录，2027 主赛通知待官方发布",
+  "summary": "全国大学生电子设计竞赛主体全国竞赛在单数年举办；2026 年组委会继续组织模拟电子系统设计专题赛（TI杯）、信息科技前沿专题赛（瑞萨杯）、嵌入式AI专题赛（英特尔杯）三项专题赛。官方通知已公布 TI杯初赛（2026年7月29日8:00—8月1日20:00）及决赛（8月23日—27日，武汉大学），信息科技前沿专题赛分区初选报名、提交、评审及全国决赛（8月20日—23日，长春理工大学），嵌入式AI专题赛报名、初选、分区评审及实际全国评审（7月21日—22日）等时间。2027 年全国竞赛正式通知尚未发布，培训网“2027电赛专区”为备赛培训月历，不作为正式竞赛日期。",
   "entry": {
     "href": "https://www.nuedc-training.com.cn/index/news",
     "label": "打开官网"
   },
   "source": {
-    "label": "届次依据通知",
-    "href": "https://nuedc.org/problems/"
+    "label": "全国大学生电子设计竞赛培训网（全国大学生电子设计竞赛组织委员会）",
+    "href": "https://www.nuedc-training.com.cn/index/news"
   },
   "automation": {
     "sources": [
@@ -51,7 +51,19 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-006",
-              "trackId": "catalog-analysis-2023-main-006-status"
+              "trackId": "nuedc-main"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-006",
+              "trackId": "nuedc-ti-cup"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-006",
+              "trackId": "nuedc-info-frontier"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-006",
+              "trackId": "nuedc-embedded-ai"
             }
           ]
         },
@@ -92,7 +104,19 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-006",
-              "trackId": "catalog-analysis-2023-main-006-status"
+              "trackId": "nuedc-main"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-006",
+              "trackId": "nuedc-ti-cup"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-006",
+              "trackId": "nuedc-info-frontier"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-006",
+              "trackId": "nuedc-embedded-ai"
             }
           ],
           "attachmentKinds": [
@@ -115,16 +139,83 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-006",
-        "trackId": "catalog-analysis-2023-main-006-status",
+        "trackId": "nuedc-main",
         "aliases": [
-          "全国大学生电子设计竞赛 赛事信息"
+          "全国大学生电子设计竞赛（全国竞赛/赛区赛）",
+          "nuedc-main"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-006",
+        "trackId": "nuedc-ti-cup",
+        "aliases": [
+          "全国大学生电子设计竞赛模拟电子系统设计专题赛（TI杯）",
+          "nuedc-ti-cup"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-006",
+        "trackId": "nuedc-info-frontier",
+        "aliases": [
+          "全国大学生电子设计竞赛信息科技前沿专题赛（瑞萨杯）",
+          "nuedc-info-frontier"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-006",
+        "trackId": "nuedc-embedded-ai",
+        "aliases": [
+          "英特尔杯大学生电子设计竞赛嵌入式AI专题赛",
+          "nuedc-embedded-ai"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-006",
-        "trackId": "catalog-analysis-2023-main-006-status",
+        "trackId": "nuedc-main",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-006-official",
+          "catalog-analysis-2023-main-006-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.nuedc-training.com.cn/index/news",
+          "https://nuedc.org/problems/"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-006",
+        "trackId": "nuedc-ti-cup",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-006-official",
+          "catalog-analysis-2023-main-006-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.nuedc-training.com.cn/index/news",
+          "https://nuedc.org/problems/"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-006",
+        "trackId": "nuedc-info-frontier",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-006-official",
+          "catalog-analysis-2023-main-006-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.nuedc-training.com.cn/index/news",
+          "https://nuedc.org/problems/"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-006",
+        "trackId": "nuedc-embedded-ai",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-006-official",
@@ -144,12 +235,69 @@
   "spreadsheetEvidence": "https://nuedc.org/problems/",
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-006-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "nuedc-main",
+      "name": "全国大学生电子设计竞赛（全国竞赛/赛区赛）",
+      "task": "面向大学生的电子信息类学科竞赛。主体全国竞赛在单数年举办；双数年由各赛区组织赛区大学生电子设计竞赛，各赛区双数年开展的半封闭形式赛区竞赛可同时纳入模拟电子系统设计专题赛（TI杯）初赛。",
+      "entry": {
+        "href": "https://www.nuedc-training.com.cn/index/news",
+        "label": "查看官方公告"
+      },
+      "source": {
+        "label": "全国大学生电子设计竞赛组委会《关于组织2026年全国大学生电子设计竞赛专题竞赛的通知》",
+        "href": "https://www.nuedc-training.com.cn/index/news/details/new_id/343"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "nuedc-ti-cup",
+      "name": "全国大学生电子设计竞赛模拟电子系统设计专题赛（TI杯）",
+      "task": "双数年举办的专题竞赛；2026 年由全国大学生电子设计竞赛组委会主办，东南大学、武汉大学承办，德州仪器（TI）协办。竞赛分初赛和决赛，初赛与双数年省级大学生电子设计竞赛合并（2026 年名称为“赛区赛暨模拟电子系统设计专题赛选拔赛”），决赛在武汉大学举行。",
+      "entry": {
+        "href": "https://www.nuedc-training.com.cn/index/news/details/new_id/353",
+        "label": "查看赛道通知"
+      },
+      "source": {
+        "label": "全国大学生电子设计竞赛模拟电子系统设计专题赛分组委会《关于开展2026年全国大学生电子设计竞赛模拟电子系统设计专题赛的第二次通知》",
+        "href": "https://www.nuedc-training.com.cn/index/news/details/new_id/353"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "nuedc-info-frontier",
+      "name": "全国大学生电子设计竞赛信息科技前沿专题赛（瑞萨杯）",
+      "task": "面向普通高校全日制在校本科生的专题竞赛；2026 年主题为“瑞萨MCU助力新兴产业和未来产业”，采取“分区初选+全国决赛”方式，决赛由长春理工大学承担组织工作，围绕智能感知、低空经济、机器人作业、AI超算装置等方向命题。",
+      "entry": {
+        "href": "https://www.nuedc-training.com.cn/index/news/details/new_id/342",
+        "label": "查看赛道通知"
+      },
+      "source": {
+        "label": "全国大学生电子设计竞赛组委会《关于组织2026年全国大学生电子设计竞赛信息科技前沿专题赛的通知》",
+        "href": "https://www.nuedc-training.com.cn/index/news/details/new_id/342"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "nuedc-embedded-ai",
+      "name": "英特尔杯大学生电子设计竞赛嵌入式AI专题赛",
+      "task": "原“英特尔杯大学生电子设计竞赛嵌入式系统专题邀请赛”，2026 年更名并举办第十三届，主题“AI创新与应用”。面向普通高校全日制在校本科生，每队 3 人、限 1 名指导教师，报名机制为“选拔+邀请”，采用设计方案初选、分区评审及全国评审形式。",
+      "entry": {
+        "href": "https://www.nuedc-training.com.cn/index/news/details/new_id/344",
+        "label": "查看赛道通知"
+      },
+      "source": {
+        "label": "全国大学生电子设计竞赛组委会、全国大学生嵌入式系统专题竞赛组委会《关于组织2026年（第十三届）英特尔杯大学生电子设计竞赛嵌入式AI专题赛的通知》",
+        "href": "https://www.nuedc-training.com.cn/index/news/details/new_id/344"
+      },
+      "modules": [],
       "override": ""
     }
+  ],
+  "stats": [
+    "2026–2027",
+    "4 个赛道",
+    "2027 正式通知待发布"
   ]
 }

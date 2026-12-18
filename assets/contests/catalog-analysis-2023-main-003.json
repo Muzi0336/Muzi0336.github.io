@@ -4,15 +4,15 @@
     "documentId": "analysis-2023-main",
     "no": 3
   },
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026 赛道与赛程已收录，2027 待官方通知",
+  "summary": "第十五届“挑战杯”建设银行中国大学生创业计划竞赛（2026）主体赛设先进制造、新一代信息技术、生物医药与健康科技、新能源新材料、现代农业与食品科技、新消费与文化创意、现代服务与社会治理、国际交流合作 8 个赛道，另设“揭榜挂帅”和东北振兴产业升级两个专项赛。官方通知公布校级初赛（5月底前）、省级复赛（6月底前）及全国决赛安排；官网赛程列 10 月全国决赛，官方新闻确认终审决赛于 2026 年 10 月 30 日至 11 月 2 日在大连理工大学举行。2027 年官方通知尚未发布。",
   "entry": {
-    "href": "https://cxcy.suda.edu.cn/32071/list.htm",
+    "href": "https://2026.tiaozhanbei.net/",
     "label": "打开官网"
   },
   "source": {
-    "label": "届次依据通知",
-    "href": "https://tw.tiangong.edu.cn/2026/0611/c6344a115685/page.htm"
+    "label": "第十五届“挑战杯”中国大学生创业计划竞赛官方网站（组委会）",
+    "href": "https://2026.tiaozhanbei.net/"
   },
   "automation": {
     "sources": [
@@ -46,7 +46,35 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-003",
-              "trackId": "catalog-analysis-2023-main-003-status"
+              "trackId": "tzb-2026-advanced-manufacturing"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-003",
+              "trackId": "tzb-2026-next-generation-it"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-003",
+              "trackId": "tzb-2026-biomed-health"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-003",
+              "trackId": "tzb-2026-new-energy-materials"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-003",
+              "trackId": "tzb-2026-agri-food"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-003",
+              "trackId": "tzb-2026-consumption-creative"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-003",
+              "trackId": "tzb-2026-service-governance"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-003",
+              "trackId": "tzb-2026-international"
             }
           ]
         },
@@ -87,7 +115,35 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-003",
-              "trackId": "catalog-analysis-2023-main-003-status"
+              "trackId": "tzb-2026-advanced-manufacturing"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-003",
+              "trackId": "tzb-2026-next-generation-it"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-003",
+              "trackId": "tzb-2026-biomed-health"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-003",
+              "trackId": "tzb-2026-new-energy-materials"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-003",
+              "trackId": "tzb-2026-agri-food"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-003",
+              "trackId": "tzb-2026-consumption-creative"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-003",
+              "trackId": "tzb-2026-service-governance"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-003",
+              "trackId": "tzb-2026-international"
             }
           ],
           "attachmentKinds": [
@@ -110,16 +166,171 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-003",
-        "trackId": "catalog-analysis-2023-main-003-status",
+        "trackId": "tzb-2026-advanced-manufacturing",
         "aliases": [
-          "“挑战杯”中国大学生创业计划大赛 赛事信息"
+          "先进制造赛道",
+          "tzb-2026-advanced-manufacturing"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-003",
+        "trackId": "tzb-2026-next-generation-it",
+        "aliases": [
+          "新一代信息技术赛道",
+          "tzb-2026-next-generation-it"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-003",
+        "trackId": "tzb-2026-biomed-health",
+        "aliases": [
+          "生物医药与健康科技赛道",
+          "tzb-2026-biomed-health"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-003",
+        "trackId": "tzb-2026-new-energy-materials",
+        "aliases": [
+          "新能源新材料赛道",
+          "tzb-2026-new-energy-materials"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-003",
+        "trackId": "tzb-2026-agri-food",
+        "aliases": [
+          "现代农业与食品科技赛道",
+          "tzb-2026-agri-food"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-003",
+        "trackId": "tzb-2026-consumption-creative",
+        "aliases": [
+          "新消费与文化创意赛道",
+          "tzb-2026-consumption-creative"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-003",
+        "trackId": "tzb-2026-service-governance",
+        "aliases": [
+          "现代服务与社会治理赛道",
+          "tzb-2026-service-governance"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-003",
+        "trackId": "tzb-2026-international",
+        "aliases": [
+          "国际交流合作赛道",
+          "tzb-2026-international"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-003",
-        "trackId": "catalog-analysis-2023-main-003-status",
+        "trackId": "tzb-2026-advanced-manufacturing",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-003-official",
+          "catalog-analysis-2023-main-003-sheet-evidence"
+        ],
+        "urls": [
+          "https://cxcy.suda.edu.cn/32071/list.htm",
+          "https://tw.tiangong.edu.cn/2026/0611/c6344a115685/page.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-003",
+        "trackId": "tzb-2026-next-generation-it",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-003-official",
+          "catalog-analysis-2023-main-003-sheet-evidence"
+        ],
+        "urls": [
+          "https://cxcy.suda.edu.cn/32071/list.htm",
+          "https://tw.tiangong.edu.cn/2026/0611/c6344a115685/page.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-003",
+        "trackId": "tzb-2026-biomed-health",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-003-official",
+          "catalog-analysis-2023-main-003-sheet-evidence"
+        ],
+        "urls": [
+          "https://cxcy.suda.edu.cn/32071/list.htm",
+          "https://tw.tiangong.edu.cn/2026/0611/c6344a115685/page.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-003",
+        "trackId": "tzb-2026-new-energy-materials",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-003-official",
+          "catalog-analysis-2023-main-003-sheet-evidence"
+        ],
+        "urls": [
+          "https://cxcy.suda.edu.cn/32071/list.htm",
+          "https://tw.tiangong.edu.cn/2026/0611/c6344a115685/page.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-003",
+        "trackId": "tzb-2026-agri-food",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-003-official",
+          "catalog-analysis-2023-main-003-sheet-evidence"
+        ],
+        "urls": [
+          "https://cxcy.suda.edu.cn/32071/list.htm",
+          "https://tw.tiangong.edu.cn/2026/0611/c6344a115685/page.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-003",
+        "trackId": "tzb-2026-consumption-creative",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-003-official",
+          "catalog-analysis-2023-main-003-sheet-evidence"
+        ],
+        "urls": [
+          "https://cxcy.suda.edu.cn/32071/list.htm",
+          "https://tw.tiangong.edu.cn/2026/0611/c6344a115685/page.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-003",
+        "trackId": "tzb-2026-service-governance",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-003-official",
+          "catalog-analysis-2023-main-003-sheet-evidence"
+        ],
+        "urls": [
+          "https://cxcy.suda.edu.cn/32071/list.htm",
+          "https://tw.tiangong.edu.cn/2026/0611/c6344a115685/page.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-003",
+        "trackId": "tzb-2026-international",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-003-official",
@@ -139,12 +350,129 @@
   "spreadsheetEvidence": "https://tw.tiangong.edu.cn/2026/0611/c6344a115685/page.htm",
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-003-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "tzb-2026-advanced-manufacturing",
+      "name": "先进制造赛道",
+      "task": "鼓励围绕重大技术装备、工业母机、航空航天、海洋装备、具身智能、高端仪器、低空经济等领域开展创业项目设计。",
+      "entry": {
+        "href": "https://2026.tiaozhanbei.net/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "第十五届“挑战杯”竞赛官方通知及官方网站",
+        "href": "https://2026.tiaozhanbei.net/d51/article/727/"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "tzb-2026-next-generation-it",
+      "name": "新一代信息技术赛道",
+      "task": "鼓励围绕集成电路、人工智能、量子科技、第六代移动通信、基础软件、网络安全等领域开展创业项目设计。",
+      "entry": {
+        "href": "https://2026.tiaozhanbei.net/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "第十五届“挑战杯”竞赛官方通知及官方网站",
+        "href": "https://2026.tiaozhanbei.net/d51/article/727/"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "tzb-2026-biomed-health",
+      "name": "生物医药与健康科技赛道",
+      "task": "鼓励围绕脑机接口、生物制造、高端医疗装备、中医药传承创新等领域开展创业项目设计。",
+      "entry": {
+        "href": "https://2026.tiaozhanbei.net/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "第十五届“挑战杯”竞赛官方通知及官方网站",
+        "href": "https://2026.tiaozhanbei.net/d51/article/727/"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "tzb-2026-new-energy-materials",
+      "name": "新能源新材料赛道",
+      "task": "鼓励围绕绿色能源、先进材料、氢能和核聚变能、低碳环保等领域开展创业项目设计。",
+      "entry": {
+        "href": "https://2026.tiaozhanbei.net/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "第十五届“挑战杯”竞赛官方通知及官方网站",
+        "href": "https://2026.tiaozhanbei.net/d51/article/727/"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "tzb-2026-agri-food",
+      "name": "现代农业与食品科技赛道",
+      "task": "鼓励围绕科技农业、绿色农业、生物育种、食品健康等领域开展创业项目设计。",
+      "entry": {
+        "href": "https://2026.tiaozhanbei.net/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "第十五届“挑战杯”竞赛官方通知及官方网站",
+        "href": "https://2026.tiaozhanbei.net/d51/article/727/"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "tzb-2026-consumption-creative",
+      "name": "新消费与文化创意赛道",
+      "task": "鼓励围绕新大众文艺、国潮文创、沉浸式消费、农文旅融合、品牌运营等领域开展创业项目设计。",
+      "entry": {
+        "href": "https://2026.tiaozhanbei.net/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "第十五届“挑战杯”竞赛官方通知及官方网站",
+        "href": "https://2026.tiaozhanbei.net/d51/article/727/"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "tzb-2026-service-governance",
+      "name": "现代服务与社会治理赛道",
+      "task": "鼓励围绕智慧城市、智慧政务、乡村治理、社区服务、供应链服务等领域开展创业项目设计。",
+      "entry": {
+        "href": "https://2026.tiaozhanbei.net/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "第十五届“挑战杯”竞赛官方通知及官方网站",
+        "href": "https://2026.tiaozhanbei.net/d51/article/727/"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "tzb-2026-international",
+      "name": "国际交流合作赛道",
+      "task": "鼓励围绕深化人类命运共同体建设、服务高质量共建“一带一路”、推动落实全球发展倡议等开展创业项目设计。",
+      "entry": {
+        "href": "https://2026.tiaozhanbei.net/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "第十五届“挑战杯”竞赛官方通知及官方网站",
+        "href": "https://2026.tiaozhanbei.net/d51/article/727/"
+      },
+      "modules": [],
       "override": ""
     }
+  ],
+  "stats": [
+    "2026",
+    "8 个赛道",
+    "2027 待官方通知"
   ]
 }

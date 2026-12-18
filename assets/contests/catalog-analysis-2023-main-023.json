@@ -4,15 +4,15 @@
     "documentId": "analysis-2023-main",
     "no": 23
   },
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026 赛道与赛程已收录，2027 待官方通知",
+  "summary": "已收录“西门子杯”中国智能制造挑战赛第二十届（2026年）官方通知、参赛说明、初赛与总决赛通知：赛道按官方三大类别（智能制造创新研发类、智能制造工程设计与应用类、工程思政类）设置；2026年报名3月1日至5月31日，全国初赛7月（分赛区线下赛项7月20日正式开赛，部分方向线上评审/提交方案），全国总决赛2026年8月14日-18日在北京化工大学昌平校区举行。2027年（第二十一届）官方通知与日程尚未发布，未写入具体日期。",
   "entry": {
     "href": "http://www.siemenscup-cimc.org.cn/",
-    "label": "打开官网"
+    "label": "打开CIMC官网"
   },
   "source": {
-    "label": "届次依据通知",
-    "href": "https://news.buct.edu.cn/2026/0820/c2108a222388/page.htm"
+    "label": "“西门子杯”中国智能制造挑战赛全国竞赛组委会",
+    "href": "http://www.siemenscup-cimc.org.cn/notice/NoticeDetail?id=2431"
   },
   "automation": {
     "sources": [
@@ -27,16 +27,16 @@
         "attachmentHosts": [
           "www.siemenscup-cimc.org.cn"
         ],
-      "documentAttachments": false,
+        "documentAttachments": false,
         "family": "catalog-analysis-2023-main-023-official",
         "tier": "primary",
         "allowInsecureHttp": true,
         "enabled": true,
         "listing": {
           "includeSourceUrl": true,
-        "sourceTitle": "“西门子杯”中国智能制造挑战赛官网",
-        "titleRegex": "2026.*(?:通知|竞赛|比赛|报名)|(?:通知|竞赛|比赛|报名).*2026",
-        "excludeTitleRegex": "获奖|成绩|公示|教师|证书|违规|发票"
+          "sourceTitle": "“西门子杯”中国智能制造挑战赛官网",
+          "titleRegex": "2026.*(?:通知|竞赛|比赛|报名)|(?:通知|竞赛|比赛|报名).*2026",
+          "excludeTitleRegex": "获奖|成绩|公示|教师|证书|违规|发票"
         },
         "extract": {
           "documentOnly": false,
@@ -50,7 +50,15 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-023",
-              "trackId": "catalog-analysis-2023-main-023-status"
+              "trackId": "cimc-innovation-rd"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-023",
+              "trackId": "cimc-engineering-app"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-023",
+              "trackId": "cimc-engineering-ethics"
             }
           ]
         },
@@ -97,7 +105,15 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-023",
-              "trackId": "catalog-analysis-2023-main-023-status"
+              "trackId": "cimc-innovation-rd"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-023",
+              "trackId": "cimc-engineering-app"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-023",
+              "trackId": "cimc-engineering-ethics"
             }
           ]
         },
@@ -116,16 +132,61 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-023",
-        "trackId": "catalog-analysis-2023-main-023-status",
+        "trackId": "cimc-innovation-rd",
         "aliases": [
-          "“西门子杯”中国智能制造挑战赛 赛事信息"
+          "智能制造创新研发类",
+          "cimc-innovation-rd"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-023",
+        "trackId": "cimc-engineering-app",
+        "aliases": [
+          "智能制造工程设计与应用类",
+          "cimc-engineering-app"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-023",
+        "trackId": "cimc-engineering-ethics",
+        "aliases": [
+          "工程思政类",
+          "cimc-engineering-ethics"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-023",
-        "trackId": "catalog-analysis-2023-main-023-status",
+        "trackId": "cimc-innovation-rd",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-023-evidence",
+          "catalog-analysis-2023-main-023-official"
+        ],
+        "urls": [
+          "https://news.buct.edu.cn/2026/0820/c2108a222388/page.htm",
+          "http://www.siemenscup-cimc.org.cn/competition/index"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-023",
+        "trackId": "cimc-engineering-app",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-023-evidence",
+          "catalog-analysis-2023-main-023-official"
+        ],
+        "urls": [
+          "https://news.buct.edu.cn/2026/0820/c2108a222388/page.htm",
+          "http://www.siemenscup-cimc.org.cn/competition/index"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-023",
+        "trackId": "cimc-engineering-ethics",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-023-evidence",
@@ -145,12 +206,55 @@
   "spreadsheetEvidence": "https://news.buct.edu.cn/2026/0820/c2108a222388/page.htm",
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-023-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "cimc-innovation-rd",
+      "name": "智能制造创新研发类",
+      "task": "2026年三大竞赛类别之一，培养产品经理与研发工程师，官方赛项包括“自由探索方向”和“工业硬件研发方向”；竞赛方向涉及工业硬件研发、工业软件研发、智能装备研发、人工智能、智能机器人研发等，赛项不分组。",
+      "entry": {
+        "href": "http://www.siemenscup-cimc.org.cn/",
+        "label": "打开CIMC官网"
+      },
+      "source": {
+        "label": "2026年第二十届CIMC“西门子杯”中国智能制造挑战赛通知（含竞赛简介）",
+        "href": "http://www.siemenscup-cimc.org.cn/notice/NoticeDetail?id=2431"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "cimc-engineering-app",
+      "name": "智能制造工程设计与应用类",
+      "task": "2026年三大竞赛类别之一，分本科组（含研究生）与高职组（含高专、技师院校）；官方方向包括流程行业自动化、离散行业自动化（逻辑算法）、离散行业自动化（工程实践）、离散行业运动控制、信息化网络化、智能装备设计与数字孪生制造、精益智造与协作机器人、智能制造通识（试）、工业嵌入式系统开发（试）、智能产线数字孪生设计与开发（试）及筹建的工业互联网数据采集与可视化方向等。",
+      "entry": {
+        "href": "http://www.siemenscup-cimc.org.cn/",
+        "label": "打开CIMC官网"
+      },
+      "source": {
+        "label": "2026年第二十届CIMC“西门子杯”中国智能制造挑战赛通知（含竞赛简介）",
+        "href": "http://www.siemenscup-cimc.org.cn/notice/NoticeDetail?id=2431"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "cimc-engineering-ethics",
+      "name": "工程思政类",
+      "task": "2026年三大竞赛类别之一，以工程伦理、社会责任与可持续发展为主题，设“可持续发展与ESG方向（筹）”，赛项不分组；省赛为线上提交方案、专家评审，总决赛线下进行。",
+      "entry": {
+        "href": "http://www.siemenscup-cimc.org.cn/",
+        "label": "打开CIMC官网"
+      },
+      "source": {
+        "label": "2026年第二十届CIMC“西门子杯”中国智能制造挑战赛通知（含竞赛简介）",
+        "href": "http://www.siemenscup-cimc.org.cn/notice/NoticeDetail?id=2431"
+      },
+      "modules": [],
       "override": ""
     }
+  ],
+  "stats": [
+    "2026 已收录",
+    "2027 待公布",
+    "3 个赛道",
+    "官方来源"
   ]
 }

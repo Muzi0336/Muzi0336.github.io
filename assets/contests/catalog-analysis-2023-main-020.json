@@ -4,15 +4,15 @@
     "documentId": "analysis-2023-main",
     "no": 20
   },
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026–2027 赛道与赛程已收录（第十六、十七届官方通知）",
+  "summary": "已收录全国大学生市场调查与分析大赛官方第十六届（“正大杯”，2025年9月启动、2026年上半年完赛）与第十七届（2026年9月启动、2027年5月总决赛）通知，赛道按官方四个组别（专科组、本科组、研究生组、在华留学生组）设置，阶段时间均取自中国商业统计学会官方通知原文。",
   "entry": {
-    "href": "https://gs.shmtu.edu.cn/2021/1028/c8059a164168/page.psp",
-    "label": "打开官网"
+    "href": "http://www.china-cssc.org/",
+    "label": "打开中国商业统计学会官网"
   },
   "source": {
-    "label": "届次依据通知",
-    "href": "https://jwc.cufe.edu.cn/info/1101/8225.htm"
+    "label": "中国商业统计学会 · 全国大学生市场调查与分析大赛通知",
+    "href": "http://www.china-cssc.org/show-304-2179-1.html"
   },
   "automation": {
     "sources": [
@@ -46,7 +46,19 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-020",
-              "trackId": "catalog-analysis-2023-main-020-status"
+              "trackId": "market-survey-vocational"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-020",
+              "trackId": "market-survey-undergraduate"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-020",
+              "trackId": "market-survey-graduate"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-020",
+              "trackId": "market-survey-international"
             }
           ]
         },
@@ -82,35 +94,110 @@
         "extract": {
           "documentOnly": false,
           "metadataOnly": false,
-        "bodySchedule": false,
+          "bodySchedule": false,
           "contestId": "catalog-analysis-2023-main-020",
-        "rules": [
-          {
-            "contestId": "catalog-analysis-2023-main-020",
-            "trackId": "catalog-analysis-2023-main-020-status",
-            "phase": "registration",
-            "field": "registrationEnd",
-            "regex": "参赛报名[：:]\\s*即日起至\\s*(?<year>2026)年\\s*(?<month>10)月\\s*(?<day>31)日"
-          },
-          {
-            "contestId": "catalog-analysis-2023-main-020",
-            "trackId": "catalog-analysis-2023-main-020-status",
-            "phase": "competition",
-            "field": "examStart",
-            "regex": "知识赛[\\s\\S]{0,80}?时间[：:]\\s*(?<year>2026)年\\s*(?<month>11)月\\s*(?<day>1)日"
-          },
-          {
-            "contestId": "catalog-analysis-2023-main-020",
-            "trackId": "catalog-analysis-2023-main-020-status",
-            "phase": "competition",
-            "field": "examEnd",
-            "regex": "知识赛[\\s\\S]{0,100}?时间[：:]\\s*(?<year>2026)年\\s*11月1日\\s*[–—\\-至到]\\s*(?<month>11)月\\s*(?<day>20)日"
-          }
-        ],
+          "rules": [
+            {
+              "contestId": "catalog-analysis-2023-main-020",
+              "trackId": "market-survey-vocational",
+              "phase": "registration",
+              "field": "registrationEnd",
+              "regex": "参赛报名[：:]\\s*即日起至\\s*(?<year>2026)年\\s*(?<month>10)月\\s*(?<day>31)日"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-020",
+              "trackId": "market-survey-undergraduate",
+              "phase": "registration",
+              "field": "registrationEnd",
+              "regex": "参赛报名[：:]\\s*即日起至\\s*(?<year>2026)年\\s*(?<month>10)月\\s*(?<day>31)日"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-020",
+              "trackId": "market-survey-graduate",
+              "phase": "registration",
+              "field": "registrationEnd",
+              "regex": "参赛报名[：:]\\s*即日起至\\s*(?<year>2026)年\\s*(?<month>10)月\\s*(?<day>31)日"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-020",
+              "trackId": "market-survey-international",
+              "phase": "registration",
+              "field": "registrationEnd",
+              "regex": "参赛报名[：:]\\s*即日起至\\s*(?<year>2026)年\\s*(?<month>10)月\\s*(?<day>31)日"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-020",
+              "trackId": "market-survey-vocational",
+              "phase": "competition",
+              "field": "examStart",
+              "regex": "知识赛[\\s\\S]{0,80}?时间[：:]\\s*(?<year>2026)年\\s*(?<month>11)月\\s*(?<day>1)日"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-020",
+              "trackId": "market-survey-undergraduate",
+              "phase": "competition",
+              "field": "examStart",
+              "regex": "知识赛[\\s\\S]{0,80}?时间[：:]\\s*(?<year>2026)年\\s*(?<month>11)月\\s*(?<day>1)日"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-020",
+              "trackId": "market-survey-graduate",
+              "phase": "competition",
+              "field": "examStart",
+              "regex": "知识赛[\\s\\S]{0,80}?时间[：:]\\s*(?<year>2026)年\\s*(?<month>11)月\\s*(?<day>1)日"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-020",
+              "trackId": "market-survey-international",
+              "phase": "competition",
+              "field": "examStart",
+              "regex": "知识赛[\\s\\S]{0,80}?时间[：:]\\s*(?<year>2026)年\\s*(?<month>11)月\\s*(?<day>1)日"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-020",
+              "trackId": "market-survey-vocational",
+              "phase": "competition",
+              "field": "examEnd",
+              "regex": "知识赛[\\s\\S]{0,100}?时间[：:]\\s*(?<year>2026)年\\s*11月1日\\s*[–—\\-至到]\\s*(?<month>11)月\\s*(?<day>20)日"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-020",
+              "trackId": "market-survey-undergraduate",
+              "phase": "competition",
+              "field": "examEnd",
+              "regex": "知识赛[\\s\\S]{0,100}?时间[：:]\\s*(?<year>2026)年\\s*11月1日\\s*[–—\\-至到]\\s*(?<month>11)月\\s*(?<day>20)日"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-020",
+              "trackId": "market-survey-graduate",
+              "phase": "competition",
+              "field": "examEnd",
+              "regex": "知识赛[\\s\\S]{0,100}?时间[：:]\\s*(?<year>2026)年\\s*11月1日\\s*[–—\\-至到]\\s*(?<month>11)月\\s*(?<day>20)日"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-020",
+              "trackId": "market-survey-international",
+              "phase": "competition",
+              "field": "examEnd",
+              "regex": "知识赛[\\s\\S]{0,100}?时间[：:]\\s*(?<year>2026)年\\s*11月1日\\s*[–—\\-至到]\\s*(?<month>11)月\\s*(?<day>20)日"
+            }
+          ],
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-020",
-              "trackId": "catalog-analysis-2023-main-020-status"
+              "trackId": "market-survey-vocational"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-020",
+              "trackId": "market-survey-undergraduate"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-020",
+              "trackId": "market-survey-graduate"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-020",
+              "trackId": "market-survey-international"
             }
           ],
           "attachmentKinds": [
@@ -133,16 +220,83 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-020",
-        "trackId": "catalog-analysis-2023-main-020-status",
+        "trackId": "market-survey-vocational",
         "aliases": [
-          "全国大学生市场调查与分析大赛 赛事信息"
+          "专科组",
+          "market-survey-vocational"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-020",
+        "trackId": "market-survey-undergraduate",
+        "aliases": [
+          "本科组",
+          "market-survey-undergraduate"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-020",
+        "trackId": "market-survey-graduate",
+        "aliases": [
+          "研究生组",
+          "market-survey-graduate"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-020",
+        "trackId": "market-survey-international",
+        "aliases": [
+          "在华留学生组",
+          "market-survey-international"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-020",
-        "trackId": "catalog-analysis-2023-main-020-status",
+        "trackId": "market-survey-vocational",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-020-official",
+          "catalog-analysis-2023-main-020-sheet-evidence"
+        ],
+        "urls": [
+          "https://gs.shmtu.edu.cn/2021/1028/c8059a164168/page.psp",
+          "https://jwc.cufe.edu.cn/info/1101/8225.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-020",
+        "trackId": "market-survey-undergraduate",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-020-official",
+          "catalog-analysis-2023-main-020-sheet-evidence"
+        ],
+        "urls": [
+          "https://gs.shmtu.edu.cn/2021/1028/c8059a164168/page.psp",
+          "https://jwc.cufe.edu.cn/info/1101/8225.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-020",
+        "trackId": "market-survey-graduate",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-020-official",
+          "catalog-analysis-2023-main-020-sheet-evidence"
+        ],
+        "urls": [
+          "https://gs.shmtu.edu.cn/2021/1028/c8059a164168/page.psp",
+          "https://jwc.cufe.edu.cn/info/1101/8225.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-020",
+        "trackId": "market-survey-international",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-020-official",
@@ -162,12 +316,70 @@
   "spreadsheetEvidence": "https://jwc.cufe.edu.cn/info/1101/8225.htm",
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-020-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "market-survey-vocational",
+      "name": "专科组",
+      "task": "面向全日制在校专科生，团队成员均为专科生，每队3–5名学生；需先通过知识赛（个人在线理论考试）才能组队参加实践赛，实践赛含校赛、企业命题赛、省赛及全国总决赛。",
+      "entry": {
+        "href": "http://www.china-cssc.org/",
+        "label": "打开中国商业统计学会官网"
+      },
+      "source": {
+        "label": "全国大学生市场调查与分析大赛组委会通知（中国商业统计学会）",
+        "href": "http://www.china-cssc.org/show-304-2179-1.html"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "market-survey-undergraduate",
+      "name": "本科组",
+      "task": "面向全日制在校本科生，团队成员均为本科生，每队3–5名学生；需先通过知识赛（个人在线理论考试）才能组队参加实践赛，实践赛含校赛、企业命题赛、省赛及全国总决赛。",
+      "entry": {
+        "href": "http://www.china-cssc.org/",
+        "label": "打开中国商业统计学会官网"
+      },
+      "source": {
+        "label": "全国大学生市场调查与分析大赛组委会通知（中国商业统计学会）",
+        "href": "http://www.china-cssc.org/show-304-2179-1.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "market-survey-graduate",
+      "name": "研究生组",
+      "task": "面向全日制在校研究生，团队成员均为研究生，每队3–5名学生；不设知识赛，直接参加实践赛（校赛、企业命题赛、省赛及全国总决赛）；第十七届学生报名截止可延至2026年11月15日。",
+      "entry": {
+        "href": "http://www.china-cssc.org/",
+        "label": "打开中国商业统计学会官网"
+      },
+      "source": {
+        "label": "全国大学生市场调查与分析大赛组委会通知（中国商业统计学会）",
+        "href": "http://www.china-cssc.org/show-304-2179-1.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "market-survey-international",
+      "name": "在华留学生组",
+      "task": "团队成员以在华留学生占多数（3人团队至少2名留学生、4或5人团队至少3名留学生），不设企业命题赛和省赛，经校赛选拔进入全国赛初赛；团队须以中文撰写参赛报告；第十七届学生报名截止可延至2026年11月15日。",
+      "entry": {
+        "href": "http://www.china-cssc.org/",
+        "label": "打开中国商业统计学会官网"
+      },
+      "source": {
+        "label": "全国大学生市场调查与分析大赛组委会通知（中国商业统计学会）",
+        "href": "http://www.china-cssc.org/show-304-2179-1.html"
+      },
+      "modules": [],
       "override": ""
     }
+  ],
+  "stats": [
+    "2026–2027",
+    "4 个组别",
+    "两届官方通知",
+    "官方来源"
   ]
 }

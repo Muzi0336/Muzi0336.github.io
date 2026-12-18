@@ -2,12 +2,12 @@
   "id": "catalog-analysis-2023-main-025",
   "name": "中国大学生计算机设计大赛",
   "domain": "jsjds.blcu.edu.cn",
-  "status": "官方公告采集中，赛道与赛程待审核",
-  "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
+  "status": "2026 国赛时间已收录；2027 待官方通知",
+  "summary": "中国大学生计算机设计大赛（4C）2026年（第19届）以校级赛、省级赛、国家级赛三级开展，面向全国普通高校2026年在籍本科生（含港澳台学生、来华留学生）。2026年设11个大类，国赛组合为上海、杭州、南京南、南京东2、济南、南京东1六个决赛区，均线下答辩：上海2026年7月17—21日（大数据应用、数媒静态设计），杭州7月22—26日（物联网应用与物联网创新转化（创业实践）、计算机音乐创作、国际生“汉学”），南京南7月27—31日（微课与AI辅助教学，安徽合肥），南京东2 8月6—10日（信息可视化设计、数媒动漫与短片，吉林长春），济南8月11—15日（软件应用与开发，山东青岛），南京东1 8月16—20日（人工智能应用、数媒游戏与交互设计，江苏无锡）。截至2026-12-19官网尚未发布2027年（第20届）赛事通知，未写入2027时间。",
   "stats": [
-    "附件1 · 2023 竞赛目录",
-    "全国目录",
-    "第 25 项"
+    "2026",
+    "11 个赛道（大类）",
+    "官方通知"
   ],
   "entry": {
     "href": "https://jsjds.blcu.edu.cn/",
@@ -15,12 +15,499 @@
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-025-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "jsjds-software-development",
+      "name": "软件应用与开发",
+      "task": "软件应用与开发大类。参赛对象为全国普通高校2026年在籍本科生（含港澳台学生、来华留学生），经校级赛、省级赛上推参加国赛。2026年国赛属济南决赛区（山东青岛），由山东大学、北京语言大学承办，青岛农业大学承办实施。",
+      "entry": {
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm",
+        "label": "查看4C2026通知"
+      },
+      "source": {
+        "label": "4C2026通知（中大计赛函〔2026〕1号）",
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛·济南决赛区（2026年8月11日—2026年8月15日）",
+            "phaseId": "jsjds-software-development--national",
+            "noticeId": "catalog-analysis-2023-main-025-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-025-curated-2026#jsjds-software-development--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://jsjds.blcu.edu.cn/info/1042/2294.htm",
+              "label": "官网《4C2026通知》正文·国赛决赛区安排",
+              "excerpt": "5. 济南决赛区（软件应用与开发）/（承办：山东大学/北京语言大学）/（承办实施：青岛农业大学）/ 山东青岛 /2026.8.11-15。"
+            },
+            "start": "2026-08-11",
+            "end": "2026-08-15"
+          }
+        ],
+        "examStart": "2026-08-11",
+        "examEnd": "2026-08-15",
+        "noticeId": "catalog-analysis-2023-main-025-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-025-curated-2026#jsjds-software-development--national",
+        "noticeIds": [
+          "catalog-analysis-2023-main-025-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "jsjds-microteaching-ai",
+      "name": "微课与AI辅助教学",
+      "task": "微课与AI辅助教学大类。参赛对象为全国普通高校2026年在籍本科生（含港澳台学生、来华留学生），经校级赛、省级赛上推参加国赛。2026年国赛属南京南决赛区（安徽合肥），由南京大学、东北大学、江苏省计算机学会承办，安徽大学承办实施。",
+      "entry": {
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm",
+        "label": "查看4C2026通知"
+      },
+      "source": {
+        "label": "4C2026通知（中大计赛函〔2026〕1号）",
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛·南京南决赛区（2026年7月27日—2026年7月31日）",
+            "phaseId": "jsjds-microteaching-ai--national",
+            "noticeId": "catalog-analysis-2023-main-025-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-025-curated-2026#jsjds-microteaching-ai--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://jsjds.blcu.edu.cn/info/1042/2294.htm",
+              "label": "官网《4C2026通知》正文·国赛决赛区安排",
+              "excerpt": "3. 南京南决赛区（微课与AI辅助教学）/（承办：南京大学/东北大学/江苏省计算机学会）/（承办实施：安徽大学）/ 安徽合肥 /2026.7.27-31。"
+            },
+            "start": "2026-07-27",
+            "end": "2026-07-31"
+          }
+        ],
+        "examStart": "2026-07-27",
+        "examEnd": "2026-07-31",
+        "noticeId": "catalog-analysis-2023-main-025-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-025-curated-2026#jsjds-microteaching-ai--national",
+        "noticeIds": [
+          "catalog-analysis-2023-main-025-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "jsjds-iot-application",
+      "name": "物联网应用与物联网创新转化（创业实践）",
+      "task": "物联网应用与物联网创新转化（创业实践）大类，含物联网应用及物联网创新转化（创业实践）专项赛方向。参赛对象为全国普通高校2026年在籍本科生，经校级赛、省级赛上推参加国赛。2026年国赛属杭州决赛区（浙江杭州），由浙江大学、厦门大学、杭州电子科技大学、浙江音乐学院、中国创造学会创新转化分会承办，浙江音乐学院承办实施。",
+      "entry": {
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm",
+        "label": "查看4C2026通知"
+      },
+      "source": {
+        "label": "4C2026通知（中大计赛函〔2026〕1号）",
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛·杭州决赛区（2026年7月22日—2026年7月26日）",
+            "phaseId": "jsjds-iot-application--national",
+            "noticeId": "catalog-analysis-2023-main-025-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-025-curated-2026#jsjds-iot-application--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://jsjds.blcu.edu.cn/info/1042/2294.htm",
+              "label": "官网《4C2026通知》正文·国赛决赛区安排",
+              "excerpt": "2. 杭州决赛区（物联网应用与物联网创新转化（创业实践）） /计算机音乐创作/国际生“汉学”/（承办：浙江大学/厦门大学/杭州电子科技大学/浙江音乐学院/中国创造学会创新转化分会）/（承办实施：浙江音乐学院）/ 浙江杭州 /2026.7.22-26。"
+            },
+            "start": "2026-07-22",
+            "end": "2026-07-26"
+          }
+        ],
+        "examStart": "2026-07-22",
+        "examEnd": "2026-07-26",
+        "noticeId": "catalog-analysis-2023-main-025-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-025-curated-2026#jsjds-iot-application--national",
+        "noticeIds": [
+          "catalog-analysis-2023-main-025-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "jsjds-big-data",
+      "name": "大数据应用",
+      "task": "大数据应用大类。参赛对象为全国普通高校2026年在籍本科生（含港澳台学生、来华留学生），经校级赛、省级赛上推参加国赛。2026年国赛属上海决赛区（上海），由中国人民大学、华东师范大学、东北大学、东华大学、华东理工大学、上海大学、上海电力大学承办，东华大学承办实施。",
+      "entry": {
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm",
+        "label": "查看4C2026通知"
+      },
+      "source": {
+        "label": "4C2026通知（中大计赛函〔2026〕1号）",
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛·上海决赛区（2026年7月17日—2026年7月21日）",
+            "phaseId": "jsjds-big-data--national",
+            "noticeId": "catalog-analysis-2023-main-025-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-025-curated-2026#jsjds-big-data--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://jsjds.blcu.edu.cn/info/1042/2294.htm",
+              "label": "官网《4C2026通知》正文·国赛决赛区安排",
+              "excerpt": "1.上海决赛区（大数据应用/数媒静态设计）/（承办：中国人民大学/华东师范大学/东北大学/东华大学/华东理工大学/上海大学/上海电力大学）/（承办实施：东华大学）/ 上海 /2026.7.17-21。"
+            },
+            "start": "2026-07-17",
+            "end": "2026-07-21"
+          }
+        ],
+        "examStart": "2026-07-17",
+        "examEnd": "2026-07-21",
+        "noticeId": "catalog-analysis-2023-main-025-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-025-curated-2026#jsjds-big-data--national",
+        "noticeIds": [
+          "catalog-analysis-2023-main-025-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "jsjds-ai-application",
+      "name": "人工智能应用",
+      "task": "人工智能应用大类。参赛对象为全国普通高校2026年在籍本科生（含港澳台学生、来华留学生），经校级赛、省级赛上推参加国赛。2026年国赛属南京东1决赛区（江苏无锡），由东南大学、江南大学、苏州大学承办，江南大学承办实施。",
+      "entry": {
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm",
+        "label": "查看4C2026通知"
+      },
+      "source": {
+        "label": "4C2026通知（中大计赛函〔2026〕1号）",
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛·南京东1决赛区（2026年8月16日—2026年8月20日）",
+            "phaseId": "jsjds-ai-application--national",
+            "noticeId": "catalog-analysis-2023-main-025-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-025-curated-2026#jsjds-ai-application--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://jsjds.blcu.edu.cn/info/1042/2294.htm",
+              "label": "官网《4C2026通知》正文·国赛决赛区安排",
+              "excerpt": "6. 南京东1决赛区（人工智能应用/数媒游戏与交互设计）/（承办：东南大学/江南大学/苏州大学）/（承办实施：江南大学）/ 江苏无锡 /2026.8.16-20。"
+            },
+            "start": "2026-08-16",
+            "end": "2026-08-20"
+          }
+        ],
+        "examStart": "2026-08-16",
+        "examEnd": "2026-08-20",
+        "noticeId": "catalog-analysis-2023-main-025-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-025-curated-2026#jsjds-ai-application--national",
+        "noticeIds": [
+          "catalog-analysis-2023-main-025-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "jsjds-info-visualization",
+      "name": "信息可视化设计",
+      "task": "信息可视化设计大类，2026年作品主题为“中国古代建筑成就——中华优秀传统文化系列之六”。参赛对象为全国普通高校2026年在籍本科生，经校级赛、省级赛上推参加国赛。2026年国赛属南京东2决赛区（吉林长春），由东南大学、厦门大学、东北师范大学、安徽大学承办，东北师范大学承办实施。",
+      "entry": {
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm",
+        "label": "查看4C2026通知"
+      },
+      "source": {
+        "label": "4C2026通知（中大计赛函〔2026〕1号）",
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛·南京东2决赛区（2026年8月6日—2026年8月10日）",
+            "phaseId": "jsjds-info-visualization--national",
+            "noticeId": "catalog-analysis-2023-main-025-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-025-curated-2026#jsjds-info-visualization--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://jsjds.blcu.edu.cn/info/1042/2294.htm",
+              "label": "官网《4C2026通知》正文·国赛决赛区安排",
+              "excerpt": "4. 南京东2决赛区（信息可视化设计/数媒动漫与短片）/（承办：东南大学/厦门大学/东北师范大学/安徽大学）/（承办实施：东北师范大学）/ 吉林长春 /2026.8.6-10。"
+            },
+            "start": "2026-08-06",
+            "end": "2026-08-10"
+          }
+        ],
+        "examStart": "2026-08-06",
+        "examEnd": "2026-08-10",
+        "noticeId": "catalog-analysis-2023-main-025-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-025-curated-2026#jsjds-info-visualization--national",
+        "noticeIds": [
+          "catalog-analysis-2023-main-025-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "jsjds-digital-media-static",
+      "name": "数媒静态设计",
+      "task": "数媒静态设计大类，2026年作品主题为“中国古代建筑成就——中华优秀传统文化系列之六”。参赛对象为全国普通高校2026年在籍本科生，经校级赛、省级赛上推参加国赛。2026年国赛属上海决赛区（上海），东华大学承办实施。",
+      "entry": {
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm",
+        "label": "查看4C2026通知"
+      },
+      "source": {
+        "label": "4C2026通知（中大计赛函〔2026〕1号）",
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛·上海决赛区（2026年7月17日—2026年7月21日）",
+            "phaseId": "jsjds-digital-media-static--national",
+            "noticeId": "catalog-analysis-2023-main-025-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-025-curated-2026#jsjds-digital-media-static--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://jsjds.blcu.edu.cn/info/1042/2294.htm",
+              "label": "官网《4C2026通知》正文·国赛决赛区安排",
+              "excerpt": "1.上海决赛区（大数据应用/数媒静态设计）/（承办：中国人民大学/华东师范大学/东北大学/东华大学/华东理工大学/上海大学/上海电力大学）/（承办实施：东华大学）/ 上海 /2026.7.17-21。"
+            },
+            "start": "2026-07-17",
+            "end": "2026-07-21"
+          }
+        ],
+        "examStart": "2026-07-17",
+        "examEnd": "2026-07-21",
+        "noticeId": "catalog-analysis-2023-main-025-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-025-curated-2026#jsjds-digital-media-static--national",
+        "noticeIds": [
+          "catalog-analysis-2023-main-025-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "jsjds-digital-media-animation",
+      "name": "数媒动漫与短片",
+      "task": "数媒动漫与短片大类，2026年作品主题为“中国古代建筑成就——中华优秀传统文化系列之六”。参赛对象为全国普通高校2026年在籍本科生，经校级赛、省级赛上推参加国赛。2026年国赛属南京东2决赛区（吉林长春），东北师范大学承办实施。",
+      "entry": {
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm",
+        "label": "查看4C2026通知"
+      },
+      "source": {
+        "label": "4C2026通知（中大计赛函〔2026〕1号）",
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛·南京东2决赛区（2026年8月6日—2026年8月10日）",
+            "phaseId": "jsjds-digital-media-animation--national",
+            "noticeId": "catalog-analysis-2023-main-025-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-025-curated-2026#jsjds-digital-media-animation--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://jsjds.blcu.edu.cn/info/1042/2294.htm",
+              "label": "官网《4C2026通知》正文·国赛决赛区安排",
+              "excerpt": "4. 南京东2决赛区（信息可视化设计/数媒动漫与短片）/（承办：东南大学/厦门大学/东北师范大学/安徽大学）/（承办实施：东北师范大学）/ 吉林长春 /2026.8.6-10。"
+            },
+            "start": "2026-08-06",
+            "end": "2026-08-10"
+          }
+        ],
+        "examStart": "2026-08-06",
+        "examEnd": "2026-08-10",
+        "noticeId": "catalog-analysis-2023-main-025-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-025-curated-2026#jsjds-digital-media-animation--national",
+        "noticeIds": [
+          "catalog-analysis-2023-main-025-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "jsjds-digital-media-game",
+      "name": "数媒游戏与交互设计",
+      "task": "数媒游戏与交互设计大类，2026年作品主题为“中国古代建筑成就——中华优秀传统文化系列之六”。参赛对象为全国普通高校2026年在籍本科生，经校级赛、省级赛上推参加国赛。2026年国赛属南京东1决赛区（江苏无锡），江南大学承办实施。",
+      "entry": {
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm",
+        "label": "查看4C2026通知"
+      },
+      "source": {
+        "label": "4C2026通知（中大计赛函〔2026〕1号）",
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛·南京东1决赛区（2026年8月16日—2026年8月20日）",
+            "phaseId": "jsjds-digital-media-game--national",
+            "noticeId": "catalog-analysis-2023-main-025-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-025-curated-2026#jsjds-digital-media-game--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://jsjds.blcu.edu.cn/info/1042/2294.htm",
+              "label": "官网《4C2026通知》正文·国赛决赛区安排",
+              "excerpt": "6. 南京东1决赛区（人工智能应用/数媒游戏与交互设计）/（承办：东南大学/江南大学/苏州大学）/（承办实施：江南大学）/ 江苏无锡 /2026.8.16-20。"
+            },
+            "start": "2026-08-16",
+            "end": "2026-08-20"
+          }
+        ],
+        "examStart": "2026-08-16",
+        "examEnd": "2026-08-20",
+        "noticeId": "catalog-analysis-2023-main-025-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-025-curated-2026#jsjds-digital-media-game--national",
+        "noticeIds": [
+          "catalog-analysis-2023-main-025-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "jsjds-computer-music",
+      "name": "计算机音乐创作",
+      "task": "计算机音乐创作大类，2026年作品主题为“中国古代建筑成就——中华优秀传统文化系列之六”。参赛对象为全国普通高校2026年在籍本科生，经校级赛、省级赛上推参加国赛。2026年国赛属杭州决赛区（浙江杭州），浙江音乐学院承办实施。",
+      "entry": {
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm",
+        "label": "查看4C2026通知"
+      },
+      "source": {
+        "label": "4C2026通知（中大计赛函〔2026〕1号）",
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛·杭州决赛区（2026年7月22日—2026年7月26日）",
+            "phaseId": "jsjds-computer-music--national",
+            "noticeId": "catalog-analysis-2023-main-025-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-025-curated-2026#jsjds-computer-music--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://jsjds.blcu.edu.cn/info/1042/2294.htm",
+              "label": "官网《4C2026通知》正文·国赛决赛区安排",
+              "excerpt": "2. 杭州决赛区（物联网应用与物联网创新转化（创业实践）） /计算机音乐创作/国际生“汉学”/（承办：浙江大学/厦门大学/杭州电子科技大学/浙江音乐学院/中国创造学会创新转化分会）/（承办实施：浙江音乐学院）/ 浙江杭州 /2026.7.22-26。"
+            },
+            "start": "2026-07-22",
+            "end": "2026-07-26"
+          }
+        ],
+        "examStart": "2026-07-22",
+        "examEnd": "2026-07-26",
+        "noticeId": "catalog-analysis-2023-main-025-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-025-curated-2026#jsjds-computer-music--national",
+        "noticeIds": [
+          "catalog-analysis-2023-main-025-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "jsjds-intl-sinology",
+      "name": "国际生“汉学”",
+      "task": "国际生“汉学”（“中华优秀传统文化”数智创作）大类，2026年作品主题为“中国古代建筑成就——中华优秀传统文化系列之六”。参赛对象含来华留学生，经校级赛、省级赛上推参加国赛。2026年国赛属杭州决赛区（浙江杭州），浙江音乐学院承办实施。",
+      "entry": {
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm",
+        "label": "查看4C2026通知"
+      },
+      "source": {
+        "label": "4C2026通知（中大计赛函〔2026〕1号）",
+        "href": "https://jsjds.blcu.edu.cn/info/1042/2294.htm"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛·杭州决赛区（2026年7月22日—2026年7月26日）",
+            "phaseId": "jsjds-intl-sinology--national",
+            "noticeId": "catalog-analysis-2023-main-025-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-025-curated-2026#jsjds-intl-sinology--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://jsjds.blcu.edu.cn/info/1042/2294.htm",
+              "label": "官网《4C2026通知》正文·国赛决赛区安排",
+              "excerpt": "2. 杭州决赛区（物联网应用与物联网创新转化（创业实践）） /计算机音乐创作/国际生“汉学”/（承办：浙江大学/厦门大学/杭州电子科技大学/浙江音乐学院/中国创造学会创新转化分会）/（承办实施：浙江音乐学院）/ 浙江杭州 /2026.7.22-26。"
+            },
+            "start": "2026-07-22",
+            "end": "2026-07-26"
+          }
+        ],
+        "examStart": "2026-07-22",
+        "examEnd": "2026-07-26",
+        "noticeId": "catalog-analysis-2023-main-025-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-025-curated-2026#jsjds-intl-sinology--national",
+        "noticeIds": [
+          "catalog-analysis-2023-main-025-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [

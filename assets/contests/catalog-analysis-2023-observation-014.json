@@ -113,7 +113,19 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-observation-014",
-              "trackId": "catalog-analysis-2023-observation-014-status"
+              "trackId": "swcontest-ai-learning"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-014",
+              "trackId": "swcontest-ai-daily"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-014",
+              "trackId": "swcontest-ai-imaging"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-014",
+              "trackId": "swcontest-ai-health"
             }
           ]
         },
@@ -158,7 +170,19 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-observation-014",
-              "trackId": "catalog-analysis-2023-observation-014-status"
+              "trackId": "swcontest-ai-learning"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-014",
+              "trackId": "swcontest-ai-daily"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-014",
+              "trackId": "swcontest-ai-imaging"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-014",
+              "trackId": "swcontest-ai-health"
             }
           ]
         },
@@ -177,16 +201,77 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-observation-014",
-        "trackId": "catalog-analysis-2023-observation-014-status",
+        "trackId": "swcontest-ai-learning",
         "aliases": [
-          "全国大学生软件创新大赛 赛事信息"
+          "AI 赋能学习生产力",
+          "swcontest-ai-learning"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-014",
+        "trackId": "swcontest-ai-daily",
+        "aliases": [
+          "AI 融入日常",
+          "swcontest-ai-daily"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-014",
+        "trackId": "swcontest-ai-imaging",
+        "aliases": [
+          "AI+影像",
+          "swcontest-ai-imaging"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-014",
+        "trackId": "swcontest-ai-health",
+        "aliases": [
+          "AI+健康",
+          "swcontest-ai-health"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-observation-014",
-        "trackId": "catalog-analysis-2023-observation-014-status",
+        "trackId": "swcontest-ai-learning",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-014-evidence"
+        ],
+        "urls": [
+          "http://www.xinhuanet.com/tech/20260602/b6168b6b81e9405ea2673aae042ab35b/c.html"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-014",
+        "trackId": "swcontest-ai-daily",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-014-evidence"
+        ],
+        "urls": [
+          "http://www.xinhuanet.com/tech/20260602/b6168b6b81e9405ea2673aae042ab35b/c.html"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-014",
+        "trackId": "swcontest-ai-imaging",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-014-evidence"
+        ],
+        "urls": [
+          "http://www.xinhuanet.com/tech/20260602/b6168b6b81e9405ea2673aae042ab35b/c.html"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-014",
+        "trackId": "swcontest-ai-health",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-observation-014-evidence"

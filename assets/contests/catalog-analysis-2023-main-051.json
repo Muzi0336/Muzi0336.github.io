@@ -43,7 +43,19 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-051",
-              "trackId": "catalog-analysis-2023-main-051-status"
+              "trackId": "craic-2026-innovation"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-051",
+              "trackId": "craic-2026-application"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-051",
+              "trackId": "craic-2026-competition"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-051",
+              "trackId": "craic-2026-challenge"
             }
           ]
         },
@@ -61,16 +73,77 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-051",
-        "trackId": "catalog-analysis-2023-main-051-status",
+        "trackId": "craic-2026-innovation",
         "aliases": [
-          "中国机器人及人工智能大赛 赛事信息"
+          "创新赛",
+          "craic-2026-innovation"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-051",
+        "trackId": "craic-2026-application",
+        "aliases": [
+          "应用赛",
+          "craic-2026-application"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-051",
+        "trackId": "craic-2026-competition",
+        "aliases": [
+          "竞技赛",
+          "craic-2026-competition"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-051",
+        "trackId": "craic-2026-challenge",
+        "aliases": [
+          "挑战赛",
+          "craic-2026-challenge"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-051",
-        "trackId": "catalog-analysis-2023-main-051-status",
+        "trackId": "craic-2026-innovation",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-051-official"
+        ],
+        "urls": [
+          "https://www.caairobot.com/tag/notification/"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-051",
+        "trackId": "craic-2026-application",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-051-official"
+        ],
+        "urls": [
+          "https://www.caairobot.com/tag/notification/"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-051",
+        "trackId": "craic-2026-competition",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-051-official"
+        ],
+        "urls": [
+          "https://www.caairobot.com/tag/notification/"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-051",
+        "trackId": "craic-2026-challenge",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-051-official"

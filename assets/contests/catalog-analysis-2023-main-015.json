@@ -4,15 +4,15 @@
     "documentId": "analysis-2023-main",
     "no": 15
   },
-  "status": "官方公告采集中，赛道与赛程待审核",
-  "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
+  "status": "2026 赛道与赛程已收录，2027 待官方通知",
+  "summary": "收录2026“外研社·国才杯”“理解当代中国”全国大学生外语能力大赛（官网）官方组别与赛项：英语组国际传播综合能力、笔译、短视频、“四新”专项，多语种组（俄、德、法、西、阿、日、意、葡、韩9个语种）及国际中文组；英语组口译赛项改为隔年举办，下一次为2027年。2026年官网报名6月2日起开放，校赛全国统一线上初赛10月11日，综合能力/笔译省赛10月24日、10月31日两场；英语组笔译赛项国赛11月20日—12月7日（第一阶段11月21日14:00—15:00，第二阶段12月4日上午，闭幕式12月7日）。2027年大赛通知尚未发布。",
   "entry": {
     "href": "https://ucc.fltrp.com/",
     "label": "打开官网"
   },
   "source": {
-    "label": "届次依据通知",
-    "href": "http://wy.hieu.edu.cn/info/1073/8245.htm"
+    "label": "大赛官网（2026大赛通知）",
+    "href": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml"
   },
   "automation": {
     "sources": [
@@ -48,7 +48,31 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-015",
-              "trackId": "catalog-analysis-2023-main-015-status"
+              "trackId": "fltrp-english-communication"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-015",
+              "trackId": "fltrp-english-translation"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-015",
+              "trackId": "fltrp-english-video"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-015",
+              "trackId": "fltrp-english-sixin"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-015",
+              "trackId": "fltrp-multilingual"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-015",
+              "trackId": "fltrp-international-chinese"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-015",
+              "trackId": "fltrp-english-interpreting"
             }
           ]
         },
@@ -90,7 +114,31 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-015",
-              "trackId": "catalog-analysis-2023-main-015-status"
+              "trackId": "fltrp-english-communication"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-015",
+              "trackId": "fltrp-english-translation"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-015",
+              "trackId": "fltrp-english-video"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-015",
+              "trackId": "fltrp-english-sixin"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-015",
+              "trackId": "fltrp-multilingual"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-015",
+              "trackId": "fltrp-international-chinese"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-015",
+              "trackId": "fltrp-english-interpreting"
             }
           ],
           "attachmentKinds": [
@@ -113,16 +161,149 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-015",
-        "trackId": "catalog-analysis-2023-main-015-status",
+        "trackId": "fltrp-english-communication",
         "aliases": [
-          "外研社全国大学生英语系列赛（英语演讲、英语辩论、英语写作、英语阅读） 赛事信息"
+          "英语组·国际传播综合能力赛项",
+          "fltrp-english-communication"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-015",
+        "trackId": "fltrp-english-translation",
+        "aliases": [
+          "英语组·笔译赛项",
+          "fltrp-english-translation"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-015",
+        "trackId": "fltrp-english-video",
+        "aliases": [
+          "英语组·短视频赛项",
+          "fltrp-english-video"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-015",
+        "trackId": "fltrp-english-sixin",
+        "aliases": [
+          "英语组·“四新”专项赛",
+          "fltrp-english-sixin"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-015",
+        "trackId": "fltrp-multilingual",
+        "aliases": [
+          "多语种组",
+          "fltrp-multilingual"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-015",
+        "trackId": "fltrp-international-chinese",
+        "aliases": [
+          "国际中文组",
+          "fltrp-international-chinese"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-015",
+        "trackId": "fltrp-english-interpreting",
+        "aliases": [
+          "英语组·口译赛项",
+          "fltrp-english-interpreting"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-015",
-        "trackId": "catalog-analysis-2023-main-015-status",
+        "trackId": "fltrp-english-communication",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-015-official",
+          "catalog-analysis-2023-main-015-sheet-evidence"
+        ],
+        "urls": [
+          "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+          "http://wy.hieu.edu.cn/info/1073/8245.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-015",
+        "trackId": "fltrp-english-translation",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-015-official",
+          "catalog-analysis-2023-main-015-sheet-evidence"
+        ],
+        "urls": [
+          "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+          "http://wy.hieu.edu.cn/info/1073/8245.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-015",
+        "trackId": "fltrp-english-video",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-015-official",
+          "catalog-analysis-2023-main-015-sheet-evidence"
+        ],
+        "urls": [
+          "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+          "http://wy.hieu.edu.cn/info/1073/8245.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-015",
+        "trackId": "fltrp-english-sixin",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-015-official",
+          "catalog-analysis-2023-main-015-sheet-evidence"
+        ],
+        "urls": [
+          "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+          "http://wy.hieu.edu.cn/info/1073/8245.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-015",
+        "trackId": "fltrp-multilingual",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-015-official",
+          "catalog-analysis-2023-main-015-sheet-evidence"
+        ],
+        "urls": [
+          "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+          "http://wy.hieu.edu.cn/info/1073/8245.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-015",
+        "trackId": "fltrp-international-chinese",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-015-official",
+          "catalog-analysis-2023-main-015-sheet-evidence"
+        ],
+        "urls": [
+          "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+          "http://wy.hieu.edu.cn/info/1073/8245.htm"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-015",
+        "trackId": "fltrp-english-interpreting",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-015-official",
@@ -142,12 +323,114 @@
   "domain": "ucc.fltrp.com",
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-015-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "fltrp-english-communication",
+      "name": "英语组·国际传播综合能力赛项",
+      "task": "面向全国普通高等学校全日制在校本科生和硕士研究生（含来华留学生）；校赛进行读写译综合能力考查，省赛分设综合能力赛项（笔试+定题演讲视频）与演讲赛项，国赛考查国际传播综合能力（书面综合考查、定题演讲、即兴演讲等）。",
+      "entry": {
+        "href": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+        "label": "查看2026大赛通知"
+      },
+      "source": {
+        "label": "大赛官网（2026大赛通知）",
+        "href": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "fltrp-english-translation",
+      "name": "英语组·笔译赛项",
+      "task": "考查汉英互译能力，涵盖关键术语与中华思想文化术语翻译及阐释、中国时政文献翻译、文学作品选篇翻译、译后编辑、新闻编译等；校赛、省赛、国赛三级赛制。",
+      "entry": {
+        "href": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+        "label": "查看2026大赛通知"
+      },
+      "source": {
+        "label": "大赛官网（2026大赛通知）",
+        "href": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "fltrp-english-video",
+      "name": "英语组·短视频赛项",
+      "task": "围绕年度主题“数说中国”制作原创英文短视频（不超过3分钟，配中英双语字幕），可个人或团队参赛（团队不超过5人、不可跨校组队）。",
+      "entry": {
+        "href": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+        "label": "查看2026大赛通知"
+      },
+      "source": {
+        "label": "大赛官网（2026大赛通知）",
+        "href": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "fltrp-english-sixin",
+      "name": "英语组·“四新”专项赛",
+      "task": "考查外语综合运用能力及“四新”相关学科素养，以英文研究报告撰写、汇报及答辩为主要形式；可个人或团队参赛（团队不超过5人、不可跨校组队）。2026年由浙江大学、中国人民解放军陆军军医大学、中国农业大学、对外经济贸易大学协办。",
+      "entry": {
+        "href": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+        "label": "查看2026大赛通知"
+      },
+      "source": {
+        "label": "大赛官网（2026大赛通知）",
+        "href": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "fltrp-multilingual",
+      "name": "多语种组",
+      "task": "设俄语、德语、法语、西班牙语、阿拉伯语、日语、意大利语、葡萄牙语、韩国语9个语种，各语种不设分赛项，考查外语综合运用能力（阅读、写作、演讲、汉外笔译、口译等）；校赛、省赛、国赛三级赛制。",
+      "entry": {
+        "href": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+        "label": "查看2026大赛通知"
+      },
+      "source": {
+        "label": "大赛官网（2026大赛通知）",
+        "href": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "fltrp-international-chinese",
+      "name": "国际中文组",
+      "task": "面向全国普通高等学校全日制来华留学生（含专科、本科、研究生及各类进修生），设中文短视频赛项，围绕年度主题“数说中国”制作3—5分钟原创中文短视频；采用省赛、国赛两级赛制。",
+      "entry": {
+        "href": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+        "label": "查看2026大赛通知"
+      },
+      "source": {
+        "label": "大赛官网（2026大赛通知）",
+        "href": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "fltrp-english-interpreting",
+      "name": "英语组·口译赛项",
+      "task": "英语组口译赛项改为隔年举办，2026年不设，下一次举办为2027年；2027年具体赛程待官方通知。",
+      "entry": {
+        "href": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+        "label": "查看2026大赛通知"
+      },
+      "source": {
+        "label": "大赛官网（2026大赛通知）",
+        "href": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml"
+      },
+      "modules": [],
       "override": ""
     }
+  ],
+  "stats": [
+    "2026",
+    "7 个赛道/赛项",
+    "官方来源"
   ]
 }

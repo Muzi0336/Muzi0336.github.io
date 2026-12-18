@@ -44,16 +44,17 @@
     "trackTargets": [
       {
         "contestId": "catalog-hebei-2026-007",
-        "trackId": "catalog-hebei-2026-007-status",
+        "trackId": "hebei-cpc-2026-team",
         "aliases": [
-          "第十届河北省大学生程序设计竞赛 赛事信息"
+          "河北省大学生程序设计竞赛（团队程序设计赛）",
+          "hebei-cpc-2026-team"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-hebei-2026-007",
-        "trackId": "catalog-hebei-2026-007-status",
+        "trackId": "hebei-cpc-2026-team",
         "status": "disabled",
         "sourceIds": [],
         "urls": [

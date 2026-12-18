@@ -1,5 +1,5 @@
 {
-  "recordedAt": "2026-12-16T12:18:13.645Z",
+  "recordedAt": "2026-12-18T18:01:32.496Z",
   "archivedAt": "2026-12-02",
   "status": "needs-review",
   "kind": "official",
@@ -29,22 +29,6 @@
   },
   "relations": [],
   "phases": [
-    {
-      "id": "computer-challenge-ai--announcement--announcement-announcement-item",
-      "contestId": "computer-challenge",
-      "trackId": "computer-challenge-ai",
-      "phase": "announcement",
-      "label": "国赛公示",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "unknown",
-        "locator": "https://www.ncccu.org.cn/",
-        "label": "原目录未给出精确阶段日期"
-      },
-      "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-ai--announcement--announcement-announcement-item",
-      "countdownEligible": false,
-      "text": "2026 年 12 月中下旬"
-    },
     {
       "id": "computer-challenge-ai--registration--registration-registration-item",
       "contestId": "computer-challenge",
@@ -77,38 +61,6 @@
       }
     },
     {
-      "id": "computer-challenge-ai--submission--submission-submission-item",
-      "contestId": "computer-challenge",
-      "trackId": "computer-challenge-ai",
-      "phase": "submission",
-      "label": "区域赛 / 省赛作品提交截止",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "legacy-reference",
-        "locator": "https://www.ncccu.org.cn/",
-        "label": "原目录参考资料"
-      },
-      "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-ai--submission--submission-submission-item",
-      "countdownEligible": false,
-      "at": "2026-11-13T23:59:00+08:00"
-    },
-    {
-      "id": "computer-challenge-big-data--announcement--announcement-announcement-item",
-      "contestId": "computer-challenge",
-      "trackId": "computer-challenge-big-data",
-      "phase": "announcement",
-      "label": "国赛公示",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "unknown",
-        "locator": "https://www.ncccu.org.cn/",
-        "label": "原目录未给出精确阶段日期"
-      },
-      "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-big-data--announcement--announcement-announcement-item",
-      "countdownEligible": false,
-      "text": "2026 年 12 月中下旬"
-    },
-    {
       "id": "computer-challenge-big-data--registration--registration-registration-item",
       "contestId": "computer-challenge",
       "trackId": "computer-challenge-big-data",
@@ -138,22 +90,6 @@
         },
         "incomingStatus": "active"
       }
-    },
-    {
-      "id": "computer-challenge-big-data--submission--submission-submission-item",
-      "contestId": "computer-challenge",
-      "trackId": "computer-challenge-big-data",
-      "phase": "submission",
-      "label": "区域赛 / 省赛作品提交截止",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "legacy-reference",
-        "locator": "https://www.ncccu.org.cn/",
-        "label": "原目录参考资料"
-      },
-      "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-big-data--submission--submission-submission-item",
-      "countdownEligible": false,
-      "at": "2026-11-06"
     },
     {
       "id": "computer-challenge-digital-media--registration--registration-registration-item",
@@ -222,38 +158,6 @@
       "end": "2026-11-19"
     },
     {
-      "id": "computer-challenge-office--announcement--award-announcement-item",
-      "contestId": "computer-challenge",
-      "trackId": "computer-challenge-office",
-      "phase": "announcement",
-      "label": "国赛获奖公示",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "unknown",
-        "locator": "https://www.ncccu.org.cn/",
-        "label": "原目录未给出精确阶段日期"
-      },
-      "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-office--announcement--award-announcement-item",
-      "countdownEligible": false,
-      "text": "2026 年 12 月底"
-    },
-    {
-      "id": "computer-challenge-office--announcement--qualification-announcement-item",
-      "contestId": "computer-challenge",
-      "trackId": "computer-challenge-office",
-      "phase": "announcement",
-      "label": "国赛晋级公示",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "legacy-reference",
-        "locator": "https://www.ncccu.org.cn/",
-        "label": "原目录参考资料"
-      },
-      "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-office--announcement--qualification-announcement-item",
-      "countdownEligible": false,
-      "at": "2026-12-14T16:00:00+08:00"
-    },
-    {
       "id": "computer-challenge-office--competition--exam-competition-item",
       "contestId": "computer-challenge",
       "trackId": "computer-challenge-office",
@@ -285,22 +189,6 @@
         "stage": "全部阶段"
       },
       "date": "2026-11-28"
-    },
-    {
-      "id": "computer-challenge-office--national--exam-national-item",
-      "contestId": "computer-challenge",
-      "trackId": "computer-challenge-office",
-      "phase": "national",
-      "label": "国赛考试",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "legacy-reference",
-        "locator": "https://www.ncccu.org.cn/",
-        "label": "原目录参考资料"
-      },
-      "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-office--national--exam-national-item",
-      "countdownEligible": false,
-      "date": "2026-12-19"
     },
     {
       "id": "computer-challenge-office--registration--registration-registration-item",
@@ -336,38 +224,6 @@
       "end": "2026-11-25"
     },
     {
-      "id": "computer-challenge-programming--announcement--award-announcement-item",
-      "contestId": "computer-challenge",
-      "trackId": "computer-challenge-programming",
-      "phase": "announcement",
-      "label": "国赛获奖公示",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "unknown",
-        "locator": "https://www.ncccu.org.cn/",
-        "label": "原目录未给出精确阶段日期"
-      },
-      "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-programming--announcement--award-announcement-item",
-      "countdownEligible": false,
-      "text": "2026 年 12 月底"
-    },
-    {
-      "id": "computer-challenge-programming--announcement--qualification-announcement-item",
-      "contestId": "computer-challenge",
-      "trackId": "computer-challenge-programming",
-      "phase": "announcement",
-      "label": "国赛晋级公示",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "legacy-reference",
-        "locator": "https://www.ncccu.org.cn/",
-        "label": "原目录参考资料"
-      },
-      "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-programming--announcement--qualification-announcement-item",
-      "countdownEligible": false,
-      "at": "2026-12-15T16:00:00+08:00"
-    },
-    {
       "id": "computer-challenge-programming--competition--exam-competition-item",
       "contestId": "computer-challenge",
       "trackId": "computer-challenge-programming",
@@ -399,22 +255,6 @@
         "stage": "全部阶段"
       },
       "date": "2026-11-29"
-    },
-    {
-      "id": "computer-challenge-programming--national--exam-national-item",
-      "contestId": "computer-challenge",
-      "trackId": "computer-challenge-programming",
-      "phase": "national",
-      "label": "国赛考试",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "legacy-reference",
-        "locator": "https://www.ncccu.org.cn/",
-        "label": "原目录参考资料"
-      },
-      "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-programming--national--exam-national-item",
-      "countdownEligible": false,
-      "date": "2026-12-20"
     },
     {
       "id": "computer-challenge-programming--registration--registration-registration-item",
@@ -450,7 +290,7 @@
       "end": "2026-11-25"
     }
   ],
-  "contentHash": "54babfb0589fca82af6b43be88bc01454e5e8b7f5dc47513b0bd1653635ee1d6",
+  "contentHash": "b2eb1517e38953c4ecb3acf2a687e0745b355aa59c1645aa5abe2c9110bad154",
   "id": "ncccu-2026-official",
   "sourceId": "ncccu-2026",
   "source": {
@@ -464,22 +304,6 @@
     "tier": "primary"
   },
   "stages": [
-    {
-      "id": "computer-challenge-ai--announcement--announcement-announcement-item",
-      "contestId": "computer-challenge",
-      "trackId": "computer-challenge-ai",
-      "phase": "announcement",
-      "label": "国赛公示",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "unknown",
-        "locator": "https://www.ncccu.org.cn/",
-        "label": "原目录未给出精确阶段日期"
-      },
-      "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-ai--announcement--announcement-announcement-item",
-      "countdownEligible": false,
-      "text": "2026 年 12 月中下旬"
-    },
     {
       "id": "computer-challenge-ai--registration--registration-registration-item",
       "contestId": "computer-challenge",
@@ -512,38 +336,6 @@
       }
     },
     {
-      "id": "computer-challenge-ai--submission--submission-submission-item",
-      "contestId": "computer-challenge",
-      "trackId": "computer-challenge-ai",
-      "phase": "submission",
-      "label": "区域赛 / 省赛作品提交截止",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "legacy-reference",
-        "locator": "https://www.ncccu.org.cn/",
-        "label": "原目录参考资料"
-      },
-      "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-ai--submission--submission-submission-item",
-      "countdownEligible": false,
-      "at": "2026-11-13T23:59:00+08:00"
-    },
-    {
-      "id": "computer-challenge-big-data--announcement--announcement-announcement-item",
-      "contestId": "computer-challenge",
-      "trackId": "computer-challenge-big-data",
-      "phase": "announcement",
-      "label": "国赛公示",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "unknown",
-        "locator": "https://www.ncccu.org.cn/",
-        "label": "原目录未给出精确阶段日期"
-      },
-      "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-big-data--announcement--announcement-announcement-item",
-      "countdownEligible": false,
-      "text": "2026 年 12 月中下旬"
-    },
-    {
       "id": "computer-challenge-big-data--registration--registration-registration-item",
       "contestId": "computer-challenge",
       "trackId": "computer-challenge-big-data",
@@ -573,22 +365,6 @@
         },
         "incomingStatus": "active"
       }
-    },
-    {
-      "id": "computer-challenge-big-data--submission--submission-submission-item",
-      "contestId": "computer-challenge",
-      "trackId": "computer-challenge-big-data",
-      "phase": "submission",
-      "label": "区域赛 / 省赛作品提交截止",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "legacy-reference",
-        "locator": "https://www.ncccu.org.cn/",
-        "label": "原目录参考资料"
-      },
-      "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-big-data--submission--submission-submission-item",
-      "countdownEligible": false,
-      "at": "2026-11-06"
     },
     {
       "id": "computer-challenge-digital-media--registration--registration-registration-item",
@@ -657,38 +433,6 @@
       "end": "2026-11-19"
     },
     {
-      "id": "computer-challenge-office--announcement--award-announcement-item",
-      "contestId": "computer-challenge",
-      "trackId": "computer-challenge-office",
-      "phase": "announcement",
-      "label": "国赛获奖公示",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "unknown",
-        "locator": "https://www.ncccu.org.cn/",
-        "label": "原目录未给出精确阶段日期"
-      },
-      "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-office--announcement--award-announcement-item",
-      "countdownEligible": false,
-      "text": "2026 年 12 月底"
-    },
-    {
-      "id": "computer-challenge-office--announcement--qualification-announcement-item",
-      "contestId": "computer-challenge",
-      "trackId": "computer-challenge-office",
-      "phase": "announcement",
-      "label": "国赛晋级公示",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "legacy-reference",
-        "locator": "https://www.ncccu.org.cn/",
-        "label": "原目录参考资料"
-      },
-      "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-office--announcement--qualification-announcement-item",
-      "countdownEligible": false,
-      "at": "2026-12-14T16:00:00+08:00"
-    },
-    {
       "id": "computer-challenge-office--competition--exam-competition-item",
       "contestId": "computer-challenge",
       "trackId": "computer-challenge-office",
@@ -720,22 +464,6 @@
         "stage": "全部阶段"
       },
       "date": "2026-11-28"
-    },
-    {
-      "id": "computer-challenge-office--national--exam-national-item",
-      "contestId": "computer-challenge",
-      "trackId": "computer-challenge-office",
-      "phase": "national",
-      "label": "国赛考试",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "legacy-reference",
-        "locator": "https://www.ncccu.org.cn/",
-        "label": "原目录参考资料"
-      },
-      "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-office--national--exam-national-item",
-      "countdownEligible": false,
-      "date": "2026-12-19"
     },
     {
       "id": "computer-challenge-office--registration--registration-registration-item",
@@ -771,38 +499,6 @@
       "end": "2026-11-25"
     },
     {
-      "id": "computer-challenge-programming--announcement--award-announcement-item",
-      "contestId": "computer-challenge",
-      "trackId": "computer-challenge-programming",
-      "phase": "announcement",
-      "label": "国赛获奖公示",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "unknown",
-        "locator": "https://www.ncccu.org.cn/",
-        "label": "原目录未给出精确阶段日期"
-      },
-      "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-programming--announcement--award-announcement-item",
-      "countdownEligible": false,
-      "text": "2026 年 12 月底"
-    },
-    {
-      "id": "computer-challenge-programming--announcement--qualification-announcement-item",
-      "contestId": "computer-challenge",
-      "trackId": "computer-challenge-programming",
-      "phase": "announcement",
-      "label": "国赛晋级公示",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "legacy-reference",
-        "locator": "https://www.ncccu.org.cn/",
-        "label": "原目录参考资料"
-      },
-      "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-programming--announcement--qualification-announcement-item",
-      "countdownEligible": false,
-      "at": "2026-12-15T16:00:00+08:00"
-    },
-    {
       "id": "computer-challenge-programming--competition--exam-competition-item",
       "contestId": "computer-challenge",
       "trackId": "computer-challenge-programming",
@@ -834,22 +530,6 @@
         "stage": "全部阶段"
       },
       "date": "2026-11-29"
-    },
-    {
-      "id": "computer-challenge-programming--national--exam-national-item",
-      "contestId": "computer-challenge",
-      "trackId": "computer-challenge-programming",
-      "phase": "national",
-      "label": "国赛考试",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "legacy-reference",
-        "locator": "https://www.ncccu.org.cn/",
-        "label": "原目录参考资料"
-      },
-      "noticeHref": "assets/notices/detail.html?id=ncccu-2026-official#computer-challenge-programming--national--exam-national-item",
-      "countdownEligible": false,
-      "date": "2026-12-20"
     },
     {
       "id": "computer-challenge-programming--registration--registration-registration-item",

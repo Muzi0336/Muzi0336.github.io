@@ -50,35 +50,105 @@
           "rules": [
             {
               "contestId": "catalog-analysis-2023-main-052",
-              "trackId": "catalog-analysis-2023-main-052-status",
+              "trackId": "jnjp-2026-main",
               "phase": "registration",
               "field": "registrationEnd",
               "regex": "竞赛报名[\\s\\S]{0,160}?(?<year>2026)年\\s*(?<month>4)月\\s*(?<day>12)日"
             },
             {
               "contestId": "catalog-analysis-2023-main-052",
-              "trackId": "catalog-analysis-2023-main-052-status",
+              "trackId": "jnjp-2026-industry",
+              "phase": "registration",
+              "field": "registrationEnd",
+              "regex": "竞赛报名[\\s\\S]{0,160}?(?<year>2026)年\\s*(?<month>4)月\\s*(?<day>12)日"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-052",
+              "trackId": "jnjp-2026-international",
+              "phase": "registration",
+              "field": "registrationEnd",
+              "regex": "竞赛报名[\\s\\S]{0,160}?(?<year>2026)年\\s*(?<month>4)月\\s*(?<day>12)日"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-052",
+              "trackId": "jnjp-2026-main",
               "phase": "submission",
               "field": "submissionStart",
               "regex": "作品申报[\\s\\S]{0,300}?材料于\\s*(?<year>2026)年\\s*(?<month>5)月\\s*(?<day>10)日"
             },
             {
               "contestId": "catalog-analysis-2023-main-052",
-              "trackId": "catalog-analysis-2023-main-052-status",
+              "trackId": "jnjp-2026-industry",
+              "phase": "submission",
+              "field": "submissionStart",
+              "regex": "作品申报[\\s\\S]{0,300}?材料于\\s*(?<year>2026)年\\s*(?<month>5)月\\s*(?<day>10)日"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-052",
+              "trackId": "jnjp-2026-international",
+              "phase": "submission",
+              "field": "submissionStart",
+              "regex": "作品申报[\\s\\S]{0,300}?材料于\\s*(?<year>2026)年\\s*(?<month>5)月\\s*(?<day>10)日"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-052",
+              "trackId": "jnjp-2026-main",
               "phase": "submission",
               "field": "submissionEnd",
               "regex": "作品申报[\\s\\S]{0,360}?截止时间为\\s*(?<year>2026)年\\s*(?<month>5)月\\s*(?<day>20)日"
             },
             {
               "contestId": "catalog-analysis-2023-main-052",
-              "trackId": "catalog-analysis-2023-main-052-status",
+              "trackId": "jnjp-2026-industry",
+              "phase": "submission",
+              "field": "submissionEnd",
+              "regex": "作品申报[\\s\\S]{0,360}?截止时间为\\s*(?<year>2026)年\\s*(?<month>5)月\\s*(?<day>20)日"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-052",
+              "trackId": "jnjp-2026-international",
+              "phase": "submission",
+              "field": "submissionEnd",
+              "regex": "作品申报[\\s\\S]{0,360}?截止时间为\\s*(?<year>2026)年\\s*(?<month>5)月\\s*(?<day>20)日"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-052",
+              "trackId": "jnjp-2026-main",
               "phase": "national",
               "field": "examStart",
               "regex": "决赛[\\s\\S]{0,80}?初定于\\s*(?<year>2026)年\\s*(?<month>7)月\\s*(?<day>31)日"
             },
             {
               "contestId": "catalog-analysis-2023-main-052",
-              "trackId": "catalog-analysis-2023-main-052-status",
+              "trackId": "jnjp-2026-industry",
+              "phase": "national",
+              "field": "examStart",
+              "regex": "决赛[\\s\\S]{0,80}?初定于\\s*(?<year>2026)年\\s*(?<month>7)月\\s*(?<day>31)日"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-052",
+              "trackId": "jnjp-2026-international",
+              "phase": "national",
+              "field": "examStart",
+              "regex": "决赛[\\s\\S]{0,80}?初定于\\s*(?<year>2026)年\\s*(?<month>7)月\\s*(?<day>31)日"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-052",
+              "trackId": "jnjp-2026-main",
+              "phase": "national",
+              "field": "examEnd",
+              "regex": "决赛[\\s\\S]{0,80}?初定于\\s*(?<year>2026)年\\s*7月31日\\s*-\\s*(?<month>8)月\\s*(?<day>2)日"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-052",
+              "trackId": "jnjp-2026-industry",
+              "phase": "national",
+              "field": "examEnd",
+              "regex": "决赛[\\s\\S]{0,80}?初定于\\s*(?<year>2026)年\\s*7月31日\\s*-\\s*(?<month>8)月\\s*(?<day>2)日"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-052",
+              "trackId": "jnjp-2026-international",
               "phase": "national",
               "field": "examEnd",
               "regex": "决赛[\\s\\S]{0,80}?初定于\\s*(?<year>2026)年\\s*7月31日\\s*-\\s*(?<month>8)月\\s*(?<day>2)日"
@@ -87,7 +157,15 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-052",
-              "trackId": "catalog-analysis-2023-main-052-status"
+              "trackId": "jnjp-2026-main"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-052",
+              "trackId": "jnjp-2026-industry"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-052",
+              "trackId": "jnjp-2026-international"
             }
           ]
         },
@@ -105,16 +183,57 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-052",
-        "trackId": "catalog-analysis-2023-main-052-status",
+        "trackId": "jnjp-2026-main",
         "aliases": [
-          "全国大学生节能减排社会实践与科技竞赛 赛事信息"
+          "主赛道",
+          "jnjp-2026-main"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-052",
+        "trackId": "jnjp-2026-industry",
+        "aliases": [
+          "产业命题赛道",
+          "jnjp-2026-industry"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-052",
+        "trackId": "jnjp-2026-international",
+        "aliases": [
+          "港澳台及“一带一路”国际赛道",
+          "jnjp-2026-international"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-052",
-        "trackId": "catalog-analysis-2023-main-052-status",
+        "trackId": "jnjp-2026-main",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-052-official"
+        ],
+        "urls": [
+          "https://www.jienengjianpai.org/"
+        ],
+        "reason": "Only current 2026-2027 organizer notices are accepted; news and media reports are excluded."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-052",
+        "trackId": "jnjp-2026-industry",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-052-official"
+        ],
+        "urls": [
+          "https://www.jienengjianpai.org/"
+        ],
+        "reason": "Only current 2026-2027 organizer notices are accepted; news and media reports are excluded."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-052",
+        "trackId": "jnjp-2026-international",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-052-official"

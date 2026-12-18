@@ -113,7 +113,19 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-073",
-              "trackId": "catalog-analysis-2023-main-073-status"
+              "trackId": "ibizsim-2026-enterprise-decision"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-073",
+              "trackId": "ibizsim-2026-enterprise-operation"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-073",
+              "trackId": "ibizsim-2026-supply-chain"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-073",
+              "trackId": "ibizsim-2026-digital-sandbox"
             }
           ]
         },
@@ -154,7 +166,19 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-073",
-              "trackId": "catalog-analysis-2023-main-073-status"
+              "trackId": "ibizsim-2026-enterprise-decision"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-073",
+              "trackId": "ibizsim-2026-enterprise-operation"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-073",
+              "trackId": "ibizsim-2026-supply-chain"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-073",
+              "trackId": "ibizsim-2026-digital-sandbox"
             }
           ],
           "attachmentKinds": [
@@ -177,16 +201,83 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-073",
-        "trackId": "catalog-analysis-2023-main-073-status",
+        "trackId": "ibizsim-2026-enterprise-decision",
         "aliases": [
-          "全国企业竞争模拟大赛 赛事信息"
+          "企业决策赛道",
+          "ibizsim-2026-enterprise-decision"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-073",
+        "trackId": "ibizsim-2026-enterprise-operation",
+        "aliases": [
+          "企业运营赛道",
+          "ibizsim-2026-enterprise-operation"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-073",
+        "trackId": "ibizsim-2026-supply-chain",
+        "aliases": [
+          "供应链决策赛道",
+          "ibizsim-2026-supply-chain"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-073",
+        "trackId": "ibizsim-2026-digital-sandbox",
+        "aliases": [
+          "数智沙盘赛道",
+          "ibizsim-2026-digital-sandbox"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-073",
-        "trackId": "catalog-analysis-2023-main-073-status",
+        "trackId": "ibizsim-2026-enterprise-decision",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-073-official",
+          "catalog-analysis-2023-main-073-sheet-evidence"
+        ],
+        "urls": [
+          "http://www.ibizsim.cn/main/news/276",
+          "http://mba.zju.edu.cn/uploads/file/2026/20260303/20260303155555_92117.pdf"
+        ],
+        "reason": "官网地址与自动化来源由赛事官网清单同步。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-073",
+        "trackId": "ibizsim-2026-enterprise-operation",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-073-official",
+          "catalog-analysis-2023-main-073-sheet-evidence"
+        ],
+        "urls": [
+          "http://www.ibizsim.cn/main/news/276",
+          "http://mba.zju.edu.cn/uploads/file/2026/20260303/20260303155555_92117.pdf"
+        ],
+        "reason": "官网地址与自动化来源由赛事官网清单同步。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-073",
+        "trackId": "ibizsim-2026-supply-chain",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-073-official",
+          "catalog-analysis-2023-main-073-sheet-evidence"
+        ],
+        "urls": [
+          "http://www.ibizsim.cn/main/news/276",
+          "http://mba.zju.edu.cn/uploads/file/2026/20260303/20260303155555_92117.pdf"
+        ],
+        "reason": "官网地址与自动化来源由赛事官网清单同步。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-073",
+        "trackId": "ibizsim-2026-digital-sandbox",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-073-official",

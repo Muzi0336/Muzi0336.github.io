@@ -47,7 +47,19 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-observation-011",
-              "trackId": "catalog-analysis-2023-observation-011-status"
+              "trackId": "cida-undergraduate-non-english"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-011",
+              "trackId": "cida-undergraduate-english"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-011",
+              "trackId": "cida-vocational-non-english"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-011",
+              "trackId": "cida-vocational-english"
             }
           ]
         },
@@ -88,7 +100,19 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-observation-011",
-              "trackId": "catalog-analysis-2023-observation-011-status"
+              "trackId": "cida-undergraduate-non-english"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-011",
+              "trackId": "cida-undergraduate-english"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-011",
+              "trackId": "cida-vocational-non-english"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-011",
+              "trackId": "cida-vocational-english"
             }
           ],
           "attachmentKinds": [
@@ -111,16 +135,83 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-observation-011",
-        "trackId": "catalog-analysis-2023-observation-011-status",
+        "trackId": "cida-undergraduate-non-english",
         "aliases": [
-          "“外教社·词达人杯”全国大学生英语词汇能力大赛 赛事信息"
+          "本科非英语类专业组",
+          "cida-undergraduate-non-english"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-011",
+        "trackId": "cida-undergraduate-english",
+        "aliases": [
+          "本科英语类专业组",
+          "cida-undergraduate-english"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-011",
+        "trackId": "cida-vocational-non-english",
+        "aliases": [
+          "高职高专非英语类专业组",
+          "cida-vocational-non-english"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-011",
+        "trackId": "cida-vocational-english",
+        "aliases": [
+          "高职高专英语类专业组",
+          "cida-vocational-english"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-observation-011",
-        "trackId": "catalog-analysis-2023-observation-011-status",
+        "trackId": "cida-undergraduate-non-english",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-011-official",
+          "catalog-analysis-2023-observation-011-sheet-evidence"
+        ],
+        "urls": [
+          "https://wyx.tit.edu.cn/xkjs.htm",
+          "https://sfs.cueb.edu.cn/docs//2026-04/04abb44bad4f4168bb73474bf22012b2.pdf"
+        ],
+        "reason": "Official institutional notice used as a backup source while an organizer primary source is pending; dates and tracks remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-011",
+        "trackId": "cida-undergraduate-english",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-011-official",
+          "catalog-analysis-2023-observation-011-sheet-evidence"
+        ],
+        "urls": [
+          "https://wyx.tit.edu.cn/xkjs.htm",
+          "https://sfs.cueb.edu.cn/docs//2026-04/04abb44bad4f4168bb73474bf22012b2.pdf"
+        ],
+        "reason": "Official institutional notice used as a backup source while an organizer primary source is pending; dates and tracks remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-011",
+        "trackId": "cida-vocational-non-english",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-011-official",
+          "catalog-analysis-2023-observation-011-sheet-evidence"
+        ],
+        "urls": [
+          "https://wyx.tit.edu.cn/xkjs.htm",
+          "https://sfs.cueb.edu.cn/docs//2026-04/04abb44bad4f4168bb73474bf22012b2.pdf"
+        ],
+        "reason": "Official institutional notice used as a backup source while an organizer primary source is pending; dates and tracks remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-011",
+        "trackId": "cida-vocational-english",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-observation-011-official",

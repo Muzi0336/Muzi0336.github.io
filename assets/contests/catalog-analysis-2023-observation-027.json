@@ -4,15 +4,15 @@
     "documentId": "analysis-2023-observation",
     "no": 27
   },
-  "status": "官网公告已配置，赛道与赛程待审核",
-  "summary": "由 GitHub 工作流按赛事全名发现候选官网，并验证页面包含赛事名称。采集网页公告及附件后仍需人工审核赛道、年度和阶段日期。",
+  "status": "2026（第七届）赛道与赛程已收录，2027 待官方发布",
+  "summary": "第七届“求是杯”国际诗歌创作与翻译大赛（2026）设诗歌创作、多语种诗歌翻译两个赛道，共8个分赛道：创作为原创、AI创作；翻译为英语、德语、俄语、法语、日语、西班牙语。官方征文启事公布投稿时间为2025年9月1日至11月30日24时，省赛为2025年12月至2026年1月，国赛为2026年2-3月；官方决赛通知明确线下决赛及颁奖典礼于2026年3月28-29日在南开大学举行。官网尚未发布第八届（2027）信息。",
   "entry": {
-    "href": "https://www.zjcm.edu.cn/xsky/xsky-xshd/202606/74393.html",
+    "href": "https://qiushipoem.moocollege.com/",
     "label": "打开官网"
   },
   "source": {
     "label": "“求是杯”国际诗歌创作与翻译大赛官网",
-    "href": "https://www.zjcm.edu.cn/xsky/xsky-xshd/202606/74393.html"
+    "href": "https://qiushipoem.moocollege.com/"
   },
   "automation": {
     "sources": [
@@ -47,7 +47,35 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-observation-027",
-              "trackId": "catalog-analysis-2023-observation-027-status"
+              "trackId": "qiushipoem-2026-original"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-027",
+              "trackId": "qiushipoem-2026-ai"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-027",
+              "trackId": "qiushipoem-2026-translation-en"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-027",
+              "trackId": "qiushipoem-2026-translation-de"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-027",
+              "trackId": "qiushipoem-2026-translation-ru"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-027",
+              "trackId": "qiushipoem-2026-translation-fr"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-027",
+              "trackId": "qiushipoem-2026-translation-ja"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-027",
+              "trackId": "qiushipoem-2026-translation-es"
             }
           ]
         },
@@ -88,7 +116,35 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-observation-027",
-              "trackId": "catalog-analysis-2023-observation-027-status"
+              "trackId": "qiushipoem-2026-original"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-027",
+              "trackId": "qiushipoem-2026-ai"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-027",
+              "trackId": "qiushipoem-2026-translation-en"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-027",
+              "trackId": "qiushipoem-2026-translation-de"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-027",
+              "trackId": "qiushipoem-2026-translation-ru"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-027",
+              "trackId": "qiushipoem-2026-translation-fr"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-027",
+              "trackId": "qiushipoem-2026-translation-ja"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-027",
+              "trackId": "qiushipoem-2026-translation-es"
             }
           ],
           "attachmentKinds": [
@@ -111,16 +167,171 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-observation-027",
-        "trackId": "catalog-analysis-2023-observation-027-status",
+        "trackId": "qiushipoem-2026-original",
         "aliases": [
-          "“求是杯”国际诗歌创作与翻译大赛 赛事信息"
+          "诗歌创作赛道·原创分赛道",
+          "qiushipoem-2026-original"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-027",
+        "trackId": "qiushipoem-2026-ai",
+        "aliases": [
+          "诗歌创作赛道·AI创作分赛道",
+          "qiushipoem-2026-ai"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-027",
+        "trackId": "qiushipoem-2026-translation-en",
+        "aliases": [
+          "多语种诗歌翻译赛道·英语分赛道",
+          "qiushipoem-2026-translation-en"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-027",
+        "trackId": "qiushipoem-2026-translation-de",
+        "aliases": [
+          "多语种诗歌翻译赛道·德语分赛道",
+          "qiushipoem-2026-translation-de"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-027",
+        "trackId": "qiushipoem-2026-translation-ru",
+        "aliases": [
+          "多语种诗歌翻译赛道·俄语分赛道",
+          "qiushipoem-2026-translation-ru"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-027",
+        "trackId": "qiushipoem-2026-translation-fr",
+        "aliases": [
+          "多语种诗歌翻译赛道·法语分赛道",
+          "qiushipoem-2026-translation-fr"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-027",
+        "trackId": "qiushipoem-2026-translation-ja",
+        "aliases": [
+          "多语种诗歌翻译赛道·日语分赛道",
+          "qiushipoem-2026-translation-ja"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-027",
+        "trackId": "qiushipoem-2026-translation-es",
+        "aliases": [
+          "多语种诗歌翻译赛道·西班牙语分赛道",
+          "qiushipoem-2026-translation-es"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-observation-027",
-        "trackId": "catalog-analysis-2023-observation-027-status",
+        "trackId": "qiushipoem-2026-original",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-027-official",
+          "catalog-analysis-2023-observation-027-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.zjcm.edu.cn/xsky/xsky-xshd/202606/74393.html",
+          "https://sfs.nankai.edu.cn/2026/0402/c4184a591983/pagem.htm"
+        ],
+        "reason": "Official institutional notice used as a backup source while an organizer primary source is pending; dates and tracks remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-027",
+        "trackId": "qiushipoem-2026-ai",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-027-official",
+          "catalog-analysis-2023-observation-027-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.zjcm.edu.cn/xsky/xsky-xshd/202606/74393.html",
+          "https://sfs.nankai.edu.cn/2026/0402/c4184a591983/pagem.htm"
+        ],
+        "reason": "Official institutional notice used as a backup source while an organizer primary source is pending; dates and tracks remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-027",
+        "trackId": "qiushipoem-2026-translation-en",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-027-official",
+          "catalog-analysis-2023-observation-027-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.zjcm.edu.cn/xsky/xsky-xshd/202606/74393.html",
+          "https://sfs.nankai.edu.cn/2026/0402/c4184a591983/pagem.htm"
+        ],
+        "reason": "Official institutional notice used as a backup source while an organizer primary source is pending; dates and tracks remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-027",
+        "trackId": "qiushipoem-2026-translation-de",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-027-official",
+          "catalog-analysis-2023-observation-027-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.zjcm.edu.cn/xsky/xsky-xshd/202606/74393.html",
+          "https://sfs.nankai.edu.cn/2026/0402/c4184a591983/pagem.htm"
+        ],
+        "reason": "Official institutional notice used as a backup source while an organizer primary source is pending; dates and tracks remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-027",
+        "trackId": "qiushipoem-2026-translation-ru",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-027-official",
+          "catalog-analysis-2023-observation-027-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.zjcm.edu.cn/xsky/xsky-xshd/202606/74393.html",
+          "https://sfs.nankai.edu.cn/2026/0402/c4184a591983/pagem.htm"
+        ],
+        "reason": "Official institutional notice used as a backup source while an organizer primary source is pending; dates and tracks remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-027",
+        "trackId": "qiushipoem-2026-translation-fr",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-027-official",
+          "catalog-analysis-2023-observation-027-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.zjcm.edu.cn/xsky/xsky-xshd/202606/74393.html",
+          "https://sfs.nankai.edu.cn/2026/0402/c4184a591983/pagem.htm"
+        ],
+        "reason": "Official institutional notice used as a backup source while an organizer primary source is pending; dates and tracks remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-027",
+        "trackId": "qiushipoem-2026-translation-ja",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-027-official",
+          "catalog-analysis-2023-observation-027-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.zjcm.edu.cn/xsky/xsky-xshd/202606/74393.html",
+          "https://sfs.nankai.edu.cn/2026/0402/c4184a591983/pagem.htm"
+        ],
+        "reason": "Official institutional notice used as a backup source while an organizer primary source is pending; dates and tracks remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-027",
+        "trackId": "qiushipoem-2026-translation-es",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-observation-027-official",
@@ -140,12 +351,129 @@
   "spreadsheetEvidence": "https://sfs.nankai.edu.cn/2026/0402/c4184a591983/pagem.htm",
   "tracks": [
     {
-      "id": "catalog-analysis-2023-observation-027-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "qiushipoem-2026-original",
+      "name": "诗歌创作赛道·原创分赛道",
+      "task": "诗歌创作赛道原创分赛道：限用中文，主题自定，体裁须为现代诗，篇幅10～80行；采用省赛、国赛二级赛制，每人限投1篇。",
+      "entry": {
+        "href": "https://qiushipoem.moocollege.com/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "第七届“求是杯”国际诗歌创作与翻译大赛征文启事（大赛官网）",
+        "href": "https://qiushipoem.moocollege.com/home/newsDetails?newsId=117463"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "qiushipoem-2026-ai",
+      "name": "诗歌创作赛道·AI创作分赛道",
+      "task": "诗歌创作赛道AI创作分赛道：允许灵感启发、意象拓展、语言结构优化等辅助，AI生成后须人工干预且修改幅度≥30%，禁止直接提交未经修改的AI生成文本；为国赛一级赛制。",
+      "entry": {
+        "href": "https://qiushipoem.moocollege.com/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "第七届“求是杯”国际诗歌创作与翻译大赛征文启事（大赛官网）",
+        "href": "https://qiushipoem.moocollege.com/home/newsDetails?newsId=117463"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "qiushipoem-2026-translation-en",
+      "name": "多语种诗歌翻译赛道·英语分赛道",
+      "task": "多语种诗歌翻译赛道英语分赛道：外译中诗歌翻译，原文由组委会提供（附件1）；采用省赛、国赛二级赛制，每人限投1篇。",
+      "entry": {
+        "href": "https://qiushipoem.moocollege.com/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "第七届“求是杯”国际诗歌创作与翻译大赛征文启事（大赛官网）",
+        "href": "https://qiushipoem.moocollege.com/home/newsDetails?newsId=117463"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "qiushipoem-2026-translation-de",
+      "name": "多语种诗歌翻译赛道·德语分赛道",
+      "task": "多语种诗歌翻译赛道德语分赛道：外译中诗歌翻译，原文由组委会提供（附件2）；采用省赛、国赛二级赛制，每人限投1篇。",
+      "entry": {
+        "href": "https://qiushipoem.moocollege.com/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "第七届“求是杯”国际诗歌创作与翻译大赛征文启事（大赛官网）",
+        "href": "https://qiushipoem.moocollege.com/home/newsDetails?newsId=117463"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "qiushipoem-2026-translation-ru",
+      "name": "多语种诗歌翻译赛道·俄语分赛道",
+      "task": "多语种诗歌翻译赛道俄语分赛道：外译中诗歌翻译，原文由组委会提供（附件3）；采用省赛、国赛二级赛制，每人限投1篇。",
+      "entry": {
+        "href": "https://qiushipoem.moocollege.com/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "第七届“求是杯”国际诗歌创作与翻译大赛征文启事（大赛官网）",
+        "href": "https://qiushipoem.moocollege.com/home/newsDetails?newsId=117463"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "qiushipoem-2026-translation-fr",
+      "name": "多语种诗歌翻译赛道·法语分赛道",
+      "task": "多语种诗歌翻译赛道法语分赛道：外译中诗歌翻译，原文由组委会提供（附件4）；采用省赛、国赛二级赛制，每人限投1篇。",
+      "entry": {
+        "href": "https://qiushipoem.moocollege.com/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "第七届“求是杯”国际诗歌创作与翻译大赛征文启事（大赛官网）",
+        "href": "https://qiushipoem.moocollege.com/home/newsDetails?newsId=117463"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "qiushipoem-2026-translation-ja",
+      "name": "多语种诗歌翻译赛道·日语分赛道",
+      "task": "多语种诗歌翻译赛道日语分赛道：外译中诗歌翻译，原文由组委会提供（附件5）；采用省赛、国赛二级赛制，每人限投1篇。",
+      "entry": {
+        "href": "https://qiushipoem.moocollege.com/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "第七届“求是杯”国际诗歌创作与翻译大赛征文启事（大赛官网）",
+        "href": "https://qiushipoem.moocollege.com/home/newsDetails?newsId=117463"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "qiushipoem-2026-translation-es",
+      "name": "多语种诗歌翻译赛道·西班牙语分赛道",
+      "task": "多语种诗歌翻译赛道西班牙语分赛道：外译中诗歌翻译，原文由组委会提供（附件6）；采用省赛、国赛二级赛制，每人限投1篇。",
+      "entry": {
+        "href": "https://qiushipoem.moocollege.com/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "第七届“求是杯”国际诗歌创作与翻译大赛征文启事（大赛官网）",
+        "href": "https://qiushipoem.moocollege.com/home/newsDetails?newsId=117463"
+      },
+      "modules": [],
       "override": ""
     }
+  ],
+  "stats": [
+    "2026（第七届）",
+    "2 个赛道 · 8 个分赛道",
+    "2027 待官方发布"
   ]
 }

@@ -2,12 +2,12 @@
   "id": "catalog-analysis-2023-main-001",
   "name": "中国国际“互联网+”大学生创新创业大赛",
   "domain": "cy.ncss.cn",
-  "status": "官网已配置，赛道与赛程待审核",
-  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "status": "2026 赛道与赛程已收录（总决赛日期待官方更新），2027 待官方通知",
+  "summary": "中国国际大学生创新大赛（2026）设高教主赛道、“青年红色筑梦之旅”赛道、职教赛道、产业赛道和萌芽赛道 5 个赛道；教育部通知公布报名系统 2026 年 8 月 10 日开放、9 月 25 日 12 时截止，初赛复赛 2026 年 8—10 月举行。原通知列总决赛 2026 年 11 月，组委会 2026 年 12 月 15 日仍通知报送总决赛项目（12 月 21 日 12 时截止），实际总决赛日期以官方更新为准。2027 年官方通知尚未发布。",
   "stats": [
-    "附件1 · 2023 竞赛目录",
-    "全国目录",
-    "第 1 项"
+    "2026",
+    "5 个赛道",
+    "2027 待官方通知"
   ],
   "entry": {
     "href": "https://cy.ncss.cn/",
@@ -15,12 +15,392 @@
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-001-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "nsic-main-higher-edu",
+      "name": "高教主赛道",
+      "task": "设本科生组、研究生组，每组均分创意组、创业组；参赛项目类别包括新工科类、新医科类、新农科类、新文科类、人工智能+，并含中国港澳台及国际项目。",
+      "entry": {
+        "href": "https://cy.ncss.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "教育部《关于举办中国国际大学生创新大赛（2026）的通知》及大赛官网",
+        "href": "http://www.moe.gov.cn/srcsite/A08/s5672/202607/t20260731_1445670.html"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "参赛报名（全国大学生创业服务网，8月10日开放、9月25日12时截止）",
+            "phaseId": "nsic-main-higher-edu--registration",
+            "noticeId": "catalog-analysis-2023-main-001-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-001-curated-2026#nsic-main-higher-edu--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.moe.gov.cn/srcsite/A08/s5672/202607/t20260731_1445670.html",
+              "label": "教育部《关于举办中国国际大学生创新大赛（2026）的通知》原文·八、赛程安排",
+              "excerpt": "报名系统开放时间为2026年8月10日，报名截止时间为9月25日12时。"
+            },
+            "start": "2026-08-10",
+            "end": "2026-09-25T12:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "总决赛项目报送截止（各省级教育行政部门/高校统一报送，非学生个人报名）",
+            "phaseId": "nsic-main-higher-edu--submission",
+            "noticeId": "catalog-analysis-2023-main-001-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-001-curated-2026-finals#nsic-main-higher-edu--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://cy.ncss.cn/information/2c93f4c6a24fdb0801a278cd0e21000a",
+              "label": "中国国际大学生创新大赛组织委员会《关于报送中国国际大学生创新大赛（2026）总决赛项目的通知》（2026-12-15）DOCX原文·五、项目提交",
+              "excerpt": "请各地于12月21日12:00前提交总决赛项目，逾期未完成推荐将丧失相应名额。"
+            },
+            "at": "2026-12-21T12:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "校级初赛、省级复赛（2026年8—10月）",
+            "phaseId": "nsic-main-higher-edu--competition",
+            "noticeId": "catalog-analysis-2023-main-001-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-001-curated-2026#nsic-main-higher-edu--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.moe.gov.cn/srcsite/A08/s5672/202607/t20260731_1445670.html",
+              "label": "教育部《关于举办中国国际大学生创新大赛（2026）的通知》原文·八、赛程安排",
+              "excerpt": "（二）初赛复赛（2026年8—10月）。"
+            },
+            "text": "2026年8—10月"
+          }
+        ],
+        "registrationStart": "2026-08-10",
+        "registrationEnd": "2026-09-25T12:00:00+08:00",
+        "submissionEnd": "2026-12-21T12:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-main-001-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-001-curated-2026#nsic-main-higher-edu--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-001-curated-2026",
+          "catalog-analysis-2023-main-001-curated-2026-finals"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "nsic-main-red-travel",
+      "name": "“青年红色筑梦之旅”赛道",
+      "task": "设公益组、创意组、创业组；项目方向包括现代农业、制造业、信息技术服务、文化创意服务、社会服务。",
+      "entry": {
+        "href": "https://cy.ncss.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "教育部《关于举办中国国际大学生创新大赛（2026）的通知》及大赛官网",
+        "href": "http://www.moe.gov.cn/srcsite/A08/s5672/202607/t20260731_1445670.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "参赛报名（全国大学生创业服务网，8月10日开放、9月25日12时截止）",
+            "phaseId": "nsic-main-red-travel--registration",
+            "noticeId": "catalog-analysis-2023-main-001-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-001-curated-2026#nsic-main-red-travel--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.moe.gov.cn/srcsite/A08/s5672/202607/t20260731_1445670.html",
+              "label": "教育部《关于举办中国国际大学生创新大赛（2026）的通知》原文·八、赛程安排",
+              "excerpt": "报名系统开放时间为2026年8月10日，报名截止时间为9月25日12时。"
+            },
+            "start": "2026-08-10",
+            "end": "2026-09-25T12:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "总决赛项目报送截止（各省级教育行政部门/高校统一报送，非学生个人报名）",
+            "phaseId": "nsic-main-red-travel--submission",
+            "noticeId": "catalog-analysis-2023-main-001-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-001-curated-2026-finals#nsic-main-red-travel--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://cy.ncss.cn/information/2c93f4c6a24fdb0801a278cd0e21000a",
+              "label": "中国国际大学生创新大赛组织委员会《关于报送中国国际大学生创新大赛（2026）总决赛项目的通知》（2026-12-15）DOCX原文·五、项目提交",
+              "excerpt": "请各地于12月21日12:00前提交总决赛项目，逾期未完成推荐将丧失相应名额。"
+            },
+            "at": "2026-12-21T12:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "校级初赛、省级复赛（2026年8—10月）",
+            "phaseId": "nsic-main-red-travel--competition",
+            "noticeId": "catalog-analysis-2023-main-001-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-001-curated-2026#nsic-main-red-travel--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.moe.gov.cn/srcsite/A08/s5672/202607/t20260731_1445670.html",
+              "label": "教育部《关于举办中国国际大学生创新大赛（2026）的通知》原文·八、赛程安排",
+              "excerpt": "（二）初赛复赛（2026年8—10月）。"
+            },
+            "text": "2026年8—10月"
+          }
+        ],
+        "registrationStart": "2026-08-10",
+        "registrationEnd": "2026-09-25T12:00:00+08:00",
+        "submissionEnd": "2026-12-21T12:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-main-001-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-001-curated-2026#nsic-main-red-travel--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-001-curated-2026",
+          "catalog-analysis-2023-main-001-curated-2026-finals"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "nsic-main-vocational",
+      "name": "职教赛道",
+      "task": "设创意组、创业组；参赛类别包括创新类、商业类、工匠类。",
+      "entry": {
+        "href": "https://cy.ncss.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "教育部《关于举办中国国际大学生创新大赛（2026）的通知》及大赛官网",
+        "href": "http://www.moe.gov.cn/srcsite/A08/s5672/202607/t20260731_1445670.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "参赛报名（全国大学生创业服务网，8月10日开放、9月25日12时截止）",
+            "phaseId": "nsic-main-vocational--registration",
+            "noticeId": "catalog-analysis-2023-main-001-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-001-curated-2026#nsic-main-vocational--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.moe.gov.cn/srcsite/A08/s5672/202607/t20260731_1445670.html",
+              "label": "教育部《关于举办中国国际大学生创新大赛（2026）的通知》原文·八、赛程安排",
+              "excerpt": "报名系统开放时间为2026年8月10日，报名截止时间为9月25日12时。"
+            },
+            "start": "2026-08-10",
+            "end": "2026-09-25T12:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "总决赛项目报送截止（各省级教育行政部门/高校统一报送，非学生个人报名）",
+            "phaseId": "nsic-main-vocational--submission",
+            "noticeId": "catalog-analysis-2023-main-001-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-001-curated-2026-finals#nsic-main-vocational--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://cy.ncss.cn/information/2c93f4c6a24fdb0801a278cd0e21000a",
+              "label": "中国国际大学生创新大赛组织委员会《关于报送中国国际大学生创新大赛（2026）总决赛项目的通知》（2026-12-15）DOCX原文·五、项目提交",
+              "excerpt": "请各地于12月21日12:00前提交总决赛项目，逾期未完成推荐将丧失相应名额。"
+            },
+            "at": "2026-12-21T12:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "校级初赛、省级复赛（2026年8—10月）",
+            "phaseId": "nsic-main-vocational--competition",
+            "noticeId": "catalog-analysis-2023-main-001-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-001-curated-2026#nsic-main-vocational--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.moe.gov.cn/srcsite/A08/s5672/202607/t20260731_1445670.html",
+              "label": "教育部《关于举办中国国际大学生创新大赛（2026）的通知》原文·八、赛程安排",
+              "excerpt": "（二）初赛复赛（2026年8—10月）。"
+            },
+            "text": "2026年8—10月"
+          }
+        ],
+        "registrationStart": "2026-08-10",
+        "registrationEnd": "2026-09-25T12:00:00+08:00",
+        "submissionEnd": "2026-12-21T12:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-main-001-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-001-curated-2026#nsic-main-vocational--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-001-curated-2026",
+          "catalog-analysis-2023-main-001-curated-2026-finals"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "nsic-main-industry",
+      "name": "产业赛道",
+      "task": "设企业命题组（产教协同创新组、区域特色产业组、国产操作系统软件组）和成果转化组；2026 年总决赛该赛道计划产生 650 个入围项目。",
+      "entry": {
+        "href": "https://cy.ncss.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "教育部《关于举办中国国际大学生创新大赛（2026）的通知》及大赛官网",
+        "href": "http://www.moe.gov.cn/srcsite/A08/s5672/202607/t20260731_1445670.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "参赛报名（全国大学生创业服务网，8月10日开放、9月25日12时截止）",
+            "phaseId": "nsic-main-industry--registration",
+            "noticeId": "catalog-analysis-2023-main-001-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-001-curated-2026#nsic-main-industry--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.moe.gov.cn/srcsite/A08/s5672/202607/t20260731_1445670.html",
+              "label": "教育部《关于举办中国国际大学生创新大赛（2026）的通知》原文·八、赛程安排",
+              "excerpt": "报名系统开放时间为2026年8月10日，报名截止时间为9月25日12时。"
+            },
+            "start": "2026-08-10",
+            "end": "2026-09-25T12:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "总决赛项目报送截止（各省级教育行政部门/高校统一报送，非学生个人报名）",
+            "phaseId": "nsic-main-industry--submission",
+            "noticeId": "catalog-analysis-2023-main-001-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-001-curated-2026-finals#nsic-main-industry--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://cy.ncss.cn/information/2c93f4c6a24fdb0801a278cd0e21000a",
+              "label": "中国国际大学生创新大赛组织委员会《关于报送中国国际大学生创新大赛（2026）总决赛项目的通知》（2026-12-15）DOCX原文·五、项目提交",
+              "excerpt": "请各地于12月21日12:00前提交总决赛项目，逾期未完成推荐将丧失相应名额。"
+            },
+            "at": "2026-12-21T12:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "校级初赛、省级复赛（2026年8—10月）",
+            "phaseId": "nsic-main-industry--competition",
+            "noticeId": "catalog-analysis-2023-main-001-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-001-curated-2026#nsic-main-industry--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.moe.gov.cn/srcsite/A08/s5672/202607/t20260731_1445670.html",
+              "label": "教育部《关于举办中国国际大学生创新大赛（2026）的通知》原文·八、赛程安排",
+              "excerpt": "（二）初赛复赛（2026年8—10月）。"
+            },
+            "text": "2026年8—10月"
+          }
+        ],
+        "registrationStart": "2026-08-10",
+        "registrationEnd": "2026-09-25T12:00:00+08:00",
+        "submissionEnd": "2026-12-21T12:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-main-001-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-001-curated-2026#nsic-main-industry--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-001-curated-2026",
+          "catalog-analysis-2023-main-001-curated-2026-finals"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "nsic-main-sprout",
+      "name": "萌芽赛道",
+      "task": "大赛单列的创新项目赛道，不适用校级初赛、省级复赛三级赛制；2026 年总决赛计划产生 200 个入围项目，设置创新潜力奖。",
+      "entry": {
+        "href": "https://cy.ncss.cn/",
+        "label": "查看大赛官网"
+      },
+      "source": {
+        "label": "教育部《关于举办中国国际大学生创新大赛（2026）的通知》及大赛官网",
+        "href": "http://www.moe.gov.cn/srcsite/A08/s5672/202607/t20260731_1445670.html"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "参赛报名（全国大学生创业服务网，8月10日开放、9月25日12时截止）",
+            "phaseId": "nsic-main-sprout--registration",
+            "noticeId": "catalog-analysis-2023-main-001-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-001-curated-2026#nsic-main-sprout--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.moe.gov.cn/srcsite/A08/s5672/202607/t20260731_1445670.html",
+              "label": "教育部《关于举办中国国际大学生创新大赛（2026）的通知》原文·八、赛程安排",
+              "excerpt": "报名系统开放时间为2026年8月10日，报名截止时间为9月25日12时。"
+            },
+            "start": "2026-08-10",
+            "end": "2026-09-25T12:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "总决赛项目报送截止（各省级教育行政部门/高校统一报送，非学生个人报名）",
+            "phaseId": "nsic-main-sprout--submission",
+            "noticeId": "catalog-analysis-2023-main-001-curated-2026-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-001-curated-2026-finals#nsic-main-sprout--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://cy.ncss.cn/information/2c93f4c6a24fdb0801a278cd0e21000a",
+              "label": "中国国际大学生创新大赛组织委员会《关于报送中国国际大学生创新大赛（2026）总决赛项目的通知》（2026-12-15）DOCX原文·五、项目提交",
+              "excerpt": "请各地于12月21日12:00前提交总决赛项目，逾期未完成推荐将丧失相应名额。"
+            },
+            "at": "2026-12-21T12:00:00+08:00"
+          }
+        ],
+        "registrationStart": "2026-08-10",
+        "registrationEnd": "2026-09-25T12:00:00+08:00",
+        "submissionEnd": "2026-12-21T12:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-main-001-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-001-curated-2026#nsic-main-sprout--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-001-curated-2026",
+          "catalog-analysis-2023-main-001-curated-2026-finals"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -31,8 +411,8 @@
     }
   ],
   "source": {
-    "label": "届次依据通知",
-    "href": "http://kw.beijing.gov.cn/xwdt/kcyx/kcyxkchd/202610/t20261029_4922968.html"
+    "label": "中华人民共和国教育部政府门户网站（教高函〔2026〕26号）",
+    "href": "http://www.moe.gov.cn/srcsite/A08/s5672/202607/t20260731_1445670.html"
   },
   "catalog": {
     "documentId": "analysis-2023-main",

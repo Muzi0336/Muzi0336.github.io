@@ -68,7 +68,7 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-055",
-              "trackId": "catalog-analysis-2023-main-055-status"
+              "trackId": "icbc-2026-fintech"
             }
           ]
         },
@@ -109,7 +109,7 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-055",
-              "trackId": "catalog-analysis-2023-main-055-status"
+              "trackId": "icbc-2026-fintech"
             }
           ],
           "attachmentKinds": [
@@ -132,16 +132,17 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-055",
-        "trackId": "catalog-analysis-2023-main-055-status",
+        "trackId": "icbc-2026-fintech",
         "aliases": [
-          "“工行杯”全国大学生金融科技创新大赛 赛事信息"
+          "金融科技创新作品赛（主体赛）",
+          "icbc-2026-fintech"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-055",
-        "trackId": "catalog-analysis-2023-main-055-status",
+        "trackId": "icbc-2026-fintech",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-055-official",

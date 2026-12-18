@@ -1,5 +1,5 @@
 {
-  "recordedAt": null,
+  "recordedAt": "2026-12-18T18:01:32.321Z",
   "archivedAt": "2026-11-29",
   "status": "active",
   "kind": "official",
@@ -46,25 +46,9 @@
       "noticeHref": "assets/notices/detail.html?id=c4-mobile-2026-official#c4-mobile--submission--qihang",
       "countdownEligible": false,
       "at": "2026-07-31T23:59:59+08:00"
-    },
-    {
-      "id": "c4-mobile--announcement--rules",
-      "contestId": "c4",
-      "trackId": "c4-mobile",
-      "phase": "announcement",
-      "label": "赛道与组队",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "official-notice",
-        "locator": "https://www.appcontest.net/home/newsDetails?newsId=123346",
-        "label": "2026 年移动应用创新赛章程"
-      },
-      "noticeHref": "assets/notices/detail.html?id=c4-mobile-2026-official#c4-mobile--announcement--rules",
-      "countdownEligible": false,
-      "text": "启明最多 2 人，启迪、启航最多 3 人；每队 1—2 名本校正式教师；鼓励使用 Swift，启明提交原型，启迪与启航提交可运行原创 App"
     }
   ],
-  "contentHash": "91b7034f4c1f08d631a1ff417b916df52c2734e441b3e714689e55aa98994644",
+  "contentHash": "a85c94ef0dde417c89f4081b627b0da06828719c6f2232ff35bf75997c1c4cf0",
   "id": "c4-mobile-2026-official",
   "sourceId": "c4-mobile-official",
   "source": {
@@ -107,22 +91,6 @@
       "noticeHref": "assets/notices/detail.html?id=c4-mobile-2026-official#c4-mobile--submission--qihang",
       "countdownEligible": false,
       "at": "2026-07-31T23:59:59+08:00"
-    },
-    {
-      "id": "c4-mobile--announcement--rules",
-      "contestId": "c4",
-      "trackId": "c4-mobile",
-      "phase": "announcement",
-      "label": "赛道与组队",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "official-notice",
-        "locator": "https://www.appcontest.net/home/newsDetails?newsId=123346",
-        "label": "2026 年移动应用创新赛章程"
-      },
-      "noticeHref": "assets/notices/detail.html?id=c4-mobile-2026-official#c4-mobile--announcement--rules",
-      "countdownEligible": false,
-      "text": "启明最多 2 人，启迪、启航最多 3 人；每队 1—2 名本校正式教师；鼓励使用 Swift，启明提交原型，启迪与启航提交可运行原创 App"
     }
   ]
 }

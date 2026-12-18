@@ -4,23 +4,90 @@
     "documentId": "analysis-2023-observation",
     "no": 24
   },
-  "status": "官网已配置，赛道与赛程待审核",
-  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "status": "2026 赛道与赛程已收录，2027 待官方通知",
+  "summary": "依据中国商业经济学会《第九届全国高校经济决策虚仿实验大赛通知》（中商学会字〔2026〕1号，承办单位新疆财经大学），整理 2026 年第九届 AI大数据与建模、经济学综合博弈实验、财政学与公共管理决策、智慧银行数字化运营决策、国际经济分析与决策五个主题，以及报名（6月4日18:00截止）、区域赛（6月7日）、作品或报告提交（主题一8月10日24点、主题二至五8月17日24点）、全国总决赛（9月19日）时间。2027 年第十届仅检索到高校校内选拔赛及省级选拔通知，未检索到组委会全国赛程官方原文，故不写入确定日期。",
   "entry": {
-    "href": "http://bms2021.jiecl.com/",
-    "label": "打开官网"
+    "href": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf",
+    "label": "查看官方通知（PDF）"
   },
   "source": {
-    "label": "届次依据通知",
+    "label": "中国商业经济学会第九届全国高校经济决策虚仿实验大赛通知官方PDF（中商学会字〔2026〕1号）",
     "href": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-observation-024-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "bms-2026-theme1-ai-bigdata",
+      "name": "主题一：AI大数据与建模竞赛",
+      "task": "第九届（2026）五个主题之一，AI大数据与建模竞赛，详细规则见大赛实施细则。仅面向本科生和研究生报名；每队1～3人、须有1～2位指导老师，单个主题每人只能参加一支团队且仅能参加一个主题。",
+      "entry": {
+        "href": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf",
+        "label": "查看官方通知（PDF）"
+      },
+      "source": {
+        "label": "中国商业经济学会第九届全国高校经济决策虚仿实验大赛通知官方PDF（中商学会字〔2026〕1号）",
+        "href": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "bms-2026-theme2-economics-game",
+      "name": "主题二：经济学综合博弈实验竞赛",
+      "task": "第九届（2026）五个主题之一，线上虚仿实验决策仿真并提交虚仿实验决策数据分析报告（或论文，占全国总决赛成绩20%）。面向本科生、专科生或研究生，每队1～3人、须有1～2位指导老师，每人仅能参加一个主题。",
+      "entry": {
+        "href": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf",
+        "label": "查看官方通知（PDF）"
+      },
+      "source": {
+        "label": "中国商业经济学会第九届全国高校经济决策虚仿实验大赛通知官方PDF（中商学会字〔2026〕1号）",
+        "href": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "bms-2026-theme3-public-finance",
+      "name": "主题三：财政学与公共管理决策竞赛",
+      "task": "第九届（2026）五个主题之一，线上虚仿实验决策仿真并提交虚仿实验决策数据分析报告（或论文，占全国总决赛成绩20%）。面向本科生、专科生或研究生，每队1～3人、须有1～2位指导老师，每人仅能参加一个主题。",
+      "entry": {
+        "href": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf",
+        "label": "查看官方通知（PDF）"
+      },
+      "source": {
+        "label": "中国商业经济学会第九届全国高校经济决策虚仿实验大赛通知官方PDF（中商学会字〔2026〕1号）",
+        "href": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "bms-2026-theme4-smart-banking",
+      "name": "主题四：智慧银行数字化运营决策竞赛",
+      "task": "第九届（2026）五个主题之一，线上虚仿实验决策仿真并提交虚仿实验决策数据分析报告（或论文，占全国总决赛成绩20%）。面向本科生、专科生或研究生，每队1～3人、须有1～2位指导老师，每人仅能参加一个主题。",
+      "entry": {
+        "href": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf",
+        "label": "查看官方通知（PDF）"
+      },
+      "source": {
+        "label": "中国商业经济学会第九届全国高校经济决策虚仿实验大赛通知官方PDF（中商学会字〔2026〕1号）",
+        "href": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "bms-2026-theme5-international-economics",
+      "name": "主题五：国际经济分析与决策竞赛",
+      "task": "第九届（2026）五个主题之一，线上虚仿实验决策仿真并提交虚仿实验决策数据分析报告（或论文，占全国总决赛成绩20%）。面向本科生、专科生或研究生，每队1～3人、须有1～2位指导老师，每人仅能参加一个主题。",
+      "entry": {
+        "href": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf",
+        "label": "查看官方通知（PDF）"
+      },
+      "source": {
+        "label": "中国商业经济学会第九届全国高校经济决策虚仿实验大赛通知官方PDF（中商学会字〔2026〕1号）",
+        "href": "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf"
+      },
+      "modules": [],
       "override": ""
     }
   ],
@@ -61,7 +128,23 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-observation-024",
-              "trackId": "catalog-analysis-2023-observation-024-status"
+              "trackId": "bms-2026-theme1-ai-bigdata"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-024",
+              "trackId": "bms-2026-theme2-economics-game"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-024",
+              "trackId": "bms-2026-theme3-public-finance"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-024",
+              "trackId": "bms-2026-theme4-smart-banking"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-024",
+              "trackId": "bms-2026-theme5-international-economics"
             }
           ]
         },
@@ -106,7 +189,23 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-observation-024",
-              "trackId": "catalog-analysis-2023-observation-024-status"
+              "trackId": "bms-2026-theme1-ai-bigdata"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-024",
+              "trackId": "bms-2026-theme2-economics-game"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-024",
+              "trackId": "bms-2026-theme3-public-finance"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-024",
+              "trackId": "bms-2026-theme4-smart-banking"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-024",
+              "trackId": "bms-2026-theme5-international-economics"
             }
           ]
         },
@@ -125,16 +224,97 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-observation-024",
-        "trackId": "catalog-analysis-2023-observation-024-status",
+        "trackId": "bms-2026-theme1-ai-bigdata",
         "aliases": [
-          "全国高校经济决策虚仿实验大赛 赛事信息"
+          "主题一：AI大数据与建模竞赛",
+          "bms-2026-theme1-ai-bigdata"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-024",
+        "trackId": "bms-2026-theme2-economics-game",
+        "aliases": [
+          "主题二：经济学综合博弈实验竞赛",
+          "bms-2026-theme2-economics-game"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-024",
+        "trackId": "bms-2026-theme3-public-finance",
+        "aliases": [
+          "主题三：财政学与公共管理决策竞赛",
+          "bms-2026-theme3-public-finance"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-024",
+        "trackId": "bms-2026-theme4-smart-banking",
+        "aliases": [
+          "主题四：智慧银行数字化运营决策竞赛",
+          "bms-2026-theme4-smart-banking"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-024",
+        "trackId": "bms-2026-theme5-international-economics",
+        "aliases": [
+          "主题五：国际经济分析与决策竞赛",
+          "bms-2026-theme5-international-economics"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-observation-024",
-        "trackId": "catalog-analysis-2023-observation-024-status",
+        "trackId": "bms-2026-theme1-ai-bigdata",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-024-evidence"
+        ],
+        "urls": [
+          "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-024",
+        "trackId": "bms-2026-theme2-economics-game",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-024-evidence"
+        ],
+        "urls": [
+          "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-024",
+        "trackId": "bms-2026-theme3-public-finance",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-024-evidence"
+        ],
+        "urls": [
+          "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-024",
+        "trackId": "bms-2026-theme4-smart-banking",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-024-evidence"
+        ],
+        "urls": [
+          "https://www.hbfs.edu.cn/_upload/article/files/25/7b/c31be1244486b536cce17a22b3ef/ddbf7db2-25a0-4e91-9e16-0917cd0fb2d4.pdf"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-024",
+        "trackId": "bms-2026-theme5-international-economics",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-observation-024-evidence"
@@ -145,5 +325,10 @@
         "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
       }
     ]
-  }
+  },
+  "stats": [
+    "2026",
+    "5 个主题赛道",
+    "官方来源"
+  ]
 }

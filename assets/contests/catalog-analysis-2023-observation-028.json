@@ -4,23 +4,60 @@
     "documentId": "analysis-2023-observation",
     "no": 28
   },
-  "status": "官网已配置，赛道与赛程待审核",
-  "summary": "赛事名称、届次和官网来源由赛事官网清单同步。",
+  "status": "2026（第35届）赛道与赛程已收录，2027 待官方发布",
+  "summary": "第35届金犊奖国际竞赛（2026）设命题类、最佳执行技术类、跨界合作类三个竞赛类别，面向全球在校大学生等分大学组、新锐组、社会组。官方《第35届金犊奖国际竞赛参赛办法》公布作品征集时间为2026年3月15日-5月15日，评审分线上互评（5月25日-31日）、分赛区复审及全球决审（6月13日-14日）、全球总决审（6月）三阶段。2027年第36届章程与时间尚未发布。",
   "entry": {
-    "href": "http://www.ad-young.com/",
+    "href": "https://www.ad-young.com/",
     "label": "打开官网"
   },
   "source": {
-    "label": "时报金犊奖官网",
-    "href": "http://www.ad-young.com/"
+    "label": "时报金犊奖官网（第35届金犊奖国际竞赛参赛办法）",
+    "href": "https://www.ad-young.com/Home/PublicArticleContent?id=A20260311134538&liname=1&year=2026&ba=1"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-observation-028-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "adyoung-2026-proposition",
+      "name": "命题类",
+      "task": "第35届金犊奖主竞赛类别：依据各命题策略单创作，类别包含平面、影片、动画、网络互动、环境媒体、音频及文创、营销企划等；命题类免收报名费，作品除最佳执行技术类、跨界合作类外不可重复报名。",
+      "entry": {
+        "href": "https://www.ad-young.com/",
+        "label": "查看金犊奖官网"
+      },
+      "source": {
+        "label": "《第35届金犊奖国际竞赛参赛办法》（金犊奖官网）",
+        "href": "https://www.ad-young.com/Home/PublicArticleContent?id=A20260311134538&liname=1&year=2026&ba=1"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "adyoung-2026-execution",
+      "name": "最佳执行技术类",
+      "task": "鼓励在美术、文案、剪辑、特效领域有卓越表现的作品；仅限已报名命题类之作品选择兼报单项或多项，每件作品需另缴交30元行政处理费。",
+      "entry": {
+        "href": "https://www.ad-young.com/",
+        "label": "查看金犊奖官网"
+      },
+      "source": {
+        "label": "《第35届金犊奖国际竞赛参赛办法》（金犊奖官网）",
+        "href": "https://www.ad-young.com/Home/PublicArticleContent?id=A20260311134538&liname=1&year=2026&ba=1"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "adyoung-2026-cross-border",
+      "name": "跨界合作类",
+      "task": "鼓励全球青年跨域交流；小组成员具跨境、跨校或跨系等合作之命题类作品可重复报名此类别，每件作品需另缴交30元行政处理费。",
+      "entry": {
+        "href": "https://www.ad-young.com/",
+        "label": "查看金犊奖官网"
+      },
+      "source": {
+        "label": "《第35届金犊奖国际竞赛参赛办法》（金犊奖官网）",
+        "href": "https://www.ad-young.com/Home/PublicArticleContent?id=A20260311134538&liname=1&year=2026&ba=1"
+      },
+      "modules": [],
       "override": ""
     }
   ],
@@ -61,7 +98,15 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-observation-028",
-              "trackId": "catalog-analysis-2023-observation-028-status"
+              "trackId": "adyoung-2026-proposition"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-028",
+              "trackId": "adyoung-2026-execution"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-028",
+              "trackId": "adyoung-2026-cross-border"
             }
           ]
         },
@@ -102,7 +147,15 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-observation-028",
-              "trackId": "catalog-analysis-2023-observation-028-status"
+              "trackId": "adyoung-2026-proposition"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-028",
+              "trackId": "adyoung-2026-execution"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-028",
+              "trackId": "adyoung-2026-cross-border"
             }
           ],
           "attachmentKinds": [
@@ -125,16 +178,61 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-observation-028",
-        "trackId": "catalog-analysis-2023-observation-028-status",
+        "trackId": "adyoung-2026-proposition",
         "aliases": [
-          "时报金犊奖 赛事信息"
+          "命题类",
+          "adyoung-2026-proposition"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-028",
+        "trackId": "adyoung-2026-execution",
+        "aliases": [
+          "最佳执行技术类",
+          "adyoung-2026-execution"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-028",
+        "trackId": "adyoung-2026-cross-border",
+        "aliases": [
+          "跨界合作类",
+          "adyoung-2026-cross-border"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-observation-028",
-        "trackId": "catalog-analysis-2023-observation-028-status",
+        "trackId": "adyoung-2026-proposition",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-028-official",
+          "catalog-analysis-2023-observation-028-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.ad-young.com/Home/PublicArticleContent?id=A20260311134904&liname=1&year=2026&ba=1",
+          "https://www.ad-young.com/Home/newscontent?id=A20260331233025&year=2026&parentid=20200205164731&liname=3"
+        ],
+        "reason": "官网地址与自动化来源由赛事官网清单同步。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-028",
+        "trackId": "adyoung-2026-execution",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-028-official",
+          "catalog-analysis-2023-observation-028-sheet-evidence"
+        ],
+        "urls": [
+          "https://www.ad-young.com/Home/PublicArticleContent?id=A20260311134904&liname=1&year=2026&ba=1",
+          "https://www.ad-young.com/Home/newscontent?id=A20260331233025&year=2026&parentid=20200205164731&liname=3"
+        ],
+        "reason": "官网地址与自动化来源由赛事官网清单同步。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-028",
+        "trackId": "adyoung-2026-cross-border",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-observation-028-official",
@@ -147,5 +245,10 @@
         "reason": "官网地址与自动化来源由赛事官网清单同步。"
       }
     ]
-  }
+  },
+  "stats": [
+    "2026（第35届）",
+    "3 个竞赛类别",
+    "2027 待官方发布"
+  ]
 }

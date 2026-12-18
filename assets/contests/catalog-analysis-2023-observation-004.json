@@ -83,7 +83,11 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-observation-004",
-              "trackId": "catalog-analysis-2023-observation-004-status"
+              "trackId": "ctcyc-student"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-004",
+              "trackId": "ctcyc-professional"
             }
           ]
         },
@@ -128,7 +132,11 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-observation-004",
-              "trackId": "catalog-analysis-2023-observation-004-status"
+              "trackId": "ctcyc-student"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-004",
+              "trackId": "ctcyc-professional"
             }
           ]
         },
@@ -147,16 +155,37 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-observation-004",
-        "trackId": "catalog-analysis-2023-observation-004-status",
+        "trackId": "ctcyc-student",
         "aliases": [
-          "“中译国青杯”国际组织文件翻译大赛 赛事信息"
+          "学生组",
+          "ctcyc-student"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-004",
+        "trackId": "ctcyc-professional",
+        "aliases": [
+          "职业组",
+          "ctcyc-professional"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-observation-004",
-        "trackId": "catalog-analysis-2023-observation-004-status",
+        "trackId": "ctcyc-student",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-004-evidence"
+        ],
+        "urls": [
+          "http://cn.chinadaily.com.cn/a/202609/29/WS6abb57b9e4b09a165c78d575.html"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-004",
+        "trackId": "ctcyc-professional",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-observation-004-evidence"

@@ -1,5 +1,5 @@
 {
-  "recordedAt": "2026-12-02T18:00:55.076Z",
+  "recordedAt": "2026-12-18T18:01:32.449Z",
   "archivedAt": "2026-12-02",
   "status": "needs-review",
   "kind": "official",
@@ -47,22 +47,6 @@
       "end": "2026-11-22T23:59:59+08:00"
     },
     {
-      "id": "cmit-2026-main--announcement--team-rules",
-      "contestId": "cmit-2026",
-      "trackId": "cmit-2026-main",
-      "phase": "announcement",
-      "label": "组队与材料",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "official-notice",
-        "locator": "https://www.cmit.cn/html/tongzhigonggao/show-144-45826-1.html",
-        "label": "2026 年 CMIT 主通知与材料提交规范"
-      },
-      "noticeHref": "assets/notices/detail.html?id=cmit-2026-official#cmit-2026-main--announcement--team-rules",
-      "countdownEligible": false,
-      "text": "每队 1—5 人，可跨校；每件作品只能申报一个赛道或类别；评审材料需匿名化并附原创性、AI 使用说明等材料"
-    },
-    {
       "id": "cmit-2026-main--award--ceremony",
       "contestId": "cmit-2026",
       "trackId": "cmit-2026-main",
@@ -238,25 +222,9 @@
         },
         "incomingStatus": "active"
       }
-    },
-    {
-      "id": "cmit-2026-special--submission--pending",
-      "contestId": "cmit-2026",
-      "trackId": "cmit-2026-main",
-      "phase": "submission",
-      "label": "专项赛截止（待核验）",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "official-notice",
-        "locator": "https://www.cmit.cn/html/tongzhigonggao/show-144-45835-1.html",
-        "label": "专项赛指南规定 11 月 6 日，但赛后公告称主系统已于 10 月 23 日锁定"
-      },
-      "noticeHref": "assets/notices/detail.html?id=cmit-2026-official#cmit-2026-special--submission--pending",
-      "countdownEligible": false,
-      "at": "2026-11-06T23:59:59+08:00"
     }
   ],
-  "contentHash": "e31e8c85a0a5c559c4cd1cbf8235add50b808f0c9c43fbef29562d4927dd352a",
+  "contentHash": "f48dfdb192a8a733f39c4ef3c0fd372320c8f372884879c581f73ade2e44cffe",
   "id": "cmit-2026-official",
   "sourceId": "cmit-2026",
   "source": {
@@ -288,22 +256,6 @@
       "end": "2026-11-22T23:59:59+08:00"
     },
     {
-      "id": "cmit-2026-main--announcement--team-rules",
-      "contestId": "cmit-2026",
-      "trackId": "cmit-2026-main",
-      "phase": "announcement",
-      "label": "组队与材料",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "official-notice",
-        "locator": "https://www.cmit.cn/html/tongzhigonggao/show-144-45826-1.html",
-        "label": "2026 年 CMIT 主通知与材料提交规范"
-      },
-      "noticeHref": "assets/notices/detail.html?id=cmit-2026-official#cmit-2026-main--announcement--team-rules",
-      "countdownEligible": false,
-      "text": "每队 1—5 人，可跨校；每件作品只能申报一个赛道或类别；评审材料需匿名化并附原创性、AI 使用说明等材料"
-    },
-    {
       "id": "cmit-2026-main--award--ceremony",
       "contestId": "cmit-2026",
       "trackId": "cmit-2026-main",
@@ -479,22 +431,6 @@
         },
         "incomingStatus": "active"
       }
-    },
-    {
-      "id": "cmit-2026-special--submission--pending",
-      "contestId": "cmit-2026",
-      "trackId": "cmit-2026-main",
-      "phase": "submission",
-      "label": "专项赛截止（待核验）",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "official-notice",
-        "locator": "https://www.cmit.cn/html/tongzhigonggao/show-144-45835-1.html",
-        "label": "专项赛指南规定 11 月 6 日，但赛后公告称主系统已于 10 月 23 日锁定"
-      },
-      "noticeHref": "assets/notices/detail.html?id=cmit-2026-official#cmit-2026-special--submission--pending",
-      "countdownEligible": false,
-      "at": "2026-11-06T23:59:59+08:00"
     }
   ]
 }

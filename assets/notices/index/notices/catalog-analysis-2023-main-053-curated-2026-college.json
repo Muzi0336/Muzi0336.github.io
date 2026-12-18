@@ -1,5 +1,5 @@
 {
-  "recordedAt": "2026-12-16T12:20:16.444Z",
+  "recordedAt": "2026-12-18T18:01:32.385Z",
   "archivedAt": "2026-12-16",
   "status": "active",
   "kind": "official",
@@ -50,26 +50,9 @@
       "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-053-curated-2026-college#i21st-2026-college--competition",
       "countdownEligible": false,
       "text": "2026年4月~7月"
-    },
-    {
-      "id": "i21st-2026-college--national",
-      "contestId": "catalog-analysis-2023-main-053",
-      "trackId": "i21st-2026-college",
-      "phase": "national",
-      "label": "全国半决赛/总决赛（原通知拟定）",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "official-notice",
-        "locator": "https://contest.i21st.cn/college/article/6991.html",
-        "label": "第31届大学组通知原文",
-        "excerpt": "3．全国半决赛/总决赛：2026年10月（拟）"
-      },
-      "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-053-curated-2026-college#i21st-2026-college--national",
-      "countdownEligible": false,
-      "text": "2026年10月（拟）"
     }
   ],
-  "contentHash": "5fcbfb81f61d3c815254fa4f3e455fb19cf1170f506374b9a51c36461ba5f72f",
+  "contentHash": "b36e988de5a4c27bc6d12dccd2e0165e86662b799f10c52d26ca8dc25c9c1639",
   "id": "catalog-analysis-2023-main-053-curated-2026-college",
   "sourceId": "catalog-analysis-2023-main-053-curated-2026-college",
   "source": {
@@ -114,23 +97,6 @@
       "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-053-curated-2026-college#i21st-2026-college--competition",
       "countdownEligible": false,
       "text": "2026年4月~7月"
-    },
-    {
-      "id": "i21st-2026-college--national",
-      "contestId": "catalog-analysis-2023-main-053",
-      "trackId": "i21st-2026-college",
-      "phase": "national",
-      "label": "全国半决赛/总决赛（原通知拟定）",
-      "status": "needs-review",
-      "evidence": {
-        "kind": "official-notice",
-        "locator": "https://contest.i21st.cn/college/article/6991.html",
-        "label": "第31届大学组通知原文",
-        "excerpt": "3．全国半决赛/总决赛：2026年10月（拟）"
-      },
-      "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-053-curated-2026-college#i21st-2026-college--national",
-      "countdownEligible": false,
-      "text": "2026年10月（拟）"
     }
   ]
 }

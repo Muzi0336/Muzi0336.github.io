@@ -173,7 +173,35 @@
           "matchTargets": [
             {
               "contestId": "catalog-hebei-2026-003",
-              "trackId": "catalog-hebei-2026-003-status"
+              "trackId": "hebei-robot-2026-wushu"
+            },
+            {
+              "contestId": "catalog-hebei-2026-003",
+              "trackId": "hebei-robot-2026-renlei"
+            },
+            {
+              "contestId": "catalog-hebei-2026-003",
+              "trackId": "hebei-robot-2026-fuwu"
+            },
+            {
+              "contestId": "catalog-hebei-2026-003",
+              "trackId": "hebei-robot-2026-shuizhong"
+            },
+            {
+              "contestId": "catalog-hebei-2026-003",
+              "trackId": "hebei-robot-2026-shuhua"
+            },
+            {
+              "contestId": "catalog-hebei-2026-003",
+              "trackId": "hebei-robot-2026-ai-industry"
+            },
+            {
+              "contestId": "catalog-hebei-2026-003",
+              "trackId": "hebei-robot-2026-driverless"
+            },
+            {
+              "contestId": "catalog-hebei-2026-003",
+              "trackId": "hebei-robot-2026-dexterous"
             }
           ]
         },
@@ -214,7 +242,35 @@
           "matchTargets": [
             {
               "contestId": "catalog-hebei-2026-003",
-              "trackId": "catalog-hebei-2026-003-status"
+              "trackId": "hebei-robot-2026-wushu"
+            },
+            {
+              "contestId": "catalog-hebei-2026-003",
+              "trackId": "hebei-robot-2026-renlei"
+            },
+            {
+              "contestId": "catalog-hebei-2026-003",
+              "trackId": "hebei-robot-2026-fuwu"
+            },
+            {
+              "contestId": "catalog-hebei-2026-003",
+              "trackId": "hebei-robot-2026-shuizhong"
+            },
+            {
+              "contestId": "catalog-hebei-2026-003",
+              "trackId": "hebei-robot-2026-shuhua"
+            },
+            {
+              "contestId": "catalog-hebei-2026-003",
+              "trackId": "hebei-robot-2026-ai-industry"
+            },
+            {
+              "contestId": "catalog-hebei-2026-003",
+              "trackId": "hebei-robot-2026-driverless"
+            },
+            {
+              "contestId": "catalog-hebei-2026-003",
+              "trackId": "hebei-robot-2026-dexterous"
             }
           ],
           "attachmentKinds": [
@@ -237,16 +293,171 @@
     "trackTargets": [
       {
         "contestId": "catalog-hebei-2026-003",
-        "trackId": "catalog-hebei-2026-003-status",
+        "trackId": "hebei-robot-2026-wushu",
         "aliases": [
-          "华北五省（市、自治区）大学生机器人大赛（河北赛区） 赛事信息"
+          "机器人武术擂台赛",
+          "hebei-robot-2026-wushu"
+        ]
+      },
+      {
+        "contestId": "catalog-hebei-2026-003",
+        "trackId": "hebei-robot-2026-renlei",
+        "aliases": [
+          "类人机器人竞技体育赛",
+          "hebei-robot-2026-renlei"
+        ]
+      },
+      {
+        "contestId": "catalog-hebei-2026-003",
+        "trackId": "hebei-robot-2026-fuwu",
+        "aliases": [
+          "服务机器人赛",
+          "hebei-robot-2026-fuwu"
+        ]
+      },
+      {
+        "contestId": "catalog-hebei-2026-003",
+        "trackId": "hebei-robot-2026-shuizhong",
+        "aliases": [
+          "水中机器人赛",
+          "hebei-robot-2026-shuizhong"
+        ]
+      },
+      {
+        "contestId": "catalog-hebei-2026-003",
+        "trackId": "hebei-robot-2026-shuhua",
+        "aliases": [
+          "机器人书画赛",
+          "hebei-robot-2026-shuhua"
+        ]
+      },
+      {
+        "contestId": "catalog-hebei-2026-003",
+        "trackId": "hebei-robot-2026-ai-industry",
+        "aliases": [
+          "AI＋工业机器人数智化创新大赛",
+          "hebei-robot-2026-ai-industry"
+        ]
+      },
+      {
+        "contestId": "catalog-hebei-2026-003",
+        "trackId": "hebei-robot-2026-driverless",
+        "aliases": [
+          "智能机器人无人驾驶赛",
+          "hebei-robot-2026-driverless"
+        ]
+      },
+      {
+        "contestId": "catalog-hebei-2026-003",
+        "trackId": "hebei-robot-2026-dexterous",
+        "aliases": [
+          "灵巧手机器人专项赛",
+          "hebei-robot-2026-dexterous"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-hebei-2026-003",
-        "trackId": "catalog-hebei-2026-003-status",
+        "trackId": "hebei-robot-2026-wushu",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-hebei-2026-003-official",
+          "catalog-hebei-2026-003-sheet-evidence"
+        ],
+        "urls": [
+          "https://robot.bistu.edu.cn/",
+          "https://robot.bistu.edu.cn/tzgg/index.html"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-hebei-2026-003",
+        "trackId": "hebei-robot-2026-renlei",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-hebei-2026-003-official",
+          "catalog-hebei-2026-003-sheet-evidence"
+        ],
+        "urls": [
+          "https://robot.bistu.edu.cn/",
+          "https://robot.bistu.edu.cn/tzgg/index.html"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-hebei-2026-003",
+        "trackId": "hebei-robot-2026-fuwu",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-hebei-2026-003-official",
+          "catalog-hebei-2026-003-sheet-evidence"
+        ],
+        "urls": [
+          "https://robot.bistu.edu.cn/",
+          "https://robot.bistu.edu.cn/tzgg/index.html"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-hebei-2026-003",
+        "trackId": "hebei-robot-2026-shuizhong",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-hebei-2026-003-official",
+          "catalog-hebei-2026-003-sheet-evidence"
+        ],
+        "urls": [
+          "https://robot.bistu.edu.cn/",
+          "https://robot.bistu.edu.cn/tzgg/index.html"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-hebei-2026-003",
+        "trackId": "hebei-robot-2026-shuhua",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-hebei-2026-003-official",
+          "catalog-hebei-2026-003-sheet-evidence"
+        ],
+        "urls": [
+          "https://robot.bistu.edu.cn/",
+          "https://robot.bistu.edu.cn/tzgg/index.html"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-hebei-2026-003",
+        "trackId": "hebei-robot-2026-ai-industry",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-hebei-2026-003-official",
+          "catalog-hebei-2026-003-sheet-evidence"
+        ],
+        "urls": [
+          "https://robot.bistu.edu.cn/",
+          "https://robot.bistu.edu.cn/tzgg/index.html"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-hebei-2026-003",
+        "trackId": "hebei-robot-2026-driverless",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-hebei-2026-003-official",
+          "catalog-hebei-2026-003-sheet-evidence"
+        ],
+        "urls": [
+          "https://robot.bistu.edu.cn/",
+          "https://robot.bistu.edu.cn/tzgg/index.html"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-hebei-2026-003",
+        "trackId": "hebei-robot-2026-dexterous",
         "status": "enabled",
         "sourceIds": [
           "catalog-hebei-2026-003-official",

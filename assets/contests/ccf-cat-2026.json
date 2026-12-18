@@ -186,37 +186,60 @@
     "trackTargets": [
       {
         "contestId": "ccf-cat-2026",
-        "trackId": "ccf-cat-2026-status",
-        "aliases": [
-          "第七届 CCF 中国计算机应用技术大赛"
-        ]
-      },
-      {
-        "contestId": "ccf-cat-2026",
         "trackId": "ccf-cat-2026-algorithm",
         "aliases": [
-          "第七届 CCF 中国计算机应用技术大赛 算法精英"
+          "算法精英",
+          "ccf-cat-2026-algorithm",
+          "第七届 CCF 中国计算机应用技术大赛"
         ]
       },
       {
         "contestId": "ccf-cat-2026",
         "trackId": "ccf-cat-2026-testing",
         "aliases": [
-          "第七届 CCF 中国计算机应用技术大赛 测试开发"
+          "测试开发",
+          "ccf-cat-2026-testing",
+          "第七届 CCF 中国计算机应用技术大赛"
         ]
       },
       {
         "contestId": "ccf-cat-2026",
         "trackId": "ccf-cat-2026-security",
         "aliases": [
-          "第七届 CCF 中国计算机应用技术大赛 网络安全运维"
+          "网络安全运维",
+          "ccf-cat-2026-security",
+          "第七届 CCF 中国计算机应用技术大赛"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "ccf-cat-2026",
-        "trackId": "ccf-cat-2026-status",
+        "trackId": "ccf-cat-2026-algorithm",
+        "status": "enabled",
+        "sourceIds": [
+          "ccf-cat-2026-official"
+        ],
+        "urls": [
+          "https://ccf.org.cn/cat2026/news_3008"
+        ],
+        "reason": "官网地址与自动化来源由赛事官网清单同步。"
+      },
+      {
+        "contestId": "ccf-cat-2026",
+        "trackId": "ccf-cat-2026-testing",
+        "status": "enabled",
+        "sourceIds": [
+          "ccf-cat-2026-official"
+        ],
+        "urls": [
+          "https://ccf.org.cn/cat2026/news_3008"
+        ],
+        "reason": "官网地址与自动化来源由赛事官网清单同步。"
+      },
+      {
+        "contestId": "ccf-cat-2026",
+        "trackId": "ccf-cat-2026-security",
         "status": "enabled",
         "sourceIds": [
           "ccf-cat-2026-official"

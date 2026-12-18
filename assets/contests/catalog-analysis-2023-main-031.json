@@ -4,15 +4,15 @@
     "documentId": "analysis-2023-main",
     "no": 31
   },
-  "status": "官方公告采集中，赛道与赛程待审核",
-  "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
+  "status": "2026–2027 主赛项赛程已收录；职业技能赛项另行通知",
+  "summary": "集创赛主赛项分企业命题与芯创成果赛道（四项开放命题），另设职业技能赛项。第十届（2026）：报名2026年1—3月31日，初赛作品提交截止2026年5月7日23:59，分赛区决赛6—7月，全国总决赛拟于7月下旬。第十一届（2027）：报名2026年12月—2027年3月5日，初赛作品提交截止2027年4月1日，分赛区决赛2027年5月，全国总决赛拟于2027年7月上旬。职业技能赛项赛程由组委会另行通知。",
   "entry": {
-    "href": "https://univ.ciciec.com/col.jsp?id=265",
+    "href": "https://univ.ciciec.com/",
     "label": "打开官网"
   },
   "source": {
     "label": "全国大学生集成电路创新创业大赛官网",
-    "href": "https://univ.ciciec.com/col.jsp?id=265"
+    "href": "https://univ.ciciec.com/"
   },
   "automation": {
     "sources": [
@@ -34,8 +34,8 @@
         "enabled": true,
         "listing": {
           "detailUrlRegex": "/(?:h-nd-\\d+|[^/]*campus[^/]*)\\.html",
-        "titleRegex": "集创赛.*(?:比赛通知|比赛要求|报名|初赛|分赛区|总决赛|赛程|时间安排)|(?:比赛通知|比赛要求|报名|初赛|分赛区|总决赛|赛程|时间安排).*集创赛",
-        "excludeTitleRegex": "获奖|成绩|名单|公示|证书|校园行|征集|新闻|证书",
+          "titleRegex": "集创赛.*(?:比赛通知|比赛要求|报名|初赛|分赛区|总决赛|赛程|时间安排)|(?:比赛通知|比赛要求|报名|初赛|分赛区|总决赛|赛程|时间安排).*集创赛",
+          "excludeTitleRegex": "获奖|成绩|名单|公示|证书|校园行|征集|新闻|证书",
           "contentPattern": "<div class=\"news_detail_content\">([\\s\\S]*?)<div class=\"news_detail_divice_line"
         },
         "extract": {
@@ -46,7 +46,15 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-031",
-              "trackId": "catalog-analysis-2023-main-031-status"
+              "trackId": "cicc-enterprise-topics"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-031",
+              "trackId": "cicc-xinchuang-open"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-031",
+              "trackId": "cicc-vocational-skills"
             }
           ]
         },
@@ -64,16 +72,57 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-031",
-        "trackId": "catalog-analysis-2023-main-031-status",
+        "trackId": "cicc-enterprise-topics",
         "aliases": [
-          "全国大学生集成电路创新创业大赛 赛事信息"
+          "企业命题（主赛项）",
+          "cicc-enterprise-topics"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-031",
+        "trackId": "cicc-xinchuang-open",
+        "aliases": [
+          "芯创成果赛道（四项开放命题）",
+          "cicc-xinchuang-open"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-031",
+        "trackId": "cicc-vocational-skills",
+        "aliases": [
+          "职业技能赛项",
+          "cicc-vocational-skills"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-031",
-        "trackId": "catalog-analysis-2023-main-031-status",
+        "trackId": "cicc-enterprise-topics",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-031-official"
+        ],
+        "urls": [
+          "https://univ.ciciec.com/col.jsp?id=265"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-031",
+        "trackId": "cicc-xinchuang-open",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-031-official"
+        ],
+        "urls": [
+          "https://univ.ciciec.com/col.jsp?id=265"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-031",
+        "trackId": "cicc-vocational-skills",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-031-official"
@@ -91,12 +140,54 @@
   "domain": "univ.ciciec.com",
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-031-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "cicc-enterprise-topics",
+      "name": "企业命题（主赛项）",
+      "task": "面向集成电路、微电子、电子科学与技术及相关专业在校专科生、本科生、硕士研究生和博士研究生；团队成员均为本科生及以下划入A组，含研究生（硕士/博士）划入B组。企业命题三十余项，每位同学限选一项；若企业命题有特殊要求，以企业命题要求为准。",
+      "entry": {
+        "href": "https://univ.ciciec.com/h-col-115.html",
+        "label": "查看报名参赛说明"
+      },
+      "source": {
+        "label": "关于举办第十一届全国大学生集成电路创新创业大赛的通知（工信人才〔2026〕258号）",
+        "href": "https://univ.ciciec.com/h-nd-1150.html"
+      },
       "modules": [],
-      "placeholder": true,
+      "override": ""
+    },
+    {
+      "id": "cicc-xinchuang-open",
+      "name": "芯创成果赛道（四项开放命题）",
+      "task": "设芯片设计成果、芯片应用成果、产业链创新成果、AI+EDA与产业链算法工具创新成果四项开放命题，每项独立报名；每队限选一项，并允许同时报名一个其他赛道命题。参赛组别为A组、B组。",
+      "entry": {
+        "href": "https://univ.ciciec.com/h-nr.html?g=56",
+        "label": "查看第十一届赛题"
+      },
+      "source": {
+        "label": "第十一届集创赛赛题——芯片设计成果命题",
+        "href": "https://univ.ciciec.com/11th-chip-design-research-innovation.html"
+      },
+      "modules": [],
+      "override": ""
+    },
+    {
+      "id": "cicc-vocational-skills",
+      "name": "职业技能赛项",
+      "task": "面向中高职、应用型本科、职业本科等院校的集成电路技能型人才培养赛项，与主赛项分开通知与报名；2026、2027年具体赛程由组委会另行通知。",
+      "entry": {
+        "href": "https://univ.ciciec.com/h-col-264.html",
+        "label": "查看职业技能赛项"
+      },
+      "source": {
+        "label": "全国大学生集成电路创新创业大赛官网·职业技能赛项",
+        "href": "https://univ.ciciec.com/h-col-264.html"
+      },
+      "modules": [],
       "override": ""
     }
+  ],
+  "stats": [
+    "2026–2027",
+    "3 个赛道/赛项",
+    "官方通知 PDF"
   ]
 }

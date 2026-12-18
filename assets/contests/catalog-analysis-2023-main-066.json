@@ -40,7 +40,27 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-066",
-              "trackId": "catalog-analysis-2023-main-066-status"
+              "trackId": "iscc-2026-ctf"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-066",
+              "trackId": "iscc-2026-infinity"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-066",
+              "trackId": "iscc-2026-data"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-066",
+              "trackId": "iscc-2026-game"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-066",
+              "trackId": "iscc-2026-smart"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-066",
+              "trackId": "iscc-2026-crypto"
             }
           ]
         },
@@ -58,16 +78,117 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-066",
-        "trackId": "catalog-analysis-2023-main-066-status",
+        "trackId": "iscc-2026-ctf",
         "aliases": [
-          "全国大学生信息安全与对抗技术竞赛 赛事信息"
+          "破阵夺旗赛",
+          "iscc-2026-ctf"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-066",
+        "trackId": "iscc-2026-infinity",
+        "aliases": [
+          "无限擂台赛",
+          "iscc-2026-infinity"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-066",
+        "trackId": "iscc-2026-data",
+        "aliases": [
+          "数据安全赛",
+          "iscc-2026-data"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-066",
+        "trackId": "iscc-2026-game",
+        "aliases": [
+          "博弈对抗赛",
+          "iscc-2026-game"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-066",
+        "trackId": "iscc-2026-smart",
+        "aliases": [
+          "智能安全赛",
+          "iscc-2026-smart"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-066",
+        "trackId": "iscc-2026-crypto",
+        "aliases": [
+          "密码安全赛",
+          "iscc-2026-crypto"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-066",
-        "trackId": "catalog-analysis-2023-main-066-status",
+        "trackId": "iscc-2026-ctf",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-066-official"
+        ],
+        "urls": [
+          "https://www.isclab.org.cn/"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-066",
+        "trackId": "iscc-2026-infinity",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-066-official"
+        ],
+        "urls": [
+          "https://www.isclab.org.cn/"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-066",
+        "trackId": "iscc-2026-data",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-066-official"
+        ],
+        "urls": [
+          "https://www.isclab.org.cn/"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-066",
+        "trackId": "iscc-2026-game",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-066-official"
+        ],
+        "urls": [
+          "https://www.isclab.org.cn/"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-066",
+        "trackId": "iscc-2026-smart",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-066-official"
+        ],
+        "urls": [
+          "https://www.isclab.org.cn/"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-066",
+        "trackId": "iscc-2026-crypto",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-066-official"

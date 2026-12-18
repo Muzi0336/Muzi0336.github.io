@@ -47,7 +47,19 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-observation-013",
-              "trackId": "catalog-analysis-2023-observation-013-status"
+              "trackId": "ds-information-literacy"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-013",
+              "trackId": "ds-digital-agriculture"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-013",
+              "trackId": "ds-heritage-digital-art"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-013",
+              "trackId": "ds-medical-ai"
             }
           ]
         },
@@ -92,7 +104,19 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-observation-013",
-              "trackId": "catalog-analysis-2023-observation-013-status"
+              "trackId": "ds-information-literacy"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-013",
+              "trackId": "ds-digital-agriculture"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-013",
+              "trackId": "ds-heritage-digital-art"
+            },
+            {
+              "contestId": "catalog-analysis-2023-observation-013",
+              "trackId": "ds-medical-ai"
             }
           ]
         },
@@ -111,16 +135,77 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-observation-013",
-        "trackId": "catalog-analysis-2023-observation-013-status",
+        "trackId": "ds-information-literacy",
         "aliases": [
-          "全国大学生计算机应用能力与信息素养大赛 赛事信息"
+          "信息技术基础赛道",
+          "ds-information-literacy"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-013",
+        "trackId": "ds-digital-agriculture",
+        "aliases": [
+          "数字农林赛道",
+          "ds-digital-agriculture"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-013",
+        "trackId": "ds-heritage-digital-art",
+        "aliases": [
+          "中华民族文化传承数字艺术赛道",
+          "ds-heritage-digital-art"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-013",
+        "trackId": "ds-medical-ai",
+        "aliases": [
+          "医学AI赛项",
+          "ds-medical-ai"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-observation-013",
-        "trackId": "catalog-analysis-2023-observation-013-status",
+        "trackId": "ds-information-literacy",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-013-evidence"
+        ],
+        "urls": [
+          "https://www.scrc.edu.cn/ggjxb/upload/files/2026/10/cc866fd3b3ebd27a.pdf"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-013",
+        "trackId": "ds-digital-agriculture",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-013-evidence"
+        ],
+        "urls": [
+          "https://www.scrc.edu.cn/ggjxb/upload/files/2026/10/cc866fd3b3ebd27a.pdf"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-013",
+        "trackId": "ds-heritage-digital-art",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-observation-013-evidence"
+        ],
+        "urls": [
+          "https://www.scrc.edu.cn/ggjxb/upload/files/2026/10/cc866fd3b3ebd27a.pdf"
+        ],
+        "reason": "官网不可达，使用赛事官网清单提供的届次依据通知作为次级来源。"
+      },
+      {
+        "contestId": "catalog-analysis-2023-observation-013",
+        "trackId": "ds-medical-ai",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-observation-013-evidence"

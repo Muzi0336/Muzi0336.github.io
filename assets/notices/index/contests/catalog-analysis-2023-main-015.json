@@ -2,12 +2,12 @@
   "id": "catalog-analysis-2023-main-015",
   "name": "外研社全国大学生英语系列赛（英语演讲、英语辩论、英语写作、英语阅读）",
   "domain": "ucc.fltrp.com",
-  "status": "官方公告采集中，赛道与赛程待审核",
-  "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
+  "status": "2026 赛道与赛程已收录，2027 待官方通知",
+  "summary": "收录2026“外研社·国才杯”“理解当代中国”全国大学生外语能力大赛（官网）官方组别与赛项：英语组国际传播综合能力、笔译、短视频、“四新”专项，多语种组（俄、德、法、西、阿、日、意、葡、韩9个语种）及国际中文组；英语组口译赛项改为隔年举办，下一次为2027年。2026年官网报名6月2日起开放，校赛全国统一线上初赛10月11日，综合能力/笔译省赛10月24日、10月31日两场；英语组笔译赛项国赛11月20日—12月7日（第一阶段11月21日14:00—15:00，第二阶段12月4日上午，闭幕式12月7日）。2027年大赛通知尚未发布。",
   "stats": [
-    "附件1 · 2023 竞赛目录",
-    "全国目录",
-    "第 15 项"
+    "2026",
+    "7 个赛道/赛项",
+    "官方来源"
   ],
   "entry": {
     "href": "https://ucc.fltrp.com/",
@@ -15,12 +15,715 @@
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-015-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "fltrp-english-communication",
+      "name": "英语组·国际传播综合能力赛项",
+      "task": "面向全国普通高等学校全日制在校本科生和硕士研究生（含来华留学生）；校赛进行读写译综合能力考查，省赛分设综合能力赛项（笔试+定题演讲视频）与演讲赛项，国赛考查国际传播综合能力（书面综合考查、定题演讲、即兴演讲等）。",
+      "entry": {
+        "href": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+        "label": "查看2026大赛通知"
+      },
+      "source": {
+        "label": "大赛官网（2026大赛通知）",
+        "href": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "官网报名开放（校赛参赛注册）",
+            "phaseId": "fltrp-english-communication--registration",
+            "noticeId": "catalog-analysis-2023-main-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026#fltrp-english-communication--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+              "label": "2026大赛通知原文（大赛官网，2026-04-16）",
+              "excerpt": "大赛官网于2026年6月2日起开放参赛报名页面。"
+            },
+            "start": "2026-06-02"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "校赛·全国统一线上初赛（上、下午各一场，院校可选一场）",
+            "phaseId": "fltrp-english-communication--competition",
+            "noticeId": "catalog-analysis-2023-main-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026#fltrp-english-communication--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+              "label": "2026大赛通知原文（大赛官网，2026-04-16）",
+              "excerpt": "大赛组委会于2026年10月11日上、下午各举办一场全国统一线上初赛，院校可选择其中一场参加。"
+            },
+            "date": "2026-10-11"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省赛·综合能力分赛项笔试（第一场，10月24日）",
+            "phaseId": "fltrp-english-communication--competition-2",
+            "noticeId": "catalog-analysis-2023-main-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026#fltrp-english-communication--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+              "label": "2026大赛通知原文（大赛官网，2026-04-16）",
+              "excerpt": "综合能力分赛项笔试由大赛组委会分别于2026年10月24日、10月31日举办省赛，各地可选择其中一场参加。"
+            },
+            "date": "2026-10-24"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省赛·综合能力分赛项笔试（第二场，10月31日）",
+            "phaseId": "fltrp-english-communication--competition-3",
+            "noticeId": "catalog-analysis-2023-main-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026#fltrp-english-communication--competition-3",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+              "label": "2026大赛通知原文（大赛官网，2026-04-16）",
+              "excerpt": "综合能力分赛项笔试由大赛组委会分别于2026年10月24日、10月31日举办省赛，各地可选择其中一场参加。"
+            },
+            "date": "2026-10-31"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省赛·演讲分赛项（具体时间由各省赛组委会决定）",
+            "phaseId": "fltrp-english-communication--competition-4",
+            "noticeId": "catalog-analysis-2023-main-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026#fltrp-english-communication--competition-4",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+              "label": "2026大赛通知原文（大赛官网，2026-04-16）",
+              "excerpt": "2.演讲分赛项具体时间由各省赛组委会决定。"
+            },
+            "text": "具体时间由各省赛组委会决定"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "国赛（11—12月）",
+            "phaseId": "fltrp-english-communication--national",
+            "noticeId": "catalog-analysis-2023-main-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026#fltrp-english-communication--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+              "label": "2026大赛通知原文（大赛官网，2026-04-16）",
+              "excerpt": "比赛时间：11—12月。比赛环节：分为四个阶段。"
+            },
+            "text": "11—12月"
+          }
+        ],
+        "registrationStart": "2026-06-02",
+        "noticeId": "catalog-analysis-2023-main-015-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026#fltrp-english-communication--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-015-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "fltrp-english-translation",
+      "name": "英语组·笔译赛项",
+      "task": "考查汉英互译能力，涵盖关键术语与中华思想文化术语翻译及阐释、中国时政文献翻译、文学作品选篇翻译、译后编辑、新闻编译等；校赛、省赛、国赛三级赛制。",
+      "entry": {
+        "href": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+        "label": "查看2026大赛通知"
+      },
+      "source": {
+        "label": "大赛官网（2026大赛通知）",
+        "href": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "官网报名开放（校赛参赛注册）",
+            "phaseId": "fltrp-english-translation--registration",
+            "noticeId": "catalog-analysis-2023-main-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026#fltrp-english-translation--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+              "label": "2026大赛通知原文（大赛官网，2026-04-16）",
+              "excerpt": "大赛官网于2026年6月2日起开放参赛报名页面。"
+            },
+            "start": "2026-06-02"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "校赛·全国统一线上初赛（10月11日）",
+            "phaseId": "fltrp-english-translation--competition",
+            "noticeId": "catalog-analysis-2023-main-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026#fltrp-english-translation--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+              "label": "2026大赛通知原文（大赛官网，2026-04-16）",
+              "excerpt": "大赛组委会于2026年10月11日举办全国统一线上初赛，院校可报名参加。"
+            },
+            "date": "2026-10-11"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省赛·笔译赛项（第一场，10月24日）",
+            "phaseId": "fltrp-english-translation--competition-2",
+            "noticeId": "catalog-analysis-2023-main-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026#fltrp-english-translation--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+              "label": "2026大赛通知原文（大赛官网，2026-04-16）",
+              "excerpt": "大赛组委会分别于2026年10月24日、10月31日举办笔译赛项省赛，各地可选择其中一场参加。"
+            },
+            "date": "2026-10-24"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省赛·笔译赛项（第二场，10月31日）",
+            "phaseId": "fltrp-english-translation--competition-3",
+            "noticeId": "catalog-analysis-2023-main-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026#fltrp-english-translation--competition-3",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+              "label": "2026大赛通知原文（大赛官网，2026-04-16）",
+              "excerpt": "大赛组委会分别于2026年10月24日、10月31日举办笔译赛项省赛，各地可选择其中一场参加。"
+            },
+            "date": "2026-10-31"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "国赛开幕式（线上）",
+            "phaseId": "fltrp-english-translation--national",
+            "noticeId": "catalog-analysis-2023-main-015-curated-2026-translation-final",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026-translation-final#fltrp-english-translation--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ucc.fltrp.com/c/2026-11-06/545130.shtml",
+              "label": "英语组笔译赛项国赛通知原文（大赛官网，2026-11-06）",
+              "excerpt": "国赛开幕式 时间：11月20日19:00—20:00 形式：线上"
+            },
+            "start": "2026-11-20T19:00:00+08:00",
+            "end": "2026-11-20T20:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "国赛正式比赛·第一阶段（线上作答，选拔40名选手晋级）",
+            "phaseId": "fltrp-english-translation--national-2",
+            "noticeId": "catalog-analysis-2023-main-015-curated-2026-translation-final",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026-translation-final#fltrp-english-translation--national-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ucc.fltrp.com/c/2026-11-06/545130.shtml",
+              "label": "英语组笔译赛项国赛通知原文（大赛官网，2026-11-06）",
+              "excerpt": "第一阶段 时间：11月21日14:00—15:00 比赛形式：线上作答"
+            },
+            "start": "2026-11-21T14:00:00+08:00",
+            "end": "2026-11-21T15:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "国赛正式比赛·第二阶段（北京线下，上午）",
+            "phaseId": "fltrp-english-translation--national-3",
+            "noticeId": "catalog-analysis-2023-main-015-curated-2026-translation-final",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026-translation-final#fltrp-english-translation--national-3",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ucc.fltrp.com/c/2026-11-06/545130.shtml",
+              "label": "英语组笔译赛项国赛通知原文（大赛官网，2026-11-06）",
+              "excerpt": "第二阶段 时间：12月4日上午 地点：北京（线下比赛）"
+            },
+            "date": "2026-12-04"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "国赛闭幕式及颁奖仪式",
+            "phaseId": "fltrp-english-translation--national-4",
+            "noticeId": "catalog-analysis-2023-main-015-curated-2026-translation-final",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026-translation-final#fltrp-english-translation--national-4",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ucc.fltrp.com/c/2026-11-06/545130.shtml",
+              "label": "英语组笔译赛项国赛通知原文（大赛官网，2026-11-06）",
+              "excerpt": "国赛闭幕式及颁奖仪式 时间：12月7日 冠军选手将受邀线下出席颁奖仪式。"
+            },
+            "date": "2026-12-07"
+          }
+        ],
+        "registrationStart": "2026-06-02",
+        "noticeId": "catalog-analysis-2023-main-015-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026#fltrp-english-translation--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-015-curated-2026",
+          "catalog-analysis-2023-main-015-curated-2026-translation-final"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "fltrp-english-video",
+      "name": "英语组·短视频赛项",
+      "task": "围绕年度主题“数说中国”制作原创英文短视频（不超过3分钟，配中英双语字幕），可个人或团队参赛（团队不超过5人、不可跨校组队）。",
+      "entry": {
+        "href": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+        "label": "查看2026大赛通知"
+      },
+      "source": {
+        "label": "大赛官网（2026大赛通知）",
+        "href": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "官网报名开放（校赛参赛注册，提交作品链接）",
+            "phaseId": "fltrp-english-video--registration",
+            "noticeId": "catalog-analysis-2023-main-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026#fltrp-english-video--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+              "label": "2026大赛通知原文（大赛官网，2026-04-16）",
+              "excerpt": "大赛官网于2026年6月2日起开放参赛报名页面。"
+            },
+            "start": "2026-06-02"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "校赛（4—9月，各参赛院校自行组织选拔）",
+            "phaseId": "fltrp-english-video--competition",
+            "noticeId": "catalog-analysis-2023-main-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026#fltrp-english-video--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+              "label": "2026大赛通知原文（大赛官网，2026-04-16）",
+              "excerpt": "比赛时间：4—9月。"
+            },
+            "text": "4—9月"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省赛（9—11月，具体时间由各省赛组委会决定）",
+            "phaseId": "fltrp-english-video--competition-2",
+            "noticeId": "catalog-analysis-2023-main-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026#fltrp-english-video--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+              "label": "2026大赛通知原文（大赛官网，2026-04-16）",
+              "excerpt": "比赛时间：9—11月，具体时间由各省赛组委会决定。"
+            },
+            "text": "9—11月，具体时间由各省赛组委会决定"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "国赛（11—12月）",
+            "phaseId": "fltrp-english-video--national",
+            "noticeId": "catalog-analysis-2023-main-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026#fltrp-english-video--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+              "label": "2026大赛通知原文（大赛官网，2026-04-16）",
+              "excerpt": "比赛时间：11—12月。"
+            },
+            "text": "11—12月"
+          }
+        ],
+        "registrationStart": "2026-06-02",
+        "noticeId": "catalog-analysis-2023-main-015-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026#fltrp-english-video--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-015-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "fltrp-english-sixin",
+      "name": "英语组·“四新”专项赛",
+      "task": "考查外语综合运用能力及“四新”相关学科素养，以英文研究报告撰写、汇报及答辩为主要形式；可个人或团队参赛（团队不超过5人、不可跨校组队）。2026年由浙江大学、中国人民解放军陆军军医大学、中国农业大学、对外经济贸易大学协办。",
+      "entry": {
+        "href": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+        "label": "查看2026大赛通知"
+      },
+      "source": {
+        "label": "大赛官网（2026大赛通知）",
+        "href": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "官网报名开放（校赛参赛注册）",
+            "phaseId": "fltrp-english-sixin--registration",
+            "noticeId": "catalog-analysis-2023-main-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026#fltrp-english-sixin--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+              "label": "2026大赛通知原文（大赛官网，2026-04-16）",
+              "excerpt": "大赛官网于2026年6月2日起开放参赛报名页面。"
+            },
+            "start": "2026-06-02"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省赛·提交英文研究报告（9月16—23日；在线回答问题时间另行通知）",
+            "phaseId": "fltrp-english-sixin--competition-2",
+            "noticeId": "catalog-analysis-2023-main-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026#fltrp-english-sixin--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+              "label": "2026大赛通知原文（大赛官网，2026-04-16）",
+              "excerpt": "比赛时间：9月16—23日，提交英文研究报告；在线回答问题时间见大赛组委会后续通知。"
+            },
+            "start": "2026-09-16",
+            "end": "2026-09-23"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "校赛（4—9月；院校须于9月21日前在大赛官网填报省赛晋级名单）",
+            "phaseId": "fltrp-english-sixin--competition",
+            "noticeId": "catalog-analysis-2023-main-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026#fltrp-english-sixin--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+              "label": "2026大赛通知原文（大赛官网，2026-04-16）",
+              "excerpt": "比赛时间：4—9月，院校须于9月21日前在大赛官网填报省赛晋级名单。"
+            },
+            "text": "4—9月；院校须于9月21日前在大赛官网填报省赛晋级名单"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "国赛（10—11月）",
+            "phaseId": "fltrp-english-sixin--national",
+            "noticeId": "catalog-analysis-2023-main-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026#fltrp-english-sixin--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+              "label": "2026大赛通知原文（大赛官网，2026-04-16）",
+              "excerpt": "比赛时间：10—11月。"
+            },
+            "text": "10—11月"
+          }
+        ],
+        "registrationStart": "2026-06-02",
+        "noticeId": "catalog-analysis-2023-main-015-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026#fltrp-english-sixin--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-015-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "fltrp-multilingual",
+      "name": "多语种组",
+      "task": "设俄语、德语、法语、西班牙语、阿拉伯语、日语、意大利语、葡萄牙语、韩国语9个语种，各语种不设分赛项，考查外语综合运用能力（阅读、写作、演讲、汉外笔译、口译等）；校赛、省赛、国赛三级赛制。",
+      "entry": {
+        "href": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+        "label": "查看2026大赛通知"
+      },
+      "source": {
+        "label": "大赛官网（2026大赛通知）",
+        "href": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "官网报名开放（校赛参赛注册）",
+            "phaseId": "fltrp-multilingual--registration",
+            "noticeId": "catalog-analysis-2023-main-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026#fltrp-multilingual--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+              "label": "2026大赛通知原文（大赛官网，2026-04-16）",
+              "excerpt": "大赛官网于2026年6月2日起开放参赛报名页面。"
+            },
+            "start": "2026-06-02"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省赛（10月11日，各省赛组委会组织、外研社线上承办）",
+            "phaseId": "fltrp-multilingual--competition-2",
+            "noticeId": "catalog-analysis-2023-main-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026#fltrp-multilingual--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+              "label": "2026大赛通知原文（大赛官网，2026-04-16）",
+              "excerpt": "比赛时间：10月11日。"
+            },
+            "date": "2026-10-11"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "校赛（4—9月；院校须于9月21日前在大赛官网填报省赛晋级名单）",
+            "phaseId": "fltrp-multilingual--competition",
+            "noticeId": "catalog-analysis-2023-main-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026#fltrp-multilingual--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+              "label": "2026大赛通知原文（大赛官网，2026-04-16）",
+              "excerpt": "比赛时间：4—9月，院校须于9月21日前在大赛官网填报省赛晋级名单。"
+            },
+            "text": "4—9月；院校须于9月21日前在大赛官网填报省赛晋级名单"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "国赛（11—12月）",
+            "phaseId": "fltrp-multilingual--national",
+            "noticeId": "catalog-analysis-2023-main-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026#fltrp-multilingual--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+              "label": "2026大赛通知原文（大赛官网，2026-04-16）",
+              "excerpt": "比赛时间：11—12月。"
+            },
+            "text": "11—12月"
+          }
+        ],
+        "registrationStart": "2026-06-02",
+        "noticeId": "catalog-analysis-2023-main-015-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026#fltrp-multilingual--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-015-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "fltrp-international-chinese",
+      "name": "国际中文组",
+      "task": "面向全国普通高等学校全日制来华留学生（含专科、本科、研究生及各类进修生），设中文短视频赛项，围绕年度主题“数说中国”制作3—5分钟原创中文短视频；采用省赛、国赛两级赛制。",
+      "entry": {
+        "href": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+        "label": "查看2026大赛通知"
+      },
+      "source": {
+        "label": "大赛官网（2026大赛通知）",
+        "href": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "官网报名开放（省赛参赛报名）",
+            "phaseId": "fltrp-international-chinese--registration",
+            "noticeId": "catalog-analysis-2023-main-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026#fltrp-international-chinese--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+              "label": "2026大赛通知原文（大赛官网，2026-04-16）",
+              "excerpt": "大赛官网于2026年6月2日起开放参赛报名页面。"
+            },
+            "start": "2026-06-02"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "省赛报名截止（9月21日前在大赛官网注册报名并填写作品网盘链接）",
+            "phaseId": "fltrp-international-chinese--registration-2",
+            "noticeId": "catalog-analysis-2023-main-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026#fltrp-international-chinese--registration-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+              "label": "2026大赛通知原文（大赛官网，2026-04-16）",
+              "excerpt": "同时须于9月21日前在大赛官网的“选手报名/参赛”页面注册报名，填写作品网盘链接和提取码（如有）。"
+            },
+            "date": "2026-09-21"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省赛（6—10月）",
+            "phaseId": "fltrp-international-chinese--competition",
+            "noticeId": "catalog-analysis-2023-main-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026#fltrp-international-chinese--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+              "label": "2026大赛通知原文（大赛官网，2026-04-16）",
+              "excerpt": "比赛时间：6—10月。"
+            },
+            "text": "6—10月"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "国赛（11-12月）",
+            "phaseId": "fltrp-international-chinese--national",
+            "noticeId": "catalog-analysis-2023-main-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026#fltrp-international-chinese--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+              "label": "2026大赛通知原文（大赛官网，2026-04-16）",
+              "excerpt": "比赛时间：11-12月。"
+            },
+            "text": "11-12月"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-015-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026#fltrp-international-chinese--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-015-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "fltrp-english-interpreting",
+      "name": "英语组·口译赛项",
+      "task": "英语组口译赛项改为隔年举办，2026年不设，下一次举办为2027年；2027年具体赛程待官方通知。",
+      "entry": {
+        "href": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+        "label": "查看2026大赛通知"
+      },
+      "source": {
+        "label": "大赛官网（2026大赛通知）",
+        "href": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "英语组口译赛项（隔年举办，2026年不设，下一次为2027年）",
+            "phaseId": "fltrp-english-interpreting--announcement",
+            "noticeId": "catalog-analysis-2023-main-015-curated-2026",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026#fltrp-english-interpreting--announcement",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+              "label": "2026大赛通知原文（大赛官网，2026-04-16）",
+              "excerpt": "注：英语组口译赛项改为隔年举办，下一次举办为2027年。"
+            },
+            "text": "下一次举办为2027年（2027年具体安排待官方通知）"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-015-curated-2026",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-015-curated-2026#fltrp-english-interpreting--announcement",
+        "noticeIds": [
+          "catalog-analysis-2023-main-015-curated-2026"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -31,8 +734,8 @@
     }
   ],
   "source": {
-    "label": "届次依据通知",
-    "href": "http://wy.hieu.edu.cn/info/1073/8245.htm"
+    "label": "大赛官网（2026大赛通知）",
+    "href": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml"
   },
   "catalog": {
     "documentId": "analysis-2023-main",

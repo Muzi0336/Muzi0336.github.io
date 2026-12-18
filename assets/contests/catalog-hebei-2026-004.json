@@ -83,7 +83,11 @@
           "matchTargets": [
             {
               "contestId": "catalog-hebei-2026-004",
-              "trackId": "catalog-hebei-2026-004-status"
+              "trackId": "hebei-renwen-2026-individual"
+            },
+            {
+              "contestId": "catalog-hebei-2026-004",
+              "trackId": "hebei-renwen-2026-team"
             }
           ]
         },
@@ -101,16 +105,37 @@
     "trackTargets": [
       {
         "contestId": "catalog-hebei-2026-004",
-        "trackId": "catalog-hebei-2026-004-status",
+        "trackId": "hebei-renwen-2026-individual",
         "aliases": [
-          "华北五省（市、自治区）大学生人文知识竞赛（河北赛区） 赛事信息"
+          "个人赛",
+          "hebei-renwen-2026-individual"
+        ]
+      },
+      {
+        "contestId": "catalog-hebei-2026-004",
+        "trackId": "hebei-renwen-2026-team",
+        "aliases": [
+          "团队赛",
+          "hebei-renwen-2026-team"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-hebei-2026-004",
-        "trackId": "catalog-hebei-2026-004-status",
+        "trackId": "hebei-renwen-2026-individual",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-hebei-2026-004-official"
+        ],
+        "urls": [
+          "https://jwc.hebtu.edu.cn/a/2026/11/24/19EAB8C6177443CAA940FE61274BA9ED.html"
+        ],
+        "reason": "官网清单未提供官网，使用届次依据通知作为次级来源，等待官网补充。"
+      },
+      {
+        "contestId": "catalog-hebei-2026-004",
+        "trackId": "hebei-renwen-2026-team",
         "status": "enabled",
         "sourceIds": [
           "catalog-hebei-2026-004-official"

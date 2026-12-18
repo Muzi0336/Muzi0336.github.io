@@ -48,7 +48,11 @@
           "matchTargets": [
             {
               "contestId": "catalog-analysis-2023-main-068",
-              "trackId": "catalog-analysis-2023-main-068-status"
+              "trackId": "tjjmds-2026-undergrad"
+            },
+            {
+              "contestId": "catalog-analysis-2023-main-068",
+              "trackId": "tjjmds-2026-grad"
             }
           ]
         },
@@ -67,16 +71,37 @@
     "trackTargets": [
       {
         "contestId": "catalog-analysis-2023-main-068",
-        "trackId": "catalog-analysis-2023-main-068-status",
+        "trackId": "tjjmds-2026-undergrad",
         "aliases": [
-          "全国大学生统计建模大赛 赛事信息"
+          "本科生组",
+          "tjjmds-2026-undergrad"
+        ]
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-068",
+        "trackId": "tjjmds-2026-grad",
+        "aliases": [
+          "研究生组",
+          "tjjmds-2026-grad"
         ]
       }
     ],
     "coverage": [
       {
         "contestId": "catalog-analysis-2023-main-068",
-        "trackId": "catalog-analysis-2023-main-068-status",
+        "trackId": "tjjmds-2026-undergrad",
+        "status": "enabled",
+        "sourceIds": [
+          "catalog-analysis-2023-main-068-official"
+        ],
+        "urls": [
+          "https://www.cmathc.org.cn/tjjmds/news/"
+        ],
+        "reason": "Official listing content collection enabled; track, phase and field completeness remain under review."
+      },
+      {
+        "contestId": "catalog-analysis-2023-main-068",
+        "trackId": "tjjmds-2026-grad",
         "status": "enabled",
         "sourceIds": [
           "catalog-analysis-2023-main-068-official"

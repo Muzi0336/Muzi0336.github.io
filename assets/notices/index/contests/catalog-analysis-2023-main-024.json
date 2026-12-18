@@ -2,25 +2,713 @@
   "id": "catalog-analysis-2023-main-024",
   "name": "中国大学生服务外包创新创业大赛",
   "domain": "www.fwwb.org.cn",
-  "status": "官方公告采集中，赛道与赛程待审核",
-  "summary": "官方公告正文及附件由采集工作流归档。赛道划分、年度和阶段日期仍需依据公告核验。",
+  "status": "2026 赛道与赛程已收录，2027 官方日程待公布",
+  "summary": "已收录第十七届中国大学生服务外包创新创业大赛（2026年）官方通知、延长通知、区域赛决赛手册与全国赛决赛手册：赛道按官方竞赛类型设为A类企业命题类、B类创业实践类、C类OPC创客类、D类人工智能专项赛道（D类含D01—D06等赛题）。2026年报名及选题延长至3月31日16:00，初赛作品提交4月11日—27日按类别分时进行，初赛线上评审4月28日—5月12日，西部/东部/北部/中部区域赛决赛6月5日—7日（西部、北部为6月6日—7日），全国赛决赛（A类、B类、C类及D类D01、D04、D05、D06赛题，无锡场）8月20日—22日在无锡举行。2027年（第十八届）官方仅发布D赛道征集说明等筹备文件，尚无竞赛通知、报名或比赛日期，未写入猜测日期。",
   "stats": [
-    "附件1 · 2023 竞赛目录",
-    "全国目录",
-    "第 24 项"
+    "2026 已收录",
+    "2027 待公布",
+    "4 个赛道",
+    "官方来源"
   ],
   "entry": {
-    "href": "https://www.fwwb.org.cn/public/index",
-    "label": "打开官网"
+    "href": "https://www.fwwb.org.cn/",
+    "label": "打开服创大赛官网"
   },
   "tracks": [
     {
-      "id": "catalog-analysis-2023-main-024-status",
-      "name": "赛事信息",
-      "task": "官网公告、赛道与赛程待采集。",
+      "id": "fwwb-category-a",
+      "name": "A类 企业命题类",
+      "task": "企业命题类：聚焦产业真实需求，参赛团队基于企业发布的命题提供解决方案；每校参赛团队数量不限，每队队员上限5人、指导老师上限2人；参加区域赛与全国赛。",
+      "entry": {
+        "href": "https://www.fwwb.org.cn/",
+        "label": "打开服创大赛官网"
+      },
+      "source": {
+        "label": "关于举办第十七届“中国大学生服务外包创新创业大赛”的通知",
+        "href": "https://www.fwwb.org.cn/news/show/597"
+      },
       "modules": [],
-      "placeholder": true,
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "网络报名及选题（延长至2026年3月31日16:00）",
+            "phaseId": "fwwb-category-a--registration",
+            "noticeId": "catalog-analysis-2023-main-024-curated-2026-extended",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-024-curated-2026-extended#fwwb-category-a--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.fwwb.org.cn/attached/file/20260317/20260317145517_439.pdf#page=1",
+              "label": "关于延长第十七届中国大学生服务外包创新创业大赛报名时间的通知PDF（2026-03-17，第1页）",
+              "excerpt": "第十七届中国大学生服务外包创新创业大赛报名及选题时间延长至3月31日16:00。",
+              "page": 1
+            },
+            "at": "2026-03-31T16:00:00+08:00",
+            "text": "报名及选题时间延长至2026年3月31日16:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "初赛作品提交（A类：2026年4月18日10:00—4月22日16:00）",
+            "phaseId": "fwwb-category-a--submission",
+            "noticeId": "catalog-analysis-2023-main-024-curated-2026-extended",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-024-curated-2026-extended#fwwb-category-a--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.fwwb.org.cn/attached/file/20260317/20260317145517_439.pdf#page=1",
+              "label": "关于延长第十七届中国大学生服务外包创新创业大赛报名时间的通知PDF（2026-03-17，第1页）",
+              "excerpt": "“A类及D类D04、D05、D06赛题初赛作品提交时间”调整为：4月18日10:00—4月22日16:00",
+              "page": 1
+            },
+            "start": "2026-04-18T10:00:00+08:00",
+            "end": "2026-04-22T16:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛线上评审（2026年4月28日—5月12日）",
+            "phaseId": "fwwb-category-a--competition",
+            "noticeId": "catalog-analysis-2023-main-024-curated-2026-extended",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-024-curated-2026-extended#fwwb-category-a--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.fwwb.org.cn/attached/file/20260317/20260317145517_439.pdf#page=1",
+              "label": "关于延长第十七届中国大学生服务外包创新创业大赛报名时间的通知PDF（2026-03-17，第1页）",
+              "excerpt": "初赛线上评审时间调整为：4月28日—5月12日",
+              "page": 1
+            },
+            "start": "2026-04-28",
+            "end": "2026-05-12"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "中部区域赛决赛（2026年6月5日-7日，湖南第一师范学院东方红校区）",
+            "phaseId": "fwwb-category-a--competition",
+            "noticeId": "catalog-analysis-2023-main-024-curated-2026-regional-central",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-024-curated-2026-regional-central#fwwb-category-a--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.fwwb.org.cn/attached/file/20260604/20260604143649_575.pdf#page=9",
+              "label": "第十七届中国大学生服务外包创新创业大赛中部区域赛决赛参赛手册（PDF第9页）",
+              "excerpt": "第十七届中国大学生服务外包创新创业大赛中部区域赛决赛定于2026年6月5日-6月7日，在湖南省长沙市湖南第一师范学院东方红校区（地址：长沙市岳麓区枫林三路1015号）举行。",
+              "page": 9
+            },
+            "start": "2026-06-05",
+            "end": "2026-06-07"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "东部区域赛决赛（2026年6月5日-7日，南京）",
+            "phaseId": "fwwb-category-a--competition",
+            "noticeId": "catalog-analysis-2023-main-024-curated-2026-regional-east",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-024-curated-2026-regional-east#fwwb-category-a--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.fwwb.org.cn/attached/file/20260603/20260603164006_846.pdf#page=3",
+              "label": "第十七届中国大学生服务外包创新创业大赛东部区域赛决赛参赛手册（PDF第3页）",
+              "excerpt": "第十七届中国大学生服务外包创新创业大赛东部区域赛决赛定于2026年6月5日-7日举行。",
+              "page": 3
+            },
+            "start": "2026-06-05",
+            "end": "2026-06-07"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "北部区域赛决赛（“万联易算杯”，2026年6月6日-7日，齐鲁师范学院）",
+            "phaseId": "fwwb-category-a--competition",
+            "noticeId": "catalog-analysis-2023-main-024-curated-2026-regional-north",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-024-curated-2026-regional-north#fwwb-category-a--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.fwwb.org.cn/attached/file/20260604/20260604122019_381.pdf#page=2",
+              "label": "第十七届中国大学生服务外包创新创业大赛“万联易算杯”北部区域赛决赛参赛手册（PDF第2页）",
+              "excerpt": "第十七届中国大学生服务外包创新创业大赛“万联易算杯”北部区域赛决赛定于2026年6月6日-7日，在齐鲁师范学院（地址：山东省济南市章丘区文博路2号）举行。",
+              "page": 2
+            },
+            "start": "2026-06-06",
+            "end": "2026-06-07"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "西部区域赛决赛（2026年6月6日-7日，西安电子科技大学南校区）",
+            "phaseId": "fwwb-category-a--competition",
+            "noticeId": "catalog-analysis-2023-main-024-curated-2026-regional-west",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-024-curated-2026-regional-west#fwwb-category-a--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.fwwb.org.cn/attached/file/20260602/20260602165600_729.pdf#page=3",
+              "label": "第十七届中国大学生服务外包创新创业大赛西部区域赛决赛参赛手册（PDF第3页）",
+              "excerpt": "第十七届中国大学生服务外包创新创业大赛西部区域赛决赛（简称：决赛）于2026年6月6日-7日，在陕西省西安市西安电子科技大学南校区（地址：陕西省西安市西沣路兴隆段266号）举行。",
+              "page": 3
+            },
+            "start": "2026-06-06",
+            "end": "2026-06-07"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国赛决赛·无锡场（2026年8月20日-22日）",
+            "phaseId": "fwwb-category-a--national",
+            "noticeId": "catalog-analysis-2023-main-024-curated-2026-national-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-024-curated-2026-national-finals#fwwb-category-a--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.fwwb.org.cn/attached/file/20260819/20260819111731_218.pdf#page=3",
+              "label": "第十七届中国大学生服务外包创新创业大赛全国赛决赛参赛手册(无锡场)（PDF第3页）",
+              "excerpt": "第十七届中国大学生服务外包创新创业大赛（简称“大赛”）全国赛决赛（A类、B类、C类及D类D01、D04、D05、D06赛题）定于2026年8月20日-22日在无锡举行。",
+              "page": 3
+            },
+            "start": "2026-08-20",
+            "end": "2026-08-22"
+          }
+        ],
+        "registrationEnd": "2026-03-31T16:00:00+08:00",
+        "submissionStart": "2026-04-18T10:00:00+08:00",
+        "submissionEnd": "2026-04-22T16:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-main-024-curated-2026-extended",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-024-curated-2026-extended#fwwb-category-a--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-024-curated-2026-extended",
+          "catalog-analysis-2023-main-024-curated-2026-regional-central",
+          "catalog-analysis-2023-main-024-curated-2026-regional-east",
+          "catalog-analysis-2023-main-024-curated-2026-regional-north",
+          "catalog-analysis-2023-main-024-curated-2026-regional-west",
+          "catalog-analysis-2023-main-024-curated-2026-national-finals"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "fwwb-category-b",
+      "name": "B类 创业实践类",
+      "task": "创业实践类：面向已具备一定基础的创业项目，考察商业模式与市场潜力；每校限报2队，每校报名团队超过2支时须通过校内选拔赛/推选方式产生参赛资格；参加区域赛与全国赛。",
+      "entry": {
+        "href": "https://www.fwwb.org.cn/",
+        "label": "打开服创大赛官网"
+      },
+      "source": {
+        "label": "关于举办第十七届“中国大学生服务外包创新创业大赛”的通知",
+        "href": "https://www.fwwb.org.cn/news/show/597"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "网络报名及选题（延长至2026年3月31日16:00）",
+            "phaseId": "fwwb-category-b--registration",
+            "noticeId": "catalog-analysis-2023-main-024-curated-2026-extended",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-024-curated-2026-extended#fwwb-category-b--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.fwwb.org.cn/attached/file/20260317/20260317145517_439.pdf#page=1",
+              "label": "关于延长第十七届中国大学生服务外包创新创业大赛报名时间的通知PDF（2026-03-17，第1页）",
+              "excerpt": "第十七届中国大学生服务外包创新创业大赛报名及选题时间延长至3月31日16:00。",
+              "page": 1
+            },
+            "at": "2026-03-31T16:00:00+08:00",
+            "text": "报名及选题时间延长至2026年3月31日16:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "初赛作品提交（B类：2026年4月11日10:00—4月15日16:00）",
+            "phaseId": "fwwb-category-b--submission",
+            "noticeId": "catalog-analysis-2023-main-024-curated-2026-extended",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-024-curated-2026-extended#fwwb-category-b--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.fwwb.org.cn/attached/file/20260317/20260317145517_439.pdf#page=1",
+              "label": "关于延长第十七届中国大学生服务外包创新创业大赛报名时间的通知PDF（2026-03-17，第1页）",
+              "excerpt": "“B类及C类初赛作品提交时间”调整为：4月11日10:00—4月15日16:00",
+              "page": 1
+            },
+            "start": "2026-04-11T10:00:00+08:00",
+            "end": "2026-04-15T16:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛线上评审（2026年4月28日—5月12日）",
+            "phaseId": "fwwb-category-b--competition",
+            "noticeId": "catalog-analysis-2023-main-024-curated-2026-extended",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-024-curated-2026-extended#fwwb-category-b--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.fwwb.org.cn/attached/file/20260317/20260317145517_439.pdf#page=1",
+              "label": "关于延长第十七届中国大学生服务外包创新创业大赛报名时间的通知PDF（2026-03-17，第1页）",
+              "excerpt": "初赛线上评审时间调整为：4月28日—5月12日",
+              "page": 1
+            },
+            "start": "2026-04-28",
+            "end": "2026-05-12"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "中部区域赛决赛（2026年6月5日-7日，湖南第一师范学院东方红校区）",
+            "phaseId": "fwwb-category-b--competition",
+            "noticeId": "catalog-analysis-2023-main-024-curated-2026-regional-central",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-024-curated-2026-regional-central#fwwb-category-b--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.fwwb.org.cn/attached/file/20260604/20260604143649_575.pdf#page=9",
+              "label": "第十七届中国大学生服务外包创新创业大赛中部区域赛决赛参赛手册（PDF第9页）",
+              "excerpt": "第十七届中国大学生服务外包创新创业大赛中部区域赛决赛定于2026年6月5日-6月7日，在湖南省长沙市湖南第一师范学院东方红校区（地址：长沙市岳麓区枫林三路1015号）举行。",
+              "page": 9
+            },
+            "start": "2026-06-05",
+            "end": "2026-06-07"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "东部区域赛决赛（2026年6月5日-7日，南京）",
+            "phaseId": "fwwb-category-b--competition",
+            "noticeId": "catalog-analysis-2023-main-024-curated-2026-regional-east",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-024-curated-2026-regional-east#fwwb-category-b--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.fwwb.org.cn/attached/file/20260603/20260603164006_846.pdf#page=3",
+              "label": "第十七届中国大学生服务外包创新创业大赛东部区域赛决赛参赛手册（PDF第3页）",
+              "excerpt": "第十七届中国大学生服务外包创新创业大赛东部区域赛决赛定于2026年6月5日-7日举行。",
+              "page": 3
+            },
+            "start": "2026-06-05",
+            "end": "2026-06-07"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "北部区域赛决赛（“万联易算杯”，2026年6月6日-7日，齐鲁师范学院）",
+            "phaseId": "fwwb-category-b--competition",
+            "noticeId": "catalog-analysis-2023-main-024-curated-2026-regional-north",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-024-curated-2026-regional-north#fwwb-category-b--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.fwwb.org.cn/attached/file/20260604/20260604122019_381.pdf#page=2",
+              "label": "第十七届中国大学生服务外包创新创业大赛“万联易算杯”北部区域赛决赛参赛手册（PDF第2页）",
+              "excerpt": "第十七届中国大学生服务外包创新创业大赛“万联易算杯”北部区域赛决赛定于2026年6月6日-7日，在齐鲁师范学院（地址：山东省济南市章丘区文博路2号）举行。",
+              "page": 2
+            },
+            "start": "2026-06-06",
+            "end": "2026-06-07"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "西部区域赛决赛（2026年6月6日-7日，西安电子科技大学南校区）",
+            "phaseId": "fwwb-category-b--competition",
+            "noticeId": "catalog-analysis-2023-main-024-curated-2026-regional-west",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-024-curated-2026-regional-west#fwwb-category-b--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.fwwb.org.cn/attached/file/20260602/20260602165600_729.pdf#page=3",
+              "label": "第十七届中国大学生服务外包创新创业大赛西部区域赛决赛参赛手册（PDF第3页）",
+              "excerpt": "第十七届中国大学生服务外包创新创业大赛西部区域赛决赛（简称：决赛）于2026年6月6日-7日，在陕西省西安市西安电子科技大学南校区（地址：陕西省西安市西沣路兴隆段266号）举行。",
+              "page": 3
+            },
+            "start": "2026-06-06",
+            "end": "2026-06-07"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国赛决赛·无锡场（2026年8月20日-22日）",
+            "phaseId": "fwwb-category-b--national",
+            "noticeId": "catalog-analysis-2023-main-024-curated-2026-national-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-024-curated-2026-national-finals#fwwb-category-b--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.fwwb.org.cn/attached/file/20260819/20260819111731_218.pdf#page=3",
+              "label": "第十七届中国大学生服务外包创新创业大赛全国赛决赛参赛手册(无锡场)（PDF第3页）",
+              "excerpt": "第十七届中国大学生服务外包创新创业大赛（简称“大赛”）全国赛决赛（A类、B类、C类及D类D01、D04、D05、D06赛题）定于2026年8月20日-22日在无锡举行。",
+              "page": 3
+            },
+            "start": "2026-08-20",
+            "end": "2026-08-22"
+          }
+        ],
+        "registrationEnd": "2026-03-31T16:00:00+08:00",
+        "submissionStart": "2026-04-11T10:00:00+08:00",
+        "submissionEnd": "2026-04-15T16:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-main-024-curated-2026-extended",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-024-curated-2026-extended#fwwb-category-b--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-024-curated-2026-extended",
+          "catalog-analysis-2023-main-024-curated-2026-regional-central",
+          "catalog-analysis-2023-main-024-curated-2026-regional-east",
+          "catalog-analysis-2023-main-024-curated-2026-regional-north",
+          "catalog-analysis-2023-main-024-curated-2026-regional-west",
+          "catalog-analysis-2023-main-024-curated-2026-national-finals"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "fwwb-category-c",
+      "name": "C类 OPC创客类",
+      "task": "OPC创客类：面向创意萌芽阶段，注重创新性和技术实现能力（第十八届官方说明中C赛道亦称创客类）；每校参赛团队数量不限；单独组织评审，不参加区域赛，入选团队参加全国赛决赛。",
+      "entry": {
+        "href": "https://www.fwwb.org.cn/",
+        "label": "打开服创大赛官网"
+      },
+      "source": {
+        "label": "关于举办第十七届“中国大学生服务外包创新创业大赛”的通知",
+        "href": "https://www.fwwb.org.cn/news/show/597"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "网络报名及选题（延长至2026年3月31日16:00）",
+            "phaseId": "fwwb-category-c--registration",
+            "noticeId": "catalog-analysis-2023-main-024-curated-2026-extended",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-024-curated-2026-extended#fwwb-category-c--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.fwwb.org.cn/attached/file/20260317/20260317145517_439.pdf#page=1",
+              "label": "关于延长第十七届中国大学生服务外包创新创业大赛报名时间的通知PDF（2026-03-17，第1页）",
+              "excerpt": "第十七届中国大学生服务外包创新创业大赛报名及选题时间延长至3月31日16:00。",
+              "page": 1
+            },
+            "at": "2026-03-31T16:00:00+08:00",
+            "text": "报名及选题时间延长至2026年3月31日16:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "初赛作品提交（C类：2026年4月11日10:00—4月15日16:00）",
+            "phaseId": "fwwb-category-c--submission",
+            "noticeId": "catalog-analysis-2023-main-024-curated-2026-extended",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-024-curated-2026-extended#fwwb-category-c--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.fwwb.org.cn/attached/file/20260317/20260317145517_439.pdf#page=1",
+              "label": "关于延长第十七届中国大学生服务外包创新创业大赛报名时间的通知PDF（2026-03-17，第1页）",
+              "excerpt": "“B类及C类初赛作品提交时间”调整为：4月11日10:00—4月15日16:00",
+              "page": 1
+            },
+            "start": "2026-04-11T10:00:00+08:00",
+            "end": "2026-04-15T16:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛线上评审（2026年4月28日—5月12日）",
+            "phaseId": "fwwb-category-c--competition",
+            "noticeId": "catalog-analysis-2023-main-024-curated-2026-extended",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-024-curated-2026-extended#fwwb-category-c--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.fwwb.org.cn/attached/file/20260317/20260317145517_439.pdf#page=1",
+              "label": "关于延长第十七届中国大学生服务外包创新创业大赛报名时间的通知PDF（2026-03-17，第1页）",
+              "excerpt": "初赛线上评审时间调整为：4月28日—5月12日",
+              "page": 1
+            },
+            "start": "2026-04-28",
+            "end": "2026-05-12"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国赛决赛·无锡场（2026年8月20日-22日）",
+            "phaseId": "fwwb-category-c--national",
+            "noticeId": "catalog-analysis-2023-main-024-curated-2026-national-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-024-curated-2026-national-finals#fwwb-category-c--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.fwwb.org.cn/attached/file/20260819/20260819111731_218.pdf#page=3",
+              "label": "第十七届中国大学生服务外包创新创业大赛全国赛决赛参赛手册(无锡场)（PDF第3页）",
+              "excerpt": "第十七届中国大学生服务外包创新创业大赛（简称“大赛”）全国赛决赛（A类、B类、C类及D类D01、D04、D05、D06赛题）定于2026年8月20日-22日在无锡举行。",
+              "page": 3
+            },
+            "start": "2026-08-20",
+            "end": "2026-08-22"
+          }
+        ],
+        "registrationEnd": "2026-03-31T16:00:00+08:00",
+        "submissionStart": "2026-04-11T10:00:00+08:00",
+        "submissionEnd": "2026-04-15T16:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-main-024-curated-2026-extended",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-024-curated-2026-extended#fwwb-category-c--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-024-curated-2026-extended",
+          "catalog-analysis-2023-main-024-curated-2026-national-finals"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
+    },
+    {
+      "id": "fwwb-category-d",
+      "name": "D类 人工智能专项赛道",
+      "task": "人工智能专项赛道：第十七届官方全称“D类：人工智能专项赛道暨2026腾讯开悟人工智能全球公开赛”，聚焦人工智能技术前沿应用与交叉融合，设D01—D06等赛题；每校参赛团队数量不限，参加区域赛与全国赛。第十八届官方征集说明明确自第十七届起增设D赛道（人工智能专业赛道），第十八届继续开通D赛道。",
+      "entry": {
+        "href": "https://www.fwwb.org.cn/",
+        "label": "打开服创大赛官网"
+      },
+      "source": {
+        "label": "关于举办第十七届“中国大学生服务外包创新创业大赛”的通知（另见十八届服创大赛D赛道开通征集及招标说明）",
+        "href": "https://www.fwwb.org.cn/news/show/597"
+      },
+      "modules": [],
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "网络报名及选题（延长至2026年3月31日16:00）",
+            "phaseId": "fwwb-category-d--registration",
+            "noticeId": "catalog-analysis-2023-main-024-curated-2026-extended",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-024-curated-2026-extended#fwwb-category-d--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.fwwb.org.cn/attached/file/20260317/20260317145517_439.pdf#page=1",
+              "label": "关于延长第十七届中国大学生服务外包创新创业大赛报名时间的通知PDF（2026-03-17，第1页）",
+              "excerpt": "第十七届中国大学生服务外包创新创业大赛报名及选题时间延长至3月31日16:00。",
+              "page": 1
+            },
+            "at": "2026-03-31T16:00:00+08:00",
+            "text": "报名及选题时间延长至2026年3月31日16:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "初赛作品提交（D类D04、D05、D06赛题：2026年4月18日10:00—4月22日16:00）",
+            "phaseId": "fwwb-category-d--submission",
+            "noticeId": "catalog-analysis-2023-main-024-curated-2026-extended",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-024-curated-2026-extended#fwwb-category-d--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.fwwb.org.cn/attached/file/20260317/20260317145517_439.pdf#page=1",
+              "label": "关于延长第十七届中国大学生服务外包创新创业大赛报名时间的通知PDF（2026-03-17，第1页）",
+              "excerpt": "“A类及D类D04、D05、D06赛题初赛作品提交时间”调整为：4月18日10:00—4月22日16:00",
+              "page": 1
+            },
+            "start": "2026-04-18T10:00:00+08:00",
+            "end": "2026-04-22T16:00:00+08:00"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "初赛作品提交截止（D类D01、D02、D03赛题：2026年4月27日16:00）",
+            "phaseId": "fwwb-category-d--submission-2",
+            "noticeId": "catalog-analysis-2023-main-024-curated-2026-extended",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-024-curated-2026-extended#fwwb-category-d--submission-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.fwwb.org.cn/attached/file/20260317/20260317145517_439.pdf#page=1",
+              "label": "关于延长第十七届中国大学生服务外包创新创业大赛报名时间的通知PDF（2026-03-17，第1页）",
+              "excerpt": "“D类D01、D02、D03赛题初赛作品提交截止时间”调整为：4月27日16:00",
+              "page": 1
+            },
+            "at": "2026-04-27T16:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛线上评审（2026年4月28日—5月12日）",
+            "phaseId": "fwwb-category-d--competition",
+            "noticeId": "catalog-analysis-2023-main-024-curated-2026-extended",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-024-curated-2026-extended#fwwb-category-d--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.fwwb.org.cn/attached/file/20260317/20260317145517_439.pdf#page=1",
+              "label": "关于延长第十七届中国大学生服务外包创新创业大赛报名时间的通知PDF（2026-03-17，第1页）",
+              "excerpt": "初赛线上评审时间调整为：4月28日—5月12日",
+              "page": 1
+            },
+            "start": "2026-04-28",
+            "end": "2026-05-12"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "中部区域赛决赛（2026年6月5日-7日，湖南第一师范学院东方红校区）",
+            "phaseId": "fwwb-category-d--competition",
+            "noticeId": "catalog-analysis-2023-main-024-curated-2026-regional-central",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-024-curated-2026-regional-central#fwwb-category-d--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.fwwb.org.cn/attached/file/20260604/20260604143649_575.pdf#page=9",
+              "label": "第十七届中国大学生服务外包创新创业大赛中部区域赛决赛参赛手册（PDF第9页）",
+              "excerpt": "第十七届中国大学生服务外包创新创业大赛中部区域赛决赛定于2026年6月5日-6月7日，在湖南省长沙市湖南第一师范学院东方红校区（地址：长沙市岳麓区枫林三路1015号）举行。",
+              "page": 9
+            },
+            "start": "2026-06-05",
+            "end": "2026-06-07"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "东部区域赛决赛（2026年6月5日-7日，南京）",
+            "phaseId": "fwwb-category-d--competition",
+            "noticeId": "catalog-analysis-2023-main-024-curated-2026-regional-east",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-024-curated-2026-regional-east#fwwb-category-d--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.fwwb.org.cn/attached/file/20260603/20260603164006_846.pdf#page=3",
+              "label": "第十七届中国大学生服务外包创新创业大赛东部区域赛决赛参赛手册（PDF第3页）",
+              "excerpt": "第十七届中国大学生服务外包创新创业大赛东部区域赛决赛定于2026年6月5日-7日举行。",
+              "page": 3
+            },
+            "start": "2026-06-05",
+            "end": "2026-06-07"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "北部区域赛决赛（“万联易算杯”，2026年6月6日-7日，齐鲁师范学院）",
+            "phaseId": "fwwb-category-d--competition",
+            "noticeId": "catalog-analysis-2023-main-024-curated-2026-regional-north",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-024-curated-2026-regional-north#fwwb-category-d--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.fwwb.org.cn/attached/file/20260604/20260604122019_381.pdf#page=2",
+              "label": "第十七届中国大学生服务外包创新创业大赛“万联易算杯”北部区域赛决赛参赛手册（PDF第2页）",
+              "excerpt": "第十七届中国大学生服务外包创新创业大赛“万联易算杯”北部区域赛决赛定于2026年6月6日-7日，在齐鲁师范学院（地址：山东省济南市章丘区文博路2号）举行。",
+              "page": 2
+            },
+            "start": "2026-06-06",
+            "end": "2026-06-07"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "西部区域赛决赛（2026年6月6日-7日，西安电子科技大学南校区）",
+            "phaseId": "fwwb-category-d--competition",
+            "noticeId": "catalog-analysis-2023-main-024-curated-2026-regional-west",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-024-curated-2026-regional-west#fwwb-category-d--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.fwwb.org.cn/attached/file/20260602/20260602165600_729.pdf#page=3",
+              "label": "第十七届中国大学生服务外包创新创业大赛西部区域赛决赛参赛手册（PDF第3页）",
+              "excerpt": "第十七届中国大学生服务外包创新创业大赛西部区域赛决赛（简称：决赛）于2026年6月6日-7日，在陕西省西安市西安电子科技大学南校区（地址：陕西省西安市西沣路兴隆段266号）举行。",
+              "page": 3
+            },
+            "start": "2026-06-06",
+            "end": "2026-06-07"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国赛决赛·无锡场（D类D01、D04、D05、D06赛题，2026年8月20日-22日）",
+            "phaseId": "fwwb-category-d--national",
+            "noticeId": "catalog-analysis-2023-main-024-curated-2026-national-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-024-curated-2026-national-finals#fwwb-category-d--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.fwwb.org.cn/attached/file/20260819/20260819111731_218.pdf#page=3",
+              "label": "第十七届中国大学生服务外包创新创业大赛全国赛决赛参赛手册(无锡场)（PDF第3页）",
+              "excerpt": "第十七届中国大学生服务外包创新创业大赛（简称“大赛”）全国赛决赛（A类、B类、C类及D类D01、D04、D05、D06赛题）定于2026年8月20日-22日在无锡举行。",
+              "page": 3
+            },
+            "start": "2026-08-20",
+            "end": "2026-08-22"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "第十八届（2027）D赛道设置说明：继续开通D赛道（人工智能专业赛道）；报名与比赛时间待官方通知",
+            "phaseId": "fwwb-category-d--announcement",
+            "noticeId": "catalog-analysis-2023-main-024-curated-2027-d-track",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-024-curated-2027-d-track#fwwb-category-d--announcement",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.fwwb.org.cn/attached/file/20261120/20261120204253_476.pdf#page=1",
+              "label": "十八届服创大赛D赛道开通征集及招标说明PDF（第1页）",
+              "excerpt": "为进一步响应国家人工智能发展战略，深化新兴技术领域的人才储备与创新生态建设，大赛组委会研究决定，自第17届起增设“D赛道——人工智能专业赛道”。",
+              "page": 1
+            },
+            "text": "官方说明明确自第17届起增设D赛道——人工智能专业赛道，并公开征集第十八届D赛道合作伙伴；截至2026-12-19官网尚未发布第十八届竞赛通知及报名、比赛日期。"
+          }
+        ],
+        "registrationEnd": "2026-03-31T16:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-main-024-curated-2026-extended",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-024-curated-2026-extended#fwwb-category-d--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-024-curated-2026-extended",
+          "catalog-analysis-2023-main-024-curated-2026-regional-central",
+          "catalog-analysis-2023-main-024-curated-2026-regional-east",
+          "catalog-analysis-2023-main-024-curated-2026-regional-north",
+          "catalog-analysis-2023-main-024-curated-2026-regional-west",
+          "catalog-analysis-2023-main-024-curated-2026-national-finals",
+          "catalog-analysis-2023-main-024-curated-2027-d-track"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
@@ -31,8 +719,8 @@
     }
   ],
   "source": {
-    "label": "中国大学生服务外包创新创业大赛官网",
-    "href": "https://www.fwwb.org.cn/public/index"
+    "label": "中国大学生服务外包创新创业大赛组委会",
+    "href": "https://www.fwwb.org.cn/news/show/597"
   },
   "catalog": {
     "documentId": "analysis-2023-main",
