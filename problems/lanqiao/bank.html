@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="../../assets/css/fonts.css?v=3">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>年份题库 · 蓝桥真题｜朝云暮辞</title>
-    <meta name="description" content="按年份查看蓝桥杯真题：某一年全部题目按题号排开，Dotcpp 与洛谷混排，可按难度与关键词筛选。">
+    <meta name="description" content="按年份查看蓝桥杯真题：某一年全部题目按题号排开，Dotcpp、洛谷与蓝桥云课混排，可按难度与关键词筛选。">
     <link rel="stylesheet" href="../../assets/css/site.css">
     <link rel="stylesheet" href="../../assets/css/detail.css">
     <link rel="stylesheet" href="assets/exam.css">
@@ -43,7 +43,7 @@
                 <p class="lede" id="bkLede"></p>
             </div>
             <div class="hero-stat">
-                <div class="num" id="bkNum">757</div>
+                <div class="num" id="bkNum">1393</div>
                 <div class="stat-label"><span id="bkUnit">道题在库</span><span id="bkSub"></span></div>
             </div>
         </section>
@@ -77,13 +77,13 @@
             <span id="countLine">—</span>
             <span>按题号排序 · 右侧为通过率</span>
         </div>
-        <div class="bank-legend">通过率：Dotcpp 取站内累计正确率，洛谷取通过数 / 提交数，两者口径不同，仅作难度参考。</div>
+        <div class="bank-legend">通过率：Dotcpp 取站内累计正确率，洛谷取通过数 / 提交数，蓝桥云课取站内通过率，三者口径不同，仅作难度参考。</div>
 
         <section class="qlist2" id="list"></section>
 
         <div class="foot">
-            <div>题面与样例整理自 Dotcpp 与洛谷，通过率为站点口径，仅作参考。</div>
-            <div>同一年不分卷，Dotcpp 题号带 #，洛谷题号带 P。</div>
+            <div>题面与样例整理自 Dotcpp、洛谷与蓝桥云课，通过率为各自站点口径，仅作参考。</div>
+            <div>同一年不分卷，Dotcpp 与云课题号带 #，洛谷题号带 P。</div>
         </div>
     </main>
 
@@ -97,7 +97,7 @@
                     </svg>
                     <div>
                         <span class="brand-text" style="line-height:1.1"><b>朝云暮辞</b><small>Zhaoyun Muci</small></span>
-                        <p>蓝桥真题档案。2012–2026 年省赛、国赛真题按年份整理，题面与样例整理自 Dotcpp 与洛谷，通过率取自站点口径，仅供练习参考。</p>
+                        <p>蓝桥真题档案。2012–2026 年省赛、国赛真题按年份整理，题面与样例整理自 Dotcpp、洛谷与蓝桥云课，通过率取自站点口径，仅供练习参考。</p>
                     </div>
                 </div>
                 <nav class="sf-links">
@@ -122,7 +122,7 @@
     <script>
         (function () {
             var CAT = LQ.catalog();
-            var yearsDesc = CAT.years.slice().reverse();
+            var yearsDesc = (CAT.extraYears || []).map(function (g) { return g.year; }).concat(CAT.years.slice().reverse());
             var params = new URLSearchParams(location.search);
             var year = params.get('y') || '';
             if (year && yearsDesc.indexOf(year) < 0) year = '';
@@ -167,17 +167,22 @@
             document.getElementById('bkEye').textContent = year ? ('— YEAR ' + String(yearsDesc.indexOf(year) + 1).padStart(2, '0')) : ('— ALL / ' + CAT.problems.length);
             document.getElementById('bkTitle').textContent = year ? cnYear(year) : '全部年份';
             document.getElementById('bkLede').textContent = year
-                ? '这一年一共 ' + scope.length + ' 道题，不分卷、不分 Dotcpp 与洛谷，按题号排开。'
-                : '2012–2026 年全部 ' + scope.length + ' 道题，按题号排开；也可以在上面的年份下拉里切到某一年。';
+                ? '这一年一共 ' + scope.length + ' 道题，不分卷、不分来源，按题号排开。'
+                : '全部 ' + scope.length + ' 道题，按题号排开；也可以在上面的年份下拉里切到某一年。';
             document.getElementById('bkNum').textContent = scope.length;
 
-            var official = scope.filter(function (p) { return p.src === 'dotcpp'; }).length;
-            document.getElementById('bkSub').textContent = official + ' 官方 · ' + (scope.length - official) + ' 洛谷';
+            var srcCnt = {};
+            scope.forEach(function (p) { srcCnt[p.src] = (srcCnt[p.src] || 0) + 1; });
+            var srcText = ['dotcpp', 'luogu', 'lanqiao']
+                .filter(function (k) { return srcCnt[k]; })
+                .map(function (k) { return srcCnt[k] + ' ' + (k === 'dotcpp' ? '官方' : (k === 'luogu' ? '洛谷' : '云课')); })
+                .join(' · ');
+            document.getElementById('bkSub').textContent = srcText;
             document.getElementById('scope').innerHTML =
                 '<span class="sk">' + (year ? 'YEAR' : 'ALL') + '</span>' +
                 '<strong>' + LQ.esc(year ? cnYear(year) : '全部年份') + '</strong>' +
                 '<span>' + LQ.esc(keys || '未标注') + '</span>' +
-                '<span class="sk-link">' + official + ' 官方 · ' + (scope.length - official) + ' 洛谷</span>';
+                '<span class="sk-link">' + srcText + '</span>';
 
             function subline(p) {
                 var parts = LQ.trackParts(p.tracks);
@@ -197,7 +202,7 @@
                     '<div class="ql-sub"><span class="ql-k">关键词</span>' + LQ.esc(subline(p)) + '</div>' +
                     '<div class="ql-tags">' + LQ.labels.diff(p.diff) + LQ.labels.src(p.src) + '</div>' +
                     '</div>' +
-                    '<div class="ql-side" title="' + (p.src === 'dotcpp' ? 'Dotcpp 站内历史通过率' : '洛谷站内通过率（通过数 / 提交数）') + '"><b>' + LQ.pct(p.pct) + '</b><span>通过率</span></div></a>';
+                    '<div class="ql-side" title="' + LQ.esc(LQ.srcName(p.src) + '站内通过率，' + LQ.pctName(p.pctFrom)) + '"><b>' + LQ.pct(p.pct) + '</b><span>通过率</span></div></a>';
             }
 
             function render() {

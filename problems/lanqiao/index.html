@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="../../assets/css/fonts.css?v=3">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>蓝桥真题 · 按年份归档｜朝云暮辞</title>
-    <meta name="description" content="2012–2026 年蓝桥杯省赛、国赛真题，按年份从 2026 往下归档，共 757 题。选一年进去看该年全部题目，题面、样例、时限与通过率可查，支持分屏练习、Python 运行和本机复盘。">
+    <meta name="description" content="2012–2026 年蓝桥杯省赛、国赛真题，按年份从 2026 往下归档，另有算法模板题与蓝桥云课补充题，共 1393 题。选一年进去看该年全部题目，题面、样例、时限与通过率可查，支持分屏练习、Python 运行和本机复盘。">
     <link rel="stylesheet" href="../../assets/css/site.css">
     <link rel="stylesheet" href="../../assets/css/detail.css">
     <link rel="stylesheet" href="assets/exam.css">
@@ -38,10 +38,10 @@
                 <div class="eyebrow">— Lanqiao / 15 years</div>
                 <h1>蓝桥杯历年真题</h1>
                 <p class="lede">2012–2026 年省赛与国赛。选择年份看当年试题，或进入全部题目检索。</p>
-                <p class="lede" style="margin-top:14px"><a class="ye-go" href="bank.html">直接看全部 757 题 →</a></p>
+                <p class="lede" style="margin-top:14px"><a class="ye-go" href="bank.html">直接看全部 1393 题 →</a></p>
             </div>
             <div class="hero-stat">
-                <div class="num" id="statNum">757</div>
+                <div class="num" id="statNum">1393</div>
                 <div class="stat-label">
                     <span>道真题入库</span>
                     <span id="statSub">15 个年份</span>
@@ -52,8 +52,8 @@
         <div id="years"></div>
 
         <div class="foot">
-            <div>题面与样例整理自 Dotcpp 与洛谷，通过率为站点口径，仅作参考。</div>
-            <div>Dotcpp 题号带 #，洛谷题号带 P；进年份后点题名看题面。</div>
+            <div>题面与样例整理自 Dotcpp、洛谷与蓝桥云课，通过率为各自站点口径，仅作参考。</div>
+            <div>Dotcpp 题号带 #，洛谷题号带 P，云课题号带 #；进年份后点题名看题面。</div>
         </div>
     </main>
 
@@ -67,7 +67,7 @@
                     </svg>
                     <div>
                         <span class="brand-text" style="line-height:1.1"><b>朝云暮辞</b><small>Zhaoyun Muci</small></span>
-                        <p>蓝桥真题档案。2012–2026 年省赛、国赛真题按年份整理，题面与样例整理自 Dotcpp 与洛谷，通过率取自站点口径，仅供练习参考。</p>
+                        <p>蓝桥真题档案。2012–2026 年省赛、国赛真题按年份整理，另收蓝桥云课补充真题与算法模板题，题面与样例整理自 Dotcpp、洛谷与蓝桥云课，通过率取自站点口径，仅供练习参考。</p>
                     </div>
                 </div>
                 <nav class="sf-links">
@@ -130,13 +130,37 @@
                 return Object.keys(c).map(function (k) { return k + ' ' + c[k] + ' 题'; }).join(' · ');
             }
 
-            document.getElementById('statNum').textContent = CAT.problems.length;
-            document.getElementById('statSub').textContent = CAT.years.length + ' 个年份';
+            function srcStat(all) {
+                var label = { dotcpp: 'Dotcpp', luogu: '洛谷', lanqiao: '云课' };
+                var c = {};
+                all.forEach(function (p) { c[p.src] = (c[p.src] || 0) + 1; });
+                return ['dotcpp', 'luogu', 'lanqiao']
+                    .filter(function (k) { return c[k]; })
+                    .map(function (k) { return label[k] + ' ' + c[k]; })
+                    .join(' · ');
+            }
 
-            document.getElementById('years').innerHTML = yearsDesc.map(function (y, i) {
+            document.getElementById('statNum').textContent = CAT.problems.length;
+            document.getElementById('statSub').textContent =
+                CAT.years.length + ' 个年份' + ((CAT.extraYears || []).length ? ' + ' + (CAT.extraYears || []).length + ' 个合集' : '');
+
+            // 合集（算法模板题）排在所有年份之前
+            var extraHtml = (CAT.extraYears || []).map(function (g) {
+                var all = CAT.problems.filter(function (p) { return p.year === g.year; });
+                return '<a class="yentry yentry-set" href="' + LQ.esc(g.href) + '">' +
+                    '<div class="ye-no"><span>SET</span><span>TEMPLATES</span></div>' +
+                    '<div class="ye-main">' +
+                    '<h2>' + LQ.esc(g.title) + '</h2>' +
+                    '<p class="ye-key">' + LQ.esc(g.desc || '') + '</p>' +
+                    '<p class="ye-desc">' + LQ.esc(stageStat(all)) + '</p>' +
+                    '</div>' +
+                    '<div class="ye-side"><b>' + all.length + ' 题</b><span>' + LQ.esc(srcStat(all)) + '</span></div>' +
+                    '<span class="ye-go">进入 ' + all.length + ' 道题 →</span>' +
+                    '</a>';
+            }).join('');
+
+            document.getElementById('years').innerHTML = extraHtml + yearsDesc.map(function (y, i) {
                 var all = CAT.problems.filter(function (p) { return p.year === y; });
-                var official = all.filter(function (p) { return p.src === 'dotcpp'; }).length;
-                var luogu = all.length - official;
                 return '<a class="yentry" href="bank.html?y=' + encodeURIComponent(y) + '">' +
                     '<div class="ye-no"><span>' + String(i + 1).padStart(2, '0') + ' /</span><span>YEAR</span></div>' +
                     '<div class="ye-main">' +
@@ -144,7 +168,7 @@
                     '<p class="ye-key">' + LQ.esc(keywordsOf(all) || '未标注') + '</p>' +
                     '<p class="ye-desc">' + LQ.esc(stageStat(all)) + '</p>' +
                     '</div>' +
-                    '<div class="ye-side"><b>' + all.length + ' 题</b><span>' + official + ' 官方 · ' + luogu + ' 洛谷</span></div>' +
+                    '<div class="ye-side"><b>' + all.length + ' 题</b><span>' + LQ.esc(srcStat(all)) + '</span></div>' +
                     '<span class="ye-go">进入 ' + all.length + ' 道题 →</span>' +
                     '</a>';
             }).join('');

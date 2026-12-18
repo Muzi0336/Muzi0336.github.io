@@ -16,7 +16,7 @@
   let hideAnswers = typeof savedPreferences.hideAnswers === 'boolean' ? savedPreferences.hideAnswers : true;
 
   const CONTEST_TOTAL = 944;
-  const LQ_TOTAL = 757;
+  const LQ_TOTAL = 1393;
   const A_TOTAL = 145;
   let aProblems = [];
   let aById = new Map();

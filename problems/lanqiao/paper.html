@@ -55,7 +55,7 @@
         <div class="nav-pair" id="navPair"></div>
 
         <div class="foot">
-            <div>本卷题面与样例整理自 Dotcpp / 洛谷，通过率为站点口径。</div>
+            <div>本卷题面与样例整理自 Dotcpp / 洛谷 / 蓝桥云课，通过率为各自站点口径。</div>
             <div>不做判题与提交，手敲代码只保存在本机浏览器。</div>
         </div>
     </main>
@@ -70,7 +70,7 @@
                     </svg>
                     <div>
                         <span class="brand-text" style="line-height:1.1"><b>朝云暮辞</b><small>Zhaoyun Muci</small></span>
-                        <p>蓝桥真题档案。2012–2026 年省赛、国赛真题按年份整理，题面与样例整理自 Dotcpp 与洛谷，仅供练习参考。</p>
+                        <p>蓝桥真题档案。2012–2026 年省赛、国赛真题按年份整理，题面与样例整理自 Dotcpp、洛谷与蓝桥云课，仅供练习参考。</p>
                     </div>
                 </div>
                 <nav class="sf-links">
@@ -117,7 +117,7 @@
 
             $('#bcYear').textContent = paper.year;
             $('#bcYear').href = 'index.html?y=' + encodeURIComponent(paper.year);
-            $('#bcPaper').textContent = paper.luogu ? '洛谷题单' : '卷面';
+            $('#bcPaper').textContent = paper.luogu ? '洛谷题单' : (paper.src === 'lanqiao' ? '蓝桥云课' : '卷面');
             $('#shEyebrow').textContent = '— ' + (paper.luogu ? 'Luogu list' : 'Contest sheet') + ' / ' + paper.year;
             $('#shTitle').textContent = paper.title;
 
@@ -136,7 +136,7 @@
                 ['难度', diffText]
             ].map(function (x) {
                 return '<div><span class="k">' + LQ.esc(x[0]) + '</span><span class="v">' + LQ.esc(x[1]) + '</span></div>';
-            }).join('') + '<div><span class="k">原卷</span><span class="v"><a href="' + LQ.esc(paper.url) + '" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">' + (paper.luogu ? '洛谷题单' : 'Dotcpp') + ' ↗</a></span></div>';
+            }).join('') + '<div><span class="k">原卷</span><span class="v"><a href="' + LQ.esc(paper.url) + '" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">' + (paper.luogu ? '洛谷题单' : (paper.src === 'lanqiao' ? '蓝桥云课' : 'Dotcpp')) + ' ↗</a></span></div>';
 
             $('#idxCount').textContent = items.length + ' 道';
             $('#gridHint').textContent = '已读 ' + items.filter(function (p) { return seen[p.id]; }).length + ' / ' + items.length;

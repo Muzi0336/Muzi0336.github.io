@@ -1,0 +1,2413 @@
+{
+ "generated": "2026-12-19",
+ "cloudTotal": 1118,
+ "dedupKeptExisting": 636,
+ "dedupExact": 635,
+ "dedupFuzzy": 1,
+ "cloudAdded": 482,
+ "templates": 154,
+ "catalogProblems": 1393,
+ "matched": [
+  {
+   "cloud": 89,
+   "title": "路径之谜",
+   "local": "1834",
+   "score": null
+  },
+  {
+   "cloud": 95,
+   "title": "圆圈舞",
+   "local": "1836",
+   "score": null
+  },
+  {
+   "cloud": 96,
+   "title": "Excel地址",
+   "local": "1881",
+   "score": null
+  },
+  {
+   "cloud": 97,
+   "title": "k倍区间",
+   "local": "1882",
+   "score": null
+  },
+  {
+   "cloud": 98,
+   "title": "包子凑数",
+   "local": "1886",
+   "score": null
+  },
+  {
+   "cloud": 99,
+   "title": "分巧克力",
+   "local": "1885",
+   "score": null
+  },
+  {
+   "cloud": 100,
+   "title": "九宫幻方",
+   "local": "1880",
+   "score": null
+  },
+  {
+   "cloud": 101,
+   "title": "拉马车",
+   "local": "1879",
+   "score": null
+  },
+  {
+   "cloud": 102,
+   "title": "青蛙跳杯子",
+   "local": "1878",
+   "score": null
+  },
+  {
+   "cloud": 103,
+   "title": "日期问题",
+   "local": "1883",
+   "score": null
+  },
+  {
+   "cloud": 104,
+   "title": "图形排版",
+   "local": "1877",
+   "score": null
+  },
+  {
+   "cloud": 105,
+   "title": "油漆面积",
+   "local": "1884",
+   "score": null
+  },
+  {
+   "cloud": 106,
+   "title": "正则问题",
+   "local": "P8650",
+   "score": null
+  },
+  {
+   "cloud": 107,
+   "title": "对局匹配",
+   "local": "1842",
+   "score": null
+  },
+  {
+   "cloud": 108,
+   "title": "发现环",
+   "local": "1841",
+   "score": null
+  },
+  {
+   "cloud": 109,
+   "title": "分考场",
+   "local": "1874",
+   "score": null
+  },
+  {
+   "cloud": 110,
+   "title": "合根植物",
+   "local": "1873",
+   "score": null
+  },
+  {
+   "cloud": 111,
+   "title": "区间移位",
+   "local": "1846",
+   "score": null
+  },
+  {
+   "cloud": 112,
+   "title": "数组操作",
+   "local": "1876",
+   "score": null
+  },
+  {
+   "cloud": 113,
+   "title": "填字母游戏",
+   "local": "1845",
+   "score": null
+  },
+  {
+   "cloud": 115,
+   "title": "小计算器",
+   "local": "1844",
+   "score": null
+  },
+  {
+   "cloud": 116,
+   "title": "小数第n位",
+   "local": "1875",
+   "score": null
+  },
+  {
+   "cloud": 117,
+   "title": "碱基",
+   "local": "1835",
+   "score": null
+  },
+  {
+   "cloud": 120,
+   "title": "最大比例",
+   "local": "2272",
+   "score": null
+  },
+  {
+   "cloud": 121,
+   "title": "压缩变换",
+   "local": "2271",
+   "score": null
+  },
+  {
+   "cloud": 122,
+   "title": "四平方和",
+   "local": "2270",
+   "score": null
+  },
+  {
+   "cloud": 123,
+   "title": "取球博弈",
+   "local": "2267",
+   "score": null
+  },
+  {
+   "cloud": 124,
+   "title": "密码脱落",
+   "local": "2268",
+   "score": null
+  },
+  {
+   "cloud": 126,
+   "title": "交换瓶子",
+   "local": "P8637",
+   "score": null
+  },
+  {
+   "cloud": 128,
+   "title": "冰雹数",
+   "local": "2269",
+   "score": null
+  },
+  {
+   "cloud": 129,
+   "title": "灾后重建",
+   "local": "P8626",
+   "score": null
+  },
+  {
+   "cloud": 130,
+   "title": "移动距离",
+   "local": "P8623",
+   "score": null
+  },
+  {
+   "cloud": 131,
+   "title": "生命之树",
+   "local": "P8625",
+   "score": null
+  },
+  {
+   "cloud": 132,
+   "title": "垒骰子",
+   "local": "P8624",
+   "score": null
+  },
+  {
+   "cloud": 134,
+   "title": "切开字符串",
+   "local": "1826",
+   "score": null
+  },
+  {
+   "cloud": 135,
+   "title": "铺瓷砖",
+   "local": "1827",
+   "score": null
+  },
+  {
+   "cloud": 136,
+   "title": "奇怪的数列",
+   "local": "1833",
+   "score": null
+  },
+  {
+   "cloud": 137,
+   "title": "模型染色",
+   "local": "1830",
+   "score": null
+  },
+  {
+   "cloud": 138,
+   "title": "密文搜索",
+   "local": "1828",
+   "score": null
+  },
+  {
+   "cloud": 139,
+   "title": "居民集会",
+   "local": "1829",
+   "score": null
+  },
+  {
+   "cloud": 140,
+   "title": "机器人繁殖",
+   "local": "1831",
+   "score": null
+  },
+  {
+   "cloud": 141,
+   "title": "穿越雷区",
+   "local": "1825",
+   "score": null
+  },
+  {
+   "cloud": 142,
+   "title": "表格计算",
+   "local": "1832",
+   "score": null
+  },
+  {
+   "cloud": 143,
+   "title": "饮料换购",
+   "local": "P8627",
+   "score": null
+  },
+  {
+   "cloud": 168,
+   "title": "倍数问题",
+   "local": "2277",
+   "score": null
+  },
+  {
+   "cloud": 169,
+   "title": "乘积最大",
+   "local": "2280",
+   "score": null
+  },
+  {
+   "cloud": 170,
+   "title": "次数差",
+   "local": "2281",
+   "score": null
+  },
+  {
+   "cloud": 171,
+   "title": "等腰三角形",
+   "local": "2282",
+   "score": null
+  },
+  {
+   "cloud": 172,
+   "title": "递增三元组",
+   "local": "2194",
+   "score": null
+  },
+  {
+   "cloud": 173,
+   "title": "堆的计数",
+   "local": "2286",
+   "score": null
+  },
+  {
+   "cloud": 174,
+   "title": "付账问题",
+   "local": "2278",
+   "score": null
+  },
+  {
+   "cloud": 175,
+   "title": "航班时间",
+   "local": "2274",
+   "score": null
+  },
+  {
+   "cloud": 176,
+   "title": "螺旋折线",
+   "local": "2285",
+   "score": null
+  },
+  {
+   "cloud": 177,
+   "title": "耐摔指数",
+   "local": "2284",
+   "score": null
+  },
+  {
+   "cloud": 178,
+   "title": "全球变暖",
+   "local": "2276",
+   "score": null
+  },
+  {
+   "cloud": 179,
+   "title": "日志统计",
+   "local": "2279",
+   "score": null
+  },
+  {
+   "cloud": 180,
+   "title": "三体攻击",
+   "local": "2275",
+   "score": null
+  },
+  {
+   "cloud": 181,
+   "title": "缩位求和",
+   "local": "2287",
+   "score": null
+  },
+  {
+   "cloud": 182,
+   "title": "小朋友崇拜圈",
+   "local": "2283",
+   "score": null
+  },
+  {
+   "cloud": 183,
+   "title": "完全二叉树的权值",
+   "local": "2299",
+   "score": null
+  },
+  {
+   "cloud": 184,
+   "title": "外卖店优先级",
+   "local": "2300",
+   "score": null
+  },
+  {
+   "cloud": 185,
+   "title": "修改数组",
+   "local": "2301",
+   "score": null
+  },
+  {
+   "cloud": 186,
+   "title": "糖果",
+   "local": "2302",
+   "score": null
+  },
+  {
+   "cloud": 190,
+   "title": "组合数问题",
+   "local": "2303",
+   "score": null
+  },
+  {
+   "cloud": 191,
+   "title": "特别数的和",
+   "local": "2304",
+   "score": null
+  },
+  {
+   "cloud": 192,
+   "title": "等差数列",
+   "local": "2305",
+   "score": null
+  },
+  {
+   "cloud": 193,
+   "title": "后缀表达式",
+   "local": "2306",
+   "score": null
+  },
+  {
+   "cloud": 196,
+   "title": "灵能传输",
+   "local": "2307",
+   "score": null
+  },
+  {
+   "cloud": 197,
+   "title": "旋转",
+   "local": "2308",
+   "score": null
+  },
+  {
+   "cloud": 198,
+   "title": "人物相关性分析",
+   "local": "2309",
+   "score": null
+  },
+  {
+   "cloud": 199,
+   "title": "扫地机器人",
+   "local": "2310",
+   "score": null
+  },
+  {
+   "cloud": 200,
+   "title": "Fibonacci 数列与黄金分割",
+   "local": "2311",
+   "score": null
+  },
+  {
+   "cloud": 201,
+   "title": "空间跳跃",
+   "local": "2312",
+   "score": null
+  },
+  {
+   "cloud": 205,
+   "title": "错误票据",
+   "local": "1458",
+   "score": null
+  },
+  {
+   "cloud": 206,
+   "title": "打印十字图",
+   "local": "1442",
+   "score": null
+  },
+  {
+   "cloud": 207,
+   "title": "大臣的旅费",
+   "local": "1438",
+   "score": null
+  },
+  {
+   "cloud": 208,
+   "title": "带分数",
+   "local": "1440",
+   "score": null
+  },
+  {
+   "cloud": 210,
+   "title": "核桃的数量",
+   "local": "1446",
+   "score": null
+  },
+  {
+   "cloud": 211,
+   "title": "剪格子",
+   "local": "1432",
+   "score": null
+  },
+  {
+   "cloud": 213,
+   "title": "买不到的数目",
+   "local": "1427",
+   "score": null
+  },
+  {
+   "cloud": 215,
+   "title": "波动数列",
+   "local": "1449",
+   "score": null
+  },
+  {
+   "cloud": 216,
+   "title": "地宫取宝",
+   "local": "1436",
+   "score": null
+  },
+  {
+   "cloud": 217,
+   "title": "斐波那契",
+   "local": "1444",
+   "score": null
+  },
+  {
+   "cloud": 219,
+   "title": "矩阵翻硬币",
+   "local": "1450",
+   "score": null
+  },
+  {
+   "cloud": 220,
+   "title": "兰顿蚂蚁",
+   "local": "1429",
+   "score": null
+  },
+  {
+   "cloud": 224,
+   "title": "采油",
+   "local": "2290",
+   "score": null
+  },
+  {
+   "cloud": 225,
+   "title": "搭积木",
+   "local": "2292",
+   "score": null
+  },
+  {
+   "cloud": 227,
+   "title": "交换次数",
+   "local": "P8672",
+   "score": null
+  },
+  {
+   "cloud": 228,
+   "title": "矩阵求和",
+   "local": "P8670",
+   "score": null
+  },
+  {
+   "cloud": 229,
+   "title": "迷宫与陷阱",
+   "local": "P8673",
+   "score": null
+  },
+  {
+   "cloud": 230,
+   "title": "调手表",
+   "local": "2291",
+   "score": null
+  },
+  {
+   "cloud": 231,
+   "title": "约瑟夫环",
+   "local": "2288",
+   "score": null
+  },
+  {
+   "cloud": 233,
+   "title": "自描述序列",
+   "local": "2289",
+   "score": null
+  },
+  {
+   "cloud": 234,
+   "title": "大胖子走迷宫",
+   "local": "2557",
+   "score": null
+  },
+  {
+   "cloud": 235,
+   "title": "估计人数",
+   "local": "2558",
+   "score": null
+  },
+  {
+   "cloud": 236,
+   "title": "轨道炮",
+   "local": "2559",
+   "score": null
+  },
+  {
+   "cloud": 237,
+   "title": "分考场2019",
+   "local": "2560",
+   "score": null
+  },
+  {
+   "cloud": 238,
+   "title": "逃出生天",
+   "local": "2561",
+   "score": null
+  },
+  {
+   "cloud": 239,
+   "title": "最优包含",
+   "local": "2562",
+   "score": null
+  },
+  {
+   "cloud": 240,
+   "title": "排列数",
+   "local": "P8699",
+   "score": null
+  },
+  {
+   "cloud": 241,
+   "title": "解谜游戏",
+   "local": "P8700",
+   "score": null
+  },
+  {
+   "cloud": 242,
+   "title": "第八大奇迹",
+   "local": "P8701",
+   "score": null
+  },
+  {
+   "cloud": 243,
+   "title": "燃烧权杖",
+   "local": "P8702",
+   "score": null
+  },
+  {
+   "cloud": 244,
+   "title": "最长子序列",
+   "local": "P8697",
+   "score": null
+  },
+  {
+   "cloud": 245,
+   "title": "数正方形",
+   "local": "P8692",
+   "score": null
+  },
+  {
+   "cloud": 257,
+   "title": "高僧斗法",
+   "local": "1459",
+   "score": null
+  },
+  {
+   "cloud": 258,
+   "title": "格子刷油漆",
+   "local": "1447",
+   "score": null
+  },
+  {
+   "cloud": 259,
+   "title": "公式求值",
+   "local": "1428",
+   "score": null
+  },
+  {
+   "cloud": 260,
+   "title": "横向打印二叉树",
+   "local": "1448",
+   "score": null
+  },
+  {
+   "cloud": 262,
+   "title": "农场阳光",
+   "local": "1430",
+   "score": null
+  },
+  {
+   "cloud": 264,
+   "title": "危险系数",
+   "local": "1433",
+   "score": null
+  },
+  {
+   "cloud": 266,
+   "title": "Log大侠",
+   "local": "1819",
+   "score": null
+  },
+  {
+   "cloud": 267,
+   "title": "供水设施",
+   "local": "1817",
+   "score": null
+  },
+  {
+   "cloud": 268,
+   "title": "幂一矩阵",
+   "local": "1823",
+   "score": null
+  },
+  {
+   "cloud": 269,
+   "title": "排列序数",
+   "local": "1815",
+   "score": null
+  },
+  {
+   "cloud": 270,
+   "title": "拼接平方数",
+   "local": "1821",
+   "score": null
+  },
+  {
+   "cloud": 271,
+   "title": "生物芯片",
+   "local": "1818",
+   "score": null
+  },
+  {
+   "cloud": 272,
+   "title": "套娃",
+   "local": "1822",
+   "score": null
+  },
+  {
+   "cloud": 273,
+   "title": "殖民地",
+   "local": "1820",
+   "score": null
+  },
+  {
+   "cloud": 274,
+   "title": "重复模式",
+   "local": "1816",
+   "score": null
+  },
+  {
+   "cloud": 348,
+   "title": "回文日期",
+   "local": "2571",
+   "score": null
+  },
+  {
+   "cloud": 359,
+   "title": "求和",
+   "local": "2664",
+   "score": null
+  },
+  {
+   "cloud": 497,
+   "title": "成绩分析",
+   "local": "2570",
+   "score": null
+  },
+  {
+   "cloud": 498,
+   "title": "回文日期",
+   "local": "2571",
+   "score": null
+  },
+  {
+   "cloud": 499,
+   "title": "子串分值",
+   "local": "2572",
+   "score": null
+  },
+  {
+   "cloud": 501,
+   "title": "字串排序",
+   "local": "2574",
+   "score": null
+  },
+  {
+   "cloud": 503,
+   "title": "平面切分",
+   "local": "2589",
+   "score": null
+  },
+  {
+   "cloud": 504,
+   "title": "单词分析",
+   "local": "2583",
+   "score": null
+  },
+  {
+   "cloud": 505,
+   "title": "数字三角形",
+   "local": "2584",
+   "score": null
+  },
+  {
+   "cloud": 549,
+   "title": "扫雷",
+   "local": "2661",
+   "score": null
+  },
+  {
+   "cloud": 1023,
+   "title": "皮亚诺曲线距离",
+   "local": "P8730",
+   "score": null
+  },
+  {
+   "cloud": 1024,
+   "title": "游园安排",
+   "local": "P8736",
+   "score": null
+  },
+  {
+   "cloud": 1025,
+   "title": "答疑",
+   "local": "P8732",
+   "score": null
+  },
+  {
+   "cloud": 1026,
+   "title": "出租车",
+   "local": "P8731",
+   "score": null
+  },
+  {
+   "cloud": 1027,
+   "title": "质数行者",
+   "local": "P8737",
+   "score": null
+  },
+  {
+   "cloud": 1029,
+   "title": "天干地支",
+   "local": "P8738",
+   "score": null
+  },
+  {
+   "cloud": 1037,
+   "title": "子串分值和",
+   "local": "2585",
+   "score": null
+  },
+  {
+   "cloud": 1040,
+   "title": "奇偶覆盖",
+   "local": "P8734",
+   "score": null
+  },
+  {
+   "cloud": 1048,
+   "title": "蓝跳跳",
+   "local": "P8735",
+   "score": null
+  },
+  {
+   "cloud": 1049,
+   "title": "重复字符串",
+   "local": "P8739",
+   "score": null
+  },
+  {
+   "cloud": 1050,
+   "title": "补给",
+   "local": "P8733",
+   "score": null
+  },
+  {
+   "cloud": 1447,
+   "title": "砝码称重",
+   "local": "2604",
+   "score": null
+  },
+  {
+   "cloud": 1450,
+   "title": "异或数列",
+   "local": "2605",
+   "score": null
+  },
+  {
+   "cloud": 1451,
+   "title": "左孩子右兄弟",
+   "local": "2606",
+   "score": null
+  },
+  {
+   "cloud": 1452,
+   "title": "时间显示",
+   "local": "2609",
+   "score": null
+  },
+  {
+   "cloud": 1456,
+   "title": "括号序列",
+   "local": "2607",
+   "score": null
+  },
+  {
+   "cloud": 1457,
+   "title": "杨辉三角形",
+   "local": "2610",
+   "score": null
+  },
+  {
+   "cloud": 1458,
+   "title": "双向排序",
+   "local": "2611",
+   "score": null
+  },
+  {
+   "cloud": 1459,
+   "title": "分果果",
+   "local": "2608",
+   "score": null
+  },
+  {
+   "cloud": 1461,
+   "title": "最少砝码",
+   "local": "2612",
+   "score": null
+  },
+  {
+   "cloud": 1560,
+   "title": "冰山",
+   "local": "2614",
+   "score": null
+  },
+  {
+   "cloud": 1581,
+   "title": "数递增三元组",
+   "local": "2194",
+   "score": 0.9090909090909091
+  },
+  {
+   "cloud": 1589,
+   "title": "翻转括号序列",
+   "local": "2615",
+   "score": null
+  },
+  {
+   "cloud": 1590,
+   "title": "大写",
+   "local": "2620",
+   "score": null
+  },
+  {
+   "cloud": 1591,
+   "title": "123",
+   "local": "2618",
+   "score": null
+  },
+  {
+   "cloud": 1592,
+   "title": "异或变换",
+   "local": "2613",
+   "score": null
+  },
+  {
+   "cloud": 1593,
+   "title": "二进制问题",
+   "local": "2619",
+   "score": null
+  },
+  {
+   "cloud": 1594,
+   "title": "异或三角",
+   "local": "2616",
+   "score": null
+  },
+  {
+   "cloud": 1595,
+   "title": "和与乘积",
+   "local": "2622",
+   "score": null
+  },
+  {
+   "cloud": 1596,
+   "title": "巧克力",
+   "local": "2621",
+   "score": null
+  },
+  {
+   "cloud": 1774,
+   "title": "积木",
+   "local": "2617",
+   "score": null
+  },
+  {
+   "cloud": 2080,
+   "title": "求和",
+   "local": "2664",
+   "score": null
+  },
+  {
+   "cloud": 2081,
+   "title": "选数异或",
+   "local": "2665",
+   "score": null
+  },
+  {
+   "cloud": 2085,
+   "title": "爬树的甲壳虫",
+   "local": "2666",
+   "score": null
+  },
+  {
+   "cloud": 2088,
+   "title": "最长不下降子序列",
+   "local": "2668",
+   "score": null
+  },
+  {
+   "cloud": 2089,
+   "title": "扫描游戏",
+   "local": "2669",
+   "score": null
+  },
+  {
+   "cloud": 2090,
+   "title": "数的拆分",
+   "local": "2670",
+   "score": null
+  },
+  {
+   "cloud": 2094,
+   "title": "推导部分和",
+   "local": "2671",
+   "score": null
+  },
+  {
+   "cloud": 2097,
+   "title": "青蛙过河",
+   "local": "2667",
+   "score": null
+  },
+  {
+   "cloud": 2098,
+   "title": "刷题统计",
+   "local": "2656",
+   "score": null
+  },
+  {
+   "cloud": 2107,
+   "title": "修剪灌木",
+   "local": "2657",
+   "score": null
+  },
+  {
+   "cloud": 2108,
+   "title": "X 进制减法",
+   "local": "2658",
+   "score": null
+  },
+  {
+   "cloud": 2109,
+   "title": "统计子矩阵",
+   "local": "2659",
+   "score": null
+  },
+  {
+   "cloud": 2110,
+   "title": "积木画",
+   "local": "2660",
+   "score": null
+  },
+  {
+   "cloud": 2113,
+   "title": "扫雷",
+   "local": "2661",
+   "score": null
+  },
+  {
+   "cloud": 2114,
+   "title": "李白打酒加强版",
+   "local": "2662",
+   "score": null
+  },
+  {
+   "cloud": 2117,
+   "title": "砍竹子",
+   "local": "2663",
+   "score": null
+  },
+  {
+   "cloud": 2118,
+   "title": "排列字母",
+   "local": "P12363",
+   "score": null
+  },
+  {
+   "cloud": 2120,
+   "title": "纸张尺寸",
+   "local": "2680",
+   "score": null
+  },
+  {
+   "cloud": 2122,
+   "title": "数位排序",
+   "local": "2684",
+   "score": null
+  },
+  {
+   "cloud": 2127,
+   "title": "消除游戏",
+   "local": "2686",
+   "score": null
+  },
+  {
+   "cloud": 2128,
+   "title": "重新排序",
+   "local": "2690",
+   "score": null
+  },
+  {
+   "cloud": 2129,
+   "title": "技能升级",
+   "local": "2688",
+   "score": null
+  },
+  {
+   "cloud": 2130,
+   "title": "重复的数",
+   "local": "2691",
+   "score": null
+  },
+  {
+   "cloud": 2131,
+   "title": "寻找整数",
+   "local": "P12364",
+   "score": null
+  },
+  {
+   "cloud": 2133,
+   "title": "GCD",
+   "local": "2682",
+   "score": null
+  },
+  {
+   "cloud": 2134,
+   "title": "蜂巢",
+   "local": "2685",
+   "score": null
+  },
+  {
+   "cloud": 2137,
+   "title": "全排列的价值",
+   "local": "2687",
+   "score": null
+  },
+  {
+   "cloud": 2138,
+   "title": "最优清零方案",
+   "local": "2689",
+   "score": null
+  },
+  {
+   "cloud": 2139,
+   "title": "因数平方和",
+   "local": "2683",
+   "score": null
+  },
+  {
+   "cloud": 2140,
+   "title": "星期计算",
+   "local": "P13928",
+   "score": null
+  },
+  {
+   "cloud": 2141,
+   "title": "山",
+   "local": "P13929",
+   "score": null
+  },
+  {
+   "cloud": 2142,
+   "title": "字符统计",
+   "local": "2672",
+   "score": null
+  },
+  {
+   "cloud": 2143,
+   "title": "最少刷题数",
+   "local": "2673",
+   "score": null
+  },
+  {
+   "cloud": 2145,
+   "title": "求阶乘",
+   "local": "2674",
+   "score": null
+  },
+  {
+   "cloud": 2147,
+   "title": "最大子矩阵",
+   "local": "2675",
+   "score": null
+  },
+  {
+   "cloud": 2148,
+   "title": "数组切分",
+   "local": "2676",
+   "score": null
+  },
+  {
+   "cloud": 2150,
+   "title": "回忆迷宫",
+   "local": "2677",
+   "score": null
+  },
+  {
+   "cloud": 2152,
+   "title": "红绿灯",
+   "local": "2678",
+   "score": null
+  },
+  {
+   "cloud": 2153,
+   "title": "拉箱子",
+   "local": "2679",
+   "score": null
+  },
+  {
+   "cloud": 2154,
+   "title": "矩形拼接",
+   "local": "2681",
+   "score": null
+  },
+  {
+   "cloud": 2155,
+   "title": "质因数个数",
+   "local": "2692",
+   "score": null
+  },
+  {
+   "cloud": 2170,
+   "title": "内存空间",
+   "local": "2702",
+   "score": null
+  },
+  {
+   "cloud": 2172,
+   "title": "最大公约数",
+   "local": "2709",
+   "score": null
+  },
+  {
+   "cloud": 2176,
+   "title": "owo",
+   "local": "2710",
+   "score": null
+  },
+  {
+   "cloud": 2178,
+   "title": "环境治理",
+   "local": "2711",
+   "score": null
+  },
+  {
+   "cloud": 2179,
+   "title": "选素数",
+   "local": "2712",
+   "score": null
+  },
+  {
+   "cloud": 2180,
+   "title": "替换字符",
+   "local": "2708",
+   "score": null
+  },
+  {
+   "cloud": 2182,
+   "title": "三角序列",
+   "local": "2713",
+   "score": null
+  },
+  {
+   "cloud": 2191,
+   "title": "卡牌",
+   "local": "2693",
+   "score": null
+  },
+  {
+   "cloud": 2192,
+   "title": "括号序列树",
+   "local": "2714",
+   "score": null
+  },
+  {
+   "cloud": 2193,
+   "title": "最大数字",
+   "local": "2694",
+   "score": null
+  },
+  {
+   "cloud": 2194,
+   "title": "出差",
+   "local": "2695",
+   "score": null
+  },
+  {
+   "cloud": 2195,
+   "title": "费用报销",
+   "local": "2696",
+   "score": null
+  },
+  {
+   "cloud": 2197,
+   "title": "故障",
+   "local": "2697",
+   "score": null
+  },
+  {
+   "cloud": 2198,
+   "title": "机房",
+   "local": "2698",
+   "score": null
+  },
+  {
+   "cloud": 2200,
+   "title": "齿轮",
+   "local": "2699",
+   "score": null
+  },
+  {
+   "cloud": 2201,
+   "title": "搬砖",
+   "local": "2700",
+   "score": null
+  },
+  {
+   "cloud": 2206,
+   "title": "取模",
+   "local": "2701",
+   "score": null
+  },
+  {
+   "cloud": 2207,
+   "title": "斐波那契数组",
+   "local": "2703",
+   "score": null
+  },
+  {
+   "cloud": 2210,
+   "title": "数组个数",
+   "local": "2705",
+   "score": null
+  },
+  {
+   "cloud": 2211,
+   "title": "六六大顺",
+   "local": "2706",
+   "score": null
+  },
+  {
+   "cloud": 2213,
+   "title": "打折",
+   "local": "2707",
+   "score": null
+  },
+  {
+   "cloud": 2215,
+   "title": "交通信号",
+   "local": "2715",
+   "score": null
+  },
+  {
+   "cloud": 2216,
+   "title": "图书借阅",
+   "local": "2716",
+   "score": null
+  },
+  {
+   "cloud": 2219,
+   "title": "左移右移",
+   "local": "2717",
+   "score": null
+  },
+  {
+   "cloud": 2220,
+   "title": "窗口",
+   "local": "2718",
+   "score": null
+  },
+  {
+   "cloud": 2222,
+   "title": "迷宫",
+   "local": "2719",
+   "score": null
+  },
+  {
+   "cloud": 2223,
+   "title": "背包与魔法",
+   "local": "2721",
+   "score": null
+  },
+  {
+   "cloud": 2224,
+   "title": "修路",
+   "local": "2722",
+   "score": null
+  },
+  {
+   "cloud": 2225,
+   "title": "围栏",
+   "local": "2723",
+   "score": null
+  },
+  {
+   "cloud": 2226,
+   "title": "好数之和",
+   "local": "2724",
+   "score": null
+  },
+  {
+   "cloud": 2227,
+   "title": "点亮",
+   "local": "2725",
+   "score": null
+  },
+  {
+   "cloud": 2228,
+   "title": "宝石收集",
+   "local": "2726",
+   "score": null
+  },
+  {
+   "cloud": 2230,
+   "title": "最少的1",
+   "local": "2732",
+   "score": null
+  },
+  {
+   "cloud": 2234,
+   "title": "好等差数列",
+   "local": "2741",
+   "score": null
+  },
+  {
+   "cloud": 2235,
+   "title": "小球称重",
+   "local": "2720",
+   "score": null
+  },
+  {
+   "cloud": 2241,
+   "title": "分石头",
+   "local": "2734",
+   "score": null
+  },
+  {
+   "cloud": 2357,
+   "title": "限高杆",
+   "local": "P8724",
+   "score": null
+  },
+  {
+   "cloud": 2374,
+   "title": "完全平方数",
+   "local": "P8754",
+   "score": null
+  },
+  {
+   "cloud": 2377,
+   "title": "特殊年份",
+   "local": "P8752",
+   "score": null
+  },
+  {
+   "cloud": 2378,
+   "title": "小平方",
+   "local": "P8753",
+   "score": null
+  },
+  {
+   "cloud": 2485,
+   "title": "最大子矩阵",
+   "local": "2675",
+   "score": null
+  },
+  {
+   "cloud": 3494,
+   "title": "工作时长",
+   "local": "P13893",
+   "score": null
+  },
+  {
+   "cloud": 3495,
+   "title": "特殊日期",
+   "local": "P13876",
+   "score": null
+  },
+  {
+   "cloud": 3496,
+   "title": "2023",
+   "local": "P10986",
+   "score": null
+  },
+  {
+   "cloud": 3499,
+   "title": "幸运数字",
+   "local": "P12324",
+   "score": null
+  },
+  {
+   "cloud": 3500,
+   "title": "阶乘求和",
+   "local": "P12323",
+   "score": null
+  },
+  {
+   "cloud": 3501,
+   "title": "硬币兑换",
+   "local": "P12378",
+   "score": null
+  },
+  {
+   "cloud": 3502,
+   "title": "平方差",
+   "local": "3142",
+   "score": null
+  },
+  {
+   "cloud": 3503,
+   "title": "更小的数",
+   "local": "3143",
+   "score": null
+  },
+  {
+   "cloud": 3504,
+   "title": "颜色平衡树",
+   "local": "3144",
+   "score": null
+  },
+  {
+   "cloud": 3505,
+   "title": "买瓜",
+   "local": "3145",
+   "score": null
+  },
+  {
+   "cloud": 3506,
+   "title": "网络稳定性",
+   "local": "3146",
+   "score": null
+  },
+  {
+   "cloud": 3507,
+   "title": "异或和之和",
+   "local": "3147",
+   "score": null
+  },
+  {
+   "cloud": 3508,
+   "title": "像素放置",
+   "local": "3148",
+   "score": null
+  },
+  {
+   "cloud": 3509,
+   "title": "翻转硬币",
+   "local": "3149",
+   "score": null
+  },
+  {
+   "cloud": 3510,
+   "title": "冶炼金属",
+   "local": "3150",
+   "score": null
+  },
+  {
+   "cloud": 3511,
+   "title": "飞机降落",
+   "local": "3151",
+   "score": null
+  },
+  {
+   "cloud": 3512,
+   "title": "接龙数列",
+   "local": "3152",
+   "score": null
+  },
+  {
+   "cloud": 3513,
+   "title": "岛屿个数",
+   "local": "3153",
+   "score": null
+  },
+  {
+   "cloud": 3514,
+   "title": "子串简写",
+   "local": "3154",
+   "score": null
+  },
+  {
+   "cloud": 3515,
+   "title": "整数删除",
+   "local": "3155",
+   "score": null
+  },
+  {
+   "cloud": 3516,
+   "title": "景区导游",
+   "local": "3156",
+   "score": null
+  },
+  {
+   "cloud": 3517,
+   "title": "砍树",
+   "local": "3157",
+   "score": null
+  },
+  {
+   "cloud": 3518,
+   "title": "三国游戏",
+   "local": "3158",
+   "score": null
+  },
+  {
+   "cloud": 3519,
+   "title": "填充",
+   "local": "3159",
+   "score": null
+  },
+  {
+   "cloud": 3520,
+   "title": "翻转",
+   "local": "3160",
+   "score": null
+  },
+  {
+   "cloud": 3521,
+   "title": "子矩阵",
+   "local": "3161",
+   "score": null
+  },
+  {
+   "cloud": 3522,
+   "title": "互质数的个数",
+   "local": "3162",
+   "score": null
+  },
+  {
+   "cloud": 3524,
+   "title": "异或和之差",
+   "local": "3163",
+   "score": null
+  },
+  {
+   "cloud": 3525,
+   "title": "公因数匹配",
+   "local": "3164",
+   "score": null
+  },
+  {
+   "cloud": 3526,
+   "title": "子树的大小",
+   "local": "3165",
+   "score": null
+  },
+  {
+   "cloud": 3527,
+   "title": "阶乘的和",
+   "local": "3166",
+   "score": null
+  },
+  {
+   "cloud": 3528,
+   "title": "奇怪的数",
+   "local": "3167",
+   "score": null
+  },
+  {
+   "cloud": 3529,
+   "title": "太阳",
+   "local": "3168",
+   "score": null
+  },
+  {
+   "cloud": 3530,
+   "title": "高塔",
+   "local": "3169",
+   "score": null
+  },
+  {
+   "cloud": 3532,
+   "title": "平均",
+   "local": "3179",
+   "score": null
+  },
+  {
+   "cloud": 3533,
+   "title": "棋盘",
+   "local": "3180",
+   "score": null
+  },
+  {
+   "cloud": 3534,
+   "title": "小蓝的旅行计划",
+   "local": "3189",
+   "score": null
+  },
+  {
+   "cloud": 3535,
+   "title": "数组分割",
+   "local": "3171",
+   "score": null
+  },
+  {
+   "cloud": 3536,
+   "title": "矩形总面积",
+   "local": "3172",
+   "score": null
+  },
+  {
+   "cloud": 3538,
+   "title": "合并区域",
+   "local": "3174",
+   "score": null
+  },
+  {
+   "cloud": 3539,
+   "title": "买二赠一",
+   "local": "3175",
+   "score": null
+  },
+  {
+   "cloud": 3540,
+   "title": "合并石子",
+   "local": "3176",
+   "score": null
+  },
+  {
+   "cloud": 3541,
+   "title": "最大开支",
+   "local": "3177",
+   "score": null
+  },
+  {
+   "cloud": 3542,
+   "title": "魔法阵",
+   "local": "3178",
+   "score": null
+  },
+  {
+   "cloud": 3543,
+   "title": "松散子序列",
+   "local": "3181",
+   "score": null
+  },
+  {
+   "cloud": 3544,
+   "title": "管道",
+   "local": "3182",
+   "score": null
+  },
+  {
+   "cloud": 3545,
+   "title": "保险箱",
+   "local": "3183",
+   "score": null
+  },
+  {
+   "cloud": 3546,
+   "title": "树上选点",
+   "local": "3184",
+   "score": null
+  },
+  {
+   "cloud": 3547,
+   "title": "T字消除",
+   "local": "3185",
+   "score": null
+  },
+  {
+   "cloud": 3549,
+   "title": "异或和",
+   "local": "3187",
+   "score": null
+  },
+  {
+   "cloud": 3550,
+   "title": "混乱的数组",
+   "local": "3188",
+   "score": null
+  },
+  {
+   "cloud": 3552,
+   "title": "与或异或",
+   "local": "P13877",
+   "score": null
+  },
+  {
+   "cloud": 3690,
+   "title": "子树染色",
+   "local": "3396",
+   "score": null
+  },
+  {
+   "cloud": 4985,
+   "title": "蜗牛",
+   "local": "3173",
+   "score": null
+  },
+  {
+   "cloud": 5003,
+   "title": "反异或01串",
+   "local": "3170",
+   "score": null
+  },
+  {
+   "cloud": 6251,
+   "title": "游戏",
+   "local": "P12225",
+   "score": null
+  },
+  {
+   "cloud": 8602,
+   "title": "抽奖活动",
+   "local": "3382",
+   "score": null
+  },
+  {
+   "cloud": 17033,
+   "title": "荒岛探测",
+   "local": "2573",
+   "score": null
+  },
+  {
+   "cloud": 17094,
+   "title": "圆上的连线",
+   "local": "P10413",
+   "score": null
+  },
+  {
+   "cloud": 17095,
+   "title": "2023次方",
+   "local": "P10414",
+   "score": null
+  },
+  {
+   "cloud": 17096,
+   "title": "切割",
+   "local": "P10415",
+   "score": null
+  },
+  {
+   "cloud": 17097,
+   "title": "XYZ",
+   "local": "P10416",
+   "score": null
+  },
+  {
+   "cloud": 17098,
+   "title": "第K小的和",
+   "local": "P10417",
+   "score": null
+  },
+  {
+   "cloud": 17099,
+   "title": "相连的边",
+   "local": "P10418",
+   "score": null
+  },
+  {
+   "cloud": 17100,
+   "title": "01游戏",
+   "local": "P10419",
+   "score": null
+  },
+  {
+   "cloud": 17101,
+   "title": "子串",
+   "local": "P10420",
+   "score": null
+  },
+  {
+   "cloud": 17102,
+   "title": "树上的路径",
+   "local": "P10421",
+   "score": null
+  },
+  {
+   "cloud": 17103,
+   "title": "迷宫探险",
+   "local": "P10422",
+   "score": null
+  },
+  {
+   "cloud": 17106,
+   "title": "合并数列",
+   "local": "P9422",
+   "score": null
+  },
+  {
+   "cloud": 17107,
+   "title": "数三角",
+   "local": "P9423",
+   "score": null
+  },
+  {
+   "cloud": 17108,
+   "title": "删边问题",
+   "local": "P9424",
+   "score": null
+  },
+  {
+   "cloud": 17109,
+   "title": "AB路线",
+   "local": "P9425",
+   "score": null
+  },
+  {
+   "cloud": 17110,
+   "title": "抓娃娃",
+   "local": "P9426",
+   "score": null
+  },
+  {
+   "cloud": 17111,
+   "title": "拼数字",
+   "local": "P9427",
+   "score": null
+  },
+  {
+   "cloud": 17112,
+   "title": "逃跑",
+   "local": "P9428",
+   "score": null
+  },
+  {
+   "cloud": 17113,
+   "title": "跑步计划",
+   "local": "P10983",
+   "score": null
+  },
+  {
+   "cloud": 17114,
+   "title": "残缺的数字",
+   "local": "P10984",
+   "score": null
+  },
+  {
+   "cloud": 17115,
+   "title": "定时任务",
+   "local": "P12240",
+   "score": null
+  },
+  {
+   "cloud": 17116,
+   "title": "2023",
+   "local": "P10986",
+   "score": null
+  },
+  {
+   "cloud": 17117,
+   "title": "火车运输",
+   "local": "P10987",
+   "score": null
+  },
+  {
+   "cloud": 17119,
+   "title": "质数排序",
+   "local": "P12237",
+   "score": null
+  },
+  {
+   "cloud": 17120,
+   "title": "选段排序",
+   "local": "P10991",
+   "score": null
+  },
+  {
+   "cloud": 17121,
+   "title": "混乘数字",
+   "local": "P12243",
+   "score": null
+  },
+  {
+   "cloud": 17122,
+   "title": "钉板上的正方形",
+   "local": "P12242",
+   "score": null
+  },
+  {
+   "cloud": 17123,
+   "title": "躲炮弹",
+   "local": "P12235",
+   "score": null
+  },
+  {
+   "cloud": 17124,
+   "title": "彩色二叉树",
+   "local": "P10990",
+   "score": null
+  },
+  {
+   "cloud": 17125,
+   "title": "连续数组",
+   "local": "P12236",
+   "score": null
+  },
+  {
+   "cloud": 17126,
+   "title": "单词分类",
+   "local": "P12238",
+   "score": null
+  },
+  {
+   "cloud": 17127,
+   "title": "游戏的得分",
+   "local": "P12239",
+   "score": null
+  },
+  {
+   "cloud": 17128,
+   "title": "X质数",
+   "local": "P12233",
+   "score": null
+  },
+  {
+   "cloud": 17129,
+   "title": "最大算式",
+   "local": "P12234",
+   "score": null
+  },
+  {
+   "cloud": 17130,
+   "title": "最大算式",
+   "local": "P12234",
+   "score": null
+  },
+  {
+   "cloud": 17132,
+   "title": "互质",
+   "local": "P12216",
+   "score": null
+  },
+  {
+   "cloud": 17133,
+   "title": "逆元",
+   "local": "P12217",
+   "score": null
+  },
+  {
+   "cloud": 17134,
+   "title": "玩具",
+   "local": "P12218",
+   "score": null
+  },
+  {
+   "cloud": 17135,
+   "title": "不完整的算式",
+   "local": "P12219",
+   "score": null
+  },
+  {
+   "cloud": 17136,
+   "title": "星球",
+   "local": "P12220",
+   "score": null
+  },
+  {
+   "cloud": 17138,
+   "title": "电动车",
+   "local": "P12222",
+   "score": null
+  },
+  {
+   "cloud": 17139,
+   "title": "非对称二叉树",
+   "local": "P12223",
+   "score": null
+  },
+  {
+   "cloud": 17140,
+   "title": "数和游戏",
+   "local": "P12224",
+   "score": null
+  },
+  {
+   "cloud": 17141,
+   "title": "最长同类子串",
+   "local": "P10992",
+   "score": null
+  },
+  {
+   "cloud": 17142,
+   "title": "弹珠堆放",
+   "local": "P12206",
+   "score": null
+  },
+  {
+   "cloud": 17143,
+   "title": "划分",
+   "local": "P12207",
+   "score": null
+  },
+  {
+   "cloud": 17144,
+   "title": "偶串",
+   "local": "P12208",
+   "score": null
+  },
+  {
+   "cloud": 17145,
+   "title": "交易账本",
+   "local": "P12209",
+   "score": null
+  },
+  {
+   "cloud": 17146,
+   "title": "背包问题",
+   "local": "P12210",
+   "score": null
+  },
+  {
+   "cloud": 17147,
+   "title": "最大阶梯",
+   "local": "P12212",
+   "score": null
+  },
+  {
+   "cloud": 17149,
+   "title": "贸易航线",
+   "local": "P12214",
+   "score": null
+  },
+  {
+   "cloud": 17150,
+   "title": "困局",
+   "local": "P12215",
+   "score": null
+  },
+  {
+   "cloud": 17151,
+   "title": "整数变换",
+   "local": "P10985",
+   "score": null
+  },
+  {
+   "cloud": 17152,
+   "title": "最大区间",
+   "local": "P12241",
+   "score": null
+  },
+  {
+   "cloud": 17153,
+   "title": "班级活动",
+   "local": "P9421",
+   "score": null
+  },
+  {
+   "cloud": 18427,
+   "title": "翻转",
+   "local": "3160",
+   "score": null
+  },
+  {
+   "cloud": 19694,
+   "title": "五子棋对弈",
+   "local": "P10386",
+   "score": null
+  },
+  {
+   "cloud": 19696,
+   "title": "拼正方形",
+   "local": "P10898",
+   "score": null
+  },
+  {
+   "cloud": 19697,
+   "title": "劲舞团",
+   "local": "P10899",
+   "score": null
+  },
+  {
+   "cloud": 19698,
+   "title": "报数游戏",
+   "local": "P11041",
+   "score": null
+  },
+  {
+   "cloud": 19699,
+   "title": "类斐波那契循环数",
+   "local": "P11042",
+   "score": null
+  },
+  {
+   "cloud": 19700,
+   "title": "召唤数学精灵",
+   "local": "P13870",
+   "score": null
+  },
+  {
+   "cloud": 19701,
+   "title": "穿越时空之门",
+   "local": "P10999",
+   "score": null
+  },
+  {
+   "cloud": 19702,
+   "title": "数字串个数",
+   "local": "P11000",
+   "score": null
+  },
+  {
+   "cloud": 19703,
+   "title": "训练士兵",
+   "local": "3215",
+   "score": null
+  },
+  {
+   "cloud": 19704,
+   "title": "团建",
+   "local": "3216",
+   "score": null
+  },
+  {
+   "cloud": 19705,
+   "title": "成绩统计",
+   "local": "3217",
+   "score": null
+  },
+  {
+   "cloud": 19706,
+   "title": "因数计数",
+   "local": "3220",
+   "score": null
+  },
+  {
+   "cloud": 19707,
+   "title": "零食采购",
+   "local": "3218",
+   "score": null
+  },
+  {
+   "cloud": 19708,
+   "title": "封印宝石",
+   "local": "3219",
+   "score": null
+  },
+  {
+   "cloud": 19709,
+   "title": "好数",
+   "local": "3209",
+   "score": null
+  },
+  {
+   "cloud": 19710,
+   "title": "R 格式",
+   "local": "3210",
+   "score": null
+  },
+  {
+   "cloud": 19711,
+   "title": "宝石组合",
+   "local": "3211",
+   "score": null
+  },
+  {
+   "cloud": 19712,
+   "title": "数字接龙",
+   "local": "3212",
+   "score": null
+  },
+  {
+   "cloud": 19713,
+   "title": "拔河",
+   "local": "3214",
+   "score": null
+  },
+  {
+   "cloud": 19714,
+   "title": "数字诗意",
+   "local": "3221",
+   "score": null
+  },
+  {
+   "cloud": 19715,
+   "title": "回文数组",
+   "local": "3222",
+   "score": null
+  },
+  {
+   "cloud": 19716,
+   "title": "商品库存管理",
+   "local": "3242",
+   "score": null
+  },
+  {
+   "cloud": 19717,
+   "title": "挖矿",
+   "local": "3241",
+   "score": null
+  },
+  {
+   "cloud": 19718,
+   "title": "回文字符串",
+   "local": "3225",
+   "score": null
+  },
+  {
+   "cloud": 19719,
+   "title": "吊坠",
+   "local": "3223",
+   "score": null
+  },
+  {
+   "cloud": 19720,
+   "title": "智力测试",
+   "local": "3226",
+   "score": null
+  },
+  {
+   "cloud": 19721,
+   "title": "最大异或结点",
+   "local": "3233",
+   "score": null
+  },
+  {
+   "cloud": 19722,
+   "title": "砍柴",
+   "local": "3224",
+   "score": null
+  },
+  {
+   "cloud": 19723,
+   "title": "分布式队列",
+   "local": "3227",
+   "score": null
+  },
+  {
+   "cloud": 19724,
+   "title": "食堂",
+   "local": "3228",
+   "score": null
+  },
+  {
+   "cloud": 19725,
+   "title": "最优分组",
+   "local": "3229",
+   "score": null
+  },
+  {
+   "cloud": 19726,
+   "title": "星际旅行",
+   "local": "3230",
+   "score": null
+  },
+  {
+   "cloud": 19727,
+   "title": "LITS 游戏",
+   "local": "3231",
+   "score": null
+  },
+  {
+   "cloud": 19728,
+   "title": "拼十字",
+   "local": "3232",
+   "score": null
+  },
+  {
+   "cloud": 19729,
+   "title": "连连看",
+   "local": "3234",
+   "score": null
+  },
+  {
+   "cloud": 19730,
+   "title": "神奇闹钟",
+   "local": "3235",
+   "score": null
+  },
+  {
+   "cloud": 19731,
+   "title": "魔法巡游",
+   "local": "3237",
+   "score": null
+  },
+  {
+   "cloud": 19733,
+   "title": "封闭图形个数",
+   "local": "3240",
+   "score": null
+  },
+  {
+   "cloud": 19734,
+   "title": "植物生命力",
+   "local": "3243",
+   "score": null
+  },
+  {
+   "cloud": 19735,
+   "title": "蓝桥村的真相",
+   "local": "3236",
+   "score": null
+  },
+  {
+   "cloud": 19736,
+   "title": "缴纳过路费",
+   "local": "3238",
+   "score": null
+  },
+  {
+   "cloud": 19737,
+   "title": "纯职业小组",
+   "local": "3239",
+   "score": null
+  },
+  {
+   "cloud": 19937,
+   "title": "艺术与篮球",
+   "local": "P10385",
+   "score": null
+  },
+  {
+   "cloud": 20110,
+   "title": "七边形",
+   "local": "P12252",
+   "score": null
+  }
+ ],
+ "notes": []
+}

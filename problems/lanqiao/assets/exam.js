@@ -157,10 +157,18 @@
             return '<span class="diff-tag ' + cls + '">' + LQ.esc(d || '未评定') + '</span>';
         },
         src: function (s) {
-            return s === 'luogu'
-                ? '<span class="src-tag lg">洛谷</span>'
-                : '<span class="src-tag">Dotcpp</span>';
+            if (s === 'luogu') return '<span class="src-tag lg">洛谷</span>';
+            if (s === 'lanqiao') return '<span class="src-tag lq">云课</span>';
+            return '<span class="src-tag">Dotcpp</span>';
         }
+    };
+
+    // 来源与通过率口径的中文名，页面文案统一走这里
+    LQ.srcName = function (s) {
+        return s === 'luogu' ? '洛谷题单' : (s === 'lanqiao' ? '蓝桥云课' : 'Dotcpp');
+    };
+    LQ.pctName = function (from) {
+        return from === 'luogu' ? '洛谷口径' : (from === 'lanqiao' ? '云课口径' : '站点口径');
     };
 
     LQ.pct = function (p, from) {
@@ -195,9 +203,11 @@
         };
     };
 
-    // 题号写法：Dotcpp 加 #，洛谷保留 P 号
+    // 题号写法：Dotcpp 加 #，洛谷保留 P 号，云课加 #
     LQ.numText = function (p) {
-        return p.src === 'luogu' ? String(p.id) : '#' + p.id;
+        if (p.src === 'luogu') return String(p.id);
+        if (p.src === 'lanqiao') return '#' + (p.num || String(p.id).replace(/^lqt?/, ''));
+        return '#' + p.id;
     };
 
     /* ---------- 复制 ---------- */

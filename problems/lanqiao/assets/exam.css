@@ -648,6 +648,7 @@
     color: var(--muted);
 }
 .src-tag.lg { border-color: #b9aec9; color: #5a4a71; }
+.src-tag.lq { border-color: #a9c0cf; color: #2f5568; }
 
 /* ---------- 卷面 ---------- */
 .breadcrumb {

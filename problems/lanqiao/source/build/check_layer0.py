@@ -59,8 +59,12 @@ year_count = collections.Counter(p['year'] for p in cat['problems'])
 missing_year = [y for y in cat['years'] if y not in year_count]
 
 miss_img = []
+remote_img = 0
 for v in allp.values():
     for p in v.get('images') or []:
+        if p.startswith('http://') or p.startswith('https://'):
+            remote_img += 1
+            continue
         fn = p.replace('images/', '')
         if not os.path.exists(os.path.join(IMG, fn)):
             miss_img.append((v['id'], fn))
@@ -74,6 +78,7 @@ print('卷 count 不一致 %d %s' % (len(bad_paper), bad_paper[:5]))
 print('孤儿题 %d %s' % (len(orphan), orphan[:5]))
 print('无题年份 %d %s' % (len(missing_year), missing_year))
 print('缺失图片 %d %s' % (len(miss_img), miss_img[:5]))
+print('远程图片 %d 张（云课题面未落地，按原站链接引用）' % remote_img)
 print('字段问题 %d %s' % (len(problems), problems[:5]))
 
 ok = not (bad_paper or orphan or missing_year or miss_img or problems)
