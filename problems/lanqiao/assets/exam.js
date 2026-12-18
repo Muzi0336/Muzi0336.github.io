@@ -104,11 +104,17 @@
         return LQ.CAT;
     };
 
+    // 分片地址带上 catalog 的生成日期，避免 Service Worker / 浏览器缓存拿到旧分片
+    LQ.shardUrl = function (year) {
+        var gen = (LQ.catalog().generated || '').replace(/-/g, '');
+        return 'data/p-' + year + '.js' + (gen ? '?v=' + gen : '');
+    };
+
     LQ.loadYear = function (year) {
         if (LQ.YEARS[year]) return Promise.resolve(LQ.YEARS[year]);
         return new Promise(function (res, rej) {
             var s = document.createElement('script');
-            s.src = 'data/p-' + year + '.js';
+            s.src = LQ.shardUrl(year);
             s.onload = function () {
                 var pack = (window.LQ_PAGES || {})[year] || {};
                 LQ.YEARS[year] = pack;

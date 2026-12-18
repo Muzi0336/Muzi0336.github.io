@@ -1,5 +1,5 @@
 /* 站点静态资源缓存：页面与通知索引网络优先，普通静态资源缓存后后台更新。 */
-const CACHE = 'zyyc-static-v25';
+const CACHE = 'zyyc-static-v26';
 const NETWORK_TIMEOUT = 2500;
 const PRECACHE = [
   './',
@@ -87,7 +87,8 @@ function isNetworkFirstAsset(url) {
     url.pathname.includes('/assets/notices/index/') ||
     url.pathname.endsWith('/assets/notices/data.js') ||
     url.pathname.endsWith('/assets/notices/contest-schedule.js') ||
-    url.pathname.endsWith('/assets/css/fonts.css');
+    url.pathname.endsWith('/assets/css/fonts.css') ||
+    url.pathname.includes('/problems/lanqiao/data/');
 }
 
 function isNoticeIndexUrl(url) {
