@@ -1756,7 +1756,7 @@ async function fetchBinary(url, options) {
           redirect: 'manual',
           signal: controller.signal,
           headers: {
-            'User-Agent': opts.userAgent || 'zyyc-notice-collector/1.0 (+https://git.zyyc.cc/)',
+            'User-Agent': opts.userAgent || 'zyyc-notice-collector/1.0 (+https://js.zyyc.cc/)',
             Accept: opts.accept || 'application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*,*/*',
             ...(opts.referer ? { Referer: opts.referer } : {})
           }
@@ -2173,7 +2173,7 @@ async function fetchText(url, options) {
           redirect: 'manual',
           signal: controller.signal,
           headers: {
-            'User-Agent': opts.userAgent || 'zyyc-notice-collector/1.0 (+https://git.zyyc.cc/)',
+            'User-Agent': opts.userAgent || 'zyyc-notice-collector/1.0 (+https://js.zyyc.cc/)',
             Accept: opts.accept || 'text/html,application/xhtml+xml',
             ...(opts.referer ? { Referer: opts.referer } : {})
           }

@@ -6,7 +6,7 @@ const { execFileSync } = require('node:child_process');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const LOCAL_INDEX = path.join(ROOT, 'assets', 'notices', 'index.json');
-const PUBLIC_SITE = (process.env.PUBLIC_SITE_URL || 'https://git.zyyc.cc').replace(/\/+$/, '');
+const PUBLIC_SITE = (process.env.PUBLIC_SITE_URL || 'https://js.zyyc.cc').replace(/\/+$/, '');
 
 function stableValue(value) {
   if (Array.isArray(value)) return value.map(stableValue);

@@ -101,7 +101,7 @@ intent-to-add，再生成可应用补丁。
 
 仓库设置需启用 `Settings -> Actions -> General -> Allow GitHub Actions to create and approve pull requests`
 和 `Settings -> Pages -> Build and deployment -> Source -> GitHub Actions`。保持自定义域为
-`git.zyyc.cc`。
+`js.zyyc.cc`。域名 DNS 须指向本站 GitHub Pages，并在仓库 Pages 设置中同步配置该自定义域名。
 
 ## 本地验收
 

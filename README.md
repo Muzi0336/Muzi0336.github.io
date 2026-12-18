@@ -54,16 +54,16 @@ node assets/notices/_build/sync.cjs
 
 ## 部署
 
-`.github/workflows/deploy-pages.yml` 在推送到 `main`、每小时定时任务和手动运行时：
+站点域名：`https://js.zyyc.cc`。`.github/workflows/site.yml` 在推送或合并到 `main` 时：
 
-1. 同步官方通知并重建索引。
-2. 运行全部测试。
-3. 如有变化，仅提交 `assets/notices/archive/*.md` 和 `assets/notices/index.json`。
-4. 比较公开索引与发布标记，需要时上传并部署 Pages。
+1. 检查公告归档与索引一致性并运行全部测试。
+2. 执行 Web 检查、生产构建与浏览器测试。
+3. 所有检查通过后上传产物并部署 Pages。
 
-详情与流程见 [docs/contest-sync.md](docs/contest-sync.md)。当前 Pages 来源仍是
-`main` 根目录的 legacy 构建；切换到 GitHub Actions 需要在仓库 Pages 设置中手动
-选择 `Source: GitHub Actions`。
+支持手动运行 `deploy`；自动采集独立运行且只创建待人工审核的 PR，不直接写 `main`。
+详情见 [docs/contest-sync.md](docs/contest-sync.md)。仓库 Pages 设置应选择 `Source: GitHub Actions`，
+自定义域名设为 `js.zyyc.cc`，同时配置 DNS 指向 `Muzi0336.github.io`。
+原始赛事官网清单位于 `assets/data/赛事官网清单.xlsx`，数据源备份位于 `assets/data/contest-sources-backup.xlsx`。
 
 ## License
 
