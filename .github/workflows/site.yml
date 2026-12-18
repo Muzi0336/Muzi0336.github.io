@@ -1,7 +1,10 @@
 name: Site operations
-run-name: ${{ inputs.task }} · ${{ github.ref_name }}
+run-name: ${{ github.event_name == 'push' && 'deploy' || inputs.task }} · ${{ github.ref_name }}
 
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
     inputs:
       task:
@@ -21,12 +24,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ inputs.task == 'check' && github.run_id || inputs.task == 'deploy' && 'pages' || 'notice-collection' }}
+  group: ${{ inputs.task == 'check' && github.run_id || (github.event_name == 'push' || inputs.task == 'deploy') && 'pages' || 'notice-collection' }}
   cancel-in-progress: false
 
 jobs:
   build:
-    if: inputs.task == 'check' || (inputs.task == 'deploy' && github.ref == 'refs/heads/main')
+    if: inputs.task == 'check' || ((github.event_name == 'push' || inputs.task == 'deploy') && github.ref == 'refs/heads/main')
     outputs:
       deploy: ${{ steps.deploy-check.outputs.needed }}
     runs-on: ubuntu-latest
@@ -57,7 +60,7 @@ jobs:
 
       - name: Check whether Pages must deploy
         id: deploy-check
-        if: inputs.task == 'deploy'
+        if: github.event_name == 'push' || inputs.task == 'deploy'
         run: node .github/scripts/deploy-state.cjs
 
       - name: Upload Pages artifact
@@ -68,7 +71,7 @@ jobs:
 
   deploy:
     needs: build
-    if: inputs.task == 'deploy' && needs.build.outputs.deploy == 'true'
+    if: (github.event_name == 'push' || inputs.task == 'deploy') && needs.build.outputs.deploy == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

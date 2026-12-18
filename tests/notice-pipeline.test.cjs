@@ -2277,10 +2277,13 @@ test('workflow permissions isolate collection from PR writes and pin every actio
   assert.deepEqual(fs.readdirSync(directory).filter(name => /\.ya?ml$/.test(name)), ['site.yml']);
   const workflow = fs.readFileSync(path.join(directory, 'site.yml'), 'utf8').replaceAll('\r\n', '\n');
   const triggers = workflow.split('\non:\n')[1].split('\npermissions:')[0];
-  assert.deepEqual(triggers.match(/^  \S.*$/gm), ['  workflow_dispatch:']);
+  assert.deepEqual(triggers.match(/^  \S.*$/gm), ['  push:', '  workflow_dispatch:']);
+  assert.match(triggers, /push:\n    branches:\n      - main/);
   assert.match(triggers, /default: check/);
   const [deploy, collect] = workflow.split('\n  collect:');
-  assert.match(deploy, /inputs.task == 'deploy' && github.ref == 'refs\/heads\/main'/);
+  assert.match(deploy, /github.event_name == 'push' \|\| inputs.task == 'deploy'/);
+  assert.match(deploy, /github.ref == 'refs\/heads\/main'/);
+  assert.match(deploy, /if: \(github.event_name == 'push' \|\| inputs.task == 'deploy'\) && needs.build.outputs.deploy == 'true'/);
   assert.match(deploy, /npm run test:browser/);
   assert.match(collect, /github.ref == 'refs\/heads\/main'/);
   assert.doesNotMatch(collect.split('\n  create-pr:')[0], /: write/);

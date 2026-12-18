@@ -95,8 +95,9 @@ PR job 独立拥有 `contents: write` 和 `pull-requests: write`，只提交
 `automation/notice-sync` 的 PR。patch 生成器会把允许路径中的未跟踪新归档先标记为
 intent-to-add，再生成可应用补丁。
 
-审核 PR 合并后，在 `main` 手动选择 `deploy` 才会部署，
-不再定时采集，不写 `main`，使用 `contents: read`。Actions 依赖固定到 commit SHA。
+推送或合并到 `main` 后自动执行归档检查、测试、Web 构建和浏览器测试，全部成功才部署 Pages；
+也可手动选择 `deploy` 重新部署。自动采集仍只创建人工审核 PR，不直接写 `main`，不定时采集。
+构建使用 `contents: read`，只有部署 job 获得 Pages 写入权限。Actions 依赖固定到 commit SHA。
 
 仓库设置需启用 `Settings -> Actions -> General -> Allow GitHub Actions to create and approve pull requests`
 和 `Settings -> Pages -> Build and deployment -> Source -> GitHub Actions`。保持自定义域为
