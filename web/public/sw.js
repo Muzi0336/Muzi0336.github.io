@@ -1,5 +1,5 @@
 // Only public, same-origin GET resources enter this cache. No install-time crawl.
-const CACHE = "zyyc-web-public-3";
+const CACHE = "zyyc-web-public-4";
 const MAX_ENTRIES = 160;
 const SLOW_NETWORK_MS = 3000;
 self.addEventListener("activate", (event) =>
@@ -74,8 +74,13 @@ self.addEventListener("fetch", (event) => {
         throw error;
       } })();
       if (!saved) return network;
-      // Return an already visited page on a stalled connection, while the
-      // successful late response can still refresh the public cache.
+      // 页面导航：有缓存就直接渲染，网络结果在后台静默刷新缓存，
+      // 这样重复打开不再被一次跨洋往返挡住。
+      if (req.mode === "navigate") {
+        event.waitUntil(network.then(() => {}).catch(() => {}));
+        return saved;
+      }
+      // 其他资源：网络慢于 SLOW_NETWORK_MS 时才先用缓存。
       event.waitUntil(network.then(() => {}).catch(() => {}));
       let timeout;
       try {

@@ -95,10 +95,6 @@
   .course-group li:nth-child(n+5) { animation-delay:.1s; }
 }
 
-.bank-entry{display:flex;align-items:center;flex-wrap:wrap;font-size:14px;gap:12px;margin:8px auto 26px}
-.bank-entry a{border:1px solid light-dark(#ccc8b9, var(--line-2));padding:10px 14px;border-radius:6px;transition:background .2s}
-.bank-entry a:hover{background:light-dark(#e9e6d9, var(--paper-3))}
-
 /* The original teaching materials include their own stylesheets and inline
    examples. Theme the reader chrome without inverting images or code samples. */
 html[data-theme="dark"] .course-page .doc-meta .chip { background: var(--paper-2); color: var(--ink-2); border-color: var(--line); }

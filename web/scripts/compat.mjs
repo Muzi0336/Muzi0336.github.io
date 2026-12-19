@@ -34,6 +34,11 @@ const upstreamMedia = resolve('../articles/upstream/_media');
 if (existsSync(upstreamMedia)) {
   cpSync(upstreamMedia, resolve(out, 'articles/upstream/_media'), { recursive: true, force: true });
 }
+// 蓝桥单题分片由 build_units.py 生成；提交前同样不在 git 清单里，单独同步。
+const lessonUnits = resolve('../problems/lanqiao/data/q');
+if (existsSync(lessonUnits)) {
+  cpSync(lessonUnits, resolve(out, 'problems/lanqiao/data/q'), { recursive: true, force: true });
+}
 const runtimePath = resolve(out, 'assets/records/study-store.js');
 mkdirSync(resolve(out, 'assets/records'), { recursive: true });
 writeFileSync(runtimePath, ts.transpileModule(readFileSync('src/records/runtime.ts', 'utf8'), {

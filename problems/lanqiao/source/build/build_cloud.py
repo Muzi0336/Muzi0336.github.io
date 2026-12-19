@@ -161,7 +161,7 @@ def split_samples(sections):
     so = next((s for s in sections if s["h"] in ("样例输出", "输出样例")), None)
     if not si or not so:
         return sections, []
-    a, b = si["md"].strip(), so["md"].strip()
+    a, b = strip_code_fence(si["md"]).strip(), strip_code_fence(so["md"]).strip()
     if not a or not b:
         return sections, []
     keep = [s for s in sections if s is not si and s is not so]
@@ -199,6 +199,170 @@ def parse_samples(sections):
     out = []
     for i in range(0, len(fences) - 1, 2):
         out.append({"in": fences[i].strip(), "out": fences[i + 1].strip()})
+    return out
+
+
+# 云课把合并小节命名为「示例 1 / 样例」，正文多为 “>输入” + ```txt 块 + “>输出” + 块；
+# 少数无围栏，退化为 “输入 txt … 输出 txt …” 文本。以下规则与 web/src/data/lq.ts 对齐，
+# 仅在结构化 samples 缺失时保守补全：输入/输出都能切出非空内容才收录，绝不臆造。
+EXAMPLE_HEAD_RE = re.compile(r"^(?:示例|样例)\s*\d*")
+IO_LABEL_RE = re.compile(
+    r"(输入|输出)\s*[:：]?\s*(?:txt|text|c|cpp|cc|c\+\+|java|python|py|go|js|json|xml|html)?\s*$",
+    re.I)
+FENCE_RE = re.compile(r"```([a-zA-Z0-9]*)[ \t]*\n(.*?)```", re.S)
+IO_PAIR_TEXT_RE = re.compile(
+    r"输入\s*[:：]?\s*(?:txt|text|c|cpp|cc|c\+\+|java|python|py|go|js|json|xml|html)?\s*"
+    r"([\s\S]*?)\s*输出\s*[:：]?\s*(?:txt|text|c|cpp|cc|c\+\+|java|python|py|go|js|json|xml|html)?\s*([\s\S]*?)$",
+    re.I)
+OUTPUT_TAIL_RE = re.compile(
+    r"\n\s*(?:样例说明|说明\s*[:：]|提示\s*[:：]|注意\s*[:：]|备注\s*[:：]|解释\s*[:：])")
+LANG_TAG_RE = re.compile(r"^(?:txt|text|c|cpp|cc|c\+\+|java|python|py|go|js|json|xml|html)\s*$", re.I)
+
+
+def strip_code_fence(text):
+    """剥掉整段首尾的 ```lang ... ``` 围栏；容忍结束围栏缩进/空白与未闭合，非围栏文本原样返回。"""
+    s = (text or "").strip()
+    m = re.match(r"^```[a-zA-Z0-9]*[ \t]*\n(.*?)\n[ \t]*```[ \t]*$", s, re.S)
+    if m:
+        return m.group(1).strip("\n")
+    if "```" in s:
+        # 兜底：删除成行的围栏标记（缩进异常或未闭合），保留代码内容行
+        s = re.sub(r"(?m)^[ \t]*```[a-zA-Z0-9]*[ \t]*$", "", s).strip("\n")
+    return s
+
+
+def _clean_example_side(s):
+    s = re.sub(r"```[^\n]*\n?", "", s)
+    s = s.replace("```", "")
+    s = re.sub(r"^[ \t]*>[ \t]?", "", s, flags=re.M)
+    s = s.replace("\r", "")
+    s = re.sub(r"[ \t]+$", "", s, flags=re.M)
+    return s.strip()
+
+
+def _label_before(md, pos):
+    """取代码块前间隙末尾最近的「输入/输出」标签；容忍 >、**、冒号与语言词。"""
+    tail = md[max(0, pos - 160):pos]
+    for line in reversed(tail.splitlines()):
+        raw = line.strip()
+        if not raw:
+            continue
+        clean = re.sub(r"^[\s>*]+|[\s>*]+$", "", raw).strip()
+        m = IO_LABEL_RE.search(clean)
+        if m:
+            return m.group(1)
+        return None
+    return None
+
+
+def parse_example_section(md, require_label=False):
+    """解析单个「示例 N / 样例」合并小节，保守返回 [{in, out}]。
+    require_label=True 时只认代码块前明确的「输入/输出」标签，不做无标签顺序兜底、
+    也不做纯文本回退，用于「输入描述」等正文小节，避免把图示/源代码误配成样例。"""
+    pairs = []
+    found_label = False
+    fences = list(FENCE_RE.finditer(md or ""))
+    if fences:
+        pending_in = None
+        for fm in fences:
+            content = fm.group(2).strip("\n")
+            label = _label_before(md, fm.start())
+            if label:
+                found_label = True
+            if label == "输入":
+                pending_in = content
+            elif label == "输出":
+                if pending_in is not None and content:
+                    pairs.append({"in": pending_in.strip(), "out": content.strip()})
+                    pending_in = None
+            elif not require_label:
+                if pending_in is None and content:
+                    # 标签缺失：首个块暂存为输入
+                    pending_in = content
+                elif pending_in is not None and content:
+                    # 标签缺失：顺序上的下一块当作输出配对
+                    pairs.append({"in": pending_in.strip(), "out": content.strip()})
+                    pending_in = None
+        if require_label and not found_label:
+            pairs = []
+    if not pairs and not require_label:
+        m = IO_PAIR_TEXT_RE.search(md or "")
+        if m:
+            a = _clean_example_side(m.group(1))
+            b = _clean_example_side(m.group(2))
+            cut = OUTPUT_TAIL_RE.search(b)
+            if cut:
+                b = b[:cut.start()].strip()
+            if a and b:
+                pairs.append({"in": a, "out": b})
+    out, seen = [], set()
+    for p in pairs:
+        a, b = (p.get("in") or "").strip(), (p.get("out") or "").strip()
+        if not a or not b or len(a) > 4000 or len(b) > 4000:
+            continue
+        if LANG_TAG_RE.match(a) or LANG_TAG_RE.match(b):
+            continue
+        key = a + "\x00" + b
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append({"in": a, "out": b})
+    return out
+
+
+def parse_example_sections(sections):
+    out = []
+    for s in sections or []:
+        h = (s.get("h") or "").strip()
+        if not EXAMPLE_HEAD_RE.match(h):
+            continue
+        out.extend(parse_example_section(s.get("md") or ""))
+    return out
+
+
+NUMBERED_IO_HEAD_RE = re.compile(r"^(样例输入|输入样例|样例输出|输出样例)\s*(\d+)\s*$")
+
+
+def parse_numbered_io_sections(sections):
+    """「样例输入 1 / 样例输出 1 / 样例输入 2 …」带编号独立小节按编号配对。
+    无编号的独立小节由 split_samples 处理，这里只补带编号的多组样例。"""
+    inputs, outputs = {}, {}
+    for s in sections or []:
+        m = NUMBERED_IO_HEAD_RE.match((s.get("h") or "").strip())
+        if not m:
+            continue
+        kind, idx = m.group(1), m.group(2)
+        content = strip_code_fence(s.get("md") or "").strip()
+        if not content:
+            continue
+        if kind in ("样例输入", "输入样例"):
+            inputs.setdefault(idx, content)
+        else:
+            outputs.setdefault(idx, content)
+    pairs, seen = [], set()
+    for idx in sorted(set(inputs) | set(outputs), key=lambda x: int(x)):
+        a, b = inputs.get(idx), outputs.get(idx)
+        if not a or not b:
+            continue
+        key = a + "\x00" + b
+        if key in seen:
+            continue
+        seen.add(key)
+        pairs.append({"in": a, "out": b})
+    return pairs
+
+
+IO_DESC_HEAD_RE = re.compile(r"^输入(格式|描述|说明|要求|信息)?\s*$")
+
+
+def parse_io_description_sections(sections):
+    """「输入描述/输入格式」等正文小节里内嵌的成对输入输出样例（必须有明确标签）。"""
+    out = []
+    for s in sections or []:
+        h = (s.get("h") or "").strip()
+        if not IO_DESC_HEAD_RE.match(h):
+            continue
+        out.extend(parse_example_section(s.get("md") or "", require_label=True))
     return out
 
 
@@ -292,6 +456,12 @@ def main():
         samples = parse_samples(sections)
         if not samples:
             sections, samples = split_samples(sections)
+        if not samples:
+            samples = parse_example_sections(sections)
+        if not samples:
+            samples = parse_numbered_io_sections(sections)
+        if not samples:
+            samples = parse_io_description_sections(sections)
         limits = item.get("limit_details") or []
         runtime = limits[0]["max_runtime_seconds"] if limits else None
         memory = limits[0]["max_runtime_memory_mb"] if limits else None
@@ -340,6 +510,12 @@ def main():
         samples = parse_samples(sections)
         if not samples:
             sections, samples = split_samples(sections)
+        if not samples:
+            samples = parse_example_sections(sections)
+        if not samples:
+            samples = parse_numbered_io_sections(sections)
+        if not samples:
+            samples = parse_io_description_sections(sections)
         limits = item.get("limit_details") or []
         runtime = limits[0]["max_runtime_seconds"] if limits else None
         memory = limits[0]["max_runtime_memory_mb"] if limits else None

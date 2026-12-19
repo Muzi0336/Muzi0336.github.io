@@ -104,6 +104,53 @@
         return LQ.CAT;
     };
 
+    // 单题分片：data/q/<id>.js 直接写 window.LQ_ONE，题目页只看一道题时只下这一份
+    LQ.units = {};
+    LQ.UNIT_NAV = null;
+
+    LQ.unit = function (id) {
+        if (LQ.units[id]) return Promise.resolve(LQ.units[id]);
+        return new Promise(function (res, rej) {
+            var s = document.createElement('script');
+            s.src = 'data/q/' + encodeURIComponent(id) + '.js';
+            s.onload = function () {
+                var unit = window.LQ_ONE;
+                if (!unit || unit.id !== id) return rej(new Error('单题分片缺少：' + id));
+                LQ.units[id] = unit;
+                res(unit);
+            };
+            s.onerror = function () { rej(new Error('单题分片加载失败：' + id)); };
+            document.head.appendChild(s);
+        });
+    };
+
+    // 兜底路径：单题分片缺失时，才按需拉 catalog 与整年分片
+    LQ.loadCatalog = function () {
+        if (LQ.CAT) return Promise.resolve(LQ.CAT);
+        return new Promise(function (res, rej) {
+            var s = document.createElement('script');
+            s.src = 'data/catalog.js';
+            s.onload = function () { LQ.CAT = window.LQ_CATALOG || LQ.CAT; res(LQ.catalog()); };
+            s.onerror = function () { rej(new Error('题目索引加载失败')); };
+            document.head.appendChild(s);
+        });
+    };
+
+    // 预取：交给浏览器以最低优先级排队，Service Worker 会顺手把响应写进缓存
+    LQ.prefetched = {};
+    LQ.prefetch = function (urls) {
+        var conn = navigator.connection || {};
+        if (!navigator.onLine || conn.saveData || /2g/.test(conn.effectiveType || '')) return;
+        (urls || []).forEach(function (href) {
+            if (!href || LQ.prefetched[href]) return;
+            LQ.prefetched[href] = 1;
+            var link = document.createElement('link');
+            link.rel = 'prefetch';
+            link.href = href;
+            document.head.appendChild(link);
+        });
+    };
+
     // 分片地址带上 catalog 的生成日期，避免 Service Worker / 浏览器缓存拿到旧分片
     LQ.shardUrl = function (year) {
         var gen = (LQ.catalog().generated || '').replace(/-/g, '');
@@ -143,13 +190,20 @@
     };
 
     LQ.problem = function (id) {
-        var c = LQ.catalog();
-        var row = c.problems.filter(function (p) { return p.id === id; })[0];
-        if (!row) return Promise.reject(new Error('没有这道题：' + id));
-        return LQ.loadYear(row.year).then(function (pack) {
-            var full = pack[id];
-            if (!full) throw new Error('分片里没有这道题：' + id);
-            return full;
+        return LQ.unit(id).then(function (unit) {
+            LQ.UNIT_NAV = unit.nav || null;
+            return unit.q;
+        }).catch(function () {
+            return LQ.loadCatalog().then(function (c) {
+                var row = c.problems.filter(function (p) { return p.id === id; })[0];
+                if (!row) throw new Error('没有这道题：' + id);
+                LQ.UNIT_NAV = null;
+                return LQ.loadYear(row.year).then(function (pack) {
+                    var full = pack[id];
+                    if (!full) throw new Error('分片里没有这道题：' + id);
+                    return full;
+                });
+            });
         });
     };
 
@@ -311,6 +365,9 @@
         var key = 'lq.code.' + opt.key;
         var ephemeral = opt.ephemeral === true;
         var drafts = Object.create(null);
+        // 代码补全题：题干源代码按语言各存一份，当前语言没有就切到第一个可用语言
+        var starters = opt.starters || null;
+        if (starters && !starters[lang] && Object.keys(starters).length) lang = Object.keys(starters)[0];
 
         function draw() {
             mount.innerHTML = [
@@ -323,6 +380,7 @@
                 '  </div>',
                 '  <span class="sp"></span>',
                 '  <span class="st" id="edState">自动保存</span>',
+                (starters && starters[lang] ? '  <button id="edStarter" title="把题干给出的源代码填进来">题干代码</button>' : ''),
                 '  <button id="edSample">插入模板</button>',
                 '  <button id="edCopy">复制草稿</button>',
                 '  <button id="edClear">清空</button>',
@@ -344,8 +402,19 @@
             var candidates = [], sel = 0, timer = null;
 
             var storeKey = key + '.' + lang;
-            ed.value = ephemeral ? (drafts[storeKey] || '') : (localStorage.getItem(storeKey) || '');
-            if (ephemeral) stateEl.textContent = '复习草稿 · 仅本页暂存';
+            var stored = ephemeral ? (drafts[storeKey] || '') : (localStorage.getItem(storeKey) || '');
+            if (!stored && starters && starters[lang]) {
+                // 第一次打开代码补全题，直接把题干源码放进来，用户只补下划线处
+                ed.value = starters[lang];
+                if (ephemeral) drafts[storeKey] = ed.value;
+                else {
+                    try { localStorage.setItem(storeKey, ed.value); } catch (e) { }
+                }
+                stateEl.textContent = ephemeral ? '复习草稿 · 已填入题干代码' : '已填入题干代码';
+            } else {
+                ed.value = stored;
+                if (ephemeral) stateEl.textContent = '复习草稿 · 仅本页暂存';
+            }
             count();
 
             function count() { countEl.textContent = ed.value.length + ' 字符'; }
@@ -502,6 +571,13 @@
                 }
             });
 
+            var starterBtn = mount.querySelector('#edStarter');
+            if (starterBtn) starterBtn.addEventListener('click', function () {
+                if (!ed.value.trim() || confirm('用题干源代码替换当前草稿？现有内容会被覆盖。')) {
+                    ed.value = (starters && starters[lang]) || '';
+                    save(); count(); ed.focus();
+                }
+            });
             mount.querySelector('#edSample').addEventListener('click', function () {
                 if (!ed.value.trim() || confirm('用当前语言的模板覆盖草稿？现有内容会被替换。')) {
                     ed.value = SAMPLE_BY_LANG[lang] || '';
@@ -527,6 +603,67 @@
         }
 
         draw();
+    };
+
+    /* ---------- 填空题识别 ---------- */
+    var FILL_STARTER_LABEL = { c: 'c', 'c++': 'cpp', cpp: 'cpp', java: 'java', py: 'py', python: 'py' };
+    var FILL_STARTER_RE = /(?:\*\*)?\s*(C\+\+|C|Java|Python|Py)\s*(?:\*\*)?\s*\n+\s*```([\w+#]*)\n([\s\S]*?)```/g;
+
+    LQ.fillStarters = function (q) {
+        var starters = {}, m;
+        function labeled(md, taggedOnly) {
+            FILL_STARTER_RE.lastIndex = 0;
+            while ((m = FILL_STARTER_RE.exec(md))) {
+                var tag = (m[2] || '').toLowerCase();
+                if (taggedOnly && ['c', 'cpp', 'cc', 'java', 'py', 'python'].indexOf(tag) < 0) continue;
+                var lang = FILL_STARTER_LABEL[m[1].toLowerCase()] || FILL_STARTER_LABEL[tag];
+                var code = m[3].replace(/^\n+|\s+$/g, '');
+                if (lang && code && !starters[lang]) starters[lang] = code;
+            }
+        }
+        var sections = q.sections || [];
+        var sec = sections.filter(function (s) { return /源代码|源程序/.test((s.h || '').trim()); })[0];
+        if (sec) labeled(String(sec.md || ''), false);
+        // 少数云课题目直接写在题目描述里；只在没有源代码小节时兜底，且要求围栏标了编程语言
+        if (!Object.keys(starters).length) {
+            sections.forEach(function (s) { labeled(String(s.md || ''), true); });
+        }
+        if (!Object.keys(starters).length && sec) {
+            var plain = /```([\w+#]+)\n([\s\S]*?)```/g;
+            var md = String(sec.md || '');
+            while ((m = plain.exec(md))) {
+                var key = FILL_STARTER_LABEL[(m[1] || '').toLowerCase()];
+                var body = m[2].replace(/^\n+|\s+$/g, '');
+                if (key && body && !starters[key]) starters[key] = body;
+            }
+        }
+        return starters;
+    };
+
+    /**
+     * 判定填空题：代码补全（题面给出带下划线的源代码）/ 结果填空（无输入、算出结果）
+     * @returns {{kind:string,label:string,reason:string,starters:Object,langs:string[]}}
+     */
+    LQ.fill = function (q) {
+        var sections = q.sections || [];
+        var starters = LQ.fillStarters(q);
+        var langs = Object.keys(starters);
+        var text = [q.title].concat(sections.map(function (s) { return s.h + '\n' + (s.md || ''); })).join('\n');
+        if (langs.length || /代码补全填空|代码填空|补全[^。\n]{0,8}(源代码|代码)|填写代码|填入代码/.test(text)) {
+            return {
+                kind: 'code', label: '代码补全填空',
+                reason: '题干已给出源代码，把划线处补全后直接运行即可；程序自带测试数据，不需要标准输入。',
+                starters: starters, langs: langs
+            };
+        }
+        if (/本题为填空题|结果填空|只需要算出结果|算出结果后|在提交答案时只填写|只填写这个/.test(text)) {
+            return {
+                kind: 'result', label: '结果填空',
+                reason: '本题没有标准输入和样例；算出结果后用输出语句打印，输出就是答案。',
+                starters: starters, langs: langs
+            };
+        }
+        return { kind: '', label: '', reason: '', starters: {}, langs: [] };
     };
 
     /* ---------- 语言推断 ---------- */

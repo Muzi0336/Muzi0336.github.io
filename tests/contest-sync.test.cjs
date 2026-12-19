@@ -959,7 +959,7 @@ test('GitHub output keeps the changed contract and deployment never collects or 
   const workflow = fs.readFileSync(
     path.join(root, '.github', 'workflows', 'site.yml'),
     'utf8'
-  ).split('\n  collect:')[0];
+  );
   assert.doesNotMatch(workflow, /schedule:/);
   assert.doesNotMatch(workflow, /node assets\/notices\/_build\/sync\.cjs/);
   assert.doesNotMatch(workflow, /git push/);
@@ -981,7 +981,7 @@ test('package helper resolution supports the coordinated .github/scripts path', 
   const workflow = fs.readFileSync(
     path.join(root, '.github', 'workflows', 'site.yml'),
     'utf8'
-  ).split('\n  collect:')[0];
+  );
   assert.doesNotMatch(workflow, /node assets\/notices\/_build\/sync\.cjs/);
   assert.doesNotMatch(workflow, /git push/);
   assert.match(workflow, /node \.github\/scripts\/deploy-state\.cjs/);

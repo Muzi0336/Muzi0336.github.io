@@ -11,6 +11,18 @@
     <link rel="stylesheet" href="../../assets/css/detail.css">
     <link rel="stylesheet" href="assets/exam.css">
     <link rel="stylesheet" href="../../assets/css/warm-theme.css">
+    <!-- 题号在 URL 上，先把单题分片的请求发出去，和 exam.js 并行下载 -->
+    <script>
+        (function () {
+            var m = /[?&]id=([^&]+)/.exec(location.search);
+            if (!m) return;
+            var l = document.createElement('link');
+            l.rel = 'preload';
+            l.as = 'script';
+            try { l.href = 'data/q/' + encodeURIComponent(decodeURIComponent(m[1].replace(/\+/g, ' '))) + '.js'; } catch (e) { return; }
+            document.head.appendChild(l);
+        })();
+    </script>
 </head>
 
 <body>
@@ -99,14 +111,14 @@
         </div>
     </footer>
 
-    <script src="data/catalog.js"></script>
     <script src="../../assets/content/markdown.js"></script>
     <script src="assets/exam.js?v=2"></script>
     <script src="../../assets/ai/quiz-ai.js"></script>
     <script>
         (function () {
             var $ = function (s) { return document.querySelector(s); };
-            var CAT = LQ.catalog();
+            // 题目索引按需加载：正常走单题分片，只有兜底路径才会用到 CAT
+            var CAT = null;
             var id = LQ.qs('id');
             var paperId = LQ.qs('p');
             var reviewMode = LQ.qs('review') === '1';
@@ -168,21 +180,47 @@
                 });
             }
 
+            // 题解来源配置：Dotcpp 博客与蓝桥云课用户题解共用同一套按需加载/渲染
+            var SOL_CFG = {
+                dotcpp: {
+                    tag: 'Dotcpp 博客',
+                    loadText: '加载题解',
+                    hint: '题解通常带完整代码，先自己写一版；卡住了再加载，别让题解替你思考。',
+                    listUrl: function (q) { return 'https://blog.dotcpp.com/tijie/p' + encodeURIComponent(q.id) + '/'; },
+                    listText: '去 Dotcpp 看看 ↗',
+                    empty: 'Dotcpp 题解区里这道题还没有题解，或都被隐藏了。',
+                    emptyListText: '去题解页看看 ↗',
+                    foot: '内容来自 Dotcpp 博客，版权归原作者',
+                    origin: function (a) { return 'https://blog.dotcpp.com/a/' + encodeURIComponent(a.aid); },
+                    meta: function (a) {
+                        return [a.date, a.likes ? a.likes + ' 赞' : '', a.views ? a.views + ' 浏览' : ''];
+                    }
+                },
+                lanqiao: {
+                    tag: '蓝桥云课',
+                    loadText: '加载云课题解',
+                    hint: '云课题解来自蓝桥云课用户分享，通常带完整代码；先自己写一版，卡住了再加载。',
+                    listUrl: function (q) { return q.url || '#'; },
+                    listText: '去蓝桥云课看题 ↗',
+                    empty: '蓝桥云课题解区里这道题还没有收录题解。',
+                    emptyListText: '去蓝桥云课看题 ↗',
+                    foot: '内容来自蓝桥云课用户题解，版权归原作者',
+                    origin: function (a) { return a.url || ('https://www.lanqiao.cn/questions/' + encodeURIComponent(a.aid) + '/'); },
+                    meta: function (a) {
+                        return [a.date, a.author ? a.author : '', a.lang ? a.lang : '',
+                                a.likes ? a.likes + ' 赞' : '', a.views ? a.views + ' 浏览' : ''];
+                    }
+                }
+            };
+
             function renderSol(q) {
                 var mount = $('#sol');
                 if (!mount) return;
                 var head = function (em) {
                     return '<div class="sec-title" id="sec-sol"><span>Solution</span><b>题解</b><span class="sp"></span><em>' + em + '</em></div>';
                 };
-                if (q.src === 'lanqiao') {
-                    mount.innerHTML = head('云课题 · 未收录') +
-                        '<div class="sol-empty" style="margin-top:14px"><span>本题来自蓝桥云课题库，本站只收录 Dotcpp 题解区的题解；云课的题解要到题库页里看。</span>' +
-                        '<button type="button" class="sol-ai" data-ai>让 AI 讲这题</button>' +
-                        '<a href="' + LQ.esc(q.url || '#') + '" target="_blank" rel="noopener">去蓝桥云课看题 ↗</a></div>';
-                    bindAi(mount);
-                    return;
-                }
-                if (q.src !== 'dotcpp') {
+                // 洛谷题单仍不收录（讨论区需登录、内容由前端渲染）
+                if (q.src === 'luogu') {
                     mount.innerHTML = head('洛谷题 · 未收录') +
                         '<div class="sol-empty" style="margin-top:14px"><span>本题来自洛谷题单，本站只收录 Dotcpp 题解区的题解。</span>' +
                         '<button type="button" class="sol-ai" data-ai>让 AI 讲这题</button>' +
@@ -190,10 +228,18 @@
                     bindAi(mount);
                     return;
                 }
+                var cfg = SOL_CFG[q.src];
+                if (!cfg) {
+                    mount.innerHTML = head('未收录') +
+                        '<div class="sol-empty" style="margin-top:14px"><span>该来源的题解暂未收录。</span>' +
+                        '<button type="button" class="sol-ai" data-ai>让 AI 讲这题</button></div>';
+                    bindAi(mount);
+                    return;
+                }
                 mount.innerHTML = head('按需加载') +
-                    '<div class="sol-empty" style="margin-top:14px"><span>题解通常带完整代码，先自己写一版；卡住了再加载，别让题解替你思考。</span>' +
-                    '<button type="button" class="sol-ai" data-load-sol>加载题解</button>' +
-                    '<a href="https://blog.dotcpp.com/tijie/p' + encodeURIComponent(q.id) + '/" target="_blank" rel="noopener">去 Dotcpp 看看 ↗</a></div>';
+                    '<div class="sol-empty" style="margin-top:14px"><span>' + cfg.hint + '</span>' +
+                    '<button type="button" class="sol-ai" data-load-sol>' + cfg.loadText + '</button>' +
+                    '<a href="' + LQ.esc(cfg.listUrl(q)) + '" target="_blank" rel="noopener">' + cfg.listText + '</a></div>';
 
                 mount.querySelector('[data-load-sol]').addEventListener('click', function () {
                     var btn = this;
@@ -205,27 +251,29 @@
                         var em = document.querySelector('#sec-sol em');
                         var wrap = document.querySelector('#solWrap');
                         if (!em || !wrap) return;
-                        em.textContent = list.length ? list.length + ' 篇 · 来自 Dotcpp 博客' : '本题暂无收录题解';
+                        em.textContent = list.length ? list.length + ' 篇 · 来自' + cfg.tag : '本题暂无收录题解';
 
                         if (!list.length) {
-                            wrap.innerHTML = '<div class="sol-empty"><span>Dotcpp 题解区里这道题还没有题解，或都被隐藏了。</span>' +
+                            wrap.innerHTML = '<div class="sol-empty"><span>' + cfg.empty + '</span>' +
                                 '<button type="button" class="sol-ai" data-ai>让 AI 讲这题</button>' +
-                                '<a href="https://blog.dotcpp.com/tijie/p' + encodeURIComponent(q.id) + '/" target="_blank" rel="noopener">去题解页看看 ↗</a></div>';
+                                '<a href="' + LQ.esc(cfg.listUrl(q)) + '" target="_blank" rel="noopener">' + cfg.emptyListText + '</a></div>';
                             bindAi(wrap);
                             return;
                         }
 
                         wrap.innerHTML = list.map(function (a) {
+                            var meta = cfg.meta(a).filter(Boolean).map(function (x) {
+                                return '<span>' + LQ.esc(x) + '</span>';
+                            }).join('');
                             return '<article class="sol-item">' +
                                 '<header class="sol-head">' +
                                 '<h4>' + LQ.esc(a.title || '未命名题解') + '</h4>' +
-                                '<div class="sol-meta">' + [a.date, a.likes ? a.likes + ' 赞' : '', a.views ? a.views + ' 浏览' : '']
-                                    .filter(Boolean).map(function (x) { return '<span>' + LQ.esc(x) + '</span>'; }).join('') + '</div>' +
+                                '<div class="sol-meta">' + meta + '</div>' +
                                 '<span class="sol-arrow">展开 ↓</span>' +
                                 '</header>' +
                                 '<div class="sol-body" hidden>' + solText(a.md) + '</div>' +
-                                '<div class="sol-foot"><span>内容来自 Dotcpp 博客，版权归原作者</span>' +
-                                '<a href="https://blog.dotcpp.com/a/' + encodeURIComponent(a.aid) + '" target="_blank" rel="noopener">原文 ↗</a></div>' +
+                                '<div class="sol-foot"><span>' + cfg.foot + '</span>' +
+                                '<a href="' + LQ.esc(cfg.origin(a)) + '" target="_blank" rel="noopener">原文 ↗</a></div>' +
                                 '</article>';
                         }).join('');
 
@@ -245,14 +293,19 @@
 
             LQ.problem(id).then(function (q) {
                 document.title = q.title + ' · 蓝桥真题｜朝云暮辞';
+                var fill = LQ.fill(q);
 
                 // 已读标记
                 var seen = LQ.STORE.get('lq.seen', {}) || {};
                 seen[q.id] = 1;
                 LQ.STORE.set('lq.seen', seen);
 
-                // 面包屑
-                var paper = paperId ? LQ.paper(paperId) : null;
+                // 面包屑：试卷标题优先取单题分片里带的，兜底才查 catalog
+                var NAV = LQ.UNIT_NAV;
+                var navPaper = (NAV && NAV.papers && paperId) ? NAV.papers[paperId] : null;
+                var paper = paperId
+                    ? (navPaper ? { id: paperId, title: navPaper.title } : LQ.paper(paperId))
+                    : null;
                 $('#bc').innerHTML =
                     '<a href="index.html">蓝桥真题</a><span>/</span>' +
                     '<a href="index.html?y=' + encodeURIComponent(q.year) + '">' + LQ.esc(q.year) + '</a><span>/</span>' +
@@ -263,13 +316,13 @@
                     '<span>' + LQ.esc(LQ.numText(q)) + '</span>',
                     '<span>·</span><span>' + LQ.esc(q.year) + '</span>',
                     '<span>·</span>' + LQ.labels.src(q.src)
-                ].join('');
+                ].join('') + (fill.kind ? '<span class="ph-fill">' + LQ.esc(fill.label) + '</span>' : '');
                 $('#phTitle').textContent = q.title;
 
-                // 输入 / 输出卡
+                // 输入 / 输出卡：结果填空题的“输入格式”只是提交说明，不展示双栏
                 var ioIn = (q.sections || []).filter(function (s) { return /^输入(格式)?$/.test(s.h); })[0];
                 var ioOut = (q.sections || []).filter(function (s) { return /^输出(格式)?$/.test(s.h); })[0];
-                if (ioIn || ioOut) {
+                if ((ioIn || ioOut) && fill.kind !== 'result') {
                     $('#ioGrid').innerHTML =
                         '<div class="io-card"><div class="cap">INPUT / 输入</div><div class="io-txt">' +
                         (ioIn ? LQ.md(ioIn.md) : '<span style="color:var(--muted)">原题未单列输入格式</span>') + '</div></div>' +
@@ -334,11 +387,14 @@
                     showSample(0);
                 } else {
                     outlineItems.push(['sec-samples', String(outlineItems.length + 1).padStart(2, '0'), '样例']);
-                    $('#samples').innerHTML = '<div class="sec-title"><span>Samples</span><b>样例</b><span class="sp"></span><em>本题无样例</em></div>' +
+                    $('#samples').innerHTML = '<div class="sec-title"><span>Samples</span><b>样例</b><span class="sp"></span><em>' +
+                        (fill.kind ? fill.label : '本题无样例') + '</em></div>' +
                         '<div class="samples" id="sec-samples"><div class="empty-sample">' +
-                        (q.src === 'luogu'
-                            ? '洛谷页面本身没有给出样例（多为结果填空类题），不是本站漏抓。'
-                            : (q.src === 'lanqiao' ? '蓝桥云课这道题的题面里没有样例，不是本站漏抓。' : '原题未提供样例。')) + '</div></div>';
+                        (fill.kind
+                            ? LQ.esc(fill.reason)
+                            : (q.src === 'luogu'
+                                ? '洛谷页面本身没有给出样例（多为结果填空类题），不是本站漏抓。'
+                                : (q.src === 'lanqiao' ? '蓝桥云课这道题的题面里没有样例，不是本站漏抓。' : '原题未提供样例。'))) + '</div></div>';
                 }
 
                 outlineItems.push(['sec-write', String(outlineItems.length + 1).padStart(2, '0'), '手敲代码']);
@@ -354,7 +410,10 @@
                 $('#sideId').textContent = LQ.numText(q);
                 var infoRows = [
                     ['题号', LQ.esc(LQ.numText(q))],
-                    ['来源', LQ.srcName(q.src)],
+                    ['来源', LQ.srcName(q.src)]
+                ];
+                if (fill.kind) infoRows.push(['题型', fill.label]);
+                infoRows.push(
                     ['首见年份', q.year],
                     ['赛段', (q.stages || []).join(' / ') || '—'],
                     ['科目', parts.subject],
@@ -362,7 +421,7 @@
                     ['难度', q.diff + (q.diffRaw && q.diffRaw !== q.diff ? ' · ' + q.diffRaw : '')],
                     ['通过率', LQ.pct(q.pct) + '（' + LQ.pctName(q.pctFrom) + '）'],
                     ['时限 / 内存', (q.timeLimit || '—') + ' / ' + (q.memLimit || '—')]
-                ];
+                );
                 if (q.tracks && q.tracks.length > 1) infoRows.splice(6, 0, ['赛道', q.tracks.join('、')]);
                 $('#sideBody').innerHTML = '<table class="lq-question-info" aria-label="来源与题目信息"><tbody>' +
                     infoRows.map(function (row) {
@@ -414,13 +473,18 @@
                 // 公式
                 LQ.renderMath($('#main'));
 
-                // 编辑器
-                if (!document.getElementById('practice-host')) LQ.mountEditor({
-                    mount: $('#editorMount'),
-                    key: q.id,
-                    lang: LQ.guessLang(q.tracks),
-                    ephemeral: reviewMode
-                });
+                // 编辑器：代码补全题带入题干源码，并优先选有源码的语言
+                if (!document.getElementById('practice-host')) {
+                    var guessedLang = LQ.guessLang(q.tracks);
+                    var editorLang = fill.langs.length && fill.langs.indexOf(guessedLang) < 0 ? fill.langs[0] : guessedLang;
+                    LQ.mountEditor({
+                        mount: $('#editorMount'),
+                        key: q.id,
+                        lang: editorLang,
+                        starters: fill.starters,
+                        ephemeral: reviewMode
+                    });
+                }
 
                 // AI 助教
                 if (!document.getElementById('practice-host') && window.QuizAI) {
@@ -463,25 +527,49 @@
                     });
                 }
 
-                // 上一题 / 下一题
-                var list;
-                if (paper) {
-                    list = CAT.problems.filter(function (p) { return (p.papers || []).indexOf(paper.id) >= 0; });
+                // 上一题 / 下一题：单题分片已带好位置与邻居，兜底才现算
+                var at, total, prev, next;
+                var entry = NAV ? (paperId && NAV.papers ? NAV.papers[paperId] : NAV.year) : null;
+                if (entry) {
+                    at = (entry.pos || 1) - 1;
+                    total = entry.total || 1;
+                    prev = entry.prev ? { id: entry.prev[0], title: entry.prev[1] } : null;
+                    next = entry.next ? { id: entry.next[0], title: entry.next[1] } : null;
                 } else {
-                    list = CAT.problems.filter(function (p) { return p.year === q.year; });
+                    var list = LQ.catalog().problems.filter(function (p) {
+                        return paper ? (p.papers || []).indexOf(paper.id) >= 0 : p.year === q.year;
+                    });
+                    list.sort(function (a, b) {
+                        return (a.src === b.src ? 0 : a.src === 'dotcpp' ? -1 : 1) ||
+                            String(a.id).replace(/\D/g, '').padStart(6, '0').localeCompare(String(b.id).replace(/\D/g, '').padStart(6, '0'));
+                    });
+                    at = list.map(function (p) { return p.id; }).indexOf(q.id);
+                    total = list.length;
+                    prev = list[at - 1];
+                    next = list[at + 1];
                 }
-                list.sort(function (a, b) {
-                    return (a.src === b.src ? 0 : a.src === 'dotcpp' ? -1 : 1) ||
-                        String(a.id).replace(/\D/g, '').padStart(6, '0').localeCompare(String(b.id).replace(/\D/g, '').padStart(6, '0'));
-                });
-                var at = list.map(function (p) { return p.id; }).indexOf(q.id);
-                var prev = list[at - 1], next = list[at + 1];
                 var qs = (paper ? '&p=' + encodeURIComponent(paper.id) : '') + reviewQuery;
                 $('#navPair').innerHTML =
-                    (prev ? '<a href="problem.html?id=' + encodeURIComponent(prev.id) + qs + '"><span class="k">← 上一题 · ' + (at + 1) + ' / ' + list.length + '</span><span class="t">' + LQ.esc(prev.title) + '</span></a>'
+                    (prev ? '<a href="problem.html?id=' + encodeURIComponent(prev.id) + qs + '"><span class="k">← 上一题 · ' + (at + 1) + ' / ' + total + '</span><span class="t">' + LQ.esc(prev.title) + '</span></a>'
                         : '<a class="ph"><span class="k">← 上一题</span><span class="t">已是本组第一题</span></a>') +
-                    (next ? '<a class="next" href="problem.html?id=' + encodeURIComponent(next.id) + qs + '"><span class="k">' + (at + 2) + ' / ' + list.length + ' · 下一题 →</span><span class="t">' + LQ.esc(next.title) + '</span></a>'
+                    (next ? '<a class="next" href="problem.html?id=' + encodeURIComponent(next.id) + qs + '"><span class="k">' + (at + 2) + ' / ' + total + ' · 下一题 →</span><span class="t">' + LQ.esc(next.title) + '</span></a>'
                         : '<a class="ph next"><span class="k">下一题 →</span><span class="t">已是本组最后一题</span></a>');
+
+                // 空闲预取：上一题/下一题的页面与单题数据，连刷时直接命中 SW 缓存
+                var cp = [];
+                [prev, next].forEach(function (p) {
+                    if (!p) return;
+                    cp.push('data/q/' + encodeURIComponent(p.id) + '.js');
+                    cp.push('problem.html?id=' + encodeURIComponent(p.id) + qs);
+                });
+                LQ.prefetch(cp);
+                // 悬停时立刻补一枪，别等浏览器自己排期
+                Array.prototype.forEach.call($('#navPair').querySelectorAll('a[href]'), function (a) {
+                    a.addEventListener('pointerenter', function () {
+                        var target = new URL(a.href).searchParams.get('id');
+                        if (target) LQ.prefetch(['data/q/' + encodeURIComponent(target) + '.js']);
+                    }, { once: true });
+                });
 
                 if (document.getElementById('practice-host')) {
                     window.practiceQuestion = q;

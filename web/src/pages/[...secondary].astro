@@ -128,7 +128,6 @@ if (!$('#main').length && !heading) body = body.replace(/^<(main|div)\b/, '<$1 i
       </a>
     </nav>
   )}
-  {path === 'problems/lanqiao/index.html' && <nav class="portal-main bank-entry" aria-label="按语言练习"><b>按语言练习</b>{['C/C++','Java','Python','未标注'].map(name=><a href={'bank.html?track='+encodeURIComponent(name)}>{name}</a>)}<a href="bank.html">全部题目 →</a></nav>}
   {desk && <div id="practice-host"><PracticeDesk client:only="vue" /></div>}
   {path === 'problems/lanqiao/bank.html' && <BankFilters client:only="vue" />}
   <Fragment set:html={body} />

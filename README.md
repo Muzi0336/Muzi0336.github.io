@@ -54,13 +54,14 @@ node assets/notices/_build/sync.cjs
 
 ## 部署
 
-站点域名：`https://js.zyyc.cc`。`.github/workflows/site.yml` 在推送或合并到 `main` 时：
+站点域名：`https://js.zyyc.cc`。`.github/workflows/site.yml` 只做自动部署，在推送或合并到 `main` 时：
 
 1. 检查公告归档与索引一致性并运行全部测试。
 2. 执行 Web 检查、生产构建与浏览器测试。
 3. 所有检查通过后上传产物并部署 Pages。
 
-支持手动运行 `deploy`；自动采集独立运行且只创建待人工审核的 PR，不直接写 `main`。
+公告采集不在 Actions 中运行，改为本地手动执行 `node assets/notices/_build/sync.cjs`，
+重建索引并人工审核后再提交。
 详情见 [docs/contest-sync.md](docs/contest-sync.md)。仓库 Pages 设置应选择 `Source: GitHub Actions`，
 自定义域名设为 `js.zyyc.cc`，同时配置 DNS 指向 `Muzi0336.github.io`。
 原始赛事官网清单位于 `assets/data/赛事官网清单.xlsx`，数据源备份位于 `assets/data/contest-sources-backup.xlsx`。

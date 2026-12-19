@@ -453,6 +453,139 @@ body.portal-page.desk-active .topbar {
   resize: vertical;
   white-space: pre;
 }
+.pd .pd-fields textarea:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background: var(--fog);
+}
+.pd .pd-optional {
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 4px;
+}
+.pd .pd-lq-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 2px 0 4px;
+}
+.pd .pd-lq-format summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--blue);
+  user-select: none;
+}
+.pd .pd-lq-format pre {
+  margin: 6px 0 0;
+  padding: 8px 10px;
+  background: var(--fog);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: 12px/1.6 var(--mono), monospace;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 168px;
+  overflow: auto;
+  color: var(--ink);
+}
+.pd .pd-lq-hint {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 7px 10px;
+  background: light-dark(#fdf6e3, var(--accent-soft));
+  border: 1px solid light-dark(#e6d6a4, var(--line));
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: light-dark(#7a5b12, var(--muted));
+}
+.pd .pd-fill-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 7px;
+  border: 1px solid light-dark(#d8cba8, var(--line));
+  border-radius: 999px;
+  font: 600 11px/1.7 var(--mono), monospace;
+  letter-spacing: 0.04em;
+  color: light-dark(#7a5b12, var(--blue));
+  vertical-align: 1px;
+}
+.pd .pd-fill-note {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 9px 11px;
+  background: light-dark(#fbf7ea, var(--accent-soft));
+  border: 1px solid light-dark(#e6d6a4, var(--line));
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: light-dark(#5f4a16, var(--muted));
+}
+.pd .pd-fill-note b {
+  font-family: var(--mono), monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: light-dark(#7a5b12, var(--blue));
+}
+.pd .pd-fill-note .pd-no-stdin {
+  align-self: flex-start;
+}
+.pd .pd-fill-answer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  font-weight: 600;
+  color: light-dark(#4c3b10, var(--ink-2));
+}
+.pd .pd-fill-answer input {
+  flex: 1;
+  min-width: 120px;
+  padding: 5px 8px;
+  border: 1px solid light-dark(#d8cba8, var(--line));
+  border-radius: 5px;
+  background: var(--paper, #fff);
+  font: 13px/1.4 var(--mono), monospace;
+  color: var(--ink);
+}
+.pd .pd-fill-answer small {
+  font-weight: 400;
+  color: var(--muted);
+}
+.pd .pd-no-stdin {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--blue);
+  white-space: nowrap;
+}
+.pd .pd-no-stdin input {
+  accent-color: var(--blue);
+}
+.pd .pd-lq-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.pd .pd-fill-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 2px 0 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.pd .pd-fill-row button {
+  padding: 4px 10px;
+  font-size: 12px;
+}
 .pd .pd-row input:not([type='checkbox']) {
   flex: 1;
   min-width: 90px;

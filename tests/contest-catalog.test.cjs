@@ -112,23 +112,20 @@ test('a dated range does not hide missing fields or unresolved stages in the inf
   assert.equal(information.tracks[0].stages[1].needsReview, true);
 });
 
-test('collect workflow always publishes one unified report with 60-day retention', () => {
+test('workflow only builds and deploys the site', () => {
   const workflow = fs.readFileSync(
     path.join(root, '.github', 'workflows', 'site.yml'),
     'utf8'
   );
-  assert.match(workflow, /node assets\/notices\/_build\/catalog-audit\.cjs/);
-  assert.match(workflow, /node \.github\/scripts\/contest-report\.cjs/);
-  assert.match(workflow, /node \.github\/scripts\/source-schedule\.cjs/);
-  assert.match(workflow, /NOTICE_SOURCE_SCHEDULE: \.cache\/notices\/source-schedule\.json/);
-  for (const batch of ['active-morning', 'active-evening', 'dormant', 'unknown']) {
-    assert.ok(workflow.split(/\r?\n/).some(line => line.trim() === '- ' + batch));
-  }
-  assert.match(workflow, /BATCH: \$\{\{ inputs.task \}\}/);
-  assert.match(workflow, /name: contest-sync-report/);
-  assert.match(workflow, /retention-days: 60/);
-  assert.doesNotMatch(workflow, /name: contest-catalog-gaps/);
-  assert.doesNotMatch(workflow, /name: notice-sync-review/);
+  assert.match(workflow, /node \.github\/scripts\/deploy-state\.cjs/);
+  assert.match(workflow, /\.cache\/web-site/);
+  assert.doesNotMatch(workflow, /node assets\/notices\/_build\/sync\.cjs/);
+  assert.doesNotMatch(workflow, /node assets\/notices\/_build\/catalog-audit\.cjs/);
+  assert.doesNotMatch(workflow, /node \.github\/scripts\/contest-report\.cjs/);
+  assert.doesNotMatch(workflow, /node \.github\/scripts\/source-schedule\.cjs/);
+  assert.doesNotMatch(workflow, /contest-sync-report/);
+  assert.doesNotMatch(workflow, /notice-sync-review/);
+  assert.doesNotMatch(workflow, /workflow_dispatch/);
 });
 
 test('school-level and organizer notices never enter the public competition feed', () => {

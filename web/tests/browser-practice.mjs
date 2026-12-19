@@ -110,6 +110,20 @@ try {
   await btn('测试用例').click();
   await p.locator('.pd-test textarea').nth(1).fill('43');
   await run('print(int(input())+1)', '自定义输出一致');
+  await p.goto('/problems/lanqiao/problem.html?id=lq1630');
+  await p.locator('.pd-meta').waitFor();
+  assert.match(await p.locator('.pd-meta').innerText(), /代码补全填空/);
+  await p.locator('.cm-content').getByText(/int f\(const char\* s1/).waitFor();
+  assert.equal(await p.locator('.pd-samples').count(), 0);
+  assert.equal(await p.getByLabel('无输入直接运行').isChecked(), true);
+  await p.goto('/problems/lanqiao/problem.html?id=lq1018');
+  await p.locator('.pd-meta').waitFor();
+  assert.match(await p.locator('.pd-meta').innerText(), /结果填空/);
+  assert.equal(await p.locator('.pd-test textarea').count(), 0);
+  await p.getByLabel('我的答案').fill('624');
+  await p.goto('/problems/lanqiao/problem.html?id=lq1018');
+  await p.getByLabel('我的答案').waitFor();
+  assert.equal(await p.getByLabel('我的答案').inputValue(), '624');
   await p.goto('/problems/lanqiao/bank.html?track=Java');
   await p.locator('.bank-row').first().waitFor();
   await p.getByLabel('组别', { exact: true }).selectOption('大学B组');
@@ -463,3 +477,4 @@ print(max(0, y - x + 1))
 } finally {
   await browser.close();
 }
+

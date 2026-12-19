@@ -7,9 +7,10 @@
 | 文件 | 体积 | 作用 |
 |---|---|---|
 | `catalog.js` | 290 KB | 轻量索引：15 个年份 + 2 个合集、113 张卷、1393 道题的摘要行 |
+| `q/<id>.js` | 1–12 KB | 单题分片：题面全文 + 上下题位置，题目页只加载自己这一份（`build_units.py` 生成） |
 | `p-<年份届>.js` | 19–325 KB | 按年份分片的题目全文，按需懒加载 |
 | `p-算法模板题.js` / `p-未标年份真题.js` | 201 KB / 38 KB | 两个合集分片，与年份分片同构 |
-| `sol-<年份届>.js` | 19–412 KB | 按年份分片的题解（Dotcpp 博客），仅题目页按年懒加载 |
+| `sol-<年份届>.js` | 19–412 KB | 按年份分片的题解（Dotcpp 博客 + 蓝桥云课用户题解），仅题目页按年懒加载 |
 | `README.md` | — | 本说明 |
 
 全量 JSON 不在站点目录保留；需要离线备份时跑 `source/build/build_layer0.py`，它会把 `problems.json` 写到 `source/` 下。
@@ -60,16 +61,36 @@ python source/build/check_layer0.py   # 校验
 
 ## 题解分片
 
-`source/build/crawl_solutions.py` 抓 `blog.dotcpp.com/tijie/p<题号>/` 的题解列表，再逐篇读 `blog.dotcpp.com/a/<文章 id>` 的正文，按年份写成 `sol-<年份届>.js`：
+题解按年份写成 `sol-<年份届>.js`，题目页按需懒加载（`LQ.loadSol(year)`）。Dotcpp 与云课共用同一分片，键前缀区分：
 
 ```js
-window.LQ_SOL["2026年第十七届"] = { "3351": [ { aid, title, date, likes, views, md } ] }
+window.LQ_SOL["2026年第十七届"] = {
+  "3351": [ { aid, title, date, likes, views, md } ],                                  // Dotcpp，键为纯数字题号
+  "lq89": [ { aid, title, date, likes, views, md, author, lang, source:"lanqiao", url } ] // 云课，键为 lq/lqt+题号
+}
 ```
+
+### Dotcpp 题解（无登录态）
+
+`source/build/crawl_solutions.py` 抓 `blog.dotcpp.com/tijie/p<题号>/` 的题解列表，再逐篇读 `blog.dotcpp.com/a/<文章 id>` 的正文，按年份写成 `sol-<年份届>.js`：
 
 - 每题最多收前 5 篇（列表第一页前 5），单篇正文超过 4000 字截断。
 - 450 道 Dotcpp 题里 345 道有题解，共 1222 篇、约 158 万字；没题解的题在页面上显示「本题暂无收录题解」并给原站题解页链接。
-- 洛谷、云课题不抓题解（洛谷讨论区要登录、内容由前端渲染；云课题解需登录且按题分页），题目页只给原站入口。
+
+### 蓝桥云课题解（需登录态）
+
+`source/build/crawl_cloud_solutions.py` 抓云课 `GET /api/v2/problems/<题号>/questions/?page=1`（接口默认按点赞热度排序），取前 5 篇合并进同一份 `sol-<年份>.js`：
+
+- 云课 questions 接口未登录返回 401，必须带 `lqtoken`。登录态按优先级读取：`--cookie "lqtoken=...; platform=LANQIAO-FE"` → `--cookie-file`（默认仓库根 `.cache/cloud_cookie.txt`，`.cache/` 已被 git 忽略、不提交）→ 环境变量 `LANQIAO_COOKIE`。脚本不硬编码、不打印 cookie。
+- 云课条目键为 `lq<真题题号>` / `lqt<模板题号>`，与题目分片 `p-*.js` 的 `id` 一致；与 Dotcpp 纯数字键共存。`--sample N` 只试跑不写文件；默认增量（已有键跳过），`--force` 先清该年份 `lq*` 旧键再全量重建，`--years 2026` 只抓指定年份。
+- 云课题解是用户 UGC（`type=answer_analysis`），条目含 `author/lang/likes/views/created_at`，原文链接 `https://www.lanqiao.cn/questions/<aid>/`；页面脚注标注「内容来自蓝桥云课用户题解，版权归原作者」。
+- 云课题目页（`src=lanqiao`）不再显示「未收录」，改为与 Dotcpp 一致的「加载云课题解」按需按钮；加载后取 `LQ_SOL[year][q.id]`，无收录时给云课原题链接与 AI 讲解入口。
+
+### 通用说明
+
+- 洛谷题仍不抓题解（讨论区需登录、内容由前端渲染），题目页只给原站入口。
 - 题解正文是纯文本 + 轻量 markdown（围栏代码转 `<pre>`、`#` 行转标题、链接与行内代码保留），版权归原作者，页面附原文链接。
+- **抓取顺序**：先跑 `crawl_solutions.py`（重建 Dotcpp 键），再跑 `crawl_cloud_solutions.py`（合并云课键）；若单独重跑 `crawl_solutions.py` 会覆盖分片里的云课键，需再跑一次云课脚本。
 
 ## 加载方式
 
@@ -114,6 +135,7 @@ note        洛谷"测试数据为洛谷自造"一类声明，无则空串
 4. `diff` 中"入门"是 Dotcpp 原有档位，未并入"简单"。
 5. 3 道 Dotcpp 题站点未给难度，标"未评定"；云课难度是按通过率推算的档位。
 6. 云课 68 道带配图的题已全部本地化；老题里 `RequireFile.do?fid=` 与 `/Users/...` 两张原图上游已 404，改写成文字说明。
+7. 431 道填空题（代码补全 84、结果填空 347）由题面自动识别：题面不显示输入/输出双栏，样例区改为题型说明；代码补全题把「源代码」小节或题目描述里的 `**C**`/`**Java**` 代码块按语言填入编辑器，结果填空题默认「无输入直接运行」，练习台可把最终答案记在本机（`lq.answer.<id>`），不判题。
 
 ## 页面（建在这层数据之上的三层）
 

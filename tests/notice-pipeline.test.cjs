@@ -2272,36 +2272,32 @@ test('review PR body contains field diffs and source evidence, never a timestamp
   assert.match(large, /artifact/);
 });
 
-test('workflow permissions isolate collection from PR writes and pin every action', () => {
+test('deploy workflow keeps collection out and pins every action', () => {
   const directory = path.join(root, '.github', 'workflows');
   assert.deepEqual(fs.readdirSync(directory).filter(name => /\.ya?ml$/.test(name)), ['site.yml']);
   const workflow = fs.readFileSync(path.join(directory, 'site.yml'), 'utf8').replaceAll('\r\n', '\n');
   const triggers = workflow.split('\non:\n')[1].split('\npermissions:')[0];
-  assert.deepEqual(triggers.match(/^  \S.*$/gm), ['  push:', '  workflow_dispatch:']);
+  assert.deepEqual(triggers.match(/^  \S.*$/gm), ['  push:']);
   assert.match(triggers, /push:\n    branches:\n      - main/);
-  assert.match(triggers, /default: check/);
-  const [deploy, collect] = workflow.split('\n  collect:');
-  assert.match(deploy, /github.event_name == 'push' \|\| inputs.task == 'deploy'/);
-  assert.match(deploy, /github.ref == 'refs\/heads\/main'/);
-  assert.match(deploy, /if: \(github.event_name == 'push' \|\| inputs.task == 'deploy'\) && needs.build.outputs.deploy == 'true'/);
-  assert.match(deploy, /npm run test:browser/);
-  assert.match(collect, /github.ref == 'refs\/heads\/main'/);
-  assert.doesNotMatch(collect.split('\n  create-pr:')[0], /: write/);
-  assert.match(collect, /contents: read/);
-  assert.match(collect, /contents: write/);
-  assert.match(collect, /pull-requests: write/);
-  assert.match(collect, /gh pr create/);
-  assert.match(collect, /gh pr edit/);
-  assert.doesNotMatch(collect, /gh pr merge/);
-  assert.match(collect, /required human review/);
-  assert.match(collect, /content-gate\.cjs/);
-  assert.match(collect, /CONTENT_GATE_FAILED/);
-  assert.match(collect, /notice-patch\.cjs/);
-  assert.doesNotMatch(collect, /HEAD:main/);
-  assert.doesNotMatch(deploy, /schedule:/);
-  assert.doesNotMatch(deploy, /sync\.cjs/);
-  assert.doesNotMatch(deploy, /git push/);
+  const [build, deploy] = workflow.split('\n  deploy:');
+  assert.match(build, /name: Check whether Pages must deploy/);
+  assert.match(build, /npm run test:browser/);
+  assert.match(deploy, /if: needs.build.outputs.deploy == 'true'/);
+  assert.match(deploy, /pages: write/);
+  assert.match(deploy, /id-token: write/);
   assert.doesNotMatch(deploy, /contents: write/);
+  for (const banned of [
+    /workflow_dispatch/,
+    /inputs\.task/,
+    /\n  collect:/,
+    /\n  create-pr:/,
+    /sync\.cjs/,
+    /gh pr /,
+    /git push/,
+    /schedule:/
+  ]) {
+    assert.doesNotMatch(workflow, banned);
+  }
   for (const match of workflow.matchAll(/uses:\s+([^\s@]+)@([^\s]+)/g)) {
     assert.match(match[2], /^[0-9a-f]{40}$/, match[1] + ' is not pinned to a commit SHA');
   }

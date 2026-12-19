@@ -28,9 +28,8 @@
 教师赛、非竞赛活动与含“校赛/校内/院赛”的条目不会进入学生竞赛目录。
 
 `assets/notices/_build/catalog-audit.cjs` 审计目录、现有采集中间层与来源缺口，输出
-`.cache/notices/catalog-gaps.json`。GitHub Actions 每次采集都会运行该审计，并将结果合入
-唯一的 `contest-sync-report` artifact，保留 60 天；新增官网来源后，目录项从“官网来源未配置”转入
-启用或禁用来源状态。
+`.cache/notices/catalog-gaps.json`。每次本地采集后都运行该审计；新增官网来源后，目录项从
+“官网来源未配置”转入启用或禁用来源状态。
 审计同时统计赛道日期完整度、通知阶段定位、日期摘录缺口，以及 primary/secondary/repost
 来源数量，便于区分“赛事信息完整”和“只有目录条目”。
 
@@ -39,7 +38,7 @@
 - 每个字段保留来源 URL、原文 `excerpt`、`page` 或 `image`；AI/OCR 证据额外标记提取方式。
 - 交叉核验按赛事、赛道、年度、地区、组别、阶段联合分组；只有两个以上独立来源族给出
   相同值时才标记 `confirmed`。同族重复站点不算独立核验。
-- 每日自动采集先完成全部官网主源；备用源仅在覆盖不足、失败、冲突或显式核验时调度。
+- 采集先完成全部官网主源；备用源仅在覆盖不足、失败、冲突或显式核验时调度。
   已由历史多来源核验过的日期保留在公告档案中，不因停止重复抓取而删除。
 - NCCCu 主源按标题规则过滤宣传大使、承办单位、承办院校、模拟赛、规程复刻、报名提醒、
   校内通知及地区赛/省赛转载；只保留官网完整赛程，以及另有精确时间补充的国赛/决赛或考试通知。
@@ -54,7 +53,7 @@
   悬停/聚焦时暂停。比赛日期范围内统一显示“比赛中”，报名和提交窗口分别显示
   “报名中”“提交中”，公示窗口使用“晋级公示中/获奖公示中/公示中”。
 - 唯一精确的更正/撤回标题可解析到目标公告；歧义关系仍为 `pending-review`。
-- 下载、解析或 OCR 失败不会覆盖已有确认日期；失败状态只写 `.cache`，不生成仅含时间戳的 PR。
+- 下载、解析或 OCR 失败不会覆盖已有确认日期；失败状态只写 `.cache`，不产生仅含时间戳的变更。
 
 ## 来源与安全
 
@@ -74,8 +73,8 @@
 
 ## AI 与 OCR
 
-可选 Secrets：`NOTICE_AI_API_URL`、`NOTICE_AI_API_KEY`、`NOTICE_AI_MODEL`、
-`NOTICE_AI_ALLOWED_HOSTS`。密钥只注入只读采集 job，不写入仓库或日志。
+可选环境变量：`NOTICE_AI_API_URL`、`NOTICE_AI_API_KEY`、`NOTICE_AI_MODEL`、
+`NOTICE_AI_ALLOWED_HOSTS`。密钥只在本地采集时注入进程环境，不写入仓库或日志。
 `NOTICE_OCR_COMMAND` 可替换 OCR 命令；未配置 AI 时按普通解析运行。
 
 AI 生成的目标赛事/赛道必须存在于对应赛事的 `automation.trackTargets`，字段必须与阶段兼容。`excerpt` 必须在
@@ -87,21 +86,19 @@ AI 生成的目标赛事/赛道必须存在于对应赛事的 `automation.trackT
 赛道歧义或同文冲突只保留待审核，不猜测。只有规则未产生结构化事实时才允许调用已配置 AI；
 未设置任何 AI 环境变量时仍可完成采集、多来源比对、归档和 PR 报告。
 
-## 发布流程
+## 采集与发布流程
 
-在 `main` 手动运行 `.github/workflows/site.yml`，选择所需的采集批次。采集 job 仅 `contents: read`；
-PR job 独立拥有 `contents: write` 和 `pull-requests: write`，只提交
-`assets/notices/archive/*.md` 与 `assets/notices/index.json`，并更新固定审核分支
-`automation/notice-sync` 的 PR。patch 生成器会把允许路径中的未跟踪新归档先标记为
-intent-to-add，再生成可应用补丁。
+公告采集已不在 GitHub Actions 中运行，改为本地手动执行：先运行
+`node assets/notices/_build/sync.cjs` 拉取已批准来源，再运行
+`node assets/notices/_build/archive.cjs` 重建索引，检查 `git status` 与审核报告后自行提交。
+采集结果只进工作区，需要人工确认后才会进入 `main`。
 
-推送或合并到 `main` 后自动执行归档检查、测试、Web 构建和浏览器测试，全部成功才部署 Pages；
-也可手动选择 `deploy` 重新部署。自动采集仍只创建人工审核 PR，不直接写 `main`，不定时采集。
+`.github/workflows/site.yml` 只保留自动部署：推送或合并到 `main` 后执行归档检查、测试、
+Web 构建和浏览器测试，全部成功才上传 Pages 产物并部署；产物内容未变化时跳过部署。
 构建使用 `contents: read`，只有部署 job 获得 Pages 写入权限。Actions 依赖固定到 commit SHA。
 
-仓库设置需启用 `Settings -> Actions -> General -> Allow GitHub Actions to create and approve pull requests`
-和 `Settings -> Pages -> Build and deployment -> Source -> GitHub Actions`。保持自定义域为
-`js.zyyc.cc`。域名 DNS 须指向本站 GitHub Pages，并在仓库 Pages 设置中同步配置该自定义域名。
+仓库设置需启用 `Settings -> Pages -> Build and deployment -> Source -> GitHub Actions`。
+保持自定义域为 `js.zyyc.cc`。域名 DNS 须指向本站 GitHub Pages，并在仓库 Pages 设置中同步配置该自定义域名。
 
 ## 本地验收
 
@@ -115,4 +112,4 @@ node .github/scripts/package-site.cjs
 需要更新索引时运行 `node assets/notices/_build/archive.cjs`。临时下载、OCR、日志和报告
 必须位于仓库 `.cache/`，不得把 `_build`、测试、原始文档或截图加入 Pages 产物。
 生产打包会移除 `assets/contests/*.json` 的 `automation` 属性，避免把内部抓取规则和
-固定来源配置发布到 Pages 产物；仓库文件仍保留完整配置供工作流读取。
+固定来源配置发布到 Pages 产物；仓库文件仍保留完整配置供本地采集脚本读取。

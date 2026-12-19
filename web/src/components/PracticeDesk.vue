@@ -40,6 +40,7 @@ import { diagnose, enabled, type AdviceMode, type Finding } from '../data/diagno
 import { markdownToText } from '../data/markdown';
 import { runPython } from '../data/python';
 import { runWandbox } from '../data/wandbox';
+import type { StarterLang } from '../data/lq';
 import CodeDesk from './CodeDesk.vue';
 import AutoDiagnose from './AutoDiagnose.vue';
 import AttemptHistory from './AttemptHistory.vue';
@@ -76,9 +77,12 @@ const sample = ref(0),
   expanded = ref(false),
   input = ref(''),
   expected = ref(''),
-  manual = ref(false);
+  manual = ref(false),
+  noStdin = ref(false);
 const cases = computed(() => info.value?.samples || []),
-  example = computed(() => cases.value[sample.value]);
+  example = computed(() => cases.value[sample.value]),
+  fill = computed(() => info.value?.lqInfo?.fill),
+  fillAnswer = ref('');
 const items = ref<Attempt[]>([]),
   current = ref<Attempt>(),
   review = ref(false),
@@ -186,6 +190,10 @@ async function start() {
   try {
     ratio.value = Math.max(30, Math.min(68, Number(localStorage.getItem('practice.width')) || 46));
   } catch {}
+  // 代码补全题：题干给出的语言优先，当前语言没有对应源码就切到第一个可用语言
+  const st = d.lqInfo?.fill;
+  if (st?.kind === 'code' && st.langs.length && !starterText(lang.value))
+    lang.value = languageForStarter(st.langs[0]);
   await nextTick();
   statement = connectLesson(desk.value!, q.value, () => ask('给我一点思路', 'hint'));
   document.body.classList.add('desk-active');
@@ -196,6 +204,12 @@ async function start() {
   desk.value!.id = 'main';
   if (!cases.value.length) manual.value = true;
   readDraft();
+  if (st?.kind === 'code' && !code.value.trim() && starterText(lang.value)) {
+    code.value = starterText(lang.value);
+    saved.value = '已填入题干代码';
+  }
+  noStdin.value = !!st?.kind;
+  loadAnswer();
   anchor();
   try {
     items.value = attempts(await window.StudyRecords.snapshot(), d.key);
@@ -290,11 +304,50 @@ function edit(text: string) {
   clearTimeout(saveTimer);
   saveTimer = window.setTimeout(flushDraft, 350);
 }
+const STARTER_KEY: Record<Language, StarterLang | ''> = {
+  cpp: 'cpp',
+  c: 'c',
+  java: 'java',
+  python: 'py',
+  csharp: '',
+};
+function starterLang(language: Language) {
+  return STARTER_KEY[language] || '';
+}
+function languageForStarter(starter: StarterLang): Language {
+  return starter === 'py' ? 'python' : starter;
+}
+function starterText(language: Language) {
+  const key = starterLang(language);
+  return key ? fill.value?.starters[key] || '' : '';
+}
+function insertStarter() {
+  const text = starterText(lang.value);
+  if (!text) return;
+  if (!code.value.trim() || confirm('用题干源代码替换当前草稿？'))
+    replace(text);
+}
+function loadAnswer() {
+  try {
+    fillAnswer.value = localStorage.getItem('lq.answer.' + info.value!.id) || '';
+  } catch {
+    fillAnswer.value = '';
+  }
+}
+function saveAnswer() {
+  try {
+    localStorage.setItem('lq.answer.' + info.value!.id, fillAnswer.value);
+  } catch {}
+}
 function changeLanguage(e: Event) {
   flushDraft();
   invalidate();
   lang.value = (e.target as HTMLSelectElement).value as Language;
   readDraft();
+  if (!code.value.trim() && starterText(lang.value)) {
+    code.value = starterText(lang.value);
+    saved.value = '已填入题干代码';
+  }
 }
 function replace(text: string) {
   if (!code.value || confirm('替换当前草稿？')) edit(text);
@@ -303,8 +356,25 @@ function selectCase(i: number, showTest = true) {
   sample.value = Math.max(i, 0);
   manual.value = i < 0;
   expanded.value = false;
+  if (i < 0) {
+    // 首次切到自定义输入时带入当前样例，避免两个空框只能手敲；用户已改则不覆盖。
+    if (!input.value && example.value?.input) input.value = example.value.input;
+    if (!expected.value && example.value?.output) expected.value = example.value.output;
+  }
+  noStdin.value = false;
   invalidate();
   openPanel('测试用例', showTest);
+}
+function fillCurrentSample() {
+  if (!example.value) return;
+  input.value = example.value.input || '';
+  expected.value = example.value.output || '';
+  noStdin.value = false;
+  invalidate();
+}
+function toggleNoStdin(checked: boolean) {
+  noStdin.value = checked;
+  invalidate();
 }
 function copy(text: string) {
   navigator.clipboard
@@ -313,8 +383,9 @@ function copy(text: string) {
     .catch(() => (notice.value = '复制失败，请手动复制'));
 }
 function evidence() {
+  const skipInput = manual.value && noStdin.value;
   return {
-    input: manual.value ? input.value : example.value?.input || '',
+    input: skipInput ? '' : manual.value ? input.value : example.value?.input || '',
     expected: manual.value ? expected.value : example.value?.output || '',
   };
 }
@@ -612,6 +683,7 @@ function jump(line: number) {
           <h1 class="qtitle">{{ info.title }}</h1>
           <div class="pd-meta">
             {{ info.meta }} <span v-if="info.lq && info.contestTrack"> · {{ info.contestTrack }}</span>
+            <b v-if="fill?.label" class="pd-fill-tag">{{ fill.label }}</b>
           </div>
           <div data-slot="stem"></div>
           <div data-slot="io"></div>
@@ -717,7 +789,15 @@ function jump(line: number) {
             <select aria-label="编写语言" :value="lang" :disabled="!!running" @change="changeLanguage">
               <option v-for="(label, l) in languages" :key="l" :value="l">{{ label }}</option></select
             ><small>{{ saved }}</small
-            ><i /><button title="插入模板" aria-label="插入模板" @click="replace(templates[lang])">
+            ><i /><button
+              v-if="fill?.kind === 'code' && fill.langs.length"
+              type="button"
+              title="填入题干源代码"
+              aria-label="填入题干源代码"
+              @click="insertStarter"
+            >
+              <BookOpen /><span>题干代码</span></button
+            ><button title="插入模板" aria-label="插入模板" @click="replace(templates[lang])">
               <FileCode /><span>模板</span></button
             ><button aria-label="复制草稿" title="复制草稿" @click="copy(code)">
               <Copy /><span class="pd-mobile-only">复制</span></button
@@ -756,17 +836,69 @@ function jump(line: number) {
                 @click="selectCase(i)"
               >
                 样例 {{ i + 1 }}</button
-              ><button :aria-pressed="manual" @click="selectCase(-1)">自定义输入</button
+              ><button v-if="fill?.kind !== 'result'" :aria-pressed="manual" @click="selectCase(-1)">自定义输入</button
             ><small>{{ lang === 'python' ? '浏览器运行 · 5 秒' : '在线编译运行 · 约 5–20 秒' }}</small>
             </div>
-            <div class="pd-fields">
+            <div v-if="info.lqInfo" class="pd-lq-panel">
+              <div v-if="fill?.kind" class="pd-fill-note">
+                <b>{{ fill.label }}</b><span>{{ fill.reason }}</span>
+                <label v-if="info.lqInfo.noStdin" class="pd-no-stdin">
+                  <input
+                    type="checkbox"
+                    :checked="noStdin"
+                    @change="toggleNoStdin(($event.target as HTMLInputElement).checked)"
+                  />
+                  无输入直接运行
+                </label>
+                <label v-if="fill.kind === 'result'" class="pd-fill-answer">
+                  <span>我的答案</span>
+                  <input
+                    v-model="fillAnswer"
+                    placeholder="写在这里，只存本机、不判题"
+                    aria-label="我的答案"
+                    @input="saveAnswer"
+                  />
+                  <small>{{ fillAnswer ? '已记在本机' : '便于以后复盘' }}</small>
+                </label>
+              </div>
+              <details v-if="info.lqInfo.inputFormat || info.lqInfo.outputFormat" class="pd-lq-format">
+                <summary>输入 / 输出格式说明</summary>
+                <pre v-if="info.lqInfo.inputFormat">{{ info.lqInfo.inputFormat }}</pre>
+                <pre v-if="info.lqInfo.outputFormat">{{ info.lqInfo.outputFormat }}</pre>
+              </details>
+              <div v-if="info.lqInfo.noStdin && !fill?.kind" class="pd-lq-hint">
+                <span>{{ info.lqInfo.noStdinReason }}</span>
+                <label class="pd-no-stdin">
+                  <input
+                    type="checkbox"
+                    :checked="noStdin"
+                    @change="toggleNoStdin(($event.target as HTMLInputElement).checked)"
+                  />
+                  无输入直接运行
+                </label>
+              </div>
+              <p v-else-if="manual && info.lqInfo.multiGroup && !fill?.kind" class="pd-lq-note">
+                Dotcpp 样例原文可能含空行或多组数据，按原题格式粘贴即可。
+              </p>
+            </div>
+            <div v-if="fill?.kind !== 'result'" class="pd-fields">
               <label
-                >输入<textarea v-if="manual" v-model="input" @input="invalidate" />
-                <pre v-else>{{ example?.input }}</pre></label
+                >输入<textarea
+                  v-if="manual"
+                  v-model="input"
+                  :disabled="noStdin"
+                  :placeholder="noStdin ? '本题无需标准输入，程序直接运行' : '粘贴标准输入（stdin），可留空'"
+                  @input="invalidate"
+                /><pre v-else>{{ example?.input }}</pre></label
               ><label
-                >预期输出<textarea v-if="manual" v-model="expected" @input="invalidate" />
-                <pre v-else>{{ example?.output }}</pre></label
+                >预期输出<small class="pd-optional">可选 · 留空只运行不比对</small
+                ><textarea v-if="manual" v-model="expected" @input="invalidate" /><pre v-else>{{ example?.output }}</pre></label
               >
+            </div>
+            <p v-else class="pd-lq-note">运行只展示输出、不自动比对；把输出填到上面的「我的答案」里方便复盘。</p>
+            <div v-if="manual && example" class="pd-fill-row">
+              <button type="button" @click="fillCurrentSample">填入当前样例</button>
+              <small>把样例输入 / 输出带入下方框，可直接修改后运行</small>
             </div>
             <button v-if="!running" class="pd-primary pd-mobile-only" @click="verify">
               <Play />运行

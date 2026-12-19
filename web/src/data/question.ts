@@ -1,5 +1,6 @@
 import { bankOrder, matchingTracks } from './bank';
 import { languages, type Language } from '../records/practice';
+import { buildLqInfo } from './lq';
 export interface Question {
   id: string;
   title: string;
@@ -43,6 +44,8 @@ export function sampleText(raw: string, dotcpp: boolean) {
   const text = raw.replace(/\r\n/g, '\n');
   return dotcpp && /^[^\n]+(?:\n\n[^\n]+){2,}\n?$/.test(text) ? text.replace(/\n\n/g, '\n') : raw;
 }
+
+// 蓝桥专项纯函数（输入格式、云课示例兜底、填空识别等）见 ./lq.ts。
 export function adapt(q: Question) {
   const lq = location.pathname.includes('/lanqiao/'),
     algorithm = location.pathname.includes('/algorithm/');
@@ -67,6 +70,11 @@ export function adapt(q: Question) {
             : 'cpp'
         : track;
   const single = q.kind === 'single';
+  const rawSamples = q.samples || [];
+  const lqInfo = lq ? buildLqInfo(q, rawSamples) : undefined;
+  const effectiveSamples: NonNullable<Question['samples']> = rawSamples.length
+    ? rawSamples
+    : lqInfo?.fallbackSamples ?? [];
   const rawTitle = single ? document.querySelector('#title')?.textContent : q.title;
   const title = rawTitle || q.title || id;
   const group = lq ? '蓝桥杯' : algorithm ? '算法练习' : '计挑赛 · ' + languages[track];
@@ -98,13 +106,14 @@ export function adapt(q: Question) {
     prev: order?.prev ?? links[0]?.getAttribute('href'),
     next: order?.next ?? links[1]?.getAttribute('href'),
     source: source && /^https?:\/\//.test(source) ? source : '',
-    samples: (q.samples || []).map((s) => ({
+    samples: effectiveSamples.map((s) => ({
       rawIn: s.in ?? s.input ?? '',
       rawOut: s.out ?? s.output ?? '',
       input: sampleText(s.in ?? s.input ?? '', q.src === 'dotcpp'),
       output: sampleText(s.out ?? s.output ?? '', q.src === 'dotcpp'),
       why: s.why,
     })),
+    lqInfo,
   };
 }
 // Move live lesson nodes, retaining their original copy, reveal and quiz handlers.

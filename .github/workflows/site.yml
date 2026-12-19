@@ -1,35 +1,20 @@
-name: Site operations
-run-name: ${{ github.event_name == 'push' && 'deploy' || inputs.task }} · ${{ github.ref_name }}
+name: Deploy site
+run-name: deploy · ${{ github.ref_name }}
 
 on:
   push:
     branches:
       - main
-  workflow_dispatch:
-    inputs:
-      task:
-        description: Check site, deploy reviewed main, or collect a notice batch on main
-        required: true
-        type: choice
-        default: check
-        options:
-          - check
-          - deploy
-          - active-morning
-          - active-evening
-          - dormant
-          - unknown
 
 permissions:
   contents: read
 
 concurrency:
-  group: ${{ inputs.task == 'check' && github.run_id || (github.event_name == 'push' || inputs.task == 'deploy') && 'pages' || 'notice-collection' }}
+  group: pages
   cancel-in-progress: false
 
 jobs:
   build:
-    if: inputs.task == 'check' || ((github.event_name == 'push' || inputs.task == 'deploy') && github.ref == 'refs/heads/main')
     outputs:
       deploy: ${{ steps.deploy-check.outputs.needed }}
     runs-on: ubuntu-latest
@@ -60,7 +45,6 @@ jobs:
 
       - name: Check whether Pages must deploy
         id: deploy-check
-        if: github.event_name == 'push' || inputs.task == 'deploy'
         run: node .github/scripts/deploy-state.cjs
 
       - name: Upload Pages artifact
@@ -71,7 +55,7 @@ jobs:
 
   deploy:
     needs: build
-    if: (github.event_name == 'push' || inputs.task == 'deploy') && needs.build.outputs.deploy == 'true'
+    if: needs.build.outputs.deploy == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -85,225 +69,3 @@ jobs:
       - name: Deploy reviewed Pages artifact
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
-
-  collect:
-    if: github.ref == 'refs/heads/main' && contains(fromJSON('["active-morning","active-evening","dormant","unknown"]'), inputs.task)
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    outputs:
-      changed: ${{ steps.review.outputs.changed }}
-    permissions:
-      contents: read
-    steps:
-      - name: Check out main without write credentials
-        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
-        with:
-          ref: ${{ github.sha }}
-          fetch-depth: 1
-          persist-credentials: false
-
-      - name: Set up Node.js
-        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
-        with:
-          node-version: '24'
-
-      - name: Install bounded PDF and OCR helpers
-        run: |
-          sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-chi-sim
-
-      - name: Restore official source discovery cache
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: .cache/notices/discovery/search
-          key: official-source-discovery-${{ github.run_id }}
-          restore-keys: |
-            official-source-discovery-
-
-      - name: Discover missing official contest sources
-        id: discovery
-        if: inputs.task == 'active-morning'
-        continue-on-error: true
-        shell: bash
-        run: |
-          set -euo pipefail
-          OFFSET=$(( (${GITHUB_RUN_NUMBER:-1} * 17) % 99 ))
-          ENGINES=(360 sogou)
-          ENGINE=${ENGINES[$(( ${GITHUB_RUN_NUMBER:-1} % ${#ENGINES[@]} ))]}
-          node .github/scripts/discover-contest-sources.cjs \
-            --limit 18 --offset "$OFFSET" --engine "$ENGINE" \
-            --delay-ms 800 --search-attempts 1
-
-      - name: Discover official links from public contest leads
-        id: lead-discovery
-        if: inputs.task == 'active-morning'
-        continue-on-error: true
-        shell: bash
-        run: |
-          set -euo pipefail
-          node .github/scripts/discover-contest-leads.cjs \
-            --max-pages 12 --threshold 64 --lead-threshold 0.75 \
-            --delay-ms 300 --timeout-ms 15000
-
-      - name: Select today's notice source batch
-        id: source-schedule
-        env:
-          BATCH: ${{ inputs.task }}
-        run: node .github/scripts/source-schedule.cjs --batch "$BATCH" --output .cache/notices/source-schedule.json
-
-      - name: Collect and validate official notices
-        id: sync
-        env:
-          NOTICE_DOWNLOAD_DOCUMENTS: '1'
-          NOTICE_OCR: '1'
-          NOTICE_AI_API_URL: ${{ secrets.NOTICE_AI_API_URL }}
-          NOTICE_AI_API_KEY: ${{ secrets.NOTICE_AI_API_KEY }}
-          NOTICE_AI_MODEL: ${{ secrets.NOTICE_AI_MODEL }}
-          NOTICE_AI_ALLOWED_HOSTS: ${{ secrets.NOTICE_AI_ALLOWED_HOSTS }}
-          NOTICE_SOURCE_SCHEDULE: .cache/notices/source-schedule.json
-        run: node assets/notices/_build/sync.cjs
-
-      - name: Resolve review changes
-        id: review
-        if: always()
-        env:
-          SYNC_CHANGED: ${{ steps.sync.outputs.changed }}
-          DISCOVERY_CHANGED: ${{ steps.discovery.outputs.changed }}
-        run: |
-          changed=false
-          if [ "$SYNC_CHANGED" = "true" ] || [ "$DISCOVERY_CHANGED" = "true" ]; then changed=true; fi
-          echo "changed=$changed" >> "$GITHUB_OUTPUT"
-
-      - name: Rebuild derived notice index
-        if: steps.review.outputs.changed == 'true'
-        run: node assets/notices/_build/archive.cjs
-
-      - name: Audit contest catalog coverage
-        if: always()
-        run: node assets/notices/_build/catalog-audit.cjs --output .cache/notices/catalog-gaps.json --summary "$GITHUB_STEP_SUMMARY"
-
-      - name: Run tests before publishing a review PR
-        if: steps.review.outputs.changed == 'true'
-        run: node --test tests/*.test.cjs
-
-      - name: Build review patch
-        if: steps.review.outputs.changed == 'true'
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p .cache/notices
-          node .github/scripts/notice-patch.cjs --output .cache/notices/notice-sync.patch
-
-      - name: Build unified contest report
-        if: always()
-        run: node .github/scripts/contest-report.cjs --output .cache/notices/contest-report.json
-
-      - name: Verify unified contest report
-        if: steps.review.outputs.changed == 'true'
-        run: node .github/scripts/notice-pr.cjs --check-report --report .cache/notices/contest-report.json
-
-      - name: Upload unified contest report
-        if: always() && hashFiles('.cache/notices/contest-report.json') != ''
-        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
-        with:
-          name: contest-sync-report
-          path: |
-            .cache/notices/notice-sync.patch
-            .cache/notices/contest-report.json
-            .cache/notices/source-discovery.json
-            .cache/notices/source-discovery-leads.json
-            .cache/notices/source-schedule.json
-            .cache/notices/content-gate.json
-          if-no-files-found: error
-          retention-days: 60
-
-  create-pr:
-    needs: collect
-    if: needs.collect.outputs.changed == 'true'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      pull-requests: write
-    steps:
-      - name: Check out main for PR branch only
-        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
-        with:
-          ref: ${{ github.sha }}
-          fetch-depth: 1
-          persist-credentials: true
-
-      - name: Set up Node.js
-        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
-        with:
-          node-version: '24'
-
-      - name: Download unified contest report and patch
-        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
-        with:
-          name: contest-sync-report
-          path: .cache/notices
-
-      - name: Apply and verify review patch
-        shell: bash
-        run: |
-          set -euo pipefail
-          git apply --index .cache/notices/notice-sync.patch
-          if git diff --cached --name-only | grep -Ev '^(assets/notices/(archive/[^/]+\.md|index\.json|index/(contests|notices)/[a-z0-9][a-z0-9._-]*\.json|materials/[a-f0-9]{64}\.json)|assets/contests/[a-z0-9][a-z0-9._-]*\.json)$'; then
-            echo "Review patch contains files outside notice data." >&2
-            exit 1
-          fi
-          if git diff --cached --diff-filter=M --name-only | grep '^assets/contests/'; then
-            echo "Review patch must not overwrite existing contest configs." >&2
-            exit 1
-          fi
-          if git diff --cached --summary | grep -E 'mode 120000|create mode 160000'; then
-            echo "Review patch contains a symlink, submodule, or non-regular entry." >&2
-            exit 1
-          fi
-          node .github/scripts/notice-pr.cjs --check-report --report .cache/notices/contest-report.json
-          node .github/scripts/notice-pr.cjs --output .cache/notices/pr-body.md --report .cache/notices/contest-report.json
-          if ! node .github/scripts/content-gate.cjs --output .cache/notices/content-gate.json; then
-            echo "CONTENT_GATE_FAILED=true" >> "$GITHUB_ENV"
-            echo "::warning::Content gate blocked automatic merge; review the PR manually."
-          fi
-
-      - name: Commit review branch and open or update PR
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BRANCH: automation/notice-sync
-        shell: bash
-        run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -C "$BRANCH"
-          git commit -m "chore: prepare official contest source review"
-          EXPECTED="$(git ls-remote --heads origin "refs/heads/$BRANCH" | awk '{print $1}')"
-          if [ -n "$EXPECTED" ]; then
-            git push --force-with-lease="refs/heads/$BRANCH:$EXPECTED" \
-              origin "HEAD:refs/heads/$BRANCH"
-          else
-            git push origin "HEAD:refs/heads/$BRANCH"
-          fi
-          PR_NUMBER="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
-          if [ -n "$PR_NUMBER" ]; then
-            gh pr edit "$PR_NUMBER" \
-              --title "chore: review official contest sources and notices" \
-              --body-file .cache/notices/pr-body.md
-          else
-            gh pr create \
-              --base main \
-              --head "$BRANCH" \
-              --title "chore: review official contest sources and notices" \
-              --body-file .cache/notices/pr-body.md
-            PR_NUMBER="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
-          fi
-          if [ -z "$PR_NUMBER" ]; then
-            echo "Unable to resolve the review pull request number." >&2
-            exit 1
-          fi
-          if [ "${CONTENT_GATE_FAILED:-false}" = "true" ]; then
-            echo "Content gate failed. PR created or updated for manual review." >&2
-          else
-            echo "Content gate passed. PR remains open for required human review."
-          fi
