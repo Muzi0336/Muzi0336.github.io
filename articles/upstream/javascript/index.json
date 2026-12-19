@@ -1,0 +1,237 @@
+{
+  "id": "javascript",
+  "name": "JavaScript 语言",
+  "topic": "Web 前端",
+  "summary": "语法、函数、对象与内建类型，从 MDN 中文文档导入。",
+  "mode": "full-text",
+  "language": "zh-CN",
+  "href": "/tutorials/javascript/index.html",
+  "upstream": {
+    "id": "mdn",
+    "name": "MDN Web Docs",
+    "home": "https://developer.mozilla.org/",
+    "license": "CC-BY-SA-2.5-or-later",
+    "licenseUrl": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license",
+    "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+    "scope": "文档正文；页面内示例代码按 MDN 说明单独标注",
+    "copyrightUrl": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license"
+  },
+  "chapters": [
+    {
+      "slug": "guide-introduction",
+      "title": "JavaScript 指南：介绍",
+      "file": "01-guide-introduction.md",
+      "order": 1,
+      "lang": "zh-CN",
+      "href": "/tutorials/javascript/guide-introduction.html",
+      "summary": "你应该已经掌握哪些知识？ 本指南假设你已经掌握了以下基础技能： - 对互联网和万维网（WWWhttps://developer.mozilla.org/zh-CN/docs/Glossary/",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Introduction",
+        "revision": "page@2026-12-19",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:03:12.697Z"
+      }
+    },
+    {
+      "slug": "statement-let",
+      "title": "let：块级作用域声明",
+      "file": "02-statement-let.md",
+      "order": 2,
+      "lang": "zh-CN",
+      "href": "/tutorials/javascript/statement-let.html",
+      "summary": "尝试一下 let x = 1; if x === 1 { let x = 2; console.logx; // Expected output: 2 } console.logx; // E",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/let",
+        "revision": "page@2026-12-19",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:03:13.528Z"
+      }
+    },
+    {
+      "slug": "global-array",
+      "title": "Array：数组对象",
+      "file": "03-global-array.md",
+      "order": 3,
+      "lang": "zh-CN",
+      "href": "/tutorials/javascript/global-array.html",
+      "summary": "描述 在 JavaScript 中，数组不是原始类型https://developer.mozilla.org/zh-CN/docs/Glossary/Primitive，而是具有以下核心特征",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array",
+        "revision": "page@2026-12-18",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:03:14.074Z"
+      }
+    },
+    {
+      "slug": "guide-grammar-and-types",
+      "title": "JavaScript 指南：语法与数据类型",
+      "file": "04-guide-grammar-and-types.md",
+      "order": 4,
+      "lang": "zh-CN",
+      "href": "/tutorials/javascript/guide-grammar-and-types.html",
+      "summary": "基础 JavaScript 的大部分语法从 Java、C 和 C++ 借鉴而来，但同时也受到 Awk、Perl 和 Python 的影响。 JavaScript 是区分大小写的，并使用 Uni",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Grammar_and_types",
+        "revision": "page@2026-12-19",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:34:51.927Z"
+      }
+    },
+    {
+      "slug": "guide-control-flow",
+      "title": "JavaScript 指南：控制流与错误处理",
+      "file": "05-guide-control-flow.md",
+      "order": 5,
+      "lang": "zh-CN",
+      "href": "/tutorials/javascript/guide-control-flow.html",
+      "summary": "块语句 最基本的语句是用于组合语句的块语句。块由一对花括号界定： { statement1; statement2; // … statementN; } 示例 块语句通常用于控制流语句（if",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+        "revision": "page@2026-12-19",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:34:53.500Z"
+      }
+    },
+    {
+      "slug": "guide-functions",
+      "title": "JavaScript 指南：函数",
+      "file": "06-guide-functions.md",
+      "order": 6,
+      "lang": "zh-CN",
+      "href": "/tutorials/javascript/guide-functions.html",
+      "summary": "函数声明 一个函数定义（也称为函数声明，或函数语句）由 functionhttps://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Refe",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Functions",
+        "revision": "page@2026-12-19",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:34:55.212Z"
+      }
+    },
+    {
+      "slug": "guide-working-with-objects",
+      "title": "JavaScript 指南：使用对象",
+      "file": "07-guide-working-with-objects.md",
+      "order": 7,
+      "lang": "zh-CN",
+      "href": "/tutorials/javascript/guide-working-with-objects.html",
+      "summary": "对象概述 javascript 中的对象 物体，和其他编程语言中的对象一样，可以比照现实生活中的对象 物体 来理解它。javascript 中对象 物体 的概念可以比照着现实生活中实实在在的物",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Working_with_objects",
+        "revision": "page@2026-12-19",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:34:57.432Z"
+      }
+    },
+    {
+      "slug": "statement-const",
+      "title": "const：常量声明",
+      "file": "08-statement-const.md",
+      "order": 8,
+      "lang": "zh-CN",
+      "href": "/tutorials/javascript/statement-const.html",
+      "summary": "尝试一下 const number = 42; try { number = 99; } catch err { console.logerr; // Expected output: Typ",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/const",
+        "revision": "page@2026-12-19",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:34:59.434Z"
+      }
+    },
+    {
+      "slug": "global-promise",
+      "title": "Promise：异步结果对象",
+      "file": "09-global-promise.md",
+      "order": 9,
+      "lang": "zh-CN",
+      "href": "/tutorials/javascript/global-promise.html",
+      "summary": "描述 一个 Promise 是一个代理，它代表一个在创建 promise 时不一定已知的值。它允许你将处理程序与异步操作的最终成功值或失败原因关联起来。这使得异步方法可以像同步方法一样返回值：",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+        "revision": "page@2026-12-18",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:35:01.596Z"
+      }
+    },
+    {
+      "slug": "global-object",
+      "title": "Object：对象构造函数",
+      "file": "10-global-object.md",
+      "order": 10,
+      "lang": "zh-CN",
+      "href": "/tutorials/javascript/global-object.html",
+      "summary": "描述 在 JavaScript 中，几乎所有的对象https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Data_stru",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object",
+        "revision": "page@2026-12-18",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:35:03.286Z"
+      }
+    },
+    {
+      "slug": "global-string",
+      "title": "String：字符串对象",
+      "file": "11-global-string.md",
+      "order": 11,
+      "lang": "zh-CN",
+      "href": "/tutorials/javascript/global-string.html",
+      "summary": "描述 字符串对于保存可以以文本形式表示的数据很有用。一些最常用的字符串操作是检查它们的长度https://developer.mozilla.org/zh-CN/docs/Web/JavaSc",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String",
+        "revision": "page@2026-12-18",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:35:04.204Z"
+      }
+    },
+    {
+      "slug": "arrow-functions",
+      "title": "箭头函数表达式",
+      "file": "12-arrow-functions.md",
+      "order": 12,
+      "lang": "zh-CN",
+      "href": "/tutorials/javascript/arrow-functions.html",
+      "summary": "尝试一下 const materials = \"Hydrogen\", \"Helium\", \"Lithium\", \"Beryllium\"; console.logmaterials.mapmat",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/Arrow_functions",
+        "revision": "page@2026-12-19",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:35:06.451Z"
+      }
+    }
+  ]
+}

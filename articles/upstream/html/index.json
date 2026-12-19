@@ -1,0 +1,237 @@
+{
+  "id": "html",
+  "name": "HTML 结构",
+  "topic": "Web 前端",
+  "summary": "元素、语义与文档结构，从 MDN 中文文档导入。",
+  "mode": "full-text",
+  "language": "zh-CN",
+  "href": "/tutorials/html/index.html",
+  "upstream": {
+    "id": "mdn",
+    "name": "MDN Web Docs",
+    "home": "https://developer.mozilla.org/",
+    "license": "CC-BY-SA-2.5-or-later",
+    "licenseUrl": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license",
+    "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+    "scope": "文档正文；页面内示例代码按 MDN 说明单独标注",
+    "copyrightUrl": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license"
+  },
+  "chapters": [
+    {
+      "slug": "html-overview",
+      "title": "HTML：超文本标记语言",
+      "file": "01-html-overview.md",
+      "order": 1,
+      "lang": "zh-CN",
+      "href": "/tutorials/html/html-overview.html",
+      "summary": "主要资源 HTML 介绍 如果你是 Web 开发新手，请务必阅读我们的 HTML 基础https://developer.mozilla.org/zh-CN/docs/Learn_web_de",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/HTML",
+        "revision": "page@2026-12-18",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:01:59.343Z"
+      }
+    },
+    {
+      "slug": "element-a",
+      "title": "a：锚元素",
+      "file": "02-element-a.md",
+      "order": 2,
+      "lang": "zh-CN",
+      "href": "/tutorials/html/element-a.html",
+      "summary": "尝试一下 <p你可以通过这些联系方式找到小明：</p <ul <li<a href=\"https://example.com\"网站</a</li <li<a href=\"mailto:m.bl",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/a",
+        "revision": "page@2026-12-18",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:01:08.016Z"
+      }
+    },
+    {
+      "slug": "element-img",
+      "title": "img：图像嵌入元素",
+      "file": "03-element-img.md",
+      "order": 3,
+      "lang": "zh-CN",
+      "href": "/tutorials/html/element-img.html",
+      "summary": "尝试一下 <img class=\"fit-picture\" src=\"/shared-assets/images/examples/grapefruit-slice.jpg\" alt=\"葡萄柚",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/img",
+        "revision": "page@2026-12-18",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:02:00.335Z"
+      }
+    },
+    {
+      "slug": "element-div",
+      "title": "div：内容分区元素",
+      "file": "04-element-div.md",
+      "order": 4,
+      "lang": "zh-CN",
+      "href": "/tutorials/html/element-div.html",
+      "summary": "尝试一下 <div class=\"warning\" <img src=\"/shared-assets/images/examples/leopard.jpg\" alt=\"An intimida",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/div",
+        "revision": "page@2026-12-18",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:34:06.133Z"
+      }
+    },
+    {
+      "slug": "element-span",
+      "title": "span：内容 span 元素",
+      "file": "05-element-span.md",
+      "order": 5,
+      "lang": "zh-CN",
+      "href": "/tutorials/html/element-span.html",
+      "summary": "尝试一下 <p Add the <span class=\"ingredient\"basil</span, <span class=\"ingredient\"pine nuts</span and",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/span",
+        "revision": "page@2026-12-18",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:34:06.811Z"
+      }
+    },
+    {
+      "slug": "element-ul",
+      "title": "ul：无序列表元素",
+      "file": "06-element-ul.md",
+      "order": 6,
+      "lang": "zh-CN",
+      "href": "/tutorials/html/element-ul.html",
+      "summary": "尝试一下 <ul <liMilk</li <li Cheese <ul <liBlue cheese</li <liFeta</li </ul </li </ul li { list-styl",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/ul",
+        "revision": "page@2026-12-18",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:34:08.033Z"
+      }
+    },
+    {
+      "slug": "element-table",
+      "title": "table：表格元素",
+      "file": "07-element-table.md",
+      "order": 7,
+      "lang": "zh-CN",
+      "href": "/tutorials/html/element-table.html",
+      "summary": "尝试一下 <table <caption Front-end web developer course 2021 </caption <thead <tr <th scope=\"col\"Per",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/table",
+        "revision": "page@2026-12-18",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:34:08.988Z"
+      }
+    },
+    {
+      "slug": "element-form",
+      "title": "form：表单元素",
+      "file": "08-element-form.md",
+      "order": 8,
+      "lang": "zh-CN",
+      "href": "/tutorials/html/element-form.html",
+      "summary": "尝试一下 <form action=\"\" method=\"get\" class=\"form-example\" <div class=\"form-example\" <label for=\"nam",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/form",
+        "revision": "page@2026-12-18",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:34:12.114Z"
+      }
+    },
+    {
+      "slug": "element-input",
+      "title": "input：输入元素",
+      "file": "09-element-input.md",
+      "order": 9,
+      "lang": "zh-CN",
+      "href": "/tutorials/html/element-input.html",
+      "summary": "尝试一下 <label for=\"name\"名称（4~8 个字符）：</label <input type=\"text\" id=\"name\" name=\"name\" required minl",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/input",
+        "revision": "page@2026-12-18",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:34:16.367Z"
+      }
+    },
+    {
+      "slug": "element-button",
+      "title": "button：按钮元素",
+      "file": "10-element-button.md",
+      "order": 10,
+      "lang": "zh-CN",
+      "href": "/tutorials/html/element-button.html",
+      "summary": "属性 该元素包含全局属性https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Global_attributes. autof",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/button",
+        "revision": "page@2026-12-18",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:34:18.443Z"
+      }
+    },
+    {
+      "slug": "element-head",
+      "title": "head：文档元数据容器",
+      "file": "11-element-head.md",
+      "order": 11,
+      "lang": "zh-CN",
+      "href": "/tutorials/html/element-head.html",
+      "summary": "属性 该元素包含全局属性https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Global_attributes。 profi",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/head",
+        "revision": "page@2026-12-18",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:34:20.318Z"
+      }
+    },
+    {
+      "slug": "global-attributes",
+      "title": "全局属性",
+      "file": "12-global-attributes.md",
+      "order": 12,
+      "lang": "zh-CN",
+      "href": "/tutorials/html/global-attributes.html",
+      "summary": "全局属性列表 accesskeyhttps://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Global_attributes/ac",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Global_attributes",
+        "revision": "page@2026-12-19",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:34:22.451Z"
+      }
+    }
+  ]
+}

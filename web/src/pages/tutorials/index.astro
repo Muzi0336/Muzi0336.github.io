@@ -1,0 +1,98 @@
+---
+import ChapterMark from '../../components/ChapterMark.astro';
+import Site from '../../layouts/Site.astro';
+import {
+  languageName,
+  upstreamChapterCount,
+  upstreamCourseCount,
+  upstreamCourses,
+  upstreamExternal,
+  upstreamNotice,
+} from '../../data/upstream';
+import '../../styles/secondary.css';
+import '../../styles/upstream.css';
+
+const number = (value: number) => value.toLocaleString('zh-CN');
+const licenses = [...new Set(upstreamCourses.map((course) => course.upstream.license))];
+const languages = [...new Set(upstreamCourses.flatMap((course) => course.chapters.map((chapter) => chapter.lang)))];
+---
+
+<Site
+  title="上游教程"
+  section="研习录"
+  bodyClass="secondary upstream-page"
+  credit={{
+    description: '正文来自 MDN、Python 官方文档、cppreference 与 Microsoft Learn，按各自许可证分发；仓库的 MIT License 不覆盖这些内容。',
+    links: [
+      ['研习录', '/knowledge.html#tutorials'],
+      ['算法题库', '/contests.html#papers'],
+      ['AI问学', '/ai.html'],
+    ],
+    bottom: '读正文，也读来源。',
+  }}
+>
+  <header class="page-mast secondary-mast upstream-mast">
+    <div>
+      <p class="edition"><a href="/knowledge.html#tutorials">研习录</a> / 上游教程</p>
+      <h1>上游教程</h1>
+      <p class="upstream-lede">
+        {upstreamCourseCount} 门课、{number(upstreamChapterCount)} 篇正文，全部来自原始发布方。每篇都标注上游名称、原文链接、页面版本与许可证，站内只做格式转换。
+      </p>
+    </div>
+    <ChapterMark kind="study" />
+  </header>
+
+  <section class="portal-section" aria-labelledby="coursesTitle">
+    <div class="section-heading">
+      <div>
+        <h2 id="coursesTitle">课程</h2>
+      </div>
+      <span class="text-link">{languages.map((lang) => languageName(lang)).join(' / ')}</span>
+    </div>
+    <ul class="upstream-cards">
+      {upstreamCourses.map((course) => (
+        <li class="upstream-card" data-course={course.id}>
+          <a href={course.href}>
+            <span class="upstream-card-meta">
+              <span>{course.topic}</span>
+              <span>{course.chapterCount} 篇</span>
+              <span>{course.upstream.name}</span>
+            </span>
+            <b>{course.name}</b>
+            <span class="upstream-card-summary">{course.summary}</span>
+            <span class="upstream-license">{course.upstream.license}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    {upstreamExternal.map((course) => (
+      <p class="upstream-external" data-external={course.id}>
+        <b>{course.name}</b>：{course.note}{' '}
+        <a href={course.href} target="_blank" rel="noopener noreferrer">前往 {course.upstream.name} ↗</a>
+      </p>
+    ))}
+  </section>
+
+  <section class="portal-section upstream-rules" aria-label="导入规则">
+    <div>
+      <h2>来源与署名</h2>
+      <p>
+        正文由导入脚本从上游公开页面取回，写入 <code>articles/upstream/</code>；frontmatter 记录原文地址、页面版本、许可证与署名文字。
+      </p>
+    </div>
+    <div>
+      <h2>语言</h2>
+      <p>
+        中文页优先，缺译时回退英文，章节页会标注实际语言。cppreference 中文站拒绝脚本抓取，因此 C 与 C++ 参考只有英文。
+      </p>
+    </div>
+    <div>
+      <h2>许可证</h2>
+      <p>
+        当前涉及 {licenses.join('、')}。正文按相同许可证发布，修改情况在每页底部注明；详见 <code>articles/upstream/_licenses/</code>。
+      </p>
+    </div>
+  </section>
+
+  <p class="portal-section upstream-notice">{upstreamNotice}</p>
+</Site>

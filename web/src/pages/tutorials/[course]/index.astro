@@ -1,0 +1,81 @@
+---
+import ChapterMark from '../../../components/ChapterMark.astro';
+import Site from '../../../layouts/Site.astro';
+import { languageName, upstreamCourses } from '../../../data/upstream';
+import '../../../styles/secondary.css';
+import '../../../styles/upstream.css';
+
+export function getStaticPaths() {
+  return upstreamCourses.map((course) => ({ params: { course: course.id }, props: { course } }));
+}
+
+const { course } = Astro.props;
+const { upstream } = course;
+---
+
+<Site
+  title={`${course.name} · 上游教程`}
+  section="研习录"
+  bodyClass="secondary upstream-page"
+  credit={{
+    description: `本课正文来自 ${upstream.name}，按 ${upstream.license} 分发并保留署名；仓库的 MIT License 不覆盖这些内容。`,
+    links: [
+      ['上游教程', '/tutorials/index.html'],
+      ['研习录', '/knowledge.html#tutorials'],
+      ['AI问学', '/ai.html'],
+    ],
+    bottom: '先读原文，再看站内版。',
+  }}
+>
+  <header class="page-mast secondary-mast upstream-mast">
+    <div>
+      <p class="edition">
+        <a href="/knowledge.html#tutorials">研习录</a> / <a href="/tutorials/index.html">上游教程</a> / {course.name}
+      </p>
+      <h1>{course.name}</h1>
+      <p class="upstream-lede">{course.summary}</p>
+      <div class="upstream-course-meta">
+        <span>上游 <b>{upstream.name}</b></span>
+        <span>许可证 <b>{upstream.license}</b></span>
+        <span>正文 <b>{course.chapterCount} 篇</b></span>
+        <span>语言 <b>{[...new Set(course.chapters.map((chapter) => languageName(chapter.lang)))].join(' / ')}</b></span>
+      </div>
+    </div>
+    <ChapterMark kind="study" />
+  </header>
+
+  <section class="portal-section" aria-labelledby="chaptersTitle">
+    <div class="section-heading">
+      <div>
+        <h2 id="chaptersTitle">章节</h2>
+      </div>
+      <a class="text-link" href={upstream.home} target="_blank" rel="noopener noreferrer">上游首页 ↗</a>
+    </div>
+    <ol class="upstream-chapters">
+      {course.chapters.map((chapter) => (
+        <li>
+          <a href={chapter.href}>
+            <span class="order">{String(chapter.order).padStart(2, '0')}</span>
+            <span>{chapter.title}</span>
+            <span class="lang">{languageName(chapter.lang)}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="portal-section">
+    <div class="upstream-source-box">
+      <b>来源与许可证</b>
+      <p>
+        正文取自 {upstream.name}（{upstream.license}），署名：{upstream.attribution}。站内版本只做格式转换（HTML → Markdown → 页面），
+        未改写技术内容；修改情况已在每篇正文的元信息中标注。
+      </p>
+      <ul>
+        <li><a href={upstream.copyrightUrl} target="_blank" rel="noopener noreferrer">上游版权与许可说明 ↗</a></li>
+        <li><a href={upstream.licenseUrl} target="_blank" rel="noopener noreferrer">许可证全文 ↗</a></li>
+      </ul>
+      <p>覆盖范围：{upstream.scope}。许可证副本随内容保存在 <code>articles/upstream/_licenses/</code>。</p>
+    </div>
+  </section>
+</Site>

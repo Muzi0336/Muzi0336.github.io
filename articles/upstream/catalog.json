@@ -1,0 +1,1610 @@
+{
+  "generatedAt": "2026-12-19",
+  "notice": "正文来自上游公开文档，按各自许可证分发；本仓库 MIT License 不覆盖这些内容。",
+  "courses": [
+    {
+      "id": "html",
+      "name": "HTML 结构",
+      "topic": "Web 前端",
+      "summary": "元素、语义与文档结构，从 MDN 中文文档导入。",
+      "mode": "full-text",
+      "language": "zh-CN",
+      "href": "/tutorials/html/index.html",
+      "upstream": {
+        "id": "mdn",
+        "name": "MDN Web Docs",
+        "home": "https://developer.mozilla.org/",
+        "license": "CC-BY-SA-2.5-or-later",
+        "licenseUrl": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "scope": "文档正文；页面内示例代码按 MDN 说明单独标注",
+        "copyrightUrl": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license"
+      },
+      "chapterCount": 12,
+      "chapters": [
+        {
+          "slug": "html-overview",
+          "title": "HTML：超文本标记语言",
+          "file": "01-html-overview.md",
+          "order": 1,
+          "lang": "zh-CN",
+          "href": "/tutorials/html/html-overview.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/HTML",
+            "revision": "page@2026-12-18",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:01:59.343Z"
+          }
+        },
+        {
+          "slug": "element-a",
+          "title": "a：锚元素",
+          "file": "02-element-a.md",
+          "order": 2,
+          "lang": "zh-CN",
+          "href": "/tutorials/html/element-a.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/a",
+            "revision": "page@2026-12-18",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:01:08.016Z"
+          }
+        },
+        {
+          "slug": "element-img",
+          "title": "img：图像嵌入元素",
+          "file": "03-element-img.md",
+          "order": 3,
+          "lang": "zh-CN",
+          "href": "/tutorials/html/element-img.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/img",
+            "revision": "page@2026-12-18",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:02:00.335Z"
+          }
+        },
+        {
+          "slug": "element-div",
+          "title": "div：内容分区元素",
+          "file": "04-element-div.md",
+          "order": 4,
+          "lang": "zh-CN",
+          "href": "/tutorials/html/element-div.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/div",
+            "revision": "page@2026-12-18",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:34:06.133Z"
+          }
+        },
+        {
+          "slug": "element-span",
+          "title": "span：内容 span 元素",
+          "file": "05-element-span.md",
+          "order": 5,
+          "lang": "zh-CN",
+          "href": "/tutorials/html/element-span.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/span",
+            "revision": "page@2026-12-18",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:34:06.811Z"
+          }
+        },
+        {
+          "slug": "element-ul",
+          "title": "ul：无序列表元素",
+          "file": "06-element-ul.md",
+          "order": 6,
+          "lang": "zh-CN",
+          "href": "/tutorials/html/element-ul.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/ul",
+            "revision": "page@2026-12-18",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:34:08.033Z"
+          }
+        },
+        {
+          "slug": "element-table",
+          "title": "table：表格元素",
+          "file": "07-element-table.md",
+          "order": 7,
+          "lang": "zh-CN",
+          "href": "/tutorials/html/element-table.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/table",
+            "revision": "page@2026-12-18",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:34:08.988Z"
+          }
+        },
+        {
+          "slug": "element-form",
+          "title": "form：表单元素",
+          "file": "08-element-form.md",
+          "order": 8,
+          "lang": "zh-CN",
+          "href": "/tutorials/html/element-form.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/form",
+            "revision": "page@2026-12-18",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:34:12.114Z"
+          }
+        },
+        {
+          "slug": "element-input",
+          "title": "input：输入元素",
+          "file": "09-element-input.md",
+          "order": 9,
+          "lang": "zh-CN",
+          "href": "/tutorials/html/element-input.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/input",
+            "revision": "page@2026-12-18",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:34:16.367Z"
+          }
+        },
+        {
+          "slug": "element-button",
+          "title": "button：按钮元素",
+          "file": "10-element-button.md",
+          "order": 10,
+          "lang": "zh-CN",
+          "href": "/tutorials/html/element-button.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/button",
+            "revision": "page@2026-12-18",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:34:18.443Z"
+          }
+        },
+        {
+          "slug": "element-head",
+          "title": "head：文档元数据容器",
+          "file": "11-element-head.md",
+          "order": 11,
+          "lang": "zh-CN",
+          "href": "/tutorials/html/element-head.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/head",
+            "revision": "page@2026-12-18",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:34:20.318Z"
+          }
+        },
+        {
+          "slug": "global-attributes",
+          "title": "全局属性",
+          "file": "12-global-attributes.md",
+          "order": 12,
+          "lang": "zh-CN",
+          "href": "/tutorials/html/global-attributes.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Global_attributes",
+            "revision": "page@2026-12-19",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:34:22.451Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "css",
+      "name": "CSS 样式",
+      "topic": "Web 前端",
+      "summary": "选择器、颜色、布局与盒模型，从 MDN 中文文档导入。",
+      "mode": "full-text",
+      "language": "zh-CN",
+      "href": "/tutorials/css/index.html",
+      "upstream": {
+        "id": "mdn",
+        "name": "MDN Web Docs",
+        "home": "https://developer.mozilla.org/",
+        "license": "CC-BY-SA-2.5-or-later",
+        "licenseUrl": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "scope": "文档正文；页面内示例代码按 MDN 说明单独标注",
+        "copyrightUrl": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license"
+      },
+      "chapterCount": 12,
+      "chapters": [
+        {
+          "slug": "styling-basics",
+          "title": "CSS 第一步",
+          "file": "01-styling-basics.md",
+          "order": 1,
+          "lang": "zh-CN",
+          "href": "/tutorials/css/styling-basics.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Styling_basics",
+            "revision": "page@2026-12-18",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:03:10.347Z"
+          }
+        },
+        {
+          "slug": "color",
+          "title": "color：文字颜色",
+          "file": "02-color.md",
+          "order": 2,
+          "lang": "zh-CN",
+          "href": "/tutorials/css/color.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/CSS/Reference/Properties/color",
+            "revision": "page@2026-12-19",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:03:11.629Z"
+          }
+        },
+        {
+          "slug": "display",
+          "title": "display：显示类型",
+          "file": "03-display.md",
+          "order": 3,
+          "lang": "zh-CN",
+          "href": "/tutorials/css/display.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/CSS/Reference/Properties/display",
+            "revision": "page@2026-12-19",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:03:12.307Z"
+          }
+        },
+        {
+          "slug": "flex",
+          "title": "flex：弹性布局简写",
+          "file": "04-flex.md",
+          "order": 4,
+          "lang": "zh-CN",
+          "href": "/tutorials/css/flex.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/CSS/Reference/Properties/flex",
+            "revision": "page@2026-12-19",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:34:25.669Z"
+          }
+        },
+        {
+          "slug": "grid",
+          "title": "grid：网格布局简写",
+          "file": "05-grid.md",
+          "order": 5,
+          "lang": "zh-CN",
+          "href": "/tutorials/css/grid.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/CSS/Reference/Properties/grid",
+            "revision": "page@2026-12-19",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:34:28.088Z"
+          }
+        },
+        {
+          "slug": "position",
+          "title": "position：定位方式",
+          "file": "06-position.md",
+          "order": 6,
+          "lang": "zh-CN",
+          "href": "/tutorials/css/position.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/CSS/Reference/Properties/position",
+            "revision": "page@2026-12-19",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:34:31.312Z"
+          }
+        },
+        {
+          "slug": "margin",
+          "title": "margin：外边距",
+          "file": "07-margin.md",
+          "order": 7,
+          "lang": "zh-CN",
+          "href": "/tutorials/css/margin.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/CSS/Reference/Properties/margin",
+            "revision": "page@2026-12-19",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:34:33.650Z"
+          }
+        },
+        {
+          "slug": "padding",
+          "title": "padding：内边距",
+          "file": "08-padding.md",
+          "order": 8,
+          "lang": "zh-CN",
+          "href": "/tutorials/css/padding.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/CSS/Reference/Properties/padding",
+            "revision": "page@2026-12-19",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:34:35.723Z"
+          }
+        },
+        {
+          "slug": "border",
+          "title": "border：边框简写",
+          "file": "09-border.md",
+          "order": 9,
+          "lang": "zh-CN",
+          "href": "/tutorials/css/border.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/CSS/Reference/Properties/border",
+            "revision": "page@2026-12-19",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:34:39.797Z"
+          }
+        },
+        {
+          "slug": "font-size",
+          "title": "font-size：字号",
+          "file": "10-font-size.md",
+          "order": 10,
+          "lang": "zh-CN",
+          "href": "/tutorials/css/font-size.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/CSS/Reference/Properties/font-size",
+            "revision": "page@2026-12-19",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:34:42.807Z"
+          }
+        },
+        {
+          "slug": "box-sizing",
+          "title": "box-sizing：盒模型尺寸计算",
+          "file": "11-box-sizing.md",
+          "order": 11,
+          "lang": "zh-CN",
+          "href": "/tutorials/css/box-sizing.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/CSS/Reference/Properties/box-sizing",
+            "revision": "page@2026-12-19",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:34:46.529Z"
+          }
+        },
+        {
+          "slug": "css-selectors",
+          "title": "CSS 选择器",
+          "file": "12-css-selectors.md",
+          "order": 12,
+          "lang": "zh-CN",
+          "href": "/tutorials/css/css-selectors.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/CSS/Guides/Selectors",
+            "revision": "page@2026-12-19",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:34:49.001Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript 语言",
+      "topic": "Web 前端",
+      "summary": "语法、函数、对象与内建类型，从 MDN 中文文档导入。",
+      "mode": "full-text",
+      "language": "zh-CN",
+      "href": "/tutorials/javascript/index.html",
+      "upstream": {
+        "id": "mdn",
+        "name": "MDN Web Docs",
+        "home": "https://developer.mozilla.org/",
+        "license": "CC-BY-SA-2.5-or-later",
+        "licenseUrl": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "scope": "文档正文；页面内示例代码按 MDN 说明单独标注",
+        "copyrightUrl": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license"
+      },
+      "chapterCount": 12,
+      "chapters": [
+        {
+          "slug": "guide-introduction",
+          "title": "JavaScript 指南：介绍",
+          "file": "01-guide-introduction.md",
+          "order": 1,
+          "lang": "zh-CN",
+          "href": "/tutorials/javascript/guide-introduction.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Introduction",
+            "revision": "page@2026-12-19",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:03:12.697Z"
+          }
+        },
+        {
+          "slug": "statement-let",
+          "title": "let：块级作用域声明",
+          "file": "02-statement-let.md",
+          "order": 2,
+          "lang": "zh-CN",
+          "href": "/tutorials/javascript/statement-let.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/let",
+            "revision": "page@2026-12-19",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:03:13.528Z"
+          }
+        },
+        {
+          "slug": "global-array",
+          "title": "Array：数组对象",
+          "file": "03-global-array.md",
+          "order": 3,
+          "lang": "zh-CN",
+          "href": "/tutorials/javascript/global-array.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array",
+            "revision": "page@2026-12-18",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:03:14.074Z"
+          }
+        },
+        {
+          "slug": "guide-grammar-and-types",
+          "title": "JavaScript 指南：语法与数据类型",
+          "file": "04-guide-grammar-and-types.md",
+          "order": 4,
+          "lang": "zh-CN",
+          "href": "/tutorials/javascript/guide-grammar-and-types.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Grammar_and_types",
+            "revision": "page@2026-12-19",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:34:51.927Z"
+          }
+        },
+        {
+          "slug": "guide-control-flow",
+          "title": "JavaScript 指南：控制流与错误处理",
+          "file": "05-guide-control-flow.md",
+          "order": 5,
+          "lang": "zh-CN",
+          "href": "/tutorials/javascript/guide-control-flow.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+            "revision": "page@2026-12-19",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:34:53.500Z"
+          }
+        },
+        {
+          "slug": "guide-functions",
+          "title": "JavaScript 指南：函数",
+          "file": "06-guide-functions.md",
+          "order": 6,
+          "lang": "zh-CN",
+          "href": "/tutorials/javascript/guide-functions.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Functions",
+            "revision": "page@2026-12-19",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:34:55.212Z"
+          }
+        },
+        {
+          "slug": "guide-working-with-objects",
+          "title": "JavaScript 指南：使用对象",
+          "file": "07-guide-working-with-objects.md",
+          "order": 7,
+          "lang": "zh-CN",
+          "href": "/tutorials/javascript/guide-working-with-objects.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Working_with_objects",
+            "revision": "page@2026-12-19",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:34:57.432Z"
+          }
+        },
+        {
+          "slug": "statement-const",
+          "title": "const：常量声明",
+          "file": "08-statement-const.md",
+          "order": 8,
+          "lang": "zh-CN",
+          "href": "/tutorials/javascript/statement-const.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/const",
+            "revision": "page@2026-12-19",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:34:59.434Z"
+          }
+        },
+        {
+          "slug": "global-promise",
+          "title": "Promise：异步结果对象",
+          "file": "09-global-promise.md",
+          "order": 9,
+          "lang": "zh-CN",
+          "href": "/tutorials/javascript/global-promise.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+            "revision": "page@2026-12-18",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:01.596Z"
+          }
+        },
+        {
+          "slug": "global-object",
+          "title": "Object：对象构造函数",
+          "file": "10-global-object.md",
+          "order": 10,
+          "lang": "zh-CN",
+          "href": "/tutorials/javascript/global-object.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object",
+            "revision": "page@2026-12-18",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:03.286Z"
+          }
+        },
+        {
+          "slug": "global-string",
+          "title": "String：字符串对象",
+          "file": "11-global-string.md",
+          "order": 11,
+          "lang": "zh-CN",
+          "href": "/tutorials/javascript/global-string.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String",
+            "revision": "page@2026-12-18",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:04.204Z"
+          }
+        },
+        {
+          "slug": "arrow-functions",
+          "title": "箭头函数表达式",
+          "file": "12-arrow-functions.md",
+          "order": 12,
+          "lang": "zh-CN",
+          "href": "/tutorials/javascript/arrow-functions.html",
+          "source": {
+            "name": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/Arrow_functions",
+            "revision": "page@2026-12-19",
+            "license": "CC-BY-SA-2.5-or-later",
+            "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:06.451Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "python",
+      "name": "Python 官方教程",
+      "topic": "后端与脚本",
+      "summary": "语言入门、流程控制、数据结构与标准库，从 Python 官方文档导入。",
+      "mode": "full-text",
+      "language": "zh-CN",
+      "href": "/tutorials/python/index.html",
+      "upstream": {
+        "id": "python",
+        "name": "Python 官方文档",
+        "home": "https://docs.python.org/3/",
+        "license": "PSF-2.0",
+        "licenseUrl": "https://docs.python.org/3/license.html",
+        "attribution": "Python Software Foundation，示例代码另按 0BSD 双许可",
+        "scope": "文档正文；示例代码按 PSF 说明单独标注为 0BSD",
+        "copyrightUrl": "https://docs.python.org/3/license.html"
+      },
+      "chapterCount": 12,
+      "chapters": [
+        {
+          "slug": "tutorial-introduction",
+          "title": "非正式介绍",
+          "file": "01-tutorial-introduction.md",
+          "order": 1,
+          "lang": "zh-CN",
+          "href": "/tutorials/python/tutorial-introduction.html",
+          "source": {
+            "name": "Python 官方文档",
+            "url": "https://docs.python.org/zh-cn/3/tutorial/introduction.html",
+            "revision": "page@2026-12-18",
+            "license": "PSF-2.0",
+            "attribution": "Python Software Foundation，示例代码另按 0BSD 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:03:18.202Z"
+          }
+        },
+        {
+          "slug": "tutorial-controlflow",
+          "title": "更多控制流工具",
+          "file": "02-tutorial-controlflow.md",
+          "order": 2,
+          "lang": "zh-CN",
+          "href": "/tutorials/python/tutorial-controlflow.html",
+          "source": {
+            "name": "Python 官方文档",
+            "url": "https://docs.python.org/zh-cn/3/tutorial/controlflow.html",
+            "revision": "page@2026-12-19",
+            "license": "PSF-2.0",
+            "attribution": "Python Software Foundation，示例代码另按 0BSD 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:03:19.086Z"
+          }
+        },
+        {
+          "slug": "tutorial-datastructures",
+          "title": "数据结构",
+          "file": "03-tutorial-datastructures.md",
+          "order": 3,
+          "lang": "zh-CN",
+          "href": "/tutorials/python/tutorial-datastructures.html",
+          "source": {
+            "name": "Python 官方文档",
+            "url": "https://docs.python.org/zh-cn/3/tutorial/datastructures.html",
+            "revision": "page@2026-12-18",
+            "license": "PSF-2.0",
+            "attribution": "Python Software Foundation，示例代码另按 0BSD 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:03:19.698Z"
+          }
+        },
+        {
+          "slug": "tutorial-modules",
+          "title": "模块",
+          "file": "04-tutorial-modules.md",
+          "order": 4,
+          "lang": "zh-CN",
+          "href": "/tutorials/python/tutorial-modules.html",
+          "source": {
+            "name": "Python 官方文档",
+            "url": "https://docs.python.org/zh-cn/3/tutorial/modules.html",
+            "revision": "page@2026-12-19",
+            "license": "PSF-2.0",
+            "attribution": "Python Software Foundation，示例代码另按 0BSD 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:07.969Z"
+          }
+        },
+        {
+          "slug": "tutorial-inputoutput",
+          "title": "输入与输出",
+          "file": "05-tutorial-inputoutput.md",
+          "order": 5,
+          "lang": "zh-CN",
+          "href": "/tutorials/python/tutorial-inputoutput.html",
+          "source": {
+            "name": "Python 官方文档",
+            "url": "https://docs.python.org/zh-cn/3/tutorial/inputoutput.html",
+            "revision": "page@2026-12-19",
+            "license": "PSF-2.0",
+            "attribution": "Python Software Foundation，示例代码另按 0BSD 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:08.696Z"
+          }
+        },
+        {
+          "slug": "tutorial-errors",
+          "title": "错误和异常",
+          "file": "06-tutorial-errors.md",
+          "order": 6,
+          "lang": "zh-CN",
+          "href": "/tutorials/python/tutorial-errors.html",
+          "source": {
+            "name": "Python 官方文档",
+            "url": "https://docs.python.org/zh-cn/3/tutorial/errors.html",
+            "revision": "page@2026-12-19",
+            "license": "PSF-2.0",
+            "attribution": "Python Software Foundation，示例代码另按 0BSD 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:09.826Z"
+          }
+        },
+        {
+          "slug": "tutorial-classes",
+          "title": "类",
+          "file": "07-tutorial-classes.md",
+          "order": 7,
+          "lang": "zh-CN",
+          "href": "/tutorials/python/tutorial-classes.html",
+          "source": {
+            "name": "Python 官方文档",
+            "url": "https://docs.python.org/zh-cn/3/tutorial/classes.html",
+            "revision": "page@2026-12-18",
+            "license": "PSF-2.0",
+            "attribution": "Python Software Foundation，示例代码另按 0BSD 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:10.793Z"
+          }
+        },
+        {
+          "slug": "tutorial-stdlib",
+          "title": "标准库简介",
+          "file": "08-tutorial-stdlib.md",
+          "order": 8,
+          "lang": "zh-CN",
+          "href": "/tutorials/python/tutorial-stdlib.html",
+          "source": {
+            "name": "Python 官方文档",
+            "url": "https://docs.python.org/zh-cn/3/tutorial/stdlib.html",
+            "revision": "page@2026-12-19",
+            "license": "PSF-2.0",
+            "attribution": "Python Software Foundation，示例代码另按 0BSD 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:11.442Z"
+          }
+        },
+        {
+          "slug": "tutorial-venv",
+          "title": "虚拟环境和包",
+          "file": "09-tutorial-venv.md",
+          "order": 9,
+          "lang": "zh-CN",
+          "href": "/tutorials/python/tutorial-venv.html",
+          "source": {
+            "name": "Python 官方文档",
+            "url": "https://docs.python.org/zh-cn/3/tutorial/venv.html",
+            "revision": "page@2026-12-18",
+            "license": "PSF-2.0",
+            "attribution": "Python Software Foundation，示例代码另按 0BSD 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:11.997Z"
+          }
+        },
+        {
+          "slug": "tutorial-floatingpoint",
+          "title": "浮点运算：问题和限制",
+          "file": "10-tutorial-floatingpoint.md",
+          "order": 10,
+          "lang": "zh-CN",
+          "href": "/tutorials/python/tutorial-floatingpoint.html",
+          "source": {
+            "name": "Python 官方文档",
+            "url": "https://docs.python.org/zh-cn/3/tutorial/floatingpoint.html",
+            "revision": "page@2026-12-19",
+            "license": "PSF-2.0",
+            "attribution": "Python Software Foundation，示例代码另按 0BSD 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:12.827Z"
+          }
+        },
+        {
+          "slug": "library-functions",
+          "title": "内置函数",
+          "file": "11-library-functions.md",
+          "order": 11,
+          "lang": "zh-CN",
+          "href": "/tutorials/python/library-functions.html",
+          "source": {
+            "name": "Python 官方文档",
+            "url": "https://docs.python.org/zh-cn/3/builtins/functions.html",
+            "revision": "page@2026-12-19",
+            "license": "PSF-2.0",
+            "attribution": "Python Software Foundation，示例代码另按 0BSD 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:14.311Z"
+          }
+        },
+        {
+          "slug": "library-stdtypes",
+          "title": "内置类型",
+          "file": "12-library-stdtypes.md",
+          "order": 12,
+          "lang": "zh-CN",
+          "href": "/tutorials/python/library-stdtypes.html",
+          "source": {
+            "name": "Python 官方文档",
+            "url": "https://docs.python.org/zh-cn/3/builtins/stdtypes.html",
+            "revision": "page@2026-12-19",
+            "license": "PSF-2.0",
+            "attribution": "Python Software Foundation，示例代码另按 0BSD 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:15.408Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "name": "C 语言参考",
+      "topic": "系统与底层",
+      "summary": "语言基础概念、声明、表达式与复合类型，从 cppreference 英文原站导入。",
+      "mode": "full-text",
+      "language": "en",
+      "href": "/tutorials/c/index.html",
+      "upstream": {
+        "id": "cppreference",
+        "name": "cppreference",
+        "home": "https://en.cppreference.com/",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://en.cppreference.com/w/Cppreference:Copyrights",
+        "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+        "scope": "参考手册正文；示例代码随正文一并按 CC BY-SA 3.0 共享",
+        "copyrightUrl": "https://en.cppreference.com/w/Cppreference:Copyrights"
+      },
+      "chapterCount": 12,
+      "chapters": [
+        {
+          "slug": "language-basic-concepts",
+          "title": "Basic concepts（基本概念）",
+          "file": "01-language-basic-concepts.md",
+          "order": 1,
+          "lang": "en",
+          "href": "/tutorials/c/language-basic-concepts.html",
+          "source": {
+            "name": "cppreference",
+            "url": "https://en.cppreference.com/c/language/basic_concepts",
+            "revision": "page@2026-12-18",
+            "license": "CC-BY-SA-3.0",
+            "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:03:27.719Z"
+          }
+        },
+        {
+          "slug": "language-statements",
+          "title": "Statements（语句）",
+          "file": "02-language-statements.md",
+          "order": 2,
+          "lang": "en",
+          "href": "/tutorials/c/language-statements.html",
+          "source": {
+            "name": "cppreference",
+            "url": "https://en.cppreference.com/c/language/statements",
+            "revision": "page@2026-12-19",
+            "license": "CC-BY-SA-3.0",
+            "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:03:30.227Z"
+          }
+        },
+        {
+          "slug": "language-declarations",
+          "title": "Declarations（声明）",
+          "file": "03-language-declarations.md",
+          "order": 3,
+          "lang": "en",
+          "href": "/tutorials/c/language-declarations.html",
+          "source": {
+            "name": "cppreference",
+            "url": "https://en.cppreference.com/c/language/declarations",
+            "revision": "page@2026-12-19",
+            "license": "CC-BY-SA-3.0",
+            "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:17.216Z"
+          }
+        },
+        {
+          "slug": "language-expressions",
+          "title": "Expressions（表达式）",
+          "file": "04-language-expressions.md",
+          "order": 4,
+          "lang": "en",
+          "href": "/tutorials/c/language-expressions.html",
+          "source": {
+            "name": "cppreference",
+            "url": "https://en.cppreference.com/c/language/expressions",
+            "revision": "page@2026-12-19",
+            "license": "CC-BY-SA-3.0",
+            "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:18.227Z"
+          }
+        },
+        {
+          "slug": "language-operators",
+          "title": "Operators（运算符）",
+          "file": "05-language-operators.md",
+          "order": 5,
+          "lang": "en",
+          "href": "/tutorials/c/language-operators.html",
+          "source": {
+            "name": "cppreference",
+            "url": "https://en.cppreference.com/c/language/operators",
+            "revision": "page@2026-12-12",
+            "license": "CC-BY-SA-3.0",
+            "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:18.925Z"
+          }
+        },
+        {
+          "slug": "language-function-declaration",
+          "title": "Function declarations（函数声明）",
+          "file": "06-language-function-declaration.md",
+          "order": 6,
+          "lang": "en",
+          "href": "/tutorials/c/language-function-declaration.html",
+          "source": {
+            "name": "cppreference",
+            "url": "https://en.cppreference.com/c/language/function_declaration",
+            "revision": "page@2026-12-19",
+            "license": "CC-BY-SA-3.0",
+            "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:19.681Z"
+          }
+        },
+        {
+          "slug": "language-pointer",
+          "title": "Pointer（指针）",
+          "file": "07-language-pointer.md",
+          "order": 7,
+          "lang": "en",
+          "href": "/tutorials/c/language-pointer.html",
+          "source": {
+            "name": "cppreference",
+            "url": "https://en.cppreference.com/c/language/pointer",
+            "revision": "page@2026-12-19",
+            "license": "CC-BY-SA-3.0",
+            "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:20.448Z"
+          }
+        },
+        {
+          "slug": "language-array",
+          "title": "Array（数组）",
+          "file": "08-language-array.md",
+          "order": 8,
+          "lang": "en",
+          "href": "/tutorials/c/language-array.html",
+          "source": {
+            "name": "cppreference",
+            "url": "https://en.cppreference.com/c/language/array",
+            "revision": "page@2026-12-19",
+            "license": "CC-BY-SA-3.0",
+            "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:21.374Z"
+          }
+        },
+        {
+          "slug": "language-struct",
+          "title": "Struct（结构体）",
+          "file": "09-language-struct.md",
+          "order": 9,
+          "lang": "en",
+          "href": "/tutorials/c/language-struct.html",
+          "source": {
+            "name": "cppreference",
+            "url": "https://en.cppreference.com/c/language/struct",
+            "revision": "page@2026-12-17",
+            "license": "CC-BY-SA-3.0",
+            "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:23.201Z"
+          }
+        },
+        {
+          "slug": "language-union",
+          "title": "Union（联合体）",
+          "file": "10-language-union.md",
+          "order": 10,
+          "lang": "en",
+          "href": "/tutorials/c/language-union.html",
+          "source": {
+            "name": "cppreference",
+            "url": "https://en.cppreference.com/c/language/union",
+            "revision": "page@2026-12-19",
+            "license": "CC-BY-SA-3.0",
+            "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:23.948Z"
+          }
+        },
+        {
+          "slug": "language-enum",
+          "title": "Enum（枚举）",
+          "file": "11-language-enum.md",
+          "order": 11,
+          "lang": "en",
+          "href": "/tutorials/c/language-enum.html",
+          "source": {
+            "name": "cppreference",
+            "url": "https://en.cppreference.com/c/language/enum",
+            "revision": "page@2026-12-19",
+            "license": "CC-BY-SA-3.0",
+            "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:25.218Z"
+          }
+        },
+        {
+          "slug": "preprocessor",
+          "title": "Preprocessor（预处理器）",
+          "file": "12-preprocessor.md",
+          "order": 12,
+          "lang": "en",
+          "href": "/tutorials/c/preprocessor.html",
+          "source": {
+            "name": "cppreference",
+            "url": "https://en.cppreference.com/c/preprocessor",
+            "revision": "page@2026-12-12",
+            "license": "CC-BY-SA-3.0",
+            "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:25.981Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cpp",
+      "name": "C++ 语言参考",
+      "topic": "系统与底层",
+      "summary": "声明、类、模板与标准容器，从 cppreference 英文原站导入。",
+      "mode": "full-text",
+      "language": "en",
+      "href": "/tutorials/cpp/index.html",
+      "upstream": {
+        "id": "cppreference",
+        "name": "cppreference",
+        "home": "https://en.cppreference.com/",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://en.cppreference.com/w/Cppreference:Copyrights",
+        "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+        "scope": "参考手册正文；示例代码随正文一并按 CC BY-SA 3.0 共享",
+        "copyrightUrl": "https://en.cppreference.com/w/Cppreference:Copyrights"
+      },
+      "chapterCount": 12,
+      "chapters": [
+        {
+          "slug": "language-basic-concepts",
+          "title": "Basic concepts（基本概念）",
+          "file": "01-language-basic-concepts.md",
+          "order": 1,
+          "lang": "en",
+          "href": "/tutorials/cpp/language-basic-concepts.html",
+          "source": {
+            "name": "cppreference",
+            "url": "https://en.cppreference.com/cpp/language/basic_concepts",
+            "revision": "page@2026-12-12",
+            "license": "CC-BY-SA-3.0",
+            "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:03:31.687Z"
+          }
+        },
+        {
+          "slug": "language-declarations",
+          "title": "Declarations（声明）",
+          "file": "02-language-declarations.md",
+          "order": 2,
+          "lang": "en",
+          "href": "/tutorials/cpp/language-declarations.html",
+          "source": {
+            "name": "cppreference",
+            "url": "https://en.cppreference.com/cpp/language/declarations",
+            "revision": "page@2026-12-15",
+            "license": "CC-BY-SA-3.0",
+            "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:03:32.949Z"
+          }
+        },
+        {
+          "slug": "language-expressions",
+          "title": "Expressions（表达式）",
+          "file": "03-language-expressions.md",
+          "order": 3,
+          "lang": "en",
+          "href": "/tutorials/cpp/language-expressions.html",
+          "source": {
+            "name": "cppreference",
+            "url": "https://en.cppreference.com/cpp/language/expressions",
+            "revision": "page@2026-12-19",
+            "license": "CC-BY-SA-3.0",
+            "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:27.406Z"
+          }
+        },
+        {
+          "slug": "language-operators",
+          "title": "Operators（运算符）",
+          "file": "04-language-operators.md",
+          "order": 4,
+          "lang": "en",
+          "href": "/tutorials/cpp/language-operators.html",
+          "source": {
+            "name": "cppreference",
+            "url": "https://en.cppreference.com/cpp/language/operators",
+            "revision": "page@2026-12-12",
+            "license": "CC-BY-SA-3.0",
+            "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:28.876Z"
+          }
+        },
+        {
+          "slug": "language-functions",
+          "title": "Functions（函数）",
+          "file": "05-language-functions.md",
+          "order": 5,
+          "lang": "en",
+          "href": "/tutorials/cpp/language-functions.html",
+          "source": {
+            "name": "cppreference",
+            "url": "https://en.cppreference.com/cpp/language/functions",
+            "revision": "page@2026-12-19",
+            "license": "CC-BY-SA-3.0",
+            "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:29.902Z"
+          }
+        },
+        {
+          "slug": "language-classes",
+          "title": "Classes（类）",
+          "file": "06-language-classes.md",
+          "order": 6,
+          "lang": "en",
+          "href": "/tutorials/cpp/language-classes.html",
+          "source": {
+            "name": "cppreference",
+            "url": "https://en.cppreference.com/cpp/language/classes",
+            "revision": "page@2026-12-19",
+            "license": "CC-BY-SA-3.0",
+            "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:30.705Z"
+          }
+        },
+        {
+          "slug": "language-constructor",
+          "title": "Constructors（构造函数）",
+          "file": "07-language-constructor.md",
+          "order": 7,
+          "lang": "en",
+          "href": "/tutorials/cpp/language-constructor.html",
+          "source": {
+            "name": "cppreference",
+            "url": "https://en.cppreference.com/cpp/language/constructor",
+            "revision": "page@2026-12-14",
+            "license": "CC-BY-SA-3.0",
+            "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:33.151Z"
+          }
+        },
+        {
+          "slug": "language-derived-class",
+          "title": "Derived classes（派生类）",
+          "file": "08-language-derived-class.md",
+          "order": 8,
+          "lang": "en",
+          "href": "/tutorials/cpp/language-derived-class.html",
+          "source": {
+            "name": "cppreference",
+            "url": "https://en.cppreference.com/cpp/language/derived_class",
+            "revision": "page@2026-12-19",
+            "license": "CC-BY-SA-3.0",
+            "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:34.065Z"
+          }
+        },
+        {
+          "slug": "language-reference",
+          "title": "Reference（引用）",
+          "file": "09-language-reference.md",
+          "order": 9,
+          "lang": "en",
+          "href": "/tutorials/cpp/language-reference.html",
+          "source": {
+            "name": "cppreference",
+            "url": "https://en.cppreference.com/cpp/language/reference",
+            "revision": "page@2026-12-14",
+            "license": "CC-BY-SA-3.0",
+            "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:36.161Z"
+          }
+        },
+        {
+          "slug": "language-pointer",
+          "title": "Pointer（指针）",
+          "file": "10-language-pointer.md",
+          "order": 10,
+          "lang": "en",
+          "href": "/tutorials/cpp/language-pointer.html",
+          "source": {
+            "name": "cppreference",
+            "url": "https://en.cppreference.com/cpp/language/pointer",
+            "revision": "page@2026-12-14",
+            "license": "CC-BY-SA-3.0",
+            "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:39.410Z"
+          }
+        },
+        {
+          "slug": "language-templates",
+          "title": "Templates（模板）",
+          "file": "11-language-templates.md",
+          "order": 11,
+          "lang": "en",
+          "href": "/tutorials/cpp/language-templates.html",
+          "source": {
+            "name": "cppreference",
+            "url": "https://en.cppreference.com/cpp/language/templates",
+            "revision": "page@2026-12-12",
+            "license": "CC-BY-SA-3.0",
+            "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:40.593Z"
+          }
+        },
+        {
+          "slug": "container-vector",
+          "title": "std::vector（动态数组容器）",
+          "file": "12-container-vector.md",
+          "order": 12,
+          "lang": "en",
+          "href": "/tutorials/cpp/container-vector.html",
+          "source": {
+            "name": "cppreference",
+            "url": "https://en.cppreference.com/cpp/container/vector",
+            "revision": "page@2026-12-19",
+            "license": "CC-BY-SA-3.0",
+            "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:41.731Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "csharp",
+      "name": "C# 与 .NET",
+      "topic": "后端与脚本",
+      "summary": "语言导览、类型系统、类与常用编程模型，从 Microsoft Learn 中文文档导入。",
+      "mode": "full-text",
+      "language": "zh-CN",
+      "href": "/tutorials/csharp/index.html",
+      "upstream": {
+        "id": "dotnet",
+        "name": "Microsoft Learn（C# / .NET）",
+        "home": "https://learn.microsoft.com/dotnet/csharp/",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "Microsoft 与 .NET 文档贡献者；代码示例按 MIT 许可另行标注",
+        "scope": "文档正文；代码示例按仓库 LICENSE 的 MIT 条款单独记录",
+        "copyrightUrl": "https://github.com/dotnet/docs/blob/main/LICENSE"
+      },
+      "chapterCount": 12,
+      "chapters": [
+        {
+          "slug": "tour-of-csharp",
+          "title": "C# 导览",
+          "file": "01-tour-of-csharp.md",
+          "order": 1,
+          "lang": "zh-CN",
+          "href": "/tutorials/csharp/tour-of-csharp.html",
+          "source": {
+            "name": "Microsoft Learn（C# / .NET）",
+            "url": "https://learn.microsoft.com/zh-cn/dotnet/csharp/tour-of-csharp/overview",
+            "revision": "page@2026-09-29",
+            "license": "CC-BY-4.0",
+            "attribution": "Microsoft 与 .NET 文档贡献者；代码示例按 MIT 许可另行标注",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:04:58.629Z"
+          }
+        },
+        {
+          "slug": "program-structure",
+          "title": "C# 程序的常规结构",
+          "file": "02-program-structure.md",
+          "order": 2,
+          "lang": "zh-CN",
+          "href": "/tutorials/csharp/program-structure.html",
+          "source": {
+            "name": "Microsoft Learn（C# / .NET）",
+            "url": "https://learn.microsoft.com/zh-cn/dotnet/csharp/fundamentals/program-structure/",
+            "revision": "page@2026-10-04",
+            "license": "CC-BY-4.0",
+            "attribution": "Microsoft 与 .NET 文档贡献者；代码示例按 MIT 许可另行标注",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:04:59.432Z"
+          }
+        },
+        {
+          "slug": "fundamentals-types",
+          "title": "C# 类型系统",
+          "file": "03-fundamentals-types.md",
+          "order": 3,
+          "lang": "zh-CN",
+          "href": "/tutorials/csharp/fundamentals-types.html",
+          "source": {
+            "name": "Microsoft Learn（C# / .NET）",
+            "url": "https://learn.microsoft.com/zh-cn/dotnet/csharp/fundamentals/types/",
+            "revision": "page@2026-12-14",
+            "license": "CC-BY-4.0",
+            "attribution": "Microsoft 与 .NET 文档贡献者；代码示例按 MIT 许可另行标注",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:03:35.975Z"
+          }
+        },
+        {
+          "slug": "fundamentals-statements",
+          "title": "语句、表达式与运算符",
+          "file": "04-fundamentals-statements.md",
+          "order": 4,
+          "lang": "zh-CN",
+          "href": "/tutorials/csharp/fundamentals-statements.html",
+          "source": {
+            "name": "Microsoft Learn（C# / .NET）",
+            "url": "https://learn.microsoft.com/zh-cn/dotnet/csharp/fundamentals/statements/",
+            "revision": "page@2026-10-04",
+            "license": "CC-BY-4.0",
+            "attribution": "Microsoft 与 .NET 文档贡献者；代码示例按 MIT 许可另行标注",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:43.411Z"
+          }
+        },
+        {
+          "slug": "fundamentals-classes",
+          "title": "类与对象",
+          "file": "05-fundamentals-classes.md",
+          "order": 5,
+          "lang": "zh-CN",
+          "href": "/tutorials/csharp/fundamentals-classes.html",
+          "source": {
+            "name": "Microsoft Learn（C# / .NET）",
+            "url": "https://learn.microsoft.com/zh-cn/dotnet/csharp/fundamentals/classes/",
+            "revision": "page@2026-12-04",
+            "license": "CC-BY-4.0",
+            "attribution": "Microsoft 与 .NET 文档贡献者；代码示例按 MIT 许可另行标注",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:47.740Z"
+          }
+        },
+        {
+          "slug": "fundamentals-oop",
+          "title": "面向对象编程",
+          "file": "06-fundamentals-oop.md",
+          "order": 6,
+          "lang": "zh-CN",
+          "href": "/tutorials/csharp/fundamentals-oop.html",
+          "source": {
+            "name": "Microsoft Learn（C# / .NET）",
+            "url": "https://learn.microsoft.com/zh-cn/dotnet/csharp/fundamentals/object-oriented/",
+            "revision": "page@2026-12-01",
+            "license": "CC-BY-4.0",
+            "attribution": "Microsoft 与 .NET 文档贡献者；代码示例按 MIT 许可另行标注",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:48.319Z"
+          }
+        },
+        {
+          "slug": "builtin-value-types",
+          "title": "值类型",
+          "file": "07-builtin-value-types.md",
+          "order": 7,
+          "lang": "zh-CN",
+          "href": "/tutorials/csharp/builtin-value-types.html",
+          "source": {
+            "name": "Microsoft Learn（C# / .NET）",
+            "url": "https://learn.microsoft.com/zh-cn/dotnet/csharp/language-reference/builtin-types/value-types",
+            "revision": "page@2026-10-04",
+            "license": "CC-BY-4.0",
+            "attribution": "Microsoft 与 .NET 文档贡献者；代码示例按 MIT 许可另行标注",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:50.299Z"
+          }
+        },
+        {
+          "slug": "builtin-types",
+          "title": "内置类型",
+          "file": "08-builtin-types.md",
+          "order": 8,
+          "lang": "zh-CN",
+          "href": "/tutorials/csharp/builtin-types.html",
+          "source": {
+            "name": "Microsoft Learn（C# / .NET）",
+            "url": "https://learn.microsoft.com/zh-cn/dotnet/csharp/language-reference/builtin-types/built-in-types",
+            "revision": "page@2026-10-04",
+            "license": "CC-BY-4.0",
+            "attribution": "Microsoft 与 .NET 文档贡献者；代码示例按 MIT 许可另行标注",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:50.559Z"
+          }
+        },
+        {
+          "slug": "methods",
+          "title": "方法",
+          "file": "09-methods.md",
+          "order": 9,
+          "lang": "zh-CN",
+          "href": "/tutorials/csharp/methods.html",
+          "source": {
+            "name": "Microsoft Learn（C# / .NET）",
+            "url": "https://learn.microsoft.com/zh-cn/dotnet/csharp/programming-guide/classes-and-structs/methods",
+            "revision": "page@2026-10-26",
+            "license": "CC-BY-4.0",
+            "attribution": "Microsoft 与 .NET 文档贡献者；代码示例按 MIT 许可另行标注",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:51.730Z"
+          }
+        },
+        {
+          "slug": "exceptions",
+          "title": "异常与错误处理",
+          "file": "10-exceptions.md",
+          "order": 10,
+          "lang": "zh-CN",
+          "href": "/tutorials/csharp/exceptions.html",
+          "source": {
+            "name": "Microsoft Learn（C# / .NET）",
+            "url": "https://learn.microsoft.com/zh-cn/dotnet/csharp/fundamentals/exceptions/",
+            "revision": "page@2026-10-04",
+            "license": "CC-BY-4.0",
+            "attribution": "Microsoft 与 .NET 文档贡献者；代码示例按 MIT 许可另行标注",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:51.949Z"
+          }
+        },
+        {
+          "slug": "async",
+          "title": "异步编程",
+          "file": "11-async.md",
+          "order": 11,
+          "lang": "zh-CN",
+          "href": "/tutorials/csharp/async.html",
+          "source": {
+            "name": "Microsoft Learn（C# / .NET）",
+            "url": "https://learn.microsoft.com/zh-cn/dotnet/csharp/asynchronous-programming/",
+            "revision": "page@2026-11-27",
+            "license": "CC-BY-4.0",
+            "attribution": "Microsoft 与 .NET 文档贡献者；代码示例按 MIT 许可另行标注",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:53.921Z"
+          }
+        },
+        {
+          "slug": "linq",
+          "title": "LINQ 查询",
+          "file": "12-linq.md",
+          "order": 12,
+          "lang": "zh-CN",
+          "href": "/tutorials/csharp/linq.html",
+          "source": {
+            "name": "Microsoft Learn（C# / .NET）",
+            "url": "https://learn.microsoft.com/zh-cn/dotnet/csharp/linq/",
+            "revision": "page@2026-10-04",
+            "license": "CC-BY-4.0",
+            "attribution": "Microsoft 与 .NET 文档贡献者；代码示例按 MIT 许可另行标注",
+            "modified": true,
+            "fetchedAt": "2026-12-19T15:35:54.231Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "name": "Java 语言",
+      "topic": "后端与脚本",
+      "summary": "暂时只外链官方教程，等选定明确许可的开源教材后再全文导入。",
+      "mode": "external-link",
+      "language": "en",
+      "href": "https://dev.java/learn/",
+      "upstream": {
+        "id": "dev-java",
+        "name": "dev.java（Oracle）",
+        "home": "https://dev.java/learn/",
+        "license": "未发现开放转载许可",
+        "licenseUrl": "https://dev.java/learn/",
+        "attribution": "Oracle 版权，页面未标注可再分发许可",
+        "scope": "仅外链，不复制正文",
+        "copyrightUrl": "https://dev.java/learn/"
+      },
+      "chapterCount": 0,
+      "chapters": [],
+      "note": "该上游未提供开放许可，按规则只做外链索引，仓库不保存其正文。"
+    }
+  ]
+}

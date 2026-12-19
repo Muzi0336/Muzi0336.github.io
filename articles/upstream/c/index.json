@@ -1,0 +1,237 @@
+{
+  "id": "c",
+  "name": "C 语言参考",
+  "topic": "系统与底层",
+  "summary": "语言基础概念、声明、表达式与复合类型，从 cppreference 英文原站导入。",
+  "mode": "full-text",
+  "language": "en",
+  "href": "/tutorials/c/index.html",
+  "upstream": {
+    "id": "cppreference",
+    "name": "cppreference",
+    "home": "https://en.cppreference.com/",
+    "license": "CC-BY-SA-3.0",
+    "licenseUrl": "https://en.cppreference.com/w/Cppreference:Copyrights",
+    "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+    "scope": "参考手册正文；示例代码随正文一并按 CC BY-SA 3.0 共享",
+    "copyrightUrl": "https://en.cppreference.com/w/Cppreference:Copyrights"
+  },
+  "chapters": [
+    {
+      "slug": "language-basic-concepts",
+      "title": "Basic concepts（基本概念）",
+      "file": "01-language-basic-concepts.md",
+      "order": 1,
+      "lang": "en",
+      "href": "/tutorials/c/language-basic-concepts.html",
+      "summary": "This section provides definitions for the specific terminology and the concepts used when descri",
+      "source": {
+        "name": "cppreference",
+        "url": "https://en.cppreference.com/c/language/basic_concepts",
+        "revision": "page@2026-12-18",
+        "license": "CC-BY-SA-3.0",
+        "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:03:27.719Z"
+      }
+    },
+    {
+      "slug": "language-statements",
+      "title": "Statements（语句）",
+      "file": "02-language-statements.md",
+      "order": 2,
+      "lang": "en",
+      "href": "/tutorials/c/language-statements.html",
+      "summary": "Statements are fragments of the C program that are executed in sequence. The body of any functio",
+      "source": {
+        "name": "cppreference",
+        "url": "https://en.cppreference.com/c/language/statements",
+        "revision": "page@2026-12-19",
+        "license": "CC-BY-SA-3.0",
+        "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:03:30.227Z"
+      }
+    },
+    {
+      "slug": "language-declarations",
+      "title": "Declarations（声明）",
+      "file": "03-language-declarations.md",
+      "order": 3,
+      "lang": "en",
+      "href": "/tutorials/c/language-declarations.html",
+      "summary": "A declaration is a C language construct that introduces one or more identifiershttps://en.cppref",
+      "source": {
+        "name": "cppreference",
+        "url": "https://en.cppreference.com/c/language/declarations",
+        "revision": "page@2026-12-19",
+        "license": "CC-BY-SA-3.0",
+        "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:35:17.216Z"
+      }
+    },
+    {
+      "slug": "language-expressions",
+      "title": "Expressions（表达式）",
+      "file": "04-language-expressions.md",
+      "order": 4,
+      "lang": "en",
+      "href": "/tutorials/c/language-expressions.html",
+      "summary": "An expression is a sequence of operators and their operands, that specifies a computation. Expre",
+      "source": {
+        "name": "cppreference",
+        "url": "https://en.cppreference.com/c/language/expressions",
+        "revision": "page@2026-12-19",
+        "license": "CC-BY-SA-3.0",
+        "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:35:18.227Z"
+      }
+    },
+    {
+      "slug": "language-operators",
+      "title": "Operators（运算符）",
+      "file": "05-language-operators.md",
+      "order": 5,
+      "lang": "en",
+      "href": "/tutorials/c/language-operators.html",
+      "summary": "An expression is a sequence of operators and their operands, that specifies a computation. Expre",
+      "source": {
+        "name": "cppreference",
+        "url": "https://en.cppreference.com/c/language/operators",
+        "revision": "page@2026-12-12",
+        "license": "CC-BY-SA-3.0",
+        "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:35:18.925Z"
+      }
+    },
+    {
+      "slug": "language-function-declaration",
+      "title": "Function declarations（函数声明）",
+      "file": "06-language-function-declaration.md",
+      "order": 6,
+      "lang": "en",
+      "href": "/tutorials/c/language-function-declaration.html",
+      "summary": "A function declaration introduces an identifierhttps://en.cppreference.com/c/language/identifier",
+      "source": {
+        "name": "cppreference",
+        "url": "https://en.cppreference.com/c/language/function_declaration",
+        "revision": "page@2026-12-19",
+        "license": "CC-BY-SA-3.0",
+        "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:35:19.681Z"
+      }
+    },
+    {
+      "slug": "language-pointer",
+      "title": "Pointer（指针）",
+      "file": "07-language-pointer.md",
+      "order": 7,
+      "lang": "en",
+      "href": "/tutorials/c/language-pointer.html",
+      "summary": "Pointer is a type of an object that refers to a function or an object of another type, possibly ",
+      "source": {
+        "name": "cppreference",
+        "url": "https://en.cppreference.com/c/language/pointer",
+        "revision": "page@2026-12-19",
+        "license": "CC-BY-SA-3.0",
+        "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:35:20.448Z"
+      }
+    },
+    {
+      "slug": "language-array",
+      "title": "Array（数组）",
+      "file": "08-language-array.md",
+      "order": 8,
+      "lang": "en",
+      "href": "/tutorials/c/language-array.html",
+      "summary": "Array is a type consisting of a contiguously allocated nonempty sequence of objects with a parti",
+      "source": {
+        "name": "cppreference",
+        "url": "https://en.cppreference.com/c/language/array",
+        "revision": "page@2026-12-19",
+        "license": "CC-BY-SA-3.0",
+        "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:35:21.374Z"
+      }
+    },
+    {
+      "slug": "language-struct",
+      "title": "Struct（结构体）",
+      "file": "09-language-struct.md",
+      "order": 9,
+      "lang": "en",
+      "href": "/tutorials/c/language-struct.html",
+      "summary": "A struct is a type consisting of a sequence of members whose storage is allocated in an ordered ",
+      "source": {
+        "name": "cppreference",
+        "url": "https://en.cppreference.com/c/language/struct",
+        "revision": "page@2026-12-17",
+        "license": "CC-BY-SA-3.0",
+        "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:35:23.201Z"
+      }
+    },
+    {
+      "slug": "language-union",
+      "title": "Union（联合体）",
+      "file": "10-language-union.md",
+      "order": 10,
+      "lang": "en",
+      "href": "/tutorials/c/language-union.html",
+      "summary": "A union is a type consisting of a sequence of members whose storage overlaps as opposed to struc",
+      "source": {
+        "name": "cppreference",
+        "url": "https://en.cppreference.com/c/language/union",
+        "revision": "page@2026-12-19",
+        "license": "CC-BY-SA-3.0",
+        "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:35:23.948Z"
+      }
+    },
+    {
+      "slug": "language-enum",
+      "title": "Enum（枚举）",
+      "file": "11-language-enum.md",
+      "order": 11,
+      "lang": "en",
+      "href": "/tutorials/c/language-enum.html",
+      "summary": "An enumerated type is a distinct typehttps://en.cppreference.com/c/language/type whose value is ",
+      "source": {
+        "name": "cppreference",
+        "url": "https://en.cppreference.com/c/language/enum",
+        "revision": "page@2026-12-19",
+        "license": "CC-BY-SA-3.0",
+        "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:35:25.218Z"
+      }
+    },
+    {
+      "slug": "preprocessor",
+      "title": "Preprocessor（预处理器）",
+      "file": "12-preprocessor.md",
+      "order": 12,
+      "lang": "en",
+      "href": "/tutorials/c/preprocessor.html",
+      "summary": "The preprocessor is executed at translation phase 4https://en.cppreference.com/c/language/transl",
+      "source": {
+        "name": "cppreference",
+        "url": "https://en.cppreference.com/c/preprocessor",
+        "revision": "page@2026-12-12",
+        "license": "CC-BY-SA-3.0",
+        "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:35:25.981Z"
+      }
+    }
+  ]
+}

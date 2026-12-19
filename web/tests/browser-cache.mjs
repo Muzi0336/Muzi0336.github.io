@@ -83,7 +83,9 @@ try {
   await page.evaluate(async () => { await (await navigator.serviceWorker.getRegistration('/')).update(); });
   const candidate = await installing;
   await page.waitForFunction(async () => (await navigator.serviceWorker.getRegistration('/'))?.waiting?.state === 'installed');
-  assert.equal(await candidate.evaluate(() => CACHE), 'zyyc-web-public-2');
+  // 期望值直接来自 service worker 源码，避免版本 bump 后测试失配。
+  const expectedCache = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8').match(/const CACHE = "([^"]+)";/)[1];
+  assert.equal(await candidate.evaluate(() => CACHE), expectedCache);
   assert.deepEqual(requests, ['/sw.js'], 'install must not download the archive or replace an open old page');
   const activated = candidate.evaluate(() => new Promise((done) => self.addEventListener('activate', () => done(true), { once: true })));
   await page.close();

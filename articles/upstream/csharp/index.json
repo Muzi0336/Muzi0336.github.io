@@ -1,0 +1,237 @@
+{
+  "id": "csharp",
+  "name": "C# 与 .NET",
+  "topic": "后端与脚本",
+  "summary": "语言导览、类型系统、类与常用编程模型，从 Microsoft Learn 中文文档导入。",
+  "mode": "full-text",
+  "language": "zh-CN",
+  "href": "/tutorials/csharp/index.html",
+  "upstream": {
+    "id": "dotnet",
+    "name": "Microsoft Learn（C# / .NET）",
+    "home": "https://learn.microsoft.com/dotnet/csharp/",
+    "license": "CC-BY-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Microsoft 与 .NET 文档贡献者；代码示例按 MIT 许可另行标注",
+    "scope": "文档正文；代码示例按仓库 LICENSE 的 MIT 条款单独记录",
+    "copyrightUrl": "https://github.com/dotnet/docs/blob/main/LICENSE"
+  },
+  "chapters": [
+    {
+      "slug": "tour-of-csharp",
+      "title": "C# 导览",
+      "file": "01-tour-of-csharp.md",
+      "order": 1,
+      "lang": "zh-CN",
+      "href": "/tutorials/csharp/tour-of-csharp.html",
+      "summary": "C 语言介绍 本文简要概述了 C 语言。 无论你是编写第一个程序还是一位经验丰富的开发人员探索 C ，你都会在这里找到关键概念和功能。 提示 编程新手？ 浏览本文以大概了解，然后开始 初学者教",
+      "source": {
+        "name": "Microsoft Learn（C# / .NET）",
+        "url": "https://learn.microsoft.com/zh-cn/dotnet/csharp/tour-of-csharp/overview",
+        "revision": "page@2026-09-29",
+        "license": "CC-BY-4.0",
+        "attribution": "Microsoft 与 .NET 文档贡献者；代码示例按 MIT 许可另行标注",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:04:58.629Z"
+      }
+    },
+    {
+      "slug": "program-structure",
+      "title": "C# 程序的常规结构",
+      "file": "02-program-structure.md",
+      "order": 2,
+      "lang": "zh-CN",
+      "href": "/tutorials/csharp/program-structure.html",
+      "summary": "C 程序的常规结构 小窍门 开发软件的新手？ 首先开始 学习入门https://learn.microsoft.com/zh-cn/dotnet/csharp/tour-of-csharp/t",
+      "source": {
+        "name": "Microsoft Learn（C# / .NET）",
+        "url": "https://learn.microsoft.com/zh-cn/dotnet/csharp/fundamentals/program-structure/",
+        "revision": "page@2026-10-04",
+        "license": "CC-BY-4.0",
+        "attribution": "Microsoft 与 .NET 文档贡献者；代码示例按 MIT 许可另行标注",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:04:59.432Z"
+      }
+    },
+    {
+      "slug": "fundamentals-types",
+      "title": "C# 类型系统",
+      "file": "03-fundamentals-types.md",
+      "order": 3,
+      "lang": "zh-CN",
+      "href": "/tutorials/csharp/fundamentals-types.html",
+      "summary": "C 类型系统 小窍门 开发软件的新手？ 首先开始 学习入门https://learn.microsoft.com/zh-cn/dotnet/csharp/tour-of-csharp/tuto",
+      "source": {
+        "name": "Microsoft Learn（C# / .NET）",
+        "url": "https://learn.microsoft.com/zh-cn/dotnet/csharp/fundamentals/types/",
+        "revision": "page@2026-12-14",
+        "license": "CC-BY-4.0",
+        "attribution": "Microsoft 与 .NET 文档贡献者；代码示例按 MIT 许可另行标注",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:03:35.975Z"
+      }
+    },
+    {
+      "slug": "fundamentals-statements",
+      "title": "语句、表达式与运算符",
+      "file": "04-fundamentals-statements.md",
+      "order": 4,
+      "lang": "zh-CN",
+      "href": "/tutorials/csharp/fundamentals-statements.html",
+      "summary": "C 语句 Tip 本文是已了解至少一种编程语言并正在学习 C 的开发人员的 “基础知识 ”部分的一部分。 如果你不熟悉编程，请先 学习入门https://learn.microsoft.com",
+      "source": {
+        "name": "Microsoft Learn（C# / .NET）",
+        "url": "https://learn.microsoft.com/zh-cn/dotnet/csharp/fundamentals/statements/",
+        "revision": "page@2026-10-04",
+        "license": "CC-BY-4.0",
+        "attribution": "Microsoft 与 .NET 文档贡献者；代码示例按 MIT 许可另行标注",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:35:43.411Z"
+      }
+    },
+    {
+      "slug": "fundamentals-classes",
+      "title": "类与对象",
+      "file": "05-fundamentals-classes.md",
+      "order": 5,
+      "lang": "zh-CN",
+      "href": "/tutorials/csharp/fundamentals-classes.html",
+      "summary": "类成员和实例 Tip 本文是已了解至少一种编程语言并正在学习 C 的开发人员的 “基础知识 ”部分的一部分。 如果你不熟悉编程，请先 学习入门https://learn.microsoft.c",
+      "source": {
+        "name": "Microsoft Learn（C# / .NET）",
+        "url": "https://learn.microsoft.com/zh-cn/dotnet/csharp/fundamentals/classes/",
+        "revision": "page@2026-12-04",
+        "license": "CC-BY-4.0",
+        "attribution": "Microsoft 与 .NET 文档贡献者；代码示例按 MIT 许可另行标注",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:35:47.740Z"
+      }
+    },
+    {
+      "slug": "fundamentals-oop",
+      "title": "面向对象编程",
+      "file": "06-fundamentals-oop.md",
+      "order": 6,
+      "lang": "zh-CN",
+      "href": "/tutorials/csharp/fundamentals-oop.html",
+      "summary": "C 中面向对象的技术概述 在 C 中，类型（类、结构或记录）的定义类似于指定类型可以执行的作的蓝图。 对象基本上是根据蓝图分配和配置的内存块。 本文概述了这些蓝图及其功能。 本系列中的下一篇文",
+      "source": {
+        "name": "Microsoft Learn（C# / .NET）",
+        "url": "https://learn.microsoft.com/zh-cn/dotnet/csharp/fundamentals/object-oriented/",
+        "revision": "page@2026-12-01",
+        "license": "CC-BY-4.0",
+        "attribution": "Microsoft 与 .NET 文档贡献者；代码示例按 MIT 许可另行标注",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:35:48.319Z"
+      }
+    },
+    {
+      "slug": "builtin-value-types",
+      "title": "值类型",
+      "file": "07-builtin-value-types.md",
+      "order": 7,
+      "lang": "zh-CN",
+      "href": "/tutorials/csharp/builtin-value-types.html",
+      "summary": "值类型（C 参考） 值类型和引用类型https://learn.microsoft.com/zh-cn/dotnet/csharp/language-reference/keywords/re",
+      "source": {
+        "name": "Microsoft Learn（C# / .NET）",
+        "url": "https://learn.microsoft.com/zh-cn/dotnet/csharp/language-reference/builtin-types/value-types",
+        "revision": "page@2026-10-04",
+        "license": "CC-BY-4.0",
+        "attribution": "Microsoft 与 .NET 文档贡献者；代码示例按 MIT 许可另行标注",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:35:50.299Z"
+      }
+    },
+    {
+      "slug": "builtin-types",
+      "title": "内置类型",
+      "file": "08-builtin-types.md",
+      "order": 8,
+      "lang": "zh-CN",
+      "href": "/tutorials/csharp/builtin-types.html",
+      "summary": "内置类型 （C 参考） 下表列出了 C 内置 值https://learn.microsoft.com/zh-cn/dotnet/csharp/language-reference/built",
+      "source": {
+        "name": "Microsoft Learn（C# / .NET）",
+        "url": "https://learn.microsoft.com/zh-cn/dotnet/csharp/language-reference/builtin-types/built-in-types",
+        "revision": "page@2026-10-04",
+        "license": "CC-BY-4.0",
+        "attribution": "Microsoft 与 .NET 文档贡献者；代码示例按 MIT 许可另行标注",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:35:50.559Z"
+      }
+    },
+    {
+      "slug": "methods",
+      "title": "方法",
+      "file": "09-methods.md",
+      "order": 9,
+      "lang": "zh-CN",
+      "href": "/tutorials/csharp/methods.html",
+      "summary": "方法 （C 编程指南） 方法是包含一系列语句的代码块。 程序通过调用该方法并指定任何所需的方法参数使语句得以执行。 在 C 中，每个执行的指令均在方法的上下文中执行。 该方法 Main 是每个",
+      "source": {
+        "name": "Microsoft Learn（C# / .NET）",
+        "url": "https://learn.microsoft.com/zh-cn/dotnet/csharp/programming-guide/classes-and-structs/methods",
+        "revision": "page@2026-10-26",
+        "license": "CC-BY-4.0",
+        "attribution": "Microsoft 与 .NET 文档贡献者；代码示例按 MIT 许可另行标注",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:35:51.730Z"
+      }
+    },
+    {
+      "slug": "exceptions",
+      "title": "异常与错误处理",
+      "file": "10-exceptions.md",
+      "order": 10,
+      "lang": "zh-CN",
+      "href": "/tutorials/csharp/exceptions.html",
+      "summary": "异常和异常处理 C 语言的异常处理功能可帮助你处理程序运行时发生的任何意外或异常情况。 异常处理使用 try、catch 和 finally 关键字来尝试可能不成功的操作，以便在您认为这样做是",
+      "source": {
+        "name": "Microsoft Learn（C# / .NET）",
+        "url": "https://learn.microsoft.com/zh-cn/dotnet/csharp/fundamentals/exceptions/",
+        "revision": "page@2026-10-04",
+        "license": "CC-BY-4.0",
+        "attribution": "Microsoft 与 .NET 文档贡献者；代码示例按 MIT 许可另行标注",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:35:51.949Z"
+      }
+    },
+    {
+      "slug": "async",
+      "title": "异步编程",
+      "file": "11-async.md",
+      "order": 11,
+      "lang": "zh-CN",
+      "href": "/tutorials/csharp/async.html",
+      "summary": "使用 async 和 await 进行异步编程 Task 异步编程模型（TAP）https://learn.microsoft.com/zh-cn/dotnet/csharp/asynchro",
+      "source": {
+        "name": "Microsoft Learn（C# / .NET）",
+        "url": "https://learn.microsoft.com/zh-cn/dotnet/csharp/asynchronous-programming/",
+        "revision": "page@2026-11-27",
+        "license": "CC-BY-4.0",
+        "attribution": "Microsoft 与 .NET 文档贡献者；代码示例按 MIT 许可另行标注",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:35:53.921Z"
+      }
+    },
+    {
+      "slug": "linq",
+      "title": "LINQ 查询",
+      "file": "12-linq.md",
+      "order": 12,
+      "lang": "zh-CN",
+      "href": "/tutorials/csharp/linq.html",
+      "summary": "语言集成查询 （LINQ） Language-Integrated 查询（LINQ）是基于将查询功能直接集成到 C 语言的一组技术的名称。 传统上，针对数据的查询表示为简单字符串，无需在编译时",
+      "source": {
+        "name": "Microsoft Learn（C# / .NET）",
+        "url": "https://learn.microsoft.com/zh-cn/dotnet/csharp/linq/",
+        "revision": "page@2026-10-04",
+        "license": "CC-BY-4.0",
+        "attribution": "Microsoft 与 .NET 文档贡献者；代码示例按 MIT 许可另行标注",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:35:54.231Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+// Microsoft Learn 的 C# / .NET 文档：仓库通常对文档采用 CC BY 4.0、代码示例采用 MIT，
+// 因此正文与示例分别标注；中文页优先，缺译回退英文。
+const docs = (path) => [
+  { lang: 'zh-CN', url: `https://learn.microsoft.com/zh-cn/${path}` },
+  { lang: 'en-us', url: `https://learn.microsoft.com/en-us/${path}` },
+];
+
+export default [
+  {
+    id: 'csharp',
+    name: 'C# 与 .NET',
+    topic: '后端与脚本',
+    summary: '语言导览、类型系统、类与常用编程模型，从 Microsoft Learn 中文文档导入。',
+    upstream: {
+      id: 'dotnet',
+      name: 'Microsoft Learn（C# / .NET）',
+      home: 'https://learn.microsoft.com/dotnet/csharp/',
+      license: 'CC-BY-4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+      attribution: 'Microsoft 与 .NET 文档贡献者；代码示例按 MIT 许可另行标注',
+      scope: '文档正文；代码示例按仓库 LICENSE 的 MIT 条款单独记录',
+      copyrightUrl: 'https://github.com/dotnet/docs/blob/main/LICENSE',
+      licenseText: { kind: 'html', url: 'https://creativecommons.org/licenses/by/4.0/legalcode', selector: '#legal-code-body' },
+    },
+    mode: 'full-text',
+    language: 'zh-CN',
+    assetHosts: ['learn.microsoft.com'],
+    // Learn 的正文在 main > .reading-width 里，div.content 只放页面标题。
+    content: 'main .reading-width',
+    strip: [
+      '#toc',
+      'nav',
+      '#article-header',
+      '#article-metadata',
+      '#center-doc-outline',
+      '#ms--inline-notifications',
+      '#site-user-feedback-footer',
+      '[unauthorized-private-section]',
+      '.notification',
+      'aside',
+      '.page-metadata-container',
+      '.feedback-section',
+      '.feedback-verbatim',
+      '.feedback-signature',
+      '.content-footer',
+      '.code-header',
+      '.buttons',
+      '.visually-hidden',
+      'script',
+      'style',
+    ],
+    chapters: [
+      { slug: 'tour-of-csharp', title: 'C# 导览', urls: docs('dotnet/csharp/tour-of-csharp/overview') },
+      { slug: 'program-structure', title: 'C# 程序的常规结构', urls: docs('dotnet/csharp/fundamentals/program-structure/') },
+      { slug: 'fundamentals-types', title: 'C# 类型系统', urls: docs('dotnet/csharp/fundamentals/types/') },
+      { slug: 'fundamentals-statements', title: '语句、表达式与运算符', urls: docs('dotnet/csharp/fundamentals/statements/') },
+      { slug: 'fundamentals-classes', title: '类与对象', urls: docs('dotnet/csharp/fundamentals/classes/') },
+      { slug: 'fundamentals-oop', title: '面向对象编程', urls: docs('dotnet/csharp/fundamentals/object-oriented/') },
+      { slug: 'builtin-value-types', title: '值类型', urls: docs('dotnet/csharp/language-reference/builtin-types/value-types') },
+      { slug: 'builtin-types', title: '内置类型', urls: docs('dotnet/csharp/language-reference/builtin-types/built-in-types') },
+      { slug: 'methods', title: '方法', urls: docs('dotnet/csharp/programming-guide/classes-and-structs/methods') },
+      { slug: 'exceptions', title: '异常与错误处理', urls: docs('dotnet/csharp/fundamentals/exceptions/') },
+      { slug: 'async', title: '异步编程', urls: docs('dotnet/csharp/async') },
+      { slug: 'linq', title: 'LINQ 查询', urls: docs('dotnet/csharp/linq/') },
+    ],
+  },
+];

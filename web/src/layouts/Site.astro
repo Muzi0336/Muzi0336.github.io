@@ -63,6 +63,17 @@ const footers = {
 const selectedFooter = credit ?? (footer
   ? (footers[footer] as { description: string; motto?: string; links: string[][]; bottom: string })
   : null);
+const creditLinks: string[][] | null = footer === "home" ? [
+  ["MDN Web Docs", "https://developer.mozilla.org/"],
+  ["Python 文档", "https://docs.python.org/3/"],
+  ["cppreference", "https://en.cppreference.com/"],
+  ["Microsoft Learn", "https://learn.microsoft.com/dotnet/csharp/"],
+  ["dev.java", "https://dev.java/learn/"],
+  ["竞序 ARENA LAB", "https://arena.wuzl.top"],
+  ["Dotcpp", "https://www.dotcpp.com/"],
+  ["洛谷", "https://www.luogu.com.cn/"],
+  ["蓝桥云课", "https://www.lanqiao.cn/"],
+] : null;
 ---
 
 <!doctype html>
@@ -119,6 +130,16 @@ const selectedFooter = credit ?? (footer
             ["AI问学", "/ai.html"],
           ]).map(([name, href]) => <a href={href}>{name}</a>)}
         </nav>
+        {creditLinks && (
+          <nav class="portal-footer-credits" aria-labelledby="footerCreditsTitle">
+            <b id="footerCreditsTitle">致谢</b>
+            <ul>
+              {creditLinks.map(([name, href]) => (
+                <li><a href={href} target="_blank" rel="noopener noreferrer">{name}</a></li>
+              ))}
+            </ul>
+          </nav>
+        )}
         <div class="portal-footer-bottom">
           <span>© 2026 朝云暮辞</span>
           {footer === "home" ? (

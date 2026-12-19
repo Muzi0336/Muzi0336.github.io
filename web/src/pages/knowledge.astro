@@ -3,6 +3,7 @@ import ChapterMark from '../components/ChapterMark.astro';
 import Site from "../layouts/Site.astro";
 import KnowledgeDirectory from "../components/KnowledgeDirectory.vue";
 import { courses } from "../data/articles";
+import { upstreamChapterCount, upstreamCourseCount } from "../data/upstream";
 const chapterCount = courses.reduce((total, course) => total + course.chapters.length, 0);
 ---
 
@@ -48,6 +49,26 @@ const chapterCount = courses.reduce((total, course) => total + course.chapters.l
       <a class="text-link" href="#notes">全部 {chapterCount} 篇章节 ↓</a>
     </div>
     <KnowledgeDirectory client:load courses={courses} />
+    <div class="study-directory external-index-entry" id="upstream-tutorials">
+      <ul class="study-list">
+        <li class="study-item">
+          <a class="study-item-link" href="/tutorials/index.html">
+            <span class="study-item-copy">
+              <span class="study-item-meta">
+                <span>上游正文</span>
+                <span>{upstreamCourseCount} 门课</span>
+                <span>{upstreamChapterCount} 篇正文</span>
+              </span>
+              <b>C、Python、C# 与 Web 文档的站内正文</b>
+              <span class="study-item-summary">
+                正文按 MDN、Python 官方文档、cppreference 与 Microsoft Learn 的许可证导入，每篇标注来源、页面版本和署名；先在站内读，再回原文核对。
+              </span>
+            </span>
+            <span class="study-item-action">开始阅读 →</span>
+          </a>
+        </li>
+      </ul>
+    </div>
   </section>
 
   <section class="portal-section study-section study-courses" id="courses" aria-labelledby="courseTitle">
@@ -115,6 +136,11 @@ const chapterCount = courses.reduce((total, course) => total + course.chapters.l
 </script>
 
 <style is:global>
+  .external-index-entry {
+    margin-top: 18px;
+    border-top: 0;
+  }
+
   .study-chapter-index {
     width: min(1280px, calc(100% - 48px));
     margin: 0 auto 64px;

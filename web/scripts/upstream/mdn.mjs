@@ -1,0 +1,115 @@
+// MDN Web Docs：中文翻译页优先，缺译时回退英文原文，页面会标注实际语言。
+// 正文取自渲染后的公开页面（宏展开完整），许可与署名按 MDN 的文档许可处理。
+const upstream = {
+  id: 'mdn',
+  name: 'MDN Web Docs',
+  home: 'https://developer.mozilla.org/',
+  license: 'CC-BY-SA-2.5-or-later',
+  licenseUrl: 'https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license',
+  attribution: 'Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款',
+  scope: '文档正文；页面内示例代码按 MDN 说明单独标注',
+  copyrightUrl: 'https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license',
+  licenseText: { kind: 'html', url: 'https://creativecommons.org/licenses/by-sa/2.5/legalcode', selector: '#legal-code-body' },
+};
+
+const docs = (path) => [
+  { lang: 'zh-CN', url: `https://developer.mozilla.org/zh-CN/docs/${path}` },
+  { lang: 'en-US', url: `https://developer.mozilla.org/en-US/docs/${path}` },
+];
+
+const shared = {
+  upstream,
+  mode: 'full-text',
+  language: 'zh-CN',
+  // 正文图片只从 MDN 自己的主机取，其它域名保留外链。
+  assetHosts: ['developer.mozilla.org', 'mdn.github.io'],
+  // 页面正文从 h2 起算（h1 在 layout 头里，由 frontmatter 标题承担），因此不再降级。
+  headingShift: 0,
+  content: '.reference-layout__body',
+  strip: [
+    'aside',
+    '.reference-layout__toc',
+    '.layout__header',
+    '.article-footer',
+    '.metadata',
+    '.prev-next',
+    '.page-footer',
+    '.document-toc-container',
+    '.sidebar',
+    '.notecard .button',
+    '.bc-breadcrumbs',
+    '.code-header',
+    '.code-copy',
+    '[class*="language-name"]',
+    '.playground',
+    'script',
+    'style',
+    '.visually-hidden',
+  ],
+};
+
+export default [
+  {
+    ...shared,
+    id: 'html',
+    name: 'HTML 结构',
+    topic: 'Web 前端',
+    summary: '元素、语义与文档结构，从 MDN 中文文档导入。',
+    chapters: [
+      { slug: 'html-overview', title: 'HTML：超文本标记语言', urls: docs('Web/HTML') },
+      { slug: 'element-a', title: 'a：锚元素', urls: docs('Web/HTML/Element/a') },
+      { slug: 'element-img', title: 'img：图像嵌入元素', urls: docs('Web/HTML/Element/img') },
+      { slug: 'element-div', title: 'div：内容分区元素', urls: docs('Web/HTML/Element/div') },
+      { slug: 'element-span', title: 'span：内容 span 元素', urls: docs('Web/HTML/Element/span') },
+      { slug: 'element-ul', title: 'ul：无序列表元素', urls: docs('Web/HTML/Element/ul') },
+      { slug: 'element-table', title: 'table：表格元素', urls: docs('Web/HTML/Element/table') },
+      { slug: 'element-form', title: 'form：表单元素', urls: docs('Web/HTML/Element/form') },
+      { slug: 'element-input', title: 'input：输入元素', urls: docs('Web/HTML/Element/input') },
+      { slug: 'element-button', title: 'button：按钮元素', urls: docs('Web/HTML/Element/button') },
+      { slug: 'element-head', title: 'head：文档元数据容器', urls: docs('Web/HTML/Element/head') },
+      { slug: 'global-attributes', title: '全局属性', urls: docs('Web/HTML/Global_attributes') },
+    ],
+  },
+  {
+    ...shared,
+    id: 'css',
+    name: 'CSS 样式',
+    topic: 'Web 前端',
+    summary: '选择器、颜色、布局与盒模型，从 MDN 中文文档导入。',
+    chapters: [
+      { slug: 'styling-basics', title: 'CSS 第一步', urls: docs('Learn_web_development/Core/Styling_basics') },
+      { slug: 'color', title: 'color：文字颜色', urls: docs('Web/CSS/color') },
+      { slug: 'display', title: 'display：显示类型', urls: docs('Web/CSS/display') },
+      { slug: 'flex', title: 'flex：弹性布局简写', urls: docs('Web/CSS/flex') },
+      { slug: 'grid', title: 'grid：网格布局简写', urls: docs('Web/CSS/grid') },
+      { slug: 'position', title: 'position：定位方式', urls: docs('Web/CSS/position') },
+      { slug: 'margin', title: 'margin：外边距', urls: docs('Web/CSS/margin') },
+      { slug: 'padding', title: 'padding：内边距', urls: docs('Web/CSS/padding') },
+      { slug: 'border', title: 'border：边框简写', urls: docs('Web/CSS/border') },
+      { slug: 'font-size', title: 'font-size：字号', urls: docs('Web/CSS/font-size') },
+      { slug: 'box-sizing', title: 'box-sizing：盒模型尺寸计算', urls: docs('Web/CSS/box-sizing') },
+      { slug: 'css-selectors', title: 'CSS 选择器', urls: docs('Web/CSS/CSS_selectors') },
+    ],
+  },
+  {
+    ...shared,
+    id: 'javascript',
+    name: 'JavaScript 语言',
+    topic: 'Web 前端',
+    summary: '语法、函数、对象与内建类型，从 MDN 中文文档导入。',
+    chapters: [
+      { slug: 'guide-introduction', title: 'JavaScript 指南：介绍', urls: docs('Web/JavaScript/Guide/Introduction') },
+      { slug: 'statement-let', title: 'let：块级作用域声明', urls: docs('Web/JavaScript/Reference/Statements/let') },
+      { slug: 'global-array', title: 'Array：数组对象', urls: docs('Web/JavaScript/Reference/Global_Objects/Array') },
+      { slug: 'guide-grammar-and-types', title: 'JavaScript 指南：语法与数据类型', urls: docs('Web/JavaScript/Guide/Grammar_and_types') },
+      { slug: 'guide-control-flow', title: 'JavaScript 指南：控制流与错误处理', urls: docs('Web/JavaScript/Guide/Control_flow_and_error_handling') },
+      { slug: 'guide-functions', title: 'JavaScript 指南：函数', urls: docs('Web/JavaScript/Guide/Functions') },
+      { slug: 'guide-working-with-objects', title: 'JavaScript 指南：使用对象', urls: docs('Web/JavaScript/Guide/Working_with_objects') },
+      { slug: 'statement-const', title: 'const：常量声明', urls: docs('Web/JavaScript/Reference/Statements/const') },
+      { slug: 'global-promise', title: 'Promise：异步结果对象', urls: docs('Web/JavaScript/Reference/Global_Objects/Promise') },
+      { slug: 'global-object', title: 'Object：对象构造函数', urls: docs('Web/JavaScript/Reference/Global_Objects/Object') },
+      { slug: 'global-string', title: 'String：字符串对象', urls: docs('Web/JavaScript/Reference/Global_Objects/String') },
+      { slug: 'arrow-functions', title: '箭头函数表达式', urls: docs('Web/JavaScript/Reference/Functions/Arrow_functions') },
+    ],
+  },
+];

@@ -1,0 +1,237 @@
+{
+  "id": "css",
+  "name": "CSS 样式",
+  "topic": "Web 前端",
+  "summary": "选择器、颜色、布局与盒模型，从 MDN 中文文档导入。",
+  "mode": "full-text",
+  "language": "zh-CN",
+  "href": "/tutorials/css/index.html",
+  "upstream": {
+    "id": "mdn",
+    "name": "MDN Web Docs",
+    "home": "https://developer.mozilla.org/",
+    "license": "CC-BY-SA-2.5-or-later",
+    "licenseUrl": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license",
+    "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+    "scope": "文档正文；页面内示例代码按 MDN 说明单独标注",
+    "copyrightUrl": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license"
+  },
+  "chapters": [
+    {
+      "slug": "styling-basics",
+      "title": "CSS 第一步",
+      "file": "01-styling-basics.md",
+      "order": 1,
+      "lang": "zh-CN",
+      "href": "/tutorials/css/styling-basics.html",
+      "summary": "先决条件 在开始本模块之前，你应该已经掌握： 1. 使用计算机的基本知识，能够被动使用网络（也就是查看网页的内容）。 2. 建立基本工作环境（详见安装基础软件https://developer",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Styling_basics",
+        "revision": "page@2026-12-18",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:03:10.347Z"
+      }
+    },
+    {
+      "slug": "color",
+      "title": "color：文字颜色",
+      "file": "02-color.md",
+      "order": 2,
+      "lang": "zh-CN",
+      "href": "/tutorials/css/color.html",
+      "summary": "尝试一下 color: rebeccapurple; color: 00a400; color: rgb214, 122, 127; color: hsl30deg 82% 43%; colo",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/CSS/Reference/Properties/color",
+        "revision": "page@2026-12-19",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:03:11.629Z"
+      }
+    },
+    {
+      "slug": "display",
+      "title": "display：显示类型",
+      "file": "03-display.md",
+      "order": 3,
+      "lang": "zh-CN",
+      "href": "/tutorials/css/display.html",
+      "summary": "尝试一下 display: block; display: inline-block; display: none; display: flex; display: grid; <p 对带有橙",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/CSS/Reference/Properties/display",
+        "revision": "page@2026-12-19",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:03:12.307Z"
+      }
+    },
+    {
+      "slug": "flex",
+      "title": "flex：弹性布局简写",
+      "file": "04-flex.md",
+      "order": 4,
+      "lang": "zh-CN",
+      "href": "/tutorials/css/flex.html",
+      "summary": "尝试一下 flex: 1; flex: 2; flex: 1 30px; flex: 1 1 100px; <section class=\"default-example\" id=\"defau",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/CSS/Reference/Properties/flex",
+        "revision": "page@2026-12-19",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:34:25.669Z"
+      }
+    },
+    {
+      "slug": "grid",
+      "title": "grid：网格布局简写",
+      "file": "05-grid.md",
+      "order": 5,
+      "lang": "zh-CN",
+      "href": "/tutorials/css/grid.html",
+      "summary": "尝试一下 grid: auto-flow / 1fr 1fr 1fr; grid: auto-flow dense / 40px 40px 1fr; grid: repeat3, 80px /",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/CSS/Reference/Properties/grid",
+        "revision": "page@2026-12-19",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:34:28.088Z"
+      }
+    },
+    {
+      "slug": "position",
+      "title": "position：定位方式",
+      "file": "06-position.md",
+      "order": 6,
+      "lang": "zh-CN",
+      "href": "/tutorials/css/position.html",
+      "summary": "尝试一下 position: static; position: relative; top: 40px; left: 40px; position: absolute; inset-inli",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/CSS/Reference/Properties/position",
+        "revision": "page@2026-12-19",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:34:31.312Z"
+      }
+    },
+    {
+      "slug": "margin",
+      "title": "margin：外边距",
+      "file": "07-margin.md",
+      "order": 7,
+      "lang": "zh-CN",
+      "href": "/tutorials/css/margin.html",
+      "summary": "尝试一下 margin: 1em; margin: 5% 0; margin: 10px 50px 20px; margin: 10px 50px 20px 0; margin: 0; <se",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/CSS/Reference/Properties/margin",
+        "revision": "page@2026-12-19",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:34:33.650Z"
+      }
+    },
+    {
+      "slug": "padding",
+      "title": "padding：内边距",
+      "file": "08-padding.md",
+      "order": 8,
+      "lang": "zh-CN",
+      "href": "/tutorials/css/padding.html",
+      "summary": "尝试一下 padding: 1em; padding: 10% 0; padding: 10px 50px 20px; padding: 10px 50px 30px 0; padding: ",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/CSS/Reference/Properties/padding",
+        "revision": "page@2026-12-19",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:34:35.723Z"
+      }
+    },
+    {
+      "slug": "border",
+      "title": "border：边框简写",
+      "file": "09-border.md",
+      "order": 9,
+      "lang": "zh-CN",
+      "href": "/tutorials/css/border.html",
+      "summary": "尝试一下 border: solid; border: dashed red; border: 1rem solid; border: thick double 32a1ce; border:",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/CSS/Reference/Properties/border",
+        "revision": "page@2026-12-19",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:34:39.797Z"
+      }
+    },
+    {
+      "slug": "font-size",
+      "title": "font-size：字号",
+      "file": "10-font-size.md",
+      "order": 10,
+      "lang": "zh-CN",
+      "href": "/tutorials/css/font-size.html",
+      "summary": "尝试一下 font-size: 1.2rem; font-size: x-small; font-size: smaller; font-size: 12px; font-size: 80%;",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/CSS/Reference/Properties/font-size",
+        "revision": "page@2026-12-19",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:34:42.807Z"
+      }
+    },
+    {
+      "slug": "box-sizing",
+      "title": "box-sizing：盒模型尺寸计算",
+      "file": "11-box-sizing.md",
+      "order": 11,
+      "lang": "zh-CN",
+      "href": "/tutorials/css/box-sizing.html",
+      "summary": "尝试一下 box-sizing: content-box; width: 100%; box-sizing: content-box; width: 100%; border: solid 5",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/CSS/Reference/Properties/box-sizing",
+        "revision": "page@2026-12-19",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:34:46.529Z"
+      }
+    },
+    {
+      "slug": "css-selectors",
+      "title": "CSS 选择器",
+      "file": "12-css-selectors.md",
+      "order": 12,
+      "lang": "zh-CN",
+      "href": "/tutorials/css/css-selectors.html",
+      "summary": "基本选择器 通用选择器https://developer.mozilla.org/zh-CN/docs/Web/CSS/Reference/Selectors/Universal_select",
+      "source": {
+        "name": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/CSS/Guides/Selectors",
+        "revision": "page@2026-12-19",
+        "license": "CC-BY-SA-2.5-or-later",
+        "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:34:49.001Z"
+      }
+    }
+  ]
+}

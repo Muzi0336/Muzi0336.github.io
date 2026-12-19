@@ -1,0 +1,237 @@
+{
+  "id": "cpp",
+  "name": "C++ 语言参考",
+  "topic": "系统与底层",
+  "summary": "声明、类、模板与标准容器，从 cppreference 英文原站导入。",
+  "mode": "full-text",
+  "language": "en",
+  "href": "/tutorials/cpp/index.html",
+  "upstream": {
+    "id": "cppreference",
+    "name": "cppreference",
+    "home": "https://en.cppreference.com/",
+    "license": "CC-BY-SA-3.0",
+    "licenseUrl": "https://en.cppreference.com/w/Cppreference:Copyrights",
+    "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+    "scope": "参考手册正文；示例代码随正文一并按 CC BY-SA 3.0 共享",
+    "copyrightUrl": "https://en.cppreference.com/w/Cppreference:Copyrights"
+  },
+  "chapters": [
+    {
+      "slug": "language-basic-concepts",
+      "title": "Basic concepts（基本概念）",
+      "file": "01-language-basic-concepts.md",
+      "order": 1,
+      "lang": "en",
+      "href": "/tutorials/cpp/language-basic-concepts.html",
+      "summary": "This section provides definitions for the specific terminology and the concepts used when descri",
+      "source": {
+        "name": "cppreference",
+        "url": "https://en.cppreference.com/cpp/language/basic_concepts",
+        "revision": "page@2026-12-12",
+        "license": "CC-BY-SA-3.0",
+        "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:03:31.687Z"
+      }
+    },
+    {
+      "slug": "language-declarations",
+      "title": "Declarations（声明）",
+      "file": "02-language-declarations.md",
+      "order": 2,
+      "lang": "en",
+      "href": "/tutorials/cpp/language-declarations.html",
+      "summary": "Declarations are how names and/or entities are introduced or re-introduced into the C++ program.",
+      "source": {
+        "name": "cppreference",
+        "url": "https://en.cppreference.com/cpp/language/declarations",
+        "revision": "page@2026-12-15",
+        "license": "CC-BY-SA-3.0",
+        "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:03:32.949Z"
+      }
+    },
+    {
+      "slug": "language-expressions",
+      "title": "Expressions（表达式）",
+      "file": "03-language-expressions.md",
+      "order": 3,
+      "lang": "en",
+      "href": "/tutorials/cpp/language-expressions.html",
+      "summary": "An expression is a sequence of operators and operands, that specifies a computation. Expression ",
+      "source": {
+        "name": "cppreference",
+        "url": "https://en.cppreference.com/cpp/language/expressions",
+        "revision": "page@2026-12-19",
+        "license": "CC-BY-SA-3.0",
+        "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:35:27.406Z"
+      }
+    },
+    {
+      "slug": "language-operators",
+      "title": "Operators（运算符）",
+      "file": "04-language-operators.md",
+      "order": 4,
+      "lang": "en",
+      "href": "/tutorials/cpp/language-operators.html",
+      "summary": "Customizes the C++ operators for operands of user-defined types. Syntax Operator functions are f",
+      "source": {
+        "name": "cppreference",
+        "url": "https://en.cppreference.com/cpp/language/operators",
+        "revision": "page@2026-12-12",
+        "license": "CC-BY-SA-3.0",
+        "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:35:28.876Z"
+      }
+    },
+    {
+      "slug": "language-functions",
+      "title": "Functions（函数）",
+      "file": "05-language-functions.md",
+      "order": 5,
+      "lang": "en",
+      "href": "/tutorials/cpp/language-functions.html",
+      "summary": "Functions are C++ entities that associate a sequence of statementshttps://en.cppreference.com/cp",
+      "source": {
+        "name": "cppreference",
+        "url": "https://en.cppreference.com/cpp/language/functions",
+        "revision": "page@2026-12-19",
+        "license": "CC-BY-SA-3.0",
+        "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:35:29.902Z"
+      }
+    },
+    {
+      "slug": "language-classes",
+      "title": "Classes（类）",
+      "file": "06-language-classes.md",
+      "order": 6,
+      "lang": "en",
+      "href": "/tutorials/cpp/language-classes.html",
+      "summary": "A class is a user-defined type. A class type is defined by class-specifier, which appears in dec",
+      "source": {
+        "name": "cppreference",
+        "url": "https://en.cppreference.com/cpp/language/classes",
+        "revision": "page@2026-12-19",
+        "license": "CC-BY-SA-3.0",
+        "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:35:30.705Z"
+      }
+    },
+    {
+      "slug": "language-constructor",
+      "title": "Constructors（构造函数）",
+      "file": "07-language-constructor.md",
+      "order": 7,
+      "lang": "en",
+      "href": "/tutorials/cpp/language-constructor.html",
+      "summary": "Constructors are non-static member functionshttps://en.cppreference.com/cpp/language/member_func",
+      "source": {
+        "name": "cppreference",
+        "url": "https://en.cppreference.com/cpp/language/constructor",
+        "revision": "page@2026-12-14",
+        "license": "CC-BY-SA-3.0",
+        "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:35:33.151Z"
+      }
+    },
+    {
+      "slug": "language-derived-class",
+      "title": "Derived classes（派生类）",
+      "file": "08-language-derived-class.md",
+      "order": 8,
+      "lang": "en",
+      "href": "/tutorials/cpp/language-derived-class.html",
+      "summary": "Any class type whether declared with class-key class or struct may be declared as derived from o",
+      "source": {
+        "name": "cppreference",
+        "url": "https://en.cppreference.com/cpp/language/derived_class",
+        "revision": "page@2026-12-19",
+        "license": "CC-BY-SA-3.0",
+        "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:35:34.065Z"
+      }
+    },
+    {
+      "slug": "language-reference",
+      "title": "Reference（引用）",
+      "file": "09-language-reference.md",
+      "order": 9,
+      "lang": "en",
+      "href": "/tutorials/cpp/language-reference.html",
+      "summary": "Declares a named variable as a reference, that is, an alias to an already-existing object or fun",
+      "source": {
+        "name": "cppreference",
+        "url": "https://en.cppreference.com/cpp/language/reference",
+        "revision": "page@2026-12-14",
+        "license": "CC-BY-SA-3.0",
+        "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:35:36.161Z"
+      }
+    },
+    {
+      "slug": "language-pointer",
+      "title": "Pointer（指针）",
+      "file": "10-language-pointer.md",
+      "order": 10,
+      "lang": "en",
+      "href": "/tutorials/cpp/language-pointer.html",
+      "summary": "Declares a variable of a pointer or pointer-to-member type. Syntax A pointer declaration is any ",
+      "source": {
+        "name": "cppreference",
+        "url": "https://en.cppreference.com/cpp/language/pointer",
+        "revision": "page@2026-12-14",
+        "license": "CC-BY-SA-3.0",
+        "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:35:39.410Z"
+      }
+    },
+    {
+      "slug": "language-templates",
+      "title": "Templates（模板）",
+      "file": "11-language-templates.md",
+      "order": 11,
+      "lang": "en",
+      "href": "/tutorials/cpp/language-templates.html",
+      "summary": "A template is a C++ entity that defines one of the following: - a family of classes class templa",
+      "source": {
+        "name": "cppreference",
+        "url": "https://en.cppreference.com/cpp/language/templates",
+        "revision": "page@2026-12-12",
+        "license": "CC-BY-SA-3.0",
+        "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:35:40.593Z"
+      }
+    },
+    {
+      "slug": "container-vector",
+      "title": "std::vector（动态数组容器）",
+      "file": "12-container-vector.md",
+      "order": 12,
+      "lang": "en",
+      "href": "/tutorials/cpp/container-vector.html",
+      "summary": "| Defined in header <vector | | | | --- | --- | --- | | template&lt; class T, class Allocator = ",
+      "source": {
+        "name": "cppreference",
+        "url": "https://en.cppreference.com/cpp/container/vector",
+        "revision": "page@2026-12-19",
+        "license": "CC-BY-SA-3.0",
+        "attribution": "cppreference.com contributors，同时按 GFDL 双许可",
+        "modified": true,
+        "fetchedAt": "2026-12-19T15:35:41.731Z"
+      }
+    }
+  ]
+}

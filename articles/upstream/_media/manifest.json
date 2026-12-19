@@ -1,0 +1,61 @@
+{
+  "generatedAt": "2026-12-19",
+  "notice": "图片版权随上游文档，按各来源许可证分发；本仓库 MIT License 不覆盖这些图片。",
+  "images": [
+    {
+      "file": "/articles/upstream/_media/javascript/guide-introduction/01-2019-04-04_00-15-29.png",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Introduction/2019-04-04_00-15-29.png",
+      "course": "javascript",
+      "chapter": "guide-introduction",
+      "bytes": 389483,
+      "contentType": "image/png",
+      "license": "CC-BY-SA-2.5-or-later",
+      "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+      "fetchedAt": "2026-12-19T15:44:20.203Z"
+    },
+    {
+      "file": "/articles/upstream/_media/javascript/global-promise/01-promises.png",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/promises.png",
+      "course": "javascript",
+      "chapter": "global-promise",
+      "bytes": 7619,
+      "contentType": "image/png",
+      "license": "CC-BY-SA-2.5-or-later",
+      "attribution": "Mozilla Contributors（MDN Web Docs），示例代码另按页面标注的 CC0 条款",
+      "fetchedAt": "2026-12-19T15:44:21.270Z"
+    },
+    {
+      "file": "/articles/upstream/_media/csharp/async/01-synchronous-breakfast.png",
+      "source": "https://learn.microsoft.com/zh-cn/dotnet/csharp/asynchronous-programming/media/synchronous-breakfast.png",
+      "course": "csharp",
+      "chapter": "async",
+      "bytes": 20068,
+      "contentType": "image/png",
+      "license": "CC-BY-4.0",
+      "attribution": "Microsoft 与 .NET 文档贡献者；代码示例按 MIT 许可另行标注",
+      "fetchedAt": "2026-12-19T15:44:22.406Z"
+    },
+    {
+      "file": "/articles/upstream/_media/csharp/async/02-asynchronous-breakfast.png",
+      "source": "https://learn.microsoft.com/zh-cn/dotnet/csharp/asynchronous-programming/media/asynchronous-breakfast.png",
+      "course": "csharp",
+      "chapter": "async",
+      "bytes": 50003,
+      "contentType": "image/png",
+      "license": "CC-BY-4.0",
+      "attribution": "Microsoft 与 .NET 文档贡献者；代码示例按 MIT 许可另行标注",
+      "fetchedAt": "2026-12-19T15:44:24.664Z"
+    },
+    {
+      "file": "/articles/upstream/_media/csharp/async/03-whenany-async-breakfast.png",
+      "source": "https://learn.microsoft.com/zh-cn/dotnet/csharp/asynchronous-programming/media/whenany-async-breakfast.png",
+      "course": "csharp",
+      "chapter": "async",
+      "bytes": 21435,
+      "contentType": "image/png",
+      "license": "CC-BY-4.0",
+      "attribution": "Microsoft 与 .NET 文档贡献者；代码示例按 MIT 许可另行标注",
+      "fetchedAt": "2026-12-19T15:44:25.140Z"
+    }
+  ]
+}

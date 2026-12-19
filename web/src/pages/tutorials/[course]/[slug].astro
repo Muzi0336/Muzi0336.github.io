@@ -1,0 +1,84 @@
+---
+import LearningAiAssets from '../../../components/LearningAiAssets.astro';
+import Site from '../../../layouts/Site.astro';
+import { languageName, lessons, loadLesson, upstreamCourses } from '../../../data/upstream';
+import '../../../styles/secondary.css';
+import '../../../styles/upstream.css';
+
+export function getStaticPaths() {
+  return upstreamCourses.flatMap((course) =>
+    lessons(course).map((lesson) => ({
+      params: { course: course.id, slug: lesson.params.slug },
+      props: { course, chapter: lesson.props.chapter },
+    })),
+  );
+}
+
+const { course, chapter } = Astro.props;
+const { meta, html, previous, next } = loadLesson(course.id, chapter.slug);
+const { upstream } = course;
+---
+
+<Site
+  title={`${chapter.title} · ${course.name}`}
+  section="研习录"
+  bodyClass="secondary course-page upstream-page"
+  credit={{
+    description: `本页正文来自 ${upstream.name}，按 ${upstream.license} 分发，署名 ${upstream.attribution.split('；')[0]}。`,
+    links: [
+      [course.name, course.href],
+      ['上游教程', '/tutorials/index.html'],
+      ['研习录', '/knowledge.html#tutorials'],
+    ],
+    bottom: '原文以来源页为准。',
+  }}
+>
+  <Fragment slot="head">
+    <LearningAiAssets />
+  </Fragment>
+
+  <header class="portal-main upstream-lesson-head">
+    <p class="edition">
+      <a href="/knowledge.html#tutorials">研习录</a> /
+      <a href="/tutorials/index.html">上游教程</a> /
+      <a href={course.href}>{course.name}</a> /
+      第 {chapter.order} 篇
+    </p>
+    <h1>{chapter.title}</h1>
+    <p class="upstream-lesson-meta">
+      <span>{languageName(chapter.lang)}</span>
+      <span>来源 <a href={meta.source.url} target="_blank" rel="noopener noreferrer">{upstream.name} ↗</a></span>
+      <span>{upstream.license}</span>
+      <span>版本 {meta.source.revision}</span>
+    </p>
+    <div
+      class="upstream-lesson-ai"
+      data-learning-ai="article"
+      data-ai-settings="/tools/settings/index.html#ai"
+      data-ai-content="#lessonBody"
+      data-ai-title={chapter.title}
+    >
+    </div>
+  </header>
+
+  <div id="lessonBody" class="course-body" set:html={html} />
+
+  <nav class="upstream-turn" aria-label="翻阅章节">
+    {previous && <a href={previous.href}>← {previous.title}</a>}
+    <a href={course.href}>回到课程目录</a>
+    {next && <a href={next.href}>{next.title} →</a>}
+  </nav>
+
+  <section class="upstream-source-box">
+    <b>来源与许可</b>
+    <p>
+      本文原载于 {upstream.name}：<a href={meta.source.url} target="_blank" rel="noopener noreferrer">{meta.source.url}</a>。
+      许可证 {upstream.license}，署名 {upstream.attribution}。
+    </p>
+    <p>
+      站内版本由导入脚本做格式转换（HTML → Markdown → 页面），已修改：是（版面与链接重写，未改写技术内容）。
+      按相同许可证发布，许可证副本见 <code>articles/upstream/_licenses/</code>；
+      <a href={upstream.licenseUrl} target="_blank" rel="noopener noreferrer">查看许可证说明 ↗</a>。
+    </p>
+  </section>
+</Site>

@@ -4,7 +4,8 @@ import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
 const script = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8');
 const origin = 'https://candidate.test';
-const current = 'zyyc-web-public-2';
+// 版本号从 service worker 本身取，避免每次 bump 都要改测试。
+const current = script.match(/const CACHE = "([^"]+)";/)[1];
 const publicResponse = (body, type = 'text/html') => {
   const response = new Response(body, { headers: { 'Content-Type': type } });
   Object.defineProperty(response, 'type', { value: 'basic' });

@@ -21,6 +21,7 @@ const destinations = [
   ['学习资料', '数据结构', '/articles/data-structures/index.html', '教程 链表 栈 队列 树'],
   ['学习资料', '前端开发', '/articles/frontend/index.html', '教程 HTML CSS JavaScript'],
   ['学习资料', '全栈开发', '/articles/fullstack/index.html', '教程 React Next.js Git 博客'],
+  ['学习资料', '上游教程正文', '/tutorials/index.html', 'MDN python cppreference Microsoft C C++ C# HTML CSS JavaScript 教程 文档 正文 教材'],
   ['学习资料', '教程与文档', '/knowledge.html#tutorials', '研习录 笔记'],
   ['学习资料', '算法学习路径', '/problems/algorithm/paths.html', '分类 路线'],
   ['学习资料', '全部章节索引', '/knowledge.html#notes', '笔记 教程'],

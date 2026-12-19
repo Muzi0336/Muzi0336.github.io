@@ -1,0 +1,55 @@
+// Python 官方文档：中文版优先，缺译回退英文；保留 PSF 版权与许可全文。
+const docs = (path) => [
+  { lang: 'zh-CN', url: `https://docs.python.org/zh-cn/3/${path}` },
+  { lang: 'en', url: `https://docs.python.org/3/${path}` },
+];
+
+export default [
+  {
+    id: 'python',
+    name: 'Python 官方教程',
+    topic: '后端与脚本',
+    summary: '语言入门、流程控制、数据结构与标准库，从 Python 官方文档导入。',
+    upstream: {
+      id: 'python',
+      name: 'Python 官方文档',
+      home: 'https://docs.python.org/3/',
+      license: 'PSF-2.0',
+      licenseUrl: 'https://docs.python.org/3/license.html',
+      attribution: 'Python Software Foundation，示例代码另按 0BSD 双许可',
+      scope: '文档正文；示例代码按 PSF 说明单独标注为 0BSD',
+      copyrightUrl: 'https://docs.python.org/3/license.html',
+      licenseText: { kind: 'html', url: 'https://docs.python.org/3/license.html', selector: 'div.body' },
+    },
+    mode: 'full-text',
+    language: 'zh-CN',
+    assetHosts: ['docs.python.org', 'www.python.org'],
+    content: 'div.body',
+    strip: [
+      '.sphinxsidebar',
+      '.related',
+      '.headerlink',
+      '.sphinxsidebarwrapper',
+      '.bodywrapper > .sphinxsidebar',
+      '.viewcode-block',
+      '#searchbox',
+      '.document > .sphinxsidebar',
+      'script',
+      'style',
+    ],
+    chapters: [
+      { slug: 'tutorial-introduction', title: '非正式介绍', urls: docs('tutorial/introduction.html') },
+      { slug: 'tutorial-controlflow', title: '更多控制流工具', urls: docs('tutorial/controlflow.html') },
+      { slug: 'tutorial-datastructures', title: '数据结构', urls: docs('tutorial/datastructures.html') },
+      { slug: 'tutorial-modules', title: '模块', urls: docs('tutorial/modules.html') },
+      { slug: 'tutorial-inputoutput', title: '输入与输出', urls: docs('tutorial/inputoutput.html') },
+      { slug: 'tutorial-errors', title: '错误和异常', urls: docs('tutorial/errors.html') },
+      { slug: 'tutorial-classes', title: '类', urls: docs('tutorial/classes.html') },
+      { slug: 'tutorial-stdlib', title: '标准库简介', urls: docs('tutorial/stdlib.html') },
+      { slug: 'tutorial-venv', title: '虚拟环境和包', urls: docs('tutorial/venv.html') },
+      { slug: 'tutorial-floatingpoint', title: '浮点运算：问题和限制', urls: docs('tutorial/floatingpoint.html') },
+      { slug: 'library-functions', title: '内置函数', urls: docs('library/functions.html') },
+      { slug: 'library-stdtypes', title: '内置类型', urls: docs('library/stdtypes.html') },
+    ],
+  },
+];

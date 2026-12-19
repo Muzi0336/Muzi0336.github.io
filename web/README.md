@@ -15,7 +15,7 @@ npm run test:browser
 npm run preview -- --port 4423
 ```
 
-预览提供完整的 `.cache/web-site/`，含公开白名单内的兼容页面、旧题页、中文路径及本地图片。仅运行 Astro 开发服务不包含这些材料。不要手工修改产物。浏览器测试前设置 `BROWSER_PATH` 为本机 Chromium/Chrome 路径，或使用已安装的 Playwright Chromium；`test:browser` 自动启动并关闭独立预览，运行页面、记录和缓存三组回归。测试资料和截图均写入根 `.cache/`。
+预览提供完整的 `.cache/web-site/`，含公开白名单内的兼容页面、旧题页、中文路径及本地图片。仅运行 Astro 开发服务不包含这些材料。不要手工修改产物。构建会先清理旧的 `.cache/web-site/`，避免旧页面和旧静态资源混入产物。浏览器测试前设置 `BROWSER_PATH` 为本机 Chromium/Chrome 路径，或使用已安装的 Playwright Chromium；`test:browser` 会先重新构建，再自动启动并关闭独立预览，运行页面、记录和缓存三组回归。测试资料和截图均写入根 `.cache/`。
 
 ## 维护与内容更新
 
