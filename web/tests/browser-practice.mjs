@@ -135,15 +135,85 @@ try {
   await p.locator('.pd #codeCard').waitFor();
   await p.goto(path);
   await ed.waitFor();
+  const sent = [];
+  await p.route('https://wandbox.org/api/list.json', (route) =>
+    route.fulfill({
+      json: [
+        { name: 'gcc-head', version: '17.0.0 (experimental)', language: 'C++' },
+        { name: 'gcc-13.2.0', version: '13.2.0', language: 'C++' },
+        { name: 'gcc-13.2.0-c', version: '13.2.0', language: 'C' },
+        { name: 'openjdk-jdk-22+36', version: 'jdk-22+36', language: 'Java' },
+        { name: 'mono-6.12.0.199', version: '6.12.0.199', language: 'C#' },
+        { name: 'dotnetcore-8.0.402', version: '8.0.402', language: 'C#' },
+      ],
+    }),
+  );
+  await p.route('https://wandbox.org/api/compile.json', (route) => {
+    const body = route.request().postDataJSON();
+    sent.push(body);
+    if (body.code.includes('compile-failure'))
+      return route.fulfill({
+        json: {
+          status: '1',
+          compiler_error: "prog.cc:1:1: error: 'compile-failure' was not declared in this scope",
+          compiler_output: '',
+          program_output: '',
+          program_error: '',
+        },
+      });
+    if (body.code.includes('runtime-failure'))
+      return route.fulfill({
+        json: { status: '139', compiler_error: '', compiler_output: '', program_output: '', program_error: '' },
+      });
+    if (body.code.includes('wrong-output'))
+      return route.fulfill({
+        json: { status: '0', compiler_error: '', compiler_output: '', program_output: '0\n', program_error: '' },
+      });
+    return route.fulfill({
+      json: {
+        status: '0',
+        compiler_error: '',
+        compiler_output: '',
+        program_output: '2\n1\n0\n',
+        program_error: '',
+      },
+    });
+  });
+  await p.getByLabel('编写语言').selectOption('cpp');
+  await ed.fill('#include <iostream>\nint main(){ std::cout << 3; }');
+  await btn('运行').click();
+  await p.locator('.pd-result').getByText('样例通过', { exact: true }).waitFor();
+  assert.equal(sent.at(-1).compiler, 'gcc-13.2.0');
+  assert.equal(sent.at(-1).code, '#include <iostream>\nint main(){ std::cout << 3; }');
+  await ed.fill('#include <iostream>\nint main(){ /* wrong-output */ }');
+  await btn('运行').click();
+  await p.locator('.pd-result').getByText('输出不一致', { exact: true }).waitFor();
+  await btn('测试用例').click();
+  await ed.fill('compile-failure');
+  await btn('运行').click();
+  await p.locator('.pd-result').getByText('运行错误', { exact: true }).waitFor();
+  await p.locator('.pd-result').getByText(/compile-failure.*not declared/).waitFor();
+  await btn('测试用例').click();
+  await ed.fill('runtime-failure');
+  await btn('运行').click();
+  await p.locator('.pd-result').getByText('运行错误', { exact: true }).waitFor();
+  await p.locator('.pd-result').getByText(/状态码 139/).waitFor();
+  await btn('测试用例').click();
+  await p.getByLabel('编写语言').selectOption('java');
+  await ed.fill('public class Main { public static void main(String[] args) {} }');
+  await btn('运行').click();
+  await p.locator('.pd-result').getByText('样例通过', { exact: true }).waitFor();
+  assert.equal(sent.at(-1).compiler, 'openjdk-jdk-22+36');
+  assert.doesNotMatch(sent.at(-1).code, /public\s+class\s+Main/);
+  await btn('测试用例').click();
+  await p.getByLabel('编写语言').selectOption('csharp');
+  await ed.fill('using System; class P { static void Main(){ Console.WriteLine(3); } }');
+  await btn('运行').click();
+  await p.locator('.pd-result').getByText('样例通过', { exact: true }).waitFor();
+  assert.equal(sent.at(-1).compiler, 'mono-6.12.0.199');
+  await btn('测试用例').click();
   await p.getByLabel('编写语言').selectOption('cpp');
   await ed.fill('int n;');
-  await p.getByPlaceholder('粘贴程序输出').fill('2\n1\n0\n');
-  await btn('核对输出').click();
-  await p.locator('.pd-result').getByText('样例通过', { exact: true }).waitFor();
-  await btn('测试用例').click();
-  await p.getByPlaceholder('粘贴程序输出').fill('0');
-  await btn('核对输出').click();
-  await p.locator('.pd-result').getByText('输出不一致', { exact: true }).waitFor();
   let calls = 0;
   const question = '我啥也不会，按照步骤一步一步讲解';
   const explanation = `## 先看相邻元素
@@ -269,6 +339,20 @@ print(max(0, y - x + 1))
     reducedMotion: 'reduce',
   });
   mobile.on('pageerror', (e) => errors.push(e.message));
+  await mobile.route('https://wandbox.org/api/list.json', (route) =>
+    route.fulfill({ json: [{ name: 'gcc-13.2.0', version: '13.2.0', language: 'C++' }] }),
+  );
+  await mobile.route('https://wandbox.org/api/compile.json', (route) =>
+    route.fulfill({
+      json: {
+        status: '0',
+        compiler_error: '',
+        compiler_output: '',
+        program_output: '2\n1\n0\n',
+        program_error: '',
+      },
+    }),
+  );
   mobile.setDefaultTimeout(15000);
   const shortcuts = mobile.getByRole('navigation', { name: '本题快捷操作' });
   const tap = (name) => shortcuts.getByRole('button', { name, exact: true }).tap();
@@ -304,8 +388,7 @@ print(max(0, y - x + 1))
     assert.ok(await section('.pd-grid').evaluate((el) => el.scrollWidth <= el.clientWidth));
   }
   await section('.pd-console').getByRole('button', { name: '测试用例', exact: true }).tap();
-  await mobile.getByPlaceholder('粘贴程序输出').fill('2\n1\n0\n');
-  await section('.pd-test').getByRole('button', { name: '核对输出', exact: true }).tap();
+  await section('.pd-test').getByRole('button', { name: '运行', exact: true }).tap();
   await section('.pd-result').getByText('样例通过', { exact: true }).waitFor();
   await mobile.screenshot({ path: '../.cache/screenshots/practice-mobile-run-result.png' });
   await mobile.setViewportSize({ width: 915, height: 412 });

@@ -9,7 +9,7 @@ import { draftKey } from '../src/records/practice.ts';
 test('every Lanqiao problem is discoverable; cross-track combinations are not invented', () => {
   const raw = readFileSync('../problems/lanqiao/data/catalog.js', 'utf8');
   const { problems } = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1));
-  assert.equal(new Set(problems.map((p) => p.id)).size, 757);
+  assert.equal(new Set(problems.map((p) => p.id)).size, 1393);
   for (const p of problems) {
     assert.ok(match(p, {}));
     for (const k of ['track', 'group', 'stage', 'diff'])

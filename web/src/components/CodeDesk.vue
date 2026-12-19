@@ -25,6 +25,7 @@ const words = {
   c: 'int return long printf scanf include main',
   python: 'print input range int list str map len sorted',
   java: 'public class static void String System Scanner main return',
+  csharp: 'using namespace class static void int string Console WriteLine ReadLine public private for while',
 };
 // CSS switches the syntax palette in place, keeping selection and undo state.
 const highlighting = syntaxHighlighting(HighlightStyle.define([

@@ -1,4 +1,4 @@
-export const languages = { cpp: 'C++17', c: 'C11', python: 'Python 3', java: 'Java' };
+export const languages = { cpp: 'C++17', c: 'C11', python: 'Python 3', java: 'Java', csharp: 'C# (Mono)' };
 export type Language = keyof typeof languages;
 export const reasons = [
   '题意理解',

@@ -39,6 +39,7 @@ import {
 import { diagnose, enabled, type AdviceMode, type Finding } from '../data/diagnose';
 import { markdownToText } from '../data/markdown';
 import { runPython } from '../data/python';
+import { runWandbox } from '../data/wandbox';
 import CodeDesk from './CodeDesk.vue';
 import AutoDiagnose from './AutoDiagnose.vue';
 import AttemptHistory from './AttemptHistory.vue';
@@ -75,7 +76,6 @@ const sample = ref(0),
   expanded = ref(false),
   input = ref(''),
   expected = ref(''),
-  actual = ref(''),
   manual = ref(false);
 const cases = computed(() => info.value?.samples || []),
   example = computed(() => cases.value[sample.value]);
@@ -114,6 +114,7 @@ const templates = {
   c: '#include <stdio.h>\n\nint main(void) {\n    \n    return 0;\n}',
   python: 'def main():\n    pass\n\nif __name__ == "__main__":\n    main()\n',
   java: 'import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n    }\n}',
+  csharp: 'using System;\n\nclass Program {\n    static void Main() {\n        \n    }\n}',
 };
 const prompt = computed(() => {
   const result = current.value?.outcome;
@@ -294,7 +295,6 @@ function changeLanguage(e: Event) {
   invalidate();
   lang.value = (e.target as HTMLSelectElement).value as Language;
   readDraft();
-  actual.value = '';
 }
 function replace(text: string) {
   if (!code.value || confirm('替换当前草稿？')) edit(text);
@@ -302,7 +302,6 @@ function replace(text: string) {
 function selectCase(i: number, showTest = true) {
   sample.value = Math.max(i, 0);
   manual.value = i < 0;
-  actual.value = '';
   expanded.value = false;
   invalidate();
   openPanel('测试用例', showTest);
@@ -440,37 +439,44 @@ async function verify() {
   const snap = snapshot(),
     custom = manual.value,
     python = lang.value === 'python';
-  if (python && !code.value.trim()) {
-    notice.value = '请先输入 Python 代码';
+  if (!code.value.trim()) {
+    notice.value = python ? '请先输入 Python 代码' : `请先输入 ${languages[lang.value]} 代码`;
     scrollMobile('.pd-right');
     return;
   }
-  if (!python && (!actual.value || !snap.expected)) {
-    openPanel('测试用例');
-    notice.value = '请输入预期输出和程序实际输出';
-    return;
-  }
-  const method = python ? 'Python 运行' : '手动核对';
-  let output = actual.value;
+  const method = python ? 'Python 运行' : `${languages[lang.value]} 在线运行`;
+  let output = '';
   notice.value = '';
-  if (python) {
-    run = new AbortController();
-    running.value = '加载 Python…';
-    openPanel('运行结果');
-    try {
+  run = new AbortController();
+  running.value = python ? '加载 Python…' : '正在提交在线编译…';
+  openPanel('运行结果');
+  try {
+    if (python) {
       const r = await runPython(code.value, snap.input, run.signal, () => (running.value = '正在运行…'));
       output = r.output;
       if (r.stopped || r.error) {
         record(r.stopped ? 'stopped' : 'error', method, output, r.error, snap);
         return;
       }
-    } catch {
-      notice.value = 'Python 加载失败，请检查网络后重试。';
-      return;
-    } finally {
-      running.value = '';
-      run = undefined;
+    } else {
+      running.value = '正在在线编译运行…（约 5–20 秒）';
+      const r = await runWandbox(lang.value as Exclude<Language, 'python'>, code.value, snap.input, run.signal);
+      output = r.output;
+      if (r.stopped || r.error) {
+        record(r.stopped ? 'stopped' : 'error', method, output, r.error, snap);
+        return;
+      }
     }
+  } catch (e) {
+    notice.value = python
+      ? 'Python 加载失败，请检查网络后重试。'
+      : e instanceof Error
+        ? e.message
+        : '在线编译失败，请检查网络后重试。';
+    return;
+  } finally {
+    running.value = '';
+    run = undefined;
   }
   const normalize = (s: string) => s.replace(/\r\n?/g, '\n').trimEnd();
   record(
@@ -751,7 +757,7 @@ function jump(line: number) {
               >
                 样例 {{ i + 1 }}</button
               ><button :aria-pressed="manual" @click="selectCase(-1)">自定义输入</button
-              ><small>{{ lang === 'python' ? '浏览器运行 · 5 秒' : '不运行此语言，请粘贴实际输出' }}</small>
+            ><small>{{ lang === 'python' ? '浏览器运行 · 5 秒' : '在线编译运行 · 约 5–20 秒' }}</small>
             </div>
             <div class="pd-fields">
               <label
@@ -760,12 +766,10 @@ function jump(line: number) {
               ><label
                 >预期输出<textarea v-if="manual" v-model="expected" @input="invalidate" />
                 <pre v-else>{{ example?.output }}</pre></label
-              ><label v-if="lang !== 'python'"
-                >实际输出<textarea v-model="actual" placeholder="粘贴程序输出" @input="invalidate" />
-              </label>
+              >
             </div>
             <button v-if="!running" class="pd-primary pd-mobile-only" @click="verify">
-              <Play />{{ lang === 'python' ? '运行' : '核对输出' }}
+              <Play />运行
             </button>
           </div>
           <div v-show="panel === '运行结果'" class="pd-scroll pd-result" aria-live="polite">
@@ -825,7 +829,7 @@ function jump(line: number) {
               <button v-else @click="review = true">补充复盘</button>
             </template>
             <p v-else>
-              还没有本次结果。{{ info.single ? '选择并提交答案。' : '先核对样例，或记录做题结果。' }}
+              还没有本次结果。{{ info.single ? '选择并提交答案。' : '先运行代码，或记录做题结果。' }}
             </p>
           </div>
           <div v-show="panel === 'AI 诊断'" class="pd-scroll pd-diagnose">
@@ -907,7 +911,7 @@ function jump(line: number) {
             </details>
             <button v-if="running" @click="run?.abort()"><Square />停止</button
             ><button v-else class="pd-primary" title="Ctrl / Cmd + Enter" @click="verify">
-              <Play />{{ lang === 'python' ? '运行' : '核对输出' }}
+              <Play />运行
             </button></template
           >
         </div>
