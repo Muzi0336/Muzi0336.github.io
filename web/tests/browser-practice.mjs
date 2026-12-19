@@ -101,7 +101,7 @@ try {
     .locator('.pd-result')
     .getByText(/输出超过 64 KiB/)
     .waitFor();
-  await p.goto('/problems/lanqiao/problem.html?id=P12363&lang=python');
+  await p.goto('/problems/lanqiao/problem.html?id=P9420&lang=python');
   await ed.waitFor();
   assert.equal(await p.locator('.pd-samples').count(), 0);
   await p.locator('.pd-test textarea').first().fill('42');
