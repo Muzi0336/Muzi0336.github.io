@@ -3,7 +3,7 @@
   "name": "全国大学生信息安全与对抗技术竞赛",
   "domain": "www.isclab.org.cn",
   "status": "2026 赛道与赛程已收录，2027 待官方通知",
-  "summary": "已按ISCC官网2026年第23届竞赛各赛项通知整理六大赛项：破阵夺旗赛、无限擂台赛、数据安全赛（以上三项组成线上挑战赛）、博弈对抗赛、智能安全赛以及2026年首届密码安全赛；收录线上挑战赛报名与分级赛程、WriteUP提交截止、博弈对抗赛报名与竞赛、智能安全赛报到及全国总决赛时间。密码安全赛暂未取得官网原始通知正文，未写入日期。",
+  "summary": "已按ISCC官网2026年第23届竞赛各赛项通知整理六大赛项：破阵夺旗赛、无限擂台赛、数据安全赛（以上三项组成线上挑战赛）、博弈对抗赛、智能安全赛以及2026年首届密码安全赛；收录线上挑战赛报名与分级赛程、WriteUP提交截止、博弈对抗赛报名与竞赛、智能安全赛报到及全国总决赛时间，以及密码安全赛官网原始通知中的报名截止（2026年10月23日）、校级赛（2026年9月至10月）、区域赛（2026年11月7日，线下）和总决赛（2026年11月8日，线下，中央财经大学沙河校区）。",
   "stats": [
     "2026",
     "6 个赛项",
@@ -449,7 +449,85 @@
         "href": "https://www.isclab.org.cn/"
       },
       "modules": [],
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名（截至2026年10月23日）",
+            "phaseId": "iscc-2026-crypto--registration",
+            "noticeId": "catalog-analysis-2023-main-066-supplement-2026-crypto",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-066-supplement-2026-crypto#iscc-2026-crypto--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.isclab.org.cn/2026/09/08/2026%e5%b9%b4%e7%ac%ac23%e5%b1%8a%e4%bf%a1%e6%81%af%e5%ae%89%e5%85%a8%e4%b8%8e%e5%af%b9%e6%8a%97%e6%8a%80%e6%9c%af%e7%ab%9e%e8%b5%9b%e9%80%9a%e7%9f%a5-%e5%af%86%e7%a0%81%e5%ae%89%e5%85%a8/",
+              "label": "ISCC官网《2026年第23届信息安全与对抗技术竞赛通知—密码安全赛》“4 竞赛时间”",
+              "excerpt": "报名时间：截至2026年10月23日"
+            },
+            "date": "2026-10-23"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "区域赛（2026年11月7日，线下）",
+            "phaseId": "iscc-2026-crypto--competition-2",
+            "noticeId": "catalog-analysis-2023-main-066-supplement-2026-crypto",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-066-supplement-2026-crypto#iscc-2026-crypto--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.isclab.org.cn/2026/09/08/2026%e5%b9%b4%e7%ac%ac23%e5%b1%8a%e4%bf%a1%e6%81%af%e5%ae%89%e5%85%a8%e4%b8%8e%e5%af%b9%e6%8a%97%e6%8a%80%e6%9c%af%e7%ab%9e%e8%b5%9b%e9%80%9a%e7%9f%a5-%e5%af%86%e7%a0%81%e5%ae%89%e5%85%a8/",
+              "label": "ISCC官网《2026年第23届信息安全与对抗技术竞赛通知—密码安全赛》“4 竞赛时间”",
+              "excerpt": "区域赛：2026年11月7日（线下）"
+            },
+            "date": "2026-11-07"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（2026年11月8日，线下；北京市昌平区中央财经大学沙河校区大学生活动中心）",
+            "phaseId": "iscc-2026-crypto--national",
+            "noticeId": "catalog-analysis-2023-main-066-supplement-2026-crypto",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-066-supplement-2026-crypto#iscc-2026-crypto--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.isclab.org.cn/2026/09/08/2026%e5%b9%b4%e7%ac%ac23%e5%b1%8a%e4%bf%a1%e6%81%af%e5%ae%89%e5%85%a8%e4%b8%8e%e5%af%b9%e6%8a%97%e6%8a%80%e6%9c%af%e7%ab%9e%e8%b5%9b%e9%80%9a%e7%9f%a5-%e5%af%86%e7%a0%81%e5%ae%89%e5%85%a8/",
+              "label": "ISCC官网《2026年第23届信息安全与对抗技术竞赛通知—密码安全赛》“4 竞赛时间”",
+              "excerpt": "区域赛：2026年11月7日（线下）\n总决赛：2026年11月8日（线下）\n总决赛地点：北京市昌平区中央财经大学沙河校区大学生活动中心"
+            },
+            "date": "2026-11-08"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "校级赛（2026年9月至10月）",
+            "phaseId": "iscc-2026-crypto--competition",
+            "noticeId": "catalog-analysis-2023-main-066-supplement-2026-crypto",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-066-supplement-2026-crypto#iscc-2026-crypto--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.isclab.org.cn/2026/09/08/2026%e5%b9%b4%e7%ac%ac23%e5%b1%8a%e4%bf%a1%e6%81%af%e5%ae%89%e5%85%a8%e4%b8%8e%e5%af%b9%e6%8a%97%e6%8a%80%e6%9c%af%e7%ab%9e%e8%b5%9b%e9%80%9a%e7%9f%a5-%e5%af%86%e7%a0%81%e5%ae%89%e5%85%a8/",
+              "label": "ISCC官网《2026年第23届信息安全与对抗技术竞赛通知—密码安全赛》“4 竞赛时间”",
+              "excerpt": "校级赛：2026年9月-10月"
+            },
+            "text": "2026年9月-10月"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-066-supplement-2026-crypto",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-066-supplement-2026-crypto#iscc-2026-crypto--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-066-supplement-2026-crypto"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [

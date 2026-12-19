@@ -2,8 +2,8 @@
   "id": "catalog-analysis-2023-main-065",
   "name": "全国大学生物联网设计竞赛",
   "domain": "developer.huaweicloud.com",
-  "status": "2026 赛道与主赛道赛程已收录，2027 待官方通知",
-  "summary": "已按2026年（第十三届）全国大学生物联网设计竞赛通知整理主赛道（本科生、研究生及混合组队）与独立评审的高职赛道，并收录主赛道报名、作品提交、分赛区评审/决赛与全国总决赛时间。竞赛官网 iot.sjtu.edu.cn 抓取时连接超时，赛程依据官网通知PDF索引及高校官方转发的同一通知全文核对。",
+  "status": "2026 主赛道与高职赛道赛程已收录，2027 待官方通知",
+  "summary": "已按2026年（第十三届）全国大学生物联网设计竞赛通知整理主赛道（本科生、研究生及混合组队）与独立评审的高职赛道。主赛道已收录报名、作品提交、分赛区评审/决赛与全国总决赛时间；高职赛道依据竞赛官网通知及组委会专项通知，补录报名（2026年4月1日—6月15日）、作品提交（2026年5月15日—7月27日）、部分职业院校组别确认邮件截止（2026年7月20日24:00前）、分赛区网评预赛（2026年7月31日—8月9日）、分赛区线下决赛（2026年8月13日—8月16日）及全国总决赛（2026年8月22日—8月24日，本科组与高职组参加）。2027年通知尚未发布。",
   "stats": [
     "2026",
     "2 个赛道",
@@ -144,7 +144,132 @@
         "href": "https://iot.sjtu.edu.cn/ueditor/net/upload/file/20260326/6391013243710844328303068.pdf"
       },
       "modules": [],
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名（2026年4月1日—6月15日）",
+            "phaseId": "iot-2026-vocational--registration",
+            "noticeId": "catalog-analysis-2023-main-065-supplement-2026-vocational-schedule",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-065-supplement-2026-vocational-schedule#iot-2026-vocational--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://iot.sjtu.edu.cn/ueditor/net/upload/file/20260326/6391013243710844328303068.pdf#page=3",
+              "label": "《2026年全国大学生物联网设计竞赛通知》官方PDF第3页“五、报名流程”（第2页“四、参赛对象”载明专门设置高职赛道、独立安排评审）",
+              "page": 3,
+              "excerpt": "报名开始日期：2026年4月1日。 报名截止日期：2026年6月15日（逾期报名系统将关闭）。"
+            },
+            "start": "2026-04-01",
+            "end": "2026-06-15"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "作品完整设计方案与实物演示视频提交（2026年5月15日—7月27日）",
+            "phaseId": "iot-2026-vocational--submission",
+            "noticeId": "catalog-analysis-2023-main-065-supplement-2026-vocational-schedule",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-065-supplement-2026-vocational-schedule#iot-2026-vocational--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://iot.sjtu.edu.cn/ueditor/net/upload/file/20260326/6391013243710844328303068.pdf#page=3",
+              "label": "《2026年全国大学生物联网设计竞赛通知》官方PDF第3页“五、报名流程”第6项",
+              "page": 3,
+              "excerpt": "作品完整方案和演示视频提交开始日期：2026年5月15日。 作品完整方案和演示视频提交截止日期：2026年7月27日（逾期作品提交系统将关闭）。"
+            },
+            "start": "2026-05-15",
+            "end": "2026-07-27"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（高职组参加：2026年8月22日—8月24日，贵州大学西校区）",
+            "phaseId": "iot-2026-vocational--national",
+            "noticeId": "catalog-analysis-2023-main-065-supplement-2026-vocational-national",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-065-supplement-2026-vocational-national#iot-2026-vocational--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://iot.sjtu.edu.cn/show.aspx?info_lb=34&info_id=6125&flag=2",
+              "label": "官网《2026年全国大学生物联网设计竞赛全国总决赛获奖名单》正文（该公告同时载明“入围全国总决赛的本科组273支参赛队和高职组23支参赛队进行了角逐”）",
+              "excerpt": "由全国高等学校计算机教育研究会主办、贵州大学承办的2026年全国大学生物联网设计竞赛全国总决赛于2026年8月22日—24日在贵州大学西校区举行。"
+            },
+            "start": "2026-08-22",
+            "end": "2026-08-24"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "分赛区网评预赛（2026年7月31日—8月9日）",
+            "phaseId": "iot-2026-vocational--competition",
+            "noticeId": "catalog-analysis-2023-main-065-supplement-2026-vocational-arrangements",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-065-supplement-2026-vocational-arrangements#iot-2026-vocational--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://iot.sjtu.edu.cn/ueditor/net/upload/file/20260801/6392122346763382633161025.pdf#page=1",
+              "label": "《关于2026年全国大学生物联网设计竞赛分赛区决赛和全国总决赛举办的安排》官方PDF第1页“（1）网评预赛”",
+              "page": 1,
+              "excerpt": "各分赛区于7月31日—8月9日之间进行网评预赛"
+            },
+            "text": "2026年7月31日—8月9日"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "分赛区线下决赛（2026年8月13日—8月16日）",
+            "phaseId": "iot-2026-vocational--competition-2",
+            "noticeId": "catalog-analysis-2023-main-065-supplement-2026-vocational-arrangements",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-065-supplement-2026-vocational-arrangements#iot-2026-vocational--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://iot.sjtu.edu.cn/ueditor/net/upload/file/20260801/6392122346763382633161025.pdf#page=1",
+              "label": "《关于2026年全国大学生物联网设计竞赛分赛区决赛和全国总决赛举办的安排》官方PDF第1页“（2）分赛区线下决赛”",
+              "page": 1,
+              "excerpt": "各分赛区于8月13日—8月16日之间进行分赛区线下决赛"
+            },
+            "text": "2026年8月13日—8月16日"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "部分职业院校队伍高职赛道参赛确认邮件截止（2026年7月20日24:00前）",
+            "phaseId": "iot-2026-vocational--registration-recognition",
+            "noticeId": "catalog-analysis-2023-main-065-supplement-2026-vocational-recognition",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-065-supplement-2026-vocational-recognition#iot-2026-vocational--registration-recognition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://iot.sjtu.edu.cn/ueditor/net/upload/file/20260709/6391915418394065875006924.pdf#page=1",
+              "label": "《关于2026年全国大学生物联网设计竞赛高职赛道报名认定的通知》官方PDF第1页",
+              "page": 1,
+              "excerpt": "为了准确甄别参加职业赛道角逐的队伍，请这些队伍的队长或队员在7月20日24:00之前向竞赛官方邮箱（iotcontests@sjtu.edu.cn）发送本队伍参加职业赛道角逐的确认邮件"
+            },
+            "text": "2026年7月20日24:00前"
+          }
+        ],
+        "submissionStart": "2026-05-15",
+        "submissionEnd": "2026-07-27",
+        "noticeId": "catalog-analysis-2023-main-065-supplement-2026-vocational-schedule",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-065-supplement-2026-vocational-schedule#iot-2026-vocational--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-065-supplement-2026-vocational-schedule",
+          "catalog-analysis-2023-main-065-supplement-2026-vocational-national",
+          "catalog-analysis-2023-main-065-supplement-2026-vocational-arrangements",
+          "catalog-analysis-2023-main-065-supplement-2026-vocational-recognition"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [

@@ -109,7 +109,7 @@
     {
       "id": "catalog-analysis-2023-observation-013",
       "path": "index/contests/catalog-analysis-2023-observation-013.json",
-      "sha256": "df127e5fbf4a97d8d371c35acaf24ee95a54355441d5b229758334dea32d05c5"
+      "sha256": "4b5458e270dae8e14a8c17bcab1458ea914a6ac7c31517f9b6efb27ce7ebf58c"
     },
     {
       "id": "catalog-analysis-2023-observation-014",
@@ -199,7 +199,7 @@
     {
       "id": "catalog-analysis-2023-main-031",
       "path": "index/contests/catalog-analysis-2023-main-031.json",
-      "sha256": "8ea6577c5883b0bd5c43de2692ce42cee1845d12a113583de058edc265b9c7c1"
+      "sha256": "f5f96fae577686775b8bb3a9c906c71b7d3df129440ec51c5527c229d700882f"
     },
     {
       "id": "catalog-analysis-2023-main-033",
@@ -234,12 +234,12 @@
     {
       "id": "catalog-analysis-2023-main-043",
       "path": "index/contests/catalog-analysis-2023-main-043.json",
-      "sha256": "193bfed236b0d2c734850b561e6ebd2910a39a579aeabb803e7fd8a582ed65ee"
+      "sha256": "45dda2ae538ed45d2120821fbfd3ef7f31e07a71f6adc3c8d83578aeddc03faf"
     },
     {
       "id": "catalog-analysis-2023-main-047",
       "path": "index/contests/catalog-analysis-2023-main-047.json",
-      "sha256": "6d83b52a48515718015e70bf315e47ff5aa07189ee07be35d94149d103878fca"
+      "sha256": "1515ef975cec6f1f2ad9985a34bd3833fa8bc8628d5655f03f6c05a8aeca3342"
     },
     {
       "id": "catalog-analysis-2023-main-048",
@@ -294,17 +294,17 @@
     {
       "id": "catalog-analysis-2023-main-063",
       "path": "index/contests/catalog-analysis-2023-main-063.json",
-      "sha256": "91f1aa0dd8b8ebe4e6602432aeef1581093afd8e0d551732c0295c4f2fffcdcc"
+      "sha256": "23375a160b0e759aa4217c1e7effd259a32597835bccf6b426a4ff1cef9b7590"
     },
     {
       "id": "catalog-analysis-2023-main-065",
       "path": "index/contests/catalog-analysis-2023-main-065.json",
-      "sha256": "0d198a6377c482ac4f1a8c6c05d58dc3c494c3edb7ec7df06b6395e4cfaacdc2"
+      "sha256": "d63b201bd95e34372e111ffd89baabe380c0ab7ef10938af7d284bd6901e7d79"
     },
     {
       "id": "catalog-analysis-2023-main-066",
       "path": "index/contests/catalog-analysis-2023-main-066.json",
-      "sha256": "c033988689b071941144e518652af0f699a7e1b54d7809add8e23ade6282924e"
+      "sha256": "851f0d5cb6266328ea69af2fa41ea0f5aa317ec531678b53c419c7122e389e66"
     },
     {
       "id": "catalog-analysis-2023-main-067",
@@ -324,7 +324,7 @@
     {
       "id": "catalog-analysis-2023-main-074",
       "path": "index/contests/catalog-analysis-2023-main-074.json",
-      "sha256": "4da25f65c6fe92b576b9757384b20734d133197bb2262bd98336faea310f56be"
+      "sha256": "321ec4b1c2d38a12e3bfab63fe640a40e1e71dfc884dec06f976bbcbdbd454f2"
     },
     {
       "id": "catalog-analysis-2023-main-076",
@@ -339,7 +339,7 @@
     {
       "id": "catalog-analysis-2023-main-084",
       "path": "index/contests/catalog-analysis-2023-main-084.json",
-      "sha256": "5fa20fae54da4d7279413eb8a412d8a58e540c85770ff3a2ef664b24155fde56"
+      "sha256": "0fdd2cc63bb65bd4d083489ef033688d4e8878af8ce7dea0e22238c7dd189fed"
     },
     {
       "id": "catalog-hebei-2026-003",
@@ -355,11 +355,6 @@
       "id": "catalog-hebei-2026-007",
       "path": "index/contests/catalog-hebei-2026-007.json",
       "sha256": "bcbe581c50e692aa0c2e260ff23aad55f12db4f8209de8148dfdd6fdd4a1eee2"
-    },
-    {
-      "id": "catalog-hebei-2026-024",
-      "path": "index/contests/catalog-hebei-2026-024.json",
-      "sha256": "9f3468f5e4034ec7628fa0c46631913c4ea0d2b4436644e32aee0cf97ca53de7"
     },
     {
       "id": "catalog-hebei-2026-028",
@@ -629,6 +624,16 @@
       "sha256": "b334e56271b989eee15bdeb8ec768407bb48df36f35e5a6273af3cdc469e2589"
     },
     {
+      "id": "catalog-analysis-2023-main-031-supplement-2026-vocational",
+      "path": "index/notices/catalog-analysis-2023-main-031-supplement-2026-vocational.json",
+      "sha256": "a2326fef8d8b8c4653a0d990dd64a3fa2dc350e33a3d8dacb33574503911ca8f"
+    },
+    {
+      "id": "catalog-analysis-2023-main-031-supplement-2026-vocational-finals",
+      "path": "index/notices/catalog-analysis-2023-main-031-supplement-2026-vocational-finals.json",
+      "sha256": "a1d8f45ffd1a482ce853df449f6f195870b6c17a181beb4c107c24d836a3b5a7"
+    },
+    {
       "id": "catalog-analysis-2023-main-033-curated-2026-innovation",
       "path": "index/notices/catalog-analysis-2023-main-033-curated-2026-innovation.json",
       "sha256": "b0ec06f2325f9d241fdad18fbc33abe32e834eec32f609c2391b0eecfb44c751"
@@ -684,6 +689,16 @@
       "sha256": "fea991f96e85021873201f43528d3977d063acfff9f8eb3bb294ac20fc441656"
     },
     {
+      "id": "catalog-analysis-2023-main-043-supplement-2026-chip-design",
+      "path": "index/notices/catalog-analysis-2023-main-043-supplement-2026-chip-design.json",
+      "sha256": "a75d216d252faf3d390d27b28dcbd9b1433bb822691dcfc69d1c53bafbdd4219"
+    },
+    {
+      "id": "catalog-analysis-2023-main-043-supplement-2026-fpga",
+      "path": "index/notices/catalog-analysis-2023-main-043-supplement-2026-fpga.json",
+      "sha256": "e59608a71890f038c97970e782849aa06552898a81eedd595e10b16dd9f6a1f2"
+    },
+    {
       "id": "catalog-analysis-2023-main-047-curated-2026-innovation",
       "path": "index/notices/catalog-analysis-2023-main-047-curated-2026-innovation.json",
       "sha256": "c51d93c4ea8ea62d4ccfdd162ccbb3a02d700bbdaf7503b0c8bdf9786431f6e0"
@@ -692,6 +707,56 @@
       "id": "catalog-analysis-2023-main-047-curated-2027-brand",
       "path": "index/notices/catalog-analysis-2023-main-047-curated-2027-brand.json",
       "sha256": "db69df4aabf94d8435477ded32e68aa3e96a29abff5221921f76668459f280c6"
+    },
+    {
+      "id": "catalog-analysis-2023-main-047-supplement-2026-accounting",
+      "path": "index/notices/catalog-analysis-2023-main-047-supplement-2026-accounting.json",
+      "sha256": "5d6c95fb52fbc81988042bd2fd194253bec99f01ba6c5be4dbd9faa27c28894d"
+    },
+    {
+      "id": "catalog-analysis-2023-main-047-supplement-2026-logistics",
+      "path": "index/notices/catalog-analysis-2023-main-047-supplement-2026-logistics.json",
+      "sha256": "9f8c3e44edb46f6d38b5e141dd100e7b207f0322aa6dbc74be44ed75f118e0d8"
+    },
+    {
+      "id": "catalog-analysis-2023-main-047-supplement-2026-mice",
+      "path": "index/notices/catalog-analysis-2023-main-047-supplement-2026-mice.json",
+      "sha256": "c4a4dad04473f1072b53fbe044310c9b933b18cc41c688f04a01f32d0aa69ce7"
+    },
+    {
+      "id": "catalog-analysis-2023-main-047-supplement-2026-negotiation",
+      "path": "index/notices/catalog-analysis-2023-main-047-supplement-2026-negotiation.json",
+      "sha256": "29fb617ffee30206c218662ed25cb8e99a86d7fc806bec6d83667a2fc9d93858"
+    },
+    {
+      "id": "catalog-analysis-2023-main-047-supplement-2026-plan",
+      "path": "index/notices/catalog-analysis-2023-main-047-supplement-2026-plan.json",
+      "sha256": "365c0b42cec18c67dab22ec4e0b5b4a7e6d31b6cffe8521a44c7dfa25fcb191c"
+    },
+    {
+      "id": "catalog-analysis-2023-main-047-supplement-2026-trade-crossborder",
+      "path": "index/notices/catalog-analysis-2023-main-047-supplement-2026-trade-crossborder.json",
+      "sha256": "71f306e82ff8c3632c4898133cadfabbb3c7354609a414f8a4fd9ed5db63ee9a"
+    },
+    {
+      "id": "catalog-analysis-2023-main-047-supplement-2026-trade-rcep",
+      "path": "index/notices/catalog-analysis-2023-main-047-supplement-2026-trade-rcep.json",
+      "sha256": "225bf5d4dc8bf4cd18887c82195b4ebec9ec66d47a9412c5b253f8a77c4200b9"
+    },
+    {
+      "id": "catalog-analysis-2023-main-047-supplement-2026-trade-tbt",
+      "path": "index/notices/catalog-analysis-2023-main-047-supplement-2026-trade-tbt.json",
+      "sha256": "1f47140373b44453dbb9ff31645050bf733e144998d6eb03130e59cfb1fd2343"
+    },
+    {
+      "id": "catalog-analysis-2023-main-047-supplement-2027-logistics",
+      "path": "index/notices/catalog-analysis-2023-main-047-supplement-2027-logistics.json",
+      "sha256": "3a9b05f675bd8f8d31699054fc5ce8cee4f34b5a27199522a38cf0fadc05827c"
+    },
+    {
+      "id": "catalog-analysis-2023-main-047-supplement-2027-trade-bizsim",
+      "path": "index/notices/catalog-analysis-2023-main-047-supplement-2027-trade-bizsim.json",
+      "sha256": "0440d10369a4aa549b82b94d2cc1dab589f4781e74abe7b4041bab51061909a2"
     },
     {
       "id": "catalog-analysis-2023-main-048-curated-2026-digital-marketing",
@@ -854,9 +919,39 @@
       "sha256": "0c1156b507e5d33aa8f472831cf7698153c6f8bf6c65ef56383b5f33dff7d9c6"
     },
     {
+      "id": "catalog-analysis-2023-main-063-supplement-2026-cpu-charter",
+      "path": "index/notices/catalog-analysis-2023-main-063-supplement-2026-cpu-charter.json",
+      "sha256": "188f80aa334d6ace0e2e5cfa702f4ff4b9957e7af946f5fc529e5327cb8de319"
+    },
+    {
+      "id": "catalog-analysis-2023-main-063-supplement-2026-cpu-finals",
+      "path": "index/notices/catalog-analysis-2023-main-063-supplement-2026-cpu-finals.json",
+      "sha256": "51e40e381a09757fd1670d25328516892902b5ec10575321e29a503637ce6cb1"
+    },
+    {
       "id": "catalog-analysis-2023-main-065-curated-2026",
       "path": "index/notices/catalog-analysis-2023-main-065-curated-2026.json",
       "sha256": "cc2084122b3aa8b8cb2744b0c2f10a56f2e7dfbf59feef5e806753325c3b23b2"
+    },
+    {
+      "id": "catalog-analysis-2023-main-065-supplement-2026-vocational-arrangements",
+      "path": "index/notices/catalog-analysis-2023-main-065-supplement-2026-vocational-arrangements.json",
+      "sha256": "f5ee4a1aec7fb9902496c1b457c86fe9933981c9917e4b43f25c31285278b3c0"
+    },
+    {
+      "id": "catalog-analysis-2023-main-065-supplement-2026-vocational-national",
+      "path": "index/notices/catalog-analysis-2023-main-065-supplement-2026-vocational-national.json",
+      "sha256": "b5c17bd38db39ee5a4d649431c15f4b165631b62d5a98eaef60aa680047f9838"
+    },
+    {
+      "id": "catalog-analysis-2023-main-065-supplement-2026-vocational-recognition",
+      "path": "index/notices/catalog-analysis-2023-main-065-supplement-2026-vocational-recognition.json",
+      "sha256": "77d2a8b85cb0cf2b86535799229910e12d9e6315426ee3b467f6ca417d06076e"
+    },
+    {
+      "id": "catalog-analysis-2023-main-065-supplement-2026-vocational-schedule",
+      "path": "index/notices/catalog-analysis-2023-main-065-supplement-2026-vocational-schedule.json",
+      "sha256": "55e899e18121456ba3ff2334731e516ce894f747baaf8db5618d23fb1009b0e5"
     },
     {
       "id": "catalog-analysis-2023-main-066-curated-2026-game",
@@ -879,6 +974,11 @@
       "sha256": "e44139de5e8aed3c3e5f9fa4c3960de6fc4dbd09afabcf2b2e1a4e75a511abc3"
     },
     {
+      "id": "catalog-analysis-2023-main-066-supplement-2026-crypto",
+      "path": "index/notices/catalog-analysis-2023-main-066-supplement-2026-crypto.json",
+      "sha256": "32c3c68703bd124dd2ace48d301ac8e04392350487f81e3be58119e124488fab"
+    },
+    {
       "id": "catalog-analysis-2023-main-067-curated-2026-no1",
       "path": "index/notices/catalog-analysis-2023-main-067-curated-2026-no1.json",
       "sha256": "9ea21a526cae52129ed6a2be9d391793845498d2d481e117bca355e2b14922c9"
@@ -897,6 +997,11 @@
       "id": "catalog-analysis-2023-main-073-curated-2026",
       "path": "index/notices/catalog-analysis-2023-main-073-curated-2026.json",
       "sha256": "aec46f50c6c5e3b6f43487f6cdd0f6d0a66aa17afee88043135eee06a71cd1a7"
+    },
+    {
+      "id": "catalog-analysis-2023-main-074-supplement-2026-finals",
+      "path": "index/notices/catalog-analysis-2023-main-074-supplement-2026-finals.json",
+      "sha256": "da2862d53b3a31ace59fccff761f42532da356ce4f5361b2fab3cb5a0f0a5ecc"
     },
     {
       "id": "catalog-analysis-2023-main-076-curated-2026-eda",
@@ -939,6 +1044,11 @@
       "sha256": "ff0ad8527fa1d8b6222bc8856df9c124440dbea625a3f4e027c4cf4937a92c56"
     },
     {
+      "id": "catalog-analysis-2023-main-084-supplement-2027-ai-assisted",
+      "path": "index/notices/catalog-analysis-2023-main-084-supplement-2027-ai-assisted.json",
+      "sha256": "30f5e985c9532caa0e3a40e93abcd10bd49ec66e903eb01f13c79a2d020c1e7c"
+    },
+    {
       "id": "catalog-analysis-2023-observation-004-curated-2026",
       "path": "index/notices/catalog-analysis-2023-observation-004-curated-2026.json",
       "sha256": "337e429d1d781ea8f037fd19b13a2c415e105735a5a74be7c97c4d16b5d486ea"
@@ -972,6 +1082,11 @@
       "id": "catalog-analysis-2023-observation-013-curated-2027-information-literacy",
       "path": "index/notices/catalog-analysis-2023-observation-013-curated-2027-information-literacy.json",
       "sha256": "f39bde0f3557d32f1c73b8cfaea3853ebd3d9a495d2430bba8f318aed7735858"
+    },
+    {
+      "id": "catalog-analysis-2023-observation-013-supplement-2027-medical-ai",
+      "path": "index/notices/catalog-analysis-2023-observation-013-supplement-2027-medical-ai.json",
+      "sha256": "a7e6ea655f9e2af32da4c6787d80553d11f6518c6da593d0b7c3d79a2245dc06"
     },
     {
       "id": "catalog-analysis-2023-observation-014-curated-2026",

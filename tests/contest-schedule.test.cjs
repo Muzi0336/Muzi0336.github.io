@@ -249,7 +249,7 @@ test('notice index retains schedules and exact stage links', () => {
   const contests = index.contests;
   const lanqiao = contests.find((item) => item.id === 'lanqiao');
   const computer = contests.find((item) => item.id === 'computer-challenge');
-  assert.equal(contests.length, 74);
+  assert.equal(contests.length, 73);
   assert.equal(contests.some((item) => item.placeholder === true), false);
 
   assert.ok(lanqiao.entry.href);
@@ -478,6 +478,122 @@ test('text-only announcement keeps a completed track out of ended state', () => 
   assert.equal(state.ended, false);
   assert.equal(state.nextAt, null);
   assert.equal(state.detail, '国赛公示：2026 年 12 月中下旬。');
+});
+
+test('text-only month-range exam events resolve to a dated state', () => {
+  const item = contest({
+    events: [
+      { type: 'registration', label: '报名', start: '2026-08-31', end: '2026-10-31' },
+      { type: 'exam', phase: 'competition', label: '省赛', text: '2026年11月—12月' },
+      { type: 'exam', phase: 'national', label: '中国总决赛', text: '2027年3月' },
+      { type: 'exam', phase: 'national', label: '全球总决赛', text: '2027年5月' }
+    ]
+  });
+
+  // 12 月落在省赛月份窗口内
+  const inWindow = schedule.getState(item, new Date('2026-12-10T12:00:00+08:00'));
+  assert.equal(inWindow.label, '比赛中');
+  assert.equal(inWindow.ended, false);
+
+  // 2 月：省赛窗口已过，中国总决赛（3 月）为下一节点
+  const beforeFinal = schedule.getState(item, new Date('2027-02-10T12:00:00+08:00'));
+  assert.equal(beforeFinal.label, '备赛中');
+  assert.equal(beforeFinal.ended, false);
+});
+
+test('elapsed month-range exam events report ended instead of pending', () => {
+  const item = contest({
+    events: [
+      { type: 'exam', phase: 'competition', label: '省赛', text: '2026年11月—12月' }
+    ]
+  });
+  const state = schedule.getState(item, new Date('2027-02-10T12:00:00+08:00'));
+  assert.equal(state.label, '已结束');
+  assert.equal(state.ended, true);
+});
+
+test('unparseable competition text keeps a precise competition time label', () => {
+  const item = contest({
+    events: [
+      { type: 'exam', phase: 'competition', label: '决赛', text: '具体时间另行通知' }
+    ]
+  });
+  const state = schedule.getState(item, new Date('2026-12-10T12:00:00+08:00'));
+  assert.equal(state.label, '比赛时间待公布');
+  assert.equal(state.awaiting, true);
+  assert.equal(state.ended, false);
+});
+
+test('relative month text inherits the season year from dated events', () => {
+  const item = contest({
+    events: [
+      { type: 'exam', phase: 'national', label: '全国终审决赛', start: '2026-10-30', end: '2026-11-02' },
+      { type: 'exam', phase: 'competition', label: '校级初赛', text: '5月底前' },
+      { type: 'exam', phase: 'competition', label: '省级复赛', text: '6月底前' }
+    ]
+  });
+  const state = schedule.getState(item, new Date('2026-12-19T22:28:00+08:00'));
+  assert.equal(state.label, '已结束');
+  assert.equal(state.ended, true);
+
+  const before = schedule.getState(item, new Date('2026-05-10T12:00:00+08:00'));
+  assert.equal(before.label, '比赛中');
+});
+
+test('unresolved earlier-round registration does not keep a finished track pending', () => {
+  const item = contest({
+    events: [
+      { type: 'registration', phase: 'registration', label: '报名开始', start: '2026-03-01' },
+      { type: 'exam', phase: 'national', label: '全国决赛', start: '2026-07-10', end: '2026-07-23' },
+      { type: 'registration', phase: 'registration', label: '报名截止（按各省通知）', text: '具体按各省赛区通知' }
+    ]
+  });
+  const state = schedule.getState(item, new Date('2026-12-19T22:28:00+08:00'));
+  assert.equal(state.label, '已结束');
+  assert.equal(state.ended, true);
+});
+
+test('descriptive announcement text without a date does not reopen a finished season', () => {
+  const item = contest({
+    events: [
+      { type: 'exam', phase: 'national', label: '全国总决赛', start: '2026-10-17T14:00:00+08:00', end: '2026-10-17T19:00:00+08:00' },
+      { type: 'announcement', phase: 'announcement', label: '内训赛赛道选拔', text: '面向定向合作院校，按初赛成绩选拔进入决赛' }
+    ]
+  });
+  const state = schedule.getState(item, new Date('2026-12-19T22:28:00+08:00'));
+  assert.equal(state.label, '已结束');
+
+  const futureWindow = contest({
+    events: [
+      { type: 'exam', phase: 'national', label: '全国总决赛', start: '2026-10-17', end: '2026-10-18' },
+      { type: 'announcement', phase: 'announcement', label: '获奖公示', text: '2027年1月初' }
+    ]
+  });
+  assert.equal(
+    schedule.getState(futureWindow, new Date('2026-12-19T22:28:00+08:00')).label,
+    '获奖公示待公布'
+  );
+});
+
+test('month ranges with a single 月 suffix and dashed spans are parsed', () => {
+  const item = contest({
+    events: [
+      { type: 'exam', phase: 'competition', label: '省赛', text: '2026年11—12月' },
+      { type: 'registration', phase: 'registration', label: '报名', text: '2026年8—10月' }
+    ]
+  });
+  assert.equal(
+    schedule.getState(item, new Date('2026-12-10T12:00:00+08:00')).label,
+    '比赛中'
+  );
+  assert.equal(
+    schedule.getState(item, new Date('2026-09-10T12:00:00+08:00')).label,
+    '报名中'
+  );
+  assert.equal(
+    schedule.getState(item, new Date('2027-01-10T12:00:00+08:00')).label,
+    '已结束'
+  );
 });
 
 test('parent cancellation and postponement override normal child schedules', () => {

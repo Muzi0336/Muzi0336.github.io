@@ -438,9 +438,20 @@
 
   function pendingEventState(event) {
     var type = eventType(event);
-    var label = event.pendingLabel ||
-      (type === 'qualification' ? '晋级公示待公布' :
-        type === 'award' ? '获奖公示待公布' : '公示待公布');
+    var phase = event && event.phase ? String(event.phase).toLowerCase() : '';
+    var hint = String(event && event.label || '') + ' ' + String(event && event.text || '');
+    var label = event.pendingLabel;
+    if (!label) {
+      if (type === 'qualification') label = '晋级公示待公布';
+      else if (type === 'award' || /获奖|成绩公示|名单公示/.test(hint)) label = '获奖公示待公布';
+      else if (/晋级公示|公示/.test(hint) && !/赛程|比赛|决赛|初赛|复赛|答辩|赛项/.test(hint)) label = '公示待公布';
+      else if (phase === 'national') label = '全国总决赛待公布';
+      else if (/比赛|赛项|赛程|决赛|半决赛|初赛|复赛|省赛|国赛|答辩|选拔赛/.test(hint)) label = '比赛时间待公布';
+      else if (type === 'registration' || phase === 'registration') label = '报名时间待公布';
+      else if (type === 'submission' || phase === 'submission') label = '提交时间待公布';
+      else if (type === 'exam' || phase === 'competition') label = '比赛时间待公布';
+      else label = '公示待公布';
+    }
     return {
       key: type || 'announcement',
       label: label,
@@ -460,13 +471,164 @@
     var candidates = [];
     var pending = [];
     var datedCount = 0;
+    var endedExam = false;
+    var endedNational = false;
+
+    function yearHintsOf(event) {
+      var raw = [
+        event && event.start, event && event.end, event && event.at,
+        event && event.date, event && event.text, event && event.label
+      ].filter(Boolean).join(' ');
+      return (raw.match(/20\d{2}/g) || []).map(Number);
+    }
+
+    var hintsByIndex = {};
+    events.forEach(function (event, index) {
+      if (!event || typeof event !== 'object') return;
+      var years = yearHintsOf(event);
+      if (years.length) hintsByIndex[index] = years;
+    });
+
+    function defaultYearFor(index) {
+      for (var distance = 1; distance <= events.length; distance += 1) {
+        var previous = hintsByIndex[index - distance];
+        if (previous && previous.length) return previous[previous.length - 1];
+        var next = hintsByIndex[index + distance];
+        if (next && next.length) return next[next.length - 1];
+      }
+      return null;
+    }
+
+    function textStateForEvent(event, index) {
+      var windowInfo = textMonthWindow(event.text, defaultYearFor(index));
+      if (!windowInfo) return null;
+      var startMs = windowInfo.start.getTime();
+      var endMs = windowInfo.end.getTime();
+      var type = eventType(event);
+      var phase = event && event.phase ? String(event.phase).toLowerCase() : '';
+      var isCompetition = type === 'exam' || phase === 'competition' || phase === 'national';
+      var isRegistration = type === 'registration' || phase === 'registration';
+      var isSubmission = type === 'submission' || phase === 'submission';
+      var isAnnouncement = type === 'announcement' || type === 'award' ||
+        type === 'qualification' || phase === 'announcement';
+      datedCount += 1;
+      var baseDetail = (event.label || '赛事安排') + '：' + event.text + '。';
+
+      if (isCompetition) {
+        if (now.getTime() >= startMs && now.getTime() < endMs) {
+          return {
+            event: event,
+            index: index,
+            at: now,
+            active: {
+              key: 'competing',
+              label: '比赛中',
+              tone: 'accent',
+              detail: baseDetail,
+              nextAt: new Date(endMs),
+              nextLabel: '比赛结束',
+              nextField: 'events',
+              nextValue: event.text,
+              ended: false
+            }
+          };
+        }
+        if (now.getTime() < startMs) {
+          return {
+            event: event,
+            index: index,
+            at: new Date(startMs),
+            futureState: {
+              key: 'exam',
+              label: '备赛中',
+              tone: 'accent',
+              detail: baseDetail,
+              nextAt: new Date(startMs),
+              nextLabel: '比赛开始',
+              nextField: 'events',
+              nextValue: event.text,
+              ended: false
+            }
+          };
+        }
+        endedExam = true;
+        if (phase === 'national') endedNational = true;
+        return { event: event, index: index, elapsed: true };
+      }
+
+      if (isRegistration) {
+        if (now.getTime() < startMs) {
+          return {
+            event: event, index: index, at: new Date(startMs),
+            futureState: {
+              key: 'registration', label: '报名即将开始', tone: 'neutral',
+              detail: baseDetail, nextAt: new Date(startMs), nextLabel: '报名开始',
+              nextField: 'events', nextValue: event.text, ended: false
+            }
+          };
+        }
+        if (now.getTime() < endMs) {
+          return {
+            event: event, index: index, at: now,
+            active: {
+              key: 'registering', label: '报名中', tone: 'accent',
+              detail: baseDetail, nextAt: new Date(endMs), nextLabel: '报名截止',
+              nextField: 'events', nextValue: event.text, ended: false
+            }
+          };
+        }
+        return { event: event, index: index, elapsed: true };
+      }
+
+      if (isSubmission) {
+        if (now.getTime() < startMs) {
+          return {
+            event: event, index: index, at: new Date(startMs),
+            futureState: {
+              key: 'submission', label: '提交即将开始', tone: 'neutral',
+              detail: baseDetail, nextAt: new Date(startMs), nextLabel: '提交开始',
+              nextField: 'events', nextValue: event.text, ended: false
+            }
+          };
+        }
+        if (now.getTime() < endMs) {
+          return {
+            event: event, index: index, at: now,
+            active: {
+              key: 'submitting', label: '提交中', tone: 'accent',
+              detail: baseDetail, nextAt: new Date(endMs), nextLabel: '提交截止',
+              nextField: 'events', nextValue: event.text, ended: false
+            }
+          };
+        }
+        return { event: event, index: index, elapsed: true };
+      }
+
+      // 公示/获奖/晋级只有月份文本：日期不够精确，不伪造“正在进行”，
+      // 但已过月份窗口后不能再当作等待公布（否则已完成赛道永远是待确定）。
+      if (isAnnouncement) {
+        if (now.getTime() >= endMs) return { event: event, index: index, elapsed: true };
+        return null;
+      }
+
+      return null;
+    }
 
     events.forEach(function (event, index) {
       if (!event || typeof event !== 'object') return;
       var info = eventDateInfo(event);
       var nodeAt = eventNodeAt(info);
       if (!info.start && !info.end) {
-        if (event.text) pending.push({ event: event, index: index });
+        if (!event.text) return;
+        var textCandidate = textStateForEvent(event, index);
+        if (textCandidate && !textCandidate.elapsed) {
+          candidates.push(textCandidate);
+          return;
+        }
+        if (textCandidate && textCandidate.elapsed) return;
+        // 文本窗口存在但仍在未来/月份内且属于公示类，保持“待公布”语义；
+        // 无法解析月份或无日期依据的文本也保留原来的待公布提示。
+        pending.push({ event: event, index: index });
         return;
       }
       datedCount += 1;
@@ -475,6 +637,13 @@
         candidates.push({ event: event, info: info, index: index, active: active, at: now });
       } else if (nodeAt && nodeAt > now) {
         candidates.push({ event: event, info: info, index: index, future: true, at: nodeAt });
+      } else {
+        var eventPhase = event && event.phase ? String(event.phase).toLowerCase() : '';
+        var endedType = eventType(event);
+        if (endedType === 'exam' || eventPhase === 'competition' || eventPhase === 'national') {
+          endedExam = true;
+          if (eventPhase === 'national') endedNational = true;
+        }
       }
     });
 
@@ -486,7 +655,24 @@
 
     if (candidates.length) {
       var next = candidates[0];
-      return next.active || futureEventState(next.event, next.info, now);
+      return next.active || next.futureState ||
+        futureEventState(next.event, next.info, now);
+    }
+    if (pending.length) {
+      pending = pending.filter(function (item) {
+        var event = item.event;
+        var type = eventType(event);
+        var phase = event && event.phase ? String(event.phase).toLowerCase() : '';
+        var hint = String(event.label || '') + ' ' + String(event.text || '');
+        if ((type === 'registration' || type === 'submission' ||
+            phase === 'registration' || phase === 'submission') && endedExam) return false;
+        if ((type === 'exam' || phase === 'competition') &&
+            phase !== 'national' && endedNational) return false;
+        if ((type === 'announcement' || type === 'award' || type === 'qualification' ||
+            phase === 'announcement') && endedExam &&
+            !/[待另后下届次]|20\d{2}|月/.test(hint)) return false;
+        return true;
+      });
     }
     if (pending.length) {
       pending.sort(function (left, right) {
@@ -827,22 +1013,25 @@
     };
   }
 
-  function textMonthWindow(text) {
+  function textMonthWindow(text, defaultYear) {
     text = typeof text === 'string' ? text : '';
     var years = [];
     var months = [];
     var match;
     var yearRe = /(\d{4})\s*年/g;
-    var monthRe = /(\d{1,2})\s*月/g;
+    var monthRe = /(\d{1,2})(?:\s*[—–\-~至到]\s*(\d{1,2}))?\s*月/g;
     while ((match = yearRe.exec(text))) {
       years.push({ index: match.index, value: Number(match[1]) });
     }
     while ((match = monthRe.exec(text))) {
       months.push({ index: match.index, value: Number(match[1]) });
+      if (match[2] !== undefined) {
+        months.push({ index: match.index, value: Number(match[2]) });
+      }
     }
     if (!months.length) return null;
 
-    var previousYear = null;
+    var previousYear = defaultYear || null;
     var windows = [];
     months.forEach(function (item) {
       if (item.value < 1 || item.value > 12) return;
@@ -850,7 +1039,7 @@
       years.forEach(function (candidate) {
         if (candidate.index <= item.index) year = candidate.value;
       });
-      year = year || previousYear;
+      year = year || previousYear || defaultYear || null;
       if (!year) return;
       previousYear = year;
       var start = shanghaiDayStart(year, item.value, 1);

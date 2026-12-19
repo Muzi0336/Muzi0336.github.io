@@ -3,7 +3,7 @@
   "name": "全国大学生计算机系统能力大赛",
   "domain": "compiler.educg.net",
   "status": "2026 赛道与官方赛程已收录，2027 待官方通知",
-  "summary": "已按2026年全国大学生计算机系统能力大赛举办通知整理六大赛道（智能计算创新赛、智能系统创新赛、CPU设计赛、编译系统赛、操作系统赛、数据库系统赛），并收录官方竞赛平台发布的编译、操作系统、数据库、小米杯、先导杯等分赛道2026赛程；龙芯杯CPU设计赛具体日程以 cpu.xtnl.org.cn 为准，暂未收录。",
+  "summary": "已按2026年全国大学生计算机系统能力大赛举办通知整理六大赛道（智能计算创新赛、智能系统创新赛、CPU设计赛、编译系统赛、操作系统赛、数据库系统赛），并收录官方竞赛平台发布的编译、操作系统、数据库、小米杯、先导杯等分赛道2026赛程；龙芯杯CPU设计赛已收录官网章程公布的报名（2026年3月25日启动、6月20日截止）与初赛时间（8月5日前提交作品、8月5日至12日评审），以及官网决赛通知公布的全国总决赛（2026年8月21日至24日，西北工业大学长安校区）。",
   "stats": [
     "2026",
     "6 个赛道",
@@ -133,7 +133,91 @@
         "href": "https://ci.tongji.edu.cn/a1/4a/c30674a368970/page.htm"
       },
       "modules": [],
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名（线上报名：2026年3月25日启动，6月20日截止）",
+            "phaseId": "csec-2026-cpu--registration",
+            "noticeId": "catalog-analysis-2023-main-063-supplement-2026-cpu-charter",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-063-supplement-2026-cpu-charter#csec-2026-cpu--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.nscscc.com/wp-content/uploads/2026/03/2026年全国大学生计算机系统能力大赛CPU设计赛（龙芯杯）-章程.pdf#page=2",
+              "label": "《2026年全国大学生计算机系统能力大赛CPU设计赛（龙芯杯）章程》第2页“4.1 时间安排”（PDF文字层原文）",
+              "excerpt": "第一阶段：报名\n2026 年3 月25 日赛事启动，开始线上报名\n2026 年5 月1 日开始发放个人赛账号\n2026 年6 月20 日报名截止\n2026 年6 月1 日开始发放团体赛指定实验平台"
+            },
+            "start": "2026-03-25",
+            "end": "2026-06-20"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "初赛作品线上提交（2026年8月5日前）",
+            "phaseId": "csec-2026-cpu--submission",
+            "noticeId": "catalog-analysis-2023-main-063-supplement-2026-cpu-charter",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-063-supplement-2026-cpu-charter#csec-2026-cpu--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.nscscc.com/wp-content/uploads/2026/03/2026年全国大学生计算机系统能力大赛CPU设计赛（龙芯杯）-章程.pdf#page=2",
+              "label": "《2026年全国大学生计算机系统能力大赛CPU设计赛（龙芯杯）章程》第2页“4.1 时间安排·第二阶段：初赛”（PDF文字层原文）",
+              "excerpt": "第二阶段：初赛\n2026 年8 月5 日前初赛作品线上提交"
+            },
+            "date": "2026-08-05"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛作品评审（2026年8月5日至12日，公布入围全国总决赛名单）",
+            "phaseId": "csec-2026-cpu--competition",
+            "noticeId": "catalog-analysis-2023-main-063-supplement-2026-cpu-charter",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-063-supplement-2026-cpu-charter#csec-2026-cpu--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-document",
+              "locator": "https://www.nscscc.com/wp-content/uploads/2026/03/2026年全国大学生计算机系统能力大赛CPU设计赛（龙芯杯）-章程.pdf#page=2",
+              "label": "《2026年全国大学生计算机系统能力大赛CPU设计赛（龙芯杯）章程》第2页“4.1 时间安排·第二阶段：初赛”（PDF文字层原文）",
+              "excerpt": "2026 年8 月5 日- 8 月12 日初赛作品评审，公布入围全国总决赛的参赛队名单"
+            },
+            "start": "2026-08-05",
+            "end": "2026-08-12"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛暨颁奖典礼（西北工业大学长安校区）",
+            "phaseId": "csec-2026-cpu--national",
+            "noticeId": "catalog-analysis-2023-main-063-supplement-2026-cpu-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-063-supplement-2026-cpu-finals#csec-2026-cpu--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.nscscc.com/?p=940",
+              "label": "NSCSCC 2026官网《2026年全国大学生计算机系统能力大赛CPU设计赛（龙芯杯）决赛入围公示及决赛通知》“二、决赛时间与地点”",
+              "excerpt": "决赛日期：2026年8月21日一8月24日\n决赛地点：西北工业大学（长安校区）"
+            },
+            "start": "2026-08-21",
+            "end": "2026-08-24"
+          }
+        ],
+        "registrationStart": "2026-03-25",
+        "registrationEnd": "2026-06-20",
+        "noticeId": "catalog-analysis-2023-main-063-supplement-2026-cpu-charter",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-063-supplement-2026-cpu-charter#csec-2026-cpu--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-063-supplement-2026-cpu-charter",
+          "catalog-analysis-2023-main-063-supplement-2026-cpu-finals"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     },
     {
       "id": "csec-2026-compiler",

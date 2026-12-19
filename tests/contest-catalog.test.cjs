@@ -20,7 +20,7 @@ test('attachment catalogs preserve all rows and reject school-level events', () 
   assert.deepEqual(counts, {
     'analysis-2023-main': 44,
     'analysis-2023-observation': 14,
-    'hebei-2026': 6
+    'hebei-2026': 5
   });
   assert.doesNotMatch(JSON.stringify(catalog), catalogApi.SCHOOL_LEVEL_RE);
 });
@@ -28,7 +28,7 @@ test('attachment catalogs preserve all rows and reject school-level events', () 
 test('Hebei national selections merge into national contests while province-only student events remain', () => {
   const catalog = catalogApi.loadCatalog();
   const unique = catalogApi.uniqueCatalogEntries(catalog);
-  assert.equal(unique.rows.length, 64);
+  assert.equal(unique.rows.length, 63);
   assert.equal(unique.nationalSelectionDuplicates.length, 0);
   assert.equal(unique.excluded.length, 0);
 
@@ -37,12 +37,11 @@ test('Hebei national selections merge into national contests while province-only
     '华北五省（市、自治区）大学生机器人大赛（河北赛区）',
     '华北五省（市、自治区）大学生人文知识竞赛（河北赛区）',
     '第十届河北省大学生程序设计竞赛',
-    '第四届河北省高校大数据应用创新大赛',
     '河北省大学生“用外语讲好中国故事”短视频比赛',
     '第二届大学生新文科实践创新大赛'
   ]);
   assert.equal(provinceOnly.some((row) => /教师|微课|金课|图书馆/.test(row.name)), false);
-  assert.equal(provinceOnly.filter((row) => row.category === 'provincial').length, 4);
+  assert.equal(provinceOnly.filter((row) => row.category === 'provincial').length, 3);
   const regional = provinceOnly.filter((row) => row.category === 'regional');
   assert.equal(regional.length, 2);
   assert.ok(regional.every((row) =>
@@ -70,11 +69,11 @@ test('catalog merge reuses configured contests and reports missing official sour
   });
   assert.deepEqual(report.summary, {
     enabled: 60,
-    disabled: 4,
+    disabled: 3,
     'not-configured': 0,
     documents: 3,
-    catalogEntries: 64,
-    uniqueContests: 64,
+    catalogEntries: 63,
+    uniqueContests: 63,
     trackedMappings: 2,
     deduplicatedNationalSelections: 0,
     excluded: 0

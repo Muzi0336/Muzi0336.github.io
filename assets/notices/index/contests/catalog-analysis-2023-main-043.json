@@ -2,8 +2,8 @@
   "id": "catalog-analysis-2023-main-043",
   "name": "全国大学生嵌入式芯片与系统设计竞赛",
   "domain": "www.socchina.net",
-  "status": "2026 赛道与赛程已收录，2027 待官方通知",
-  "summary": "第九届（2026）全国大学生嵌入式芯片与系统设计竞赛设芯片应用赛道、芯片设计赛道、FPGA 创新设计赛道。官方通知公布芯片应用赛道报名截止 2026 年 4 月 20 日、作品提交截止 2026 年 7 月上旬、初赛及复赛评审 2026 年 7 月、全国总决赛评审 2026 年 8 月；芯片设计、FPGA 创新设计赛道另行通知。2027 年第十届官方通知尚未发布。",
+  "status": "2026 年三赛道赛程已收录，2027 待官方通知",
+  "summary": "第九届（2026）全国大学生嵌入式芯片与系统设计竞赛设芯片应用赛道、芯片设计赛道、FPGA 创新设计赛道。官方通知公布芯片应用赛道报名截止 2026 年 4 月 20 日、作品提交截止 2026 年 7 月上旬、初赛及复赛评审 2026 年 7 月、全国总决赛评审 2026 年 8 月。芯片设计赛道第一轮通知公布报名资格审核 2026 年 10 月 14 日—10 月 30 日、作品设计 2026 年 10 月—11 月、作品提交截止 2026 年 11 月中旬、初赛计划 2026 年 11 月中旬、全国总决赛 2026 年 11 月 20 日—11 月 22 日。FPGA 创新设计赛道第一轮通知公布报名 2026 年 7 月 6 日—9 月 22 日 24 点、作品设计 2026 年 9 月—11 月 4 日、作品提交截止 2026 年 11 月 4 日 18 点、决赛 2026 年 11 月 20 日—11 月 22 日。2027 年第十届官方通知尚未发布。",
   "stats": [
     "2026",
     "3 个赛道",
@@ -120,7 +120,93 @@
         "href": "https://www.socchina.net/details?id=9e287fdec96946ecb378ebe4297db8bb"
       },
       "modules": [],
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "报名资格审核（2026年10月14日—10月30日）",
+            "phaseId": "socchina-2026-chip-design--registration",
+            "noticeId": "catalog-analysis-2023-main-043-supplement-2026-chip-design",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-043-supplement-2026-chip-design#socchina-2026-chip-design--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "ocr",
+              "locator": "http://socoss.socchina.net/file/ueditor/image/20261103/dfe29e459be84fb1815b402dc8eed0de.pdf#page=5",
+              "label": "芯片设计赛道通知（盖章）官方PDF第5页“五、竞赛安排（一）时间安排”",
+              "page": 5,
+              "excerpt": "报名资格审核：2026年10月14日-10月30日"
+            },
+            "start": "2026-10-14",
+            "end": "2026-10-30"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（2026年11月20日—11月22日）",
+            "phaseId": "socchina-2026-chip-design--national",
+            "noticeId": "catalog-analysis-2023-main-043-supplement-2026-chip-design",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-043-supplement-2026-chip-design#socchina-2026-chip-design--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "ocr",
+              "locator": "http://socoss.socchina.net/file/ueditor/image/20261103/dfe29e459be84fb1815b402dc8eed0de.pdf#page=5",
+              "label": "芯片设计赛道通知（盖章）官方PDF第5页“五、竞赛安排（一）时间安排”",
+              "page": 5,
+              "excerpt": "全国总决赛时间：2026年11月20日-11月22日"
+            },
+            "start": "2026-11-20",
+            "end": "2026-11-22"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛（计划时间：2026年11月中旬）",
+            "phaseId": "socchina-2026-chip-design--competition",
+            "noticeId": "catalog-analysis-2023-main-043-supplement-2026-chip-design",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-043-supplement-2026-chip-design#socchina-2026-chip-design--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "ocr",
+              "locator": "http://socoss.socchina.net/file/ueditor/image/20261103/dfe29e459be84fb1815b402dc8eed0de.pdf#page=5",
+              "label": "芯片设计赛道通知（盖章）官方PDF第5页“五、竞赛安排（一）时间安排”",
+              "page": 5,
+              "excerpt": "初赛计划时间：2026年11月中旬"
+            },
+            "text": "2026年11月中旬"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "作品提交截止（2026年11月中旬）",
+            "phaseId": "socchina-2026-chip-design--submission",
+            "noticeId": "catalog-analysis-2023-main-043-supplement-2026-chip-design",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-043-supplement-2026-chip-design#socchina-2026-chip-design--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "ocr",
+              "locator": "http://socoss.socchina.net/file/ueditor/image/20261103/dfe29e459be84fb1815b402dc8eed0de.pdf#page=5",
+              "label": "芯片设计赛道通知（盖章）官方PDF第5页“五、竞赛安排（一）时间安排”",
+              "page": 5,
+              "excerpt": "作品提交时间：2026年11月中旬截止"
+            },
+            "text": "2026年11月中旬"
+          }
+        ],
+        "registrationStart": "2026-10-14",
+        "registrationEnd": "2026-10-30",
+        "noticeId": "catalog-analysis-2023-main-043-supplement-2026-chip-design",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-043-supplement-2026-chip-design#socchina-2026-chip-design--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-043-supplement-2026-chip-design"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     },
     {
       "id": "socchina-2026-fpga",
@@ -135,7 +221,75 @@
         "href": "https://www.socchina.net/details?id=9e287fdec96946ecb378ebe4297db8bb"
       },
       "modules": [],
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "竞赛报名（2026年7月6日—9月22日24点）",
+            "phaseId": "socchina-2026-fpga--registration",
+            "noticeId": "catalog-analysis-2023-main-043-supplement-2026-fpga",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-043-supplement-2026-fpga#socchina-2026-fpga--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.fpgachina.cn/notice-details.html?id=53",
+              "label": "FPGA创新设计赛道官网《关于邀请参加2026年全国大学生嵌入式芯片与系统设计竞赛——FPGA创新设计赛道的通知（第一轮）》“五、竞赛安排（一）时间安排”",
+              "excerpt": "竞赛报名时间：2026年7月6日-9月22日24点"
+            },
+            "start": "2026-07-06",
+            "end": "2026-09-22"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "作品提交截止（2026年11月4日18点）",
+            "phaseId": "socchina-2026-fpga--submission",
+            "noticeId": "catalog-analysis-2023-main-043-supplement-2026-fpga",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-043-supplement-2026-fpga#socchina-2026-fpga--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.fpgachina.cn/notice-details.html?id=53",
+              "label": "FPGA创新设计赛道官网第一轮通知“五、竞赛安排（一）时间安排”",
+              "excerpt": "作品提交时间：2026年11月4日18点"
+            },
+            "at": "2026-11-04T18:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "竞赛决赛（2026年11月20日—11月22日）",
+            "phaseId": "socchina-2026-fpga--national",
+            "noticeId": "catalog-analysis-2023-main-043-supplement-2026-fpga",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-043-supplement-2026-fpga#socchina-2026-fpga--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "http://www.fpgachina.cn/notice-details.html?id=53",
+              "label": "FPGA创新设计赛道官网第一轮通知“五、竞赛安排（一）时间安排”",
+              "excerpt": "竞赛决赛时间：2026年11月20日-11月22日"
+            },
+            "start": "2026-11-20",
+            "end": "2026-11-22"
+          }
+        ],
+        "registrationStart": "2026-07-06",
+        "registrationEnd": "2026-09-22",
+        "submissionEnd": "2026-11-04T18:00:00+08:00",
+        "examStart": "2026-11-20",
+        "examEnd": "2026-11-22",
+        "noticeId": "catalog-analysis-2023-main-043-supplement-2026-fpga",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-043-supplement-2026-fpga#socchina-2026-fpga--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-043-supplement-2026-fpga"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [

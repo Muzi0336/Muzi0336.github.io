@@ -2,8 +2,8 @@
   "id": "catalog-analysis-2023-main-031",
   "name": "全国大学生集成电路创新创业大赛",
   "domain": "univ.ciciec.com",
-  "status": "2026–2027 主赛项赛程已收录；职业技能赛项另行通知",
-  "summary": "集创赛主赛项分企业命题与芯创成果赛道（四项开放命题），另设职业技能赛项。第十届（2026）：报名2026年1—3月31日，初赛作品提交截止2026年5月7日23:59，分赛区决赛6—7月，全国总决赛拟于7月下旬。第十一届（2027）：报名2026年12月—2027年3月5日，初赛作品提交截止2027年4月1日，分赛区决赛2027年5月，全国总决赛拟于2027年7月上旬。职业技能赛项赛程由组委会另行通知。",
+  "status": "2026–2027 主赛项赛程及 2026 职业技能赛项赛程已收录；2027 职业技能赛项待通知",
+  "summary": "集创赛主赛项分企业命题与芯创成果赛道（四项开放命题），另设职业技能赛项。第十届（2026）：报名2026年1—3月31日，初赛作品提交截止2026年5月7日23:59，分赛区决赛6—7月，全国总决赛拟于7月下旬。第十一届（2027）：报名2026年12月—2027年3月5日，初赛作品提交截止2027年4月1日，分赛区决赛2027年5月，全国总决赛拟于2027年7月上旬。职业技能赛项第十届（2026）已单独发布通知：企业命题赛道报名2026年5月15日—6月30日、综合赛道报名2026年5月15日—8月31日，初赛作品提交截止2026年8月31日，初赛评审2026年9月，全国总决赛分两场：2026年10月31日—11月2日江苏无锡、2026年11月6日—11月8日广西南宁。2027年职业技能赛项通知尚未发布。",
   "stats": [
     "2026–2027",
     "3 个赛道/赛项",
@@ -421,7 +421,148 @@
         "href": "https://univ.ciciec.com/h-col-264.html"
       },
       "modules": [],
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "团队报名·企业命题赛道（2026年5月15日—6月30日）",
+            "phaseId": "cicc-vocational-skills--registration",
+            "noticeId": "catalog-analysis-2023-main-031-supplement-2026-vocational",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-031-supplement-2026-vocational#cicc-vocational-skills--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "ocr",
+              "locator": "https://download.s21i.co99.net/14901018/0/0/ABUIABA9GAAgtYOL0AYo2ZGvtAY.pdf?f=%E7%AC%AC%E5%8D%81%E5%B1%8A%E9%9B%86%E5%88%9B%E8%B5%9B%E8%81%8C%E4%B8%9A%E6%8A%80%E8%83%BD%E8%B5%9B%E9%A1%B9%E9%80%9A%E7%9F%A5.pdf&v=1778565557#page=3",
+              "label": "《第十届集创赛职业技能赛项通知》官方PDF第3页“四、赛程安排”",
+              "page": 3,
+              "excerpt": "企业命题赛道：2026年5月15日—2026年6月30日；"
+            },
+            "start": "2026-05-15",
+            "end": "2026-06-30"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "团队报名·综合赛道（2026年5月15日—8月31日）",
+            "phaseId": "cicc-vocational-skills--registration-2",
+            "noticeId": "catalog-analysis-2023-main-031-supplement-2026-vocational",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-031-supplement-2026-vocational#cicc-vocational-skills--registration-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "ocr",
+              "locator": "https://download.s21i.co99.net/14901018/0/0/ABUIABA9GAAgtYOL0AYo2ZGvtAY.pdf?f=%E7%AC%AC%E5%8D%81%E5%B1%8A%E9%9B%86%E5%88%9B%E8%B5%9B%E8%81%8C%E4%B8%9A%E6%8A%80%E8%83%BD%E8%B5%9B%E9%A1%B9%E9%80%9A%E7%9F%A5.pdf&v=1778565557#page=3",
+              "label": "《第十届集创赛职业技能赛项通知》官方PDF第3页“四、赛程安排”",
+              "page": 3,
+              "excerpt": "综合赛道：2026年5月15日—2026年8月31日；"
+            },
+            "start": "2026-05-15",
+            "end": "2026-08-31"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "初赛作品提交截止（2026年8月31日）",
+            "phaseId": "cicc-vocational-skills--submission",
+            "noticeId": "catalog-analysis-2023-main-031-supplement-2026-vocational",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-031-supplement-2026-vocational#cicc-vocational-skills--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "ocr",
+              "locator": "https://download.s21i.co99.net/14901018/0/0/ABUIABA9GAAgtYOL0AYo2ZGvtAY.pdf?f=%E7%AC%AC%E5%8D%81%E5%B1%8A%E9%9B%86%E5%88%9B%E8%B5%9B%E8%81%8C%E4%B8%9A%E6%8A%80%E8%83%BD%E8%B5%9B%E9%A1%B9%E9%80%9A%E7%9F%A5.pdf&v=1778565557#page=3",
+              "label": "《第十届集创赛职业技能赛项通知》官方PDF第3页“四、赛程安排”",
+              "page": 3,
+              "excerpt": "2.初赛作品提交截止：2026年8月31日；"
+            },
+            "date": "2026-08-31"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛第一场·江苏无锡（2026年10月31日—11月2日，31日报到）",
+            "phaseId": "cicc-vocational-skills--national-wuxi",
+            "noticeId": "catalog-analysis-2023-main-031-supplement-2026-vocational-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-031-supplement-2026-vocational-finals#cicc-vocational-skills--national-wuxi",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "ocr",
+              "locator": "https://download.s21i.co99.net/14901018/0/0/ABUIABA9GAAgwvzz1QYo-JGx9wY.pdf?f=%E7%AC%AC%E5%8D%81%E5%B1%8A%E6%8A%80%E8%83%BD%E8%B5%9B%E6%80%BB%E5%86%B3%E8%B5%9B%E9%80%9A%E7%9F%A5.pdf&v=1790770755#page=1",
+              "label": "《第十届技能赛总决赛通知》官方PDF（工信人才〔2026〕213号）第1页正文",
+              "page": 1,
+              "excerpt": "第一场于2026年10月31日—11月2日在江苏省无锡市举行（31日报到）"
+            },
+            "start": "2026-10-31",
+            "end": "2026-11-02"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛第二场·广西南宁（2026年11月6日—11月8日，6日报到）",
+            "phaseId": "cicc-vocational-skills--national-nanning",
+            "noticeId": "catalog-analysis-2023-main-031-supplement-2026-vocational-finals",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-031-supplement-2026-vocational-finals#cicc-vocational-skills--national-nanning",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "ocr",
+              "locator": "https://download.s21i.co99.net/14901018/0/0/ABUIABA9GAAgwvzz1QYo-JGx9wY.pdf?f=%E7%AC%AC%E5%8D%81%E5%B1%8A%E6%8A%80%E8%83%BD%E8%B5%9B%E6%80%BB%E5%86%B3%E8%B5%9B%E9%80%9A%E7%9F%A5.pdf&v=1790770755#page=1",
+              "label": "《第十届技能赛总决赛通知》官方PDF（工信人才〔2026〕213号）第1页正文",
+              "page": 1,
+              "excerpt": "第二场于2026年11月6日—11月8日在广西壮族自治区南宁市举行（6日报到）"
+            },
+            "start": "2026-11-06",
+            "end": "2026-11-08"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "初赛评审（2026年9月）",
+            "phaseId": "cicc-vocational-skills--competition",
+            "noticeId": "catalog-analysis-2023-main-031-supplement-2026-vocational",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-031-supplement-2026-vocational#cicc-vocational-skills--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "ocr",
+              "locator": "https://download.s21i.co99.net/14901018/0/0/ABUIABA9GAAgtYOL0AYo2ZGvtAY.pdf?f=%E7%AC%AC%E5%8D%81%E5%B1%8A%E9%9B%86%E5%88%9B%E8%B5%9B%E8%81%8C%E4%B8%9A%E6%8A%80%E8%83%BD%E8%B5%9B%E9%A1%B9%E9%80%9A%E7%9F%A5.pdf&v=1778565557#page=3",
+              "label": "《第十届集创赛职业技能赛项通知》官方PDF第3页“四、赛程安排”",
+              "page": 3,
+              "excerpt": "3.初赛评审：2026年9月；"
+            },
+            "text": "2026年9月"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（通知计划：2026年10月下旬）",
+            "phaseId": "cicc-vocational-skills--national",
+            "noticeId": "catalog-analysis-2023-main-031-supplement-2026-vocational",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-031-supplement-2026-vocational#cicc-vocational-skills--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "ocr",
+              "locator": "https://download.s21i.co99.net/14901018/0/0/ABUIABA9GAAgtYOL0AYo2ZGvtAY.pdf?f=%E7%AC%AC%E5%8D%81%E5%B1%8A%E9%9B%86%E5%88%9B%E8%B5%9B%E8%81%8C%E4%B8%9A%E6%8A%80%E8%83%BD%E8%B5%9B%E9%A1%B9%E9%80%9A%E7%9F%A5.pdf&v=1778565557#page=4",
+              "label": "《第十届集创赛职业技能赛项通知》官方PDF第4页“四、赛程安排”",
+              "page": 4,
+              "excerpt": "4.全国总决赛：2026年10月下旬。"
+            },
+            "text": "2026年10月下旬"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-031-supplement-2026-vocational",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-031-supplement-2026-vocational#cicc-vocational-skills--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-031-supplement-2026-vocational",
+          "catalog-analysis-2023-main-031-supplement-2026-vocational-finals"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [

@@ -2,8 +2,8 @@
   "id": "catalog-analysis-2023-main-047",
   "name": "全国高校商业精英挑战赛",
   "domain": "cubec.org.cn",
-  "status": "2026 创新创业竞赛赛程与 2027 品牌策划竞赛赛程已收录",
-  "summary": "全国高校商业精英挑战赛由八项赛事组成：品牌策划、国际贸易、创新创业、会计与商业管理案例、文旅与会展创新创业、物流与供应链、商务会奖旅游策划、商务谈判，各赛事下设若干赛道。已收录 2026 年创新创业竞赛五大赛道官方赛程，以及 2027 年第十五届品牌策划竞赛（品牌策划、数字营销、在华留学生三赛道）官方赛程；其余赛事 2027 年安排待官方通知。",
+  "status": "2026 八项赛事赛程及 2027 部分赛事赛程已收录",
+  "summary": "全国高校商业精英挑战赛由品牌策划、国际贸易、会计与商业管理案例、文旅与会展创新创业、物流与供应链、商务会奖旅游策划、商务谈判、创新创业八项赛事组成。已收录 2026 年品牌策划、创新创业等赛事精确赛程，以及物流与供应链（总决赛 2026-05-16～17）、会计与商业管理案例（2026-06-06～07）、商务会奖旅游策划（2026-05-30～31）、国际贸易跨境电商/国际贸易业务模拟等分项赛程和其余分项的官方年度计划月份。2027 年已收录品牌策划竞赛（三赛道）、物流与供应链竞赛（报名截止 2027-03-25、总决赛 2027-05-22～23）及国际贸易业务模拟赛道（报名截止 2027-04-01、竞赛 2027 年 5 月下旬）官方通知；其余分项 2027 年安排待全国组委会通知。",
   "stats": [
     "2026–2027",
     "8 项赛事",
@@ -156,7 +156,175 @@
         "href": "https://www.ccpitcsc.org/eduxq/4771"
       },
       "modules": [],
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "参赛院校递交参赛院校登记表截止（2026年4月15日）",
+            "phaseId": "cubec-logistics--registration",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2026-logistics",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-logistics#cubec-logistics--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.ccpitcsc.org/eduxq/4663",
+              "label": "中国贸促会商业行业委员会官方通知正文“六、竞赛时间及流程”",
+              "excerpt": "（一）2026年4月15日前，参赛院校递交参赛院校登记表；"
+            },
+            "date": "2026-04-15"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "全国预选赛团队信息统计表和调研报告递交截止（2026年4月20日）",
+            "phaseId": "cubec-logistics--submission",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2026-logistics",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-logistics#cubec-logistics--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.ccpitcsc.org/eduxq/4663",
+              "label": "中国贸促会商业行业委员会官方通知正文“六、竞赛时间及流程”",
+              "excerpt": "（三）2026年4月20日前，参赛队递交全国预选赛团队信息统计表和参赛调研报告等；"
+            },
+            "date": "2026-04-20"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "确定全国总决赛入围名单截止（2026年4月28日）",
+            "phaseId": "cubec-logistics--announcement",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2026-logistics",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-logistics#cubec-logistics--announcement",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.ccpitcsc.org/eduxq/4663",
+              "label": "中国贸促会商业行业委员会官方通知正文“六、竞赛时间及流程”",
+              "excerpt": "（四）2026年4月28日前，确定全国总决赛入围名单；"
+            },
+            "date": "2026-04-28"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（2026年5月16—17日）",
+            "phaseId": "cubec-logistics--national",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2026-logistics",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-logistics#cubec-logistics--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.ccpitcsc.org/eduxq/4663",
+              "label": "中国贸促会商业行业委员会官方通知正文“六、竞赛时间及流程”",
+              "excerpt": "（五）2026年5月16-17日，全国总决赛，具体安排另行通知。"
+            },
+            "start": "2026-05-16",
+            "end": "2026-05-17"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "参赛选手扫码填写报名信息截止（2027年3月25日）",
+            "phaseId": "cubec-logistics--registration",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2027-logistics",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2027-logistics#cubec-logistics--registration",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://jg.qust.edu.cn/info/1009/14226.htm",
+              "label": "青岛科技大学经济与管理学院官网转发的全国组委会通知正文“二、重要时间节点”",
+              "excerpt": "（一）2027年3月25日前，参赛选手扫码填写报名信息；"
+            },
+            "date": "2027-03-25"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "各参赛院校组织知识赛完成截止（2027年4月5日）",
+            "phaseId": "cubec-logistics--competition",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2027-logistics",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2027-logistics#cubec-logistics--competition",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://jg.qust.edu.cn/info/1009/14226.htm",
+              "label": "青岛科技大学经济与管理学院官网转发的全国组委会通知正文“二、重要时间节点”",
+              "excerpt": "（二）2027年4月5日前，各参赛院校组织进行知识赛；"
+            },
+            "date": "2027-04-05"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "确定全国总决赛入围名单截止（2027年5月3日）",
+            "phaseId": "cubec-logistics--announcement",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2027-logistics",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2027-logistics#cubec-logistics--announcement",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://jg.qust.edu.cn/info/1009/14226.htm",
+              "label": "青岛科技大学经济与管理学院官网转发的全国组委会通知正文“二、重要时间节点”",
+              "excerpt": "（三）2027年5月3日前，确定全国总决赛入围名单；"
+            },
+            "date": "2027-05-03"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（2027年5月22—23日）",
+            "phaseId": "cubec-logistics--national",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2027-logistics",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2027-logistics#cubec-logistics--national",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://jg.qust.edu.cn/info/1009/14226.htm",
+              "label": "青岛科技大学经济与管理学院官网转发的全国组委会通知正文“二、重要时间节点”",
+              "excerpt": "（四）2027年5月22-23日，全国总决赛，具体安排另行通知。"
+            },
+            "start": "2027-05-22",
+            "end": "2027-05-23"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（2026年5月中旬）",
+            "phaseId": "cubec-logistics--national",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2026-plan",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-plan#cubec-logistics--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://mcyc.obs-bj3.cucloud.cn/ccpitcsc_new/1764214096930/关于印发2026年全国高校商业精英挑战赛赛事计划的函.pdf#page=3",
+              "label": "《关于印发2026年全国高校商业精英挑战赛赛事计划的函》PDF第3页附件1境内赛事计划（文本层，序号2）",
+              "page": 3,
+              "excerpt": "第十三届全国高校商业精英挑战赛物流与供应链竞赛 中国贸促会商业行业委员会 中国仓储与配送协会 中国商业经济学会 5 月中旬"
+            },
+            "text": "2026年5月中旬"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-047-supplement-2026-logistics",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-logistics#cubec-logistics--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-047-supplement-2026-logistics",
+          "catalog-analysis-2023-main-047-supplement-2027-logistics",
+          "catalog-analysis-2023-main-047-supplement-2026-plan"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     },
     {
       "id": "cubec-trade",
@@ -171,7 +339,178 @@
         "href": "https://www.ccpitcsc.org/eduxq/4771"
       },
       "modules": [],
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "跨境电商赛道全国预选赛（2026年10月10日）",
+            "phaseId": "cubec-trade--competition",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2026-trade-crossborder",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-trade-crossborder#cubec-trade--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.ccpitcsc.org/eduxq/4871",
+              "label": "中国贸促会商业行业委员会官方通知正文“六、竞赛流程”",
+              "excerpt": "（四）2026年10月10日，参赛团队完成全国预选赛。"
+            },
+            "date": "2026-10-10"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "确定全国总决赛入围名单截止（2026年10月20日）",
+            "phaseId": "cubec-trade--announcement",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2026-trade-crossborder",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-trade-crossborder#cubec-trade--announcement",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.ccpitcsc.org/eduxq/4871",
+              "label": "中国贸促会商业行业委员会官方通知正文“六、竞赛流程”",
+              "excerpt": "（五）2026年10月20日前，确定全国总决赛入围名单。"
+            },
+            "date": "2026-10-20"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "跨境电商赛道全国总决赛（2026年10月31日）",
+            "phaseId": "cubec-trade--national",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2026-trade-crossborder",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-trade-crossborder#cubec-trade--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.ccpitcsc.org/eduxq/4871",
+              "label": "中国贸促会商业行业委员会官方通知正文“六、竞赛流程”",
+              "excerpt": "（六）2026年10月31日，完成全国总决赛。"
+            },
+            "date": "2026-10-31"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "跨境电商赛道全国精英赛（2026年11月20—22日）",
+            "phaseId": "cubec-trade--competition-2",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2026-trade-crossborder",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-trade-crossborder#cubec-trade--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.ccpitcsc.org/eduxq/4871",
+              "label": "中国贸促会商业行业委员会官方通知正文“六、竞赛流程”",
+              "excerpt": "（七）2026年11月20-22日，完成全国精英赛。"
+            },
+            "start": "2026-11-20",
+            "end": "2026-11-22"
+          },
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "参赛院校负责教师完成报名登记截止（2027年4月1日）",
+            "phaseId": "cubec-trade--registration",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2027-trade-bizsim",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2027-trade-bizsim#cubec-trade--registration",
+            "status": "active",
+            "countdownEligible": true,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://jwc.jxnu.edu.cn/UploadSystem/NewUploadFiles/20261124145743.pdf#page=3",
+              "label": "全国组委会通知PDF第3页“七、报名方式”（文本层；江西师范大学教务处官网转发）",
+              "page": 3,
+              "excerpt": "2027 年4 月1 日前，参赛院校负责教师登录全国高校商业精英挑战赛赛事一体化平台完成报名登记"
+            },
+            "date": "2027-04-01"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "国际贸易业务模拟赛道全国总决赛（2026年5月下旬）",
+            "phaseId": "cubec-trade--national",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2026-plan",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-plan#cubec-trade--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://mcyc.obs-bj3.cucloud.cn/ccpitcsc_new/1764214096930/关于印发2026年全国高校商业精英挑战赛赛事计划的函.pdf#page=3",
+              "label": "《关于印发2026年全国高校商业精英挑战赛赛事计划的函》PDF第3页附件1境内赛事计划（文本层，序号3国际贸易业务模拟赛道行）",
+              "page": 3,
+              "excerpt": "第十六届全国高校商业精英挑战赛国际贸易竞赛 国际贸易业务模拟赛道 中国贸促会商业行业委员会 中国国际商会商业行业商会 中国商业经济学会 5 月下旬"
+            },
+            "text": "2026年5月下旬"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "第十七届国际贸易业务模拟赛道竞赛（2027年5月下旬）",
+            "phaseId": "cubec-trade--national",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2027-trade-bizsim",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2027-trade-bizsim#cubec-trade--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://jwc.jxnu.edu.cn/UploadSystem/NewUploadFiles/20261124145743.pdf#page=1",
+              "label": "全国组委会通知PDF第1页正文（文本层；江西师范大学教务处官网转发）",
+              "page": 1,
+              "excerpt": "中国贸促会商业行业委员会和中国国际商会商业行业商会经研究，决定于2027 年5 月下旬联合举办2027 年第十七届全国高校商业精英挑战赛国际贸易竞赛（国际贸易业务模拟赛道）。"
+            },
+            "text": "2027年5月下旬"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "RCEP国际市场开拓策划、国际贸易与商务专题、技术性贸易措施评议与标准国际化、涉外商事法律服务赛道全国总决赛（2026年11月下旬）",
+            "phaseId": "cubec-trade--national-2",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2026-plan",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-plan#cubec-trade--national-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://mcyc.obs-bj3.cucloud.cn/ccpitcsc_new/1764214096930/关于印发2026年全国高校商业精英挑战赛赛事计划的函.pdf#page=3",
+              "label": "《关于印发2026年全国高校商业精英挑战赛赛事计划的函》PDF第3页附件1境内赛事计划（文本层，序号3四赛道合并行）",
+              "page": 3,
+              "excerpt": "RCEP 国际市场开拓策划赛道、国际贸易与商务专题赛道、技术性贸易措施评议与标准国际化赛道、涉外商事法律服务赛道 中国贸促会商业行业委员会 中国国际商会商业行业商会 中国商业经济学会 11 月下旬"
+            },
+            "text": "2026年11月下旬"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "跨境电商赛道全国总决赛（2026年10月下旬）",
+            "phaseId": "cubec-trade--national-3",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2026-plan",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-plan#cubec-trade--national-3",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://mcyc.obs-bj3.cucloud.cn/ccpitcsc_new/1764214096930/关于印发2026年全国高校商业精英挑战赛赛事计划的函.pdf#page=3",
+              "label": "《关于印发2026年全国高校商业精英挑战赛赛事计划的函》PDF第3页附件1境内赛事计划（文本层，序号3跨境电商赛道行）",
+              "page": 3,
+              "excerpt": "跨境电商赛道 中国贸促会商业行业委员会 中国国际商会商业行业商会 中国商业经济学会 10 月下旬"
+            },
+            "text": "2026年10月下旬"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-047-supplement-2026-trade-crossborder",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-trade-crossborder#cubec-trade--competition",
+        "noticeIds": [
+          "catalog-analysis-2023-main-047-supplement-2026-trade-crossborder",
+          "catalog-analysis-2023-main-047-supplement-2027-trade-bizsim",
+          "catalog-analysis-2023-main-047-supplement-2026-plan"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     },
     {
       "id": "cubec-mice",
@@ -186,7 +525,156 @@
         "href": "https://www.ccpitcsc.org/eduxq/4771"
       },
       "modules": [],
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "参赛院校递交报名登记表截止（2026年4月1日）",
+            "phaseId": "cubec-mice--registration",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2026-mice",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-mice#cubec-mice--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.ccpitcsc.org/eduxq/4659",
+              "label": "中国贸促会商业行业委员会官方通知正文“五、竞赛日程”",
+              "excerpt": "（一）2026年4月1日前，参赛院校递交报名登记表截止。"
+            },
+            "date": "2026-04-01"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "知识赛完成截止（2026年4月6日）",
+            "phaseId": "cubec-mice--competition",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2026-mice",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-mice#cubec-mice--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.ccpitcsc.org/eduxq/4659",
+              "label": "中国贸促会商业行业委员会官方通知正文“五、竞赛日程”",
+              "excerpt": "（二）2026年4月6日前，参赛院校完成知识赛。"
+            },
+            "date": "2026-04-06"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "全国预选赛团队信息汇总表、校赛信息表及参赛方案递交截止（2026年4月9日）",
+            "phaseId": "cubec-mice--submission",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2026-mice",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-mice#cubec-mice--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.ccpitcsc.org/eduxq/4659",
+              "label": "中国贸促会商业行业委员会官方通知正文“五、竞赛日程”",
+              "excerpt": "（三）2026年4月9日前，参赛院校递交全国预选赛参赛团队信息汇总表、校赛信息表及参赛方案。"
+            },
+            "date": "2026-04-09"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "确定入围总决赛的参赛方案（2026年4月21日）",
+            "phaseId": "cubec-mice--announcement",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2026-mice",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-mice#cubec-mice--announcement",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.ccpitcsc.org/eduxq/4659",
+              "label": "中国贸促会商业行业委员会官方通知正文“五、竞赛日程”",
+              "excerpt": "（四）2026年4月21日前，确定入围总决赛的参赛方案。"
+            },
+            "date": "2026-04-21"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "全国总决赛参赛团队信息表提交截止（2026年5月7日）",
+            "phaseId": "cubec-mice--submission-2",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2026-mice",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-mice#cubec-mice--submission-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.ccpitcsc.org/eduxq/4659",
+              "label": "中国贸促会商业行业委员会官方通知正文“五、竞赛日程”",
+              "excerpt": "（五）2026年5月7日前，参赛院校提交全国总决赛参赛团队信息表。"
+            },
+            "date": "2026-05-07"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "全国总决赛参赛方案提交截止（2026年5月14日）",
+            "phaseId": "cubec-mice--submission-3",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2026-mice",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-mice#cubec-mice--submission-3",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.ccpitcsc.org/eduxq/4659",
+              "label": "中国贸促会商业行业委员会官方通知正文“五、竞赛日程”",
+              "excerpt": "（七）2026年5月14日前，提交全国总决赛参赛方案。"
+            },
+            "date": "2026-05-14"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（2026年5月30—31日）",
+            "phaseId": "cubec-mice--national",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2026-mice",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-mice#cubec-mice--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.ccpitcsc.org/eduxq/4659",
+              "label": "中国贸促会商业行业委员会官方通知正文“五、竞赛日程”",
+              "excerpt": "（八）2026年5月30日-31日，举行全国总决赛，具体安排另行通知。"
+            },
+            "start": "2026-05-30",
+            "end": "2026-05-31"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（2026年5月下旬）",
+            "phaseId": "cubec-mice--national",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2026-plan",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-plan#cubec-mice--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://mcyc.obs-bj3.cucloud.cn/ccpitcsc_new/1764214096930/关于印发2026年全国高校商业精英挑战赛赛事计划的函.pdf#page=4",
+              "label": "《关于印发2026年全国高校商业精英挑战赛赛事计划的函》PDF第4页附件1境内赛事计划（文本层，序号4）",
+              "page": 4,
+              "excerpt": "第十三届全国高校商业精英挑战赛商务会奖旅游策划竞赛 中国贸促会商业行业委员会 中国国际商会商业行业商会 中国商业经济学会 5 月下旬"
+            },
+            "text": "2026年5月下旬"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-047-supplement-2026-mice",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-mice#cubec-mice--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-047-supplement-2026-mice",
+          "catalog-analysis-2023-main-047-supplement-2026-plan"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     },
     {
       "id": "cubec-accounting",
@@ -201,7 +689,158 @@
         "href": "https://www.ccpitcsc.org/eduxq/4771"
       },
       "modules": [],
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "参赛院校报名登记截止（2026年3月25日）",
+            "phaseId": "cubec-accounting--registration",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2026-accounting",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-accounting#cubec-accounting--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.ccpitcsc.org/eduxq/4641",
+              "label": "中国贸促会商业行业委员会官方通知正文“五、竞赛流程”",
+              "excerpt": "（一）2026年3月25日前，参赛院校报名登记。"
+            },
+            "date": "2026-03-25"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "校内知识赛完成截止（2026年4月1日）",
+            "phaseId": "cubec-accounting--competition",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2026-accounting",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-accounting#cubec-accounting--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.ccpitcsc.org/eduxq/4641",
+              "label": "中国贸促会商业行业委员会官方通知正文“五、竞赛流程”",
+              "excerpt": "（二）2026年4月1日前，参赛院校完成校内知识赛。"
+            },
+            "date": "2026-04-01"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "全国预选赛参赛方案递交（2026年4月10日）",
+            "phaseId": "cubec-accounting--submission",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2026-accounting",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-accounting#cubec-accounting--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.ccpitcsc.org/eduxq/4641",
+              "label": "中国贸促会商业行业委员会官方通知正文“五、竞赛流程”",
+              "excerpt": "（三）2026年4月10日，参赛团队完成全国预选赛参赛方案递交。"
+            },
+            "date": "2026-04-10"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "确定全国总决赛入围名单（2026年4月20日）",
+            "phaseId": "cubec-accounting--announcement",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2026-accounting",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-accounting#cubec-accounting--announcement",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.ccpitcsc.org/eduxq/4641",
+              "label": "中国贸促会商业行业委员会官方通知正文“五、竞赛流程”",
+              "excerpt": "（四）2026年4月20日，确定全国总决赛入围名单。"
+            },
+            "date": "2026-04-20"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（2026年6月6—7日）",
+            "phaseId": "cubec-accounting--national",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2026-accounting",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-accounting#cubec-accounting--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.ccpitcsc.org/eduxq/4641",
+              "label": "中国贸促会商业行业委员会官方通知正文“五、竞赛流程”",
+              "excerpt": "（五）2026年6月6-7日，完成全国总决赛。"
+            },
+            "start": "2026-06-06",
+            "end": "2026-06-07"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "全国精英赛（2026年6月27—28日）",
+            "phaseId": "cubec-accounting--competition-2",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2026-accounting",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-accounting#cubec-accounting--competition-2",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.ccpitcsc.org/eduxq/4641",
+              "label": "中国贸促会商业行业委员会官方通知正文“五、竞赛流程”",
+              "excerpt": "（六）2026年6月27-28日，完成全国精英赛。"
+            },
+            "start": "2026-06-27",
+            "end": "2026-06-28"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "内地与港澳地区赛（2026年7月24—26日）",
+            "phaseId": "cubec-accounting--competition-3",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2026-accounting",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-accounting#cubec-accounting--competition-3",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.ccpitcsc.org/eduxq/4641",
+              "label": "中国贸促会商业行业委员会官方通知正文“五、竞赛流程”",
+              "excerpt": "（七）2026年7月24-26日，完成内地与港澳地区赛。"
+            },
+            "start": "2026-07-24",
+            "end": "2026-07-26"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（2026年6月上旬）",
+            "phaseId": "cubec-accounting--national",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2026-plan",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-plan#cubec-accounting--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://mcyc.obs-bj3.cucloud.cn/ccpitcsc_new/1764214096930/关于印发2026年全国高校商业精英挑战赛赛事计划的函.pdf#page=4",
+              "label": "《关于印发2026年全国高校商业精英挑战赛赛事计划的函》PDF第4页附件1境内赛事计划（文本层，序号5）",
+              "page": 4,
+              "excerpt": "第十三届全国高校商业精英挑战赛会计与商业管理案例竞赛 中国贸促会商业行业委员会 中国国际商会商业行业商会 中国商业经济学会 6 月上旬"
+            },
+            "text": "2026年6月上旬"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-047-supplement-2026-accounting",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-accounting#cubec-accounting--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-047-supplement-2026-accounting",
+          "catalog-analysis-2023-main-047-supplement-2026-plan"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     },
     {
       "id": "cubec-innovation",
@@ -413,7 +1052,105 @@
         "href": "https://www.ccpitcsc.org/eduxq/4771"
       },
       "modules": [],
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "registration",
+            "phase": "registration",
+            "label": "参赛院校递交报名信息表截止（2026年9月18日）",
+            "phaseId": "cubec-negotiation--registration",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2026-negotiation",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-negotiation#cubec-negotiation--registration",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.ccpitcsc.org/eduxq/4819",
+              "label": "中国贸促会商业行业委员会官方通知正文“五、竞赛流程”",
+              "excerpt": "（一）2026年9月18日前，参赛院校在指定平台（全国高校商业精英挑战赛赛事一体化管理平台）递交报名信息表，网址：https://ssyth.cubec.org.cn/，或直接扫描下方二维码报名："
+            },
+            "date": "2026-09-18"
+          },
+          {
+            "type": "submission",
+            "phase": "submission",
+            "label": "全国预选赛参赛资料及商务谈判策划书提交截止（2026年9月24日15点）",
+            "phaseId": "cubec-negotiation--submission",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2026-negotiation",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-negotiation#cubec-negotiation--submission",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.ccpitcsc.org/eduxq/4819",
+              "label": "中国贸促会商业行业委员会官方通知正文“五、竞赛流程”",
+              "excerpt": "（四）2026年9月24日15点前，参赛团队提交全国预选赛参赛资料及商务谈判策划书（甲乙方身份各一份）至组委会指定平台：https://ssyth.cubec.org.cn/。（线上举行）。"
+            },
+            "at": "2026-09-24T15:00:00+08:00"
+          },
+          {
+            "type": "exam",
+            "phase": "competition",
+            "label": "省赛完成截止（2026年9月30日）",
+            "phaseId": "cubec-negotiation--competition",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2026-negotiation",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-negotiation#cubec-negotiation--competition",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.ccpitcsc.org/eduxq/4819",
+              "label": "中国贸促会商业行业委员会官方通知正文“五、竞赛流程”",
+              "excerpt": "（五）2026年9月30日前，完成省赛，设置了省赛的地区必须参加省赛，相关时间安排以省赛通知为准。未设置省赛的地区直接参加全国预选赛。"
+            },
+            "date": "2026-09-30"
+          },
+          {
+            "type": "announcement",
+            "phase": "announcement",
+            "label": "公布晋级全国总决赛团队名单截止（2026年10月9日）",
+            "phaseId": "cubec-negotiation--announcement",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2026-negotiation",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-negotiation#cubec-negotiation--announcement",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://www.ccpitcsc.org/eduxq/4819",
+              "label": "中国贸促会商业行业委员会官方通知正文“五、竞赛流程”",
+              "excerpt": "（六）2026年10月9日前公布晋级全国总决赛团队名单，晋级团队将进行下一阶段竞赛准备。"
+            },
+            "date": "2026-10-09"
+          },
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（2026年10月底）",
+            "phaseId": "cubec-negotiation--national",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2026-plan",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-plan#cubec-negotiation--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://mcyc.obs-bj3.cucloud.cn/ccpitcsc_new/1764214096930/关于印发2026年全国高校商业精英挑战赛赛事计划的函.pdf#page=4",
+              "label": "《关于印发2026年全国高校商业精英挑战赛赛事计划的函》PDF第4页附件1境内赛事计划（文本层，序号7）",
+              "page": 4,
+              "excerpt": "第十届全国高校商业精英挑战赛商务谈判竞赛 中国贸促会商业行业委员会 中国国际商会商业行业商会 中国商业经济学会 10 月底"
+            },
+            "text": "2026年10月底"
+          }
+        ],
+        "submissionEnd": "2026-09-24T15:00:00+08:00",
+        "noticeId": "catalog-analysis-2023-main-047-supplement-2026-negotiation",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-negotiation#cubec-negotiation--registration",
+        "noticeIds": [
+          "catalog-analysis-2023-main-047-supplement-2026-negotiation",
+          "catalog-analysis-2023-main-047-supplement-2026-plan"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     },
     {
       "id": "cubec-tourism",
@@ -428,7 +1165,35 @@
         "href": "https://www.ccpitcsc.org/eduxq/4771"
       },
       "modules": [],
-      "override": ""
+      "override": "",
+      "schedule": {
+        "events": [
+          {
+            "type": "exam",
+            "phase": "national",
+            "label": "全国总决赛（2026年11月中旬）",
+            "phaseId": "cubec-tourism--national",
+            "noticeId": "catalog-analysis-2023-main-047-supplement-2026-plan",
+            "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-plan#cubec-tourism--national",
+            "status": "active",
+            "countdownEligible": false,
+            "evidence": {
+              "kind": "official-notice",
+              "locator": "https://mcyc.obs-bj3.cucloud.cn/ccpitcsc_new/1764214096930/关于印发2026年全国高校商业精英挑战赛赛事计划的函.pdf#page=5",
+              "label": "《关于印发2026年全国高校商业精英挑战赛赛事计划的函》PDF第5页附件1境内赛事计划（文本层，序号8）",
+              "page": 5,
+              "excerpt": "第二十届全国高校商业精英挑战赛文旅与会展创新创业实践竞赛 中国贸促会商业行业委员会 中国国际商会商业行业商会 中国商业经济学会 11 月中旬"
+            },
+            "text": "2026年11月中旬"
+          }
+        ],
+        "noticeId": "catalog-analysis-2023-main-047-supplement-2026-plan",
+        "noticeHref": "assets/notices/detail.html?id=catalog-analysis-2023-main-047-supplement-2026-plan#cubec-tourism--national",
+        "noticeIds": [
+          "catalog-analysis-2023-main-047-supplement-2026-plan"
+        ],
+        "note": "赛程由公告档案中的当前有效阶段生成。"
+      }
     }
   ],
   "modules": [
