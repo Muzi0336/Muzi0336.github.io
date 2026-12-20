@@ -184,6 +184,7 @@
 }
 
 .upstream-source-box {
+  box-sizing: border-box;
   width: 100%;
   max-width: 1040px;
   margin: 34px auto 0;
@@ -193,6 +194,11 @@
   color: var(--ink-2);
   font-size: 13px;
   line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.upstream-source-box a {
+  overflow-wrap: anywhere;
 }
 
 .upstream-source-box b {
@@ -223,8 +229,48 @@
 }
 
 .upstream-turn a {
+  min-width: 0;
   padding-block: 12px;
   border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.upstream-lesson-meta a {
+  overflow-wrap: anywhere;
+}
+
+/* 窄屏时正文不再叠加内边距，宽度与文章页、教程目录页保持一致。 */
+@media (max-width: 768px) {
+  .secondary.upstream-page #lessonBody.course-body {
+    padding-inline: 0;
+  }
+}
+
+/* 上游语法表：容器横向滚动，单元格只在实在放不下时断词。 */
+.course-body .table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1.35em 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.course-body .table-scroll > table {
+  margin: 0;
+}
+
+.course-body .table-scroll :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+/* 首列多为语法/标签，留出固定下限，避免被说明列挤成逐字折行。 */
+.course-body .table-scroll :is(th, td):first-child {
+  min-width: 9em;
+}
+
+@media (max-width: 900px) {
+  .course-body .table-scroll > table {
+    min-width: 100%;
+  }
 }
 
 @media (max-width: 980px) {

@@ -247,6 +247,8 @@ try {
     "/problems/contest/languages.html",
     "/problems/lanqiao/index.html",
     "/problems/algorithm/index.html",
+    "/tutorials/c/language-array.html",
+    "/tutorials/javascript/guide-introduction.html",
     "/tools/settings/index.html",
   ]) {
     await page.goto(path);

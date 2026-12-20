@@ -174,6 +174,10 @@ html[data-theme="dark"] .frontend [style*="color:blue"] { color: #93b3ff !import
   line-height:1.85;
   overflow-wrap:anywhere;
 }
+:is(.secondary .course-body, .reading-page .note-body) :is(img,picture,video,iframe,canvas,svg) {
+  max-width:100%;
+  height:auto;
+}
 :is(.secondary .course-body, .reading-page .note-body) :is(h1,h2,h3,h4) {
   color:var(--ink);
   background:none;

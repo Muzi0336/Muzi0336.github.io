@@ -144,7 +144,10 @@ export function loadLesson(courseId: string, slug: string) {
   const { data, body } = splitFrontmatter(readFileSync(resolve(root, courseId, chapter.file), 'utf8'));
   if (data.track !== courseId) throw new Error(`${chapter.file} 的 track 与目录不一致`);
   if (data.source?.license !== course.upstream.license) throw new Error(`${chapter.file} 的许可证与课程不一致`);
-  const html = marked.parse(body, { async: false, gfm: true, breaks: false }) as string;
+  const html = (marked.parse(body, { async: false, gfm: true, breaks: false }) as string)
+    // 上游文档的语法表在窄屏会挤成逐字折行，包一层横向滚动容器，保留可读列宽。
+    .replaceAll('<table>', '<div class="table-scroll"><table>')
+    .replaceAll('</table>', '</table></div>');
   return {
     course,
     chapter,

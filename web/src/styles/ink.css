@@ -42,7 +42,7 @@ html:has(.finder[open]) { overflow: hidden; }
 .finder-list a:is(:hover, :focus-visible) { outline-offset: -2px; color: var(--accent); background: var(--portal-accent-soft); }
 .atlas-cover { display:grid; grid-template-columns: .88fr 1.12fr; align-items:center; gap:24px; padding-block:clamp(32px,3.7vw,62px); }
 .atlas-print { display:block; width:100%; overflow:visible; }
-.edition, .portal-page .eyebrow { display:flex; align-items:center; gap:12px; color:var(--accent); font:600 12px/1.4 var(--mono); letter-spacing:.09em; }
+.edition, .portal-page .eyebrow { display:flex; flex-wrap:wrap; align-items:center; gap:12px; color:var(--accent); font:600 12px/1.4 var(--mono); letter-spacing:.09em; }
 .edition::before, .portal-page .eyebrow::before { content:''; width:11px; height:11px; background:#f26231; border-radius:50%; }
 .atlas-cover h1 { margin:18px 0; font-size:clamp(60px,6.5vw,96px); line-height:1.02; font-weight:900; letter-spacing:-.045em; }
 .atlas-cover em { font-style:normal; color:var(--accent); }
@@ -196,6 +196,11 @@ html:has(.finder[open]) { overflow: hidden; }
   .review-page .review-native { padding-inline:0; }
   .review-page .review-hero .hero-stats { padding:18px; }
   .portal-page .review-hero .hero-stat .n { font-size:36px; }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  /* 平板宽度下封面两栏把标题和按钮压得太窄，先按单栏排，避免按钮文字折行。 */
+  .atlas-cover { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .atlas-print { width: min(95%, 385px); margin-inline: auto; }
 }
 @media(prefers-reduced-motion:no-preference){
   .cover-copy > *, .page-mast, .detail-intro, .finder[open], .finder-list,.contest-entry[open] .contest-entry-body,.track-content,.review-page [data-review-key],.demo-answer-stack [role=tabpanel]:not([hidden]),.demo-more-panel,.practice nav a { animation:atlas-arrive .45s var(--portal-ease) backwards; }
