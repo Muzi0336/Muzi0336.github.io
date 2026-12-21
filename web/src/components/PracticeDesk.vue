@@ -39,6 +39,7 @@ import {
   contestCodeId,
   contestCodeInfo,
   contestConfig,
+  contestDisplayTitle,
   contestNavigation,
   contestStemParagraphs,
   contestSubblocks,
@@ -475,6 +476,7 @@ async function start() {
   }
   const question = q.value!;
   const d = (info.value = adapt(question, unitLinks));
+  if (nativeContest.value) d.title = contestDisplayTitle(question);
   loading.value = false;
   if (nativeLq.value) document.title = question.title + ' · 蓝桥真题｜朝云暮辞';
   else if (nativeContest.value && contestCfg) document.title = contestTitle(question, contestCfg);

@@ -156,6 +156,11 @@ export function contestTitle(q: Question, config: ContestConfig) {
   return `${q.title} · ${q.year} ${language}真题`;
 }
 
+// 旧页 h1 对单选题统一显示“单选题 N”，而不是题库 data.js 里的完整题干（后者用于浏览器标题）。
+export function contestDisplayTitle(q: Question) {
+  return q.kind === 'single' && q.no != null && q.no !== '' ? '单选题 ' + q.no : q.title;
+}
+
 export function contestCodeId(q: Question, config: ContestConfig) {
   const pad = String(q.no ?? '').padStart(2, '0');
   return `${q.year}-${config.lang}-${q.kind === 'single' ? pad : 'P' + pad}`;

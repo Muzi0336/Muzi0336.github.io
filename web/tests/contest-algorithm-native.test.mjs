@@ -5,6 +5,7 @@ import vm from 'node:vm';
 import {
   contestCodeInfo,
   contestConfig,
+  contestDisplayTitle,
   contestNavigation,
   contestStemParagraphs,
   contestSubblocks,
@@ -32,6 +33,18 @@ test('contest 四个入口路由到各自的题库、语言文案与草稿键', 
   assert.equal(contestConfig('/problems/contest/python/q.html').langLabel, 'Python 3');
   assert.equal(contestTitle({ id: '1', title: 'T', year: '2025' }, contestConfig('/problems/contest/q.html')), 'T · 2025 C 语言真题');
   assert.equal(contestTitle({ id: '1', title: 'T', year: '2025' }, contestConfig('/problems/contest/java/q.html')), 'T · 2025 Java真题');
+});
+
+test('contest 单选题显示标题保留“单选题 N”，编程题仍用题名', () => {
+  assert.equal(
+    contestDisplayTitle({ id: '2025-1', title: '以下哪项正确', kind: 'single', no: 1 }),
+    '单选题 1',
+  );
+  assert.equal(
+    contestDisplayTitle({ id: '2025-P1', title: '统计大写字母', kind: 'program', no: 1 }),
+    '统计大写字母',
+  );
+  assert.equal(contestDisplayTitle({ id: 'x', title: '缺题号兜底', kind: 'single' }), '缺题号兜底');
 });
 
 test('contest 上下题按同年非重复序列计算并保留 review 参数', () => {

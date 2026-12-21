@@ -541,6 +541,7 @@ print(max(0, y - x + 1))
     await native.goto(`/problems/contest/${entry}/q.html?id=2025-1`);
     await native.locator('.pd-choice').waitFor();
     assert.ok((await native.locator('.pd-nav').innerText()).includes(label), entry + ' language label');
+    assert.equal((await native.locator('.pd-paper .qtitle').innerText()).trim(), '单选题 1', entry + ' h1');
     assert.ok((await native.locator('[data-slot="stem"]').innerText()).length > 0);
     assert.equal(await native.evaluate(() => typeof window.practiceQuestion), 'undefined');
   }
