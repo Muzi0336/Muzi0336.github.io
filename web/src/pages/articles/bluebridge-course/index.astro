@@ -32,7 +32,7 @@ import '../../../styles/secondary.css';
 
   <div class="cc-lede">
     <p class="lede">
-      7 大类、39 个知识点的完整讲义与练习。每个知识点分四栏陈列：PPT 课件、讲义文档、C 语言题解、Python 题解，两种语言各走一栏；PPT、PDF、Word、Markdown 全部在站内直接演示，不用下载再打开。
+      7 大类、39 个知识点的完整讲义与练习。每个知识点分四栏陈列：PPT 课件、讲义文档、C 语言练习、Python 练习；练习按题库题目页的版式呈现题面、样例、思路与代码，两种语言的解法各走一栏。
     </p>
     <p class="cc-hero-links"><a id="ccFirst" href="/articles/bluebridge-course/topic/">开始学习 →</a></p>
   </div>
@@ -55,12 +55,8 @@ import '../../../styles/secondary.css';
       <span>份讲义文档</span>
     </div>
     <div class="cc-stat-cell">
-      <b id="ccC">158</b>
-      <span>C 题解</span>
-    </div>
-    <div class="cc-stat-cell">
-      <b id="ccPy">158</b>
-      <span>Python 题解</span>
+      <b id="ccProblems">158</b>
+      <span>道练习 · C / Python 双解</span>
     </div>
   </div>
 
@@ -68,23 +64,23 @@ import '../../../styles/secondary.css';
     <div>
       <h3>怎么陈列</h3>
       <p>
-        每个知识点拆成四栏：<code>课件 · PPT</code> 是逐页讲解，<code>讲义 · 文档</code> 是 PDF / Word / Markdown 文字稿，<code>练习 · C 语言</code> 与 <code>练习 · Python</code> 分开排版，同一道题的两种语言解法各走一栏。
+        每个知识点拆成四栏：<code>课件 · PPT</code> 是逐页讲解，<code>讲义 · 文档</code> 是 PDF / Word / Markdown 文字稿，<code>练习 · C 语言</code> 与 <code>练习 · Python</code> 分开成栏，点进去只看当前语言的版本，卡片里可一键换到另一种语言。
       </p>
     </div>
     <div>
-      <h3>和题库的关系</h3>
-      <p>练习题按题号对齐：题库里已有同名题号的，直接跳题库题目页练习；没有的走洛谷原题链接，本地只留题解，不重复存题干。</p>
+      <h3>练习怎么呈现</h3>
+      <p>练习不再是「打开一份 Markdown」，而是和蓝桥题库题目页同一套版式：题号与难度、输入/输出格式、样例可切组、解题思路、可直接提交的代码、复杂度与易错点，逐段排开。</p>
     </div>
     <div>
-      <h3>站内演示</h3>
-      <p>统一的文档演示器：Markdown 带公式排版与代码高亮，PDF / Word / 幻灯片按页翻看，支持缩放、全屏与下载原文件。这套演示器全站可用。</p>
+      <h3>和题库的关系</h3>
+      <p>这批练习来自洛谷入门/基础题单，题库是 1393 道蓝桥真题与云课题。题号、题名、题面三重比对后目前没有同题，所以练习一律指向洛谷原题；题库一旦收录同题，链接会自动改跳题库题目页，不用改课程数据。</p>
     </div>
   </section>
 
   <div id="groups"></div>
 
   <p class="cc-foot">
-    讲义与题解整理自学院蓝桥课程资料包，题面取自洛谷公开题单，版权归原作者与命题方所有，本页仅作学习归档。每份题解含题意、思路、参考代码、复杂度与易错点。
+    讲义与练习题面整理自学院蓝桥课程资料包，题面取自洛谷公开题单，版权归原作者与命题方所有，本页仅作学习归档。每道练习含题面、输入输出、样例、思路、参考代码、复杂度与易错点。
   </p>
 
   <Fragment slot="after">

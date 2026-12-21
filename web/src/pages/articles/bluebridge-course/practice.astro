@@ -1,0 +1,43 @@
+---
+import Site from '../../../layouts/Site.astro';
+import PracticeDesk from '../../../components/PracticeDesk.vue';
+---
+
+<Site title="做题台 · 学院蓝桥课程" section="研习录" bodyClass="secondary practice-page" standalone>
+  <Fragment slot="head">
+    <meta
+      name="description"
+      content="学院蓝桥课程练习题的站内做题台：左侧题面，右侧按语言手敲代码、跑样例核对、留记录，和蓝桥题库题目页同一套练习台。"
+    />
+    <link rel="stylesheet" href="/problems/lanqiao/assets/exam.css" />
+    <link rel="stylesheet" href="/articles/bluebridge-course/assets/course.css" />
+    <script is:inline>
+      window.__ccPractice = true;
+    </script>
+  </Fragment>
+
+  <main id="main" class="practice-main">
+    <div id="cc-missing" class="pd pd-native-state" hidden>
+      <p>没有找到这道练习。<a href="/articles/bluebridge-course/index.html">回到课程总览</a></p>
+    </div>
+    <!-- 题面节点先放在这里，练习台挂载后由 connectLesson 搬进它的题面槽 -->
+    <div id="cc-src" hidden>
+      <div id="stem"></div>
+      <div id="extraTop"></div>
+      <div id="extra"></div>
+      <div id="src"></div>
+      <a id="crumbYear" href="/articles/bluebridge-course/index.html"></a>
+    </div>
+    <div id="practice-host" hidden>
+      <PracticeDesk client:only="vue" />
+    </div>
+    <noscript>
+      <p class="pd pd-native-state">需要启用 JavaScript 才能加载题目与做题台。<a href="/articles/bluebridge-course/index.html">返回课程总览</a></p>
+    </noscript>
+  </main>
+
+  <Fragment slot="after">
+    <script is:inline defer src="/articles/bluebridge-course/data/catalog.js"></script>
+    <script is:inline defer src="/articles/bluebridge-course/assets/practice.js"></script>
+  </Fragment>
+</Site>

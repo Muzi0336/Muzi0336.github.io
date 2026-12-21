@@ -15,6 +15,14 @@ export interface Question {
   pct?: number | null;
   pctFrom?: string;
   num?: string;
+  no?: number | string;
+  label?: string;
+  snippet?: string;
+  expl?: string;
+  answerFixed?: boolean;
+  stem?: { t?: string; v: string }[];
+  codeBlocks?: { t?: string; v: string }[];
+  codeSource?: string;
   difficulty?: string;
   timeLimit?: string;
   memLimit?: string;
@@ -37,12 +45,23 @@ export interface Question {
   papers?: string[];
   rawTitle?: string;
   trackFrom?: string;
-  source?: string | { file?: string; locator?: string };
+  source?: string | { file?: string; locator?: string; sha?: string };
+  idx?: number;
+  minutes?: number;
+  version?: string;
+  excerpt?: string;
+  objectives?: string[];
+  keyQuestion?: string;
+  analysis?: Record<string, unknown>;
+  code?: Record<string, string>;
+  quizzes?: { question: string; options: string[] }[];
+  animation?: { type?: string; [key: string]: unknown };
 }
 declare global {
   interface Window {
     practiceQuestion?: Question;
     __contestLadder?: { unlock: (options: { expand: boolean }) => void };
+    __deriveLadder?: { unlock: (options: { expand: boolean }) => void; reset?: () => void };
     A?: {
       state: { code: Record<string, Record<string, string>> };
       setCode: (id: string, lang: string, code: string) => void;
@@ -58,13 +77,15 @@ export function sampleText(raw: string, dotcpp: boolean) {
 }
 
 // 蓝桥专项纯函数（输入格式、云课示例兜底、填空识别等）见 ./lq.ts。
-export function adapt(q: Question, linksOverride?: { prev?: string; next?: string }) {
+export function adapt(q: Question, linksOverride?: { prev?: string; next?: string; back?: string }) {
   const lq = location.pathname.includes('/lanqiao/'),
-    algorithm = location.pathname.includes('/algorithm/');
+    algorithm = location.pathname.includes('/algorithm/'),
+    // 学院蓝桥课程的练习题也进同一套练习台，记录键独立成 cc::<题号>
+    course = location.pathname.includes('/bluebridge-course/');
   const params = new URLSearchParams(location.search),
     id = String(q.id);
   const track = (location.pathname.match(/contest\/(cpp|java|python)\//)?.[1] || 'c') as Language;
-  const key = lq ? 'lq::' + id : algorithm ? 'a::' + id : `contest:${track}:${id}`;
+  const key = lq ? 'lq::' + id : algorithm ? 'a::' + id : course ? 'cc::' + id : `contest:${track}:${id}`;
   const order = lq ? bankOrder(params, id) : undefined;
   const links = document.querySelectorAll<HTMLAnchorElement>(lq ? '#navPair a' : '.qnav a');
   const source = q.url || (typeof q.source === 'string' ? q.source.match(/https?:\/\/[^\s；]+/)?.[0] : '');
@@ -89,7 +110,7 @@ export function adapt(q: Question, linksOverride?: { prev?: string; next?: strin
     : lqInfo?.fallbackSamples ?? [];
   const rawTitle = single ? document.querySelector('#title')?.textContent : q.title;
   const title = rawTitle || q.title || id;
-  const group = lq ? '蓝桥杯' : algorithm ? '算法练习' : '计挑赛 · ' + languages[track];
+  const group = lq ? '蓝桥杯' : algorithm ? '算法练习' : course ? '学院蓝桥课程' : '计挑赛 · ' + languages[track];
   const paper = params.get('p');
   return {
     lq,
@@ -97,7 +118,7 @@ export function adapt(q: Question, linksOverride?: { prev?: string; next?: strin
     key,
     id,
     track,
-    contestTrack: lq ? subjects.filter(Boolean).join('、') : algorithm ? '' : languages[track],
+    contestTrack: lq || course ? subjects.filter(Boolean).join('、') : algorithm ? '' : languages[track],
     lang: lang as Language,
     single,
     title,
@@ -108,6 +129,7 @@ export function adapt(q: Question, linksOverride?: { prev?: string; next?: strin
       .join('  ·  '),
     back:
       order?.back ||
+      linksOverride?.back ||
       (lq
         ? paper
           ? 'paper.html?p=' + encodeURIComponent(paper)

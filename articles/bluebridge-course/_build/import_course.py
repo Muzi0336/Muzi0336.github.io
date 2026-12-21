@@ -7,9 +7,12 @@
 行为:
   * 跳过 __MACOSX / .DS_Store 与分类索引 md；
   * 目录名去空格，保持 7 大类 / 39 知识点 / 1.知识文档·2.C语言习题及解答·3.Python习题及解答 三层结构；
-  * 按内容哈希去重课件，重复的只在 docs/_shared/ 存一份，其余知识点引用同一 URL；
+  * 1.知识文档 的 PPT 进「课件」栏、PDF/Word/Markdown 进「讲义」栏，按内容哈希去重；
+  * 2./3. 的题解 md 不再是「文档」，解析成结构化题目（题面 / 输入输出 / 样例 / 思路 / 代码），
+    落盘到 data/problems/<知识点>.js，两种语言合并成同一道题，前端按题库样式呈现；
+  * 题目按题号对齐蓝桥题库：命中就跳题库题目页，未命中给洛谷原题链接；
   * 从 00-总览.md 解析每个知识点的「内容要点」写入目录数据；
-  * 生成 docs/../data/catalog.js（window.LQ_COURSE）。
+  * 生成 data/catalog.js（window.LQ_COURSE）。
 """
 from __future__ import annotations
 
@@ -24,6 +27,7 @@ DEFAULT_SRC = Path.home() / "Downloads" / "蓝桥杯算法知识文档" / "蓝�
 ROOT = Path(__file__).resolve().parents[1]          # articles/bluebridge-course
 DOCS = ROOT / "docs"
 CATALOG = ROOT / "data" / "catalog.js"
+PROBLEMS = ROOT / "data" / "problems"
 
 JUNK_NAMES = {".DS_Store", "Thumbs.db"}
 JUNK_DIRS = {"__MACOSX"}
@@ -40,8 +44,10 @@ KIND_BY_EXT = {
 SLIDE_KINDS = {"pptx"}
 NOTE_KINDS = {"pdf", "docx", "md"}
 
-PROBLEM_NO_RE = re.compile(r"^([BP]\d{4})")
+PROBLEM_NAME_RE = re.compile(r"^([BP]\d{4})[-_　 ]*(.*?)[-_　 ]*(C|Python)$", re.I)
 LUOGU_PROBLEM = "https://www.luogu.com.cn/problem/"
+CODE_SECTION = {"C": "参考代码（C 语言）", "Python": "参考代码（Python）"}
+LANG_ALIAS = {"C": "C", "Python": "Python"}
 
 
 def load_bank_index() -> dict:
@@ -109,11 +115,81 @@ def parse_overview(path: Path):
     return groups, topics
 
 
+def split_sections(md: str) -> dict[str, str]:
+    parts = re.split(r"^##\s+(.+?)\s*$", md, flags=re.M)
+    out: dict[str, str] = {}
+    for head, body in zip(parts[1::2], parts[2::2]):
+        out[head.strip()] = body.strip()
+    return out
+
+
+def first_fence(block: str) -> str:
+    m = re.search(r"```[^\n]*\n(.*?)```", block or "", re.S)
+    return m.group(1).rstrip("\n") if m else ""
+
+
+def parse_samples(block: str) -> list[dict]:
+    pairs: dict[str, dict] = {}
+    pat = re.compile(r"\*\*样例\s*(\d+)\s*(输入|输出)\*\*\s*```[^\n]*\n(.*?)```", re.S)
+    for m in pat.finditer(block or ""):
+        idx, kind, val = m.group(1), m.group(2), m.group(3).rstrip("\n")
+        pairs.setdefault(idx, {})["in" if kind == "输入" else "out"] = val
+    return [pairs[k] for k in sorted(pairs, key=lambda x: int(x))]
+
+
+def parse_problem_md(path: Path) -> dict | None:
+    """把一份题解 md 拆成结构化题目：题面 / 输入输出 / 样例 / 思路 / 复杂度 / 易错点 / 代码。"""
+    m = PROBLEM_NAME_RE.match(path.stem)
+    if not m:
+        return None
+    no, title, lang = m.group(1).upper(), m.group(2).strip(), m.group(3)
+    lang_name = "Python" if lang.lower() == "python" else "C"
+    lang_key = "py" if lang_name == "Python" else "c"
+    md = path.read_text(encoding="utf-8")
+    sec = split_sections(md)
+
+    diff = ""
+    dm = re.search(r"\*\*难度\*\*：\s*([^\s｜|]+)", md)
+    if dm:
+        diff = dm.group(1).strip()
+
+    rec = {
+        "no": no,
+        "t": title,
+        "d": diff,
+        "desc": sec.get("题目描述", ""),
+        "in": sec.get("输入格式", ""),
+        "out": sec.get("输出格式", ""),
+        "hint": sec.get("提示", ""),
+        "samples": parse_samples(sec.get("样例", "")),
+        "idea": sec.get("解题思路", ""),
+        "cplx": sec.get("复杂度分析", ""),
+        "trap": sec.get("易错点", ""),
+        "code": {lang_key: first_fence(sec.get(CODE_SECTION[lang_name], ""))},
+    }
+    return rec
+
+
+def merge_problem(bucket: dict[str, dict], rec: dict) -> None:
+    cur = bucket.get(rec["no"])
+    if not cur:
+        bucket[rec["no"]] = rec
+        return
+    # 两种语言的 md 题面重复，保留第一份，只补代码与缺字段
+    for key in ("desc", "in", "out", "hint", "idea", "cplx", "trap", "d", "t"):
+        if not cur.get(key) and rec.get(key):
+            cur[key] = rec[key]
+    if not cur.get("samples") and rec.get("samples"):
+        cur["samples"] = rec["samples"]
+    cur.setdefault("code", {}).update(rec.get("code", {}))
+
+
 def collect(src: Path, topic_desc: dict[str, str], bank: dict):
     data = {"groups": []}
-    stats = {"topics": 0, "docs": 0, "shared": 0, "c": 0, "py": 0, "bytes": 0}
-    seen: dict[str, str] = {}          # sha -> url（已落盘的课件）
+    stats = {"topics": 0, "notes": 0, "shared": 0, "c": 0, "py": 0, "bytes": 0, "problems": 0}
+    seen: dict[str, str] = {}
     DOCS.mkdir(parents=True, exist_ok=True)
+    PROBLEMS.mkdir(parents=True, exist_ok=True)
 
     for gdir in sorted(p for p in src.iterdir() if p.is_dir() and p.name not in JUNK_DIRS):
         gtitle = gdir.name.split(".", 1)[-1]
@@ -130,6 +206,7 @@ def collect(src: Path, topic_desc: dict[str, str], bank: dict):
                 "c": [],
                 "py": [],
             }
+            bucket: dict[str, dict] = {}
             for sub in sorted(p for p in tdir.iterdir() if p.is_dir() and p.name not in JUNK_DIRS):
                 sub_name = sub.name
                 slot = "material"
@@ -145,9 +222,14 @@ def collect(src: Path, topic_desc: dict[str, str], bank: dict):
                     kind = KIND_BY_EXT.get(f.suffix.lower())
                     if not kind:
                         continue
+                    if slot != "material":
+                        # 题解不再是待渲染的文档：解析成结构化题目，两种语言合并
+                        rec = parse_problem_md(f)
+                        if rec:
+                            merge_problem(bucket, rec)
+                        continue
                     digest = sha256(f)
-                    if slot == "material" and digest in seen:
-                        # 同一份课件被多个知识点复用：只留一份，其余引用同一 URL。
+                    if digest in seen:
                         url = seen[digest]
                         stats["shared"] += 1
                     else:
@@ -158,26 +240,41 @@ def collect(src: Path, topic_desc: dict[str, str], bank: dict):
                             shutil.copy2(f, dest)
                             stats["bytes"] += dest.stat().st_size
                         url = "/articles/bluebridge-course/docs/" + rel.as_posix()
-                        if slot == "material":
-                            seen[digest] = url
-                            stats["docs"] += 1
+                        seen[digest] = url
+                        stats["notes"] += 1
                     item = {"t": f.stem, "n": f.name, "u": url, "k": kind}
                     if kind != "md":
                         item["s"] = f.stat().st_size
-                    if slot == "material":
-                        # 幻灯片与讲义分成两栏，前端不再混在一个列表里
-                        topic["slides" if kind in SLIDE_KINDS else "notes"].append(item)
+                    topic["slides" if kind in SLIDE_KINDS else "notes"].append(item)
+
+            if bucket:
+                ordered = sorted(bucket.values(), key=lambda r: (r["no"][0] != "B", r["no"]))
+                for rec in ordered:
+                    hit = bank.get(rec["no"])
+                    if hit:
+                        rec["link"] = "/problems/lanqiao/problem.html?id=" + str(hit.get("id") or rec["no"])
+                        rec["bank"] = hit.get("title") or ""
                     else:
-                        no = PROBLEM_NO_RE.match(f.stem)
-                        if no:
-                            item["no"] = no.group(1)
-                            item["link"] = LUOGU_PROBLEM + no.group(1)
-                            hit = bank.get(no.group(1))
-                            if hit:
-                                item["link"] = "/problems/lanqiao/problem.html?id=" + str(hit.get("id") or no.group(1))
-                                item["bank"] = hit.get("title") or no.group(1)
-                        topic[slot].append(item)
-                        stats[slot] += 1
+                        rec["link"] = LUOGU_PROBLEM + rec["no"]
+                slug = topic["id"]
+                payload = json.dumps(ordered, ensure_ascii=False, separators=(",", ":"))
+                (PROBLEMS / f"{slug}.js").write_text(
+                    "/* 由 _build/import_course.py 生成，勿手改。 */\n"
+                    f"window.LQ_COURSE_P=window.LQ_COURSE_P||{{}};\nwindow.LQ_COURSE_P[{json.dumps(slug, ensure_ascii=False)}]={payload};\n",
+                    encoding="utf-8",
+                )
+                stats["problems"] += len(ordered)
+                for rec in ordered:
+                    ref = {"no": rec["no"], "t": rec["t"], "d": rec["d"], "link": rec["link"]}
+                    if rec.get("bank"):
+                        ref["bank"] = rec["bank"]
+                    if "c" in (rec.get("code") or {}):
+                        topic["c"].append(ref)
+                        stats["c"] += 1
+                    if "py" in (rec.get("code") or {}):
+                        topic["py"].append(ref)
+                        stats["py"] += 1
+
             if topic["slides"] or topic["notes"] or topic["c"] or topic["py"]:
                 group["topics"].append(topic)
                 stats["topics"] += 1
@@ -195,6 +292,8 @@ def main() -> int:
         return 1
     if DOCS.exists():
         shutil.rmtree(DOCS)
+    if PROBLEMS.exists():
+        shutil.rmtree(PROBLEMS)
     _, topic_desc = parse_overview(src / "00-总览.md")
     bank = load_bank_index()
     data, stats = collect(src, topic_desc, bank)
@@ -207,6 +306,7 @@ def main() -> int:
         "notes": notes,
         "docs": stats["unique_docs"],
         "docRefs": slides + notes,
+        "problems": stats["problems"],
         "c": stats["c"],
         "py": stats["py"],
         "sharedSaved": stats["shared"],
@@ -222,6 +322,7 @@ def main() -> int:
     )
     print(json.dumps(data["stats"], ensure_ascii=False, indent=2))
     print(f"课件落盘 {stats['bytes'] / 1048576:.1f} MB（去重节省 {stats['shared']} 份）")
+    print(f"题目数据 {len(list(PROBLEMS.glob('*.js')))} 个知识点文件")
     return 0
 
 
