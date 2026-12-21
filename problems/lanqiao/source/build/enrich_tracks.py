@@ -8,7 +8,7 @@
 用法：python enrich_tracks.py [--dry]
 前置：build_layer0.py、build_cloud.py 已跑完；source/cloud/luogu-index.json 已抓取
 输出：就地改写 data/p-*.js（全量记录）与 data/catalog.js（摘要行），并写
-      source/build/luogu-match-report.json
+      .cache/reports/luogu-match-report.json（临时产物，不入库）
 """
 import collections
 import difflib
@@ -18,9 +18,10 @@ import sys
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parents[2]
+REPO = BASE.parents[1]
 DATA = BASE / "data"
 INDEX = BASE / "source" / "cloud" / "luogu-index.json"
-REPORT = BASE / "source" / "build" / "luogu-match-report.json"
+REPORT = REPO / ".cache" / "reports" / "luogu-match-report.json"
 FUZZY_MIN = 0.95
 
 
@@ -218,6 +219,7 @@ def main():
     cat["generated"] = today
     DATA.joinpath("catalog.js").write_text(
         "window.LQ_CATALOG=%s;\n" % json.dumps(cat, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    REPORT.parent.mkdir(parents=True, exist_ok=True)
     REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     print("已写回分片与 catalog，摘要行改动 %d 处；单题单元更新 %d 个" % (changed, unit_changed))
 

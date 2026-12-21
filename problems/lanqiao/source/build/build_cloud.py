@@ -7,7 +7,7 @@
   data/p-<年份届>.js     追加云课真题（src=lanqiao，id=lq<题号>），按标题+年份与既有题去重
   data/p-算法模板题.js    新增模板题分片（id=lqt<题号>）
   data/catalog.js        追加摘要行、合成卷与 extraYears 集合
-  source/build/cloud-merge-report.json  去重与转换报告
+  .cache/reports/cloud-merge-report.json  去重与转换报告（临时产物，不入库）
 
 用法：python build_cloud.py
 """
@@ -24,7 +24,7 @@ BASE = Path(__file__).resolve().parents[2]           # problems/lanqiao
 REPO = BASE.parents[1]                                # 仓库根
 DATA = BASE / "data"
 CLOUD = BASE / "source" / "cloud"
-REPORT = BASE / "source" / "build" / "cloud-merge-report.json"
+REPORT = REPO / ".cache" / "reports" / "cloud-merge-report.json"
 
 MANIFEST = CLOUD / "image-manifest.json"
 
@@ -627,6 +627,7 @@ def main():
         "matched": matched[:400],
         "notes": notes,
     }
+    REPORT.parent.mkdir(parents=True, exist_ok=True)
     REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     print("云课真题 %d｜去重命中 %d（精确 %d / 近似 %d）｜新增 %d｜模板题 %d" % (
         len(cloud137), len(matched), exact_n, fuzzy_n, len(new_rows), len(tpl_rows)))

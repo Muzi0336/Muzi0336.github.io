@@ -27,9 +27,10 @@ import sys
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parents[2]
+REPO = BASE.parents[1]
 DATA = BASE / "data"
 INDEX = BASE / "source" / "cloud" / "papers-index.json"
-REPORT = BASE / "source" / "build" / "paper-match-report.json"
+REPORT = REPO / ".cache" / "reports" / "paper-match-report.json"
 
 
 def load_js(path):
@@ -253,6 +254,7 @@ def main():
     cat["generated"] = today
     (DATA / "catalog.js").write_text(
         "window.LQ_CATALOG=%s;\n" % json.dumps(cat, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    REPORT.parent.mkdir(parents=True, exist_ok=True)
     REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     print("已写回：摘要行改动 %d 处，单题单元 %d 个，卷元数据 %d 张" % (changed, unit_changed, len(papers_meta)))
 
