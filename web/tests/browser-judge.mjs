@@ -160,8 +160,20 @@ try {
   await jpNum().getByText('0', { exact: true }).waitFor();
   await p.screenshot({ path: '../.cache/screenshots/judge-ce.png' });
 
+  // 6) 旧版草稿兼容：历史裸键 lq.code.<id>.java 在切到 Java 时由 readDraft() 恢复到编辑器。
+  const legacyDraft = '// legacy-java-draft-1882\nclass Main { public static void main(String[] a){} }';
+  await p.evaluate((draft) => localStorage.setItem('lq.code.1882.java', draft), legacyDraft);
+  await langSelect.selectOption('java');
+  await p.waitForFunction(
+    (marker) => document.querySelector('.cm-content')?.textContent?.includes(marker),
+    'legacy-java-draft-1882',
+    { timeout: 10000 },
+  );
+  assert.ok((await p.locator('.cm-content').innerText()).includes('legacy-java-draft-1882'));
+  await p.screenshot({ path: '../.cache/screenshots/judge-draft-compat.png' });
+
   assert.deepEqual(errors, []);
-  console.log('Passed: 1882 judge config load, language filter, full AC 100, partial 50, history replay, reload persistence, CE block.');
+  console.log('Passed: 1882 judge config load, language filter, full AC 100, partial 50, history replay, reload persistence, CE block, legacy draft restore.');
 } finally {
   await browser.close();
 }

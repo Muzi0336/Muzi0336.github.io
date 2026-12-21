@@ -2,7 +2,7 @@
 
 - 生成日期：2026-12-21
 - 工作分支：`feat/judge-scoring`（从 `main` 切出）
-- 状态：**阶段 0 待验收**
+- 状态：**阶段 0–3 已完成并提交（commit `2e522b7`）；阶段 4 已完成待验收**（分支 `feat/judge-scoring`，未 push、未合并 main）
 - 负责人：沐子（决策/验收）＋ 豆包（执行/汇报）
 - 汇报机制：**每完成一个阶段 → 跑该阶段验收清单 → 向沐子汇报 → 收到「同意」后才进入下一阶段**；未获同意不跨阶段推进。
 
@@ -148,7 +148,7 @@ interface SubmissionResult {
 - [x] 厘清 `#practice-host` 注入与新旧 DOM 融合机制（`[...secondary].astro` + `PracticeDesk.vue` + 旧 `problem.html`）。
 - [x] 选定试点题 `lq97`（k倍区间，已在蓝桥实测过 7 用例与 C++/Java/Python 行为）。
 - [x] 本计划落盘 `docs/judge-overhaul-plan.md`。
-- [ ] 沐子确认 3 个在途改动的处置（保留在工作区 / 自行提交 / 其他）。
+- [x] 沐子确认 3 个在途改动的处置（保留在工作区 / 自行提交 / 其他）。——并行重构线已由 `331036f`/`2cd124c` 提交，阶段 3 提交后工作区干净。
 
 **验收标准**
 - 分支存在且当前在 `feat/judge-scoring`；未丢失任何用户改动。
@@ -235,15 +235,17 @@ node --test web/tests/judge-engine.test.mjs
 
 ### 阶段 4 · 旧版入口与草稿兼容（1–2 天，可与阶段 3 并行）
 
-**任务**
-- [ ] 确认线上 `problems/lanqiao/problem.html` 经 `[...secondary].astro` 注入 PracticeDesk 的完整链路（含 compat 合并产物）。
-- [ ] 旧版 `exam.js` 的 `LQ.mountEditor` 维持「只编辑+本地保存」，不重写评测引擎；仅把 `editorLangs` 补 `java:'Java 11'`，保证草稿键 `lq.code.<id>.java` 可用（`practice.ts:draftKey` 已支持）。
-- [ ] 验证旧草稿 `lq.code.*` 在新练习台 `readDraft()` 不丢失；`#practice-host` 存在时旧编辑器确实不挂载。
-- [ ] 若要求旧 HTML 直开（非 Astro）也能评测：备选把阶段 2 引擎编译为 ESM/UMD 放 `problems/lanqiao/assets/judge/`，额外 +2–3 天（**默认不做**）。
+**任务（阶段 4 实际执行，2026-12-21）**
+- [x] 确认线上 `problems/lanqiao/problem.html` 链路：旧静态源文件已删除，同 URL 由 `web/src/pages/problems/lanqiao/problem.astro` 原生路由生成（仅挂 PracticeDesk，不加载 exam.js）；`[...secondary].astro:16-19` 显式排除 `lanqiao/problem.html` 走旧外壳；`compat.mjs` 先 build Astro 产物、再以 `force:false` 合并旧站补缺失资源，并同步 `data/q` 与 `data/judge`。产物 `.cache/web-site/problems/lanqiao/problem.html` 含 `#practice-host astro-island`、不含 `exam.js/practice-ready/practiceQuestion`。
+- [x] **偏差（原计划任务 2 前提消失）**：`problems/lanqiao/assets/exam.js` 已被重构为大厅/年份/试卷页（`bank.html`/`index.html`/`paper.html`）的目录渲染脚本，`LQ.mountEditor`/`editorLangs`/`lq.code` 均已不存在，蓝桥真题题目页不再加载它，故**不补 Java、不改动 exam.js**；Java 草稿由新台 `draftKey` 原生支持。
+- [x] 旧草稿兼容：`practice.ts:draftKey` 首次练习对蓝桥产出 `lq.code.<id>.<cpp|c|java|py>`（python→py），与旧 exam.js 历史裸键同构；`PracticeDesk.readDraft()` 直接 `localStorage.getItem(key)` 读取，不依赖 `practice.draft.<key>` 元数据；`backup.ts` 白名单放行 `lq.code.*` 与 `practice.code.*`。新增 `practice.test.mjs` 两个回归用例（四语言键格式 + retry 独立键、旧裸键备份往返）；`browser-judge.mjs` 新增 E2E：预置 `lq.code.1882.java` 后切 Java，编辑器恢复草稿（截图 `.cache/screenshots/judge-draft-compat.png`）。
+- [x] `#practice-host` 存在时旧编辑器不挂载：`site.test.mjs`「lanqiao problem page is generated without the legacy static layer」与根 `tests/review-isolation.test.cjs`「lanqiao problem page uses the native practice desk」均通过。
+- [x] SW 兼容：`sw.js`（v31）对 HTML 导航走 networkFirst、`/problems/lanqiao/data/`（含 `data/judge/`）也 networkFirst，旧 URL 与新分片不会被旧缓存锁死；PRECACHE 不含题目页，无需在阶段 4 改 SW 版本（统一留阶段 7）。
+- [ ] 旧 HTML 直开（非 Astro）也能评测：备选把阶段 2 引擎编译为 ESM/UMD 放 `problems/lanqiao/assets/judge/`，额外 +2–3 天（**默认不做**，维持）。
 
-**验收标准**：旧 URL `problems/lanqiao/problem.html?id=lq97` 可进入分点练习；旧草稿保留；SW 缓存清单与 compat 同步验证旧 URL 不失效。
+**验收标准（已满足）**：旧 URL `problems/lanqiao/problem.html?id=1882`（本站试点 id；云课前端 id 97 仅作早期实测）由 Astro 新页进入分点练习（browser-judge E2E 全过）；旧 `lq.code.*` 草稿键格式兼容、可备份、切语言可恢复；SW networkFirst + compat 同步保证旧 URL/新分片不失效。
 
-**汇报要点**：新旧入口结论、Java 草稿兼容、是否需要旧版直开评测（默认否）。
+**汇报要点**：新旧入口结论（原生 Astro 接管，旧 exam.js 编辑器已移除）、Java 草稿由新台键位原生兼容（无需改 exam.js）、旧草稿单测 + E2E + 备份三重保障、SW/compat 结论、旧版直开评测默认不做。
 
 ---
 

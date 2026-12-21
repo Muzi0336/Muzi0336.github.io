@@ -71,3 +71,28 @@ test('attempt histories round trip and solving does not erase a scheduled mistak
   assert.equal(reviewRows(saved)[0].state, 'due');
   assert.notEqual(draftKey('lq::3351', 'cpp', true), draftKey('lq::3351', 'cpp', false));
 });
+
+test('lanqiao first-attempt draft keys match legacy lq.code.<id>.<lang> storage', () => {
+  // 旧版 exam.js 历史草稿裸键为 lq.code.<id>.<cpp|c|java|py>；新练习台首次练习沿用同一键，
+  // readDraft() 直接 localStorage.getItem 读取，旧草稿不丢失。Python 内部语言码映射为 py。
+  assert.equal(draftKey('lq::1882', 'cpp', false), 'lq.code.1882.cpp');
+  assert.equal(draftKey('lq::1882', 'c', false), 'lq.code.1882.c');
+  assert.equal(draftKey('lq::1882', 'java', false), 'lq.code.1882.java');
+  assert.equal(draftKey('lq::1882', 'python', false), 'lq.code.1882.py');
+  // 重做（retry）走独立 practice.code 键，不覆盖首次草稿。
+  assert.equal(draftKey('lq::1882', 'java', true), 'practice.code.lq::1882.java.retry');
+});
+
+test('legacy lq.code drafts survive backup and restore', () => {
+  // backup.ts 白名单放行 lq.code.*（最后一段为语言），旧草稿可随备份导出/恢复。
+  const entries = {
+    'lq.code.1882.cpp': 'int main(){}',
+    'lq.code.1882.c': 'int main(void){return 0;}',
+    'lq.code.1882.java': 'class Main {}',
+    'lq.code.1882.py': 'print(1)',
+  };
+  const restored = decode(JSON.stringify(backup(entries))).entries;
+  for (const [key, value] of Object.entries(entries)) {
+    assert.equal(restored[key], value, key);
+  }
+});
