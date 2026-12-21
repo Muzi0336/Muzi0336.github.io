@@ -65,9 +65,13 @@ def load_bank_index() -> dict:
         return {}
     index = {}
     for item in data.get("problems", []):
-        pid = str(item.get("id", ""))
-        if re.fullmatch(r"[BP]\d{4}", pid):
-            index[pid] = {"id": pid, "title": item.get("title", "")}
+        nums = {str(item.get("id", ""))}
+        for ref in item.get("refs") or []:
+            if isinstance(ref, dict):
+                nums.add(str(ref.get("num", "")))
+        for num in nums:
+            if re.fullmatch(r"[BP]\d{4}", num) and num not in index:
+                index[num] = {"id": item.get("id", num), "title": item.get("title", "")}
     return index
 
 
@@ -168,9 +172,10 @@ def collect(src: Path, topic_desc: dict[str, str], bank: dict):
                         if no:
                             item["no"] = no.group(1)
                             item["link"] = LUOGU_PROBLEM + no.group(1)
-                            if no.group(1) in bank:
-                                item["link"] = "/problems/lanqiao/problem.html?id=" + no.group(1)
-                                item["bank"] = bank[no.group(1)]["title"]
+                            hit = bank.get(no.group(1))
+                            if hit:
+                                item["link"] = "/problems/lanqiao/problem.html?id=" + str(hit.get("id") or no.group(1))
+                                item["bank"] = hit.get("title") or no.group(1)
                         topic[slot].append(item)
                         stats[slot] += 1
             if topic["slides"] or topic["notes"] or topic["c"] or topic["py"]:
