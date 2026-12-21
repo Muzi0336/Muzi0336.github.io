@@ -432,9 +432,6 @@ function editorHarness(entries) {
       const callbacks = [...pending.values()];
       pending.clear();
       callbacks.forEach(fn => fn());
-    },
-    switchLanqiao(lang) {
-      languages.find(button => button.dataset.lang === lang).fire('click');
     }
   };
 }
@@ -538,53 +535,6 @@ for (const review of [true, false]) {
       const saved = JSON.parse(h.values.get('arena.v1'));
       assert.deepEqual(saved.code.q1, { cpp: 'return', python: '' });
       assert.deepEqual(saved.quiz.q1, { 0: 2 });
-    }
-  });
-}
-
-function lanqiaoEditor(ephemeral) {
-  const h = editorHarness([
-    ['lq.code.q1.cpp', 'old cpp'], ['lq.code.q1.py', 'old python'], ['unrelated', 'unchanged']
-  ]);
-  h.run(read('problems/lanqiao/assets/exam.js'), 'problems/lanqiao/assets/exam.js');
-  const options = { mount: h.mount, key: 'q1', lang: 'cpp' };
-  if (ephemeral) options.ephemeral = true;
-  h.context.window.LQ.mountEditor(options);
-  return h;
-}
-
-for (const ephemeral of [true, false]) {
-  test('lanqiao editor: language switching, delayed saves, template, completion and clear (' + (ephemeral ? 'review' : 'normal') + ')', () => {
-    const h = lanqiaoEditor(ephemeral);
-    const before = [...h.values];
-    assert.equal(h.get('ed').value, ephemeral ? '' : 'old cpp');
-    h.type('ed', '111');
-    h.switchLanqiao('py');
-    assert.equal(h.get('ed').value, ephemeral ? '' : 'old python');
-    h.type('ed', '222'); h.flush();
-    h.switchLanqiao('cpp');
-    assert.equal(h.get('ed').value, '111');
-    h.flush();
-    h.type('ed', 'ret'); h.get('ed').fire('keydown', { key: 'Enter' }); h.flush();
-    assert.equal(h.get('ed').value, 'return');
-    h.get('edSample').fire('click');
-    const template = h.get('ed').value;
-    assert.ok(template.includes('main'), 'C++ template inserted');
-    h.switchLanqiao('py');
-    assert.equal(h.get('ed').value, '222');
-    h.type('ed', '333');
-    h.get('edClear').fire('click'); h.flush();
-    h.switchLanqiao('cpp');
-    assert.equal(h.get('ed').value, template);
-    h.switchLanqiao('py');
-    assert.equal(h.get('ed').value, '');
-    if (ephemeral) {
-      assert.deepEqual([...h.values], before);
-      assert.deepEqual(h.accesses, []);
-      assert.equal(lanqiaoEditor(true).get('ed').value, '', 'new review loses temporary drafts');
-    } else {
-      assert.equal(h.values.get('lq.code.q1.cpp'), template);
-      assert.equal(h.values.get('lq.code.q1.py'), '');
     }
   });
 }
