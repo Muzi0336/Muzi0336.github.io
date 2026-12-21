@@ -1,0 +1,30 @@
+// 蓝桥真题分点评测分片（自动生成）。sample 段由 build_judge_samples.py 维护；
+// 手工补充的 generated/manual/authorized 用例请保留，脚本默认不覆盖含手工点的分片。
+window.LQ_JUDGE_2721 = {
+  "problemId": "2721",
+  "kind": "program",
+  "languages": [
+    "cpp",
+    "c",
+    "java",
+    "python"
+  ],
+  "totalScore": 100,
+  "scoring": "sum",
+  "timeLimitMs": 3000,
+  "memLimitMb": 1024,
+  "checker": "whitespace",
+  "version": 1,
+  "note": "由 build_judge_samples.py 从题面公开样例自动导入（1 个样例，合计 100 分，样例均分）。本站练习用例，非蓝桥官方隐藏评测数据，分值为练习口径；自造/授权用例待补充。题源 dotcpp。",
+  "testCases": [
+    {
+      "id": "sample-1",
+      "input": "3 10 3\n5 10\n4 9\n3 8",
+      "expected": "26",
+      "score": 100,
+      "visible": true,
+      "kind": "sample",
+      "source": "sample"
+    }
+  ]
+};

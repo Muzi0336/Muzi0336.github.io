@@ -11,7 +11,10 @@ catalog.js 为 window.LQ_JUDGE_CATALOG = { ...JSON... };
 - totalScore/timeLimitMs/memLimitMb/version 为正整数；
 - testCases 非空、case id 唯一、input/expected 为字符串、score 非负、visible 为布尔；
 - 用例分值合计等于 totalScore；
-- catalog.js 条目与磁盘分片的 cases/totalScore 一致。
+- catalog.js 条目与磁盘分片的 cases/totalScore 一致；
+- source=sample 用例与 data/q/<id>.js 公开样例同源（compact 后 input/expected 匹配）；
+- catalog 条目字段完整（title/src/kind/cases/totalScore/source/updatedAt）；
+- 末尾打印对照 data/catalog.js 题库总数的覆盖率。
 """
 import json
 import os
@@ -41,6 +44,15 @@ def load_json_object(path):
     return json.loads(raw[start:end + 1])
 
 
+def compact_text(text):
+    """与 build_judge_samples.py 一致的紧凑规范化，用于 sample 血缘比对。"""
+    if text is None:
+        return ''
+    s = str(text).replace('\r\n', '\n').replace('\r', '\n')
+    lines = [ln.rstrip(' \t') for ln in s.split('\n')]
+    return '\n'.join(ln for ln in lines if ln.strip() != '').strip()
+
+
 def main():
     if not os.path.isdir(JUDGE):
         print('judge 目录不存在：%s' % JUDGE)
@@ -65,8 +77,19 @@ def main():
 
         if cfg.get('problemId') != pid:
             errors.append('%s: problemId=%r 与文件名不一致' % (pid, cfg.get('problemId')))
-        if not os.path.exists(os.path.join(QDIR, pid + '.js')):
+        q_path = os.path.join(QDIR, pid + '.js')
+        if not os.path.exists(q_path):
             errors.append('%s: 对应题面分片 data/q/%s.js 不存在' % (pid, pid))
+        q_samples = []
+        if os.path.exists(q_path):
+            try:
+                q_unit = load_json_object(q_path)
+                q_obj = q_unit.get('q') if isinstance(q_unit, dict) else None
+                for s in (q_obj or {}).get('samples') or []:
+                    if isinstance(s, dict):
+                        q_samples.append((compact_text(s.get('in')), compact_text(s.get('out'))))
+            except Exception as e:  # noqa: BLE001
+                errors.append('%s: 题面分片解析失败 %s' % (pid, e))
 
         if cfg.get('kind') not in KINDS:
             errors.append('%s: kind 非法 %r' % (pid, cfg.get('kind')))
@@ -124,6 +147,13 @@ def main():
                 errors.append('%s.kind 非法 %r' % (where, tc.get('kind')))
             if tc.get('source') not in SOURCES:
                 errors.append('%s.source 非法 %r' % (where, tc.get('source')))
+            if tc.get('source') == 'sample':
+                if not q_samples:
+                    errors.append('%s: source=sample 但 data/q/%s.js 无有效公开样例' % (where, pid))
+                else:
+                    pair = (compact_text(tc.get('input')), compact_text(tc.get('expected')))
+                    if pair not in q_samples:
+                        errors.append('%s: sample 用例与 data/q/%s.js 公开样例不同源（input/expected 不匹配）' % (where, pid))
             if tc.get('checker') is not None and tc.get('checker') not in CHECKERS:
                 errors.append('%s.checker 非法' % where)
             tol = tc.get('tolerance')
@@ -169,13 +199,26 @@ def main():
                     errors.append('%s: catalog.cases=%s 与磁盘 %s 不一致' % (pid, c.get('cases'), e['cases']))
                 if c.get('totalScore') != e['totalScore']:
                     errors.append('%s: catalog.totalScore=%s 与磁盘 %s 不一致' % (pid, c.get('totalScore'), e['totalScore']))
+                for field in ('title', 'src', 'kind', 'source', 'updatedAt'):
+                    if c.get(field) in (None, ''):
+                        errors.append('catalog 条目 %s 缺字段 %s' % (pid, field))
         except Exception as e:  # noqa: BLE001
             errors.append('catalog.js 解析失败：%s' % e)
     else:
         errors.append('缺少 catalog.js 索引')
 
+    catalog_all = os.path.join(DATA, 'catalog.js')
+    total_problems = None
+    if os.path.exists(catalog_all):
+        try:
+            total_problems = len(load_json_object(catalog_all).get('problems') or [])
+        except Exception:  # noqa: BLE001
+            total_problems = None
+
     print('\n--- 汇总 ---')
     print('judge 分片 %d 个，测试点 %d 个，来源分布 %s' % (len(files), total_cases, source_count))
+    if total_problems:
+        print('覆盖率：judge 分片 %d / 题库 %d（%.1f%%）' % (len(files), total_problems, 100.0 * len(files) / total_problems))
     if errors:
         print('\n发现 %d 个问题：' % len(errors))
         for e in errors:

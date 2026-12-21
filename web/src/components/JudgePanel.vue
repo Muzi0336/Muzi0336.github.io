@@ -57,7 +57,11 @@ const fmtMs = (ms?: number) => (ms == null ? '—' : ms >= 1000 ? (ms / 1000).to
 
 <template>
   <section class="jp" aria-label="分点评测结果">
-    <header class="jp-head">
+    <div v-if="config && !result && !running" class="jp-ready">
+      <span class="jp-ready-tag">分点练习</span>
+      <span>本题已接入逐测试点评分：共 {{ config.testCases.length }} 个测试点，满分 {{ config.totalScore }} 分；点击「运行」逐点执行，通过即得该点分数。</span>
+    </div>
+    <header v-if="result || running" class="jp-head">
       <div class="jp-score">
         <span class="jp-num" :class="percent === 100 ? 'ok' : earned > 0 ? 'warn' : 'bad'">{{ earned }}</span>
         <span class="jp-total">/ {{ maxScore }} 分</span>
@@ -133,6 +137,24 @@ const fmtMs = (ms?: number) => (ms == null ? '—' : ms >= 1000 ? (ms / 1000).to
   border-radius: 10px;
   padding: 12px 14px;
   margin: 8px 0 12px;
+}
+.jp-ready {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--muted, #888);
+  padding: 4px 2px 10px;
+}
+.jp-ready-tag {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  color: #1a7f37;
+  border: 1px solid #1a7f37;
+  white-space: nowrap;
 }
 .jp-head {
   display: flex;

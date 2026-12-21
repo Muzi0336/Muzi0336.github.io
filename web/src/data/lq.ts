@@ -146,7 +146,7 @@ export function buildFill(q: Question): FillInfo {
       kind: 'code',
       label: '代码补全填空',
       reason:
-        '题干已给出源代码，把划线处补全后直接运行即可；程序自带测试数据，不需要标准输入。',
+        '题干已给出源代码，把划线处补全后按题目要求运行；部分题目需标准输入，以题面样例为准。',
       starters,
       langs,
     };

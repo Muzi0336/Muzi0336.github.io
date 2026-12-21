@@ -188,8 +188,23 @@ version     配置 schema 版本
 - `visible=true` 为公开样例；`false` 为自造/隐藏练习点，练习台对 false 只展示状态、不展示输入。
 - `source`：sample（题面公开样例）/ generated（自造，期望由参考解或手工核验）/ authorized（授权来源）/ manual。
 - 本站用例是**练习用例**，非蓝桥官方隐藏评测数据，分值为练习口径；每题 `note` 注明来源与可信度。
-- 校验：`python source/build/check_judge.py`（schema、分值合计、case id 唯一、q 分片存在、catalog 一致）；前端结构测试 `node --test web/tests/judge-schema.test.mjs`。
-- 批量导入公开样例与自造用例的管线在阶段 5 落地（`build_judge_samples.py` / `gen_judge_cases.py`）。
+- 校验：`python source/build/check_judge.py`（schema、分值合计、case id 唯一、q 分片存在、catalog 一致、sample 与 q 公开样例 compact 血缘、catalog 字段完整、覆盖率）；构建管线单测 `python source/build/test_build_judge_samples.py`；前端结构测试 `node --test web/tests/judge-schema.test.mjs`。
+- 公开样例批量导入已落地（阶段 5b，2026-12-21）：`python source/build/build_judge_samples.py --ids 1882,lq1608`（显式指定，**默认直接落盘**，先加 `--dry-run` 预览）；`--all` 全量扫描、`--all --limit 20` 按样例数降序取前 N；`--refresh` 重建纯 sample 分片（含 generated/manual/authorized 手工点的分片始终保护跳过）；`--catalog-only` 仅重建索引。脚本从 `data/q/<id>.js` 的 `samples` 生成 `source='sample'` 用例，n 个样例均分 100（`base=100//n`，前 `100%n` 个点各 +1，合计严格 100），时限/内存从题面解析（缺省 1000ms/128MB），默认四语言 `cpp,c,java,python`；普通题 `checker=whitespace`，**浮点输出题自动 `checker=numeric`（引擎默认相对/绝对容差 1e-6，练习口径）**；落盘后自动重建 `catalog.js`。
+- 覆盖现状（阶段 5b）：**948/1393 题、1030 个测试点（1027 sample + 1882 的 3 generated），覆盖率 68.1%**；所有有公开样例的编程题已 100% 覆盖。自动排除：结果填空 346、代码补全填空 84、选择 1、兜底填空 2（不进代码分点，走答案管线阶段 5c）；无公开样例编程题 12（需可运行参考解，禁止编造）。
+- 题解资产（阶段 5c 答案管线用）：`data/sol-<年份>.js` 共 16 个文件、970 个题组、4240 篇用户题解，由 `source/build/crawl_solutions.py`（Dotcpp，无登录）与 `crawl_cloud_solutions.py`（蓝桥云课，需 `.cache/cloud_cookie.txt`，不提交）抓取，结构 `window.LQ_SOL["<年份>"]["<题号>"]=[{aid,title,md,author,lang,source,url,likes,views}]`；题解为 UGC，**不能直接当标准答案**，须经多源交叉 + 可运行核验。
+- 保守原则：结果填空/代码补全/选择的标准答案在 q 分片无字段，严禁编造；自造边界/压力用例由待建的 `gen_judge_cases.py` 用可运行参考解/暴力解生成，`source='generated'`、`oracle='community'`，不冒充官方答案。
+
+## 参考答案分片（answers/，阶段 5c）
+
+`data/answers/<id>.js` 是填空类题目的**练习参考标准答案**，题目页按需懒加载 `window.LQ_ANSWER_<id>`；`data/answers/catalog.js` 是轻量索引 `window.LQ_ANSWER_CATALOG`。与 `data/judge/` 平级、独立维护，不被 `build_cloud.py` 重建覆盖。当前覆盖两类：`kind=result-fill`（结果填空，本地编译/运行核验）与 `kind=code-fill`（代码补全，starter 占位符与题解对齐提取 + 多源投票，`fills` 按语言组/空位存候选片段；增量 B 起回填候选组合编译/运行并与参考 stdout 比对，组级 `verify.status` 标记 verified / compiled-stdin / compile-failed 等，verified 空位置信度升 fill-verified）。
+
+单题分片字段：`id / kind / title / answer / confidence / source[] / candidates[] / updatedAt / note`。`confidence` 取值：`verified-run`（≥2 个独立来源本地编译运行结果一致）、`single-run`（仅 1 源，前端标「单源运行参考」待交叉）、`conflict`（多源冲突，不写盘）、`manual` / `authorized`（人工/授权，受保护）。`source[]` 保留 `aid/author/lang/source/url/file/year/method` 可追溯。
+
+- 生成：`python source/build/build_answers.py --all` 同时处理两类——结果填空：提取题解代码 → 无 stdin 检测 → 本地 python/g++/gcc/javac 编译运行 → 答案归一化分组聚合；代码补全：解析题面 starter 的 `_{3,}` 占位符 → difflib 匹配块对齐题解 compact 代码 → 逐空位多源投票（`method=extract`，置信度 `fill-cross/fill-single/fill-conflict`）；最后落盘并重建 catalog。`--ids lq1018,lq410` 试点、`--dry-run` 预览、`--refresh` 重建管线分片（`manual/authorized` 始终保护）、`--catalog-only` 仅重建索引；已存在的管线分片默认幂等跳过，续跑只补缺口。
+- 校验：`python source/build/check_answers.py`（文件名/id、必填字段、confidence 枚举、verified 需≥2 个 `method=run` 来源、code-fill 需非空 `fills` 且每个组/空位结构合法、catalog count/items 一致、覆盖率）；管线单测 `python source/build/test_build_answers.py`（49/49）；前端结构测试 `node --test web/tests/answer-schema.test.mjs`（10/10）。
+- 覆盖现状（2026-12-22）：**335 个答案分片 / 1398 条来源，全题型口径 335/433=77.4%**。结果填空 **258**（verified-run 254、single-run 2、manual 2；结果填空口径 258/346=74.6%）；代码补全 **77**（增量 B 回填核验后 fill-verified 58、fill-cross 5、fill-single 5、fill-conflict 9；组级 verified 74、compiled-stdin 12、compile-failed 4、missing-slot 5、compiled 3；代码补全口径 77/84）。未覆盖：88 题本地无题解（多为 P/洛谷源，待 C2 补抓）、代码补全 6 题整题无候选与 lq494（无本地题解）、选择 1、兜底填空 2；4 个 compile-failed 组与 3 个 compiled-unmatched 组保留红/琥珀徽章、不强行升级。
+- 前端：`web/src/data/answers/{types,schema,load}.ts` 懒加载（失败静默、不阻断做题），`web/src/components/AnswerReference.vue` 在结果填空与代码补全区展示（verified/fill-cross 高亮、single/conflict 警示、来源链接、复制、折叠）；代码补全按语言组（C/Java）→ 空位渲染多源候选片段与票数，可逐片段复制；`PracticeDesk.vue` 对 `fill.kind` 为 `result`/`code` 的题均挂载；`web/scripts/compat.mjs` 构建时把 answers 目录同步到站点产物。
+- 口径：答案由公开题解在本地编译/运行核验，**非蓝桥官方隐藏答案**，仅供练习参考；`single-run`/冲突项不得当权威，严禁编造。
 
 ## 生成
 

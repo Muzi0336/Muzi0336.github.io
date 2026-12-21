@@ -88,6 +88,7 @@ import AutoDiagnose from './AutoDiagnose.vue';
 import AttemptHistory from './AttemptHistory.vue';
 import MarkdownAnswer from './MarkdownAnswer.vue';
 import LanqiaoSolution from './LanqiaoSolution.vue';
+import AnswerReference from './AnswerReference.vue';
 import { useTheme } from './useTheme';
 import '../styles/practice.css';
 
@@ -1566,6 +1567,10 @@ function jump(line: number) {
             </button>
           </div>
           <div v-show="panel === '测试用例'" class="pd-scroll pd-test">
+            <div v-if="judgeConfig" class="pd-judge-banner">
+              <span class="pd-judge-tag">分点练习</span>
+              <span>已启用逐测试点评分：共 {{ judgeConfig.testCases.length }} 个测试点 · 满分 {{ judgeConfig.totalScore }} 分，运行后按通过点得分（本站练习用例，非官方隐藏数据）。</span>
+            </div>
             <div class="pd-row">
               <button
                 v-for="(_, i) in cases"
@@ -1599,6 +1604,10 @@ function jump(line: number) {
                   <small>{{ fillAnswer ? '已记在本机' : '便于以后复盘' }}</small>
                 </label>
               </div>
+              <AnswerReference
+                v-if="fill?.kind === 'result' || fill?.kind === 'code'"
+                :problem-id="info.id"
+              />
               <details v-if="info.lqInfo.inputFormat || info.lqInfo.outputFormat" class="pd-lq-format">
                 <summary>输入 / 输出格式说明</summary>
                 <pre v-if="info.lqInfo.inputFormat">{{ info.lqInfo.inputFormat }}</pre>
@@ -1644,7 +1653,7 @@ function jump(line: number) {
           </div>
           <div v-show="panel === '运行结果'" class="pd-scroll pd-result" aria-live="polite">
             <JudgePanel
-              v-if="judgeConfig && (judgeRunning || activeJudgeResult)"
+              v-if="judgeConfig"
               :config="judgeConfig"
               :result="activeJudgeResult"
               :progress="judgeProgress"

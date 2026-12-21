@@ -463,6 +463,30 @@ body.portal-page.desk-active .topbar {
   color: var(--muted);
   margin-left: 4px;
 }
+.pd .pd-judge-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 2px 0 8px;
+  padding: 8px 10px;
+  border: 1px solid rgba(26, 127, 55, 0.35);
+  border-radius: 8px;
+  background: rgba(26, 127, 55, 0.06);
+  font-size: 12.5px;
+  color: var(--muted, #57606a);
+  line-height: 1.5;
+}
+.pd .pd-judge-tag {
+  flex: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  color: #1a7f37;
+  border: 1px solid #1a7f37;
+  white-space: nowrap;
+}
 .pd .pd-lq-panel {
   display: flex;
   flex-direction: column;

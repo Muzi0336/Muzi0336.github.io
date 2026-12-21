@@ -47,6 +47,11 @@ const judgeUnits = resolve('../problems/lanqiao/data/judge');
 if (existsSync(judgeUnits)) {
   cpSync(judgeUnits, resolve(out, 'problems/lanqiao/data/judge'), { recursive: true, force: true });
 }
+// 结果填空参考答案分片（data/answers/<id>.js + catalog.js），阶段5c起供练习台懒加载。
+const answerUnits = resolve('../problems/lanqiao/data/answers');
+if (existsSync(answerUnits)) {
+  cpSync(answerUnits, resolve(out, 'problems/lanqiao/data/answers'), { recursive: true, force: true });
+}
 const runtimePath = resolve(out, 'assets/records/study-store.js');
 mkdirSync(resolve(out, 'assets/records'), { recursive: true });
 writeFileSync(runtimePath, ts.transpileModule(readFileSync('src/records/runtime.ts', 'utf8'), {
