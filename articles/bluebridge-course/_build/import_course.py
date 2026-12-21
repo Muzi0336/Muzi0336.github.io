@@ -36,6 +36,40 @@ KIND_BY_EXT = {
     ".txt": "text",
 }
 
+# 知识文档按「幻灯片」与「讲义」分开陈列：PPT 是课堂讲解，PDF/Word/MD 是文字讲义。
+SLIDE_KINDS = {"pptx"}
+NOTE_KINDS = {"pdf", "docx", "md"}
+
+PROBLEM_NO_RE = re.compile(r"^([BP]\d{4})")
+LUOGU_PROBLEM = "https://www.luogu.com.cn/problem/"
+
+
+def load_bank_index() -> dict:
+    """读取蓝桥题库的题号索引，用于判断课程练习能否直接跳题库。
+
+    题库里是蓝桥真题（dotcpp）、洛谷蓝桥杯题单、蓝桥云课题与算法模板题；
+    课程里的练习来自洛谷入门题单，两边题号可能完全不重叠，这里只做能力预留：
+    命中就跳题库题目页，没命中才用洛谷原始链接。
+    """
+    path = ROOT.parents[1] / "problems" / "lanqiao" / "data" / "catalog.js"
+    if not path.exists():
+        return {}
+    text = path.read_text(encoding="utf-8")
+    start = text.find("{")
+    if start < 0:
+        return {}
+    payload = text[start:].rstrip().rstrip(";").rstrip()
+    try:
+        data = json.loads(payload)
+    except json.JSONDecodeError:
+        return {}
+    index = {}
+    for item in data.get("problems", []):
+        pid = str(item.get("id", ""))
+        if re.fullmatch(r"[BP]\d{4}", pid):
+            index[pid] = {"id": pid, "title": item.get("title", "")}
+    return index
+
 
 def clean(name: str) -> str:
     """目录/文件名去空格，保持可读与可直接用于 URL。"""
@@ -71,7 +105,7 @@ def parse_overview(path: Path):
     return groups, topics
 
 
-def collect(src: Path, topic_desc: dict[str, str]):
+def collect(src: Path, topic_desc: dict[str, str], bank: dict):
     data = {"groups": []}
     stats = {"topics": 0, "docs": 0, "shared": 0, "c": 0, "py": 0, "bytes": 0}
     seen: dict[str, str] = {}          # sha -> url（已落盘的课件）
@@ -87,13 +121,14 @@ def collect(src: Path, topic_desc: dict[str, str]):
                 "dir": clean(tdir.name),
                 "title": tkey,
                 "desc": topic_desc.get(tkey, ""),
-                "docs": [],
+                "slides": [],
+                "notes": [],
                 "c": [],
                 "py": [],
             }
             for sub in sorted(p for p in tdir.iterdir() if p.is_dir() and p.name not in JUNK_DIRS):
                 sub_name = sub.name
-                slot = "docs"
+                slot = "material"
                 if sub_name.startswith("2."):
                     slot = "c"
                 elif sub_name.startswith("3."):
@@ -107,7 +142,7 @@ def collect(src: Path, topic_desc: dict[str, str]):
                     if not kind:
                         continue
                     digest = sha256(f)
-                    if slot == "docs" and digest in seen:
+                    if slot == "material" and digest in seen:
                         # 同一份课件被多个知识点复用：只留一份，其余引用同一 URL。
                         url = seen[digest]
                         stats["shared"] += 1
@@ -119,18 +154,26 @@ def collect(src: Path, topic_desc: dict[str, str]):
                             shutil.copy2(f, dest)
                             stats["bytes"] += dest.stat().st_size
                         url = "/articles/bluebridge-course/docs/" + rel.as_posix()
-                        if slot == "docs":
+                        if slot == "material":
                             seen[digest] = url
                             stats["docs"] += 1
                     item = {"t": f.stem, "n": f.name, "u": url, "k": kind}
                     if kind != "md":
                         item["s"] = f.stat().st_size
-                    if slot == "docs":
-                        topic["docs"].append(item)
+                    if slot == "material":
+                        # 幻灯片与讲义分成两栏，前端不再混在一个列表里
+                        topic["slides" if kind in SLIDE_KINDS else "notes"].append(item)
                     else:
+                        no = PROBLEM_NO_RE.match(f.stem)
+                        if no:
+                            item["no"] = no.group(1)
+                            item["link"] = LUOGU_PROBLEM + no.group(1)
+                            if no.group(1) in bank:
+                                item["link"] = "/problems/lanqiao/problem.html?id=" + no.group(1)
+                                item["bank"] = bank[no.group(1)]["title"]
                         topic[slot].append(item)
                         stats[slot] += 1
-            if topic["docs"] or topic["c"] or topic["py"]:
+            if topic["slides"] or topic["notes"] or topic["c"] or topic["py"]:
                 group["topics"].append(topic)
                 stats["topics"] += 1
         if group["topics"]:
@@ -148,15 +191,22 @@ def main() -> int:
     if DOCS.exists():
         shutil.rmtree(DOCS)
     _, topic_desc = parse_overview(src / "00-总览.md")
-    data, stats = collect(src, topic_desc)
+    bank = load_bank_index()
+    data, stats = collect(src, topic_desc, bank)
+    slides = sum(len(t["slides"]) for g in data["groups"] for t in g["topics"])
+    notes = sum(len(t["notes"]) for g in data["groups"] for t in g["topics"])
     data["stats"] = {
         "groups": len(data["groups"]),
         "topics": stats["topics"],
+        "slides": slides,
+        "notes": notes,
         "docs": stats["unique_docs"],
-        "docRefs": sum(len(t["docs"]) for g in data["groups"] for t in g["topics"]),
+        "docRefs": slides + notes,
         "c": stats["c"],
         "py": stats["py"],
         "sharedSaved": stats["shared"],
+        "bankMatched": sum(1 for g in data["groups"] for t in g["topics"]
+                           for item in t["c"] + t["py"] if item.get("bank")),
     }
     CATALOG.parent.mkdir(parents=True, exist_ok=True)
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))

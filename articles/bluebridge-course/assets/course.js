@@ -28,6 +28,40 @@
         return n ? n + ' ' + unit : '';
     }
 
+    /* 题解文件名形如 B2002-Hello,World!-C，拆成题号 + 题名 + 语言 */
+    function splitProblem(item) {
+        var raw = item.t || item.n || '';
+        var no = item.no || (raw.match(/^[BP]\d{4}/) || [''])[0];
+        var title = raw.replace(/^[BP]\d{4}-?/, '').replace(/-(C|Python)$/, '');
+        return { no: no, title: title || raw };
+    }
+
+    function problemRow(item) {
+        var p = splitProblem(item);
+        var out = '';
+        if (item.link) {
+            var bank = !!item.bank;
+            out = '<a class="cc-out' + (bank ? ' is-bank' : '') + '" href="' + esc(item.link) + '"' +
+                ' target="_blank" rel="noopener" title="' +
+                esc(bank ? '在蓝桥题库练习：' + item.bank : '洛谷原题') + '">' +
+                (bank ? '题库 ↗' : '洛谷 ↗') + '</a>';
+        }
+        return '<div class="cc-row' + (item.link ? '' : ' is-solo') + '">' +
+            '<button type="button" data-url="' + esc(item.u) + '" data-name="' + esc(item.n || item.t) + '">' +
+                (p.no ? '<span class="cc-no">' + esc(p.no) + '</span>' : '') +
+                '<span class="cc-ptitle">' + esc(p.title) + '</span>' +
+                '<span class="cc-ext">' + esc(item.k || '') + '</span>' +
+            '</button>' + out +
+        '</div>';
+    }
+
+    function fileRow(item) {
+        return '<button type="button" data-url="' + esc(item.u) + '" data-name="' + esc(item.n || item.t) + '">' +
+            esc(item.n || item.t) +
+            '<span class="cc-ext">' + esc(item.k || '') + '</span>' +
+        '</button>';
+    }
+
     /* ---------------- 总览 ---------------- */
     function renderIndex() {
         var host = document.getElementById('groups');
@@ -36,7 +70,8 @@
         var stat = {
             ccTopics: C.stats.topics,
             ccGroups: C.groups.length,
-            ccDocs: C.stats.docRefs || C.stats.docs,
+            ccSlides: C.stats.slides,
+            ccNotes: C.stats.notes,
             ccC: C.stats.c,
             ccPy: C.stats.py
         };
@@ -51,27 +86,29 @@
         }
 
         host.innerHTML = C.groups.map(function (g) {
-            var docCount = 0, exCount = 0;
+            var slideCount = 0, noteCount = 0, exCount = 0;
             g.topics.forEach(function (t) {
-                docCount += t.docs.length;
+                slideCount += t.slides.length;
+                noteCount += t.notes.length;
                 exCount += t.c.length;
             });
             return '<section class="cc-group" aria-labelledby="g' + esc(g.id) + '">' +
                 '<div class="cc-ghead">' +
                     '<h2 id="g' + esc(g.id) + '"><span>' + String(g.id).padStart(2, '0') + '</span>' + esc(g.title) + '</h2>' +
-                    '<p>' + g.topics.length + ' 个知识点 · ' + docCount + ' 份课件 · ' + exCount + ' 组双语言题解</p>' +
+                    '<p>' + g.topics.length + ' 个知识点 · ' + slideCount + ' 套课件 · ' + noteCount + ' 份讲义 · ' + exCount + ' 组双语言题解</p>' +
                 '</div>' +
                 '<div class="cc-list">' + g.topics.map(function (t) {
                     return '<a class="cc-item" href="' + topicHref(g, t) + '">' +
                         '<span class="cc-item-no">' + esc(t.id.slice(0, 2)) + '</span>' +
                         '<span class="cc-item-main">' +
                             '<h3>' + esc(t.title) +
-                                (t.docs.length ? '' : '<span class="cc-badge">仅题解</span>') +
+                                (t.slides.length || t.notes.length ? '' : '<span class="cc-badge">仅题解</span>') +
                             '</h3>' +
                             '<p>' + esc(t.desc || '讲义与题解') + '</p>' +
                         '</span>' +
                         '<span class="cc-item-side">' +
-                            '<span><b>' + t.docs.length + '</b> 课件</span>' +
+                            '<span><b>' + t.slides.length + '</b> 课件</span>' +
+                            '<span><b>' + t.notes.length + '</b> 讲义</span>' +
                             '<span><b>' + t.c.length + '</b> C</span>' +
                             '<span><b>' + t.py.length + '</b> Py</span>' +
                             '<span class="cc-item-go">进入 →</span>' +
@@ -107,26 +144,24 @@
             '<p>' + esc(t.desc || '本知识点的讲义与练习。') + '</p>' +
             '<div class="cc-lmeta">' +
                 '<span>' + esc(g.title) + ' · ' + esc(t.id) + '</span>' +
-                (t.docs.length ? '<span>知识文档 ' + t.docs.length + ' 份</span>' : '<span>暂无独立课件</span>') +
+                '<span>课件 ' + t.slides.length + ' 套</span>' +
+                '<span>讲义 ' + t.notes.length + ' 份</span>' +
                 '<span>C 题解 ' + t.c.length + ' 份</span>' +
                 '<span>Python 题解 ' + t.py.length + ' 份</span>' +
             '</div>';
 
         var tree = document.getElementById('tree');
         var sections = [
-            { slot: 'docs', title: '1.知识文档', unit: '份', items: t.docs, kind: '课件' },
-            { slot: 'c', title: '2.C语言习题及解答', unit: '题', items: t.c, kind: 'C' },
-            { slot: 'py', title: '3.Python习题及解答', unit: '题', items: t.py, kind: 'Py' }
+            { slot: 'slides', title: '课件 · PPT', note: '课堂讲解，逐页翻读', items: t.slides, row: fileRow },
+            { slot: 'notes', title: '讲义 · 文档', note: 'PDF / Word / Markdown', items: t.notes, row: fileRow },
+            { slot: 'c', title: '练习 · C 语言', note: '题解带可交代码', items: t.c, row: problemRow },
+            { slot: 'py', title: '练习 · Python', note: '题解带可交代码', items: t.py, row: problemRow }
         ];
         tree.innerHTML = sections.filter(function (s) { return s.items.length; }).map(function (s) {
             return '<div class="cc-tgroup" data-slot="' + s.slot + '">' +
                 '<h3>' + esc(s.title) + '<b>' + s.items.length + '</b></h3>' +
-                s.items.map(function (item, idx) {
-                    return '<button type="button" data-url="' + esc(item.u) + '" data-name="' + esc(item.n || item.t) + '">' +
-                        esc(item.n || item.t) +
-                        '<span class="cc-ext">' + esc(item.k || '') + '</span>' +
-                    '</button>';
-                }).join('') +
+                '<p class="cc-tnote">' + esc(s.note) + '</p>' +
+                s.items.map(s.row).join('') +
             '</div>';
         }).join('');
 
