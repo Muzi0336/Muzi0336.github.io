@@ -6,7 +6,8 @@
 
 | 文件 | 体积 | 作用 |
 |---|---|---|
-| `catalog.js` | 290 KB | 轻量索引：15 个年份 + 2 个合集、113 张卷、1393 道题的摘要行 |
+| `catalog.js` | 441 KB | 轻量索引：15 个年份 + 2 个合集、113 张卷、1393 道题的摘要行 |
+| `lq-papers.js` | 42 KB | 195 张蓝桥云课真卷的元数据（卷名/年份/赛段/科目/组别/原卷链接），只由题目页加载 |
 | `q/<id>.js` | 1–12 KB | 单题分片：题面全文 + 上下题位置，题目页只加载自己这一份（`build_units.py` 生成） |
 | `p-<年份届>.js` | 19–325 KB | 按年份分片的题目全文，按需懒加载 |
 | `p-算法模板题.js` / `p-未标年份真题.js` | 201 KB / 38 KB | 两个合集分片，与年份分片同构 |
@@ -30,8 +31,8 @@
 - 原始抓取归档：`source/cloud/problems-1118.json`（真题 1118 条，含题面）、`source/cloud/templates-154.json`（算法模板题 154 条）。两条接口分别是 `/api/v2/problems/?first_category_id=1&second_category_id=3`（真题）与 `second_category_id=8`（模板题），详情走 `/api/v2/problems/<id>/new/`；接口需登录态，抓取时带 `lqtoken` Cookie。
 - **去重口径**：先按 tags 里的 `20xx` 年份标签落到既有年份桶（≤2012 归「2012年及以前」），标题归一化（去空白、去括号内容、去标点）后先精确匹配，再用 `difflib` 相似度 ≥0.86 兜底。命中 636 题（精确 634 / 近似 2），命中即保留原 Dotcpp/洛谷 条目、不重复收录；新增 482 题。报告见 `source/build/cloud-merge-report.json`。
 - **没有年份标签的 19 题**（迷宫、奇怪的捐赠、分糖果等）单列「未标年份真题」合集，`extraYears` 里给出入口卡。
-- **组别/科目**：云课 tags 只有 `蓝桥杯 / 年份 / 赛段 / 算法`，全站无「A组/B组/研究生/C++」信息，因此 `tracks` 统一写 `["未区分科目"]`，不臆造。
-- **难度**：云课 `difficulty_level` 实测与真实难度不一致（如「区间修改」LV.2、「质数判定」LV.13），不采用；`diff` 改按站内通过率推算（≥60% 简单、30–60% 中等、<30% 困难），`diffRaw` 留空，`pctFrom` 记 `lanqiao`。
+- **组别/科目**：云课 tags 只有 `蓝桥杯 / 年份 / 赛段 / 算法`，接口不返回「A组/B组/研究生/C++」，所以并入时先写 `["未区分科目"]`；随后由 `source/build/enrich_tracks.py` 用洛谷题单索引（题名自带 `[蓝桥杯 2020 省 AB1]` 这样的年份/赛段/组别/组内题号）反查回填，命中多条即合并成多条赛道（同一题被 C/C++、Java、Python 多个组共用时会得到多条 `tracks`）。回填不到的保持「未区分科目」，不臆造。洛谷之后再接一轮真题卷回填（`enrich_from_papers.py`），组别明确题数由 713 升到 919。
+- **难度**：云课 `difficulty_level` 实测与真实难度不一致（如「区间修改」LV.2、「质数判定」LV.13），不采用；命中洛谷的云课题改用洛谷实判档位并记 `diffFrom:"luogu"`，其余按站内通过率推算（≥60% 简单、30–60% 中等、<30% 困难），`diffRaw` 留空，`pctFrom` 记 `lanqiao`。
 - **题面**：绝大多数是 markdown（`### 题目描述` 等）。13 条是 HTML 片段，构建时统一转 markdown：`<img>` 转 `![](...)` 并把 `/RequireFile.do` 相对地址补成 `https://www.lanqiao.cn/...`，`<br>/<p>` 转换行，中文栏目标题提升成 `###` 小节，`样例输入 / 样例输出` 小节抽成 `samples`。
 - **配图**：全部落到本地 `images/`，题面里的地址已改写为 `images/<题号>_<sha8>.<ext>`。抓取脚本见下节，映射表是 `source/cloud/image-manifest.json`。上游已 404 的两张图按题面内容改写成文字：`#540 三角形面积` 补海伦公式，`#2227 点亮` 指向样例输出。
 
@@ -47,15 +48,29 @@ python source/build/fetch_images.py   # 下载云课题面里的图片 → image
 - `build_cloud.py` 读清单，把题面里的原始 URL 换成本地相对路径，`images` 字段只存本地文件名。
 - 清单外的 URL 会原样保留并在构建报告里体现；目前 141 张全部落地，2 张上游 404 的按题面改写成文字。
 
-## 生成顺序（三条流水线，顺序不能换）
+## 生成顺序（五条流水线，顺序不能换）
 
 ```bash
-python source/build/build_layer0.py   # Dotcpp + 洛谷 → data/
-python source/build/build_cloud.py    # 云课 → 追加进 data/（幂等，先剔除 lq* 再重建）
-python source/build/check_layer0.py   # 校验
+python source/build/fetch_luogu_index.py   # 洛谷蓝桥杯题单索引（年份/赛段/组别/组内题号）→ source/cloud/luogu-index.json
+python source/build/build_layer0.py        # Dotcpp + 洛谷 → data/
+python source/build/build_cloud.py         # 云课 → 追加进 data/（幂等，先剔除 lq* 再重建）
+python source/build/enrich_tracks.py       # 用洛谷索引补组别/语言、难度、同名题号互链（幂等）
+python source/build/fetch_paper_index.py   # 云课真题卷索引（195 张卷 + 卷内题号）→ source/cloud/papers-index.json
+python source/build/enrich_from_papers.py  # 用真题卷补语言/组别/赛段/卷内题号（幂等）
+python source/build/check_layer0.py        # 校验
 ```
 
 首次或需要补图时，在 `build_cloud.py` 之前跑一次 `fetch_images.py`。
+
+`enrich_tracks.py` 必须排在 `build_layer0.py` / `build_cloud.py` 之后，因为它要读已生成的 `data/p-*.js` 再原地补齐，并同步改写 `data/q/<id>.js`（题目页真正读取的单题单元），漏改会只在题库列表里生效。报告写入 `source/build/luogu-match-report.json`：`tracksFilled`（补上组别/语言的题数）、`diffFromLuogu`、`labeledTotal` / `unlabeledTotal`。洛谷索引单独跑完后，全站 1393 题里 713 题组别明确。
+
+`fetch_paper_index.py` / `enrich_from_papers.py` 是第二条补齐链路，数据源换成官方真题卷：
+
+- 卷面在 `https://www.lanqiao.cn/paper/`，按科目分三类（`subject_code` 1=C/C++、2=Python、3=Java，实测共 195 张卷），卷名形如「第十七届蓝桥杯大赛软件赛省赛 C/C++ 大学 A 组」，自带届数、赛段、科目、组别。
+- 卷内题目顺序来自 `GET /api/v2/paper/<卷 id>/user-exam-detail/`，`problems_info` 的顺序就是卷面题号（已用第十一届省赛 A 组第 1 题门牌制作、第 2 题既约分数、第 3 题蛇形填数核对过）。该接口要求账号已加入这张卷，所以脚本先调 `POST /api/v2/paper/<卷 id>/user-join/`（等价于点页面上的「开始答题」，会在账号里留一条待作答记录，重复加入返回 400 但不影响后续查询）。需要 `.cache/cloud_cookie.txt` 里的登录态，脚本不打印 cookie。
+- 匹配顺序：云课题目 `problem_id` 直接落在某张卷里 → 精确命中（182 题）；否则按「年份桶 + 归一标题」对齐（625 题）；年份桶不可判定时只接受「该标题在全库唯一一张卷里出现」的严格匹配。
+- 回填结果：命中 808 题，其中 590 题组别从「未区分科目」变为明确（含 Dotcpp 268、洛谷 110），命中题目写入卷内题号，题目页 Info 卡多出「真题卷」一行（可点开原卷，题目页按卷显示「第 N 题」）。报告见 `source/build/paper-match-report.json`。全站组别明确从 713 题升到 919 题。
+- 剩余 474 题补不上：云课真题卷只覆盖第六届（2015）到第十七届（2026），2014 及以前的 Dotcpp 老卷没有对应云课卷；另有 300 道云课真题不在任何一张卷里（多为校赛/旧赛制题）。
 
 `build_cloud.py` 需要 `data/` 已由 `build_layer0.py` 生成；它会重写 `catalog.js` 与所有分片（云课条目 id 以 `lq` 开头，重跑时先整批删除再写入，不会累积重复）。
 
@@ -118,7 +133,12 @@ pctFrom     口径来源：dotcpp（站内历史累计正确率）| luogu（通�
 timeLimit   时间限制字符串，如 "1s" / "1.00s"
 memLimit    内存限制字符串，如 "128MB" / "512M"
 url         原题链接
-tracks      规范后的科目+组别，如 ["C/C++ 大学B组"]，AB 组已拆成两条；云课恒为 ["未区分科目"]
+tracks      规范后的科目+组别，如 ["C/C++ 大学B组"]，AB 组已拆成两条；同一题被多个组/语言共用时列多条，如 ["Python 大学A组","Java 大学A组"]；查不到归属的为 ["未区分科目"]
+trackFrom   组别来源：luogu（洛谷题单反查）| dotcpp（同名 Dotcpp 题带过来）| lanqiao-paper（真题卷卷名，最权威），缺失表示原始来源自带
+refs        同名题号互链：[{src:"luogu",num:"P8706",slot:"1"}] 或 [{src:"dotcpp",num:"3351"}]，题目页显示「同名题号」
+paperRefs   所属真题卷与卷面题号：[{p:"lqp7754",s:1}]，卷名等元数据在 data/lq-papers.js，题目页显示「真题卷」
+slot        组内题号：该题在它出现的所有卷里题号一致时才写（真题卷口径），否则留空并靠 paperRefs 逐卷给出
+diffFrom    难度来源：luogu 表示换成了洛谷实判档位；缺失表示本来源原始难度
 stages      赛段：省赛 / 国赛 / 决赛 / 省模拟赛 / 模板题
 papers      所属卷 id 数组；云课真题挂合成卷 "lq-<年份桶>"，模板题挂 "lq-tpl"
 sections    [{h:"题目描述", md:"..."}]，正文为原 md（含 $公式$、<sub> 等）
@@ -133,7 +153,7 @@ note        洛谷"测试数据为洛谷自造"一类声明，无则空串
 2. 93 道洛谷填空题本身没有样例（洛谷页面样例块为空），页面应显示"本题无样例"，不要留空表格。
 3. Dotcpp 页面把多组用例塞进同一个 `<pre>`，因此 `samples` 恒为 1 组，其 `in`/`out` 内部可能含多组，页面原样展示并提示"样例可能含多组"。
 4. `diff` 中"入门"是 Dotcpp 原有档位，未并入"简单"。
-5. 3 道 Dotcpp 题站点未给难度，标"未评定"；云课难度是按通过率推算的档位。
+5. 3 道 Dotcpp 题站点未给难度，标"未评定"；云课难度命中洛谷时用洛谷实判，其余按通过率推算，题目页「难度」行会标注来源。
 6. 云课 68 道带配图的题已全部本地化；老题里 `RequireFile.do?fid=` 与 `/Users/...` 两张原图上游已 404，改写成文字说明。
 7. 431 道填空题（代码补全 84、结果填空 347）由题面自动识别：题面不显示输入/输出双栏，样例区改为题型说明；代码补全题把「源代码」小节或题目描述里的 `**C**`/`**Java**` 代码块按语言填入编辑器，结果填空题默认「无输入直接运行」，练习台可把最终答案记在本机（`lq.answer.<id>`），不判题。
 

@@ -1,0 +1,10962 @@
+{
+ "source": "https://www.lanqiao.cn/paper/",
+ "fetched": "2026-12-21",
+ "total": 195,
+ "papers": [
+  {
+   "id": 7759,
+   "name": "第十七届蓝桥杯大赛软件赛省赛Java 研究生组",
+   "subjectCode": 3,
+   "jie": 17,
+   "year": 2026,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "研究生组",
+   "url": "https://www.lanqiao.cn/paper/7759/",
+   "problems": [
+    {
+     "id": 21635,
+     "slot": 1,
+     "name": "读书计划"
+    },
+    {
+     "id": 21644,
+     "slot": 2,
+     "name": "间歇性发射"
+    },
+    {
+     "id": 21641,
+     "slot": 3,
+     "name": "连续打卡"
+    },
+    {
+     "id": 21620,
+     "slot": 4,
+     "name": "小蓝的序列"
+    },
+    {
+     "id": 21596,
+     "slot": 5,
+     "name": "单词合并"
+    },
+    {
+     "id": 21621,
+     "slot": 6,
+     "name": "抓取卡牌"
+    },
+    {
+     "id": 21606,
+     "slot": 7,
+     "name": "奇偶交换"
+    },
+    {
+     "id": 21594,
+     "slot": 8,
+     "name": "勇闯迷宫"
+    }
+   ]
+  },
+  {
+   "id": 7762,
+   "name": "第十七届蓝桥杯大赛软件赛省赛Java 大学 C 组",
+   "subjectCode": 3,
+   "jie": 17,
+   "year": 2026,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/7762/",
+   "problems": [
+    {
+     "id": 21613,
+     "slot": 1,
+     "name": "小青蛙跳荷叶"
+    },
+    {
+     "id": 21638,
+     "slot": 2,
+     "name": "调皮的橘猫"
+    },
+    {
+     "id": 21616,
+     "slot": 3,
+     "name": "幸运约会日"
+    },
+    {
+     "id": 21649,
+     "slot": 4,
+     "name": "音乐节拍器"
+    },
+    {
+     "id": 21620,
+     "slot": 5,
+     "name": "小蓝的序列"
+    },
+    {
+     "id": 8602,
+     "slot": 6,
+     "name": "抽奖活动"
+    },
+    {
+     "id": 21625,
+     "slot": 7,
+     "name": "智能产线排程优化"
+    },
+    {
+     "id": 21606,
+     "slot": 8,
+     "name": "奇偶交换"
+    }
+   ]
+  },
+  {
+   "id": 7761,
+   "name": "第十七届蓝桥杯大赛软件赛省赛Java 大学 B 组",
+   "subjectCode": 3,
+   "jie": 17,
+   "year": 2026,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/7761/",
+   "problems": [
+    {
+     "id": 21599,
+     "slot": 1,
+     "name": "和平干饭日"
+    },
+    {
+     "id": 21614,
+     "slot": 2,
+     "name": "干涉条纹"
+    },
+    {
+     "id": 21626,
+     "slot": 3,
+     "name": "游戏指令解析器"
+    },
+    {
+     "id": 21645,
+     "slot": 4,
+     "name": "量子态叠加计数器"
+    },
+    {
+     "id": 21592,
+     "slot": 5,
+     "name": "共享单车"
+    },
+    {
+     "id": 21628,
+     "slot": 6,
+     "name": "擂台赛"
+    },
+    {
+     "id": 21623,
+     "slot": 7,
+     "name": "星座导航校准器"
+    },
+    {
+     "id": 21608,
+     "slot": 8,
+     "name": "回程"
+    }
+   ]
+  },
+  {
+   "id": 7760,
+   "name": "第十七届蓝桥杯大赛软件赛省赛Java 大学 A 组",
+   "subjectCode": 3,
+   "jie": 17,
+   "year": 2026,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/7760/",
+   "problems": [
+    {
+     "id": 21632,
+     "slot": 1,
+     "name": "罐头编号"
+    },
+    {
+     "id": 21644,
+     "slot": 2,
+     "name": "间歇性发射"
+    },
+    {
+     "id": 21641,
+     "slot": 3,
+     "name": "连续打卡"
+    },
+    {
+     "id": 21609,
+     "slot": 4,
+     "name": "两栖作战"
+    },
+    {
+     "id": 21612,
+     "slot": 5,
+     "name": "奇怪的地图"
+    },
+    {
+     "id": 3690,
+     "slot": 6,
+     "name": "子树染色"
+    },
+    {
+     "id": 21650,
+     "slot": 7,
+     "name": "魔法骰子"
+    },
+    {
+     "id": 21594,
+     "slot": 8,
+     "name": "勇闯迷宫"
+    }
+   ]
+  },
+  {
+   "id": 7763,
+   "name": "第十七届蓝桥杯大赛软件赛省赛Python 研究生组",
+   "subjectCode": 2,
+   "jie": 17,
+   "year": 2026,
+   "stage": "省赛",
+   "lang": "Python",
+   "group": "研究生组",
+   "url": "https://www.lanqiao.cn/paper/7763/",
+   "problems": [
+    {
+     "id": 21635,
+     "slot": 1,
+     "name": "读书计划"
+    },
+    {
+     "id": 21615,
+     "slot": 2,
+     "name": "平面选点"
+    },
+    {
+     "id": 21633,
+     "slot": 3,
+     "name": "解题速度对决"
+    },
+    {
+     "id": 21617,
+     "slot": 4,
+     "name": "底层协议"
+    },
+    {
+     "id": 8602,
+     "slot": 5,
+     "name": "抽奖活动"
+    },
+    {
+     "id": 21621,
+     "slot": 6,
+     "name": "抓取卡牌"
+    },
+    {
+     "id": 21598,
+     "slot": 7,
+     "name": "双人成行"
+    },
+    {
+     "id": 21643,
+     "slot": 8,
+     "name": "购电优化"
+    }
+   ]
+  },
+  {
+   "id": 7766,
+   "name": "第十七届蓝桥杯大赛软件赛省赛Python 大学 C 组",
+   "subjectCode": 2,
+   "jie": 17,
+   "year": 2026,
+   "stage": "省赛",
+   "lang": "Python",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/7766/",
+   "problems": [
+    {
+     "id": 21613,
+     "slot": 1,
+     "name": "小青蛙跳荷叶"
+    },
+    {
+     "id": 21638,
+     "slot": 2,
+     "name": "调皮的橘猫"
+    },
+    {
+     "id": 21633,
+     "slot": 3,
+     "name": "解题速度对决"
+    },
+    {
+     "id": 21600,
+     "slot": 4,
+     "name": "可选数"
+    },
+    {
+     "id": 21617,
+     "slot": 5,
+     "name": "底层协议"
+    },
+    {
+     "id": 21627,
+     "slot": 6,
+     "name": "电压调度"
+    },
+    {
+     "id": 21625,
+     "slot": 7,
+     "name": "智能产线排程优化"
+    },
+    {
+     "id": 21598,
+     "slot": 8,
+     "name": "双人成行"
+    }
+   ]
+  },
+  {
+   "id": 7765,
+   "name": "第十七届蓝桥杯大赛软件赛省赛Python 大学 B 组",
+   "subjectCode": 2,
+   "jie": 17,
+   "year": 2026,
+   "stage": "省赛",
+   "lang": "Python",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/7765/",
+   "problems": [
+    {
+     "id": 21599,
+     "slot": 1,
+     "name": "和平干饭日"
+    },
+    {
+     "id": 21614,
+     "slot": 2,
+     "name": "干涉条纹"
+    },
+    {
+     "id": 21610,
+     "slot": 3,
+     "name": "定制展示盘"
+    },
+    {
+     "id": 21611,
+     "slot": 4,
+     "name": "密室逃脱开关谜题"
+    },
+    {
+     "id": 21607,
+     "slot": 5,
+     "name": "奇偶博弈"
+    },
+    {
+     "id": 21639,
+     "slot": 6,
+     "name": "蓝小圈"
+    },
+    {
+     "id": 21622,
+     "slot": 7,
+     "name": "星光共鸣"
+    },
+    {
+     "id": 21595,
+     "slot": 8,
+     "name": "位数求和"
+    }
+   ]
+  },
+  {
+   "id": 7764,
+   "name": "第十七届蓝桥杯大赛软件赛省赛Python 大学 A 组",
+   "subjectCode": 2,
+   "jie": 17,
+   "year": 2026,
+   "stage": "省赛",
+   "lang": "Python",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/7764/",
+   "problems": [
+    {
+     "id": 21632,
+     "slot": 1,
+     "name": "罐头编号"
+    },
+    {
+     "id": 21615,
+     "slot": 2,
+     "name": "平面选点"
+    },
+    {
+     "id": 21649,
+     "slot": 3,
+     "name": "音乐节拍器"
+    },
+    {
+     "id": 21600,
+     "slot": 4,
+     "name": "可选数"
+    },
+    {
+     "id": 21627,
+     "slot": 5,
+     "name": "电压调度"
+    },
+    {
+     "id": 21596,
+     "slot": 6,
+     "name": "单词合并"
+    },
+    {
+     "id": 21650,
+     "slot": 7,
+     "name": "魔法骰子"
+    },
+    {
+     "id": 21643,
+     "slot": 8,
+     "name": "购电优化"
+    }
+   ]
+  },
+  {
+   "id": 7754,
+   "name": "第十七届蓝桥杯大赛软件赛省赛C/C++ 研究生组",
+   "subjectCode": 1,
+   "jie": 17,
+   "year": 2026,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "研究生组",
+   "url": "https://www.lanqiao.cn/paper/7754/",
+   "problems": [
+    {
+     "id": 21648,
+     "slot": 1,
+     "name": "魔法矩阵能量值"
+    },
+    {
+     "id": 21642,
+     "slot": 2,
+     "name": "量子 2048"
+    },
+    {
+     "id": 21589,
+     "slot": 3,
+     "name": "2026的出现次数"
+    },
+    {
+     "id": 21636,
+     "slot": 4,
+     "name": "评测漏洞"
+    },
+    {
+     "id": 21591,
+     "slot": 5,
+     "name": "人类识别审查"
+    },
+    {
+     "id": 21604,
+     "slot": 6,
+     "name": "基态坍缩"
+    },
+    {
+     "id": 21631,
+     "slot": 7,
+     "name": "综合应变指标"
+    },
+    {
+     "id": 21646,
+     "slot": 8,
+     "name": "通信链路"
+    }
+   ]
+  },
+  {
+   "id": 7758,
+   "name": "第十七届蓝桥杯大赛软件赛省赛C/C++ 大学 C 组",
+   "subjectCode": 1,
+   "jie": 17,
+   "year": 2026,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/7758/",
+   "problems": [
+    {
+     "id": 21648,
+     "slot": 1,
+     "name": "魔法矩阵能量值"
+    },
+    {
+     "id": 21642,
+     "slot": 2,
+     "name": "量子 2048"
+    },
+    {
+     "id": 21590,
+     "slot": 3,
+     "name": "二维码存储"
+    },
+    {
+     "id": 21589,
+     "slot": 4,
+     "name": "2026的出现次数"
+    },
+    {
+     "id": 21629,
+     "slot": 5,
+     "name": "纯粹魔药"
+    },
+    {
+     "id": 21604,
+     "slot": 6,
+     "name": "基态坍缩"
+    },
+    {
+     "id": 21637,
+     "slot": 7,
+     "name": "读取指令"
+    },
+    {
+     "id": 21601,
+     "slot": 8,
+     "name": "回收处理"
+    }
+   ]
+  },
+  {
+   "id": 7756,
+   "name": "第十七届蓝桥杯大赛软件赛省赛C/C++ 大学 B 组",
+   "subjectCode": 1,
+   "jie": 17,
+   "year": 2026,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/7756/",
+   "problems": [
+    {
+     "id": 21647,
+     "slot": 1,
+     "name": "青春常数"
+    },
+    {
+     "id": 21597,
+     "slot": 2,
+     "name": "双碳战略"
+    },
+    {
+     "id": 21619,
+     "slot": 3,
+     "name": "循环右移"
+    },
+    {
+     "id": 21634,
+     "slot": 4,
+     "name": "蓝桥竞技"
+    },
+    {
+     "id": 21588,
+     "slot": 5,
+     "name": "LQ 聚合"
+    },
+    {
+     "id": 21618,
+     "slot": 6,
+     "name": "应急布线"
+    },
+    {
+     "id": 21630,
+     "slot": 7,
+     "name": "理想温度"
+    },
+    {
+     "id": 21640,
+     "slot": 8,
+     "name": "足球训练"
+    }
+   ]
+  },
+  {
+   "id": 7755,
+   "name": "第十七届蓝桥杯大赛软件赛省赛C/C++ 大学 A 组",
+   "subjectCode": 1,
+   "jie": 17,
+   "year": 2026,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/7755/",
+   "problems": [
+    {
+     "id": 21602,
+     "slot": 1,
+     "name": "均衡数"
+    },
+    {
+     "id": 21642,
+     "slot": 2,
+     "name": "量子 2048"
+    },
+    {
+     "id": 21624,
+     "slot": 3,
+     "name": "拦截程序"
+    },
+    {
+     "id": 21593,
+     "slot": 4,
+     "name": "切割木材"
+    },
+    {
+     "id": 21637,
+     "slot": 5,
+     "name": "读取指令"
+    },
+    {
+     "id": 21605,
+     "slot": 6,
+     "name": "外卖配送"
+    },
+    {
+     "id": 21631,
+     "slot": 7,
+     "name": "综合应变指标"
+    },
+    {
+     "id": 21603,
+     "slot": 8,
+     "name": "基因研究"
+    }
+   ]
+  },
+  {
+   "id": 5712,
+   "name": "第十六届蓝桥杯大赛软件赛省赛Java 研究生组",
+   "subjectCode": 3,
+   "jie": 16,
+   "year": 2025,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "研究生组",
+   "url": "https://www.lanqiao.cn/paper/5712/",
+   "problems": [
+    {
+     "id": 20559,
+     "slot": 1,
+     "name": "数位倍数"
+    },
+    {
+     "id": 20552,
+     "slot": 2,
+     "name": "IPv6"
+    },
+    {
+     "id": 20546,
+     "slot": 3,
+     "name": "变换数组"
+    },
+    {
+     "id": 20540,
+     "slot": 4,
+     "name": "最大数字"
+    },
+    {
+     "id": 20528,
+     "slot": 5,
+     "name": "小说"
+    },
+    {
+     "id": 20519,
+     "slot": 6,
+     "name": "01 串"
+    },
+    {
+     "id": 20507,
+     "slot": 7,
+     "name": "甘蔗"
+    },
+    {
+     "id": 20511,
+     "slot": 8,
+     "name": "原料采购"
+    }
+   ]
+  },
+  {
+   "id": 5715,
+   "name": "第十六届蓝桥杯大赛软件赛省赛Java 大学 C 组",
+   "subjectCode": 3,
+   "jie": 16,
+   "year": 2025,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/5715/",
+   "problems": [
+    {
+     "id": 20561,
+     "slot": 1,
+     "name": "偏蓝"
+    },
+    {
+     "id": 20551,
+     "slot": 2,
+     "name": "2025"
+    },
+    {
+     "id": 20562,
+     "slot": 3,
+     "name": "2025图形"
+    },
+    {
+     "id": 20539,
+     "slot": 4,
+     "name": "最短距离"
+    },
+    {
+     "id": 20533,
+     "slot": 5,
+     "name": "冷热数据队列"
+    },
+    {
+     "id": 20529,
+     "slot": 6,
+     "name": "倒水"
+    },
+    {
+     "id": 20528,
+     "slot": 7,
+     "name": "小说"
+    },
+    {
+     "id": 20506,
+     "slot": 8,
+     "name": "登山"
+    }
+   ]
+  },
+  {
+   "id": 5714,
+   "name": "第十六届蓝桥杯大赛软件赛省赛Java 大学 B 组",
+   "subjectCode": 3,
+   "jie": 16,
+   "year": 2025,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/5714/",
+   "problems": [
+    {
+     "id": 20560,
+     "slot": 1,
+     "name": "逃离高塔"
+    },
+    {
+     "id": 20553,
+     "slot": 2,
+     "name": "消失的蓝宝"
+    },
+    {
+     "id": 20547,
+     "slot": 3,
+     "name": "电池分组"
+    },
+    {
+     "id": 20541,
+     "slot": 4,
+     "name": "魔法科考试"
+    },
+    {
+     "id": 20534,
+     "slot": 5,
+     "name": "爆破"
+    },
+    {
+     "id": 20526,
+     "slot": 6,
+     "name": "数组翻转"
+    },
+    {
+     "id": 20517,
+     "slot": 7,
+     "name": "2 的幂"
+    },
+    {
+     "id": 20512,
+     "slot": 8,
+     "name": "研发资源分配"
+    }
+   ]
+  },
+  {
+   "id": 5713,
+   "name": "第十六届蓝桥杯大赛软件赛省赛Java 大学 A 组",
+   "subjectCode": 3,
+   "jie": 16,
+   "year": 2025,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/5713/",
+   "problems": [
+    {
+     "id": 20559,
+     "slot": 1,
+     "name": "数位倍数"
+    },
+    {
+     "id": 20551,
+     "slot": 2,
+     "name": "2025"
+    },
+    {
+     "id": 20546,
+     "slot": 3,
+     "name": "变换数组"
+    },
+    {
+     "id": 20539,
+     "slot": 4,
+     "name": "最短距离"
+    },
+    {
+     "id": 20533,
+     "slot": 5,
+     "name": "冷热数据队列"
+    },
+    {
+     "id": 20522,
+     "slot": 6,
+     "name": "拼好数"
+    },
+    {
+     "id": 20507,
+     "slot": 7,
+     "name": "甘蔗"
+    },
+    {
+     "id": 20511,
+     "slot": 8,
+     "name": "原料采购"
+    }
+   ]
+  },
+  {
+   "id": 5716,
+   "name": "第十六届蓝桥杯大赛软件赛省赛Python 研究生组",
+   "subjectCode": 2,
+   "jie": 16,
+   "year": 2025,
+   "stage": "省赛",
+   "lang": "Python",
+   "group": "研究生组",
+   "url": "https://www.lanqiao.cn/paper/5716/",
+   "problems": [
+    {
+     "id": 20561,
+     "slot": 1,
+     "name": "偏蓝"
+    },
+    {
+     "id": 20552,
+     "slot": 2,
+     "name": "IPv6"
+    },
+    {
+     "id": 20546,
+     "slot": 3,
+     "name": "变换数组"
+    },
+    {
+     "id": 20540,
+     "slot": 4,
+     "name": "最大数字"
+    },
+    {
+     "id": 20528,
+     "slot": 5,
+     "name": "小说"
+    },
+    {
+     "id": 20519,
+     "slot": 6,
+     "name": "01 串"
+    },
+    {
+     "id": 20506,
+     "slot": 7,
+     "name": "登山"
+    },
+    {
+     "id": 20507,
+     "slot": 8,
+     "name": "甘蔗"
+    }
+   ]
+  },
+  {
+   "id": 5719,
+   "name": "第十六届蓝桥杯大赛软件赛省赛Python 大学 C 组",
+   "subjectCode": 2,
+   "jie": 16,
+   "year": 2025,
+   "stage": "省赛",
+   "lang": "Python",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/5719/",
+   "problems": [
+    {
+     "id": 20561,
+     "slot": 1,
+     "name": "偏蓝"
+    },
+    {
+     "id": 20551,
+     "slot": 2,
+     "name": "2025"
+    },
+    {
+     "id": 20562,
+     "slot": 3,
+     "name": "2025图形"
+    },
+    {
+     "id": 20539,
+     "slot": 4,
+     "name": "最短距离"
+    },
+    {
+     "id": 20529,
+     "slot": 5,
+     "name": "倒水"
+    },
+    {
+     "id": 20528,
+     "slot": 6,
+     "name": "小说"
+    },
+    {
+     "id": 20522,
+     "slot": 7,
+     "name": "拼好数"
+    },
+    {
+     "id": 20519,
+     "slot": 8,
+     "name": "01 串"
+    }
+   ]
+  },
+  {
+   "id": 5718,
+   "name": "第十六届蓝桥杯大赛软件赛省赛Python 大学 B 组",
+   "subjectCode": 2,
+   "jie": 16,
+   "year": 2025,
+   "stage": "省赛",
+   "lang": "Python",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/5718/",
+   "problems": [
+    {
+     "id": 20564,
+     "slot": 1,
+     "name": "攻击次数"
+    },
+    {
+     "id": 20554,
+     "slot": 2,
+     "name": "最长字符串"
+    },
+    {
+     "id": 20563,
+     "slot": 3,
+     "name": "LQ图形"
+    },
+    {
+     "id": 20542,
+     "slot": 4,
+     "name": "最多次数"
+    },
+    {
+     "id": 20535,
+     "slot": 5,
+     "name": "A · B Problem"
+    },
+    {
+     "id": 20527,
+     "slot": 6,
+     "name": "园艺"
+    },
+    {
+     "id": 20518,
+     "slot": 7,
+     "name": "书架还原"
+    },
+    {
+     "id": 20513,
+     "slot": 8,
+     "name": "异或和"
+    }
+   ]
+  },
+  {
+   "id": 5717,
+   "name": "第十六届蓝桥杯大赛软件赛省赛Python 大学 A 组",
+   "subjectCode": 2,
+   "jie": 16,
+   "year": 2025,
+   "stage": "省赛",
+   "lang": "Python",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/5717/",
+   "problems": [
+    {
+     "id": 20561,
+     "slot": 1,
+     "name": "偏蓝"
+    },
+    {
+     "id": 20552,
+     "slot": 2,
+     "name": "IPv6"
+    },
+    {
+     "id": 20562,
+     "slot": 3,
+     "name": "2025图形"
+    },
+    {
+     "id": 20540,
+     "slot": 4,
+     "name": "最大数字"
+    },
+    {
+     "id": 20529,
+     "slot": 5,
+     "name": "倒水"
+    },
+    {
+     "id": 20522,
+     "slot": 6,
+     "name": "拼好数"
+    },
+    {
+     "id": 20506,
+     "slot": 7,
+     "name": "登山"
+    },
+    {
+     "id": 20511,
+     "slot": 8,
+     "name": "原料采购"
+    }
+   ]
+  },
+  {
+   "id": 5707,
+   "name": "第十六届蓝桥杯大赛软件赛省赛C/C++ 研究生组",
+   "subjectCode": 1,
+   "jie": 16,
+   "year": 2025,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "研究生组",
+   "url": "https://www.lanqiao.cn/paper/5707/",
+   "problems": [
+    {
+     "id": 20559,
+     "slot": 1,
+     "name": "数位倍数"
+    },
+    {
+     "id": 20552,
+     "slot": 2,
+     "name": "IPv6"
+    },
+    {
+     "id": 20546,
+     "slot": 3,
+     "name": "变换数组"
+    },
+    {
+     "id": 20540,
+     "slot": 4,
+     "name": "最大数字"
+    },
+    {
+     "id": 20533,
+     "slot": 5,
+     "name": "冷热数据队列"
+    },
+    {
+     "id": 20519,
+     "slot": 6,
+     "name": "01 串"
+    },
+    {
+     "id": 20507,
+     "slot": 7,
+     "name": "甘蔗"
+    },
+    {
+     "id": 20511,
+     "slot": 8,
+     "name": "原料采购"
+    }
+   ]
+  },
+  {
+   "id": 5711,
+   "name": "第十六届蓝桥杯大赛软件赛省赛C/C++ 大学 C 组",
+   "subjectCode": 1,
+   "jie": 16,
+   "year": 2025,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/5711/",
+   "problems": [
+    {
+     "id": 20559,
+     "slot": 1,
+     "name": "数位倍数"
+    },
+    {
+     "id": 20551,
+     "slot": 2,
+     "name": "2025"
+    },
+    {
+     "id": 20562,
+     "slot": 3,
+     "name": "2025图形"
+    },
+    {
+     "id": 20539,
+     "slot": 4,
+     "name": "最短距离"
+    },
+    {
+     "id": 20533,
+     "slot": 5,
+     "name": "冷热数据队列"
+    },
+    {
+     "id": 20529,
+     "slot": 6,
+     "name": "倒水"
+    },
+    {
+     "id": 20522,
+     "slot": 7,
+     "name": "拼好数"
+    },
+    {
+     "id": 20506,
+     "slot": 8,
+     "name": "登山"
+    }
+   ]
+  },
+  {
+   "id": 5710,
+   "name": "第十六届蓝桥杯大赛软件赛省赛C/C++ 大学 B 组",
+   "subjectCode": 1,
+   "jie": 16,
+   "year": 2025,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/5710/",
+   "problems": [
+    {
+     "id": 20558,
+     "slot": 1,
+     "name": "移动距离"
+    },
+    {
+     "id": 20550,
+     "slot": 2,
+     "name": "客流量上限"
+    },
+    {
+     "id": 20545,
+     "slot": 3,
+     "name": "可分解的正整数"
+    },
+    {
+     "id": 20538,
+     "slot": 4,
+     "name": "产值调整"
+    },
+    {
+     "id": 20532,
+     "slot": 5,
+     "name": "画展布置"
+    },
+    {
+     "id": 20525,
+     "slot": 6,
+     "name": "水质检测"
+    },
+    {
+     "id": 20516,
+     "slot": 7,
+     "name": "生产车间"
+    },
+    {
+     "id": 20510,
+     "slot": 8,
+     "name": "装修报价"
+    }
+   ]
+  },
+  {
+   "id": 5709,
+   "name": "第十六届蓝桥杯大赛软件赛省赛C/C++ 大学 A 组",
+   "subjectCode": 1,
+   "jie": 16,
+   "year": 2025,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/5709/",
+   "problems": [
+    {
+     "id": 20557,
+     "slot": 1,
+     "name": "寻找质数"
+    },
+    {
+     "id": 20549,
+     "slot": 2,
+     "name": "黑白棋"
+    },
+    {
+     "id": 20544,
+     "slot": 3,
+     "name": "抽奖"
+    },
+    {
+     "id": 20537,
+     "slot": 4,
+     "name": "红黑树"
+    },
+    {
+     "id": 20531,
+     "slot": 5,
+     "name": "黑客"
+    },
+    {
+     "id": 20524,
+     "slot": 6,
+     "name": "好串的数目"
+    },
+    {
+     "id": 20515,
+     "slot": 7,
+     "name": "地雷阵"
+    },
+    {
+     "id": 20509,
+     "slot": 8,
+     "name": "扫地机器人"
+    }
+   ]
+  },
+  {
+   "id": 7589,
+   "name": "第十六届蓝桥杯大赛软件赛国赛Java 研究生组",
+   "subjectCode": 3,
+   "jie": 16,
+   "year": 2025,
+   "stage": "国赛",
+   "lang": "Java",
+   "group": "研究生组",
+   "url": "https://www.lanqiao.cn/paper/7589/",
+   "problems": [
+    {
+     "id": 21224,
+     "slot": 1,
+     "name": "最大周长"
+    },
+    {
+     "id": 21215,
+     "slot": 2,
+     "name": "特殊整数对的数量"
+    },
+    {
+     "id": 21267,
+     "slot": 3,
+     "name": "铺设能源管道"
+    },
+    {
+     "id": 21268,
+     "slot": 4,
+     "name": "打破规则"
+    },
+    {
+     "id": 21220,
+     "slot": 5,
+     "name": "上升序列构造"
+    },
+    {
+     "id": 21214,
+     "slot": 6,
+     "name": "哨兵"
+    },
+    {
+     "id": 21213,
+     "slot": 7,
+     "name": "巡逻"
+    },
+    {
+     "id": 21208,
+     "slot": 8,
+     "name": "耗时最短的路径"
+    },
+    {
+     "id": 21216,
+     "slot": 9,
+     "name": "心意"
+    },
+    {
+     "id": 21234,
+     "slot": 10,
+     "name": "黑球与白球"
+    }
+   ]
+  },
+  {
+   "id": 7592,
+   "name": "第十六届蓝桥杯大赛软件赛国赛Java 大学 C 组",
+   "subjectCode": 3,
+   "jie": 16,
+   "year": 2025,
+   "stage": "国赛",
+   "lang": "Java",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/7592/",
+   "problems": [
+    {
+     "id": 21224,
+     "slot": 1,
+     "name": "最大周长"
+    },
+    {
+     "id": 21215,
+     "slot": 2,
+     "name": "特殊整数对的数量"
+    },
+    {
+     "id": 21267,
+     "slot": 3,
+     "name": "铺设能源管道"
+    },
+    {
+     "id": 21268,
+     "slot": 4,
+     "name": "打破规则"
+    },
+    {
+     "id": 21211,
+     "slot": 5,
+     "name": "数字配对"
+    },
+    {
+     "id": 21214,
+     "slot": 6,
+     "name": "哨兵"
+    },
+    {
+     "id": 21219,
+     "slot": 7,
+     "name": "数列染色"
+    },
+    {
+     "id": 21210,
+     "slot": 8,
+     "name": "正方形构造"
+    },
+    {
+     "id": 21212,
+     "slot": 9,
+     "name": "杨辉三角"
+    },
+    {
+     "id": 21209,
+     "slot": 10,
+     "name": "整齐的数"
+    }
+   ]
+  },
+  {
+   "id": 7591,
+   "name": "第十六届蓝桥杯大赛软件赛国赛Java 大学 B 组",
+   "subjectCode": 3,
+   "jie": 16,
+   "year": 2025,
+   "stage": "国赛",
+   "lang": "Java",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/7591/",
+   "problems": [
+    {
+     "id": 21253,
+     "slot": 1,
+     "name": "农场监控"
+    },
+    {
+     "id": 21252,
+     "slot": 2,
+     "name": "分配房子"
+    },
+    {
+     "id": 21251,
+     "slot": 3,
+     "name": "答题数量"
+    },
+    {
+     "id": 21250,
+     "slot": 4,
+     "name": "钟楼管理员"
+    },
+    {
+     "id": 21249,
+     "slot": 5,
+     "name": "情绪链路"
+    },
+    {
+     "id": 21264,
+     "slot": 6,
+     "name": "道具摆放"
+    },
+    {
+     "id": 21248,
+     "slot": 7,
+     "name": "瓷砖填充"
+    },
+    {
+     "id": 21247,
+     "slot": 8,
+     "name": "弹跳鞋"
+    },
+    {
+     "id": 21246,
+     "slot": 9,
+     "name": "隔离网络"
+    },
+    {
+     "id": 21245,
+     "slot": 10,
+     "name": "智能交通信号灯"
+    }
+   ]
+  },
+  {
+   "id": 7590,
+   "name": "第十六届蓝桥杯大赛软件赛国赛Java 大学 A 组",
+   "subjectCode": 3,
+   "jie": 16,
+   "year": 2025,
+   "stage": "国赛",
+   "lang": "Java",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/7590/",
+   "problems": [
+    {
+     "id": 21224,
+     "slot": 1,
+     "name": "最大周长"
+    },
+    {
+     "id": 21223,
+     "slot": 2,
+     "name": "拔河"
+    },
+    {
+     "id": 21267,
+     "slot": 3,
+     "name": "铺设能源管道"
+    },
+    {
+     "id": 21222,
+     "slot": 4,
+     "name": "倒排索引"
+    },
+    {
+     "id": 21220,
+     "slot": 5,
+     "name": "上升序列构造"
+    },
+    {
+     "id": 21221,
+     "slot": 6,
+     "name": "宗门大比"
+    },
+    {
+     "id": 21219,
+     "slot": 7,
+     "name": "数列染色"
+    },
+    {
+     "id": 21218,
+     "slot": 8,
+     "name": "网络流量监控"
+    },
+    {
+     "id": 21217,
+     "slot": 9,
+     "name": "山峰子序列"
+    },
+    {
+     "id": 21216,
+     "slot": 10,
+     "name": "心意"
+    }
+   ]
+  },
+  {
+   "id": 7593,
+   "name": "第十六届蓝桥杯大赛软件赛国赛Python 研究生组",
+   "subjectCode": 2,
+   "jie": 16,
+   "year": 2025,
+   "stage": "国赛",
+   "lang": "Python",
+   "group": "研究生组",
+   "url": "https://www.lanqiao.cn/paper/7593/",
+   "problems": [
+    {
+     "id": 21224,
+     "slot": 1,
+     "name": "最大周长"
+    },
+    {
+     "id": 21265,
+     "slot": 2,
+     "name": "切换信号灯"
+    },
+    {
+     "id": 21267,
+     "slot": 3,
+     "name": "铺设能源管道"
+    },
+    {
+     "id": 21222,
+     "slot": 4,
+     "name": "倒排索引"
+    },
+    {
+     "id": 21220,
+     "slot": 5,
+     "name": "上升序列构造"
+    },
+    {
+     "id": 21210,
+     "slot": 6,
+     "name": "正方形构造"
+    },
+    {
+     "id": 21218,
+     "slot": 7,
+     "name": "网络流量监控"
+    },
+    {
+     "id": 21208,
+     "slot": 8,
+     "name": "耗时最短的路径"
+    },
+    {
+     "id": 21217,
+     "slot": 9,
+     "name": "山峰子序列"
+    },
+    {
+     "id": 21234,
+     "slot": 10,
+     "name": "黑球与白球"
+    }
+   ]
+  },
+  {
+   "id": 7597,
+   "name": "第十六届蓝桥杯大赛软件赛国赛Python 大学 C 组",
+   "subjectCode": 2,
+   "jie": 16,
+   "year": 2025,
+   "stage": "国赛",
+   "lang": "Python",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/7597/",
+   "problems": [
+    {
+     "id": 21224,
+     "slot": 1,
+     "name": "最大周长"
+    },
+    {
+     "id": 21265,
+     "slot": 2,
+     "name": "切换信号灯"
+    },
+    {
+     "id": 21267,
+     "slot": 3,
+     "name": "铺设能源管道"
+    },
+    {
+     "id": 21268,
+     "slot": 4,
+     "name": "打破规则"
+    },
+    {
+     "id": 21222,
+     "slot": 5,
+     "name": "倒排索引"
+    },
+    {
+     "id": 21211,
+     "slot": 6,
+     "name": "数字配对"
+    },
+    {
+     "id": 21219,
+     "slot": 7,
+     "name": "数列染色"
+    },
+    {
+     "id": 21213,
+     "slot": 8,
+     "name": "巡逻"
+    },
+    {
+     "id": 21208,
+     "slot": 9,
+     "name": "耗时最短的路径"
+    },
+    {
+     "id": 21209,
+     "slot": 10,
+     "name": "整齐的数"
+    }
+   ]
+  },
+  {
+   "id": 7596,
+   "name": "第十六届蓝桥杯大赛软件赛国赛Python 大学 B 组",
+   "subjectCode": 2,
+   "jie": 16,
+   "year": 2025,
+   "stage": "国赛",
+   "lang": "Python",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/7596/",
+   "problems": [
+    {
+     "id": 21244,
+     "slot": 1,
+     "name": "等差数列计数"
+    },
+    {
+     "id": 21243,
+     "slot": 2,
+     "name": "派对邀请方案"
+    },
+    {
+     "id": 21242,
+     "slot": 3,
+     "name": "修改密码"
+    },
+    {
+     "id": 21241,
+     "slot": 4,
+     "name": "灯塔"
+    },
+    {
+     "id": 21240,
+     "slot": 5,
+     "name": "三角形构造"
+    },
+    {
+     "id": 21238,
+     "slot": 6,
+     "name": "免费披萨"
+    },
+    {
+     "id": 21237,
+     "slot": 7,
+     "name": "魔法护盾"
+    },
+    {
+     "id": 21239,
+     "slot": 8,
+     "name": "机器人充电站规划"
+    },
+    {
+     "id": 21236,
+     "slot": 9,
+     "name": "刻痕"
+    },
+    {
+     "id": 21235,
+     "slot": 10,
+     "name": "连通块"
+    }
+   ]
+  },
+  {
+   "id": 7594,
+   "name": "第十六届蓝桥杯大赛软件赛国赛Python 大学 A 组",
+   "subjectCode": 2,
+   "jie": 16,
+   "year": 2025,
+   "stage": "国赛",
+   "lang": "Python",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/7594/",
+   "problems": [
+    {
+     "id": 21224,
+     "slot": 1,
+     "name": "最大周长"
+    },
+    {
+     "id": 21215,
+     "slot": 2,
+     "name": "特殊整数对的数量"
+    },
+    {
+     "id": 21267,
+     "slot": 3,
+     "name": "铺设能源管道"
+    },
+    {
+     "id": 21222,
+     "slot": 4,
+     "name": "倒排索引"
+    },
+    {
+     "id": 21220,
+     "slot": 5,
+     "name": "上升序列构造"
+    },
+    {
+     "id": 21214,
+     "slot": 6,
+     "name": "哨兵"
+    },
+    {
+     "id": 21213,
+     "slot": 7,
+     "name": "巡逻"
+    },
+    {
+     "id": 21218,
+     "slot": 8,
+     "name": "网络流量监控"
+    },
+    {
+     "id": 21212,
+     "slot": 9,
+     "name": "杨辉三角"
+    },
+    {
+     "id": 21216,
+     "slot": 10,
+     "name": "心意"
+    }
+   ]
+  },
+  {
+   "id": 7585,
+   "name": "第十六届蓝桥杯大赛软件赛国赛C/C++ 研究生组",
+   "subjectCode": 1,
+   "jie": 16,
+   "year": 2025,
+   "stage": "国赛",
+   "lang": "C/C++",
+   "group": "研究生组",
+   "url": "https://www.lanqiao.cn/paper/7585/",
+   "problems": [
+    {
+     "id": 21224,
+     "slot": 1,
+     "name": "最大周长"
+    },
+    {
+     "id": 21223,
+     "slot": 2,
+     "name": "拔河"
+    },
+    {
+     "id": 21267,
+     "slot": 3,
+     "name": "铺设能源管道"
+    },
+    {
+     "id": 21211,
+     "slot": 4,
+     "name": "数字配对"
+    },
+    {
+     "id": 21221,
+     "slot": 5,
+     "name": "宗门大比"
+    },
+    {
+     "id": 21210,
+     "slot": 6,
+     "name": "正方形构造"
+    },
+    {
+     "id": 21218,
+     "slot": 7,
+     "name": "网络流量监控"
+    },
+    {
+     "id": 21212,
+     "slot": 8,
+     "name": "杨辉三角"
+    },
+    {
+     "id": 21217,
+     "slot": 9,
+     "name": "山峰子序列"
+    },
+    {
+     "id": 21234,
+     "slot": 10,
+     "name": "黑球与白球"
+    }
+   ]
+  },
+  {
+   "id": 7588,
+   "name": "第十六届蓝桥杯大赛软件赛国赛C/C++ 大学 C 组",
+   "subjectCode": 1,
+   "jie": 16,
+   "year": 2025,
+   "stage": "国赛",
+   "lang": "C/C++",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/7588/",
+   "problems": [
+    {
+     "id": 21224,
+     "slot": 1,
+     "name": "最大周长"
+    },
+    {
+     "id": 21223,
+     "slot": 2,
+     "name": "拔河"
+    },
+    {
+     "id": 21267,
+     "slot": 3,
+     "name": "铺设能源管道"
+    },
+    {
+     "id": 21268,
+     "slot": 4,
+     "name": "打破规则"
+    },
+    {
+     "id": 21211,
+     "slot": 5,
+     "name": "数字配对"
+    },
+    {
+     "id": 21221,
+     "slot": 6,
+     "name": "宗门大比"
+    },
+    {
+     "id": 21219,
+     "slot": 7,
+     "name": "数列染色"
+    },
+    {
+     "id": 21210,
+     "slot": 8,
+     "name": "正方形构造"
+    },
+    {
+     "id": 21212,
+     "slot": 9,
+     "name": "杨辉三角"
+    },
+    {
+     "id": 21209,
+     "slot": 10,
+     "name": "整齐的数"
+    }
+   ]
+  },
+  {
+   "id": 7587,
+   "name": "第十六届蓝桥杯大赛软件赛国赛C/C++ 大学 B 组",
+   "subjectCode": 1,
+   "jie": 16,
+   "year": 2025,
+   "stage": "国赛",
+   "lang": "C/C++",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/7587/",
+   "problems": [
+    {
+     "id": 21263,
+     "slot": 1,
+     "name": "新型锁"
+    },
+    {
+     "id": 21262,
+     "slot": 2,
+     "name": "互质藏卡"
+    },
+    {
+     "id": 21261,
+     "slot": 3,
+     "name": "数字轮盘"
+    },
+    {
+     "id": 21260,
+     "slot": 4,
+     "name": "斐波那契字符串"
+    },
+    {
+     "id": 21259,
+     "slot": 5,
+     "name": "项链排列"
+    },
+    {
+     "id": 21258,
+     "slot": 6,
+     "name": "蓝桥星数字"
+    },
+    {
+     "id": 21257,
+     "slot": 7,
+     "name": "翻倍"
+    },
+    {
+     "id": 21256,
+     "slot": 8,
+     "name": "近似回文字符串"
+    },
+    {
+     "id": 21255,
+     "slot": 9,
+     "name": "子串去重"
+    },
+    {
+     "id": 21254,
+     "slot": 10,
+     "name": "涂格子"
+    }
+   ]
+  },
+  {
+   "id": 7586,
+   "name": "第十六届蓝桥杯大赛软件赛国赛C/C++ 大学 A 组",
+   "subjectCode": 1,
+   "jie": 16,
+   "year": 2025,
+   "stage": "国赛",
+   "lang": "C/C++",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/7586/",
+   "problems": [
+    {
+     "id": 21233,
+     "slot": 1,
+     "name": "OCR 校正"
+    },
+    {
+     "id": 21266,
+     "slot": 2,
+     "name": "小蓝的生日礼物"
+    },
+    {
+     "id": 21232,
+     "slot": 3,
+     "name": "土地整平计划"
+    },
+    {
+     "id": 21231,
+     "slot": 4,
+     "name": "生日相遇问题"
+    },
+    {
+     "id": 21230,
+     "slot": 5,
+     "name": "树"
+    },
+    {
+     "id": 21229,
+     "slot": 6,
+     "name": "连锁反应"
+    },
+    {
+     "id": 21228,
+     "slot": 7,
+     "name": "翻转硬币"
+    },
+    {
+     "id": 21227,
+     "slot": 8,
+     "name": "斐波那契数列"
+    },
+    {
+     "id": 21226,
+     "slot": 9,
+     "name": "游戏"
+    },
+    {
+     "id": 21225,
+     "slot": 10,
+     "name": "公路"
+    }
+   ]
+  },
+  {
+   "id": 4402,
+   "name": "第十五届蓝桥杯大赛软件赛省赛Java 研究生组",
+   "subjectCode": 3,
+   "jie": 15,
+   "year": 2024,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "研究生组",
+   "url": "https://www.lanqiao.cn/paper/4402/",
+   "problems": [
+    {
+     "id": 19697,
+     "slot": 1,
+     "name": "劲舞团"
+    },
+    {
+     "id": 19700,
+     "slot": 2,
+     "name": "召唤数学精灵"
+    },
+    {
+     "id": 19733,
+     "slot": 3,
+     "name": "封闭图形个数"
+    },
+    {
+     "id": 19716,
+     "slot": 4,
+     "name": "商品库存管理"
+    },
+    {
+     "id": 19722,
+     "slot": 5,
+     "name": "砍柴"
+    },
+    {
+     "id": 19718,
+     "slot": 6,
+     "name": "回文字符串"
+    },
+    {
+     "id": 19721,
+     "slot": 7,
+     "name": "最大异或结点"
+    },
+    {
+     "id": 19734,
+     "slot": 8,
+     "name": "植物生命力"
+    }
+   ]
+  },
+  {
+   "id": 4401,
+   "name": "第十五届蓝桥杯大赛软件赛省赛Java 大学 C 组",
+   "subjectCode": 3,
+   "jie": 15,
+   "year": 2024,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/4401/",
+   "problems": [
+    {
+     "id": 19696,
+     "slot": 1,
+     "name": "拼正方形"
+    },
+    {
+     "id": 19697,
+     "slot": 2,
+     "name": "劲舞团"
+    },
+    {
+     "id": 19714,
+     "slot": 3,
+     "name": "数字诗意"
+    },
+    {
+     "id": 19733,
+     "slot": 4,
+     "name": "封闭图形个数"
+    },
+    {
+     "id": 19719,
+     "slot": 5,
+     "name": "吊坠"
+    },
+    {
+     "id": 19716,
+     "slot": 6,
+     "name": "商品库存管理"
+    },
+    {
+     "id": 19717,
+     "slot": 7,
+     "name": "挖矿"
+    },
+    {
+     "id": 19718,
+     "slot": 8,
+     "name": "回文字符串"
+    }
+   ]
+  },
+  {
+   "id": 4400,
+   "name": "第十五届蓝桥杯大赛软件赛省赛Java 大学 B 组",
+   "subjectCode": 3,
+   "jie": 15,
+   "year": 2024,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/4400/",
+   "problems": [
+    {
+     "id": 19698,
+     "slot": 1,
+     "name": "报数游戏"
+    },
+    {
+     "id": 19699,
+     "slot": 2,
+     "name": "类斐波那契循环数"
+    },
+    {
+     "id": 19723,
+     "slot": 3,
+     "name": "分布式队列"
+    },
+    {
+     "id": 19724,
+     "slot": 4,
+     "name": "食堂"
+    },
+    {
+     "id": 19725,
+     "slot": 5,
+     "name": "最优分组"
+    },
+    {
+     "id": 19726,
+     "slot": 6,
+     "name": "星际旅行"
+    },
+    {
+     "id": 19727,
+     "slot": 7,
+     "name": "LITS 游戏"
+    },
+    {
+     "id": 19728,
+     "slot": 8,
+     "name": "拼十字"
+    }
+   ]
+  },
+  {
+   "id": 4399,
+   "name": "第十五届蓝桥杯大赛软件赛省赛Java 大学 A 组",
+   "subjectCode": 3,
+   "jie": 15,
+   "year": 2024,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/4399/",
+   "problems": [
+    {
+     "id": 19696,
+     "slot": 1,
+     "name": "拼正方形"
+    },
+    {
+     "id": 19700,
+     "slot": 2,
+     "name": "召唤数学精灵"
+    },
+    {
+     "id": 19714,
+     "slot": 3,
+     "name": "数字诗意"
+    },
+    {
+     "id": 19715,
+     "slot": 4,
+     "name": "回文数组"
+    },
+    {
+     "id": 19719,
+     "slot": 5,
+     "name": "吊坠"
+    },
+    {
+     "id": 19722,
+     "slot": 6,
+     "name": "砍柴"
+    },
+    {
+     "id": 19718,
+     "slot": 7,
+     "name": "回文字符串"
+    },
+    {
+     "id": 19720,
+     "slot": 8,
+     "name": "智力测试"
+    }
+   ]
+  },
+  {
+   "id": 4407,
+   "name": "第十五届蓝桥杯大赛软件赛省赛Python 研究生组",
+   "subjectCode": 2,
+   "jie": 15,
+   "year": 2024,
+   "stage": "省赛",
+   "lang": "Python",
+   "group": "研究生组",
+   "url": "https://www.lanqiao.cn/paper/4407/",
+   "problems": [
+    {
+     "id": 19697,
+     "slot": 1,
+     "name": "劲舞团"
+    },
+    {
+     "id": 19700,
+     "slot": 2,
+     "name": "召唤数学精灵"
+    },
+    {
+     "id": 19733,
+     "slot": 3,
+     "name": "封闭图形个数"
+    },
+    {
+     "id": 19716,
+     "slot": 4,
+     "name": "商品库存管理"
+    },
+    {
+     "id": 19722,
+     "slot": 5,
+     "name": "砍柴"
+    },
+    {
+     "id": 19720,
+     "slot": 6,
+     "name": "智力测试"
+    },
+    {
+     "id": 19721,
+     "slot": 7,
+     "name": "最大异或结点"
+    },
+    {
+     "id": 19734,
+     "slot": 8,
+     "name": "植物生命力"
+    }
+   ]
+  },
+  {
+   "id": 4406,
+   "name": "第十五届蓝桥杯大赛软件赛省赛Python 大学 C 组",
+   "subjectCode": 2,
+   "jie": 15,
+   "year": 2024,
+   "stage": "省赛",
+   "lang": "Python",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/4406/",
+   "problems": [
+    {
+     "id": 19696,
+     "slot": 1,
+     "name": "拼正方形"
+    },
+    {
+     "id": 19697,
+     "slot": 2,
+     "name": "劲舞团"
+    },
+    {
+     "id": 19714,
+     "slot": 3,
+     "name": "数字诗意"
+    },
+    {
+     "id": 19733,
+     "slot": 4,
+     "name": "封闭图形个数"
+    },
+    {
+     "id": 19715,
+     "slot": 5,
+     "name": "回文数组"
+    },
+    {
+     "id": 19717,
+     "slot": 6,
+     "name": "挖矿"
+    },
+    {
+     "id": 19722,
+     "slot": 7,
+     "name": "砍柴"
+    },
+    {
+     "id": 19718,
+     "slot": 8,
+     "name": "回文字符串"
+    }
+   ]
+  },
+  {
+   "id": 4405,
+   "name": "第十五届蓝桥杯大赛软件赛省赛Python 大学 B 组",
+   "subjectCode": 2,
+   "jie": 15,
+   "year": 2024,
+   "stage": "省赛",
+   "lang": "Python",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/4405/",
+   "problems": [
+    {
+     "id": 19701,
+     "slot": 1,
+     "name": "穿越时空之门"
+    },
+    {
+     "id": 19702,
+     "slot": 2,
+     "name": "数字串个数"
+    },
+    {
+     "id": 19729,
+     "slot": 3,
+     "name": "连连看"
+    },
+    {
+     "id": 19730,
+     "slot": 4,
+     "name": "神奇闹钟"
+    },
+    {
+     "id": 19735,
+     "slot": 5,
+     "name": "蓝桥村的真相"
+    },
+    {
+     "id": 19731,
+     "slot": 6,
+     "name": "魔法巡游"
+    },
+    {
+     "id": 19736,
+     "slot": 7,
+     "name": "缴纳过路费"
+    },
+    {
+     "id": 19737,
+     "slot": 8,
+     "name": "纯职业小组"
+    }
+   ]
+  },
+  {
+   "id": 4403,
+   "name": "第十五届蓝桥杯大赛软件赛省赛Python 大学 A 组",
+   "subjectCode": 2,
+   "jie": 15,
+   "year": 2024,
+   "stage": "省赛",
+   "lang": "Python",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/4403/",
+   "problems": [
+    {
+     "id": 19696,
+     "slot": 1,
+     "name": "拼正方形"
+    },
+    {
+     "id": 19700,
+     "slot": 2,
+     "name": "召唤数学精灵"
+    },
+    {
+     "id": 19714,
+     "slot": 3,
+     "name": "数字诗意"
+    },
+    {
+     "id": 19715,
+     "slot": 4,
+     "name": "回文数组"
+    },
+    {
+     "id": 19719,
+     "slot": 5,
+     "name": "吊坠"
+    },
+    {
+     "id": 19722,
+     "slot": 6,
+     "name": "砍柴"
+    },
+    {
+     "id": 19720,
+     "slot": 7,
+     "name": "智力测试"
+    },
+    {
+     "id": 19721,
+     "slot": 8,
+     "name": "最大异或结点"
+    }
+   ]
+  },
+  {
+   "id": 4398,
+   "name": "第十五届蓝桥杯大赛软件赛省赛C/C++ 研究生组",
+   "subjectCode": 1,
+   "jie": 15,
+   "year": 2024,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "研究生组",
+   "url": "https://www.lanqiao.cn/paper/4398/",
+   "problems": [
+    {
+     "id": 19697,
+     "slot": 1,
+     "name": "劲舞团"
+    },
+    {
+     "id": 19700,
+     "slot": 2,
+     "name": "召唤数学精灵"
+    },
+    {
+     "id": 19733,
+     "slot": 3,
+     "name": "封闭图形个数"
+    },
+    {
+     "id": 19719,
+     "slot": 4,
+     "name": "吊坠"
+    },
+    {
+     "id": 19717,
+     "slot": 5,
+     "name": "挖矿"
+    },
+    {
+     "id": 19720,
+     "slot": 6,
+     "name": "智力测试"
+    },
+    {
+     "id": 19721,
+     "slot": 7,
+     "name": "最大异或结点"
+    },
+    {
+     "id": 19734,
+     "slot": 8,
+     "name": "植物生命力"
+    }
+   ]
+  },
+  {
+   "id": 4397,
+   "name": "第十五届蓝桥杯大赛软件赛省赛C/C++ 大学 C 组",
+   "subjectCode": 1,
+   "jie": 15,
+   "year": 2024,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/4397/",
+   "problems": [
+    {
+     "id": 19696,
+     "slot": 1,
+     "name": "拼正方形"
+    },
+    {
+     "id": 19697,
+     "slot": 2,
+     "name": "劲舞团"
+    },
+    {
+     "id": 19714,
+     "slot": 3,
+     "name": "数字诗意"
+    },
+    {
+     "id": 19733,
+     "slot": 4,
+     "name": "封闭图形个数"
+    },
+    {
+     "id": 19715,
+     "slot": 5,
+     "name": "回文数组"
+    },
+    {
+     "id": 19716,
+     "slot": 6,
+     "name": "商品库存管理"
+    },
+    {
+     "id": 19717,
+     "slot": 7,
+     "name": "挖矿"
+    },
+    {
+     "id": 19718,
+     "slot": 8,
+     "name": "回文字符串"
+    }
+   ]
+  },
+  {
+   "id": 4396,
+   "name": "第十五届蓝桥杯大赛软件赛省赛C/C++ 大学 B 组",
+   "subjectCode": 1,
+   "jie": 15,
+   "year": 2024,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/4396/",
+   "problems": [
+    {
+     "id": 19695,
+     "slot": 1,
+     "name": "握手问题"
+    },
+    {
+     "id": 19732,
+     "slot": 2,
+     "name": "小球反弹"
+    },
+    {
+     "id": 19709,
+     "slot": 3,
+     "name": "好数"
+    },
+    {
+     "id": 19710,
+     "slot": 4,
+     "name": "R 格式"
+    },
+    {
+     "id": 19711,
+     "slot": 5,
+     "name": "宝石组合"
+    },
+    {
+     "id": 19712,
+     "slot": 6,
+     "name": "数字接龙"
+    },
+    {
+     "id": 19713,
+     "slot": 7,
+     "name": "拔河"
+    }
+   ]
+  },
+  {
+   "id": 4395,
+   "name": "第十五届蓝桥杯大赛软件赛省赛 C/C++ 大学 A 组",
+   "subjectCode": 1,
+   "jie": 15,
+   "year": 2024,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/4395/",
+   "problems": [
+    {
+     "id": 19694,
+     "slot": 1,
+     "name": "五子棋对弈"
+    },
+    {
+     "id": 19703,
+     "slot": 2,
+     "name": "训练士兵"
+    },
+    {
+     "id": 19704,
+     "slot": 3,
+     "name": "团建"
+    },
+    {
+     "id": 19705,
+     "slot": 4,
+     "name": "成绩统计"
+    },
+    {
+     "id": 19706,
+     "slot": 5,
+     "name": "因数计数"
+    },
+    {
+     "id": 19707,
+     "slot": 6,
+     "name": "零食采购"
+    },
+    {
+     "id": 19708,
+     "slot": 7,
+     "name": "封印宝石"
+    }
+   ]
+  },
+  {
+   "id": 5350,
+   "name": "第十五届蓝桥杯大赛软件赛国赛Java 研究生组",
+   "subjectCode": 3,
+   "jie": 15,
+   "year": 2024,
+   "stage": "国赛",
+   "lang": "Java",
+   "group": "研究生组",
+   "url": "https://www.lanqiao.cn/paper/5350/",
+   "problems": [
+    {
+     "id": 20122,
+     "slot": 1,
+     "name": "汉字田"
+    },
+    {
+     "id": 20113,
+     "slot": 2,
+     "name": "床底取牌"
+    },
+    {
+     "id": 20114,
+     "slot": 3,
+     "name": "存钱"
+    },
+    {
+     "id": 20127,
+     "slot": 4,
+     "name": "集合的数量"
+    },
+    {
+     "id": 20149,
+     "slot": 5,
+     "name": "特别的数组"
+    },
+    {
+     "id": 20158,
+     "slot": 6,
+     "name": "循环位运算"
+    },
+    {
+     "id": 20166,
+     "slot": 7,
+     "name": "最短路"
+    },
+    {
+     "id": 20175,
+     "slot": 8,
+     "name": "数字与留言"
+    },
+    {
+     "id": 20142,
+     "slot": 9,
+     "name": "生成树问题"
+    },
+    {
+     "id": 20160,
+     "slot": 10,
+     "name": "药剂"
+    }
+   ]
+  },
+  {
+   "id": 5351,
+   "name": "第十五届蓝桥杯大赛软件赛国赛Java 大学 C 组",
+   "subjectCode": 3,
+   "jie": 15,
+   "year": 2024,
+   "stage": "国赛",
+   "lang": "Java",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/5351/",
+   "problems": [
+    {
+     "id": 20122,
+     "slot": 1,
+     "name": "汉字田"
+    },
+    {
+     "id": 20174,
+     "slot": 2,
+     "name": "六一儿童节"
+    },
+    {
+     "id": 20114,
+     "slot": 3,
+     "name": "存钱"
+    },
+    {
+     "id": 20130,
+     "slot": 4,
+     "name": "进制判断"
+    },
+    {
+     "id": 20164,
+     "slot": 5,
+     "name": "栈"
+    },
+    {
+     "id": 20150,
+     "slot": 6,
+     "name": "挑苹果"
+    },
+    {
+     "id": 20155,
+     "slot": 7,
+     "name": "修改数位"
+    },
+    {
+     "id": 20147,
+     "slot": 8,
+     "name": "瞬移"
+    },
+    {
+     "id": 20118,
+     "slot": 9,
+     "name": "分割字符串"
+    },
+    {
+     "id": 20159,
+     "slot": 10,
+     "name": "羊圈"
+    }
+   ]
+  },
+  {
+   "id": 5352,
+   "name": "第十五届蓝桥杯大赛软件赛国赛Java 大学 B 组",
+   "subjectCode": 3,
+   "jie": 15,
+   "year": 2024,
+   "stage": "国赛",
+   "lang": "Java",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/5352/",
+   "problems": [
+    {
+     "id": 20110,
+     "slot": 1,
+     "name": "七边形"
+    },
+    {
+     "id": 20111,
+     "slot": 2,
+     "name": "宝塔"
+    },
+    {
+     "id": 20134,
+     "slot": 3,
+     "name": "美丽区间"
+    },
+    {
+     "id": 20163,
+     "slot": 4,
+     "name": "园丁"
+    },
+    {
+     "id": 20144,
+     "slot": 5,
+     "name": "数据库"
+    },
+    {
+     "id": 20119,
+     "slot": 6,
+     "name": "分组"
+    },
+    {
+     "id": 20172,
+     "slot": 7,
+     "name": "背包问题"
+    },
+    {
+     "id": 20168,
+     "slot": 8,
+     "name": "最优路径"
+    },
+    {
+     "id": 20129,
+     "slot": 9,
+     "name": "建造房屋"
+    },
+    {
+     "id": 20126,
+     "slot": 10,
+     "name": "激光炮"
+    }
+   ]
+  },
+  {
+   "id": 5353,
+   "name": "第十五届蓝桥杯大赛软件赛国赛Java 大学 A 组",
+   "subjectCode": 3,
+   "jie": 15,
+   "year": 2024,
+   "stage": "国赛",
+   "lang": "Java",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/5353/",
+   "problems": [
+    {
+     "id": 20122,
+     "slot": 1,
+     "name": "汉字田"
+    },
+    {
+     "id": 20173,
+     "slot": 2,
+     "name": "空间传送装置"
+    },
+    {
+     "id": 20130,
+     "slot": 3,
+     "name": "进制判断"
+    },
+    {
+     "id": 20164,
+     "slot": 4,
+     "name": "栈"
+    },
+    {
+     "id": 20155,
+     "slot": 5,
+     "name": "修改数位"
+    },
+    {
+     "id": 20128,
+     "slot": 6,
+     "name": "记事本"
+    },
+    {
+     "id": 20125,
+     "slot": 7,
+     "name": "基因组合"
+    },
+    {
+     "id": 20120,
+     "slot": 8,
+     "name": "粉刷匠小蓝"
+    },
+    {
+     "id": 20115,
+     "slot": 9,
+     "name": "斗蛐蛐"
+    },
+    {
+     "id": 20123,
+     "slot": 10,
+     "name": "合并小球"
+    }
+   ]
+  },
+  {
+   "id": 5346,
+   "name": "第十五届蓝桥杯大赛软件赛国赛Python 研究生组",
+   "subjectCode": 2,
+   "jie": 15,
+   "year": 2024,
+   "stage": "国赛",
+   "lang": "Python",
+   "group": "研究生组",
+   "url": "https://www.lanqiao.cn/paper/5346/",
+   "problems": [
+    {
+     "id": 20122,
+     "slot": 1,
+     "name": "汉字田"
+    },
+    {
+     "id": 20113,
+     "slot": 2,
+     "name": "床底取牌"
+    },
+    {
+     "id": 20140,
+     "slot": 3,
+     "name": "设置密码"
+    },
+    {
+     "id": 20154,
+     "slot": 4,
+     "name": "限流器"
+    },
+    {
+     "id": 20155,
+     "slot": 5,
+     "name": "修改数位"
+    },
+    {
+     "id": 20147,
+     "slot": 6,
+     "name": "瞬移"
+    },
+    {
+     "id": 20143,
+     "slot": 7,
+     "name": "树的结点值"
+    },
+    {
+     "id": 20135,
+     "slot": 8,
+     "name": "排练"
+    },
+    {
+     "id": 20115,
+     "slot": 9,
+     "name": "斗蛐蛐"
+    },
+    {
+     "id": 20160,
+     "slot": 10,
+     "name": "药剂"
+    }
+   ]
+  },
+  {
+   "id": 5347,
+   "name": "第十五届蓝桥杯大赛软件赛国赛Python 大学 C 组",
+   "subjectCode": 2,
+   "jie": 15,
+   "year": 2024,
+   "stage": "国赛",
+   "lang": "Python",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/5347/",
+   "problems": [
+    {
+     "id": 20122,
+     "slot": 1,
+     "name": "汉字田"
+    },
+    {
+     "id": 20174,
+     "slot": 2,
+     "name": "六一儿童节"
+    },
+    {
+     "id": 20114,
+     "slot": 3,
+     "name": "存钱"
+    },
+    {
+     "id": 20140,
+     "slot": 4,
+     "name": "设置密码"
+    },
+    {
+     "id": 20164,
+     "slot": 5,
+     "name": "栈"
+    },
+    {
+     "id": 20150,
+     "slot": 6,
+     "name": "挑苹果"
+    },
+    {
+     "id": 20147,
+     "slot": 7,
+     "name": "瞬移"
+    },
+    {
+     "id": 20158,
+     "slot": 8,
+     "name": "循环位运算"
+    },
+    {
+     "id": 20118,
+     "slot": 9,
+     "name": "分割字符串"
+    },
+    {
+     "id": 20120,
+     "slot": 10,
+     "name": "粉刷匠小蓝"
+    }
+   ]
+  },
+  {
+   "id": 5348,
+   "name": "第十五届蓝桥杯大赛软件赛国赛Python 大学 B 组",
+   "subjectCode": 2,
+   "jie": 15,
+   "year": 2024,
+   "stage": "国赛",
+   "lang": "Python",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/5348/",
+   "problems": [
+    {
+     "id": 20112,
+     "slot": 1,
+     "name": "不同的总分值"
+    },
+    {
+     "id": 20117,
+     "slot": 2,
+     "name": "儿童数"
+    },
+    {
+     "id": 20137,
+     "slot": 3,
+     "name": "球衣号码"
+    },
+    {
+     "id": 20136,
+     "slot": 4,
+     "name": "切木棒"
+    },
+    {
+     "id": 20260,
+     "slot": 5,
+     "name": "马与象"
+    },
+    {
+     "id": 20131,
+     "slot": 6,
+     "name": "括号与字母"
+    },
+    {
+     "id": 20138,
+     "slot": 7,
+     "name": "全 X 数"
+    },
+    {
+     "id": 20162,
+     "slot": 8,
+     "name": "异位和"
+    },
+    {
+     "id": 20139,
+     "slot": 9,
+     "name": "设计"
+    },
+    {
+     "id": 20121,
+     "slot": 10,
+     "name": "工厂"
+    }
+   ]
+  },
+  {
+   "id": 5349,
+   "name": "第十五届蓝桥杯大赛软件赛国赛Python 大学 A 组",
+   "subjectCode": 2,
+   "jie": 15,
+   "year": 2024,
+   "stage": "国赛",
+   "lang": "Python",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/5349/",
+   "problems": [
+    {
+     "id": 20122,
+     "slot": 1,
+     "name": "汉字田"
+    },
+    {
+     "id": 20113,
+     "slot": 2,
+     "name": "床底取牌"
+    },
+    {
+     "id": 20140,
+     "slot": 3,
+     "name": "设置密码"
+    },
+    {
+     "id": 20154,
+     "slot": 4,
+     "name": "限流器"
+    },
+    {
+     "id": 20149,
+     "slot": 5,
+     "name": "特别的数组"
+    },
+    {
+     "id": 20128,
+     "slot": 6,
+     "name": "记事本"
+    },
+    {
+     "id": 20159,
+     "slot": 7,
+     "name": "羊圈"
+    },
+    {
+     "id": 20135,
+     "slot": 8,
+     "name": "排练"
+    },
+    {
+     "id": 20175,
+     "slot": 9,
+     "name": "数字与留言"
+    },
+    {
+     "id": 20160,
+     "slot": 10,
+     "name": "药剂"
+    }
+   ]
+  },
+  {
+   "id": 5354,
+   "name": "第十五届蓝桥杯大赛软件赛国赛C/C++ 研究生组",
+   "subjectCode": 1,
+   "jie": 15,
+   "year": 2024,
+   "stage": "国赛",
+   "lang": "C/C++",
+   "group": "研究生组",
+   "url": "https://www.lanqiao.cn/paper/5354/",
+   "problems": [
+    {
+     "id": 20122,
+     "slot": 1,
+     "name": "汉字田"
+    },
+    {
+     "id": 20173,
+     "slot": 2,
+     "name": "空间传送装置"
+    },
+    {
+     "id": 20154,
+     "slot": 3,
+     "name": "限流器"
+    },
+    {
+     "id": 20150,
+     "slot": 4,
+     "name": "挑苹果"
+    },
+    {
+     "id": 20128,
+     "slot": 5,
+     "name": "记事本"
+    },
+    {
+     "id": 20118,
+     "slot": 6,
+     "name": "分割字符串"
+    },
+    {
+     "id": 20166,
+     "slot": 7,
+     "name": "最短路"
+    },
+    {
+     "id": 20141,
+     "slot": 8,
+     "name": "深度优先搜索"
+    },
+    {
+     "id": 20142,
+     "slot": 9,
+     "name": "生成树问题"
+    },
+    {
+     "id": 20123,
+     "slot": 10,
+     "name": "合并小球"
+    }
+   ]
+  },
+  {
+   "id": 5355,
+   "name": "第十五届蓝桥杯大赛软件赛国赛C/C++ 大学 C 组",
+   "subjectCode": 1,
+   "jie": 15,
+   "year": 2024,
+   "stage": "国赛",
+   "lang": "C/C++",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/5355/",
+   "problems": [
+    {
+     "id": 20122,
+     "slot": 1,
+     "name": "汉字田"
+    },
+    {
+     "id": 20174,
+     "slot": 2,
+     "name": "六一儿童节"
+    },
+    {
+     "id": 20114,
+     "slot": 3,
+     "name": "存钱"
+    },
+    {
+     "id": 20130,
+     "slot": 4,
+     "name": "进制判断"
+    },
+    {
+     "id": 20127,
+     "slot": 5,
+     "name": "集合的数量"
+    },
+    {
+     "id": 20150,
+     "slot": 6,
+     "name": "挑苹果"
+    },
+    {
+     "id": 20149,
+     "slot": 7,
+     "name": "特别的数组"
+    },
+    {
+     "id": 20158,
+     "slot": 8,
+     "name": "循环位运算"
+    },
+    {
+     "id": 20125,
+     "slot": 9,
+     "name": "基因组合"
+    },
+    {
+     "id": 20143,
+     "slot": 10,
+     "name": "树的结点值"
+    }
+   ]
+  },
+  {
+   "id": 5356,
+   "name": "第十五届蓝桥杯大赛软件赛国赛C/C++ 大学 B 组",
+   "subjectCode": 1,
+   "jie": 15,
+   "year": 2024,
+   "stage": "国赛",
+   "lang": "C/C++",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/5356/",
+   "problems": [
+    {
+     "id": 20124,
+     "slot": 1,
+     "name": "合法密码"
+    },
+    {
+     "id": 20157,
+     "slot": 2,
+     "name": "选数概率"
+    },
+    {
+     "id": 20133,
+     "slot": 3,
+     "name": "蚂蚁开会"
+    },
+    {
+     "id": 20132,
+     "slot": 4,
+     "name": "立定跳远"
+    },
+    {
+     "id": 20167,
+     "slot": 5,
+     "name": "最小字符串"
+    },
+    {
+     "id": 20145,
+     "slot": 6,
+     "name": "数位翻转"
+    },
+    {
+     "id": 20261,
+     "slot": 7,
+     "name": "数星星"
+    },
+    {
+     "id": 20148,
+     "slot": 8,
+     "name": "套手镯"
+    },
+    {
+     "id": 20151,
+     "slot": 9,
+     "name": "跳石头"
+    },
+    {
+     "id": 20169,
+     "slot": 10,
+     "name": "最长回文前后缀"
+    }
+   ]
+  },
+  {
+   "id": 5357,
+   "name": "第十五届蓝桥杯大赛软件赛国赛C/C++ 大学 A 组",
+   "subjectCode": 1,
+   "jie": 15,
+   "year": 2024,
+   "stage": "国赛",
+   "lang": "C/C++",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/5357/",
+   "problems": [
+    {
+     "id": 20153,
+     "slot": 1,
+     "name": "下一次相遇"
+    },
+    {
+     "id": 20116,
+     "slot": 2,
+     "name": "儿童节快乐"
+    },
+    {
+     "id": 20152,
+     "slot": 3,
+     "name": "兔子集结"
+    },
+    {
+     "id": 20156,
+     "slot": 4,
+     "name": "旋转九宫格"
+    },
+    {
+     "id": 20170,
+     "slot": 5,
+     "name": "最长子段"
+    },
+    {
+     "id": 20171,
+     "slot": 6,
+     "name": "gcd与lcm"
+    },
+    {
+     "id": 20165,
+     "slot": 7,
+     "name": "重复的串"
+    },
+    {
+     "id": 20176,
+     "slot": 8,
+     "name": "最强策略家"
+    },
+    {
+     "id": 20161,
+     "slot": 9,
+     "name": "异或路径"
+    },
+    {
+     "id": 20146,
+     "slot": 10,
+     "name": "数学题"
+    }
+   ]
+  },
+  {
+   "id": 3874,
+   "name": "第十四届蓝桥杯大赛软件赛省赛Java 研究生组",
+   "subjectCode": 3,
+   "jie": 14,
+   "year": 2023,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "研究生组",
+   "url": "https://www.lanqiao.cn/paper/3874/",
+   "problems": [
+    {
+     "id": 2408,
+     "slot": 1,
+     "name": "特殊日期"
+    },
+    {
+     "id": 3552,
+     "slot": 2,
+     "name": "与或异或"
+    },
+    {
+     "id": 3533,
+     "slot": 3,
+     "name": "棋盘"
+    },
+    {
+     "id": 3521,
+     "slot": 4,
+     "name": "子矩阵"
+    },
+    {
+     "id": 3522,
+     "slot": 5,
+     "name": "互质数的个数"
+    },
+    {
+     "id": 3534,
+     "slot": 6,
+     "name": "小蓝的旅行计划"
+    },
+    {
+     "id": 3528,
+     "slot": 7,
+     "name": "奇怪的数"
+    },
+    {
+     "id": 3529,
+     "slot": 8,
+     "name": "太阳"
+    },
+    {
+     "id": 3530,
+     "slot": 9,
+     "name": "高塔"
+    },
+    {
+     "id": 5003,
+     "slot": 10,
+     "name": "反异或01串"
+    }
+   ]
+  },
+  {
+   "id": 3873,
+   "name": "第十四届蓝桥杯大赛软件赛省赛Java 大学 C 组",
+   "subjectCode": 3,
+   "jie": 14,
+   "year": 2023,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3873/",
+   "problems": [
+    {
+     "id": 3493,
+     "slot": 1,
+     "name": "求和"
+    },
+    {
+     "id": 2928,
+     "slot": 2,
+     "name": "分糖果"
+    },
+    {
+     "id": 3518,
+     "slot": 3,
+     "name": "三国游戏"
+    },
+    {
+     "id": 3532,
+     "slot": 4,
+     "name": "平均"
+    },
+    {
+     "id": 3519,
+     "slot": 5,
+     "name": "填充"
+    },
+    {
+     "id": 3533,
+     "slot": 6,
+     "name": "棋盘"
+    },
+    {
+     "id": 3521,
+     "slot": 7,
+     "name": "子矩阵"
+    },
+    {
+     "id": 3525,
+     "slot": 8,
+     "name": "公因数匹配"
+    },
+    {
+     "id": 3524,
+     "slot": 9,
+     "name": "异或和之差"
+    },
+    {
+     "id": 3529,
+     "slot": 10,
+     "name": "太阳"
+    }
+   ]
+  },
+  {
+   "id": 3872,
+   "name": "第十四届蓝桥杯大赛软件赛省赛Java 大学 B 组",
+   "subjectCode": 3,
+   "jie": 14,
+   "year": 2023,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3872/",
+   "problems": [
+    {
+     "id": 3499,
+     "slot": 1,
+     "name": "幸运数字"
+    },
+    {
+     "id": 3535,
+     "slot": 2,
+     "name": "数组分割"
+    },
+    {
+     "id": 3536,
+     "slot": 3,
+     "name": "矩形总面积"
+    },
+    {
+     "id": 4985,
+     "slot": 4,
+     "name": "蜗牛"
+    },
+    {
+     "id": 3538,
+     "slot": 5,
+     "name": "合并区域"
+    },
+    {
+     "id": 3539,
+     "slot": 6,
+     "name": "买二赠一"
+    },
+    {
+     "id": 3540,
+     "slot": 7,
+     "name": "合并石子"
+    },
+    {
+     "id": 3541,
+     "slot": 8,
+     "name": "最大开支"
+    },
+    {
+     "id": 3542,
+     "slot": 9,
+     "name": "魔法阵"
+    },
+    {
+     "id": 3500,
+     "slot": 10,
+     "name": "阶乘求和"
+    }
+   ]
+  },
+  {
+   "id": 3871,
+   "name": "第十四届蓝桥杯大赛软件赛省赛Java 大学 A 组",
+   "subjectCode": 3,
+   "jie": 14,
+   "year": 2023,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3871/",
+   "problems": [
+    {
+     "id": 2408,
+     "slot": 1,
+     "name": "特殊日期"
+    },
+    {
+     "id": 3552,
+     "slot": 2,
+     "name": "与或异或"
+    },
+    {
+     "id": 3532,
+     "slot": 3,
+     "name": "平均"
+    },
+    {
+     "id": 3533,
+     "slot": 4,
+     "name": "棋盘"
+    },
+    {
+     "id": 3522,
+     "slot": 5,
+     "name": "互质数的个数"
+    },
+    {
+     "id": 3527,
+     "slot": 6,
+     "name": "阶乘的和"
+    },
+    {
+     "id": 3534,
+     "slot": 7,
+     "name": "小蓝的旅行计划"
+    },
+    {
+     "id": 3529,
+     "slot": 8,
+     "name": "太阳"
+    },
+    {
+     "id": 3530,
+     "slot": 9,
+     "name": "高塔"
+    },
+    {
+     "id": 5003,
+     "slot": 10,
+     "name": "反异或01串"
+    }
+   ]
+  },
+  {
+   "id": 3928,
+   "name": "第十四届蓝桥杯大赛软件赛省赛Python 研究生组",
+   "subjectCode": 2,
+   "jie": 14,
+   "year": 2023,
+   "stage": "省赛",
+   "lang": "Python",
+   "group": "研究生组",
+   "url": "https://www.lanqiao.cn/paper/3928/",
+   "problems": [
+    {
+     "id": 3494,
+     "slot": 1,
+     "name": "工作时长"
+    },
+    {
+     "id": 2928,
+     "slot": 2,
+     "name": "分糖果"
+    },
+    {
+     "id": 3519,
+     "slot": 3,
+     "name": "填充"
+    },
+    {
+     "id": 3522,
+     "slot": 4,
+     "name": "互质数的个数"
+    },
+    {
+     "id": 3527,
+     "slot": 5,
+     "name": "阶乘的和"
+    },
+    {
+     "id": 3525,
+     "slot": 6,
+     "name": "公因数匹配"
+    },
+    {
+     "id": 3534,
+     "slot": 7,
+     "name": "小蓝的旅行计划"
+    },
+    {
+     "id": 3526,
+     "slot": 8,
+     "name": "子树的大小"
+    },
+    {
+     "id": 3530,
+     "slot": 9,
+     "name": "高塔"
+    },
+    {
+     "id": 5003,
+     "slot": 10,
+     "name": "反异或01串"
+    }
+   ]
+  },
+  {
+   "id": 3927,
+   "name": "第十四届蓝桥杯大赛软件赛省赛Python 大学 C 组",
+   "subjectCode": 2,
+   "jie": 14,
+   "year": 2023,
+   "stage": "省赛",
+   "lang": "Python",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3927/",
+   "problems": [
+    {
+     "id": 3493,
+     "slot": 1,
+     "name": "求和"
+    },
+    {
+     "id": 2928,
+     "slot": 2,
+     "name": "分糖果"
+    },
+    {
+     "id": 3518,
+     "slot": 3,
+     "name": "三国游戏"
+    },
+    {
+     "id": 3532,
+     "slot": 4,
+     "name": "平均"
+    },
+    {
+     "id": 3519,
+     "slot": 5,
+     "name": "填充"
+    },
+    {
+     "id": 3533,
+     "slot": 6,
+     "name": "棋盘"
+    },
+    {
+     "id": 3520,
+     "slot": 7,
+     "name": "翻转"
+    },
+    {
+     "id": 3524,
+     "slot": 8,
+     "name": "异或和之差"
+    },
+    {
+     "id": 3534,
+     "slot": 9,
+     "name": "小蓝的旅行计划"
+    },
+    {
+     "id": 3528,
+     "slot": 10,
+     "name": "奇怪的数"
+    }
+   ]
+  },
+  {
+   "id": 3926,
+   "name": "第十四届蓝桥杯大赛软件赛省赛Python 大学 B 组",
+   "subjectCode": 2,
+   "jie": 14,
+   "year": 2023,
+   "stage": "省赛",
+   "lang": "Python",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3926/",
+   "problems": [
+    {
+     "id": 3496,
+     "slot": 1,
+     "name": "2023"
+    },
+    {
+     "id": 3501,
+     "slot": 2,
+     "name": "硬币兑换"
+    },
+    {
+     "id": 3543,
+     "slot": 3,
+     "name": "松散子序列"
+    },
+    {
+     "id": 3544,
+     "slot": 4,
+     "name": "管道"
+    },
+    {
+     "id": 3545,
+     "slot": 5,
+     "name": "保险箱"
+    },
+    {
+     "id": 3546,
+     "slot": 6,
+     "name": "树上选点"
+    },
+    {
+     "id": 3547,
+     "slot": 7,
+     "name": "T字消除"
+    },
+    {
+     "id": 3548,
+     "slot": 8,
+     "name": "独一无二"
+    },
+    {
+     "id": 3549,
+     "slot": 9,
+     "name": "异或和"
+    },
+    {
+     "id": 3550,
+     "slot": 10,
+     "name": "混乱的数组"
+    }
+   ]
+  },
+  {
+   "id": 3925,
+   "name": "第十四届蓝桥杯大赛软件赛省赛Python 大学 A 组",
+   "subjectCode": 2,
+   "jie": 14,
+   "year": 2023,
+   "stage": "省赛",
+   "lang": "Python",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3925/",
+   "problems": [
+    {
+     "id": 2408,
+     "slot": 1,
+     "name": "特殊日期"
+    },
+    {
+     "id": 2928,
+     "slot": 2,
+     "name": "分糖果"
+    },
+    {
+     "id": 3518,
+     "slot": 3,
+     "name": "三国游戏"
+    },
+    {
+     "id": 3532,
+     "slot": 4,
+     "name": "平均"
+    },
+    {
+     "id": 3520,
+     "slot": 5,
+     "name": "翻转"
+    },
+    {
+     "id": 3521,
+     "slot": 6,
+     "name": "子矩阵"
+    },
+    {
+     "id": 3527,
+     "slot": 7,
+     "name": "阶乘的和"
+    },
+    {
+     "id": 3528,
+     "slot": 8,
+     "name": "奇怪的数"
+    },
+    {
+     "id": 3526,
+     "slot": 9,
+     "name": "子树的大小"
+    },
+    {
+     "id": 5003,
+     "slot": 10,
+     "name": "反异或01串"
+    }
+   ]
+  },
+  {
+   "id": 3820,
+   "name": "第十四届蓝桥杯大赛软件赛省赛C/C++ 研究生组",
+   "subjectCode": 1,
+   "jie": 14,
+   "year": 2023,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "研究生组",
+   "url": "https://www.lanqiao.cn/paper/3820/",
+   "problems": [
+    {
+     "id": 3494,
+     "slot": 1,
+     "name": "工作时长"
+    },
+    {
+     "id": 3552,
+     "slot": 2,
+     "name": "与或异或"
+    },
+    {
+     "id": 3520,
+     "slot": 3,
+     "name": "翻转"
+    },
+    {
+     "id": 3527,
+     "slot": 4,
+     "name": "阶乘的和"
+    },
+    {
+     "id": 3525,
+     "slot": 5,
+     "name": "公因数匹配"
+    },
+    {
+     "id": 3528,
+     "slot": 6,
+     "name": "奇怪的数"
+    },
+    {
+     "id": 3529,
+     "slot": 7,
+     "name": "太阳"
+    },
+    {
+     "id": 3526,
+     "slot": 8,
+     "name": "子树的大小"
+    },
+    {
+     "id": 3530,
+     "slot": 9,
+     "name": "高塔"
+    },
+    {
+     "id": 5003,
+     "slot": 10,
+     "name": "反异或01串"
+    }
+   ]
+  },
+  {
+   "id": 3819,
+   "name": "第十四届蓝桥杯大赛软件赛省赛C/C++ 大学 C 组",
+   "subjectCode": 1,
+   "jie": 14,
+   "year": 2023,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3819/",
+   "problems": [
+    {
+     "id": 3493,
+     "slot": 1,
+     "name": "求和"
+    },
+    {
+     "id": 3494,
+     "slot": 2,
+     "name": "工作时长"
+    },
+    {
+     "id": 3518,
+     "slot": 3,
+     "name": "三国游戏"
+    },
+    {
+     "id": 3519,
+     "slot": 4,
+     "name": "填充"
+    },
+    {
+     "id": 3520,
+     "slot": 5,
+     "name": "翻转"
+    },
+    {
+     "id": 3521,
+     "slot": 6,
+     "name": "子矩阵"
+    },
+    {
+     "id": 3522,
+     "slot": 7,
+     "name": "互质数的个数"
+    },
+    {
+     "id": 3524,
+     "slot": 8,
+     "name": "异或和之差"
+    },
+    {
+     "id": 3525,
+     "slot": 9,
+     "name": "公因数匹配"
+    },
+    {
+     "id": 3526,
+     "slot": 10,
+     "name": "子树的大小"
+    }
+   ]
+  },
+  {
+   "id": 3818,
+   "name": "第十四届蓝桥杯大赛软件赛省赛C/C++ 大学 B 组",
+   "subjectCode": 1,
+   "jie": 14,
+   "year": 2023,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3818/",
+   "problems": [
+    {
+     "id": 3492,
+     "slot": 1,
+     "name": "日期统计"
+    },
+    {
+     "id": 3498,
+     "slot": 2,
+     "name": "01串的熵"
+    },
+    {
+     "id": 3510,
+     "slot": 3,
+     "name": "冶炼金属"
+    },
+    {
+     "id": 3511,
+     "slot": 4,
+     "name": "飞机降落"
+    },
+    {
+     "id": 3512,
+     "slot": 5,
+     "name": "接龙数列"
+    },
+    {
+     "id": 3513,
+     "slot": 6,
+     "name": "岛屿个数"
+    },
+    {
+     "id": 3514,
+     "slot": 7,
+     "name": "子串简写"
+    },
+    {
+     "id": 3515,
+     "slot": 8,
+     "name": "整数删除"
+    },
+    {
+     "id": 3516,
+     "slot": 9,
+     "name": "景区导游"
+    },
+    {
+     "id": 3517,
+     "slot": 10,
+     "name": "砍树"
+    }
+   ]
+  },
+  {
+   "id": 3817,
+   "name": "第十四届蓝桥杯大赛软件赛省赛C/C++ 大学 A 组",
+   "subjectCode": 1,
+   "jie": 14,
+   "year": 2023,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3817/",
+   "problems": [
+    {
+     "id": 3491,
+     "slot": 1,
+     "name": "幸运数"
+    },
+    {
+     "id": 3497,
+     "slot": 2,
+     "name": "有奖问答"
+    },
+    {
+     "id": 3213,
+     "slot": 3,
+     "name": "平方差"
+    },
+    {
+     "id": 3503,
+     "slot": 4,
+     "name": "更小的数"
+    },
+    {
+     "id": 3504,
+     "slot": 5,
+     "name": "颜色平衡树"
+    },
+    {
+     "id": 3505,
+     "slot": 6,
+     "name": "买瓜"
+    },
+    {
+     "id": 3506,
+     "slot": 7,
+     "name": "网络稳定性"
+    },
+    {
+     "id": 3507,
+     "slot": 8,
+     "name": "异或和之和"
+    },
+    {
+     "id": 3508,
+     "slot": 9,
+     "name": "像素放置"
+    },
+    {
+     "id": 3509,
+     "slot": 10,
+     "name": "翻转硬币"
+    }
+   ]
+  },
+  {
+   "id": 4109,
+   "name": "第十四届蓝桥杯大赛软件赛国赛Java大学研究生组",
+   "subjectCode": 3,
+   "jie": 14,
+   "year": 2023,
+   "stage": "国赛",
+   "lang": "Java",
+   "group": "研究生组",
+   "url": "https://www.lanqiao.cn/paper/4109/",
+   "problems": [
+    {
+     "id": 17128,
+     "slot": 1,
+     "name": "X质数"
+    },
+    {
+     "id": 17122,
+     "slot": 2,
+     "name": "钉板上的正方形"
+    },
+    {
+     "id": 17151,
+     "slot": 3,
+     "name": "整数变换"
+    },
+    {
+     "id": 17130,
+     "slot": 4,
+     "name": "最大算式"
+    },
+    {
+     "id": 17123,
+     "slot": 5,
+     "name": "躲炮弹"
+    },
+    {
+     "id": 17152,
+     "slot": 6,
+     "name": "最大区间"
+    },
+    {
+     "id": 17124,
+     "slot": 7,
+     "name": "彩色二叉树"
+    },
+    {
+     "id": 17125,
+     "slot": 8,
+     "name": "连续数组"
+    },
+    {
+     "id": 17119,
+     "slot": 9,
+     "name": "质数排序"
+    },
+    {
+     "id": 17141,
+     "slot": 10,
+     "name": "最长同类子串"
+    }
+   ]
+  },
+  {
+   "id": 4108,
+   "name": "第十四届蓝桥杯大赛软件赛国赛Java大学C组",
+   "subjectCode": 3,
+   "jie": 14,
+   "year": 2023,
+   "stage": "国赛",
+   "lang": "Java",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/4108/",
+   "problems": [
+    {
+     "id": 17113,
+     "slot": 1,
+     "name": "跑步计划"
+    },
+    {
+     "id": 17121,
+     "slot": 2,
+     "name": "混乘数字"
+    },
+    {
+     "id": 17151,
+     "slot": 3,
+     "name": "整数变换"
+    },
+    {
+     "id": 17115,
+     "slot": 4,
+     "name": "定时任务"
+    },
+    {
+     "id": 17116,
+     "slot": 5,
+     "name": "2023"
+    },
+    {
+     "id": 17130,
+     "slot": 6,
+     "name": "最大算式"
+    },
+    {
+     "id": 17117,
+     "slot": 7,
+     "name": "火车运输"
+    },
+    {
+     "id": 17118,
+     "slot": 8,
+     "name": "走方格"
+    },
+    {
+     "id": 17124,
+     "slot": 9,
+     "name": "彩色二叉树"
+    },
+    {
+     "id": 17126,
+     "slot": 10,
+     "name": "单词分类"
+    }
+   ]
+  },
+  {
+   "id": 4107,
+   "name": "第十四届蓝桥杯大赛软件赛国赛Java大学B组",
+   "subjectCode": 3,
+   "jie": 14,
+   "year": 2023,
+   "stage": "国赛",
+   "lang": "Java",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/4107/",
+   "problems": [
+    {
+     "id": 17132,
+     "slot": 1,
+     "name": "互质"
+    },
+    {
+     "id": 17133,
+     "slot": 2,
+     "name": "逆元"
+    },
+    {
+     "id": 17134,
+     "slot": 3,
+     "name": "玩具"
+    },
+    {
+     "id": 17135,
+     "slot": 4,
+     "name": "不完整的算式"
+    },
+    {
+     "id": 17136,
+     "slot": 5,
+     "name": "星球"
+    },
+    {
+     "id": 17137,
+     "slot": 6,
+     "name": "序列"
+    },
+    {
+     "id": 17138,
+     "slot": 7,
+     "name": "电动车"
+    },
+    {
+     "id": 6251,
+     "slot": 8,
+     "name": "游戏"
+    },
+    {
+     "id": 17139,
+     "slot": 9,
+     "name": "非对称二叉树"
+    },
+    {
+     "id": 17140,
+     "slot": 10,
+     "name": "数和游戏"
+    }
+   ]
+  },
+  {
+   "id": 4106,
+   "name": "第十四届蓝桥杯大赛软件赛国赛Java大学A组",
+   "subjectCode": 3,
+   "jie": 14,
+   "year": 2023,
+   "stage": "国赛",
+   "lang": "Java",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/4106/",
+   "problems": [
+    {
+     "id": 17128,
+     "slot": 1,
+     "name": "X质数"
+    },
+    {
+     "id": 17114,
+     "slot": 2,
+     "name": "残缺的数字"
+    },
+    {
+     "id": 17151,
+     "slot": 3,
+     "name": "整数变换"
+    },
+    {
+     "id": 17130,
+     "slot": 4,
+     "name": "最大算式"
+    },
+    {
+     "id": 17123,
+     "slot": 5,
+     "name": "躲炮弹"
+    },
+    {
+     "id": 17131,
+     "slot": 6,
+     "name": "等腰三角形"
+    },
+    {
+     "id": 17125,
+     "slot": 7,
+     "name": "连续数组"
+    },
+    {
+     "id": 17119,
+     "slot": 8,
+     "name": "质数排序"
+    },
+    {
+     "id": 17126,
+     "slot": 9,
+     "name": "单词分类"
+    },
+    {
+     "id": 17127,
+     "slot": 10,
+     "name": "游戏的得分"
+    }
+   ]
+  },
+  {
+   "id": 4113,
+   "name": "第十四届蓝桥杯大赛软件赛国赛Python研究生组",
+   "subjectCode": 2,
+   "jie": 14,
+   "year": 2023,
+   "stage": "国赛",
+   "lang": "Python",
+   "group": "研究生组",
+   "url": "https://www.lanqiao.cn/paper/4113/",
+   "problems": [
+    {
+     "id": 17128,
+     "slot": 1,
+     "name": "X质数"
+    },
+    {
+     "id": 17122,
+     "slot": 2,
+     "name": "钉板上的正方形"
+    },
+    {
+     "id": 17151,
+     "slot": 3,
+     "name": "整数变换"
+    },
+    {
+     "id": 17117,
+     "slot": 4,
+     "name": "火车运输"
+    },
+    {
+     "id": 17152,
+     "slot": 5,
+     "name": "最大区间"
+    },
+    {
+     "id": 17131,
+     "slot": 6,
+     "name": "等腰三角形"
+    },
+    {
+     "id": 17125,
+     "slot": 7,
+     "name": "连续数组"
+    },
+    {
+     "id": 17119,
+     "slot": 8,
+     "name": "质数排序"
+    },
+    {
+     "id": 17120,
+     "slot": 9,
+     "name": "选段排序"
+    },
+    {
+     "id": 17141,
+     "slot": 10,
+     "name": "最长同类子串"
+    }
+   ]
+  },
+  {
+   "id": 4112,
+   "name": "第十四届蓝桥杯大赛软件赛国赛Python大学C组",
+   "subjectCode": 2,
+   "jie": 14,
+   "year": 2023,
+   "stage": "国赛",
+   "lang": "Python",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/4112/",
+   "problems": [
+    {
+     "id": 17113,
+     "slot": 1,
+     "name": "跑步计划"
+    },
+    {
+     "id": 17121,
+     "slot": 2,
+     "name": "混乘数字"
+    },
+    {
+     "id": 17151,
+     "slot": 3,
+     "name": "整数变换"
+    },
+    {
+     "id": 17115,
+     "slot": 4,
+     "name": "定时任务"
+    },
+    {
+     "id": 17116,
+     "slot": 5,
+     "name": "2023"
+    },
+    {
+     "id": 17130,
+     "slot": 6,
+     "name": "最大算式"
+    },
+    {
+     "id": 17123,
+     "slot": 7,
+     "name": "躲炮弹"
+    },
+    {
+     "id": 17118,
+     "slot": 8,
+     "name": "走方格"
+    },
+    {
+     "id": 17131,
+     "slot": 9,
+     "name": "等腰三角形"
+    },
+    {
+     "id": 17126,
+     "slot": 10,
+     "name": "单词分类"
+    }
+   ]
+  },
+  {
+   "id": 4111,
+   "name": "第十四届蓝桥杯大赛软件赛国赛Python大学B组",
+   "subjectCode": 2,
+   "jie": 14,
+   "year": 2023,
+   "stage": "国赛",
+   "lang": "Python",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/4111/",
+   "problems": [
+    {
+     "id": 17142,
+     "slot": 1,
+     "name": "弹珠堆放"
+    },
+    {
+     "id": 17143,
+     "slot": 2,
+     "name": "划分"
+    },
+    {
+     "id": 17144,
+     "slot": 3,
+     "name": "偶串"
+    },
+    {
+     "id": 17145,
+     "slot": 4,
+     "name": "交易账本"
+    },
+    {
+     "id": 17146,
+     "slot": 5,
+     "name": "背包问题"
+    },
+    {
+     "id": 18427,
+     "slot": 6,
+     "name": "翻转"
+    },
+    {
+     "id": 17147,
+     "slot": 7,
+     "name": "最大阶梯"
+    },
+    {
+     "id": 17148,
+     "slot": 8,
+     "name": "最长回文前后缀"
+    },
+    {
+     "id": 17149,
+     "slot": 9,
+     "name": "贸易航线"
+    },
+    {
+     "id": 17150,
+     "slot": 10,
+     "name": "困局"
+    }
+   ]
+  },
+  {
+   "id": 4110,
+   "name": "第十四届蓝桥杯大赛软件赛国赛Python大学A组",
+   "subjectCode": 2,
+   "jie": 14,
+   "year": 2023,
+   "stage": "国赛",
+   "lang": "Python",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/4110/",
+   "problems": [
+    {
+     "id": 17113,
+     "slot": 1,
+     "name": "跑步计划"
+    },
+    {
+     "id": 17114,
+     "slot": 2,
+     "name": "残缺的数字"
+    },
+    {
+     "id": 17151,
+     "slot": 3,
+     "name": "整数变换"
+    },
+    {
+     "id": 17116,
+     "slot": 4,
+     "name": "2023"
+    },
+    {
+     "id": 17117,
+     "slot": 5,
+     "name": "火车运输"
+    },
+    {
+     "id": 17118,
+     "slot": 6,
+     "name": "走方格"
+    },
+    {
+     "id": 17131,
+     "slot": 7,
+     "name": "等腰三角形"
+    },
+    {
+     "id": 17124,
+     "slot": 8,
+     "name": "彩色二叉树"
+    },
+    {
+     "id": 17120,
+     "slot": 9,
+     "name": "选段排序"
+    },
+    {
+     "id": 17141,
+     "slot": 10,
+     "name": "最长同类子串"
+    }
+   ]
+  },
+  {
+   "id": 4105,
+   "name": "第十四届蓝桥杯大赛软件赛国赛C/C++研究生组",
+   "subjectCode": 1,
+   "jie": 14,
+   "year": 2023,
+   "stage": "国赛",
+   "lang": "C/C++",
+   "group": "研究生组",
+   "url": "https://www.lanqiao.cn/paper/4105/",
+   "problems": [
+    {
+     "id": 17121,
+     "slot": 1,
+     "name": "混乘数字"
+    },
+    {
+     "id": 17122,
+     "slot": 2,
+     "name": "钉板上的正方形"
+    },
+    {
+     "id": 17151,
+     "slot": 3,
+     "name": "整数变换"
+    },
+    {
+     "id": 17123,
+     "slot": 4,
+     "name": "躲炮弹"
+    },
+    {
+     "id": 17152,
+     "slot": 5,
+     "name": "最大区间"
+    },
+    {
+     "id": 17124,
+     "slot": 6,
+     "name": "彩色二叉树"
+    },
+    {
+     "id": 17125,
+     "slot": 7,
+     "name": "连续数组"
+    },
+    {
+     "id": 17126,
+     "slot": 8,
+     "name": "单词分类"
+    },
+    {
+     "id": 17120,
+     "slot": 9,
+     "name": "选段排序"
+    },
+    {
+     "id": 17127,
+     "slot": 10,
+     "name": "游戏的得分"
+    }
+   ]
+  },
+  {
+   "id": 4104,
+   "name": "第十四届蓝桥杯大赛软件赛国赛C/C++大学C组",
+   "subjectCode": 1,
+   "jie": 14,
+   "year": 2023,
+   "stage": "国赛",
+   "lang": "C/C++",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/4104/",
+   "problems": [
+    {
+     "id": 17113,
+     "slot": 1,
+     "name": "跑步计划"
+    },
+    {
+     "id": 17114,
+     "slot": 2,
+     "name": "残缺的数字"
+    },
+    {
+     "id": 17151,
+     "slot": 3,
+     "name": "整数变换"
+    },
+    {
+     "id": 17115,
+     "slot": 4,
+     "name": "定时任务"
+    },
+    {
+     "id": 17116,
+     "slot": 5,
+     "name": "2023"
+    },
+    {
+     "id": 17117,
+     "slot": 6,
+     "name": "火车运输"
+    },
+    {
+     "id": 17118,
+     "slot": 7,
+     "name": "走方格"
+    },
+    {
+     "id": 17152,
+     "slot": 8,
+     "name": "最大区间"
+    },
+    {
+     "id": 17119,
+     "slot": 9,
+     "name": "质数排序"
+    },
+    {
+     "id": 17120,
+     "slot": 10,
+     "name": "选段排序"
+    }
+   ]
+  },
+  {
+   "id": 4103,
+   "name": "第十四届蓝桥杯大赛软件赛国赛C/C++ 大学 B 组",
+   "subjectCode": 1,
+   "jie": 14,
+   "year": 2023,
+   "stage": "国赛",
+   "lang": "C/C++",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/4103/",
+   "problems": [
+    {
+     "id": 17104,
+     "slot": 1,
+     "name": "子2023"
+    },
+    {
+     "id": 17105,
+     "slot": 2,
+     "name": "双子数"
+    },
+    {
+     "id": 17153,
+     "slot": 3,
+     "name": "班级活动"
+    },
+    {
+     "id": 17106,
+     "slot": 4,
+     "name": "合并数列"
+    },
+    {
+     "id": 17107,
+     "slot": 5,
+     "name": "数三角"
+    },
+    {
+     "id": 17108,
+     "slot": 6,
+     "name": "删边问题"
+    },
+    {
+     "id": 17109,
+     "slot": 7,
+     "name": "AB路线"
+    },
+    {
+     "id": 17110,
+     "slot": 8,
+     "name": "抓娃娃"
+    },
+    {
+     "id": 17111,
+     "slot": 9,
+     "name": "拼数字"
+    },
+    {
+     "id": 17112,
+     "slot": 10,
+     "name": "逃跑"
+    }
+   ]
+  },
+  {
+   "id": 4102,
+   "name": "第十四届蓝桥杯大赛软件赛国赛C/C++ 大学 A 组",
+   "subjectCode": 1,
+   "jie": 14,
+   "year": 2023,
+   "stage": "国赛",
+   "lang": "C/C++",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/4102/",
+   "problems": [
+    {
+     "id": 17094,
+     "slot": 1,
+     "name": "圆上的连线"
+    },
+    {
+     "id": 17095,
+     "slot": 2,
+     "name": "2023次方"
+    },
+    {
+     "id": 17096,
+     "slot": 3,
+     "name": "切割"
+    },
+    {
+     "id": 17097,
+     "slot": 4,
+     "name": "XYZ"
+    },
+    {
+     "id": 17098,
+     "slot": 5,
+     "name": "第K小的和"
+    },
+    {
+     "id": 17099,
+     "slot": 6,
+     "name": "相连的边"
+    },
+    {
+     "id": 17100,
+     "slot": 7,
+     "name": "01游戏"
+    },
+    {
+     "id": 17101,
+     "slot": 8,
+     "name": "子串"
+    },
+    {
+     "id": 17102,
+     "slot": 9,
+     "name": "树上的路径"
+    },
+    {
+     "id": 17103,
+     "slot": 10,
+     "name": "迷宫探险"
+    }
+   ]
+  },
+  {
+   "id": 3877,
+   "name": "第十三届蓝桥杯大赛软件赛省赛Java 大学 C 组",
+   "subjectCode": 3,
+   "jie": 13,
+   "year": 2022,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3877/",
+   "problems": [
+    {
+     "id": 2118,
+     "slot": 1,
+     "name": "排列字母"
+    },
+    {
+     "id": 2119,
+     "slot": 2,
+     "name": "特殊时间"
+    },
+    {
+     "id": 2120,
+     "slot": 3,
+     "name": "纸张尺寸"
+    },
+    {
+     "id": 3493,
+     "slot": 4,
+     "name": "求和"
+    },
+    {
+     "id": 2154,
+     "slot": 5,
+     "name": "矩形拼接"
+    },
+    {
+     "id": 2081,
+     "slot": 6,
+     "name": "选数异或"
+    },
+    {
+     "id": 2133,
+     "slot": 7,
+     "name": "GCD"
+    },
+    {
+     "id": 2097,
+     "slot": 8,
+     "name": "青蛙过河"
+    },
+    {
+     "id": 2139,
+     "slot": 9,
+     "name": "因数平方和"
+    },
+    {
+     "id": 2088,
+     "slot": 10,
+     "name": "最长不下降子序列"
+    }
+   ]
+  },
+  {
+   "id": 3876,
+   "name": "第十三届蓝桥杯大赛软件赛省赛Java 大学 B 组",
+   "subjectCode": 3,
+   "jie": 13,
+   "year": 2022,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3876/",
+   "problems": [
+    {
+     "id": 2140,
+     "slot": 1,
+     "name": "星期计算"
+    },
+    {
+     "id": 2141,
+     "slot": 2,
+     "name": "山"
+    },
+    {
+     "id": 2142,
+     "slot": 3,
+     "name": "字符统计"
+    },
+    {
+     "id": 2143,
+     "slot": 4,
+     "name": "最少刷题数"
+    },
+    {
+     "id": 2145,
+     "slot": 5,
+     "name": "求阶乘"
+    },
+    {
+     "id": 2485,
+     "slot": 6,
+     "name": "最大子矩阵"
+    },
+    {
+     "id": 2148,
+     "slot": 7,
+     "name": "数组切分"
+    },
+    {
+     "id": 2150,
+     "slot": 8,
+     "name": "回忆迷宫"
+    },
+    {
+     "id": 2152,
+     "slot": 9,
+     "name": "红绿灯"
+    },
+    {
+     "id": 2153,
+     "slot": 10,
+     "name": "拉箱子"
+    }
+   ]
+  },
+  {
+   "id": 3875,
+   "name": "第十三届蓝桥杯大赛软件赛省赛Java 大学 A 组",
+   "subjectCode": 3,
+   "jie": 13,
+   "year": 2022,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3875/",
+   "problems": [
+    {
+     "id": 2060,
+     "slot": 1,
+     "name": "裁纸刀"
+    },
+    {
+     "id": 2131,
+     "slot": 2,
+     "name": "寻找整数"
+    },
+    {
+     "id": 3493,
+     "slot": 3,
+     "name": "求和"
+    },
+    {
+     "id": 2133,
+     "slot": 4,
+     "name": "GCD"
+    },
+    {
+     "id": 2134,
+     "slot": 5,
+     "name": "蜂巢"
+    },
+    {
+     "id": 2137,
+     "slot": 6,
+     "name": "全排列的价值"
+    },
+    {
+     "id": 2097,
+     "slot": 7,
+     "name": "青蛙过河"
+    },
+    {
+     "id": 2139,
+     "slot": 8,
+     "name": "因数平方和"
+    },
+    {
+     "id": 2138,
+     "slot": 9,
+     "name": "最优清零方案"
+    },
+    {
+     "id": 2094,
+     "slot": 10,
+     "name": "推导部分和"
+    }
+   ]
+  },
+  {
+   "id": 3931,
+   "name": "第十三届蓝桥杯大赛软件赛省赛Python 大学 C 组",
+   "subjectCode": 2,
+   "jie": 13,
+   "year": 2022,
+   "stage": "省赛",
+   "lang": "Python",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3931/",
+   "problems": [
+    {
+     "id": 2118,
+     "slot": 1,
+     "name": "排列字母"
+    },
+    {
+     "id": 2119,
+     "slot": 2,
+     "name": "特殊时间"
+    },
+    {
+     "id": 2120,
+     "slot": 3,
+     "name": "纸张尺寸"
+    },
+    {
+     "id": 2122,
+     "slot": 4,
+     "name": "数位排序"
+    },
+    {
+     "id": 2154,
+     "slot": 5,
+     "name": "矩形拼接"
+    },
+    {
+     "id": 2133,
+     "slot": 6,
+     "name": "GCD"
+    },
+    {
+     "id": 2134,
+     "slot": 7,
+     "name": "蜂巢"
+    },
+    {
+     "id": 2128,
+     "slot": 8,
+     "name": "重新排序"
+    },
+    {
+     "id": 2097,
+     "slot": 9,
+     "name": "青蛙过河"
+    },
+    {
+     "id": 2139,
+     "slot": 10,
+     "name": "因数平方和"
+    }
+   ]
+  },
+  {
+   "id": 3930,
+   "name": "第十三届蓝桥杯大赛软件赛省赛Python 大学 B 组",
+   "subjectCode": 2,
+   "jie": 13,
+   "year": 2022,
+   "stage": "省赛",
+   "lang": "Python",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3930/",
+   "problems": [
+    {
+     "id": 2118,
+     "slot": 1,
+     "name": "排列字母"
+    },
+    {
+     "id": 2131,
+     "slot": 2,
+     "name": "寻找整数"
+    },
+    {
+     "id": 2120,
+     "slot": 3,
+     "name": "纸张尺寸"
+    },
+    {
+     "id": 2122,
+     "slot": 4,
+     "name": "数位排序"
+    },
+    {
+     "id": 2134,
+     "slot": 5,
+     "name": "蜂巢"
+    },
+    {
+     "id": 2127,
+     "slot": 6,
+     "name": "消除游戏"
+    },
+    {
+     "id": 2137,
+     "slot": 7,
+     "name": "全排列的价值"
+    },
+    {
+     "id": 2129,
+     "slot": 8,
+     "name": "技能升级"
+    },
+    {
+     "id": 2088,
+     "slot": 9,
+     "name": "最长不下降子序列"
+    },
+    {
+     "id": 2138,
+     "slot": 10,
+     "name": "最优清零方案"
+    }
+   ]
+  },
+  {
+   "id": 3929,
+   "name": "第十三届蓝桥杯大赛软件赛省赛Python 大学 A 组",
+   "subjectCode": 2,
+   "jie": 13,
+   "year": 2022,
+   "stage": "省赛",
+   "lang": "Python",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3929/",
+   "problems": [
+    {
+     "id": 2060,
+     "slot": 1,
+     "name": "裁纸刀"
+    },
+    {
+     "id": 2131,
+     "slot": 2,
+     "name": "寻找整数"
+    },
+    {
+     "id": 2155,
+     "slot": 3,
+     "name": "质因数个数"
+    },
+    {
+     "id": 2154,
+     "slot": 4,
+     "name": "矩形拼接"
+    },
+    {
+     "id": 2127,
+     "slot": 5,
+     "name": "消除游戏"
+    },
+    {
+     "id": 2128,
+     "slot": 6,
+     "name": "重新排序"
+    },
+    {
+     "id": 2137,
+     "slot": 7,
+     "name": "全排列的价值"
+    },
+    {
+     "id": 2088,
+     "slot": 8,
+     "name": "最长不下降子序列"
+    },
+    {
+     "id": 2138,
+     "slot": 9,
+     "name": "最优清零方案"
+    },
+    {
+     "id": 2090,
+     "slot": 10,
+     "name": "数的拆分"
+    }
+   ]
+  },
+  {
+   "id": 3823,
+   "name": "第十三届蓝桥杯大赛软件赛省赛C/C++ 大学 C 组",
+   "subjectCode": 1,
+   "jie": 13,
+   "year": 2022,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3823/",
+   "problems": [
+    {
+     "id": 2118,
+     "slot": 1,
+     "name": "排列字母"
+    },
+    {
+     "id": 2119,
+     "slot": 2,
+     "name": "特殊时间"
+    },
+    {
+     "id": 2120,
+     "slot": 3,
+     "name": "纸张尺寸"
+    },
+    {
+     "id": 3493,
+     "slot": 4,
+     "name": "求和"
+    },
+    {
+     "id": 2122,
+     "slot": 5,
+     "name": "数位排序"
+    },
+    {
+     "id": 2081,
+     "slot": 6,
+     "name": "选数异或"
+    },
+    {
+     "id": 2127,
+     "slot": 7,
+     "name": "消除游戏"
+    },
+    {
+     "id": 2128,
+     "slot": 8,
+     "name": "重新排序"
+    },
+    {
+     "id": 2129,
+     "slot": 9,
+     "name": "技能升级"
+    },
+    {
+     "id": 2130,
+     "slot": 10,
+     "name": "重复的数"
+    }
+   ]
+  },
+  {
+   "id": 3822,
+   "name": "第十三届蓝桥杯大赛软件赛省赛C/C++ 大学 B 组",
+   "subjectCode": 1,
+   "jie": 13,
+   "year": 2022,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3822/",
+   "problems": [
+    {
+     "id": 2095,
+     "slot": 1,
+     "name": "九进制转十进制"
+    },
+    {
+     "id": 2096,
+     "slot": 2,
+     "name": "顺子日期"
+    },
+    {
+     "id": 2098,
+     "slot": 3,
+     "name": "刷题统计"
+    },
+    {
+     "id": 2107,
+     "slot": 4,
+     "name": "修剪灌木"
+    },
+    {
+     "id": 2108,
+     "slot": 5,
+     "name": "X 进制减法"
+    },
+    {
+     "id": 2109,
+     "slot": 6,
+     "name": "统计子矩阵"
+    },
+    {
+     "id": 2110,
+     "slot": 7,
+     "name": "积木画"
+    },
+    {
+     "id": 549,
+     "slot": 8,
+     "name": "扫雷"
+    },
+    {
+     "id": 2114,
+     "slot": 9,
+     "name": "李白打酒加强版"
+    },
+    {
+     "id": 2117,
+     "slot": 10,
+     "name": "砍竹子"
+    }
+   ]
+  },
+  {
+   "id": 3821,
+   "name": "第十三届蓝桥杯大赛软件赛省赛C/C++ 大学 A 组",
+   "subjectCode": 1,
+   "jie": 13,
+   "year": 2022,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3821/",
+   "problems": [
+    {
+     "id": 2060,
+     "slot": 1,
+     "name": "裁纸刀"
+    },
+    {
+     "id": 2061,
+     "slot": 2,
+     "name": "灭鼠先锋"
+    },
+    {
+     "id": 3493,
+     "slot": 3,
+     "name": "求和"
+    },
+    {
+     "id": 2081,
+     "slot": 4,
+     "name": "选数异或"
+    },
+    {
+     "id": 2085,
+     "slot": 5,
+     "name": "爬树的甲壳虫"
+    },
+    {
+     "id": 2097,
+     "slot": 6,
+     "name": "青蛙过河"
+    },
+    {
+     "id": 2088,
+     "slot": 7,
+     "name": "最长不下降子序列"
+    },
+    {
+     "id": 2089,
+     "slot": 8,
+     "name": "扫描游戏"
+    },
+    {
+     "id": 2090,
+     "slot": 9,
+     "name": "数的拆分"
+    },
+    {
+     "id": 2094,
+     "slot": 10,
+     "name": "推导部分和"
+    }
+   ]
+  },
+  {
+   "id": 3878,
+   "name": "第十三届蓝桥杯大赛软件赛决赛Java 研究生组",
+   "subjectCode": 3,
+   "jie": 13,
+   "year": 2022,
+   "stage": "决赛",
+   "lang": "Java",
+   "group": "研究生组",
+   "url": "https://www.lanqiao.cn/paper/3878/",
+   "problems": [
+    {
+     "id": 2239,
+     "slot": 1,
+     "name": "火柴棒数字"
+    },
+    {
+     "id": 2168,
+     "slot": 2,
+     "name": "排列距离"
+    },
+    {
+     "id": 2207,
+     "slot": 3,
+     "name": "斐波那契数组"
+    },
+    {
+     "id": 1006,
+     "slot": 4,
+     "name": "最大公约数"
+    },
+    {
+     "id": 2227,
+     "slot": 5,
+     "name": "点亮"
+    },
+    {
+     "id": 2176,
+     "slot": 6,
+     "name": "owo"
+    },
+    {
+     "id": 2178,
+     "slot": 7,
+     "name": "环境治理"
+    },
+    {
+     "id": 2230,
+     "slot": 8,
+     "name": "最少的1"
+    },
+    {
+     "id": 2234,
+     "slot": 9,
+     "name": "好等差数列"
+    },
+    {
+     "id": 2182,
+     "slot": 10,
+     "name": "三角序列"
+    }
+   ]
+  },
+  {
+   "id": 3881,
+   "name": "第十三届蓝桥杯大赛软件赛决赛Java 大学 C 组",
+   "subjectCode": 3,
+   "jie": 13,
+   "year": 2022,
+   "stage": "决赛",
+   "lang": "Java",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3881/",
+   "problems": [
+    {
+     "id": 2204,
+     "slot": 1,
+     "name": "斐波那契与7"
+    },
+    {
+     "id": 2205,
+     "slot": 2,
+     "name": "小蓝做实验"
+    },
+    {
+     "id": 2206,
+     "slot": 3,
+     "name": "取模"
+    },
+    {
+     "id": 2170,
+     "slot": 4,
+     "name": "内存空间"
+    },
+    {
+     "id": 2207,
+     "slot": 5,
+     "name": "斐波那契数组"
+    },
+    {
+     "id": 1006,
+     "slot": 6,
+     "name": "最大公约数"
+    },
+    {
+     "id": 2215,
+     "slot": 7,
+     "name": "交通信号"
+    },
+    {
+     "id": 2227,
+     "slot": 8,
+     "name": "点亮"
+    },
+    {
+     "id": 2213,
+     "slot": 9,
+     "name": "打折"
+    },
+    {
+     "id": 2228,
+     "slot": 10,
+     "name": "宝石收集"
+    }
+   ]
+  },
+  {
+   "id": 7640,
+   "name": "第十三届蓝桥杯大赛软件赛决赛Java 大学 B 组",
+   "subjectCode": 3,
+   "jie": 13,
+   "year": 2022,
+   "stage": "决赛",
+   "lang": "Java",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/7640/",
+   "problems": [
+    {
+     "id": 2217,
+     "slot": 1,
+     "name": "重合次数"
+    },
+    {
+     "id": 2218,
+     "slot": 2,
+     "name": "数数"
+    },
+    {
+     "id": 2219,
+     "slot": 3,
+     "name": "左移右移"
+    },
+    {
+     "id": 2220,
+     "slot": 4,
+     "name": "窗口"
+    },
+    {
+     "id": 2222,
+     "slot": 5,
+     "name": "迷宫"
+    },
+    {
+     "id": 2235,
+     "slot": 6,
+     "name": "小球称重"
+    },
+    {
+     "id": 2223,
+     "slot": 7,
+     "name": "背包与魔法"
+    },
+    {
+     "id": 2224,
+     "slot": 8,
+     "name": "修路"
+    },
+    {
+     "id": 2225,
+     "slot": 9,
+     "name": "围栏"
+    },
+    {
+     "id": 2226,
+     "slot": 10,
+     "name": "好数之和"
+    }
+   ]
+  },
+  {
+   "id": 3879,
+   "name": "第十三届蓝桥杯大赛软件赛决赛Java 大学 A 组",
+   "subjectCode": 3,
+   "jie": 13,
+   "year": 2022,
+   "stage": "决赛",
+   "lang": "Java",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3879/",
+   "problems": [
+    {
+     "id": 2239,
+     "slot": 1,
+     "name": "火柴棒数字"
+    },
+    {
+     "id": 2167,
+     "slot": 2,
+     "name": "小蓝与钥匙"
+    },
+    {
+     "id": 2170,
+     "slot": 3,
+     "name": "内存空间"
+    },
+    {
+     "id": 2207,
+     "slot": 4,
+     "name": "斐波那契数组"
+    },
+    {
+     "id": 2215,
+     "slot": 5,
+     "name": "交通信号"
+    },
+    {
+     "id": 2210,
+     "slot": 6,
+     "name": "数组个数"
+    },
+    {
+     "id": 2211,
+     "slot": 7,
+     "name": "六六大顺"
+    },
+    {
+     "id": 2179,
+     "slot": 8,
+     "name": "选素数"
+    },
+    {
+     "id": 2216,
+     "slot": 9,
+     "name": "图书借阅"
+    },
+    {
+     "id": 2192,
+     "slot": 10,
+     "name": "括号序列树"
+    }
+   ]
+  },
+  {
+   "id": 3932,
+   "name": "第十三届蓝桥杯大赛软件赛决赛Python 研究生组",
+   "subjectCode": 2,
+   "jie": 13,
+   "year": 2022,
+   "stage": "决赛",
+   "lang": "Python",
+   "group": "研究生组",
+   "url": "https://www.lanqiao.cn/paper/3932/",
+   "problems": [
+    {
+     "id": 2230,
+     "slot": 1,
+     "name": "最少的1"
+    },
+    {
+     "id": 2216,
+     "slot": 2,
+     "name": "图书借阅"
+    },
+    {
+     "id": 2241,
+     "slot": 3,
+     "name": "分石头"
+    },
+    {
+     "id": 2205,
+     "slot": 4,
+     "name": "小蓝做实验"
+    },
+    {
+     "id": 2239,
+     "slot": 5,
+     "name": "火柴棒数字"
+    },
+    {
+     "id": 2209,
+     "slot": 6,
+     "name": "近似gcd"
+    },
+    {
+     "id": 2215,
+     "slot": 7,
+     "name": "交通信号"
+    },
+    {
+     "id": 2210,
+     "slot": 8,
+     "name": "数组个数"
+    },
+    {
+     "id": 2213,
+     "slot": 9,
+     "name": "打折"
+    },
+    {
+     "id": 2228,
+     "slot": 10,
+     "name": "宝石收集"
+    }
+   ]
+  },
+  {
+   "id": 3935,
+   "name": "第十三届蓝桥杯大赛软件赛决赛Python 大学 C 组",
+   "subjectCode": 2,
+   "jie": 13,
+   "year": 2022,
+   "stage": "决赛",
+   "lang": "Python",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3935/",
+   "problems": [
+    {
+     "id": 2204,
+     "slot": 1,
+     "name": "斐波那契与7"
+    },
+    {
+     "id": 2205,
+     "slot": 2,
+     "name": "小蓝做实验"
+    },
+    {
+     "id": 2206,
+     "slot": 3,
+     "name": "取模"
+    },
+    {
+     "id": 2170,
+     "slot": 4,
+     "name": "内存空间"
+    },
+    {
+     "id": 2207,
+     "slot": 5,
+     "name": "斐波那契数组"
+    },
+    {
+     "id": 1006,
+     "slot": 6,
+     "name": "最大公约数"
+    },
+    {
+     "id": 2215,
+     "slot": 7,
+     "name": "交通信号"
+    },
+    {
+     "id": 2227,
+     "slot": 8,
+     "name": "点亮"
+    },
+    {
+     "id": 2176,
+     "slot": 9,
+     "name": "owo"
+    },
+    {
+     "id": 2228,
+     "slot": 10,
+     "name": "宝石收集"
+    }
+   ]
+  },
+  {
+   "id": 3934,
+   "name": "第十三届蓝桥杯大赛软件赛决赛Python 大学 B 组",
+   "subjectCode": 2,
+   "jie": 13,
+   "year": 2022,
+   "stage": "决赛",
+   "lang": "Python",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3934/",
+   "problems": [
+    {
+     "id": 2204,
+     "slot": 1,
+     "name": "斐波那契与7"
+    },
+    {
+     "id": 2205,
+     "slot": 2,
+     "name": "小蓝做实验"
+    },
+    {
+     "id": 2206,
+     "slot": 3,
+     "name": "取模"
+    },
+    {
+     "id": 2170,
+     "slot": 4,
+     "name": "内存空间"
+    },
+    {
+     "id": 2209,
+     "slot": 5,
+     "name": "近似gcd"
+    },
+    {
+     "id": 2215,
+     "slot": 6,
+     "name": "交通信号"
+    },
+    {
+     "id": 2227,
+     "slot": 7,
+     "name": "点亮"
+    },
+    {
+     "id": 2213,
+     "slot": 8,
+     "name": "打折"
+    },
+    {
+     "id": 2176,
+     "slot": 9,
+     "name": "owo"
+    },
+    {
+     "id": 2180,
+     "slot": 10,
+     "name": "替换字符"
+    }
+   ]
+  },
+  {
+   "id": 3933,
+   "name": "第十三届蓝桥杯大赛软件赛决赛Python 大学 A 组",
+   "subjectCode": 2,
+   "jie": 13,
+   "year": 2022,
+   "stage": "决赛",
+   "lang": "Python",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3933/",
+   "problems": [
+    {
+     "id": 2204,
+     "slot": 1,
+     "name": "斐波那契与7"
+    },
+    {
+     "id": 2239,
+     "slot": 2,
+     "name": "火柴棒数字"
+    },
+    {
+     "id": 2206,
+     "slot": 3,
+     "name": "取模"
+    },
+    {
+     "id": 1006,
+     "slot": 4,
+     "name": "最大公约数"
+    },
+    {
+     "id": 2210,
+     "slot": 5,
+     "name": "数组个数"
+    },
+    {
+     "id": 2211,
+     "slot": 6,
+     "name": "六六大顺"
+    },
+    {
+     "id": 2178,
+     "slot": 7,
+     "name": "环境治理"
+    },
+    {
+     "id": 2228,
+     "slot": 8,
+     "name": "宝石收集"
+    },
+    {
+     "id": 2216,
+     "slot": 9,
+     "name": "图书借阅"
+    },
+    {
+     "id": 2180,
+     "slot": 10,
+     "name": "替换字符"
+    }
+   ]
+  },
+  {
+   "id": 3824,
+   "name": "第十三届蓝桥杯大赛软件赛决赛C/C++ 研究生组",
+   "subjectCode": 1,
+   "jie": 13,
+   "year": 2022,
+   "stage": "决赛",
+   "lang": "C/C++",
+   "group": "研究生组",
+   "url": "https://www.lanqiao.cn/paper/3824/",
+   "problems": [
+    {
+     "id": 2167,
+     "slot": 1,
+     "name": "小蓝与钥匙"
+    },
+    {
+     "id": 2168,
+     "slot": 2,
+     "name": "排列距离"
+    },
+    {
+     "id": 2209,
+     "slot": 3,
+     "name": "近似gcd"
+    },
+    {
+     "id": 2215,
+     "slot": 4,
+     "name": "交通信号"
+    },
+    {
+     "id": 2211,
+     "slot": 5,
+     "name": "六六大顺"
+    },
+    {
+     "id": 2176,
+     "slot": 6,
+     "name": "owo"
+    },
+    {
+     "id": 2230,
+     "slot": 7,
+     "name": "最少的1"
+    },
+    {
+     "id": 2179,
+     "slot": 8,
+     "name": "选素数"
+    },
+    {
+     "id": 2234,
+     "slot": 9,
+     "name": "好等差数列"
+    },
+    {
+     "id": 2241,
+     "slot": 10,
+     "name": "分石头"
+    }
+   ]
+  },
+  {
+   "id": 3827,
+   "name": "第十三届蓝桥杯大赛软件赛决赛C/C++ 大学 C 组",
+   "subjectCode": 1,
+   "jie": 13,
+   "year": 2022,
+   "stage": "决赛",
+   "lang": "C/C++",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3827/",
+   "problems": [
+    {
+     "id": 2204,
+     "slot": 1,
+     "name": "斐波那契与7"
+    },
+    {
+     "id": 2205,
+     "slot": 2,
+     "name": "小蓝做实验"
+    },
+    {
+     "id": 2206,
+     "slot": 3,
+     "name": "取模"
+    },
+    {
+     "id": 2170,
+     "slot": 4,
+     "name": "内存空间"
+    },
+    {
+     "id": 2207,
+     "slot": 5,
+     "name": "斐波那契数组"
+    },
+    {
+     "id": 2209,
+     "slot": 6,
+     "name": "近似gcd"
+    },
+    {
+     "id": 2210,
+     "slot": 7,
+     "name": "数组个数"
+    },
+    {
+     "id": 2211,
+     "slot": 8,
+     "name": "六六大顺"
+    },
+    {
+     "id": 2213,
+     "slot": 9,
+     "name": "打折"
+    },
+    {
+     "id": 2180,
+     "slot": 10,
+     "name": "替换字符"
+    }
+   ]
+  },
+  {
+   "id": 7636,
+   "name": "第十三届蓝桥杯大赛软件赛决赛C/C++ 大学 B 组",
+   "subjectCode": 1,
+   "jie": 13,
+   "year": 2022,
+   "stage": "决赛",
+   "lang": "C/C++",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/7636/",
+   "problems": [
+    {
+     "id": 2186,
+     "slot": 1,
+     "name": "2022"
+    },
+    {
+     "id": 2188,
+     "slot": 2,
+     "name": "钟表"
+    },
+    {
+     "id": 2191,
+     "slot": 3,
+     "name": "卡牌"
+    },
+    {
+     "id": 2193,
+     "slot": 4,
+     "name": "最大数字"
+    },
+    {
+     "id": 1787,
+     "slot": 5,
+     "name": "出差"
+    },
+    {
+     "id": 2195,
+     "slot": 6,
+     "name": "费用报销"
+    },
+    {
+     "id": 2197,
+     "slot": 7,
+     "name": "故障"
+    },
+    {
+     "id": 2198,
+     "slot": 8,
+     "name": "机房"
+    },
+    {
+     "id": 2200,
+     "slot": 9,
+     "name": "齿轮"
+    },
+    {
+     "id": 2201,
+     "slot": 10,
+     "name": "搬砖"
+    }
+   ]
+  },
+  {
+   "id": 3825,
+   "name": "第十三届蓝桥杯大赛软件赛决赛C/C++ 大学 A 组",
+   "subjectCode": 1,
+   "jie": 13,
+   "year": 2022,
+   "stage": "决赛",
+   "lang": "C/C++",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3825/",
+   "problems": [
+    {
+     "id": 2167,
+     "slot": 1,
+     "name": "小蓝与钥匙"
+    },
+    {
+     "id": 2168,
+     "slot": 2,
+     "name": "排列距离"
+    },
+    {
+     "id": 2170,
+     "slot": 3,
+     "name": "内存空间"
+    },
+    {
+     "id": 1006,
+     "slot": 4,
+     "name": "最大公约数"
+    },
+    {
+     "id": 2176,
+     "slot": 5,
+     "name": "owo"
+    },
+    {
+     "id": 2178,
+     "slot": 6,
+     "name": "环境治理"
+    },
+    {
+     "id": 2179,
+     "slot": 7,
+     "name": "选素数"
+    },
+    {
+     "id": 2180,
+     "slot": 8,
+     "name": "替换字符"
+    },
+    {
+     "id": 2182,
+     "slot": 9,
+     "name": "三角序列"
+    },
+    {
+     "id": 2192,
+     "slot": 10,
+     "name": "括号序列树"
+    }
+   ]
+  },
+  {
+   "id": 3884,
+   "name": "第十二届蓝桥杯大赛软件赛省赛Java 大学 C 组",
+   "subjectCode": 3,
+   "jie": 12,
+   "year": 2021,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3884/",
+   "problems": [
+    {
+     "id": 1446,
+     "slot": 1,
+     "name": "ASC"
+    },
+    {
+     "id": 1445,
+     "slot": 2,
+     "name": "空间"
+    },
+    {
+     "id": 2383,
+     "slot": 3,
+     "name": "卡片"
+    },
+    {
+     "id": 1444,
+     "slot": 4,
+     "name": "相乘"
+    },
+    {
+     "id": 1460,
+     "slot": 5,
+     "name": "路径"
+    },
+    {
+     "id": 1452,
+     "slot": 6,
+     "name": "时间显示"
+    },
+    {
+     "id": 1461,
+     "slot": 7,
+     "name": "最少砝码"
+    },
+    {
+     "id": 1457,
+     "slot": 8,
+     "name": "杨辉三角形"
+    },
+    {
+     "id": 1451,
+     "slot": 9,
+     "name": "左孩子右兄弟"
+    },
+    {
+     "id": 1458,
+     "slot": 10,
+     "name": "双向排序"
+    }
+   ]
+  },
+  {
+   "id": 3883,
+   "name": "第十二届蓝桥杯大赛软件赛省赛Java 大学 B 组",
+   "subjectCode": 3,
+   "jie": 12,
+   "year": 2021,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3883/",
+   "problems": [
+    {
+     "id": 1446,
+     "slot": 1,
+     "name": "ASC"
+    },
+    {
+     "id": 2383,
+     "slot": 2,
+     "name": "卡片"
+    },
+    {
+     "id": 1449,
+     "slot": 3,
+     "name": "直线"
+    },
+    {
+     "id": 1463,
+     "slot": 4,
+     "name": "货物摆放"
+    },
+    {
+     "id": 1460,
+     "slot": 5,
+     "name": "路径"
+    },
+    {
+     "id": 1452,
+     "slot": 6,
+     "name": "时间显示"
+    },
+    {
+     "id": 1461,
+     "slot": 7,
+     "name": "最少砝码"
+    },
+    {
+     "id": 1457,
+     "slot": 8,
+     "name": "杨辉三角形"
+    },
+    {
+     "id": 1458,
+     "slot": 9,
+     "name": "双向排序"
+    },
+    {
+     "id": 1456,
+     "slot": 10,
+     "name": "括号序列"
+    }
+   ]
+  },
+  {
+   "id": 3882,
+   "name": "第十二届蓝桥杯大赛软件赛省赛Java 大学 A 组",
+   "subjectCode": 3,
+   "jie": 12,
+   "year": 2021,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3882/",
+   "problems": [
+    {
+     "id": 1444,
+     "slot": 1,
+     "name": "相乘"
+    },
+    {
+     "id": 1449,
+     "slot": 2,
+     "name": "直线"
+    },
+    {
+     "id": 1463,
+     "slot": 3,
+     "name": "货物摆放"
+    },
+    {
+     "id": 1460,
+     "slot": 4,
+     "name": "路径"
+    },
+    {
+     "id": 1462,
+     "slot": 5,
+     "name": "回路计数"
+    },
+    {
+     "id": 1461,
+     "slot": 6,
+     "name": "最少砝码"
+    },
+    {
+     "id": 1451,
+     "slot": 7,
+     "name": "左孩子右兄弟"
+    },
+    {
+     "id": 1450,
+     "slot": 8,
+     "name": "异或数列"
+    },
+    {
+     "id": 1458,
+     "slot": 9,
+     "name": "双向排序"
+    },
+    {
+     "id": 1459,
+     "slot": 10,
+     "name": "分果果"
+    }
+   ]
+  },
+  {
+   "id": 3936,
+   "name": "第十二届蓝桥杯大赛软件赛省赛Python 大学组",
+   "subjectCode": 2,
+   "jie": 12,
+   "year": 2021,
+   "stage": "省赛",
+   "lang": "Python",
+   "group": "大学组",
+   "url": "https://www.lanqiao.cn/paper/3936/",
+   "problems": [
+    {
+     "id": 2383,
+     "slot": 1,
+     "name": "卡片"
+    },
+    {
+     "id": 1449,
+     "slot": 2,
+     "name": "直线"
+    },
+    {
+     "id": 1463,
+     "slot": 3,
+     "name": "货物摆放"
+    },
+    {
+     "id": 1460,
+     "slot": 4,
+     "name": "路径"
+    },
+    {
+     "id": 1462,
+     "slot": 5,
+     "name": "回路计数"
+    },
+    {
+     "id": 1452,
+     "slot": 6,
+     "name": "时间显示"
+    },
+    {
+     "id": 1457,
+     "slot": 7,
+     "name": "杨辉三角形"
+    },
+    {
+     "id": 1451,
+     "slot": 8,
+     "name": "左孩子右兄弟"
+    },
+    {
+     "id": 1450,
+     "slot": 9,
+     "name": "异或数列"
+    },
+    {
+     "id": 1456,
+     "slot": 10,
+     "name": "括号序列"
+    }
+   ]
+  },
+  {
+   "id": 3830,
+   "name": "第十二届蓝桥杯大赛软件赛省赛C/C++ 大学 C 组",
+   "subjectCode": 1,
+   "jie": 12,
+   "year": 2021,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3830/",
+   "problems": [
+    {
+     "id": 1446,
+     "slot": 1,
+     "name": "ASC"
+    },
+    {
+     "id": 1445,
+     "slot": 2,
+     "name": "空间"
+    },
+    {
+     "id": 1463,
+     "slot": 3,
+     "name": "货物摆放"
+    },
+    {
+     "id": 2383,
+     "slot": 4,
+     "name": "卡片"
+    },
+    {
+     "id": 1444,
+     "slot": 5,
+     "name": "相乘"
+    },
+    {
+     "id": 1460,
+     "slot": 6,
+     "name": "路径"
+    },
+    {
+     "id": 1452,
+     "slot": 7,
+     "name": "时间显示"
+    },
+    {
+     "id": 1461,
+     "slot": 8,
+     "name": "最少砝码"
+    },
+    {
+     "id": 1457,
+     "slot": 9,
+     "name": "杨辉三角形"
+    },
+    {
+     "id": 1456,
+     "slot": 10,
+     "name": "括号序列"
+    }
+   ]
+  },
+  {
+   "id": 3829,
+   "name": "第十二届蓝桥杯大赛软件赛省赛C/C++ 大学 B 组",
+   "subjectCode": 1,
+   "jie": 12,
+   "year": 2021,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3829/",
+   "problems": [
+    {
+     "id": 1445,
+     "slot": 1,
+     "name": "空间"
+    },
+    {
+     "id": 2383,
+     "slot": 2,
+     "name": "卡片"
+    },
+    {
+     "id": 1449,
+     "slot": 3,
+     "name": "直线"
+    },
+    {
+     "id": 1463,
+     "slot": 4,
+     "name": "货物摆放"
+    },
+    {
+     "id": 1460,
+     "slot": 5,
+     "name": "路径"
+    },
+    {
+     "id": 1452,
+     "slot": 6,
+     "name": "时间显示"
+    },
+    {
+     "id": 1447,
+     "slot": 7,
+     "name": "砝码称重"
+    },
+    {
+     "id": 1457,
+     "slot": 8,
+     "name": "杨辉三角形"
+    },
+    {
+     "id": 1458,
+     "slot": 9,
+     "name": "双向排序"
+    },
+    {
+     "id": 1456,
+     "slot": 10,
+     "name": "括号序列"
+    }
+   ]
+  },
+  {
+   "id": 3828,
+   "name": "第十二届蓝桥杯大赛软件赛省赛C/C++ 大学 A 组",
+   "subjectCode": 1,
+   "jie": 12,
+   "year": 2021,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3828/",
+   "problems": [
+    {
+     "id": 2383,
+     "slot": 1,
+     "name": "卡片"
+    },
+    {
+     "id": 1449,
+     "slot": 2,
+     "name": "直线"
+    },
+    {
+     "id": 1463,
+     "slot": 3,
+     "name": "货物摆放"
+    },
+    {
+     "id": 1460,
+     "slot": 4,
+     "name": "路径"
+    },
+    {
+     "id": 1462,
+     "slot": 5,
+     "name": "回路计数"
+    },
+    {
+     "id": 1447,
+     "slot": 6,
+     "name": "砝码称重"
+    },
+    {
+     "id": 1450,
+     "slot": 7,
+     "name": "异或数列"
+    },
+    {
+     "id": 1451,
+     "slot": 8,
+     "name": "左孩子右兄弟"
+    },
+    {
+     "id": 1456,
+     "slot": 9,
+     "name": "括号序列"
+    },
+    {
+     "id": 1459,
+     "slot": 10,
+     "name": "分果果"
+    }
+   ]
+  },
+  {
+   "id": 3888,
+   "name": "第十二届蓝桥杯大赛软件赛决赛Java 研究生组",
+   "subjectCode": 3,
+   "jie": 12,
+   "year": 2021,
+   "stage": "决赛",
+   "lang": "Java",
+   "group": "研究生组",
+   "url": "https://www.lanqiao.cn/paper/3888/",
+   "problems": [
+    {
+     "id": 1561,
+     "slot": 1,
+     "name": "纯质数"
+    },
+    {
+     "id": 1562,
+     "slot": 2,
+     "name": "完全日期"
+    },
+    {
+     "id": 1563,
+     "slot": 3,
+     "name": "最小权值"
+    },
+    {
+     "id": 1564,
+     "slot": 4,
+     "name": "覆盖"
+    },
+    {
+     "id": 1591,
+     "slot": 5,
+     "name": "123"
+    },
+    {
+     "id": 1592,
+     "slot": 6,
+     "name": "异或变换"
+    },
+    {
+     "id": 1560,
+     "slot": 7,
+     "name": "冰山"
+    },
+    {
+     "id": 1596,
+     "slot": 8,
+     "name": "巧克力"
+    },
+    {
+     "id": 1589,
+     "slot": 9,
+     "name": "翻转括号序列"
+    },
+    {
+     "id": 163,
+     "slot": 10,
+     "name": "积木"
+    }
+   ]
+  },
+  {
+   "id": 3887,
+   "name": "第十二届蓝桥杯大赛软件赛决赛Java 大学 C 组",
+   "subjectCode": 3,
+   "jie": 12,
+   "year": 2021,
+   "stage": "决赛",
+   "lang": "Java",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3887/",
+   "problems": [
+    {
+     "id": 1566,
+     "slot": 1,
+     "name": "整数范围"
+    },
+    {
+     "id": 1565,
+     "slot": 2,
+     "name": "带宽"
+    },
+    {
+     "id": 1561,
+     "slot": 3,
+     "name": "纯质数"
+    },
+    {
+     "id": 1562,
+     "slot": 4,
+     "name": "完全日期"
+    },
+    {
+     "id": 1563,
+     "slot": 5,
+     "name": "最小权值"
+    },
+    {
+     "id": 1590,
+     "slot": 6,
+     "name": "大写"
+    },
+    {
+     "id": 1591,
+     "slot": 7,
+     "name": "123"
+    },
+    {
+     "id": 1592,
+     "slot": 8,
+     "name": "异或变换"
+    },
+    {
+     "id": 1560,
+     "slot": 9,
+     "name": "冰山"
+    },
+    {
+     "id": 1593,
+     "slot": 10,
+     "name": "二进制问题"
+    }
+   ]
+  },
+  {
+   "id": 3886,
+   "name": "第十二届蓝桥杯大赛软件赛决赛Java 大学 B 组",
+   "subjectCode": 3,
+   "jie": 12,
+   "year": 2021,
+   "stage": "决赛",
+   "lang": "Java",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3886/",
+   "problems": [
+    {
+     "id": 1566,
+     "slot": 1,
+     "name": "整数范围"
+    },
+    {
+     "id": 1561,
+     "slot": 2,
+     "name": "纯质数"
+    },
+    {
+     "id": 1562,
+     "slot": 3,
+     "name": "完全日期"
+    },
+    {
+     "id": 1563,
+     "slot": 4,
+     "name": "最小权值"
+    },
+    {
+     "id": 1590,
+     "slot": 5,
+     "name": "大写"
+    },
+    {
+     "id": 1591,
+     "slot": 6,
+     "name": "123"
+    },
+    {
+     "id": 1595,
+     "slot": 7,
+     "name": "和与乘积"
+    },
+    {
+     "id": 1596,
+     "slot": 8,
+     "name": "巧克力"
+    },
+    {
+     "id": 1589,
+     "slot": 9,
+     "name": "翻转括号序列"
+    },
+    {
+     "id": 1594,
+     "slot": 10,
+     "name": "异或三角"
+    }
+   ]
+  },
+  {
+   "id": 3885,
+   "name": "第十二届蓝桥杯大赛软件赛决赛Java 大学 A 组",
+   "subjectCode": 3,
+   "jie": 12,
+   "year": 2021,
+   "stage": "决赛",
+   "lang": "Java",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3885/",
+   "problems": [
+    {
+     "id": 1561,
+     "slot": 1,
+     "name": "纯质数"
+    },
+    {
+     "id": 1562,
+     "slot": 2,
+     "name": "完全日期"
+    },
+    {
+     "id": 1563,
+     "slot": 3,
+     "name": "最小权值"
+    },
+    {
+     "id": 1564,
+     "slot": 4,
+     "name": "覆盖"
+    },
+    {
+     "id": 1591,
+     "slot": 5,
+     "name": "123"
+    },
+    {
+     "id": 1593,
+     "slot": 6,
+     "name": "二进制问题"
+    },
+    {
+     "id": 1560,
+     "slot": 7,
+     "name": "冰山"
+    },
+    {
+     "id": 1595,
+     "slot": 8,
+     "name": "和与乘积"
+    },
+    {
+     "id": 1594,
+     "slot": 9,
+     "name": "异或三角"
+    },
+    {
+     "id": 163,
+     "slot": 10,
+     "name": "积木"
+    }
+   ]
+  },
+  {
+   "id": 3937,
+   "name": "第十二届蓝桥杯大赛软件赛决赛Python 大学组",
+   "subjectCode": 2,
+   "jie": 12,
+   "year": 2021,
+   "stage": "决赛",
+   "lang": "Python",
+   "group": "大学组",
+   "url": "https://www.lanqiao.cn/paper/3937/",
+   "problems": [
+    {
+     "id": 1565,
+     "slot": 1,
+     "name": "带宽"
+    },
+    {
+     "id": 1561,
+     "slot": 2,
+     "name": "纯质数"
+    },
+    {
+     "id": 1562,
+     "slot": 3,
+     "name": "完全日期"
+    },
+    {
+     "id": 1563,
+     "slot": 4,
+     "name": "最小权值"
+    },
+    {
+     "id": 1590,
+     "slot": 5,
+     "name": "大写"
+    },
+    {
+     "id": 1591,
+     "slot": 6,
+     "name": "123"
+    },
+    {
+     "id": 1560,
+     "slot": 7,
+     "name": "冰山"
+    },
+    {
+     "id": 1595,
+     "slot": 8,
+     "name": "和与乘积"
+    },
+    {
+     "id": 1593,
+     "slot": 9,
+     "name": "二进制问题"
+    },
+    {
+     "id": 1589,
+     "slot": 10,
+     "name": "翻转括号序列"
+    }
+   ]
+  },
+  {
+   "id": 3834,
+   "name": "第十二届蓝桥杯大赛软件赛决赛C/C++ 研究生组",
+   "subjectCode": 1,
+   "jie": 12,
+   "year": 2021,
+   "stage": "决赛",
+   "lang": "C/C++",
+   "group": "研究生组",
+   "url": "https://www.lanqiao.cn/paper/3834/",
+   "problems": [
+    {
+     "id": 1561,
+     "slot": 1,
+     "name": "纯质数"
+    },
+    {
+     "id": 1562,
+     "slot": 2,
+     "name": "完全日期"
+    },
+    {
+     "id": 1563,
+     "slot": 3,
+     "name": "最小权值"
+    },
+    {
+     "id": 1564,
+     "slot": 4,
+     "name": "覆盖"
+    },
+    {
+     "id": 1591,
+     "slot": 5,
+     "name": "123"
+    },
+    {
+     "id": 1592,
+     "slot": 6,
+     "name": "异或变换"
+    },
+    {
+     "id": 1595,
+     "slot": 7,
+     "name": "和与乘积"
+    },
+    {
+     "id": 1596,
+     "slot": 8,
+     "name": "巧克力"
+    },
+    {
+     "id": 1589,
+     "slot": 9,
+     "name": "翻转括号序列"
+    },
+    {
+     "id": 163,
+     "slot": 10,
+     "name": "积木"
+    }
+   ]
+  },
+  {
+   "id": 3833,
+   "name": "第十二届蓝桥杯大赛软件赛决赛C/C++ 大学 C 组",
+   "subjectCode": 1,
+   "jie": 12,
+   "year": 2021,
+   "stage": "决赛",
+   "lang": "C/C++",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3833/",
+   "problems": [
+    {
+     "id": 1566,
+     "slot": 1,
+     "name": "整数范围"
+    },
+    {
+     "id": 1565,
+     "slot": 2,
+     "name": "带宽"
+    },
+    {
+     "id": 1561,
+     "slot": 3,
+     "name": "纯质数"
+    },
+    {
+     "id": 1562,
+     "slot": 4,
+     "name": "完全日期"
+    },
+    {
+     "id": 1563,
+     "slot": 5,
+     "name": "最小权值"
+    },
+    {
+     "id": 1590,
+     "slot": 6,
+     "name": "大写"
+    },
+    {
+     "id": 1591,
+     "slot": 7,
+     "name": "123"
+    },
+    {
+     "id": 1592,
+     "slot": 8,
+     "name": "异或变换"
+    },
+    {
+     "id": 1596,
+     "slot": 9,
+     "name": "巧克力"
+    },
+    {
+     "id": 1593,
+     "slot": 10,
+     "name": "二进制问题"
+    }
+   ]
+  },
+  {
+   "id": 3832,
+   "name": "第十二届蓝桥杯大赛软件赛决赛C/C++ 大学 B 组",
+   "subjectCode": 1,
+   "jie": 12,
+   "year": 2021,
+   "stage": "决赛",
+   "lang": "C/C++",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3832/",
+   "problems": [
+    {
+     "id": 1565,
+     "slot": 1,
+     "name": "带宽"
+    },
+    {
+     "id": 1561,
+     "slot": 2,
+     "name": "纯质数"
+    },
+    {
+     "id": 1562,
+     "slot": 3,
+     "name": "完全日期"
+    },
+    {
+     "id": 1563,
+     "slot": 4,
+     "name": "最小权值"
+    },
+    {
+     "id": 1590,
+     "slot": 5,
+     "name": "大写"
+    },
+    {
+     "id": 1591,
+     "slot": 6,
+     "name": "123"
+    },
+    {
+     "id": 1592,
+     "slot": 7,
+     "name": "异或变换"
+    },
+    {
+     "id": 1593,
+     "slot": 8,
+     "name": "二进制问题"
+    },
+    {
+     "id": 1589,
+     "slot": 9,
+     "name": "翻转括号序列"
+    },
+    {
+     "id": 1594,
+     "slot": 10,
+     "name": "异或三角"
+    }
+   ]
+  },
+  {
+   "id": 3831,
+   "name": "第十二届蓝桥杯大赛软件赛决赛C/C++ 大学 A 组",
+   "subjectCode": 1,
+   "jie": 12,
+   "year": 2021,
+   "stage": "决赛",
+   "lang": "C/C++",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3831/",
+   "problems": [
+    {
+     "id": 1561,
+     "slot": 1,
+     "name": "纯质数"
+    },
+    {
+     "id": 1562,
+     "slot": 2,
+     "name": "完全日期"
+    },
+    {
+     "id": 1563,
+     "slot": 3,
+     "name": "最小权值"
+    },
+    {
+     "id": 1564,
+     "slot": 4,
+     "name": "覆盖"
+    },
+    {
+     "id": 1591,
+     "slot": 5,
+     "name": "123"
+    },
+    {
+     "id": 1592,
+     "slot": 6,
+     "name": "异或变换"
+    },
+    {
+     "id": 1560,
+     "slot": 7,
+     "name": "冰山"
+    },
+    {
+     "id": 1589,
+     "slot": 8,
+     "name": "翻转括号序列"
+    },
+    {
+     "id": 1594,
+     "slot": 9,
+     "name": "异或三角"
+    },
+    {
+     "id": 163,
+     "slot": 10,
+     "name": "积木"
+    }
+   ]
+  },
+  {
+   "id": 3891,
+   "name": "第十一届蓝桥杯大赛软件赛省赛Java 大学 C 组",
+   "subjectCode": 3,
+   "jie": 11,
+   "year": 2020,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3891/",
+   "problems": [
+    {
+     "id": 587,
+     "slot": 1,
+     "name": "约数个数"
+    },
+    {
+     "id": 1065,
+     "slot": 2,
+     "name": "寻找2020"
+    },
+    {
+     "id": 597,
+     "slot": 3,
+     "name": "跑步锻炼"
+    },
+    {
+     "id": 595,
+     "slot": 4,
+     "name": "七段码"
+    },
+    {
+     "id": 502,
+     "slot": 5,
+     "name": "成绩统计"
+    },
+    {
+     "id": 504,
+     "slot": 6,
+     "name": "单词分析"
+    },
+    {
+     "id": 505,
+     "slot": 7,
+     "name": "数字三角形"
+    },
+    {
+     "id": 506,
+     "slot": 8,
+     "name": "作物杂交"
+    },
+    {
+     "id": 499,
+     "slot": 9,
+     "name": "子串分值"
+    }
+   ]
+  },
+  {
+   "id": 3890,
+   "name": "第十一届蓝桥杯大赛软件赛省赛Java 大学 B 组",
+   "subjectCode": 3,
+   "jie": 11,
+   "year": 2020,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3890/",
+   "problems": [
+    {
+     "id": 592,
+     "slot": 1,
+     "name": "门牌制作"
+    },
+    {
+     "id": 1065,
+     "slot": 2,
+     "name": "寻找2020"
+    },
+    {
+     "id": 594,
+     "slot": 3,
+     "name": "蛇形填数"
+    },
+    {
+     "id": 595,
+     "slot": 4,
+     "name": "七段码"
+    },
+    {
+     "id": 473,
+     "slot": 5,
+     "name": "排序"
+    },
+    {
+     "id": 497,
+     "slot": 6,
+     "name": "成绩分析"
+    },
+    {
+     "id": 504,
+     "slot": 7,
+     "name": "单词分析"
+    },
+    {
+     "id": 505,
+     "slot": 8,
+     "name": "数字三角形"
+    },
+    {
+     "id": 1037,
+     "slot": 9,
+     "name": "子串分值和"
+    },
+    {
+     "id": 17048,
+     "slot": 10,
+     "name": "装饰珠"
+    }
+   ]
+  },
+  {
+   "id": 3889,
+   "name": "第十一届蓝桥杯大赛软件赛省赛Java 大学 A 组",
+   "subjectCode": 3,
+   "jie": 11,
+   "year": 2020,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3889/",
+   "problems": [
+    {
+     "id": 592,
+     "slot": 1,
+     "name": "门牌制作"
+    },
+    {
+     "id": 593,
+     "slot": 2,
+     "name": "既约分数"
+    },
+    {
+     "id": 594,
+     "slot": 3,
+     "name": "蛇形填数"
+    },
+    {
+     "id": 595,
+     "slot": 4,
+     "name": "七段码"
+    },
+    {
+     "id": 497,
+     "slot": 5,
+     "name": "成绩分析"
+    },
+    {
+     "id": 348,
+     "slot": 6,
+     "name": "回文日期"
+    },
+    {
+     "id": 499,
+     "slot": 7,
+     "name": "子串分值"
+    },
+    {
+     "id": 501,
+     "slot": 8,
+     "name": "字串排序"
+    },
+    {
+     "id": 17033,
+     "slot": 9,
+     "name": "荒岛探测"
+    }
+   ]
+  },
+  {
+   "id": 3938,
+   "name": "第十一届蓝桥杯大赛软件赛省赛Python 大学组",
+   "subjectCode": 2,
+   "jie": 11,
+   "year": 2020,
+   "stage": "省赛",
+   "lang": "Python",
+   "group": "大学组",
+   "url": "https://www.lanqiao.cn/paper/3938/",
+   "problems": [
+    {
+     "id": 592,
+     "slot": 1,
+     "name": "门牌制作"
+    },
+    {
+     "id": 1065,
+     "slot": 2,
+     "name": "寻找2020"
+    },
+    {
+     "id": 597,
+     "slot": 3,
+     "name": "跑步锻炼"
+    },
+    {
+     "id": 594,
+     "slot": 4,
+     "name": "蛇形填数"
+    },
+    {
+     "id": 473,
+     "slot": 5,
+     "name": "排序"
+    },
+    {
+     "id": 502,
+     "slot": 6,
+     "name": "成绩统计"
+    },
+    {
+     "id": 504,
+     "slot": 7,
+     "name": "单词分析"
+    },
+    {
+     "id": 505,
+     "slot": 8,
+     "name": "数字三角形"
+    },
+    {
+     "id": 503,
+     "slot": 9,
+     "name": "平面切分"
+    }
+   ]
+  },
+  {
+   "id": 3837,
+   "name": "第十一届蓝桥杯大赛软件赛省赛C/C++ 大学 C 组",
+   "subjectCode": 1,
+   "jie": 11,
+   "year": 2020,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3837/",
+   "problems": [
+    {
+     "id": 587,
+     "slot": 1,
+     "name": "约数个数"
+    },
+    {
+     "id": 592,
+     "slot": 2,
+     "name": "门牌制作"
+    },
+    {
+     "id": 597,
+     "slot": 3,
+     "name": "跑步锻炼"
+    },
+    {
+     "id": 594,
+     "slot": 4,
+     "name": "蛇形填数"
+    },
+    {
+     "id": 502,
+     "slot": 5,
+     "name": "成绩统计"
+    },
+    {
+     "id": 504,
+     "slot": 6,
+     "name": "单词分析"
+    },
+    {
+     "id": 505,
+     "slot": 7,
+     "name": "数字三角形"
+    },
+    {
+     "id": 506,
+     "slot": 8,
+     "name": "作物杂交"
+    },
+    {
+     "id": 1037,
+     "slot": 9,
+     "name": "子串分值和"
+    }
+   ]
+  },
+  {
+   "id": 3836,
+   "name": "第十一届蓝桥杯大赛软件赛省赛C/C++ 大学 B 组",
+   "subjectCode": 1,
+   "jie": 11,
+   "year": 2020,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3836/",
+   "problems": [
+    {
+     "id": 501,
+     "slot": 1,
+     "name": "字串排序"
+    },
+    {
+     "id": 592,
+     "slot": 2,
+     "name": "门牌制作"
+    },
+    {
+     "id": 593,
+     "slot": 3,
+     "name": "既约分数"
+    },
+    {
+     "id": 594,
+     "slot": 4,
+     "name": "蛇形填数"
+    },
+    {
+     "id": 597,
+     "slot": 5,
+     "name": "跑步锻炼"
+    },
+    {
+     "id": 595,
+     "slot": 6,
+     "name": "七段码"
+    },
+    {
+     "id": 502,
+     "slot": 7,
+     "name": "成绩统计"
+    },
+    {
+     "id": 348,
+     "slot": 8,
+     "name": "回文日期"
+    },
+    {
+     "id": 1037,
+     "slot": 9,
+     "name": "子串分值和"
+    },
+    {
+     "id": 503,
+     "slot": 10,
+     "name": "平面切分"
+    }
+   ]
+  },
+  {
+   "id": 3835,
+   "name": "第十一届蓝桥杯大赛软件赛省赛C/C++ 大学 A 组",
+   "subjectCode": 1,
+   "jie": 11,
+   "year": 2020,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3835/",
+   "problems": [
+    {
+     "id": 592,
+     "slot": 1,
+     "name": "门牌制作"
+    },
+    {
+     "id": 593,
+     "slot": 2,
+     "name": "既约分数"
+    },
+    {
+     "id": 594,
+     "slot": 3,
+     "name": "蛇形填数"
+    },
+    {
+     "id": 595,
+     "slot": 4,
+     "name": "七段码"
+    },
+    {
+     "id": 497,
+     "slot": 5,
+     "name": "成绩分析"
+    },
+    {
+     "id": 348,
+     "slot": 6,
+     "name": "回文日期"
+    },
+    {
+     "id": 499,
+     "slot": 7,
+     "name": "子串分值"
+    },
+    {
+     "id": 501,
+     "slot": 8,
+     "name": "字串排序"
+    },
+    {
+     "id": 17033,
+     "slot": 9,
+     "name": "荒岛探测"
+    }
+   ]
+  },
+  {
+   "id": 3894,
+   "name": "第十一届蓝桥杯大赛软件赛决赛Java 大学 C 组",
+   "subjectCode": 3,
+   "jie": 11,
+   "year": 2020,
+   "stage": "决赛",
+   "lang": "Java",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3894/",
+   "problems": [
+    {
+     "id": 1018,
+     "slot": 1,
+     "name": "美丽的 2"
+    },
+    {
+     "id": 1028,
+     "slot": 2,
+     "name": "合数个数"
+    },
+    {
+     "id": 1019,
+     "slot": 3,
+     "name": "扩散"
+    },
+    {
+     "id": 1020,
+     "slot": 4,
+     "name": "阶乘约数"
+    },
+    {
+     "id": 1021,
+     "slot": 5,
+     "name": "本质上升序列"
+    },
+    {
+     "id": 1029,
+     "slot": 6,
+     "name": "天干地支"
+    },
+    {
+     "id": 1023,
+     "slot": 7,
+     "name": "皮亚诺曲线距离"
+    },
+    {
+     "id": 1030,
+     "slot": 8,
+     "name": "蓝肽子序列"
+    },
+    {
+     "id": 1032,
+     "slot": 9,
+     "name": "画廊"
+    },
+    {
+     "id": 1025,
+     "slot": 10,
+     "name": "答疑"
+    }
+   ]
+  },
+  {
+   "id": 3893,
+   "name": "第十一届蓝桥杯大赛软件赛决赛Java 大学 B 组",
+   "subjectCode": 3,
+   "jie": 11,
+   "year": 2020,
+   "stage": "决赛",
+   "lang": "Java",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3893/",
+   "problems": [
+    {
+     "id": 1018,
+     "slot": 1,
+     "name": "美丽的 2"
+    },
+    {
+     "id": 1019,
+     "slot": 2,
+     "name": "扩散"
+    },
+    {
+     "id": 1020,
+     "slot": 3,
+     "name": "阶乘约数"
+    },
+    {
+     "id": 1022,
+     "slot": 4,
+     "name": "玩具蛇"
+    },
+    {
+     "id": 1030,
+     "slot": 5,
+     "name": "蓝肽子序列"
+    },
+    {
+     "id": 1023,
+     "slot": 6,
+     "name": "皮亚诺曲线距离"
+    },
+    {
+     "id": 1032,
+     "slot": 7,
+     "name": "画廊"
+    },
+    {
+     "id": 1050,
+     "slot": 8,
+     "name": "补给"
+    },
+    {
+     "id": 1027,
+     "slot": 9,
+     "name": "质数行者"
+    }
+   ]
+  },
+  {
+   "id": 3892,
+   "name": "第十一届蓝桥杯大赛软件赛决赛Java 大学 A 组",
+   "subjectCode": 3,
+   "jie": 11,
+   "year": 2020,
+   "stage": "决赛",
+   "lang": "Java",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3892/",
+   "problems": [
+    {
+     "id": 1028,
+     "slot": 1,
+     "name": "合数个数"
+    },
+    {
+     "id": 1039,
+     "slot": 2,
+     "name": "咫尺天涯"
+    },
+    {
+     "id": 1022,
+     "slot": 3,
+     "name": "玩具蛇"
+    },
+    {
+     "id": 1024,
+     "slot": 4,
+     "name": "游园安排"
+    },
+    {
+     "id": 1032,
+     "slot": 5,
+     "name": "画廊"
+    },
+    {
+     "id": 1040,
+     "slot": 6,
+     "name": "奇偶覆盖"
+    },
+    {
+     "id": 1050,
+     "slot": 7,
+     "name": "补给"
+    },
+    {
+     "id": 1048,
+     "slot": 8,
+     "name": "蓝跳跳"
+    }
+   ]
+  },
+  {
+   "id": 3939,
+   "name": "第十一届蓝桥杯大赛软件赛决赛Python 大学组",
+   "subjectCode": 2,
+   "jie": 11,
+   "year": 2020,
+   "stage": "决赛",
+   "lang": "Python",
+   "group": "大学组",
+   "url": "https://www.lanqiao.cn/paper/3939/",
+   "problems": [
+    {
+     "id": 1018,
+     "slot": 1,
+     "name": "美丽的 2"
+    },
+    {
+     "id": 1028,
+     "slot": 2,
+     "name": "合数个数"
+    },
+    {
+     "id": 1020,
+     "slot": 3,
+     "name": "阶乘约数"
+    },
+    {
+     "id": 1021,
+     "slot": 4,
+     "name": "本质上升序列"
+    },
+    {
+     "id": 1022,
+     "slot": 5,
+     "name": "玩具蛇"
+    },
+    {
+     "id": 1029,
+     "slot": 6,
+     "name": "天干地支"
+    },
+    {
+     "id": 1049,
+     "slot": 7,
+     "name": "重复字符串"
+    },
+    {
+     "id": 1025,
+     "slot": 8,
+     "name": "答疑"
+    },
+    {
+     "id": 1050,
+     "slot": 9,
+     "name": "补给"
+    },
+    {
+     "id": 1048,
+     "slot": 10,
+     "name": "蓝跳跳"
+    }
+   ]
+  },
+  {
+   "id": 3840,
+   "name": "第十一届蓝桥杯大赛软件赛决赛C/C++ 大学 C 组",
+   "subjectCode": 1,
+   "jie": 11,
+   "year": 2020,
+   "stage": "决赛",
+   "lang": "C/C++",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3840/",
+   "problems": [
+    {
+     "id": 1018,
+     "slot": 1,
+     "name": "美丽的 2"
+    },
+    {
+     "id": 1028,
+     "slot": 2,
+     "name": "合数个数"
+    },
+    {
+     "id": 1019,
+     "slot": 3,
+     "name": "扩散"
+    },
+    {
+     "id": 1020,
+     "slot": 4,
+     "name": "阶乘约数"
+    },
+    {
+     "id": 1029,
+     "slot": 5,
+     "name": "天干地支"
+    },
+    {
+     "id": 1049,
+     "slot": 6,
+     "name": "重复字符串"
+    },
+    {
+     "id": 1023,
+     "slot": 7,
+     "name": "皮亚诺曲线距离"
+    },
+    {
+     "id": 1050,
+     "slot": 8,
+     "name": "补给"
+    },
+    {
+     "id": 1025,
+     "slot": 9,
+     "name": "答疑"
+    }
+   ]
+  },
+  {
+   "id": 3839,
+   "name": "第十一届蓝桥杯大赛软件赛决赛C/C++ 大学 B 组",
+   "subjectCode": 1,
+   "jie": 11,
+   "year": 2020,
+   "stage": "决赛",
+   "lang": "C/C++",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3839/",
+   "problems": [
+    {
+     "id": 1018,
+     "slot": 1,
+     "name": "美丽的 2"
+    },
+    {
+     "id": 1019,
+     "slot": 2,
+     "name": "扩散"
+    },
+    {
+     "id": 1020,
+     "slot": 3,
+     "name": "阶乘约数"
+    },
+    {
+     "id": 1022,
+     "slot": 4,
+     "name": "玩具蛇"
+    },
+    {
+     "id": 1023,
+     "slot": 5,
+     "name": "皮亚诺曲线距离"
+    },
+    {
+     "id": 1024,
+     "slot": 6,
+     "name": "游园安排"
+    },
+    {
+     "id": 1025,
+     "slot": 7,
+     "name": "答疑"
+    },
+    {
+     "id": 1026,
+     "slot": 8,
+     "name": "出租车"
+    },
+    {
+     "id": 1027,
+     "slot": 9,
+     "name": "质数行者"
+    }
+   ]
+  },
+  {
+   "id": 3838,
+   "name": "第十一届蓝桥杯大赛软件赛决赛C/C++ 大学 A 组",
+   "subjectCode": 1,
+   "jie": 11,
+   "year": 2020,
+   "stage": "决赛",
+   "lang": "C/C++",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3838/",
+   "problems": [
+    {
+     "id": 1028,
+     "slot": 1,
+     "name": "合数个数"
+    },
+    {
+     "id": 1039,
+     "slot": 2,
+     "name": "咫尺天涯"
+    },
+    {
+     "id": 1022,
+     "slot": 3,
+     "name": "玩具蛇"
+    },
+    {
+     "id": 1023,
+     "slot": 4,
+     "name": "皮亚诺曲线距离"
+    },
+    {
+     "id": 1026,
+     "slot": 5,
+     "name": "出租车"
+    },
+    {
+     "id": 1025,
+     "slot": 6,
+     "name": "答疑"
+    },
+    {
+     "id": 1040,
+     "slot": 7,
+     "name": "奇偶覆盖"
+    },
+    {
+     "id": 1048,
+     "slot": 8,
+     "name": "蓝跳跳"
+    }
+   ]
+  },
+  {
+   "id": 3897,
+   "name": "第十届蓝桥杯大赛软件赛省赛Java 大学 C 组",
+   "subjectCode": 3,
+   "jie": 10,
+   "year": 2019,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3897/",
+   "problems": [
+    {
+     "id": 3493,
+     "slot": 1,
+     "name": "求和"
+    },
+    {
+     "id": 607,
+     "slot": 2,
+     "name": "矩形切割"
+    },
+    {
+     "id": 608,
+     "slot": 3,
+     "name": "质数"
+    },
+    {
+     "id": 601,
+     "slot": 4,
+     "name": "最大降雨量"
+    },
+    {
+     "id": 197,
+     "slot": 5,
+     "name": "旋转"
+    },
+    {
+     "id": 184,
+     "slot": 6,
+     "name": "外卖店优先级"
+    },
+    {
+     "id": 198,
+     "slot": 7,
+     "name": "人物相关性分析"
+    },
+    {
+     "id": 192,
+     "slot": 8,
+     "name": "等差数列"
+    },
+    {
+     "id": 199,
+     "slot": 9,
+     "name": "扫地机器人"
+    }
+   ]
+  },
+  {
+   "id": 3896,
+   "name": "第十届蓝桥杯大赛软件赛省赛Java 大学 B 组",
+   "subjectCode": 3,
+   "jie": 10,
+   "year": 2019,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3896/",
+   "problems": [
+    {
+     "id": 604,
+     "slot": 1,
+     "name": "组队"
+    },
+    {
+     "id": 600,
+     "slot": 2,
+     "name": "数列求值"
+    },
+    {
+     "id": 606,
+     "slot": 3,
+     "name": "数的分解"
+    },
+    {
+     "id": 602,
+     "slot": 4,
+     "name": "迷宫"
+    },
+    {
+     "id": 191,
+     "slot": 5,
+     "name": "特别数的和"
+    },
+    {
+     "id": 184,
+     "slot": 6,
+     "name": "外卖店优先级"
+    },
+    {
+     "id": 198,
+     "slot": 7,
+     "name": "人物相关性分析"
+    },
+    {
+     "id": 193,
+     "slot": 8,
+     "name": "后缀表达式"
+    },
+    {
+     "id": 196,
+     "slot": 9,
+     "name": "灵能传输"
+    }
+   ]
+  },
+  {
+   "id": 3895,
+   "name": "第十届蓝桥杯大赛软件赛省赛Java 大学 A 组",
+   "subjectCode": 3,
+   "jie": 10,
+   "year": 2019,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3895/",
+   "problems": [
+    {
+     "id": 599,
+     "slot": 1,
+     "name": "平方和"
+    },
+    {
+     "id": 600,
+     "slot": 2,
+     "name": "数列求值"
+    },
+    {
+     "id": 602,
+     "slot": 3,
+     "name": "迷宫"
+    },
+    {
+     "id": 601,
+     "slot": 4,
+     "name": "最大降雨量"
+    },
+    {
+     "id": 603,
+     "slot": 5,
+     "name": "RSA解密"
+    },
+    {
+     "id": 183,
+     "slot": 6,
+     "name": "完全二叉树的权值"
+    },
+    {
+     "id": 184,
+     "slot": 7,
+     "name": "外卖店优先级"
+    },
+    {
+     "id": 185,
+     "slot": 8,
+     "name": "修改数组"
+    },
+    {
+     "id": 186,
+     "slot": 9,
+     "name": "糖果"
+    },
+    {
+     "id": 190,
+     "slot": 10,
+     "name": "组合数问题"
+    }
+   ]
+  },
+  {
+   "id": 3843,
+   "name": "第十届蓝桥杯大赛软件赛省赛C/C++ 大学 C 组",
+   "subjectCode": 1,
+   "jie": 10,
+   "year": 2019,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3843/",
+   "problems": [
+    {
+     "id": 3493,
+     "slot": 1,
+     "name": "求和"
+    },
+    {
+     "id": 607,
+     "slot": 2,
+     "name": "矩形切割"
+    },
+    {
+     "id": 605,
+     "slot": 3,
+     "name": "年号字串"
+    },
+    {
+     "id": 608,
+     "slot": 4,
+     "name": "质数"
+    },
+    {
+     "id": 601,
+     "slot": 5,
+     "name": "最大降雨量"
+    },
+    {
+     "id": 197,
+     "slot": 6,
+     "name": "旋转"
+    },
+    {
+     "id": 184,
+     "slot": 7,
+     "name": "外卖店优先级"
+    },
+    {
+     "id": 198,
+     "slot": 8,
+     "name": "人物相关性分析"
+    },
+    {
+     "id": 192,
+     "slot": 9,
+     "name": "等差数列"
+    },
+    {
+     "id": 199,
+     "slot": 10,
+     "name": "扫地机器人"
+    }
+   ]
+  },
+  {
+   "id": 3842,
+   "name": "第十届蓝桥杯大赛软件赛省赛C/C++ 大学 B 组",
+   "subjectCode": 1,
+   "jie": 10,
+   "year": 2019,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3842/",
+   "problems": [
+    {
+     "id": 604,
+     "slot": 1,
+     "name": "组队"
+    },
+    {
+     "id": 605,
+     "slot": 2,
+     "name": "年号字串"
+    },
+    {
+     "id": 600,
+     "slot": 3,
+     "name": "数列求值"
+    },
+    {
+     "id": 606,
+     "slot": 4,
+     "name": "数的分解"
+    },
+    {
+     "id": 602,
+     "slot": 5,
+     "name": "迷宫"
+    },
+    {
+     "id": 191,
+     "slot": 6,
+     "name": "特别数的和"
+    },
+    {
+     "id": 183,
+     "slot": 7,
+     "name": "完全二叉树的权值"
+    },
+    {
+     "id": 192,
+     "slot": 8,
+     "name": "等差数列"
+    },
+    {
+     "id": 193,
+     "slot": 9,
+     "name": "后缀表达式"
+    },
+    {
+     "id": 196,
+     "slot": 10,
+     "name": "灵能传输"
+    }
+   ]
+  },
+  {
+   "id": 3841,
+   "name": "第十届蓝桥杯大赛软件赛省赛C/C++ 大学 A 组",
+   "subjectCode": 1,
+   "jie": 10,
+   "year": 2019,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3841/",
+   "problems": [
+    {
+     "id": 599,
+     "slot": 1,
+     "name": "平方和"
+    },
+    {
+     "id": 600,
+     "slot": 2,
+     "name": "数列求值"
+    },
+    {
+     "id": 601,
+     "slot": 3,
+     "name": "最大降雨量"
+    },
+    {
+     "id": 602,
+     "slot": 4,
+     "name": "迷宫"
+    },
+    {
+     "id": 603,
+     "slot": 5,
+     "name": "RSA解密"
+    },
+    {
+     "id": 183,
+     "slot": 6,
+     "name": "完全二叉树的权值"
+    },
+    {
+     "id": 184,
+     "slot": 7,
+     "name": "外卖店优先级"
+    },
+    {
+     "id": 185,
+     "slot": 8,
+     "name": "修改数组"
+    },
+    {
+     "id": 186,
+     "slot": 9,
+     "name": "糖果"
+    },
+    {
+     "id": 190,
+     "slot": 10,
+     "name": "组合数问题"
+    }
+   ]
+  },
+  {
+   "id": 3900,
+   "name": "第十届蓝桥杯大赛软件赛决赛Java 大学 C 组",
+   "subjectCode": 3,
+   "jie": 10,
+   "year": 2019,
+   "stage": "决赛",
+   "lang": "Java",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3900/",
+   "problems": [
+    {
+     "id": 818,
+     "slot": 1,
+     "name": "奇数倍数"
+    },
+    {
+     "id": 819,
+     "slot": 2,
+     "name": "递增序列"
+    },
+    {
+     "id": 1033,
+     "slot": 3,
+     "name": "平方拆分"
+    },
+    {
+     "id": 1034,
+     "slot": 4,
+     "name": "切割"
+    },
+    {
+     "id": 806,
+     "slot": 5,
+     "name": "序列求和"
+    },
+    {
+     "id": 244,
+     "slot": 6,
+     "name": "最长子序列"
+    },
+    {
+     "id": 245,
+     "slot": 7,
+     "name": "数正方形"
+    },
+    {
+     "id": 246,
+     "slot": 8,
+     "name": "矩阵计数"
+    },
+    {
+     "id": 234,
+     "slot": 9,
+     "name": "大胖子走迷宫"
+    },
+    {
+     "id": 235,
+     "slot": 10,
+     "name": "估计人数"
+    }
+   ]
+  },
+  {
+   "id": 3899,
+   "name": "第十届蓝桥杯大赛软件赛决赛Java 大学 B 组",
+   "subjectCode": 3,
+   "jie": 10,
+   "year": 2019,
+   "stage": "决赛",
+   "lang": "Java",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3899/",
+   "problems": [
+    {
+     "id": 819,
+     "slot": 1,
+     "name": "递增序列"
+    },
+    {
+     "id": 1033,
+     "slot": 2,
+     "name": "平方拆分"
+    },
+    {
+     "id": 1034,
+     "slot": 3,
+     "name": "切割"
+    },
+    {
+     "id": 807,
+     "slot": 4,
+     "name": "最优旅行"
+    },
+    {
+     "id": 806,
+     "slot": 5,
+     "name": "序列求和"
+    },
+    {
+     "id": 244,
+     "slot": 6,
+     "name": "最长子序列"
+    },
+    {
+     "id": 245,
+     "slot": 7,
+     "name": "数正方形"
+    },
+    {
+     "id": 234,
+     "slot": 8,
+     "name": "大胖子走迷宫"
+    },
+    {
+     "id": 235,
+     "slot": 9,
+     "name": "估计人数"
+    },
+    {
+     "id": 109,
+     "slot": 10,
+     "name": "分考场"
+    }
+   ]
+  },
+  {
+   "id": 3898,
+   "name": "第十届蓝桥杯大赛软件赛决赛Java 大学 A 组",
+   "subjectCode": 3,
+   "jie": 10,
+   "year": 2019,
+   "stage": "决赛",
+   "lang": "Java",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3898/",
+   "problems": [
+    {
+     "id": 1036,
+     "slot": 1,
+     "name": "无方集合"
+    },
+    {
+     "id": 234,
+     "slot": 2,
+     "name": "大胖子走迷宫"
+    },
+    {
+     "id": 235,
+     "slot": 3,
+     "name": "估计人数"
+    },
+    {
+     "id": 236,
+     "slot": 4,
+     "name": "轨道炮"
+    },
+    {
+     "id": 246,
+     "slot": 5,
+     "name": "矩阵计数"
+    },
+    {
+     "id": 109,
+     "slot": 6,
+     "name": "分考场"
+    },
+    {
+     "id": 805,
+     "slot": 7,
+     "name": "三升序列"
+    },
+    {
+     "id": 1034,
+     "slot": 8,
+     "name": "切割"
+    },
+    {
+     "id": 807,
+     "slot": 9,
+     "name": "最优旅行"
+    },
+    {
+     "id": 1035,
+     "slot": 10,
+     "name": "骰子制造"
+    }
+   ]
+  },
+  {
+   "id": 3846,
+   "name": "第十届蓝桥杯大赛软件赛决赛C/C++ 大学 C 组",
+   "subjectCode": 1,
+   "jie": 10,
+   "year": 2019,
+   "stage": "决赛",
+   "lang": "C/C++",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3846/",
+   "problems": [
+    {
+     "id": 818,
+     "slot": 1,
+     "name": "奇数倍数"
+    },
+    {
+     "id": 819,
+     "slot": 2,
+     "name": "递增序列"
+    },
+    {
+     "id": 1033,
+     "slot": 3,
+     "name": "平方拆分"
+    },
+    {
+     "id": 807,
+     "slot": 4,
+     "name": "最优旅行"
+    },
+    {
+     "id": 1035,
+     "slot": 5,
+     "name": "骰子制造"
+    },
+    {
+     "id": 244,
+     "slot": 6,
+     "name": "最长子序列"
+    },
+    {
+     "id": 245,
+     "slot": 7,
+     "name": "数正方形"
+    },
+    {
+     "id": 235,
+     "slot": 8,
+     "name": "估计人数"
+    },
+    {
+     "id": 234,
+     "slot": 9,
+     "name": "大胖子走迷宫"
+    },
+    {
+     "id": 236,
+     "slot": 10,
+     "name": "轨道炮"
+    }
+   ]
+  },
+  {
+   "id": 3845,
+   "name": "第十届蓝桥杯大赛软件赛决赛C/C++ 大学 B 组",
+   "subjectCode": 1,
+   "jie": 10,
+   "year": 2019,
+   "stage": "决赛",
+   "lang": "C/C++",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3845/",
+   "problems": [
+    {
+     "id": 808,
+     "slot": 1,
+     "name": "平方序列"
+    },
+    {
+     "id": 809,
+     "slot": 2,
+     "name": "质数拆分"
+    },
+    {
+     "id": 815,
+     "slot": 3,
+     "name": "拼接"
+    },
+    {
+     "id": 816,
+     "slot": 4,
+     "name": "求值"
+    },
+    {
+     "id": 817,
+     "slot": 5,
+     "name": "路径计数"
+    },
+    {
+     "id": 239,
+     "slot": 6,
+     "name": "最优包含"
+    },
+    {
+     "id": 240,
+     "slot": 7,
+     "name": "排列数"
+    },
+    {
+     "id": 241,
+     "slot": 8,
+     "name": "解谜游戏"
+    },
+    {
+     "id": 242,
+     "slot": 9,
+     "name": "第八大奇迹"
+    },
+    {
+     "id": 243,
+     "slot": 10,
+     "name": "燃烧权杖"
+    }
+   ]
+  },
+  {
+   "id": 3844,
+   "name": "第十届蓝桥杯大赛软件赛决赛C/C++ 大学 A 组",
+   "subjectCode": 1,
+   "jie": 10,
+   "year": 2019,
+   "stage": "决赛",
+   "lang": "C/C++",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3844/",
+   "problems": [
+    {
+     "id": 805,
+     "slot": 1,
+     "name": "三升序列"
+    },
+    {
+     "id": 807,
+     "slot": 2,
+     "name": "最优旅行"
+    },
+    {
+     "id": 1035,
+     "slot": 3,
+     "name": "骰子制造"
+    },
+    {
+     "id": 806,
+     "slot": 4,
+     "name": "序列求和"
+    },
+    {
+     "id": 1036,
+     "slot": 5,
+     "name": "无方集合"
+    },
+    {
+     "id": 234,
+     "slot": 6,
+     "name": "大胖子走迷宫"
+    },
+    {
+     "id": 235,
+     "slot": 7,
+     "name": "估计人数"
+    },
+    {
+     "id": 236,
+     "slot": 8,
+     "name": "轨道炮"
+    },
+    {
+     "id": 109,
+     "slot": 9,
+     "name": "分考场"
+    },
+    {
+     "id": 238,
+     "slot": 10,
+     "name": "逃出生天"
+    }
+   ]
+  },
+  {
+   "id": 3903,
+   "name": "第九届蓝桥杯大赛软件赛省赛Java 大学 C 组",
+   "subjectCode": 3,
+   "jie": 9,
+   "year": 2018,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3903/",
+   "problems": [
+    {
+     "id": 618,
+     "slot": 1,
+     "name": "猴子分香蕉"
+    },
+    {
+     "id": 621,
+     "slot": 2,
+     "name": "字母阵列"
+    },
+    {
+     "id": 181,
+     "slot": 3,
+     "name": "缩位求和"
+    },
+    {
+     "id": 171,
+     "slot": 4,
+     "name": "等腰三角形"
+    },
+    {
+     "id": 182,
+     "slot": 5,
+     "name": "小朋友崇拜圈"
+    },
+    {
+     "id": 177,
+     "slot": 6,
+     "name": "耐摔指数"
+    }
+   ]
+  },
+  {
+   "id": 3902,
+   "name": "第九届蓝桥杯大赛软件赛省赛Java 大学 B 组",
+   "subjectCode": 3,
+   "jie": 9,
+   "year": 2018,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3902/",
+   "problems": [
+    {
+     "id": 614,
+     "slot": 1,
+     "name": "第几天"
+    },
+    {
+     "id": 620,
+     "slot": 2,
+     "name": "方格计数"
+    },
+    {
+     "id": 619,
+     "slot": 3,
+     "name": "复数幂"
+    },
+    {
+     "id": 616,
+     "slot": 4,
+     "name": "测试次数"
+    },
+    {
+     "id": 172,
+     "slot": 5,
+     "name": "递增三元组"
+    },
+    {
+     "id": 179,
+     "slot": 6,
+     "name": "日志统计"
+    },
+    {
+     "id": 178,
+     "slot": 7,
+     "name": "全球变暖"
+    },
+    {
+     "id": 173,
+     "slot": 8,
+     "name": "堆的计数"
+    }
+   ]
+  },
+  {
+   "id": 3901,
+   "name": "第九届蓝桥杯大赛软件赛省赛Java 大学 A 组",
+   "subjectCode": 3,
+   "jie": 9,
+   "year": 2018,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3901/",
+   "problems": [
+    {
+     "id": 610,
+     "slot": 1,
+     "name": "分数"
+    },
+    {
+     "id": 611,
+     "slot": 2,
+     "name": "星期一"
+    },
+    {
+     "id": 619,
+     "slot": 3,
+     "name": "复数幂"
+    },
+    {
+     "id": 620,
+     "slot": 4,
+     "name": "方格计数"
+    },
+    {
+     "id": 175,
+     "slot": 5,
+     "name": "航班时间"
+    },
+    {
+     "id": 180,
+     "slot": 6,
+     "name": "三体攻击"
+    },
+    {
+     "id": 178,
+     "slot": 7,
+     "name": "全球变暖"
+    },
+    {
+     "id": 168,
+     "slot": 8,
+     "name": "倍数问题"
+    },
+    {
+     "id": 174,
+     "slot": 9,
+     "name": "付账问题"
+    }
+   ]
+  },
+  {
+   "id": 3849,
+   "name": "第九届蓝桥杯大赛软件赛省赛C/C++ 大学 C 组",
+   "subjectCode": 1,
+   "jie": 9,
+   "year": 2018,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3849/",
+   "problems": [
+    {
+     "id": 618,
+     "slot": 1,
+     "name": "猴子分香蕉"
+    },
+    {
+     "id": 615,
+     "slot": 2,
+     "name": "明码"
+    },
+    {
+     "id": 170,
+     "slot": 3,
+     "name": "次数差"
+    },
+    {
+     "id": 171,
+     "slot": 4,
+     "name": "等腰三角形"
+    },
+    {
+     "id": 182,
+     "slot": 5,
+     "name": "小朋友崇拜圈"
+    },
+    {
+     "id": 177,
+     "slot": 6,
+     "name": "耐摔指数"
+    }
+   ]
+  },
+  {
+   "id": 3848,
+   "name": "第九届蓝桥杯大赛软件赛省赛C/C++ 大学 B 组",
+   "subjectCode": 1,
+   "jie": 9,
+   "year": 2018,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3848/",
+   "problems": [
+    {
+     "id": 614,
+     "slot": 1,
+     "name": "第几天"
+    },
+    {
+     "id": 615,
+     "slot": 2,
+     "name": "明码"
+    },
+    {
+     "id": 612,
+     "slot": 3,
+     "name": "乘积尾零"
+    },
+    {
+     "id": 616,
+     "slot": 4,
+     "name": "测试次数"
+    },
+    {
+     "id": 172,
+     "slot": 5,
+     "name": "递增三元组"
+    },
+    {
+     "id": 179,
+     "slot": 6,
+     "name": "日志统计"
+    },
+    {
+     "id": 178,
+     "slot": 7,
+     "name": "全球变暖"
+    },
+    {
+     "id": 169,
+     "slot": 8,
+     "name": "乘积最大"
+    }
+   ]
+  },
+  {
+   "id": 3847,
+   "name": "第九届蓝桥杯大赛软件赛省赛C/C++ 大学 A 组",
+   "subjectCode": 1,
+   "jie": 9,
+   "year": 2018,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3847/",
+   "problems": [
+    {
+     "id": 610,
+     "slot": 1,
+     "name": "分数"
+    },
+    {
+     "id": 611,
+     "slot": 2,
+     "name": "星期一"
+    },
+    {
+     "id": 612,
+     "slot": 3,
+     "name": "乘积尾零"
+    },
+    {
+     "id": 175,
+     "slot": 4,
+     "name": "航班时间"
+    },
+    {
+     "id": 180,
+     "slot": 5,
+     "name": "三体攻击"
+    },
+    {
+     "id": 178,
+     "slot": 6,
+     "name": "全球变暖"
+    },
+    {
+     "id": 168,
+     "slot": 7,
+     "name": "倍数问题"
+    },
+    {
+     "id": 174,
+     "slot": 8,
+     "name": "付账问题"
+    }
+   ]
+  },
+  {
+   "id": 3906,
+   "name": "第九届蓝桥杯大赛软件赛决赛Java 大学 C 组",
+   "subjectCode": 3,
+   "jie": 9,
+   "year": 2018,
+   "stage": "决赛",
+   "lang": "Java",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3906/",
+   "problems": [
+    {
+     "id": 628,
+     "slot": 1,
+     "name": "年龄问题"
+    },
+    {
+     "id": 623,
+     "slot": 2,
+     "name": "海盗与金币"
+    },
+    {
+     "id": 2563,
+     "slot": 3,
+     "name": "全排列"
+    },
+    {
+     "id": 231,
+     "slot": 4,
+     "name": "约瑟夫环"
+    },
+    {
+     "id": 227,
+     "slot": 5,
+     "name": "交换次数"
+    },
+    {
+     "id": 233,
+     "slot": 6,
+     "name": "自描述序列"
+    }
+   ]
+  },
+  {
+   "id": 3905,
+   "name": "第九届蓝桥杯大赛软件赛决赛Java 大学 B 组",
+   "subjectCode": 3,
+   "jie": 9,
+   "year": 2018,
+   "stage": "决赛",
+   "lang": "Java",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3905/",
+   "problems": [
+    {
+     "id": 680,
+     "slot": 1,
+     "name": "三角形面积"
+    },
+    {
+     "id": 629,
+     "slot": 2,
+     "name": "最大乘积"
+    },
+    {
+     "id": 2563,
+     "slot": 3,
+     "name": "全排列"
+    },
+    {
+     "id": 232,
+     "slot": 4,
+     "name": "整理玩具"
+    },
+    {
+     "id": 223,
+     "slot": 5,
+     "name": "版本分支"
+    },
+    {
+     "id": 226,
+     "slot": 6,
+     "name": "防御力"
+    }
+   ]
+  },
+  {
+   "id": 3904,
+   "name": "第九届蓝桥杯大赛软件赛决赛Java 大学 A 组",
+   "subjectCode": 3,
+   "jie": 9,
+   "year": 2018,
+   "stage": "决赛",
+   "lang": "Java",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3904/",
+   "problems": [
+    {
+     "id": 680,
+     "slot": 1,
+     "name": "三角形面积"
+    },
+    {
+     "id": 625,
+     "slot": 2,
+     "name": "阅兵方阵"
+    },
+    {
+     "id": 416,
+     "slot": 3,
+     "name": "找假币"
+    },
+    {
+     "id": 223,
+     "slot": 4,
+     "name": "版本分支"
+    },
+    {
+     "id": 233,
+     "slot": 5,
+     "name": "自描述序列"
+    },
+    {
+     "id": 224,
+     "slot": 6,
+     "name": "采油"
+    }
+   ]
+  },
+  {
+   "id": 3852,
+   "name": "第九届蓝桥杯大赛软件赛决赛C/C++ 大学 C 组",
+   "subjectCode": 1,
+   "jie": 9,
+   "year": 2018,
+   "stage": "决赛",
+   "lang": "C/C++",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3852/",
+   "problems": [
+    {
+     "id": 628,
+     "slot": 1,
+     "name": "年龄问题"
+    },
+    {
+     "id": 629,
+     "slot": 2,
+     "name": "最大乘积"
+    },
+    {
+     "id": 2563,
+     "slot": 3,
+     "name": "全排列"
+    },
+    {
+     "id": 231,
+     "slot": 4,
+     "name": "约瑟夫环"
+    },
+    {
+     "id": 227,
+     "slot": 5,
+     "name": "交换次数"
+    },
+    {
+     "id": 229,
+     "slot": 6,
+     "name": "迷宫与陷阱"
+    }
+   ]
+  },
+  {
+   "id": 3851,
+   "name": "第九届蓝桥杯大赛软件赛决赛C/C++ 大学 B 组",
+   "subjectCode": 1,
+   "jie": 9,
+   "year": 2018,
+   "stage": "决赛",
+   "lang": "C/C++",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3851/",
+   "problems": [
+    {
+     "id": 626,
+     "slot": 1,
+     "name": "换零钞"
+    },
+    {
+     "id": 627,
+     "slot": 2,
+     "name": "激光样式"
+    },
+    {
+     "id": 415,
+     "slot": 3,
+     "name": "格雷码"
+    },
+    {
+     "id": 230,
+     "slot": 4,
+     "name": "调手表"
+    },
+    {
+     "id": 225,
+     "slot": 5,
+     "name": "搭积木"
+    },
+    {
+     "id": 228,
+     "slot": 6,
+     "name": "矩阵求和"
+    }
+   ]
+  },
+  {
+   "id": 3850,
+   "name": "第九届蓝桥杯大赛软件赛决赛C/C++ 大学 A 组",
+   "subjectCode": 1,
+   "jie": 9,
+   "year": 2018,
+   "stage": "决赛",
+   "lang": "C/C++",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3850/",
+   "problems": [
+    {
+     "id": 680,
+     "slot": 1,
+     "name": "三角形面积"
+    },
+    {
+     "id": 625,
+     "slot": 2,
+     "name": "阅兵方阵"
+    },
+    {
+     "id": 416,
+     "slot": 3,
+     "name": "找假币"
+    },
+    {
+     "id": 231,
+     "slot": 4,
+     "name": "约瑟夫环"
+    },
+    {
+     "id": 233,
+     "slot": 5,
+     "name": "自描述序列"
+    },
+    {
+     "id": 224,
+     "slot": 6,
+     "name": "采油"
+    }
+   ]
+  },
+  {
+   "id": 3909,
+   "name": "第八届蓝桥杯大赛软件赛省赛Java 大学 C 组",
+   "subjectCode": 3,
+   "jie": 8,
+   "year": 2017,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3909/",
+   "problems": [
+    {
+     "id": 640,
+     "slot": 1,
+     "name": "外星日历"
+    },
+    {
+     "id": 1631,
+     "slot": 2,
+     "name": "兴趣小组"
+    },
+    {
+     "id": 639,
+     "slot": 3,
+     "name": "纸牌三角形"
+    },
+    {
+     "id": 647,
+     "slot": 4,
+     "name": "承压计算"
+    },
+    {
+     "id": 101,
+     "slot": 5,
+     "name": "拉马车"
+    },
+    {
+     "id": 102,
+     "slot": 6,
+     "name": "青蛙跳杯子"
+    },
+    {
+     "id": 104,
+     "slot": 7,
+     "name": "图形排版"
+    }
+   ]
+  },
+  {
+   "id": 3908,
+   "name": "第八届蓝桥杯大赛软件赛省赛Java 大学 B 组",
+   "subjectCode": 3,
+   "jie": 8,
+   "year": 2017,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3908/",
+   "problems": [
+    {
+     "id": 645,
+     "slot": 1,
+     "name": "购物单"
+    },
+    {
+     "id": 639,
+     "slot": 2,
+     "name": "纸牌三角形"
+    },
+    {
+     "id": 647,
+     "slot": 3,
+     "name": "承压计算"
+    },
+    {
+     "id": 643,
+     "slot": 4,
+     "name": "魔方状态"
+    },
+    {
+     "id": 103,
+     "slot": 5,
+     "name": "日期问题"
+    },
+    {
+     "id": 98,
+     "slot": 6,
+     "name": "包子凑数"
+    },
+    {
+     "id": 99,
+     "slot": 7,
+     "name": "分巧克力"
+    },
+    {
+     "id": 2387,
+     "slot": 8,
+     "name": "k倍区间"
+    }
+   ]
+  },
+  {
+   "id": 3907,
+   "name": "第八届蓝桥杯大赛软件赛省赛Java 大学 A 组",
+   "subjectCode": 3,
+   "jie": 8,
+   "year": 2017,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3907/",
+   "problems": [
+    {
+     "id": 602,
+     "slot": 1,
+     "name": "迷宫"
+    },
+    {
+     "id": 638,
+     "slot": 2,
+     "name": "9数算式"
+    },
+    {
+     "id": 643,
+     "slot": 3,
+     "name": "魔方状态"
+    },
+    {
+     "id": 644,
+     "slot": 4,
+     "name": "方格分割"
+    },
+    {
+     "id": 106,
+     "slot": 5,
+     "name": "正则问题"
+    },
+    {
+     "id": 98,
+     "slot": 6,
+     "name": "包子凑数"
+    },
+    {
+     "id": 99,
+     "slot": 7,
+     "name": "分巧克力"
+    },
+    {
+     "id": 105,
+     "slot": 8,
+     "name": "油漆面积"
+    }
+   ]
+  },
+  {
+   "id": 3855,
+   "name": "第八届蓝桥杯大赛软件赛省赛C/C++ 大学 C 组",
+   "subjectCode": 1,
+   "jie": 8,
+   "year": 2017,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3855/",
+   "problems": [
+    {
+     "id": 648,
+     "slot": 1,
+     "name": "贪吃蛇长度"
+    },
+    {
+     "id": 1631,
+     "slot": 2,
+     "name": "兴趣小组"
+    },
+    {
+     "id": 647,
+     "slot": 3,
+     "name": "承压计算"
+    },
+    {
+     "id": 100,
+     "slot": 4,
+     "name": "九宫幻方"
+    },
+    {
+     "id": 101,
+     "slot": 5,
+     "name": "拉马车"
+    },
+    {
+     "id": 104,
+     "slot": 6,
+     "name": "图形排版"
+    }
+   ]
+  },
+  {
+   "id": 3854,
+   "name": "第八届蓝桥杯大赛软件赛省赛C/C++ 大学 B 组",
+   "subjectCode": 1,
+   "jie": 8,
+   "year": 2017,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3854/",
+   "problems": [
+    {
+     "id": 645,
+     "slot": 1,
+     "name": "购物单"
+    },
+    {
+     "id": 646,
+     "slot": 2,
+     "name": "等差素数列"
+    },
+    {
+     "id": 647,
+     "slot": 3,
+     "name": "承压计算"
+    },
+    {
+     "id": 644,
+     "slot": 4,
+     "name": "方格分割"
+    },
+    {
+     "id": 103,
+     "slot": 5,
+     "name": "日期问题"
+    },
+    {
+     "id": 98,
+     "slot": 6,
+     "name": "包子凑数"
+    },
+    {
+     "id": 178,
+     "slot": 7,
+     "name": "全球变暖"
+    },
+    {
+     "id": 2387,
+     "slot": 8,
+     "name": "k倍区间"
+    }
+   ]
+  },
+  {
+   "id": 3853,
+   "name": "第八届蓝桥杯大赛软件赛省赛C/C++ 大学 A 组",
+   "subjectCode": 1,
+   "jie": 8,
+   "year": 2017,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3853/",
+   "problems": [
+    {
+     "id": 602,
+     "slot": 1,
+     "name": "迷宫"
+    },
+    {
+     "id": 643,
+     "slot": 2,
+     "name": "魔方状态"
+    },
+    {
+     "id": 644,
+     "slot": 3,
+     "name": "方格分割"
+    },
+    {
+     "id": 106,
+     "slot": 4,
+     "name": "正则问题"
+    },
+    {
+     "id": 98,
+     "slot": 5,
+     "name": "包子凑数"
+    },
+    {
+     "id": 99,
+     "slot": 6,
+     "name": "分巧克力"
+    },
+    {
+     "id": 105,
+     "slot": 7,
+     "name": "油漆面积"
+    }
+   ]
+  },
+  {
+   "id": 3912,
+   "name": "第八届蓝桥杯大赛软件赛决赛Java 大学 C 组",
+   "subjectCode": 3,
+   "jie": 8,
+   "year": 2017,
+   "stage": "决赛",
+   "lang": "Java",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3912/",
+   "problems": [
+    {
+     "id": 631,
+     "slot": 1,
+     "name": "数位和"
+    },
+    {
+     "id": 637,
+     "slot": 2,
+     "name": "数字划分"
+    },
+    {
+     "id": 425,
+     "slot": 3,
+     "name": "树形显示"
+    },
+    {
+     "id": 116,
+     "slot": 4,
+     "name": "小数第n位"
+    },
+    {
+     "id": 109,
+     "slot": 5,
+     "name": "分考场"
+    },
+    {
+     "id": 110,
+     "slot": 6,
+     "name": "合根植物"
+    }
+   ]
+  },
+  {
+   "id": 3911,
+   "name": "第八届蓝桥杯大赛软件赛决赛Java 大学 B 组",
+   "subjectCode": 3,
+   "jie": 8,
+   "year": 2017,
+   "stage": "决赛",
+   "lang": "Java",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3911/",
+   "problems": [
+    {
+     "id": 632,
+     "slot": 1,
+     "name": "平方十位数"
+    },
+    {
+     "id": 633,
+     "slot": 2,
+     "name": "生命游戏"
+    },
+    {
+     "id": 425,
+     "slot": 3,
+     "name": "树形显示"
+    },
+    {
+     "id": 115,
+     "slot": 4,
+     "name": "小计算器"
+    },
+    {
+     "id": 113,
+     "slot": 5,
+     "name": "填字母游戏"
+    },
+    {
+     "id": 111,
+     "slot": 6,
+     "name": "区间移位"
+    }
+   ]
+  },
+  {
+   "id": 3910,
+   "name": "第八届蓝桥杯大赛软件赛决赛Java 大学 A 组",
+   "subjectCode": 3,
+   "jie": 8,
+   "year": 2017,
+   "stage": "决赛",
+   "lang": "Java",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3910/",
+   "problems": [
+    {
+     "id": 630,
+     "slot": 1,
+     "name": "图书排列"
+    },
+    {
+     "id": 423,
+     "slot": 2,
+     "name": "希尔伯特曲线"
+    },
+    {
+     "id": 108,
+     "slot": 3,
+     "name": "发现环"
+    },
+    {
+     "id": 107,
+     "slot": 4,
+     "name": "对局匹配"
+    }
+   ]
+  },
+  {
+   "id": 3858,
+   "name": "第八届蓝桥杯大赛软件赛决赛C/C++ 大学 C 组",
+   "subjectCode": 1,
+   "jie": 8,
+   "year": 2017,
+   "stage": "决赛",
+   "lang": "C/C++",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3858/",
+   "problems": [
+    {
+     "id": 636,
+     "slot": 1,
+     "name": "哥德巴赫分解"
+    },
+    {
+     "id": 637,
+     "slot": 2,
+     "name": "数字划分"
+    },
+    {
+     "id": 424,
+     "slot": 3,
+     "name": "表达式计算"
+    },
+    {
+     "id": 116,
+     "slot": 4,
+     "name": "小数第n位"
+    },
+    {
+     "id": 109,
+     "slot": 5,
+     "name": "分考场"
+    },
+    {
+     "id": 110,
+     "slot": 6,
+     "name": "合根植物"
+    }
+   ]
+  },
+  {
+   "id": 3857,
+   "name": "第八届蓝桥杯大赛软件赛决赛C/C++ 大学 B 组",
+   "subjectCode": 1,
+   "jie": 8,
+   "year": 2017,
+   "stage": "决赛",
+   "lang": "C/C++",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3857/",
+   "problems": [
+    {
+     "id": 634,
+     "slot": 1,
+     "name": "36进制"
+    },
+    {
+     "id": 423,
+     "slot": 2,
+     "name": "希尔伯特曲线"
+    },
+    {
+     "id": 108,
+     "slot": 3,
+     "name": "发现环"
+    },
+    {
+     "id": 107,
+     "slot": 4,
+     "name": "对局匹配"
+    }
+   ]
+  },
+  {
+   "id": 3856,
+   "name": "第八届蓝桥杯大赛软件赛决赛C/C++ 大学 A 组",
+   "subjectCode": 1,
+   "jie": 8,
+   "year": 2017,
+   "stage": "决赛",
+   "lang": "C/C++",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3856/",
+   "problems": [
+    {
+     "id": 632,
+     "slot": 1,
+     "name": "平方十位数"
+    },
+    {
+     "id": 633,
+     "slot": 2,
+     "name": "生命游戏"
+    },
+    {
+     "id": 424,
+     "slot": 3,
+     "name": "表达式计算"
+    },
+    {
+     "id": 113,
+     "slot": 4,
+     "name": "填字母游戏"
+    },
+    {
+     "id": 111,
+     "slot": 5,
+     "name": "区间移位"
+    },
+    {
+     "id": 112,
+     "slot": 6,
+     "name": "数组操作"
+    }
+   ]
+  },
+  {
+   "id": 3915,
+   "name": "第七届蓝桥杯大赛软件赛省赛Java 大学 C 组",
+   "subjectCode": 3,
+   "jie": 7,
+   "year": 2016,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3915/",
+   "problems": [
+    {
+     "id": 666,
+     "slot": 1,
+     "name": "有奖猜谜"
+    },
+    {
+     "id": 667,
+     "slot": 2,
+     "name": "煤球数目"
+    },
+    {
+     "id": 668,
+     "slot": 3,
+     "name": "平方怪圈"
+    },
+    {
+     "id": 665,
+     "slot": 4,
+     "name": "凑算式"
+    },
+    {
+     "id": 225,
+     "slot": 5,
+     "name": "搭积木"
+    },
+    {
+     "id": 128,
+     "slot": 6,
+     "name": "冰雹数"
+    },
+    {
+     "id": 122,
+     "slot": 7,
+     "name": "四平方和"
+    },
+    {
+     "id": 124,
+     "slot": 8,
+     "name": "密码脱落"
+    }
+   ]
+  },
+  {
+   "id": 3914,
+   "name": "第七届蓝桥杯大赛软件赛省赛Java 大学 B 组",
+   "subjectCode": 3,
+   "jie": 7,
+   "year": 2016,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3914/",
+   "problems": [
+    {
+     "id": 667,
+     "slot": 1,
+     "name": "煤球数目"
+    },
+    {
+     "id": 663,
+     "slot": 2,
+     "name": "生日蜡烛"
+    },
+    {
+     "id": 665,
+     "slot": 3,
+     "name": "凑算式"
+    },
+    {
+     "id": 664,
+     "slot": 4,
+     "name": "方格填数"
+    },
+    {
+     "id": 122,
+     "slot": 5,
+     "name": "四平方和"
+    },
+    {
+     "id": 123,
+     "slot": 6,
+     "name": "取球博弈"
+    },
+    {
+     "id": 121,
+     "slot": 7,
+     "name": "压缩变换"
+    }
+   ]
+  },
+  {
+   "id": 3913,
+   "name": "第七届蓝桥杯大赛软件赛省赛Java 大学 A 组",
+   "subjectCode": 3,
+   "jie": 7,
+   "year": 2016,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3913/",
+   "problems": [
+    {
+     "id": 667,
+     "slot": 1,
+     "name": "煤球数目"
+    },
+    {
+     "id": 663,
+     "slot": 2,
+     "name": "生日蜡烛"
+    },
+    {
+     "id": 225,
+     "slot": 3,
+     "name": "搭积木"
+    },
+    {
+     "id": 1388,
+     "slot": 4,
+     "name": "寒假作业"
+    },
+    {
+     "id": 123,
+     "slot": 5,
+     "name": "取球博弈"
+    },
+    {
+     "id": 126,
+     "slot": 6,
+     "name": "交换瓶子"
+    },
+    {
+     "id": 121,
+     "slot": 7,
+     "name": "压缩变换"
+    }
+   ]
+  },
+  {
+   "id": 3861,
+   "name": "第七届蓝桥杯大赛软件赛省赛C/C++ 大学 C 组",
+   "subjectCode": 1,
+   "jie": 7,
+   "year": 2016,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3861/",
+   "problems": [
+    {
+     "id": 661,
+     "slot": 1,
+     "name": "报纸页数"
+    },
+    {
+     "id": 667,
+     "slot": 2,
+     "name": "煤球数目"
+    },
+    {
+     "id": 668,
+     "slot": 3,
+     "name": "平方怪圈"
+    },
+    {
+     "id": 665,
+     "slot": 4,
+     "name": "凑算式"
+    },
+    {
+     "id": 1388,
+     "slot": 5,
+     "name": "寒假作业"
+    },
+    {
+     "id": 128,
+     "slot": 6,
+     "name": "冰雹数"
+    },
+    {
+     "id": 125,
+     "slot": 7,
+     "name": "卡片换位"
+    },
+    {
+     "id": 124,
+     "slot": 8,
+     "name": "密码脱落"
+    }
+   ]
+  },
+  {
+   "id": 3860,
+   "name": "第七届蓝桥杯大赛软件赛省赛C/C++ 大学 B 组",
+   "subjectCode": 1,
+   "jie": 7,
+   "year": 2016,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3860/",
+   "problems": [
+    {
+     "id": 667,
+     "slot": 1,
+     "name": "煤球数目"
+    },
+    {
+     "id": 663,
+     "slot": 2,
+     "name": "生日蜡烛"
+    },
+    {
+     "id": 665,
+     "slot": 3,
+     "name": "凑算式"
+    },
+    {
+     "id": 664,
+     "slot": 4,
+     "name": "方格填数"
+    },
+    {
+     "id": 122,
+     "slot": 5,
+     "name": "四平方和"
+    },
+    {
+     "id": 126,
+     "slot": 6,
+     "name": "交换瓶子"
+    },
+    {
+     "id": 120,
+     "slot": 7,
+     "name": "最大比例"
+    }
+   ]
+  },
+  {
+   "id": 3859,
+   "name": "第七届蓝桥杯大赛软件赛省赛C/C++ 大学 A 组",
+   "subjectCode": 1,
+   "jie": 7,
+   "year": 2016,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3859/",
+   "problems": [
+    {
+     "id": 662,
+     "slot": 1,
+     "name": "网友年龄"
+    },
+    {
+     "id": 663,
+     "slot": 2,
+     "name": "生日蜡烛"
+    },
+    {
+     "id": 664,
+     "slot": 3,
+     "name": "方格填数"
+    },
+    {
+     "id": 1388,
+     "slot": 4,
+     "name": "寒假作业"
+    },
+    {
+     "id": 122,
+     "slot": 5,
+     "name": "四平方和"
+    },
+    {
+     "id": 124,
+     "slot": 6,
+     "name": "密码脱落"
+    },
+    {
+     "id": 120,
+     "slot": 7,
+     "name": "最大比例"
+    }
+   ]
+  },
+  {
+   "id": 3918,
+   "name": "第七届蓝桥杯大赛软件赛决赛Java 大学 C 组",
+   "subjectCode": 3,
+   "jie": 7,
+   "year": 2016,
+   "stage": "决赛",
+   "lang": "Java",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3918/",
+   "problems": [
+    {
+     "id": 654,
+     "slot": 1,
+     "name": "平方末尾"
+    },
+    {
+     "id": 658,
+     "slot": 2,
+     "name": "七星填数"
+    },
+    {
+     "id": 434,
+     "slot": 3,
+     "name": "打印数字"
+    },
+    {
+     "id": 94,
+     "slot": 4,
+     "name": "赢球票"
+    },
+    {
+     "id": 89,
+     "slot": 5,
+     "name": "路径之谜"
+    },
+    {
+     "id": 117,
+     "slot": 6,
+     "name": "碱基"
+    }
+   ]
+  },
+  {
+   "id": 3917,
+   "name": "第七届蓝桥杯大赛软件赛决赛Java 大学 B 组",
+   "subjectCode": 3,
+   "jie": 7,
+   "year": 2016,
+   "stage": "决赛",
+   "lang": "Java",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3917/",
+   "problems": [
+    {
+     "id": 657,
+     "slot": 1,
+     "name": "愤怒小鸟"
+    },
+    {
+     "id": 655,
+     "slot": 2,
+     "name": "反幻方"
+    },
+    {
+     "id": 432,
+     "slot": 3,
+     "name": "打靶"
+    },
+    {
+     "id": 89,
+     "slot": 4,
+     "name": "路径之谜"
+    },
+    {
+     "id": 117,
+     "slot": 5,
+     "name": "碱基"
+    },
+    {
+     "id": 95,
+     "slot": 6,
+     "name": "圆圈舞"
+    }
+   ]
+  },
+  {
+   "id": 3916,
+   "name": "第七届蓝桥杯大赛软件赛决赛Java 大学 A 组",
+   "subjectCode": 3,
+   "jie": 7,
+   "year": 2016,
+   "stage": "决赛",
+   "lang": "Java",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3916/",
+   "problems": [
+    {
+     "id": 656,
+     "slot": 1,
+     "name": "阶乘位数"
+    },
+    {
+     "id": 653,
+     "slot": 2,
+     "name": "凑平方数"
+    },
+    {
+     "id": 433,
+     "slot": 3,
+     "name": "棋子换位"
+    },
+    {
+     "id": 118,
+     "slot": 4,
+     "name": "机器人塔"
+    },
+    {
+     "id": 119,
+     "slot": 5,
+     "name": "广场舞"
+    },
+    {
+     "id": 93,
+     "slot": 6,
+     "name": "生成树计数"
+    }
+   ]
+  },
+  {
+   "id": 3864,
+   "name": "第七届蓝桥杯大赛软件赛决赛C/C++ 大学 C 组",
+   "subjectCode": 1,
+   "jie": 7,
+   "year": 2016,
+   "stage": "决赛",
+   "lang": "C/C++",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3864/",
+   "problems": [
+    {
+     "id": 654,
+     "slot": 1,
+     "name": "平方末尾"
+    },
+    {
+     "id": 655,
+     "slot": 2,
+     "name": "反幻方"
+    },
+    {
+     "id": 434,
+     "slot": 3,
+     "name": "打印数字"
+    },
+    {
+     "id": 94,
+     "slot": 4,
+     "name": "赢球票"
+    },
+    {
+     "id": 89,
+     "slot": 5,
+     "name": "路径之谜"
+    },
+    {
+     "id": 117,
+     "slot": 6,
+     "name": "碱基"
+    }
+   ]
+  },
+  {
+   "id": 3863,
+   "name": "第七届蓝桥杯大赛软件赛决赛C/C++ 大学 B 组",
+   "subjectCode": 1,
+   "jie": 7,
+   "year": 2016,
+   "stage": "决赛",
+   "lang": "C/C++",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3863/",
+   "problems": [
+    {
+     "id": 652,
+     "slot": 1,
+     "name": "一步之遥"
+    },
+    {
+     "id": 653,
+     "slot": 2,
+     "name": "凑平方数"
+    },
+    {
+     "id": 433,
+     "slot": 3,
+     "name": "棋子换位"
+    },
+    {
+     "id": 118,
+     "slot": 4,
+     "name": "机器人塔"
+    },
+    {
+     "id": 119,
+     "slot": 5,
+     "name": "广场舞"
+    },
+    {
+     "id": 93,
+     "slot": 6,
+     "name": "生成树计数"
+    }
+   ]
+  },
+  {
+   "id": 3862,
+   "name": "第七届蓝桥杯大赛软件赛决赛C/C++ 大学 A 组",
+   "subjectCode": 1,
+   "jie": 7,
+   "year": 2016,
+   "stage": "决赛",
+   "lang": "C/C++",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3862/",
+   "problems": [
+    {
+     "id": 650,
+     "slot": 1,
+     "name": "随意组合"
+    },
+    {
+     "id": 651,
+     "slot": 2,
+     "name": "拼棋盘"
+    },
+    {
+     "id": 432,
+     "slot": 3,
+     "name": "打靶"
+    },
+    {
+     "id": 89,
+     "slot": 4,
+     "name": "路径之谜"
+    },
+    {
+     "id": 117,
+     "slot": 5,
+     "name": "碱基"
+    },
+    {
+     "id": 95,
+     "slot": 6,
+     "name": "圆圈舞"
+    }
+   ]
+  },
+  {
+   "id": 3921,
+   "name": "第六届蓝桥杯大赛软件赛省赛Java 大学 C 组",
+   "subjectCode": 3,
+   "jie": 6,
+   "year": 2015,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3921/",
+   "problems": [
+    {
+     "id": 675,
+     "slot": 1,
+     "name": "隔行变色"
+    },
+    {
+     "id": 676,
+     "slot": 2,
+     "name": "立方尾不变"
+    },
+    {
+     "id": 682,
+     "slot": 3,
+     "name": "无穷分数"
+    },
+    {
+     "id": 671,
+     "slot": 4,
+     "name": "奇妙的数字"
+    },
+    {
+     "id": 130,
+     "slot": 5,
+     "name": "移动距离"
+    },
+    {
+     "id": 132,
+     "slot": 6,
+     "name": "垒骰子"
+    }
+   ]
+  },
+  {
+   "id": 3920,
+   "name": "第六届蓝桥杯大赛软件赛省赛Java 大学 B 组",
+   "subjectCode": 3,
+   "jie": 6,
+   "year": 2015,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3920/",
+   "problems": [
+    {
+     "id": 680,
+     "slot": 1,
+     "name": "三角形面积"
+    },
+    {
+     "id": 681,
+     "slot": 2,
+     "name": "立方变自身"
+    },
+    {
+     "id": 674,
+     "slot": 3,
+     "name": "三羊献瑞"
+    },
+    {
+     "id": 143,
+     "slot": 4,
+     "name": "饮料换购"
+    },
+    {
+     "id": 132,
+     "slot": 5,
+     "name": "垒骰子"
+    },
+    {
+     "id": 131,
+     "slot": 6,
+     "name": "生命之树"
+    }
+   ]
+  },
+  {
+   "id": 3919,
+   "name": "第六届蓝桥杯大赛软件赛省赛Java 大学 A 组",
+   "subjectCode": 3,
+   "jie": 6,
+   "year": 2015,
+   "stage": "省赛",
+   "lang": "Java",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3919/",
+   "problems": [
+    {
+     "id": 677,
+     "slot": 1,
+     "name": "熊怪吃核桃"
+    },
+    {
+     "id": 670,
+     "slot": 2,
+     "name": "星系炸弹"
+    },
+    {
+     "id": 679,
+     "slot": 3,
+     "name": "九数分三组"
+    },
+    {
+     "id": 130,
+     "slot": 4,
+     "name": "移动距离"
+    },
+    {
+     "id": 132,
+     "slot": 5,
+     "name": "垒骰子"
+    },
+    {
+     "id": 129,
+     "slot": 6,
+     "name": "灾后重建"
+    }
+   ]
+  },
+  {
+   "id": 3867,
+   "name": "第六届蓝桥杯大赛软件赛省赛C/C++ 大学 C 组",
+   "subjectCode": 1,
+   "jie": 6,
+   "year": 2015,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3867/",
+   "problems": [
+    {
+     "id": 675,
+     "slot": 1,
+     "name": "隔行变色"
+    },
+    {
+     "id": 676,
+     "slot": 2,
+     "name": "立方尾不变"
+    },
+    {
+     "id": 674,
+     "slot": 3,
+     "name": "三羊献瑞"
+    },
+    {
+     "id": 671,
+     "slot": 4,
+     "name": "奇妙的数字"
+    },
+    {
+     "id": 143,
+     "slot": 5,
+     "name": "饮料换购"
+    },
+    {
+     "id": 132,
+     "slot": 6,
+     "name": "垒骰子"
+    }
+   ]
+  },
+  {
+   "id": 3866,
+   "name": "第六届蓝桥杯大赛软件赛省赛C/C++ 大学 B 组",
+   "subjectCode": 1,
+   "jie": 6,
+   "year": 2015,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3866/",
+   "problems": [
+    {
+     "id": 673,
+     "slot": 1,
+     "name": "奖券数目"
+    },
+    {
+     "id": 670,
+     "slot": 2,
+     "name": "星系炸弹"
+    },
+    {
+     "id": 674,
+     "slot": 3,
+     "name": "三羊献瑞"
+    },
+    {
+     "id": 130,
+     "slot": 4,
+     "name": "移动距离"
+    },
+    {
+     "id": 132,
+     "slot": 5,
+     "name": "垒骰子"
+    },
+    {
+     "id": 131,
+     "slot": 6,
+     "name": "生命之树"
+    }
+   ]
+  },
+  {
+   "id": 3865,
+   "name": "第六届蓝桥杯大赛软件赛省赛C/C++ 大学 A 组",
+   "subjectCode": 1,
+   "jie": 6,
+   "year": 2015,
+   "stage": "省赛",
+   "lang": "C/C++",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3865/",
+   "problems": [
+    {
+     "id": 669,
+     "slot": 1,
+     "name": "方程整数解"
+    },
+    {
+     "id": 670,
+     "slot": 2,
+     "name": "星系炸弹"
+    },
+    {
+     "id": 671,
+     "slot": 3,
+     "name": "奇妙的数字"
+    },
+    {
+     "id": 143,
+     "slot": 4,
+     "name": "饮料换购"
+    },
+    {
+     "id": 132,
+     "slot": 5,
+     "name": "垒骰子"
+    },
+    {
+     "id": 129,
+     "slot": 6,
+     "name": "灾后重建"
+    }
+   ]
+  },
+  {
+   "id": 3924,
+   "name": "第六届蓝桥杯大赛软件赛决赛Java 大学 C 组",
+   "subjectCode": 3,
+   "jie": 6,
+   "year": 2015,
+   "stage": "决赛",
+   "lang": "Java",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3924/",
+   "problems": [
+    {
+     "id": 690,
+     "slot": 1,
+     "name": "机器人数目"
+    },
+    {
+     "id": 691,
+     "slot": 2,
+     "name": "生成回文数"
+    },
+    {
+     "id": 136,
+     "slot": 3,
+     "name": "奇怪的数列"
+    },
+    {
+     "id": 138,
+     "slot": 4,
+     "name": "密文搜索"
+    },
+    {
+     "id": 139,
+     "slot": 5,
+     "name": "居民集会"
+    }
+   ]
+  },
+  {
+   "id": 3923,
+   "name": "第六届蓝桥杯大赛软件赛决赛Java 大学 B 组",
+   "subjectCode": 3,
+   "jie": 6,
+   "year": 2015,
+   "stage": "决赛",
+   "lang": "Java",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3923/",
+   "problems": [
+    {
+     "id": 686,
+     "slot": 1,
+     "name": "分机号"
+    },
+    {
+     "id": 687,
+     "slot": 2,
+     "name": "五星填数"
+    },
+    {
+     "id": 141,
+     "slot": 3,
+     "name": "穿越雷区"
+    },
+    {
+     "id": 142,
+     "slot": 4,
+     "name": "表格计算"
+    },
+    {
+     "id": 135,
+     "slot": 5,
+     "name": "铺瓷砖"
+    }
+   ]
+  },
+  {
+   "id": 3922,
+   "name": "第六届蓝桥杯大赛软件赛决赛Java 大学 A 组",
+   "subjectCode": 3,
+   "jie": 6,
+   "year": 2015,
+   "stage": "决赛",
+   "lang": "Java",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3922/",
+   "problems": [
+    {
+     "id": 688,
+     "slot": 1,
+     "name": "胡同门牌号"
+    },
+    {
+     "id": 689,
+     "slot": 2,
+     "name": "四阶幻方"
+    },
+    {
+     "id": 141,
+     "slot": 3,
+     "name": "穿越雷区"
+    },
+    {
+     "id": 134,
+     "slot": 4,
+     "name": "切开字符串"
+    },
+    {
+     "id": 135,
+     "slot": 5,
+     "name": "铺瓷砖"
+    }
+   ]
+  },
+  {
+   "id": 3870,
+   "name": "第六届蓝桥杯大赛软件赛决赛C/C++ 大学 C 组",
+   "subjectCode": 1,
+   "jie": 6,
+   "year": 2015,
+   "stage": "决赛",
+   "lang": "C/C++",
+   "group": "大学C组",
+   "url": "https://www.lanqiao.cn/paper/3870/",
+   "problems": [
+    {
+     "id": 686,
+     "slot": 1,
+     "name": "分机号"
+    },
+    {
+     "id": 687,
+     "slot": 2,
+     "name": "五星填数"
+    },
+    {
+     "id": 140,
+     "slot": 3,
+     "name": "机器人繁殖"
+    },
+    {
+     "id": 141,
+     "slot": 4,
+     "name": "穿越雷区"
+    },
+    {
+     "id": 134,
+     "slot": 5,
+     "name": "切开字符串"
+    }
+   ]
+  },
+  {
+   "id": 3869,
+   "name": "第六届蓝桥杯大赛软件赛决赛C/C++ 大学 B 组",
+   "subjectCode": 1,
+   "jie": 6,
+   "year": 2015,
+   "stage": "决赛",
+   "lang": "C/C++",
+   "group": "大学B组",
+   "url": "https://www.lanqiao.cn/paper/3869/",
+   "problems": [
+    {
+     "id": 685,
+     "slot": 1,
+     "name": "完美正方形"
+    },
+    {
+     "id": 138,
+     "slot": 2,
+     "name": "密文搜索"
+    },
+    {
+     "id": 139,
+     "slot": 3,
+     "name": "居民集会"
+    },
+    {
+     "id": 137,
+     "slot": 4,
+     "name": "模型染色"
+    }
+   ]
+  },
+  {
+   "id": 3868,
+   "name": "第六届蓝桥杯大赛软件赛决赛C/C++ 大学 A 组",
+   "subjectCode": 1,
+   "jie": 6,
+   "year": 2015,
+   "stage": "决赛",
+   "lang": "C/C++",
+   "group": "大学A组",
+   "url": "https://www.lanqiao.cn/paper/3868/",
+   "problems": [
+    {
+     "id": 664,
+     "slot": 1,
+     "name": "方格填数"
+    },
+    {
+     "id": 689,
+     "slot": 2,
+     "name": "四阶幻方"
+    },
+    {
+     "id": 141,
+     "slot": 3,
+     "name": "穿越雷区"
+    },
+    {
+     "id": 134,
+     "slot": 4,
+     "name": "切开字符串"
+    },
+    {
+     "id": 135,
+     "slot": 5,
+     "name": "铺瓷砖"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "paperTotal": 195,
+ "paperProblems": 1684,
+ "matchedProblems": 808,
+ "tracksUpdated": 0,
+ "stagesUpdated": 0,
+ "slotSet": 0,
+ "slotCleared": 0,
+ "byId": 182,
+ "byTitle": 625,
+ "byTitleAnyYear": 0,
+ "trackFromPaperBySrc": {
+  "lanqiao": 190,
+  "dotcpp": 268,
+  "luogu": 110
+ },
+ "labeledTotal": 919,
+ "slotTotal": 570,
+ "paperRefTotal": 808,
+ "problemsTotal": 1393,
+ "unlabeledTotal": 474,
+ "samples": [
+  {
+   "id": "1825",
+   "title": "穿越雷区",
+   "tracks": [
+    "C/C++ 大学A组",
+    "C/C++ 大学C组",
+    "Java 大学A组",
+    "Java 大学B组"
+   ],
+   "slot": null,
+   "papers": 4
+  },
+  {
+   "id": "1826",
+   "title": "切开字符串",
+   "tracks": [
+    "C/C++ 大学A组",
+    "C/C++ 大学C组",
+    "Java 大学A组"
+   ],
+   "slot": null,
+   "papers": 3
+  },
+  {
+   "id": "1827",
+   "title": "铺瓷砖",
+   "tracks": [
+    "C/C++ 大学A组",
+    "Java 大学A组",
+    "Java 大学B组"
+   ],
+   "slot": "5",
+   "papers": 3
+  },
+  {
+   "id": "P8623",
+   "title": "移动距离",
+   "tracks": [
+    "C/C++ 大学B组",
+    "Java 大学A组",
+    "Java 大学C组"
+   ],
+   "slot": null,
+   "papers": 3
+  },
+  {
+   "id": "P8624",
+   "title": "垒骰子",
+   "tracks": [
+    "C/C++ 大学A组",
+    "C/C++ 大学B组",
+    "C/C++ 大学C组",
+    "Java 大学A组",
+    "Java 大学B组",
+    "Java 大学C组"
+   ],
+   "slot": null,
+   "papers": 6
+  }
+ ]
+}

@@ -111,6 +111,7 @@
         </div>
     </footer>
 
+    <script src="data/lq-papers.js?v=1"></script>
     <script src="../../assets/content/markdown.js"></script>
     <script src="assets/exam.js?v=2"></script>
     <script src="../../assets/ai/quiz-ai.js"></script>
@@ -413,20 +414,53 @@
                     ['来源', LQ.srcName(q.src)]
                 ];
                 if (fill.kind) infoRows.push(['题型', fill.label]);
+                if (q.slot) infoRows.push(['组内题号', '第 ' + q.slot + ' 题']);
                 infoRows.push(
                     ['首见年份', q.year],
                     ['赛段', (q.stages || []).join(' / ') || '—'],
                     ['科目', parts.subject],
                     ['组别', parts.group],
-                    ['难度', q.diff + (q.diffRaw && q.diffRaw !== q.diff ? ' · ' + q.diffRaw : '')],
+                    ['难度', q.diff + (q.diffRaw && q.diffRaw !== q.diff ? ' · ' + q.diffRaw : '') +
+                        (q.diffFrom === 'luogu' ? '（洛谷实判）' : (q.diffFrom === 'lanqiao' ? '（云课通过率推算）' : ''))],
                     ['通过率', LQ.pct(q.pct) + '（' + LQ.pctName(q.pctFrom) + '）'],
                     ['时限 / 内存', (q.timeLimit || '—') + ' / ' + (q.memLimit || '—')]
                 );
                 if (q.tracks && q.tracks.length > 1) infoRows.splice(6, 0, ['赛道', q.tracks.join('、')]);
+                // 同名题号：同一道题在 Dotcpp / 洛谷 的编号（对齐组别与难度时顺带记下）
+                var refRow = '';
+                if (q.refs && q.refs.length) {
+                    refRow = '<tr><th scope="row">同名题号</th><td>' + q.refs.map(function (x) {
+                        var label = (x.src === 'luogu' ? '洛谷 ' : 'Dotcpp ') + x.num;
+                        var href = x.src === 'luogu'
+                            ? 'https://www.luogu.com.cn/problem/' + encodeURIComponent(x.num)
+                            : 'https://www.dotcpp.com/oj/problem' + encodeURIComponent(String(x.num).replace(/^#/, '')) + '.html';
+                        return '<a href="' + href + '" target="_blank" rel="noopener">' + LQ.esc(label) + ' ↗</a>';
+                    }).join('、') + '</td></tr>';
+                }
+                // 真题卷：这道题在蓝桥云课哪几张卷里、卷面第几题（卷名自带科目+组别，是语言归属的权威依据）
+                var paperRow = '';
+                var PAPER_META = (window.LQ_PAPERS && window.LQ_PAPERS.papers) || {};
+                if (q.paperRefs && q.paperRefs.length) {
+                    var paperList = q.paperRefs.map(function (r) {
+                        return { ref: r, meta: PAPER_META[r.p] };
+                    }).filter(function (x) { return x.meta; });
+                    if (paperList.length) {
+                        var shown = paperList.slice(0, 4).map(function (x) {
+                            var m = x.meta;
+                            var brief = [String(m.year || '').replace(/^\d{4}年/, ''), m.stage, m.lang, m.group]
+                                .filter(Boolean).join(' ');
+                            return '<a href="' + LQ.esc(m.url) + '" target="_blank" rel="noopener" title="' + LQ.esc(m.title) + '">' +
+                                LQ.esc(brief) + ' · 第 ' + x.ref.s + ' 题 ↗</a>';
+                        });
+                        if (paperList.length > 4) shown.push('<span class="muted">另 ' + (paperList.length - 4) + ' 张卷</span>');
+                        paperRow = '<tr><th scope="row">真题卷</th><td>' + shown.join('<br>') + '</td></tr>';
+                    }
+                }
                 $('#sideBody').innerHTML = '<table class="lq-question-info" aria-label="来源与题目信息"><tbody>' +
                     infoRows.map(function (row) {
                         return '<tr><th scope="row">' + LQ.esc(row[0]) + '</th><td>' + LQ.esc(row[1]) + '</td></tr>';
                     }).join('') +
+                    refRow + paperRow +
                     (q.url && /^https?:\/\//i.test(q.url)
                         ? '<tr><th scope="row">题目链接</th><td><a href="' + LQ.esc(q.url) + '" target="_blank" rel="noopener">查看原题 ↗</a></td></tr>'
                         : '') +

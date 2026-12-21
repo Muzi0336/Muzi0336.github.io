@@ -1,0 +1,11359 @@
+{
+"source": "https://www.luogu.com.cn/problem/list?keyword=蓝桥杯",
+"total": 704,
+"problems": [
+{
+"pid": "P16235",
+"name": "[蓝桥杯 2026 省 B] 蓝桥竞技",
+"year": 2026,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "蓝桥竞技",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 15315,
+"pass": 3733
+},
+{
+"pid": "P12835",
+"name": "[蓝桥杯 2025 国 B] 蓝桥星数字",
+"year": 2025,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "蓝桥星数字",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 6532,
+"pass": 1565
+},
+{
+"pid": "P8735",
+"name": "[蓝桥杯 2020 国 A] 蓝跳跳",
+"year": 2020,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "蓝跳跳",
+"diff": "困难",
+"diffRaw": "CTSC",
+"submit": 1013,
+"pass": 84
+},
+{
+"pid": "P12184",
+"name": "[蓝桥杯 2025 省 Python A] 偏蓝",
+"year": 2025,
+"token": "省 Python A",
+"stage": "省赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "偏蓝",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 8261,
+"pass": 5254
+},
+{
+"pid": "P16814",
+"name": "[蓝桥杯 2026 国 Python B] 蓝桥大富翁",
+"year": 2026,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "蓝桥大富翁",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 930,
+"pass": 499
+},
+{
+"pid": "P8762",
+"name": "[蓝桥杯 2021 国 ABC] 123",
+"year": 2021,
+"token": "国 ABC",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组",
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "123",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 15202,
+"pass": 3249
+},
+{
+"pid": "P8793",
+"name": "[蓝桥杯 2022 国 A] owo",
+"year": 2022,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "owo",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 2908,
+"pass": 162
+},
+{
+"pid": "P10416",
+"name": "[蓝桥杯 2023 国 A] XYZ",
+"year": 2023,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "XYZ",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 7373,
+"pass": 2370
+},
+{
+"pid": "P12844",
+"name": "[蓝桥杯 2025 国 A] 树",
+"year": 2025,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "树",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 2105,
+"pass": 866
+},
+{
+"pid": "P11003",
+"name": "[蓝桥杯 2024 省 Python B] 蓝桥村的真相",
+"year": 2024,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "蓝桥村的真相",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 6566,
+"pass": 2675
+},
+{
+"pid": "P8616",
+"name": "[蓝桥杯 2014 国 C] 套娃",
+"year": 2014,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "套娃",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 944,
+"pass": 216
+},
+{
+"pid": "P8643",
+"name": "[蓝桥杯 2016 国 AC] 碱基",
+"year": 2016,
+"token": "国 AC",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "碱基",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 1252,
+"pass": 377
+},
+{
+"pid": "P8677",
+"name": "[蓝桥杯 2018 国 A] 采油",
+"year": 2018,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "采油",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 1707,
+"pass": 732
+},
+{
+"pid": "P8687",
+"name": "[蓝桥杯 2019 省 A] 糖果",
+"year": 2019,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "糖果",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 21585,
+"pass": 8201
+},
+{
+"pid": "P8706",
+"name": "[蓝桥杯 2020 省 AB1] 解码",
+"year": 2020,
+"token": "省 AB1",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组"
+],
+"no": "1",
+"title": "解码",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 47320,
+"pass": 20861
+},
+{
+"pid": "P8732",
+"name": "[蓝桥杯 2020 国 ABC] 答疑",
+"year": 2020,
+"token": "国 ABC",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组",
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "答疑",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 7364,
+"pass": 3586
+},
+{
+"pid": "P8733",
+"name": "[蓝桥杯 2020 国 C] 补给",
+"year": 2020,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "补给",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 6523,
+"pass": 2292
+},
+{
+"pid": "P8761",
+"name": "[蓝桥杯 2021 国 BC] 大写",
+"year": 2021,
+"token": "国 BC",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组",
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "大写",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 26705,
+"pass": 16239
+},
+{
+"pid": "P8767",
+"name": "[蓝桥杯 2021 国 A] 冰山",
+"year": 2021,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "冰山",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 3155,
+"pass": 477
+},
+{
+"pid": "P8768",
+"name": "[蓝桥杯 2021 国 A] 积木",
+"year": 2021,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "积木",
+"diff": "困难",
+"diffRaw": "CTSC",
+"submit": 425,
+"pass": 119
+},
+{
+"pid": "P8772",
+"name": "[蓝桥杯 2022 省 A] 求和",
+"year": 2022,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "求和",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 120987,
+"pass": 41702
+},
+{
+"pid": "P8785",
+"name": "[蓝桥杯 2022 省 B] 扫雷",
+"year": 2022,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "扫雷",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 10199,
+"pass": 2363
+},
+{
+"pid": "P8799",
+"name": "[蓝桥杯 2022 国 B] 齿轮",
+"year": 2022,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "齿轮",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 20226,
+"pass": 4189
+},
+{
+"pid": "P8800",
+"name": "[蓝桥杯 2022 国 B] 卡牌",
+"year": 2022,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "卡牌",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 28748,
+"pass": 7483
+},
+{
+"pid": "P8802",
+"name": "[蓝桥杯 2022 国 B] 出差",
+"year": 2022,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "出差",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 18216,
+"pass": 8360
+},
+{
+"pid": "P8804",
+"name": "[蓝桥杯 2022 国 B] 故障",
+"year": 2022,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "故障",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 2973,
+"pass": 1261
+},
+{
+"pid": "P8805",
+"name": "[蓝桥杯 2022 国 B] 机房",
+"year": 2022,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "机房",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 13812,
+"pass": 6621
+},
+{
+"pid": "P8806",
+"name": "[蓝桥杯 2022 国 B] 搬砖",
+"year": 2022,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "搬砖",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 6392,
+"pass": 2423
+},
+{
+"pid": "P8807",
+"name": "[蓝桥杯 2022 国 C] 取模",
+"year": 2022,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "取模",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 8598,
+"pass": 3436
+},
+{
+"pid": "P8812",
+"name": "[蓝桥杯 2022 国 C] 打折",
+"year": 2022,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "打折",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 2250,
+"pass": 295
+},
+{
+"pid": "P9234",
+"name": "[蓝桥杯 2023 省 A] 买瓜",
+"year": 2023,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "买瓜",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 33356,
+"pass": 4820
+},
+{
+"pid": "P9246",
+"name": "[蓝桥杯 2023 省 B] 砍树",
+"year": 2023,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "砍树",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 3650,
+"pass": 1513
+},
+{
+"pid": "P9428",
+"name": "[蓝桥杯 2023 国 B] 逃跑",
+"year": 2023,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "逃跑",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 1074,
+"pass": 309
+},
+{
+"pid": "P10388",
+"name": "[蓝桥杯 2024 省 A] 团建",
+"year": 2024,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "团建",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 4833,
+"pass": 1354
+},
+{
+"pid": "P10415",
+"name": "[蓝桥杯 2023 国 A] 切割",
+"year": 2023,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "切割",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 14519,
+"pass": 2946
+},
+{
+"pid": "P10420",
+"name": "[蓝桥杯 2023 国 A] 子串",
+"year": 2023,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "子串",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 801,
+"pass": 227
+},
+{
+"pid": "P10424",
+"name": "[蓝桥杯 2024 省 B] 好数",
+"year": 2024,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "好数",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 33602,
+"pass": 18235
+},
+{
+"pid": "P10428",
+"name": "[蓝桥杯 2024 省 B] 爬山",
+"year": 2024,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "爬山",
+"diff": "困难",
+"diffRaw": "CTSC",
+"submit": 1557,
+"pass": 64
+},
+{
+"pid": "P10429",
+"name": "[蓝桥杯 2024 省 B] 拔河",
+"year": 2024,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "拔河",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 29244,
+"pass": 4795
+},
+{
+"pid": "P10904",
+"name": "[蓝桥杯 2024 省 C] 挖矿",
+"year": 2024,
+"token": "省 C",
+"stage": "省赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "挖矿",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 17794,
+"pass": 4119
+},
+{
+"pid": "P10986",
+"name": "[蓝桥杯 2023 国 Python A] 2023",
+"year": 2023,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "2023",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 2645,
+"pass": 652
+},
+{
+"pid": "P12140",
+"name": "[蓝桥杯 2025 省 A] 抽奖",
+"year": 2025,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "抽奖",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 13975,
+"pass": 4790
+},
+{
+"pid": "P12142",
+"name": "[蓝桥杯 2025 省 A] 黑客",
+"year": 2025,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "黑客",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 10165,
+"pass": 2243
+},
+{
+"pid": "P12288",
+"name": "[蓝桥杯 2024 国 Java A] 栈",
+"year": 2024,
+"token": "国 Java A",
+"stage": "国赛",
+"group": [
+"Java 大学A组"
+],
+"no": "",
+"title": "栈",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 2614,
+"pass": 791
+},
+{
+"pid": "P12313",
+"name": "[蓝桥杯 2024 国 C] 存钱",
+"year": 2024,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "存钱",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 3913,
+"pass": 858
+},
+{
+"pid": "P12377",
+"name": "[蓝桥杯 2023 省 Python B] 2023",
+"year": 2023,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "2023",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 7120,
+"pass": 2828
+},
+{
+"pid": "P12836",
+"name": "[蓝桥杯 2025 国 B] 翻倍",
+"year": 2025,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "翻倍",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 13134,
+"pass": 2019
+},
+{
+"pid": "P12848",
+"name": "[蓝桥杯 2025 国 A] 游戏",
+"year": 2025,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "游戏",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 1877,
+"pass": 316
+},
+{
+"pid": "P12849",
+"name": "[蓝桥杯 2025 国 A] 公路",
+"year": 2025,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "公路",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 1130,
+"pass": 327
+},
+{
+"pid": "P12878",
+"name": "[蓝桥杯 2025 国 C] 拔河",
+"year": 2025,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "拔河",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 2112,
+"pass": 1219
+},
+{
+"pid": "P13892",
+"name": "[蓝桥杯 2023 省 C] 求和",
+"year": 2023,
+"token": "省 C",
+"stage": "省赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "求和",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 7803,
+"pass": 3737
+},
+{
+"pid": "P13894",
+"name": "[蓝桥杯 2023 省 C] 填充",
+"year": 2023,
+"token": "省 C",
+"stage": "省赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "填充",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 4528,
+"pass": 1845
+},
+{
+"pid": "P13929",
+"name": "[蓝桥杯 2022 省 Java B] 山",
+"year": 2022,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "山",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 2162,
+"pass": 967
+},
+{
+"pid": "P16265",
+"name": "[蓝桥杯 2026 省 Python B 组] 蓝小圈",
+"year": 2026,
+"token": "省 Python B 组",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "蓝小圈",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 2009,
+"pass": 440
+},
+{
+"pid": "P12155",
+"name": "[蓝桥杯 2025 省 Java B] 消失的蓝宝",
+"year": 2025,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "消失的蓝宝",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 5288,
+"pass": 2426
+},
+{
+"pid": "P12291",
+"name": "[蓝桥杯 2024 国 Java A] 粉刷匠小蓝",
+"year": 2024,
+"token": "国 Java A",
+"stage": "国赛",
+"group": [
+"Java 大学A组"
+],
+"no": "",
+"title": "粉刷匠小蓝",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 347,
+"pass": 188
+},
+{
+"pid": "P8597",
+"name": "[蓝桥杯 2013 省 B] 翻硬币",
+"year": 2013,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "翻硬币",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 46236,
+"pass": 23816
+},
+{
+"pid": "P8599",
+"name": "[蓝桥杯 2013 省 B] 带分数",
+"year": 2013,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "带分数",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 14914,
+"pass": 7839
+},
+{
+"pid": "P8618",
+"name": "[蓝桥杯 2014 国 B] Log 大侠",
+"year": 2014,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "Log 大侠",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 2832,
+"pass": 835
+},
+{
+"pid": "P8619",
+"name": "[蓝桥杯 2014 国 B] 殖民地",
+"year": 2014,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "殖民地",
+"diff": "困难",
+"diffRaw": "省选/NOI−",
+"submit": 96,
+"pass": 38
+},
+{
+"pid": "P8624",
+"name": "[蓝桥杯 2015 省 AB] 垒骰子",
+"year": 2015,
+"token": "省 AB",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "垒骰子",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 3713,
+"pass": 1030
+},
+{
+"pid": "P8634",
+"name": "[蓝桥杯 2015 国 A] 铺瓷砖",
+"year": 2015,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "铺瓷砖",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 327,
+"pass": 72
+},
+{
+"pid": "P8640",
+"name": "[蓝桥杯 2016 国 A] 圆圈舞",
+"year": 2016,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "圆圈舞",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 192,
+"pass": 47
+},
+{
+"pid": "P8641",
+"name": "[蓝桥杯 2016 国 C] 赢球票",
+"year": 2016,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "赢球票",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 7991,
+"pass": 3254
+},
+{
+"pid": "P8645",
+"name": "[蓝桥杯 2016 国 B] 广场舞",
+"year": 2016,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "广场舞",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 213,
+"pass": 18
+},
+{
+"pid": "P8655",
+"name": "[蓝桥杯 2017 国 B] 发现环",
+"year": 2017,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "发现环",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 8017,
+"pass": 3748
+},
+{
+"pid": "P8674",
+"name": "[蓝桥杯 2018 国 B] 调手表",
+"year": 2018,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "调手表",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 7436,
+"pass": 3102
+},
+{
+"pid": "P8675",
+"name": "[蓝桥杯 2018 国 B] 搭积木",
+"year": 2018,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "搭积木",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 6186,
+"pass": 2057
+},
+{
+"pid": "P8695",
+"name": "[蓝桥杯 2019 国 AC] 轨道炮",
+"year": 2019,
+"token": "国 AC",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "轨道炮",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 3789,
+"pass": 1092
+},
+{
+"pid": "P8696",
+"name": "[蓝桥杯 2019 国 A] 分考场",
+"year": 2019,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "分考场",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 340,
+"pass": 16
+},
+{
+"pid": "P8699",
+"name": "[蓝桥杯 2019 国 B] 排列数",
+"year": 2019,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "排列数",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 2482,
+"pass": 1010
+},
+{
+"pid": "P8707",
+"name": "[蓝桥杯 2020 省 AB1] 走方格",
+"year": 2020,
+"token": "省 AB1",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组"
+],
+"no": "1",
+"title": "走方格",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 32744,
+"pass": 17598
+},
+{
+"pid": "P8723",
+"name": "[蓝桥杯 2020 省 AB3] 乘法表",
+"year": 2020,
+"token": "省 AB3",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组"
+],
+"no": "3",
+"title": "乘法表",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 21896,
+"pass": 7034
+},
+{
+"pid": "P8724",
+"name": "[蓝桥杯 2020 省 AB3] 限高杆",
+"year": 2020,
+"token": "省 AB3",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组"
+],
+"no": "3",
+"title": "限高杆",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 5547,
+"pass": 2038
+},
+{
+"pid": "P8726",
+"name": "[蓝桥杯 2020 省 AB3] 旅行家",
+"year": 2020,
+"token": "省 AB3",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组"
+],
+"no": "3",
+"title": "旅行家",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 1336,
+"pass": 438
+},
+{
+"pid": "P8731",
+"name": "[蓝桥杯 2020 国 AB] 出租车",
+"year": 2020,
+"token": "国 AB",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "出租车",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 368,
+"pass": 53
+},
+{
+"pid": "P8746",
+"name": "[蓝桥杯 2021 省 A] 分果果",
+"year": 2021,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "分果果",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 1020,
+"pass": 229
+},
+{
+"pid": "P8753",
+"name": "[蓝桥杯 2021 省 AB2] 小平方",
+"year": 2021,
+"token": "省 AB2",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组"
+],
+"no": "2",
+"title": "小平方",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 42045,
+"pass": 17391
+},
+{
+"pid": "P8769",
+"name": "[蓝桥杯 2021 国 C] 巧克力",
+"year": 2021,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "巧克力",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 8218,
+"pass": 3013
+},
+{
+"pid": "P8784",
+"name": "[蓝桥杯 2022 省 B] 积木画",
+"year": 2022,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "积木画",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 21647,
+"pass": 5870
+},
+{
+"pid": "P8787",
+"name": "[蓝桥杯 2022 省 B] 砍竹子",
+"year": 2022,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "砍竹子",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 18225,
+"pass": 5366
+},
+{
+"pid": "P8795",
+"name": "[蓝桥杯 2022 国 A] 选素数",
+"year": 2022,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "选素数",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 4720,
+"pass": 1331
+},
+{
+"pid": "P8809",
+"name": "[蓝桥杯 2022 国 C] 近似 GCD",
+"year": 2022,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "近似 GCD",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 4717,
+"pass": 1608
+},
+{
+"pid": "P9231",
+"name": "[蓝桥杯 2023 省 A] 平方差",
+"year": 2023,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "平方差",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 27887,
+"pass": 9581
+},
+{
+"pid": "P9423",
+"name": "[蓝桥杯 2023 国 B] 数三角",
+"year": 2023,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "数三角",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 3344,
+"pass": 910
+},
+{
+"pid": "P9425",
+"name": "[蓝桥杯 2023 国 B] AB 路线",
+"year": 2023,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "AB 路线",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 7929,
+"pass": 2033
+},
+{
+"pid": "P9426",
+"name": "[蓝桥杯 2023 国 B] 抓娃娃",
+"year": 2023,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "抓娃娃",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 8035,
+"pass": 3048
+},
+{
+"pid": "P9427",
+"name": "[蓝桥杯 2023 国 B] 拼数字",
+"year": 2023,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "拼数字",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 1635,
+"pass": 72
+},
+{
+"pid": "P10414",
+"name": "[蓝桥杯 2023 国 A] 2023 次方",
+"year": 2023,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "2023 次方",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 4424,
+"pass": 2873
+},
+{
+"pid": "P10419",
+"name": "[蓝桥杯 2023 国 A] 01 游戏",
+"year": 2023,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "01 游戏",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 2549,
+"pass": 747
+},
+{
+"pid": "P10425",
+"name": "[蓝桥杯 2024 省 B] R 格式",
+"year": 2024,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "R 格式",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 24636,
+"pass": 5132
+},
+{
+"pid": "P10580",
+"name": "[蓝桥杯 2024 国 A] gcd 与 lcm",
+"year": 2024,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "gcd 与 lcm",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 3116,
+"pass": 1539
+},
+{
+"pid": "P10584",
+"name": "[蓝桥杯 2024 国 A] 数学题",
+"year": 2024,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "数学题",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 1310,
+"pass": 204
+},
+{
+"pid": "P10899",
+"name": "[蓝桥杯 2024 省 C] 劲舞团",
+"year": 2024,
+"token": "省 C",
+"stage": "省赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "劲舞团",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 9162,
+"pass": 4161
+},
+{
+"pid": "P10912",
+"name": "[蓝桥杯 2024 国 B] 数星星",
+"year": 2024,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "数星星",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 5117,
+"pass": 1636
+},
+{
+"pid": "P10913",
+"name": "[蓝桥杯 2024 国 B] 套手镯",
+"year": 2024,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "套手镯",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 2167,
+"pass": 696
+},
+{
+"pid": "P10914",
+"name": "[蓝桥杯 2024 国 B] 跳石头",
+"year": 2024,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "跳石头",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 6239,
+"pass": 2180
+},
+{
+"pid": "P11044",
+"name": "[蓝桥杯 2024 省 Java B] 食堂",
+"year": 2024,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "食堂",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 6967,
+"pass": 1818
+},
+{
+"pid": "P12139",
+"name": "[蓝桥杯 2025 省 A] 黑白棋",
+"year": 2025,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "黑白棋",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 9500,
+"pass": 4762
+},
+{
+"pid": "P12141",
+"name": "[蓝桥杯 2025 省 A] 红黑树",
+"year": 2025,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "红黑树",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 11278,
+"pass": 4549
+},
+{
+"pid": "P12144",
+"name": "[蓝桥杯 2025 省 A] 地雷阵",
+"year": 2025,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "地雷阵",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 5970,
+"pass": 2106
+},
+{
+"pid": "P12158",
+"name": "[蓝桥杯 2025 省 Java B] 爆破",
+"year": 2025,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "爆破",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 4863,
+"pass": 1308
+},
+{
+"pid": "P12163",
+"name": "[蓝桥杯 2025 省 C/Java A] 2025",
+"year": 2025,
+"token": "省 C/Java A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学C组",
+"Java 大学A组"
+],
+"no": "",
+"title": "2025",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 8515,
+"pass": 4105
+},
+{
+"pid": "P12175",
+"name": "[蓝桥杯 2025 省 Python B] 园艺",
+"year": 2025,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "园艺",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 9199,
+"pass": 2473
+},
+{
+"pid": "P12190",
+"name": "[蓝桥杯 2025 省 Java C] 小说",
+"year": 2025,
+"token": "省 Java C",
+"stage": "省赛",
+"group": [
+"Java 大学C组"
+],
+"no": "",
+"title": "小说",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1195,
+"pass": 411
+},
+{
+"pid": "P12207",
+"name": "[蓝桥杯 2023 国 Python B] 划分",
+"year": 2023,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "划分",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 3513,
+"pass": 1934
+},
+{
+"pid": "P12208",
+"name": "[蓝桥杯 2023 国 Python B] 偶串",
+"year": 2023,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "偶串",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 5769,
+"pass": 3002
+},
+{
+"pid": "P12211",
+"name": "[蓝桥杯 2023 国 Python B] 翻转",
+"year": 2023,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "翻转",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1884,
+"pass": 884
+},
+{
+"pid": "P12215",
+"name": "[蓝桥杯 2023 国 Python B] 困局",
+"year": 2023,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "困局",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 346,
+"pass": 53
+},
+{
+"pid": "P12216",
+"name": "[蓝桥杯 2023 国 Java B] 互质",
+"year": 2023,
+"token": "国 Java B",
+"stage": "国赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "互质",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 3409,
+"pass": 2045
+},
+{
+"pid": "P12217",
+"name": "[蓝桥杯 2023 国 Java B] 逆元",
+"year": 2023,
+"token": "国 Java B",
+"stage": "国赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "逆元",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 2994,
+"pass": 1650
+},
+{
+"pid": "P12218",
+"name": "[蓝桥杯 2023 国 Java B] 玩具",
+"year": 2023,
+"token": "国 Java B",
+"stage": "国赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "玩具",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 7892,
+"pass": 2870
+},
+{
+"pid": "P12220",
+"name": "[蓝桥杯 2023 国 Java B] 星球",
+"year": 2023,
+"token": "国 Java B",
+"stage": "国赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "星球",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 1276,
+"pass": 568
+},
+{
+"pid": "P12221",
+"name": "[蓝桥杯 2023 国 Java B] 序列",
+"year": 2023,
+"token": "国 Java B",
+"stage": "国赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "序列",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1169,
+"pass": 458
+},
+{
+"pid": "P12225",
+"name": "[蓝桥杯 2023 国 Java B] 游戏",
+"year": 2023,
+"token": "国 Java B",
+"stage": "国赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "游戏",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 1120,
+"pass": 526
+},
+{
+"pid": "P12253",
+"name": "[蓝桥杯 2024 国 Java B] 宝塔",
+"year": 2024,
+"token": "国 Java B",
+"stage": "国赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "宝塔",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1872,
+"pass": 1150
+},
+{
+"pid": "P12255",
+"name": "[蓝桥杯 2024 国 Java B] 园丁",
+"year": 2024,
+"token": "国 Java B",
+"stage": "国赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "园丁",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 987,
+"pass": 298
+},
+{
+"pid": "P12257",
+"name": "[蓝桥杯 2024 国 Java B] 分组",
+"year": 2024,
+"token": "国 Java B",
+"stage": "国赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "分组",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 6587,
+"pass": 2122
+},
+{
+"pid": "P12274",
+"name": "[蓝桥杯 2024 国 Python B] 设计",
+"year": 2024,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "设计",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 1736,
+"pass": 563
+},
+{
+"pid": "P12275",
+"name": "[蓝桥杯 2024 国 Python B] 工厂",
+"year": 2024,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "工厂",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 753,
+"pass": 232
+},
+{
+"pid": "P12282",
+"name": "[蓝桥杯 2024 国 Python A] 羊圈",
+"year": 2024,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "羊圈",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 823,
+"pass": 196
+},
+{
+"pid": "P12283",
+"name": "[蓝桥杯 2024 国 Python A] 排练",
+"year": 2024,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "排练",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 722,
+"pass": 95
+},
+{
+"pid": "P12285",
+"name": "[蓝桥杯 2024 国 Python A] 药剂",
+"year": 2024,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "药剂",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 163,
+"pass": 68
+},
+{
+"pid": "P12315",
+"name": "[蓝桥杯 2024 国 C] 挑苹果",
+"year": 2024,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "挑苹果",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1700,
+"pass": 515
+},
+{
+"pid": "P12322",
+"name": "[蓝桥杯 2024 国 Java C] 瞬移",
+"year": 2024,
+"token": "国 Java C",
+"stage": "国赛",
+"group": [
+"Java 大学C组"
+],
+"no": "",
+"title": "瞬移",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 2581,
+"pass": 742
+},
+{
+"pid": "P12327",
+"name": "[蓝桥杯 2023 省 Java B] 蜗牛",
+"year": 2023,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "蜗牛",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1193,
+"pass": 485
+},
+{
+"pid": "P12367",
+"name": "[蓝桥杯 2022 省 Python B] 蜂巢",
+"year": 2022,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "蜂巢",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 507,
+"pass": 186
+},
+{
+"pid": "P12380",
+"name": "[蓝桥杯 2023 省 Python B] 管道",
+"year": 2023,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "管道",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 2340,
+"pass": 594
+},
+{
+"pid": "P12830",
+"name": "[蓝桥杯 2025 国 B] 新型锁",
+"year": 2025,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "新型锁",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 3885,
+"pass": 2053
+},
+{
+"pid": "P12839",
+"name": "[蓝桥杯 2025 国 B] 涂格子",
+"year": 2025,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "涂格子",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 1362,
+"pass": 263
+},
+{
+"pid": "P12840",
+"name": "[蓝桥杯 2025 国 A] OCR 校正",
+"year": 2025,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "OCR 校正",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 2364,
+"pass": 1073
+},
+{
+"pid": "P12873",
+"name": "[蓝桥杯 2025 国 Python A] 哨兵",
+"year": 2025,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "哨兵",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 2408,
+"pass": 1176
+},
+{
+"pid": "P12874",
+"name": "[蓝桥杯 2025 国 Python A] 巡逻",
+"year": 2025,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "巡逻",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 2338,
+"pass": 1074
+},
+{
+"pid": "P12877",
+"name": "[蓝桥杯 2025 国 Python A] 心意",
+"year": 2025,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "心意",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 2777,
+"pass": 921
+},
+{
+"pid": "P13879",
+"name": "[蓝桥杯 2023 省 Java A] 棋盘",
+"year": 2023,
+"token": "省 Java A",
+"stage": "省赛",
+"group": [
+"Java 大学A组"
+],
+"no": "",
+"title": "棋盘",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 3522,
+"pass": 1536
+},
+{
+"pid": "P13883",
+"name": "[蓝桥杯 2023 省 Java A] 太阳",
+"year": 2023,
+"token": "省 Java A",
+"stage": "省赛",
+"group": [
+"Java 大学A组"
+],
+"no": "",
+"title": "太阳",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 179,
+"pass": 47
+},
+{
+"pid": "P13884",
+"name": "[蓝桥杯 2023 省 Java A] 高塔",
+"year": 2023,
+"token": "省 Java A",
+"stage": "省赛",
+"group": [
+"Java 大学A组"
+],
+"no": "",
+"title": "高塔",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 110,
+"pass": 35
+},
+{
+"pid": "P13888",
+"name": "[蓝桥杯 2023 省 Python A] 翻转",
+"year": 2023,
+"token": "省 Python A",
+"stage": "省赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "翻转",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 1522,
+"pass": 552
+},
+{
+"pid": "P15433",
+"name": "[蓝桥杯 2025 国 Python B] 灯塔",
+"year": 2025,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "灯塔",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 2896,
+"pass": 1138
+},
+{
+"pid": "P15438",
+"name": "[蓝桥杯 2025 国 Python B] 刻痕",
+"year": 2025,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "刻痕",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 126,
+"pass": 25
+},
+{
+"pid": "P16224",
+"name": "[蓝桥杯 2026 省 A] 均衡数",
+"year": 2026,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "均衡数",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 3970,
+"pass": 1596
+},
+{
+"pid": "P16225",
+"name": "[蓝桥杯 2026 省 A] 量子 2048",
+"year": 2026,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "量子 2048",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 2005,
+"pass": 1131
+},
+{
+"pid": "P16236",
+"name": "[蓝桥杯 2026 省 B] LQ 聚合",
+"year": 2026,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "LQ 聚合",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 8367,
+"pass": 1977
+},
+{
+"pid": "P16798",
+"name": "[蓝桥杯 2026 国 B] Token 词元",
+"year": 2026,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "Token 词元",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1461,
+"pass": 486
+},
+{
+"pid": "P12841",
+"name": "[蓝桥杯 2025 国 A] 小蓝的生日礼物",
+"year": 2025,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "小蓝的生日礼物",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 2068,
+"pass": 1262
+},
+{
+"pid": "P16303",
+"name": "[蓝桥杯 2026 省 Java C 组] 小蓝的序列",
+"year": 2026,
+"token": "省 Java C 组",
+"stage": "省赛",
+"group": [
+"Java 大学C组"
+],
+"no": "",
+"title": "小蓝的序列",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 469,
+"pass": 157
+},
+{
+"pid": "P8598",
+"name": "[蓝桥杯 2013 省 AB] 错误票据",
+"year": 2013,
+"token": "省 AB",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "错误票据",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 66045,
+"pass": 22475
+},
+{
+"pid": "P8604",
+"name": "[蓝桥杯 2013 国 C] 危险系数",
+"year": 2013,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "危险系数",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 24270,
+"pass": 10067
+},
+{
+"pid": "P8605",
+"name": "[蓝桥杯 2013 国 AC] 网络寻路",
+"year": 2013,
+"token": "国 AC",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "网络寻路",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 26293,
+"pass": 7966
+},
+{
+"pid": "P8606",
+"name": "[蓝桥杯 2013 国 B] 高僧斗法",
+"year": 2013,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "高僧斗法",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 1575,
+"pass": 438
+},
+{
+"pid": "P8608",
+"name": "[蓝桥杯 2013 国 B] 农场阳光",
+"year": 2013,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "农场阳光",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 252,
+"pass": 60
+},
+{
+"pid": "P8610",
+"name": "[蓝桥杯 2013 国 A] 车轮轴迹",
+"year": 2013,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "车轮轴迹",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 269,
+"pass": 59
+},
+{
+"pid": "P8611",
+"name": "[蓝桥杯 2014 省 AB] 蚂蚁感冒",
+"year": 2014,
+"token": "省 AB",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "蚂蚁感冒",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 10154,
+"pass": 4036
+},
+{
+"pid": "P8612",
+"name": "[蓝桥杯 2014 省 AB] 地宫取宝",
+"year": 2014,
+"token": "省 AB",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "地宫取宝",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 11091,
+"pass": 2933
+},
+{
+"pid": "P8614",
+"name": "[蓝桥杯 2014 省 A] 波动数列",
+"year": 2014,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "波动数列",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 5922,
+"pass": 1962
+},
+{
+"pid": "P8617",
+"name": "[蓝桥杯 2014 国 AC] 重复模式",
+"year": 2014,
+"token": "国 AC",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "重复模式",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 1523,
+"pass": 355
+},
+{
+"pid": "P8620",
+"name": "[蓝桥杯 2014 国 A] 排列序数",
+"year": 2014,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "排列序数",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 3393,
+"pass": 1997
+},
+{
+"pid": "P8621",
+"name": "[蓝桥杯 2014 国 A] 供水设施",
+"year": 2014,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "供水设施",
+"diff": "困难",
+"diffRaw": "省选/NOI−",
+"submit": 130,
+"pass": 3
+},
+{
+"pid": "P8622",
+"name": "[蓝桥杯 2014 国 B] 生物芯片",
+"year": 2014,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "生物芯片",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1398,
+"pass": 595
+},
+{
+"pid": "P8623",
+"name": "[蓝桥杯 2015 省 B] 移动距离",
+"year": 2015,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "移动距离",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 21343,
+"pass": 10949
+},
+{
+"pid": "P8625",
+"name": "[蓝桥杯 2015 省 B] 生命之树",
+"year": 2015,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "生命之树",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 18597,
+"pass": 6290
+},
+{
+"pid": "P8626",
+"name": "[蓝桥杯 2015 省 A] 灾后重建",
+"year": 2015,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "灾后重建",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 1152,
+"pass": 277
+},
+{
+"pid": "P8627",
+"name": "[蓝桥杯 2015 省 A] 饮料换购",
+"year": 2015,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "饮料换购",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 22789,
+"pass": 15264
+},
+{
+"pid": "P8628",
+"name": "[蓝桥杯 2015 国 AC] 穿越雷区",
+"year": 2015,
+"token": "国 AC",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "穿越雷区",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 6816,
+"pass": 3349
+},
+{
+"pid": "P8630",
+"name": "[蓝桥杯 2015 国 B] 密文搜索",
+"year": 2015,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "密文搜索",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 8060,
+"pass": 4470
+},
+{
+"pid": "P8632",
+"name": "[蓝桥杯 2015 国 B] 居民集会",
+"year": 2015,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "居民集会",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 2594,
+"pass": 352
+},
+{
+"pid": "P8633",
+"name": "[蓝桥杯 2015 国 B] 模型染色",
+"year": 2015,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "模型染色",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 626,
+"pass": 291
+},
+{
+"pid": "P8635",
+"name": "[蓝桥杯 2016 省 AB] 四平方和",
+"year": 2016,
+"token": "省 AB",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "四平方和",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 26587,
+"pass": 11258
+},
+{
+"pid": "P8636",
+"name": "[蓝桥杯 2016 省 AB] 最大比例",
+"year": 2016,
+"token": "省 AB",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "最大比例",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 3072,
+"pass": 1053
+},
+{
+"pid": "P8637",
+"name": "[蓝桥杯 2016 省 B] 交换瓶子",
+"year": 2016,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "交换瓶子",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 15779,
+"pass": 8115
+},
+{
+"pid": "P8638",
+"name": "[蓝桥杯 2016 省 A] 密码脱落",
+"year": 2016,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "密码脱落",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 5847,
+"pass": 2829
+},
+{
+"pid": "P8644",
+"name": "[蓝桥杯 2016 国 B] 机器人塔",
+"year": 2016,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "机器人塔",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 1347,
+"pass": 504
+},
+{
+"pid": "P8646",
+"name": "[蓝桥杯 2017 省 AB] 包子凑数",
+"year": 2017,
+"token": "省 AB",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "包子凑数",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 11140,
+"pass": 4358
+},
+{
+"pid": "P8647",
+"name": "[蓝桥杯 2017 省 AB] 分巧克力",
+"year": 2017,
+"token": "省 AB",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "分巧克力",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 95919,
+"pass": 33658
+},
+{
+"pid": "P8648",
+"name": "[蓝桥杯 2017 省 A] 油漆面积",
+"year": 2017,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "油漆面积",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 10361,
+"pass": 3891
+},
+{
+"pid": "P8649",
+"name": "[蓝桥杯 2017 省 B] k 倍区间",
+"year": 2017,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "k 倍区间",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 86163,
+"pass": 24418
+},
+{
+"pid": "P8650",
+"name": "[蓝桥杯 2017 省 A] 正则问题",
+"year": 2017,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "正则问题",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 3377,
+"pass": 1572
+},
+{
+"pid": "P8651",
+"name": "[蓝桥杯 2017 省 B] 日期问题",
+"year": 2017,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "日期问题",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 27459,
+"pass": 7450
+},
+{
+"pid": "P8654",
+"name": "[蓝桥杯 2017 国 C] 合根植物",
+"year": 2017,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "合根植物",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 19558,
+"pass": 10573
+},
+{
+"pid": "P8656",
+"name": "[蓝桥杯 2017 国 B] 对局匹配",
+"year": 2017,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "对局匹配",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 3856,
+"pass": 1286
+},
+{
+"pid": "P8657",
+"name": "[蓝桥杯 2017 国 B] 观光铁路",
+"year": 2017,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "观光铁路",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 386,
+"pass": 201
+},
+{
+"pid": "P8659",
+"name": "[蓝桥杯 2017 国 A] 数组操作",
+"year": 2017,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "数组操作",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 809,
+"pass": 103
+},
+{
+"pid": "P8660",
+"name": "[蓝桥杯 2017 国 A] 区间移位",
+"year": 2017,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "区间移位",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 1948,
+"pass": 411
+},
+{
+"pid": "P8661",
+"name": "[蓝桥杯 2018 省 B] 日志统计",
+"year": 2018,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "日志统计",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 12580,
+"pass": 4606
+},
+{
+"pid": "P8662",
+"name": "[蓝桥杯 2018 省 AB] 全球变暖",
+"year": 2018,
+"token": "省 AB",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "全球变暖",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 45551,
+"pass": 13863
+},
+{
+"pid": "P8663",
+"name": "[蓝桥杯 2018 省 A] 倍数问题",
+"year": 2018,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "倍数问题",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 9810,
+"pass": 1915
+},
+{
+"pid": "P8664",
+"name": "[蓝桥杯 2018 省 A] 付账问题",
+"year": 2018,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "付账问题",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 6156,
+"pass": 1582
+},
+{
+"pid": "P8665",
+"name": "[蓝桥杯 2018 省 A] 航班时间",
+"year": 2018,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "航班时间",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 15033,
+"pass": 5751
+},
+{
+"pid": "P8666",
+"name": "[蓝桥杯 2018 省 A] 三体攻击",
+"year": 2018,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "三体攻击",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 6754,
+"pass": 1681
+},
+{
+"pid": "P8668",
+"name": "[蓝桥杯 2018 省 B] 螺旋折线",
+"year": 2018,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "螺旋折线",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 8426,
+"pass": 2571
+},
+{
+"pid": "P8669",
+"name": "[蓝桥杯 2018 省 B] 乘积最大",
+"year": 2018,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "乘积最大",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 9718,
+"pass": 2090
+},
+{
+"pid": "P8670",
+"name": "[蓝桥杯 2018 国 B] 矩阵求和",
+"year": 2018,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "矩阵求和",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 2795,
+"pass": 953
+},
+{
+"pid": "P8671",
+"name": "[蓝桥杯 2018 国 AC] 约瑟夫环",
+"year": 2018,
+"token": "国 AC",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "约瑟夫环",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 15037,
+"pass": 5100
+},
+{
+"pid": "P8672",
+"name": "[蓝桥杯 2018 国 C] 交换次数",
+"year": 2018,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "交换次数",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 2235,
+"pass": 991
+},
+{
+"pid": "P8678",
+"name": "[蓝桥杯 2019 省 A] 填空问题",
+"year": 2019,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "填空问题",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 4051,
+"pass": 1640
+},
+{
+"pid": "P8679",
+"name": "[蓝桥杯 2019 省 B] 填空问题",
+"year": 2019,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "填空问题",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 3455,
+"pass": 1425
+},
+{
+"pid": "P8682",
+"name": "[蓝桥杯 2019 省 B] 等差数列",
+"year": 2019,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "等差数列",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 45124,
+"pass": 10446
+},
+{
+"pid": "P8684",
+"name": "[蓝桥杯 2019 省 B] 灵能传输",
+"year": 2019,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "灵能传输",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 1975,
+"pass": 762
+},
+{
+"pid": "P8686",
+"name": "[蓝桥杯 2019 省 A] 修改数组",
+"year": 2019,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "修改数组",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 24581,
+"pass": 8055
+},
+{
+"pid": "P8689",
+"name": "[蓝桥杯 2019 国 A] 填空问题",
+"year": 2019,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "填空问题",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 2088,
+"pass": 692
+},
+{
+"pid": "P8690",
+"name": "[蓝桥杯 2019 国 B] 填空问题",
+"year": 2019,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "填空问题",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1837,
+"pass": 951
+},
+{
+"pid": "P8691",
+"name": "[蓝桥杯 2019 国 C] 填空问题",
+"year": 2019,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "填空问题",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 2010,
+"pass": 823
+},
+{
+"pid": "P8692",
+"name": "[蓝桥杯 2019 国 C] 数正方形",
+"year": 2019,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "数正方形",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 7336,
+"pass": 2964
+},
+{
+"pid": "P8694",
+"name": "[蓝桥杯 2019 国 AC] 估计人数",
+"year": 2019,
+"token": "国 AC",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "估计人数",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 661,
+"pass": 159
+},
+{
+"pid": "P8698",
+"name": "[蓝桥杯 2019 国 A] 逃出生天",
+"year": 2019,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "逃出生天",
+"diff": "困难",
+"diffRaw": "省选/NOI−",
+"submit": 307,
+"pass": 60
+},
+{
+"pid": "P8700",
+"name": "[蓝桥杯 2019 国 B] 解谜游戏",
+"year": 2019,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "解谜游戏",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 2593,
+"pass": 1039
+},
+{
+"pid": "P8702",
+"name": "[蓝桥杯 2019 国 B] 燃烧权杖",
+"year": 2019,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "燃烧权杖",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 1376,
+"pass": 13
+},
+{
+"pid": "P8703",
+"name": "[蓝桥杯 2019 国 B] 最优包含",
+"year": 2019,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "最优包含",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 4589,
+"pass": 2102
+},
+{
+"pid": "P8704",
+"name": "[蓝桥杯 2020 省 A1] 填空问题",
+"year": 2020,
+"token": "省 A1",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "1",
+"title": "填空问题",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 2550,
+"pass": 948
+},
+{
+"pid": "P8705",
+"name": "[蓝桥杯 2020 省 B1] 填空问题",
+"year": 2020,
+"token": "省 B1",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "1",
+"title": "填空问题",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 2214,
+"pass": 918
+},
+{
+"pid": "P8709",
+"name": "[蓝桥杯 2020 省 A1] 超级胶水",
+"year": 2020,
+"token": "省 A1",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "1",
+"title": "超级胶水",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 5773,
+"pass": 2583
+},
+{
+"pid": "P8710",
+"name": "[蓝桥杯 2020 省 AB1] 网络分析",
+"year": 2020,
+"token": "省 AB1",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组"
+],
+"no": "1",
+"title": "网络分析",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 9339,
+"pass": 2957
+},
+{
+"pid": "P8711",
+"name": "[蓝桥杯 2020 省 B1] 整除序列",
+"year": 2020,
+"token": "省 B1",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "1",
+"title": "整除序列",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 35954,
+"pass": 15323
+},
+{
+"pid": "P8712",
+"name": "[蓝桥杯 2020 省 B1] 整数拼接",
+"year": 2020,
+"token": "省 B1",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "1",
+"title": "整数拼接",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 6898,
+"pass": 1344
+},
+{
+"pid": "P8713",
+"name": "[蓝桥杯 2020 省 A2] 填空问题",
+"year": 2020,
+"token": "省 A2",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "2",
+"title": "填空问题",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1371,
+"pass": 735
+},
+{
+"pid": "P8714",
+"name": "[蓝桥杯 2020 省 B2] 填空问题",
+"year": 2020,
+"token": "省 B2",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "2",
+"title": "填空问题",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 3307,
+"pass": 1268
+},
+{
+"pid": "P8715",
+"name": "[蓝桥杯 2020 省 AB2] 子串分值",
+"year": 2020,
+"token": "省 AB2",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组"
+],
+"no": "2",
+"title": "子串分值",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 5375,
+"pass": 2122
+},
+{
+"pid": "P8716",
+"name": "[蓝桥杯 2020 省 AB2] 回文日期",
+"year": 2020,
+"token": "省 AB2",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组"
+],
+"no": "2",
+"title": "回文日期",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 15607,
+"pass": 5631
+},
+{
+"pid": "P8717",
+"name": "[蓝桥杯 2020 省 AB2] 成绩分析",
+"year": 2020,
+"token": "省 AB2",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组"
+],
+"no": "2",
+"title": "成绩分析",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 29655,
+"pass": 15633
+},
+{
+"pid": "P8718",
+"name": "[蓝桥杯 2020 省 A2] 荒岛探测",
+"year": 2020,
+"token": "省 A2",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "2",
+"title": "荒岛探测",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 421,
+"pass": 109
+},
+{
+"pid": "P8719",
+"name": "[蓝桥杯 2020 省 AB2] 字串排序",
+"year": 2020,
+"token": "省 AB2",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组"
+],
+"no": "2",
+"title": "字串排序",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 1768,
+"pass": 400
+},
+{
+"pid": "P8720",
+"name": "[蓝桥杯 2020 省 B2] 平面切分",
+"year": 2020,
+"token": "省 B2",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "2",
+"title": "平面切分",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 7629,
+"pass": 2049
+},
+{
+"pid": "P8722",
+"name": "[蓝桥杯 2020 省 AB3] 日期识别",
+"year": 2020,
+"token": "省 AB3",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组"
+],
+"no": "3",
+"title": "日期识别",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 25971,
+"pass": 14126
+},
+{
+"pid": "P8725",
+"name": "[蓝桥杯 2020 省 AB3] 画中漂流",
+"year": 2020,
+"token": "省 AB3",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组"
+],
+"no": "3",
+"title": "画中漂流",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 6801,
+"pass": 2888
+},
+{
+"pid": "P8727",
+"name": "[蓝桥杯 2020 国 A] 填空问题",
+"year": 2020,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "填空问题",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 1797,
+"pass": 930
+},
+{
+"pid": "P8728",
+"name": "[蓝桥杯 2020 国 B] 填空问题",
+"year": 2020,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "填空问题",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1372,
+"pass": 739
+},
+{
+"pid": "P8729",
+"name": "[蓝桥杯 2020 国 C] 填空问题",
+"year": 2020,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "填空问题",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1264,
+"pass": 681
+},
+{
+"pid": "P8734",
+"name": "[蓝桥杯 2020 国 A] 奇偶覆盖",
+"year": 2020,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "奇偶覆盖",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 3076,
+"pass": 950
+},
+{
+"pid": "P8736",
+"name": "[蓝桥杯 2020 国 B] 游园安排",
+"year": 2020,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "游园安排",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 5444,
+"pass": 1617
+},
+{
+"pid": "P8737",
+"name": "[蓝桥杯 2020 国 B] 质数行者",
+"year": 2020,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "质数行者",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 1064,
+"pass": 253
+},
+{
+"pid": "P8738",
+"name": "[蓝桥杯 2020 国 C] 天干地支",
+"year": 2020,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "天干地支",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 13395,
+"pass": 6259
+},
+{
+"pid": "P8740",
+"name": "[蓝桥杯 2021 省 A] 填空问题",
+"year": 2021,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "填空问题",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 2299,
+"pass": 1047
+},
+{
+"pid": "P8741",
+"name": "[蓝桥杯 2021 省 B] 填空问题",
+"year": 2021,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "填空问题",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 3618,
+"pass": 1387
+},
+{
+"pid": "P8742",
+"name": "[蓝桥杯 2021 省 AB] 砝码称重",
+"year": 2021,
+"token": "省 AB",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "砝码称重",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 50647,
+"pass": 16632
+},
+{
+"pid": "P8743",
+"name": "[蓝桥杯 2021 省 A] 异或数列",
+"year": 2021,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "异或数列",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 3556,
+"pass": 1285
+},
+{
+"pid": "P8745",
+"name": "[蓝桥杯 2021 省 AB] 括号序列",
+"year": 2021,
+"token": "省 AB",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "括号序列",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 3801,
+"pass": 999
+},
+{
+"pid": "P8747",
+"name": "[蓝桥杯 2021 省 B] 双向排序",
+"year": 2021,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "双向排序",
+"diff": "困难",
+"diffRaw": "省选/NOI−",
+"submit": 4439,
+"pass": 690
+},
+{
+"pid": "P8748",
+"name": "[蓝桥杯 2021 省 B] 时间显示",
+"year": 2021,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "时间显示",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 15135,
+"pass": 9007
+},
+{
+"pid": "P8750",
+"name": "[蓝桥杯 2021 省 A2] 填空问题",
+"year": 2021,
+"token": "省 A2",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "2",
+"title": "填空问题",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1354,
+"pass": 675
+},
+{
+"pid": "P8751",
+"name": "[蓝桥杯 2021 省 B2] 填空问题",
+"year": 2021,
+"token": "省 B2",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "2",
+"title": "填空问题",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1836,
+"pass": 859
+},
+{
+"pid": "P8752",
+"name": "[蓝桥杯 2021 省 B2] 特殊年份",
+"year": 2021,
+"token": "省 B2",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "2",
+"title": "特殊年份",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 31397,
+"pass": 19062
+},
+{
+"pid": "P8755",
+"name": "[蓝桥杯 2021 省 AB2] 负载均衡",
+"year": 2021,
+"token": "省 AB2",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组"
+],
+"no": "2",
+"title": "负载均衡",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 8580,
+"pass": 4135
+},
+{
+"pid": "P8756",
+"name": "[蓝桥杯 2021 省 AB2] 国际象棋",
+"year": 2021,
+"token": "省 AB2",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组"
+],
+"no": "2",
+"title": "国际象棋",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 3407,
+"pass": 1737
+},
+{
+"pid": "P8757",
+"name": "[蓝桥杯 2021 省 A2] 完美序列",
+"year": 2021,
+"token": "省 A2",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "2",
+"title": "完美序列",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 741,
+"pass": 296
+},
+{
+"pid": "P8758",
+"name": "[蓝桥杯 2021 国 A] 填空问题",
+"year": 2021,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "填空问题",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 1534,
+"pass": 892
+},
+{
+"pid": "P8759",
+"name": "[蓝桥杯 2021 国 B] 填空问题",
+"year": 2021,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "填空问题",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1320,
+"pass": 806
+},
+{
+"pid": "P8760",
+"name": "[蓝桥杯 2021 国 C] 填空问题",
+"year": 2021,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "填空问题",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1312,
+"pass": 741
+},
+{
+"pid": "P8763",
+"name": "[蓝桥杯 2021 国 ABC] 异或变换",
+"year": 2021,
+"token": "国 ABC",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组",
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "异或变换",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 4754,
+"pass": 1461
+},
+{
+"pid": "P8766",
+"name": "[蓝桥杯 2021 国 AB] 异或三角",
+"year": 2021,
+"token": "国 AB",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "异或三角",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 1367,
+"pass": 580
+},
+{
+"pid": "P8770",
+"name": "[蓝桥杯 2022 省 A] 填空问题",
+"year": 2022,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "填空问题",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 7852,
+"pass": 2290
+},
+{
+"pid": "P8771",
+"name": "[蓝桥杯 2022 省 B] 填空问题",
+"year": 2022,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "填空问题",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 10026,
+"pass": 3852
+},
+{
+"pid": "P8773",
+"name": "[蓝桥杯 2022 省 A] 选数异或",
+"year": 2022,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "选数异或",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 19375,
+"pass": 8071
+},
+{
+"pid": "P8775",
+"name": "[蓝桥杯 2022 省 A] 青蛙过河",
+"year": 2022,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "青蛙过河",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 18525,
+"pass": 7523
+},
+{
+"pid": "P8777",
+"name": "[蓝桥杯 2022 省 A] 扫描游戏",
+"year": 2022,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "扫描游戏",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 3395,
+"pass": 302
+},
+{
+"pid": "P8778",
+"name": "[蓝桥杯 2022 省 A] 数的拆分",
+"year": 2022,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "数的拆分",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 9222,
+"pass": 1882
+},
+{
+"pid": "P8780",
+"name": "[蓝桥杯 2022 省 B] 刷题统计",
+"year": 2022,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "刷题统计",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 102207,
+"pass": 24663
+},
+{
+"pid": "P8781",
+"name": "[蓝桥杯 2022 省 B] 修剪灌木",
+"year": 2022,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "修剪灌木",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 22712,
+"pass": 14029
+},
+{
+"pid": "P8788",
+"name": "[蓝桥杯 2022 国 A] 填空问题",
+"year": 2022,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "填空问题",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 2241,
+"pass": 1154
+},
+{
+"pid": "P8789",
+"name": "[蓝桥杯 2022 国 B] 填空问题",
+"year": 2022,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "填空问题",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 2500,
+"pass": 1141
+},
+{
+"pid": "P8790",
+"name": "[蓝桥杯 2022 国 C] 填空问题",
+"year": 2022,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "填空问题",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 1571,
+"pass": 869
+},
+{
+"pid": "P8791",
+"name": "[蓝桥杯 2022 国 AC] 内存空间",
+"year": 2022,
+"token": "国 AC",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "内存空间",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 3127,
+"pass": 1098
+},
+{
+"pid": "P8794",
+"name": "[蓝桥杯 2022 国 A] 环境治理",
+"year": 2022,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "环境治理",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 9105,
+"pass": 2350
+},
+{
+"pid": "P8796",
+"name": "[蓝桥杯 2022 国 AC] 替换字符",
+"year": 2022,
+"token": "国 AC",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "替换字符",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 4281,
+"pass": 1223
+},
+{
+"pid": "P8797",
+"name": "[蓝桥杯 2022 国 A] 三角序列",
+"year": 2022,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "三角序列",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 966,
+"pass": 196
+},
+{
+"pid": "P8801",
+"name": "[蓝桥杯 2022 国 B] 最大数字",
+"year": 2022,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "最大数字",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 12934,
+"pass": 3741
+},
+{
+"pid": "P8803",
+"name": "[蓝桥杯 2022 国 B] 费用报销",
+"year": 2022,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "费用报销",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 7671,
+"pass": 2235
+},
+{
+"pid": "P8810",
+"name": "[蓝桥杯 2022 国 C] 数组个数",
+"year": 2022,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "数组个数",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 1291,
+"pass": 563
+},
+{
+"pid": "P8811",
+"name": "[蓝桥杯 2022 国 C] 六六大顺",
+"year": 2022,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "六六大顺",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 4048,
+"pass": 664
+},
+{
+"pid": "P9230",
+"name": "[蓝桥杯 2023 省 A] 填空问题",
+"year": 2023,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "填空问题",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 18097,
+"pass": 2797
+},
+{
+"pid": "P9232",
+"name": "[蓝桥杯 2023 省 A] 更小的数",
+"year": 2023,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "更小的数",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 12890,
+"pass": 5714
+},
+{
+"pid": "P9237",
+"name": "[蓝桥杯 2023 省 A] 像素放置",
+"year": 2023,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "像素放置",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 2463,
+"pass": 290
+},
+{
+"pid": "P9238",
+"name": "[蓝桥杯 2023 省 A] 翻转硬币",
+"year": 2023,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "翻转硬币",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 2141,
+"pass": 498
+},
+{
+"pid": "P9239",
+"name": "[蓝桥杯 2023 省 B] 填空问题",
+"year": 2023,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "填空问题",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 4123,
+"pass": 1451
+},
+{
+"pid": "P9240",
+"name": "[蓝桥杯 2023 省 B] 冶炼金属",
+"year": 2023,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "冶炼金属",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 40819,
+"pass": 14899
+},
+{
+"pid": "P9241",
+"name": "[蓝桥杯 2023 省 B] 飞机降落",
+"year": 2023,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "飞机降落",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 48007,
+"pass": 17800
+},
+{
+"pid": "P9242",
+"name": "[蓝桥杯 2023 省 B] 接龙数列",
+"year": 2023,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "接龙数列",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 27181,
+"pass": 9040
+},
+{
+"pid": "P9243",
+"name": "[蓝桥杯 2023 省 B] 岛屿个数",
+"year": 2023,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "岛屿个数",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 4590,
+"pass": 1841
+},
+{
+"pid": "P9244",
+"name": "[蓝桥杯 2023 省 B] 子串简写",
+"year": 2023,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "子串简写",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 18729,
+"pass": 4488
+},
+{
+"pid": "P9245",
+"name": "[蓝桥杯 2023 省 B] 景区导游",
+"year": 2023,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "景区导游",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 3962,
+"pass": 1646
+},
+{
+"pid": "P9421",
+"name": "[蓝桥杯 2023 国 B] 班级活动",
+"year": 2023,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "班级活动",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 20170,
+"pass": 5547
+},
+{
+"pid": "P9422",
+"name": "[蓝桥杯 2023 国 B] 合并数列",
+"year": 2023,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "合并数列",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 10635,
+"pass": 5546
+},
+{
+"pid": "P9424",
+"name": "[蓝桥杯 2023 国 B] 删边问题",
+"year": 2023,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "删边问题",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 2923,
+"pass": 559
+},
+{
+"pid": "P10387",
+"name": "[蓝桥杯 2024 省 A] 训练士兵",
+"year": 2024,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "训练士兵",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 47786,
+"pass": 12157
+},
+{
+"pid": "P10389",
+"name": "[蓝桥杯 2024 省 A] 成绩统计",
+"year": 2024,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "成绩统计",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 11635,
+"pass": 2205
+},
+{
+"pid": "P10390",
+"name": "[蓝桥杯 2024 省 A] 因数计数",
+"year": 2024,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "因数计数",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 2850,
+"pass": 553
+},
+{
+"pid": "P10391",
+"name": "[蓝桥杯 2024 省 A] 零食采购",
+"year": 2024,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "零食采购",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 7904,
+"pass": 2550
+},
+{
+"pid": "P10392",
+"name": "[蓝桥杯 2024 省 A] 封印宝石",
+"year": 2024,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "封印宝石",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 3115,
+"pass": 572
+},
+{
+"pid": "P10418",
+"name": "[蓝桥杯 2023 国 A] 相连的边",
+"year": 2023,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "相连的边",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 2147,
+"pass": 705
+},
+{
+"pid": "P10422",
+"name": "[蓝桥杯 2023 国 A] 迷宫探险",
+"year": 2023,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "迷宫探险",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 707,
+"pass": 179
+},
+{
+"pid": "P10423",
+"name": "[蓝桥杯 2024 省 B] 填空问题",
+"year": 2024,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "填空问题",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 9173,
+"pass": 2846
+},
+{
+"pid": "P10426",
+"name": "[蓝桥杯 2024 省 B] 宝石组合",
+"year": 2024,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "宝石组合",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 15886,
+"pass": 3485
+},
+{
+"pid": "P10427",
+"name": "[蓝桥杯 2024 省 B] 数字接龙",
+"year": 2024,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "数字接龙",
+"diff": "困难",
+"diffRaw": "CTSC",
+"submit": 2589,
+"pass": 37
+},
+{
+"pid": "P10577",
+"name": "[蓝桥杯 2024 国 A] 兔子集结",
+"year": 2024,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "兔子集结",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 3149,
+"pass": 1311
+},
+{
+"pid": "P10579",
+"name": "[蓝桥杯 2024 国 A] 最长子段",
+"year": 2024,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "最长子段",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 7034,
+"pass": 1588
+},
+{
+"pid": "P10581",
+"name": "[蓝桥杯 2024 国 A] 重复的串",
+"year": 2024,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "重复的串",
+"diff": "困难",
+"diffRaw": "省选/NOI−",
+"submit": 1079,
+"pass": 463
+},
+{
+"pid": "P10583",
+"name": "[蓝桥杯 2024 国 A] 异或路径",
+"year": 2024,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "异或路径",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 533,
+"pass": 110
+},
+{
+"pid": "P10898",
+"name": "[蓝桥杯 2024 省 C] 拼正方形",
+"year": 2024,
+"token": "省 C",
+"stage": "省赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "拼正方形",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 5493,
+"pass": 3197
+},
+{
+"pid": "P10900",
+"name": "[蓝桥杯 2024 省 C] 数字诗意",
+"year": 2024,
+"token": "省 C",
+"stage": "省赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "数字诗意",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 10721,
+"pass": 3200
+},
+{
+"pid": "P10902",
+"name": "[蓝桥杯 2024 省 C] 回文数组",
+"year": 2024,
+"token": "省 C",
+"stage": "省赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "回文数组",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 20660,
+"pass": 5012
+},
+{
+"pid": "P10906",
+"name": "[蓝桥杯 2024 国 B] 合法密码",
+"year": 2024,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "合法密码",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 9064,
+"pass": 4635
+},
+{
+"pid": "P10907",
+"name": "[蓝桥杯 2024 国 B] 蚂蚁开会",
+"year": 2024,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "蚂蚁开会",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 6077,
+"pass": 2071
+},
+{
+"pid": "P10908",
+"name": "[蓝桥杯 2024 国 B] 选数概率",
+"year": 2024,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "选数概率",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 2737,
+"pass": 1724
+},
+{
+"pid": "P10909",
+"name": "[蓝桥杯 2024 国 B] 立定跳远",
+"year": 2024,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "立定跳远",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 22735,
+"pass": 6248
+},
+{
+"pid": "P10911",
+"name": "[蓝桥杯 2024 国 B] 数位翻转",
+"year": 2024,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "数位翻转",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 6180,
+"pass": 2544
+},
+{
+"pid": "P10988",
+"name": "[蓝桥杯 2023 国 Python A] 走方格",
+"year": 2023,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "走方格",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 2575,
+"pass": 1031
+},
+{
+"pid": "P11001",
+"name": "[蓝桥杯 2024 省 Python B] 连连看",
+"year": 2024,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "连连看",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 8401,
+"pass": 1961
+},
+{
+"pid": "P11047",
+"name": "[蓝桥杯 2024 省 Java B] LITS 游戏",
+"year": 2024,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "LITS 游戏",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 705,
+"pass": 67
+},
+{
+"pid": "P11048",
+"name": "[蓝桥杯 2024 省 Java B] 拼十字",
+"year": 2024,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "拼十字",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 1755,
+"pass": 506
+},
+{
+"pid": "P12085",
+"name": "[蓝桥杯 2023 省 B] 整数删除",
+"year": 2023,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "整数删除",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 5477,
+"pass": 1158
+},
+{
+"pid": "P12130",
+"name": "[蓝桥杯 2025 省 B] 移动距离",
+"year": 2025,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "移动距离",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 19394,
+"pass": 8776
+},
+{
+"pid": "P12133",
+"name": "[蓝桥杯 2025 省 B] 产值调整",
+"year": 2025,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "产值调整",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 40916,
+"pass": 11598
+},
+{
+"pid": "P12134",
+"name": "[蓝桥杯 2025 省 B] 画展布置",
+"year": 2025,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "画展布置",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 45316,
+"pass": 10466
+},
+{
+"pid": "P12135",
+"name": "[蓝桥杯 2025 省 B] 水质检测",
+"year": 2025,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "水质检测",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 26696,
+"pass": 6012
+},
+{
+"pid": "P12136",
+"name": "[蓝桥杯 2025 省 B] 生产车间",
+"year": 2025,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "生产车间",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 10989,
+"pass": 2749
+},
+{
+"pid": "P12137",
+"name": "[蓝桥杯 2025 省 B] 装修报价",
+"year": 2025,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "装修报价",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 14449,
+"pass": 3321
+},
+{
+"pid": "P12138",
+"name": "[蓝桥杯 2025 省 A] 寻找质数",
+"year": 2025,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "寻找质数",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 21848,
+"pass": 12185
+},
+{
+"pid": "P12160",
+"name": "[蓝桥杯 2025 省 Java B] 2 的幂",
+"year": 2025,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "2 的幂",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 2461,
+"pass": 602
+},
+{
+"pid": "P12167",
+"name": "[蓝桥杯 2025 省 C/Python A] 倒水",
+"year": 2025,
+"token": "省 C/Python A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学C组",
+"Python 大学A组"
+],
+"no": "",
+"title": "倒水",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 5700,
+"pass": 1546
+},
+{
+"pid": "P12172",
+"name": "[蓝桥杯 2025 省 Python B] LQ 图形",
+"year": 2025,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "LQ 图形",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 9372,
+"pass": 6332
+},
+{
+"pid": "P12174",
+"name": "[蓝桥杯 2025 省 Python B] A · B Problem",
+"year": 2025,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "A · B Problem",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 5045,
+"pass": 901
+},
+{
+"pid": "P12177",
+"name": "[蓝桥杯 2025 省 Python B] 异或和",
+"year": 2025,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "异或和",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 4719,
+"pass": 860
+},
+{
+"pid": "P12222",
+"name": "[蓝桥杯 2023 国 Java B] 电动车",
+"year": 2023,
+"token": "国 Java B",
+"stage": "国赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "电动车",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 2693,
+"pass": 1221
+},
+{
+"pid": "P12233",
+"name": "[蓝桥杯 2023 国 Java A] X 质数",
+"year": 2023,
+"token": "国 Java A",
+"stage": "国赛",
+"group": [
+"Java 大学A组"
+],
+"no": "",
+"title": "X 质数",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1385,
+"pass": 954
+},
+{
+"pid": "P12235",
+"name": "[蓝桥杯 2023 国 Java A] 躲炮弹",
+"year": 2023,
+"token": "国 Java A",
+"stage": "国赛",
+"group": [
+"Java 大学A组"
+],
+"no": "",
+"title": "躲炮弹",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1733,
+"pass": 354
+},
+{
+"pid": "P12240",
+"name": "[蓝桥杯 2023 国 C] 定时任务",
+"year": 2023,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "定时任务",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 454,
+"pass": 166
+},
+{
+"pid": "P12241",
+"name": "[蓝桥杯 2023 国 C] 最大区间",
+"year": 2023,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "最大区间",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 5642,
+"pass": 2465
+},
+{
+"pid": "P12252",
+"name": "[蓝桥杯 2024 国 Java B] 七边形",
+"year": 2024,
+"token": "国 Java B",
+"stage": "国赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "七边形",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 2169,
+"pass": 1358
+},
+{
+"pid": "P12256",
+"name": "[蓝桥杯 2024 国 Java B] 数据库",
+"year": 2024,
+"token": "国 Java B",
+"stage": "国赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "数据库",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 666,
+"pass": 244
+},
+{
+"pid": "P12261",
+"name": "[蓝桥杯 2024 国 Java B] 激光炮",
+"year": 2024,
+"token": "国 Java B",
+"stage": "国赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "激光炮",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 473,
+"pass": 236
+},
+{
+"pid": "P12267",
+"name": "[蓝桥杯 2024 国 Python B] 儿童数",
+"year": 2024,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "儿童数",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1569,
+"pass": 966
+},
+{
+"pid": "P12269",
+"name": "[蓝桥杯 2024 国 Python B] 切木棒",
+"year": 2024,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "切木棒",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 3474,
+"pass": 1331
+},
+{
+"pid": "P12270",
+"name": "[蓝桥杯 2024 国 Python B] 马与象",
+"year": 2024,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "马与象",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 3310,
+"pass": 1208
+},
+{
+"pid": "P12272",
+"name": "[蓝桥杯 2024 国 Python B] 全 X 数",
+"year": 2024,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "全 X 数",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 1431,
+"pass": 229
+},
+{
+"pid": "P12273",
+"name": "[蓝桥杯 2024 国 Python B] 异位和",
+"year": 2024,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "异位和",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 475,
+"pass": 147
+},
+{
+"pid": "P12279",
+"name": "[蓝桥杯 2024 国 Python A] 限流器",
+"year": 2024,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "限流器",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 809,
+"pass": 447
+},
+{
+"pid": "P12292",
+"name": "[蓝桥杯 2024 国 Java A] 斗蛐蛐",
+"year": 2024,
+"token": "国 Java A",
+"stage": "国赛",
+"group": [
+"Java 大学A组"
+],
+"no": "",
+"title": "斗蛐蛐",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 168,
+"pass": 84
+},
+{
+"pid": "P12332",
+"name": "[蓝桥杯 2023 省 Java B] 魔法阵",
+"year": 2023,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "魔法阵",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 288,
+"pass": 162
+},
+{
+"pid": "P12381",
+"name": "[蓝桥杯 2023 省 Python B] 保险箱",
+"year": 2023,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "保险箱",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1185,
+"pass": 421
+},
+{
+"pid": "P12385",
+"name": "[蓝桥杯 2023 省 Python B] 异或和",
+"year": 2023,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "异或和",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 1429,
+"pass": 667
+},
+{
+"pid": "P12831",
+"name": "[蓝桥杯 2025 国 B] 互质藏卡",
+"year": 2025,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "互质藏卡",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 2760,
+"pass": 1515
+},
+{
+"pid": "P12832",
+"name": "[蓝桥杯 2025 国 B] 数字轮盘",
+"year": 2025,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "数字轮盘",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 6592,
+"pass": 1859
+},
+{
+"pid": "P12834",
+"name": "[蓝桥杯 2025 国 B] 项链排列",
+"year": 2025,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "项链排列",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 6951,
+"pass": 1228
+},
+{
+"pid": "P12838",
+"name": "[蓝桥杯 2025 国 B] 子串去重",
+"year": 2025,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "子串去重",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 3894,
+"pass": 1206
+},
+{
+"pid": "P12845",
+"name": "[蓝桥杯 2025 国 A] 连锁反应",
+"year": 2025,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "连锁反应",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 1960,
+"pass": 451
+},
+{
+"pid": "P12846",
+"name": "[蓝桥杯 2025 国 A] 翻转硬币",
+"year": 2025,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "翻转硬币",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 1661,
+"pass": 539
+},
+{
+"pid": "P12879",
+"name": "[蓝桥杯 2025 国 C] 打破规则",
+"year": 2025,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "打破规则",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 2201,
+"pass": 1136
+},
+{
+"pid": "P12880",
+"name": "[蓝桥杯 2025 国 C] 数字配对",
+"year": 2025,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "数字配对",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 2229,
+"pass": 417
+},
+{
+"pid": "P12881",
+"name": "[蓝桥杯 2025 国 C] 宗门大比",
+"year": 2025,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "宗门大比",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 2307,
+"pass": 478
+},
+{
+"pid": "P12882",
+"name": "[蓝桥杯 2025 国 C] 数列染色",
+"year": 2025,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "数列染色",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 1641,
+"pass": 661
+},
+{
+"pid": "P12884",
+"name": "[蓝桥杯 2025 国 C] 整齐的数",
+"year": 2025,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "整齐的数",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 989,
+"pass": 465
+},
+{
+"pid": "P12892",
+"name": "[蓝桥杯 2025 国 Java B] 弹跳鞋",
+"year": 2025,
+"token": "国 Java B",
+"stage": "国赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "弹跳鞋",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 1582,
+"pass": 483
+},
+{
+"pid": "P13871",
+"name": "[蓝桥杯 2024 省 Java/Python A] 吊坠",
+"year": 2024,
+"token": "省 Java/Python A",
+"stage": "省赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "吊坠",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 1434,
+"pass": 401
+},
+{
+"pid": "P13872",
+"name": "[蓝桥杯 2024 省 Java/Python A] 砍柴",
+"year": 2024,
+"token": "省 Java/Python A",
+"stage": "省赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "砍柴",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 880,
+"pass": 295
+},
+{
+"pid": "P13878",
+"name": "[蓝桥杯 2023 省 Java/Python A] 平均",
+"year": 2023,
+"token": "省 Java/Python A",
+"stage": "省赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "平均",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 1980,
+"pass": 963
+},
+{
+"pid": "P13886",
+"name": "[蓝桥杯 2023 省 Python A] 分糖果",
+"year": 2023,
+"token": "省 Python A",
+"stage": "省赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "分糖果",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 3897,
+"pass": 2273
+},
+{
+"pid": "P13889",
+"name": "[蓝桥杯 2023 省 Python A] 子矩阵",
+"year": 2023,
+"token": "省 Python A",
+"stage": "省赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "子矩阵",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 1237,
+"pass": 504
+},
+{
+"pid": "P13893",
+"name": "[蓝桥杯 2023 省 C] 工作时长",
+"year": 2023,
+"token": "省 C",
+"stage": "省赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "工作时长",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 1739,
+"pass": 977
+},
+{
+"pid": "P13932",
+"name": "[蓝桥杯 2022 省 Java B] 求阶乘",
+"year": 2022,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "求阶乘",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 2101,
+"pass": 650
+},
+{
+"pid": "P13936",
+"name": "[蓝桥杯 2022 省 Java B] 红绿灯",
+"year": 2022,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "红绿灯",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 305,
+"pass": 95
+},
+{
+"pid": "P13937",
+"name": "[蓝桥杯 2022 省 Java B] 拉箱子",
+"year": 2022,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "拉箱子",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 163,
+"pass": 65
+},
+{
+"pid": "P15439",
+"name": "[蓝桥杯 2025 国 Python B] 连通块",
+"year": 2025,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "连通块",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 653,
+"pass": 187
+},
+{
+"pid": "P16226",
+"name": "[蓝桥杯 2026 省 A] 拦截程序",
+"year": 2026,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "拦截程序",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 2625,
+"pass": 1301
+},
+{
+"pid": "P16227",
+"name": "[蓝桥杯 2026 省 A] 切割木材",
+"year": 2026,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "切割木材",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 3688,
+"pass": 1607
+},
+{
+"pid": "P16228",
+"name": "[蓝桥杯 2026 省 A] 读取指令",
+"year": 2026,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "读取指令",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 2978,
+"pass": 704
+},
+{
+"pid": "P16229",
+"name": "[蓝桥杯 2026 省 A] 外卖配送",
+"year": 2026,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "外卖配送",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1525,
+"pass": 740
+},
+{
+"pid": "P16231",
+"name": "[蓝桥杯 2026 省 A] 基因研究",
+"year": 2026,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "基因研究",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 832,
+"pass": 336
+},
+{
+"pid": "P16232",
+"name": "[蓝桥杯 2026 省 B] 青春常数",
+"year": 2026,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "青春常数",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 8471,
+"pass": 4484
+},
+{
+"pid": "P16233",
+"name": "[蓝桥杯 2026 省 B] 双碳战略",
+"year": 2026,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "双碳战略",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 3703,
+"pass": 1838
+},
+{
+"pid": "P16234",
+"name": "[蓝桥杯 2026 省 B] 循环右移",
+"year": 2026,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "循环右移",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 8257,
+"pass": 4040
+},
+{
+"pid": "P16237",
+"name": "[蓝桥杯 2026 省 B] 应急布线",
+"year": 2026,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "应急布线",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 7627,
+"pass": 1713
+},
+{
+"pid": "P16238",
+"name": "[蓝桥杯 2026 省 B] 理想温度",
+"year": 2026,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "理想温度",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 8303,
+"pass": 1300
+},
+{
+"pid": "P16239",
+"name": "[蓝桥杯 2026 省 B] 足球训练",
+"year": 2026,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "足球训练",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 4806,
+"pass": 728
+},
+{
+"pid": "P16273",
+"name": "[蓝桥杯 2026 省 Java B 组] 回程",
+"year": 2026,
+"token": "省 Java B 组",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "回程",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 1335,
+"pass": 425
+},
+{
+"pid": "P16275",
+"name": "[蓝桥杯 2026 省 C] 纯粹魔药",
+"year": 2026,
+"token": "省 C",
+"stage": "省赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "纯粹魔药",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 792,
+"pass": 352
+},
+{
+"pid": "P16276",
+"name": "[蓝桥杯 2026 省 C] 回收处理",
+"year": 2026,
+"token": "省 C",
+"stage": "省赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "回收处理",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 606,
+"pass": 205
+},
+{
+"pid": "P16783",
+"name": "[蓝桥杯 2026 国 A] 密钥提取",
+"year": 2026,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "密钥提取",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 844,
+"pass": 569
+},
+{
+"pid": "P16784",
+"name": "[蓝桥杯 2026 国 A] 圆形灯环",
+"year": 2026,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "圆形灯环",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 937,
+"pass": 635
+},
+{
+"pid": "P16786",
+"name": "[蓝桥杯 2026 国 A] 安全路径",
+"year": 2026,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "安全路径",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 552,
+"pass": 273
+},
+{
+"pid": "P16787",
+"name": "[蓝桥杯 2026 国 A] 生态廊道",
+"year": 2026,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "生态廊道",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 339,
+"pass": 88
+},
+{
+"pid": "P16790",
+"name": "[蓝桥杯 2026 国 A] 魔法前缀",
+"year": 2026,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "魔法前缀",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 217,
+"pass": 89
+},
+{
+"pid": "P16791",
+"name": "[蓝桥杯 2026 国 A] 神秘排列",
+"year": 2026,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "神秘排列",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 309,
+"pass": 124
+},
+{
+"pid": "P16793",
+"name": "[蓝桥杯 2026 国 B] 玩具青蛙",
+"year": 2026,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "玩具青蛙",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 1555,
+"pass": 1196
+},
+{
+"pid": "P16796",
+"name": "[蓝桥杯 2026 国 B] 灯带修补",
+"year": 2026,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "灯带修补",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 2309,
+"pass": 777
+},
+{
+"pid": "P16797",
+"name": "[蓝桥杯 2026 国 B] 密码提取",
+"year": 2026,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "密码提取",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1891,
+"pass": 346
+},
+{
+"pid": "P16799",
+"name": "[蓝桥杯 2026 国 B] 实验数据",
+"year": 2026,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "实验数据",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 1719,
+"pass": 505
+},
+{
+"pid": "P16800",
+"name": "[蓝桥杯 2026 国 B] 方和质数",
+"year": 2026,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "方和质数",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 3241,
+"pass": 604
+},
+{
+"pid": "P16801",
+"name": "[蓝桥杯 2026 国 B] 货架换签",
+"year": 2026,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "货架换签",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 805,
+"pass": 165
+},
+{
+"pid": "P13882",
+"name": "[蓝桥杯 2023 省 Java A] 小蓝的旅行计划",
+"year": 2023,
+"token": "省 Java A",
+"stage": "省赛",
+"group": [
+"Java 大学A组"
+],
+"no": "",
+"title": "小蓝的旅行计划",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 697,
+"pass": 196
+},
+{
+"pid": "P8615",
+"name": "[蓝桥杯 2014 国 C] 拼接平方数",
+"year": 2014,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "拼接平方数",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 7977,
+"pass": 3738
+},
+{
+"pid": "P8653",
+"name": "[蓝桥杯 2017 国 C] 分考场(假题：最小色数)",
+"year": 2017,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "分考场(假题：最小色数)",
+"diff": null,
+"diffRaw": null,
+"submit": 1017,
+"pass": 309
+},
+{
+"pid": "P8798",
+"name": "[蓝桥杯 2022 国 A] 括号序列树",
+"year": 2022,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "括号序列树",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 279,
+"pass": 125
+},
+{
+"pid": "P10575",
+"name": "[蓝桥杯 2024 国 A] 下一次相遇",
+"year": 2024,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "下一次相遇",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 8431,
+"pass": 5096
+},
+{
+"pid": "P12125",
+"name": "[蓝桥杯 2024 省 B 第二场] 遗迹",
+"year": 2024,
+"token": "省 B 第二场",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "遗迹",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 1880,
+"pass": 780
+},
+{
+"pid": "P12329",
+"name": "[蓝桥杯 2023 省 Java B] 买二赠一【疑似错题】",
+"year": 2023,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "买二赠一【疑似错题】",
+"diff": null,
+"diffRaw": null,
+"submit": 150,
+"pass": 0
+},
+{
+"pid": "P12384",
+"name": "[蓝桥杯 2023 省 Python B] 独一无二【疑似假题】",
+"year": 2023,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "独一无二【疑似假题】",
+"diff": null,
+"diffRaw": null,
+"submit": 99,
+"pass": 0
+},
+{
+"pid": "P16263",
+"name": "[蓝桥杯 2026 省 Python B 组] 密室逃脱开关谜题",
+"year": 2026,
+"token": "省 Python B 组",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "密室逃脱开关谜题",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 593,
+"pass": 87
+},
+{
+"pid": "P16802",
+"name": "[蓝桥杯 2026 国 B] 运动会【疑似错题】",
+"year": 2026,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "运动会【疑似错题】",
+"diff": null,
+"diffRaw": null,
+"submit": 1175,
+"pass": 44
+},
+{
+"pid": "P8600",
+"name": "[蓝桥杯 2013 省 B] 连号区间数",
+"year": 2013,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "连号区间数",
+"diff": "困难",
+"diffRaw": "省选/NOI−",
+"submit": 8519,
+"pass": 1240
+},
+{
+"pid": "P8602",
+"name": "[蓝桥杯 2013 省 A] 大臣的旅费",
+"year": 2013,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "大臣的旅费",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 8139,
+"pass": 4053
+},
+{
+"pid": "P8607",
+"name": "[蓝桥杯 2013 国 B] 格子刷油漆",
+"year": 2013,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "格子刷油漆",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1594,
+"pass": 695
+},
+{
+"pid": "P8613",
+"name": "[蓝桥杯 2014 省 B] 小朋友排队",
+"year": 2014,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "小朋友排队",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 6194,
+"pass": 1563
+},
+{
+"pid": "P8629",
+"name": "[蓝桥杯 2015 国 C] 机器人繁殖",
+"year": 2015,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "机器人繁殖",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 2275,
+"pass": 1010
+},
+{
+"pid": "P8631",
+"name": "[蓝桥杯 2015 国 AC] 切开字符串",
+"year": 2015,
+"token": "国 AC",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "切开字符串",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 477,
+"pass": 109
+},
+{
+"pid": "P8639",
+"name": "[蓝桥杯 2016 国 B] 生成树计数",
+"year": 2016,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "生成树计数",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 154,
+"pass": 20
+},
+{
+"pid": "P8652",
+"name": "[蓝桥杯 2017 国 C] 小数第 n 位",
+"year": 2017,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "小数第 n 位",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 3619,
+"pass": 1080
+},
+{
+"pid": "P8658",
+"name": "[蓝桥杯 2017 国 A] 填字母游戏",
+"year": 2017,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "填字母游戏",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 2277,
+"pass": 699
+},
+{
+"pid": "P8667",
+"name": "[蓝桥杯 2018 省 B] 递增三元组",
+"year": 2018,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "递增三元组",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 25191,
+"pass": 6493
+},
+{
+"pid": "P8673",
+"name": "[蓝桥杯 2018 国 C] 迷宫与陷阱",
+"year": 2018,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "迷宫与陷阱",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 12841,
+"pass": 3901
+},
+{
+"pid": "P8676",
+"name": "[蓝桥杯 2018 国 A] 自描述序列",
+"year": 2018,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "自描述序列",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1994,
+"pass": 289
+},
+{
+"pid": "P8680",
+"name": "[蓝桥杯 2019 省 B] 特别数的和",
+"year": 2019,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "特别数的和",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 38686,
+"pass": 22653
+},
+{
+"pid": "P8683",
+"name": "[蓝桥杯 2019 省 B] 后缀表达式",
+"year": 2019,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "后缀表达式",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 12738,
+"pass": 2617
+},
+{
+"pid": "P8688",
+"name": "[蓝桥杯 2019 省 A] 组合数问题",
+"year": 2019,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "组合数问题",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 1525,
+"pass": 382
+},
+{
+"pid": "P8697",
+"name": "[蓝桥杯 2019 国 C] 最长子序列",
+"year": 2019,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "最长子序列",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 19843,
+"pass": 8225
+},
+{
+"pid": "P8701",
+"name": "[蓝桥杯 2019 国 B] 第八大奇迹",
+"year": 2019,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "第八大奇迹",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 1552,
+"pass": 620
+},
+{
+"pid": "P8708",
+"name": "[蓝桥杯 2020 省 A1] 整数小拼接",
+"year": 2020,
+"token": "省 A1",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "1",
+"title": "整数小拼接",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 15874,
+"pass": 4080
+},
+{
+"pid": "P8739",
+"name": "[蓝桥杯 2020 国 C] 重复字符串",
+"year": 2020,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "重复字符串",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 14449,
+"pass": 4657
+},
+{
+"pid": "P8749",
+"name": "[蓝桥杯 2021 省 B] 杨辉三角形",
+"year": 2021,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "杨辉三角形",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 18698,
+"pass": 3532
+},
+{
+"pid": "P8754",
+"name": "[蓝桥杯 2021 省 AB2] 完全平方数",
+"year": 2021,
+"token": "省 AB2",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组"
+],
+"no": "2",
+"title": "完全平方数",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 36969,
+"pass": 9775
+},
+{
+"pid": "P8764",
+"name": "[蓝桥杯 2021 国 BC] 二进制问题",
+"year": 2021,
+"token": "国 BC",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组",
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "二进制问题",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 9927,
+"pass": 3415
+},
+{
+"pid": "P8779",
+"name": "[蓝桥杯 2022 省 A] 推导部分和",
+"year": 2022,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "推导部分和",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 10238,
+"pass": 3901
+},
+{
+"pid": "P8782",
+"name": "[蓝桥杯 2022 省 B] X 进制减法",
+"year": 2022,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "X 进制减法",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 22415,
+"pass": 3805
+},
+{
+"pid": "P8783",
+"name": "[蓝桥杯 2022 省 B] 统计子矩阵",
+"year": 2022,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "统计子矩阵",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 23371,
+"pass": 6909
+},
+{
+"pid": "P8792",
+"name": "[蓝桥杯 2022 国 A] 最大公约数",
+"year": 2022,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "最大公约数",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 8210,
+"pass": 2300
+},
+{
+"pid": "P9233",
+"name": "[蓝桥杯 2023 省 A] 颜色平衡树",
+"year": 2023,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "颜色平衡树",
+"diff": "困难",
+"diffRaw": "省选/NOI−",
+"submit": 8194,
+"pass": 3101
+},
+{
+"pid": "P9235",
+"name": "[蓝桥杯 2023 省 A] 网络稳定性",
+"year": 2023,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "网络稳定性",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 11515,
+"pass": 3928
+},
+{
+"pid": "P9236",
+"name": "[蓝桥杯 2023 省 A] 异或和之和",
+"year": 2023,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "异或和之和",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 10948,
+"pass": 4387
+},
+{
+"pid": "P9420",
+"name": "[蓝桥杯 2023 国 B] 子 2023 / 双子数",
+"year": 2023,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "子 2023 / 双子数",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 9052,
+"pass": 3229
+},
+{
+"pid": "P10385",
+"name": "[蓝桥杯 2024 省 A] 艺术与篮球",
+"year": 2024,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "艺术与篮球",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 19368,
+"pass": 8846
+},
+{
+"pid": "P10386",
+"name": "[蓝桥杯 2024 省 A] 五子棋对弈",
+"year": 2024,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "五子棋对弈",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 14315,
+"pass": 6718
+},
+{
+"pid": "P10413",
+"name": "[蓝桥杯 2023 国 A] 圆上的连线",
+"year": 2023,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "圆上的连线",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 4583,
+"pass": 2913
+},
+{
+"pid": "P10417",
+"name": "[蓝桥杯 2023 国 A] 第 K 小的和",
+"year": 2023,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "第 K 小的和",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 14720,
+"pass": 3999
+},
+{
+"pid": "P10421",
+"name": "[蓝桥杯 2023 国 A] 树上的路径",
+"year": 2023,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "树上的路径",
+"diff": "困难",
+"diffRaw": "省选/NOI−",
+"submit": 1949,
+"pass": 488
+},
+{
+"pid": "P10576",
+"name": "[蓝桥杯 2024 国 A] 儿童节快乐",
+"year": 2024,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "儿童节快乐",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 4237,
+"pass": 1539
+},
+{
+"pid": "P10578",
+"name": "[蓝桥杯 2024 国 A] 旋转九宫格",
+"year": 2024,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "旋转九宫格",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 3891,
+"pass": 1429
+},
+{
+"pid": "P10582",
+"name": "[蓝桥杯 2024 国 A] 最强策略家",
+"year": 2024,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "最强策略家",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 907,
+"pass": 410
+},
+{
+"pid": "P10905",
+"name": "[蓝桥杯 2024 省 C] 回文字符串",
+"year": 2024,
+"token": "省 C",
+"stage": "省赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "回文字符串",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 12950,
+"pass": 2054
+},
+{
+"pid": "P10910",
+"name": "[蓝桥杯 2024 国 B] 最小字符串",
+"year": 2024,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "最小字符串",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 15452,
+"pass": 5158
+},
+{
+"pid": "P10983",
+"name": "[蓝桥杯 2023 国 Python A] 跑步计划",
+"year": 2023,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "跑步计划",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 4358,
+"pass": 2334
+},
+{
+"pid": "P10987",
+"name": "[蓝桥杯 2023 国 Python A] 火车运输",
+"year": 2023,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "火车运输",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 5380,
+"pass": 2462
+},
+{
+"pid": "P10991",
+"name": "[蓝桥杯 2023 国 Python A] 选段排序",
+"year": 2023,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "选段排序",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 1183,
+"pass": 366
+},
+{
+"pid": "P11002",
+"name": "[蓝桥杯 2024 省 Python B] 神奇闹钟",
+"year": 2024,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "神奇闹钟",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 4035,
+"pass": 1592
+},
+{
+"pid": "P11004",
+"name": "[蓝桥杯 2024 省 Python B] 魔法巡游",
+"year": 2024,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "魔法巡游",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 3061,
+"pass": 1028
+},
+{
+"pid": "P11041",
+"name": "[蓝桥杯 2024 省 Java B] 报数游戏",
+"year": 2024,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "报数游戏",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 15777,
+"pass": 7675
+},
+{
+"pid": "P11045",
+"name": "[蓝桥杯 2024 省 Java B] 最优分组",
+"year": 2024,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "最优分组",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 2668,
+"pass": 703
+},
+{
+"pid": "P11046",
+"name": "[蓝桥杯 2024 省 Java B] 星际旅行",
+"year": 2024,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "星际旅行",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 5663,
+"pass": 1312
+},
+{
+"pid": "P12121",
+"name": "[蓝桥杯 2024 省 B 第二场] 进制",
+"year": 2024,
+"token": "省 B 第二场",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "进制",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 5549,
+"pass": 3283
+},
+{
+"pid": "P12131",
+"name": "[蓝桥杯 2025 省 B] 客流量上限",
+"year": 2025,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "客流量上限",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 8744,
+"pass": 3748
+},
+{
+"pid": "P12143",
+"name": "[蓝桥杯 2025 省 A] 好串的数目",
+"year": 2025,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "好串的数目",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 8276,
+"pass": 2560
+},
+{
+"pid": "P12145",
+"name": "[蓝桥杯 2025 省 A] 扫地机器人",
+"year": 2025,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "扫地机器人",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 4563,
+"pass": 567
+},
+{
+"pid": "P12154",
+"name": "[蓝桥杯 2025 省 Java B] 逃离高塔",
+"year": 2025,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "逃离高塔",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 8496,
+"pass": 5398
+},
+{
+"pid": "P12156",
+"name": "[蓝桥杯 2025 省 Java B] 电池分组",
+"year": 2025,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "电池分组",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 4587,
+"pass": 2505
+},
+{
+"pid": "P12159",
+"name": "[蓝桥杯 2025 省 Java B] 数组翻转",
+"year": 2025,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "数组翻转",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 2976,
+"pass": 738
+},
+{
+"pid": "P12164",
+"name": "[蓝桥杯 2025 省 C/Python A] 2025 图形",
+"year": 2025,
+"token": "省 C/Python A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学C组",
+"Python 大学A组"
+],
+"no": "",
+"title": "2025 图形",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 8701,
+"pass": 4584
+},
+{
+"pid": "P12170",
+"name": "[蓝桥杯 2025 省 Python B] 攻击次数",
+"year": 2025,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "攻击次数",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 9610,
+"pass": 4960
+},
+{
+"pid": "P12173",
+"name": "[蓝桥杯 2025 省 Python B] 最多次数",
+"year": 2025,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "最多次数",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 8782,
+"pass": 3851
+},
+{
+"pid": "P12176",
+"name": "[蓝桥杯 2025 省 Python B] 书架还原",
+"year": 2025,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "书架还原",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 7726,
+"pass": 2779
+},
+{
+"pid": "P12191",
+"name": "[蓝桥杯 2025 省研究生组] 01 串",
+"year": 2025,
+"token": "省研究生组",
+"stage": "省赛",
+"group": [
+"研究生组"
+],
+"no": "",
+"title": "01 串",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 2138,
+"pass": 259
+},
+{
+"pid": "P12206",
+"name": "[蓝桥杯 2023 国 Python B] 弹珠堆放",
+"year": 2023,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "弹珠堆放",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 4371,
+"pass": 2402
+},
+{
+"pid": "P12209",
+"name": "[蓝桥杯 2023 国 Python B] 交易账本",
+"year": 2023,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "交易账本",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 598,
+"pass": 166
+},
+{
+"pid": "P12210",
+"name": "[蓝桥杯 2023 国 Python B] 背包问题",
+"year": 2023,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "背包问题",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 3688,
+"pass": 997
+},
+{
+"pid": "P12212",
+"name": "[蓝桥杯 2023 国 Python B] 最大阶梯",
+"year": 2023,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "最大阶梯",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1169,
+"pass": 424
+},
+{
+"pid": "P12214",
+"name": "[蓝桥杯 2023 国 Python B] 贸易航线",
+"year": 2023,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "贸易航线",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 694,
+"pass": 303
+},
+{
+"pid": "P12224",
+"name": "[蓝桥杯 2023 国 Java B] 数和游戏",
+"year": 2023,
+"token": "国 Java B",
+"stage": "国赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "数和游戏",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 116,
+"pass": 39
+},
+{
+"pid": "P12234",
+"name": "[蓝桥杯 2023 国 Java A] 最大算式",
+"year": 2023,
+"token": "国 Java A",
+"stage": "国赛",
+"group": [
+"Java 大学A组"
+],
+"no": "",
+"title": "最大算式",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 701,
+"pass": 150
+},
+{
+"pid": "P12236",
+"name": "[蓝桥杯 2023 国 Java A] 连续数组",
+"year": 2023,
+"token": "国 Java A",
+"stage": "国赛",
+"group": [
+"Java 大学A组"
+],
+"no": "",
+"title": "连续数组",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 1128,
+"pass": 386
+},
+{
+"pid": "P12237",
+"name": "[蓝桥杯 2023 国 Java A] 质数排序",
+"year": 2023,
+"token": "国 Java A",
+"stage": "国赛",
+"group": [
+"Java 大学A组"
+],
+"no": "",
+"title": "质数排序",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 861,
+"pass": 238
+},
+{
+"pid": "P12238",
+"name": "[蓝桥杯 2023 国 Java A] 单词分类",
+"year": 2023,
+"token": "国 Java A",
+"stage": "国赛",
+"group": [
+"Java 大学A组"
+],
+"no": "",
+"title": "单词分类",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 1249,
+"pass": 341
+},
+{
+"pid": "P12254",
+"name": "[蓝桥杯 2024 国 Java B] 美丽区间",
+"year": 2024,
+"token": "国 Java B",
+"stage": "国赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "美丽区间",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 1994,
+"pass": 583
+},
+{
+"pid": "P12258",
+"name": "[蓝桥杯 2024 国 Java B] 背包问题",
+"year": 2024,
+"token": "国 Java B",
+"stage": "国赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "背包问题",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 1147,
+"pass": 255
+},
+{
+"pid": "P12259",
+"name": "[蓝桥杯 2024 国 Java B] 最优路径",
+"year": 2024,
+"token": "国 Java B",
+"stage": "国赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "最优路径",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 311,
+"pass": 121
+},
+{
+"pid": "P12260",
+"name": "[蓝桥杯 2024 国 Java B] 房屋建造",
+"year": 2024,
+"token": "国 Java B",
+"stage": "国赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "房屋建造",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 209,
+"pass": 33
+},
+{
+"pid": "P12268",
+"name": "[蓝桥杯 2024 国 Python B] 球衣号码",
+"year": 2024,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "球衣号码",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 3053,
+"pass": 1385
+},
+{
+"pid": "P12277",
+"name": "[蓝桥杯 2024 国 Python A] 床底取牌",
+"year": 2024,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "床底取牌",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 2520,
+"pass": 1781
+},
+{
+"pid": "P12278",
+"name": "[蓝桥杯 2024 国 Python A] 设置密码",
+"year": 2024,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "设置密码",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 6834,
+"pass": 968
+},
+{
+"pid": "P12287",
+"name": "[蓝桥杯 2024 国 Java A] 进制判断",
+"year": 2024,
+"token": "国 Java A",
+"stage": "国赛",
+"group": [
+"Java 大学A组"
+],
+"no": "",
+"title": "进制判断",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 3768,
+"pass": 748
+},
+{
+"pid": "P12289",
+"name": "[蓝桥杯 2024 国 Java A] 修改数位",
+"year": 2024,
+"token": "国 Java A",
+"stage": "国赛",
+"group": [
+"Java 大学A组"
+],
+"no": "",
+"title": "修改数位",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 931,
+"pass": 397
+},
+{
+"pid": "P12290",
+"name": "[蓝桥杯 2024 国 Java A] 基因组合",
+"year": 2024,
+"token": "国 Java A",
+"stage": "国赛",
+"group": [
+"Java 大学A组"
+],
+"no": "",
+"title": "基因组合",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 1390,
+"pass": 546
+},
+{
+"pid": "P12293",
+"name": "[蓝桥杯 2024 国 Java A] 合并小球",
+"year": 2024,
+"token": "国 Java A",
+"stage": "国赛",
+"group": [
+"Java 大学A组"
+],
+"no": "",
+"title": "合并小球",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 225,
+"pass": 125
+},
+{
+"pid": "P12312",
+"name": "[蓝桥杯 2024 国 C] 六一儿童节",
+"year": 2024,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "六一儿童节",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1546,
+"pass": 901
+},
+{
+"pid": "P12314",
+"name": "[蓝桥杯 2024 国 C] 集合的数量",
+"year": 2024,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "集合的数量",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 655,
+"pass": 366
+},
+{
+"pid": "P12316",
+"name": "[蓝桥杯 2024 国 C] 循环位运算",
+"year": 2024,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "循环位运算",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 1058,
+"pass": 524
+},
+{
+"pid": "P12317",
+"name": "[蓝桥杯 2024 国 C] 树的结点值",
+"year": 2024,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "树的结点值",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1993,
+"pass": 1194
+},
+{
+"pid": "P12323",
+"name": "[蓝桥杯 2023 省 Java B] 阶乘求和",
+"year": 2023,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "阶乘求和",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 4008,
+"pass": 2295
+},
+{
+"pid": "P12324",
+"name": "[蓝桥杯 2023 省 Java B] 幸运数字",
+"year": 2023,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "幸运数字",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 1584,
+"pass": 1050
+},
+{
+"pid": "P12325",
+"name": "[蓝桥杯 2023 省 Java B] 数组分割",
+"year": 2023,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "数组分割",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1338,
+"pass": 461
+},
+{
+"pid": "P12328",
+"name": "[蓝桥杯 2023 省 Java B] 合并区域",
+"year": 2023,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "合并区域",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 414,
+"pass": 81
+},
+{
+"pid": "P12330",
+"name": "[蓝桥杯 2023 省 Java B] 合并石子",
+"year": 2023,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "合并石子",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 779,
+"pass": 444
+},
+{
+"pid": "P12331",
+"name": "[蓝桥杯 2023 省 Java B] 最大开支",
+"year": 2023,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "最大开支",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 766,
+"pass": 342
+},
+{
+"pid": "P12348",
+"name": "[蓝桥杯 2025 省 A 第二场] 交互",
+"year": 2025,
+"token": "省 A 第二场",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "交互",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 1464,
+"pass": 409
+},
+{
+"pid": "P12363",
+"name": "[蓝桥杯 2022 省 Python B] 排列字母",
+"year": 2022,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "排列字母",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 5661,
+"pass": 3642
+},
+{
+"pid": "P12364",
+"name": "[蓝桥杯 2022 省 Python B] 寻找整数",
+"year": 2022,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "寻找整数",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 2133,
+"pass": 1480
+},
+{
+"pid": "P12365",
+"name": "[蓝桥杯 2022 省 Python B] 纸张尺寸",
+"year": 2022,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "纸张尺寸",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 5679,
+"pass": 3471
+},
+{
+"pid": "P12366",
+"name": "[蓝桥杯 2022 省 Python B] 数位排序",
+"year": 2022,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "数位排序",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 3950,
+"pass": 2055
+},
+{
+"pid": "P12368",
+"name": "[蓝桥杯 2022 省 Python B] 消除游戏",
+"year": 2022,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "消除游戏",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1586,
+"pass": 243
+},
+{
+"pid": "P12370",
+"name": "[蓝桥杯 2022 省 Python B] 技能升级",
+"year": 2022,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "技能升级",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1390,
+"pass": 300
+},
+{
+"pid": "P12378",
+"name": "[蓝桥杯 2023 省 Python B] 硬币兑换",
+"year": 2023,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "硬币兑换",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 2352,
+"pass": 1228
+},
+{
+"pid": "P12382",
+"name": "[蓝桥杯 2023 省 Python B] 树上选点",
+"year": 2023,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "树上选点",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 1231,
+"pass": 423
+},
+{
+"pid": "P12383",
+"name": "[蓝桥杯 2023 省 Python B] T 字消除",
+"year": 2023,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "T 字消除",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 311,
+"pass": 41
+},
+{
+"pid": "P12868",
+"name": "[蓝桥杯 2025 国 Python A] 最大周长",
+"year": 2025,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "最大周长",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 4769,
+"pass": 2788
+},
+{
+"pid": "P12871",
+"name": "[蓝桥杯 2025 国 Python A] 倒排索引",
+"year": 2025,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "倒排索引",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1476,
+"pass": 463
+},
+{
+"pid": "P12876",
+"name": "[蓝桥杯 2025 国 Python A] 杨辉三角",
+"year": 2025,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "杨辉三角",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 750,
+"pass": 234
+},
+{
+"pid": "P12883",
+"name": "[蓝桥杯 2025 国 C] 正方形构造",
+"year": 2025,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "正方形构造",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 630,
+"pass": 258
+},
+{
+"pid": "P12885",
+"name": "[蓝桥杯 2025 国 Java B] 农场监控",
+"year": 2025,
+"token": "国 Java B",
+"stage": "国赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "农场监控",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 2201,
+"pass": 1409
+},
+{
+"pid": "P12886",
+"name": "[蓝桥杯 2025 国 Java B] 分配房子",
+"year": 2025,
+"token": "国 Java B",
+"stage": "国赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "分配房子",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1060,
+"pass": 719
+},
+{
+"pid": "P12887",
+"name": "[蓝桥杯 2025 国 Java B] 答题数量",
+"year": 2025,
+"token": "国 Java B",
+"stage": "国赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "答题数量",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 2965,
+"pass": 1339
+},
+{
+"pid": "P12889",
+"name": "[蓝桥杯 2025 国 Java B] 情绪链路",
+"year": 2025,
+"token": "国 Java B",
+"stage": "国赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "情绪链路",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 4018,
+"pass": 1482
+},
+{
+"pid": "P12890",
+"name": "[蓝桥杯 2025 国 Java B] 道具摆放",
+"year": 2025,
+"token": "国 Java B",
+"stage": "国赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "道具摆放",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 2246,
+"pass": 632
+},
+{
+"pid": "P12891",
+"name": "[蓝桥杯 2025 国 Java B] 瓷砖填充",
+"year": 2025,
+"token": "国 Java B",
+"stage": "国赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "瓷砖填充",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 820,
+"pass": 391
+},
+{
+"pid": "P12893",
+"name": "[蓝桥杯 2025 国 Java B] 隔离网络",
+"year": 2025,
+"token": "国 Java B",
+"stage": "国赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "隔离网络",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 1247,
+"pass": 343
+},
+{
+"pid": "P13877",
+"name": "[蓝桥杯 2023 省 Java A] 与或异或",
+"year": 2023,
+"token": "省 Java A",
+"stage": "省赛",
+"group": [
+"Java 大学A组"
+],
+"no": "",
+"title": "与或异或",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1008,
+"pass": 708
+},
+{
+"pid": "P13887",
+"name": "[蓝桥杯 2023 省 Python A] 三国游戏",
+"year": 2023,
+"token": "省 Python A",
+"stage": "省赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "三国游戏",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 2941,
+"pass": 1061
+},
+{
+"pid": "P13890",
+"name": "[蓝桥杯 2023 省 Python A] 奇怪的数",
+"year": 2023,
+"token": "省 Python A",
+"stage": "省赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "奇怪的数",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 556,
+"pass": 117
+},
+{
+"pid": "P13895",
+"name": "[蓝桥杯 2023 省 C] 异或和之差",
+"year": 2023,
+"token": "省 C",
+"stage": "省赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "异或和之差",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 1180,
+"pass": 388
+},
+{
+"pid": "P13896",
+"name": "[蓝桥杯 2023 省 C] 公因数匹配",
+"year": 2023,
+"token": "省 C",
+"stage": "省赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "公因数匹配",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 1226,
+"pass": 295
+},
+{
+"pid": "P13928",
+"name": "[蓝桥杯 2022 省 Java B] 星期计算",
+"year": 2022,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "星期计算",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 3597,
+"pass": 1915
+},
+{
+"pid": "P13930",
+"name": "[蓝桥杯 2022 省 Java B] 字符统计",
+"year": 2022,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "字符统计",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 1625,
+"pass": 1026
+},
+{
+"pid": "P13934",
+"name": "[蓝桥杯 2022 省 Java B] 数组切分",
+"year": 2022,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "数组切分",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 926,
+"pass": 552
+},
+{
+"pid": "P13935",
+"name": "[蓝桥杯 2022 省 Java B] 回忆迷宫",
+"year": 2022,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "回忆迷宫",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 450,
+"pass": 84
+},
+{
+"pid": "P15432",
+"name": "[蓝桥杯 2025 国 Python B] 修改密码",
+"year": 2025,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "修改密码",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 3026,
+"pass": 847
+},
+{
+"pid": "P15435",
+"name": "[蓝桥杯 2025 国 Python B] 免费披萨",
+"year": 2025,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "免费披萨",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 3276,
+"pass": 1531
+},
+{
+"pid": "P15436",
+"name": "[蓝桥杯 2025 国 Python B] 魔法护盾",
+"year": 2025,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "魔法护盾",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1822,
+"pass": 480
+},
+{
+"pid": "P16271",
+"name": "[蓝桥杯 2026 省 Java B 组] 擂台赛",
+"year": 2026,
+"token": "省 Java B 组",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "擂台赛",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 435,
+"pass": 46
+},
+{
+"pid": "P16274",
+"name": "[蓝桥杯 2026 省 C] 二维码存储",
+"year": 2026,
+"token": "省 C",
+"stage": "省赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "二维码存储",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 1396,
+"pass": 641
+},
+{
+"pid": "P16285",
+"name": "[蓝桥杯 2026 省 Python A 组] 可选数",
+"year": 2026,
+"token": "省 Python A 组",
+"stage": "省赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "可选数",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 751,
+"pass": 102
+},
+{
+"pid": "P16785",
+"name": "[蓝桥杯 2026 国 A] 多项式积分",
+"year": 2026,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "多项式积分",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 258,
+"pass": 123
+},
+{
+"pid": "P16788",
+"name": "[蓝桥杯 2026 国 A] 独立三角形",
+"year": 2026,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "独立三角形",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 453,
+"pass": 155
+},
+{
+"pid": "P16792",
+"name": "[蓝桥杯 2026 国 A] 不互质游戏",
+"year": 2026,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "不互质游戏",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 484,
+"pass": 103
+},
+{
+"pid": "P16794",
+"name": "[蓝桥杯 2026 国 B] 生成派生码",
+"year": 2026,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "生成派生码",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1055,
+"pass": 460
+},
+{
+"pid": "P16804",
+"name": "[蓝桥杯 2026 国 Python A] 键盘失灵",
+"year": 2026,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "键盘失灵",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 897,
+"pass": 525
+},
+{
+"pid": "P16805",
+"name": "[蓝桥杯 2026 国 Python A] 算电协同",
+"year": 2026,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "算电协同",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 281,
+"pass": 87
+},
+{
+"pid": "P16806",
+"name": "[蓝桥杯 2026 国 Python A] 糖分极限",
+"year": 2026,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "糖分极限",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 794,
+"pass": 313
+},
+{
+"pid": "P16807",
+"name": "[蓝桥杯 2026 国 Python A] 桌游足球",
+"year": 2026,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "桌游足球",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 248,
+"pass": 100
+},
+{
+"pid": "P16808",
+"name": "[蓝桥杯 2026 国 Python A] 连续丢卡",
+"year": 2026,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "连续丢卡",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 111,
+"pass": 40
+},
+{
+"pid": "P16809",
+"name": "[蓝桥杯 2026 国 Python A] 前缀奇偶",
+"year": 2026,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "前缀奇偶",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 230,
+"pass": 75
+},
+{
+"pid": "P16810",
+"name": "[蓝桥杯 2026 国 Python A] 亮灭反转",
+"year": 2026,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "亮灭反转",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 196,
+"pass": 79
+},
+{
+"pid": "P16811",
+"name": "[蓝桥杯 2026 国 Python A] 课程值班",
+"year": 2026,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "课程值班",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 223,
+"pass": 66
+},
+{
+"pid": "P16813",
+"name": "[蓝桥杯 2026 国 Python B] 平均年龄",
+"year": 2026,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "平均年龄",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 2327,
+"pass": 1696
+},
+{
+"pid": "P16815",
+"name": "[蓝桥杯 2026 国 Python B] 糖果转盘",
+"year": 2026,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "糖果转盘",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 1051,
+"pass": 502
+},
+{
+"pid": "P16818",
+"name": "[蓝桥杯 2026 国 Python B] 仓库管理",
+"year": 2026,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "仓库管理",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 508,
+"pass": 143
+},
+{
+"pid": "P16821",
+"name": "[蓝桥杯 2026 国 Python B] 小球消除",
+"year": 2026,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "小球消除",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 630,
+"pass": 204
+},
+{
+"pid": "P16822",
+"name": "[蓝桥杯 2026 国 Python B] 零段积分",
+"year": 2026,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "零段积分",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 275,
+"pass": 97
+},
+{
+"pid": "P8601",
+"name": "[蓝桥杯 2013 省 A] 剪格子（疑似错题）",
+"year": 2013,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "剪格子（疑似错题）",
+"diff": null,
+"diffRaw": null,
+"submit": 10845,
+"pass": 1075
+},
+{
+"pid": "P8642",
+"name": "[蓝桥杯 2016 国 AC] 路径之谜（疑似错题）",
+"year": 2016,
+"token": "国 AC",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "路径之谜（疑似错题）",
+"diff": null,
+"diffRaw": null,
+"submit": 5233,
+"pass": 1780
+},
+{
+"pid": "P8681",
+"name": "[蓝桥杯 2019 省 AB] 完全二叉树的权值",
+"year": 2019,
+"token": "省 AB",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "完全二叉树的权值",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 31382,
+"pass": 9627
+},
+{
+"pid": "P8685",
+"name": "[蓝桥杯 2019 省 A] 外卖店优先级",
+"year": 2019,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "外卖店优先级",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 14669,
+"pass": 3459
+},
+{
+"pid": "P8808",
+"name": "[蓝桥杯 2022 国 C] 斐波那契数组",
+"year": 2022,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "斐波那契数组",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 7461,
+"pass": 1713
+},
+{
+"pid": "P10901",
+"name": "[蓝桥杯 2024 省 C] 封闭图形个数",
+"year": 2024,
+"token": "省 C",
+"stage": "省赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "封闭图形个数",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 8110,
+"pass": 3431
+},
+{
+"pid": "P10984",
+"name": "[蓝桥杯 2023 国 Python A/Java A] 残缺的数字",
+"year": 2023,
+"token": "国 Python A/Java A",
+"stage": "国赛",
+"group": [
+"Python 大学A组",
+"Java 大学A组"
+],
+"no": "",
+"title": "残缺的数字",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 5966,
+"pass": 3230
+},
+{
+"pid": "P10985",
+"name": "[蓝桥杯 2023 国 Python A/Java A] 整数变换",
+"year": 2023,
+"token": "国 Python A/Java A",
+"stage": "国赛",
+"group": [
+"Python 大学A组",
+"Java 大学A组"
+],
+"no": "",
+"title": "整数变换",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 13649,
+"pass": 4922
+},
+{
+"pid": "P10990",
+"name": "[蓝桥杯 2023 国 Python A] 彩色二叉树",
+"year": 2023,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "彩色二叉树",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 731,
+"pass": 208
+},
+{
+"pid": "P11006",
+"name": "[蓝桥杯 2024 省 Python B] 纯职业小组",
+"year": 2024,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "纯职业小组",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 3572,
+"pass": 529
+},
+{
+"pid": "P11042",
+"name": "[蓝桥杯 2024 省 Java B] 类斐波那契循环数",
+"year": 2024,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "类斐波那契循环数",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 5697,
+"pass": 2878
+},
+{
+"pid": "P12132",
+"name": "[蓝桥杯 2025 省 B] 可分解的正整数",
+"year": 2025,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "可分解的正整数",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 30280,
+"pass": 11060
+},
+{
+"pid": "P12161",
+"name": "[蓝桥杯 2025 省 Java B] 研发资源分配",
+"year": 2025,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "研发资源分配",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 3558,
+"pass": 544
+},
+{
+"pid": "P12242",
+"name": "[蓝桥杯 2023 国研究生组] 钉板上的正方形",
+"year": 2023,
+"token": "国研究生组",
+"stage": "国赛",
+"group": [
+"研究生组"
+],
+"no": "",
+"title": "钉板上的正方形",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 1972,
+"pass": 914
+},
+{
+"pid": "P12243",
+"name": "[蓝桥杯 2023 国研究生组] 混乘数字",
+"year": 2023,
+"token": "国研究生组",
+"stage": "国赛",
+"group": [
+"研究生组"
+],
+"no": "",
+"title": "混乘数字",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 2355,
+"pass": 1259
+},
+{
+"pid": "P12326",
+"name": "[蓝桥杯 2023 省 Java B] 矩形总面积",
+"year": 2023,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "矩形总面积",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 1893,
+"pass": 593
+},
+{
+"pid": "P12338",
+"name": "[蓝桥杯 2025 省 B/Python B 第二场] 脉冲强度之和",
+"year": 2025,
+"token": "省 B/Python B 第二场",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组",
+"Python 大学B组"
+],
+"no": "",
+"title": "脉冲强度之和",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 4886,
+"pass": 2621
+},
+{
+"pid": "P12339",
+"name": "[蓝桥杯 2025 省 B/Python B 第二场] 25 之和",
+"year": 2025,
+"token": "省 B/Python B 第二场",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组",
+"Python 大学B组"
+],
+"no": "",
+"title": "25 之和",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 7091,
+"pass": 5531
+},
+{
+"pid": "P12340",
+"name": "[蓝桥杯 2025 省 AB/Python B 第二场] 旗帜",
+"year": 2025,
+"token": "省 AB/Python B 第二场",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组",
+"Python 大学B组"
+],
+"no": "",
+"title": "旗帜",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 6869,
+"pass": 3649
+},
+{
+"pid": "P12344",
+"name": "[蓝桥杯 2025 省 B/Python B 第二场] 破解信息",
+"year": 2025,
+"token": "省 B/Python B 第二场",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组",
+"Python 大学B组"
+],
+"no": "",
+"title": "破解信息",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 5905,
+"pass": 3330
+},
+{
+"pid": "P12842",
+"name": "[蓝桥杯 2025 国 A] 土地整平计划",
+"year": 2025,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "土地整平计划",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 2710,
+"pass": 813
+},
+{
+"pid": "P12843",
+"name": "[蓝桥杯 2025 国 A] 生日相遇问题",
+"year": 2025,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "生日相遇问题",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 2919,
+"pass": 931
+},
+{
+"pid": "P12872",
+"name": "[蓝桥杯 2025 国 Python A] 上升序列构造",
+"year": 2025,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "上升序列构造",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 1009,
+"pass": 100
+},
+{
+"pid": "P12888",
+"name": "[蓝桥杯 2025 国 Java B] 钟楼管理员",
+"year": 2025,
+"token": "国 Java B",
+"stage": "国赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "钟楼管理员",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 1146,
+"pass": 392
+},
+{
+"pid": "P13870",
+"name": "[蓝桥杯 2024 省 Java/Python A] 召唤数学精灵",
+"year": 2024,
+"token": "省 Java/Python A",
+"stage": "省赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "召唤数学精灵",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 1096,
+"pass": 662
+},
+{
+"pid": "P13881",
+"name": "[蓝桥杯 2023 省 Java/Python A] 阶乘的和",
+"year": 2023,
+"token": "省 Java/Python A",
+"stage": "省赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "阶乘的和",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 621,
+"pass": 241
+},
+{
+"pid": "P13891",
+"name": "[蓝桥杯 2023 省 Python A] 子树的大小",
+"year": 2023,
+"token": "省 Python A",
+"stage": "省赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "子树的大小",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 332,
+"pass": 156
+},
+{
+"pid": "P15434",
+"name": "[蓝桥杯 2025 国 Python B] 三角形构造",
+"year": 2025,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "三角形构造",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 1002,
+"pass": 364
+},
+{
+"pid": "P16284",
+"name": "[蓝桥杯 2026 省 Python A 组] 音乐节拍器",
+"year": 2026,
+"token": "省 Python A 组",
+"stage": "省赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "音乐节拍器",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 1117,
+"pass": 766
+},
+{
+"pid": "P16286",
+"name": "[蓝桥杯 2026 省 Python A 组] 电压调度",
+"year": 2026,
+"token": "省 Python A 组",
+"stage": "省赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "电压调度",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1114,
+"pass": 626
+},
+{
+"pid": "P16293",
+"name": "[蓝桥杯 2026 省 Java A 组] 奇怪的地图",
+"year": 2026,
+"token": "省 Java A 组",
+"stage": "省赛",
+"group": [
+"Java 大学A组"
+],
+"no": "",
+"title": "奇怪的地图",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 326,
+"pass": 103
+},
+{
+"pid": "P16297",
+"name": "[蓝桥杯 2026 省 Python C 组] 调皮的橘猫",
+"year": 2026,
+"token": "省 Python C 组",
+"stage": "省赛",
+"group": [
+"Python 大学C组"
+],
+"no": "",
+"title": "调皮的橘猫",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 646,
+"pass": 361
+},
+{
+"pid": "P16298",
+"name": "[蓝桥杯 2026 省 Python C 组] 解题速度对决",
+"year": 2026,
+"token": "省 Python C 组",
+"stage": "省赛",
+"group": [
+"Python 大学C组"
+],
+"no": "",
+"title": "解题速度对决",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 1625,
+"pass": 643
+},
+{
+"pid": "P16301",
+"name": "[蓝桥杯 2026 省 Python C 组] 双人成行",
+"year": 2026,
+"token": "省 Python C 组",
+"stage": "省赛",
+"group": [
+"Python 大学C组"
+],
+"no": "",
+"title": "双人成行",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 115,
+"pass": 35
+},
+{
+"pid": "P16302",
+"name": "[蓝桥杯 2026 省 Java C 组] 幸运约会日",
+"year": 2026,
+"token": "省 Java C 组",
+"stage": "省赛",
+"group": [
+"Java 大学C组"
+],
+"no": "",
+"title": "幸运约会日",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 1069,
+"pass": 740
+},
+{
+"pid": "P16307",
+"name": "[蓝桥杯 2026 省 Java/Python 研究生组] 抓取卡牌",
+"year": 2026,
+"token": "省 Java/Python 研究生组",
+"stage": "省赛",
+"group": [
+"Python 研究生组"
+],
+"no": "",
+"title": "抓取卡牌",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 632,
+"pass": 266
+},
+{
+"pid": "P16795",
+"name": "[蓝桥杯 2026 国 B] 奇偶校验排列",
+"year": 2026,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "奇偶校验排列",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 1980,
+"pass": 565
+},
+{
+"pid": "P16816",
+"name": "[蓝桥杯 2026 国 Python B] 贴纸册交换",
+"year": 2026,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "贴纸册交换",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 1105,
+"pass": 333
+},
+{
+"pid": "P8693",
+"name": "[蓝桥杯 2019 国 AC] 大胖子走迷宫",
+"year": 2019,
+"token": "国 AC",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "大胖子走迷宫",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 10888,
+"pass": 2543
+},
+{
+"pid": "P8744",
+"name": "[蓝桥杯 2021 省 A] 左孩子右兄弟",
+"year": 2021,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "左孩子右兄弟",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 8163,
+"pass": 4841
+},
+{
+"pid": "P8765",
+"name": "[蓝桥杯 2021 国 AB] 翻转括号序列",
+"year": 2021,
+"token": "国 AB",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "翻转括号序列",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 2379,
+"pass": 511
+},
+{
+"pid": "P8774",
+"name": "[蓝桥杯 2022 省 A] 爬树的甲壳虫",
+"year": 2022,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "爬树的甲壳虫",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 3712,
+"pass": 2303
+},
+{
+"pid": "P10903",
+"name": "[蓝桥杯 2024 省 C] 商品库存管理",
+"year": 2024,
+"token": "省 C",
+"stage": "省赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "商品库存管理",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 10800,
+"pass": 4714
+},
+{
+"pid": "P11000",
+"name": "[蓝桥杯 2024 省 Python B] 数字串个数",
+"year": 2024,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "数字串个数",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 5413,
+"pass": 3018
+},
+{
+"pid": "P11005",
+"name": "[蓝桥杯 2024 省 Python B] 缴纳过路费",
+"year": 2024,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "缴纳过路费",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 4098,
+"pass": 1422
+},
+{
+"pid": "P11043",
+"name": "[蓝桥杯 2024 省 Java B] 分布式队列",
+"year": 2024,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "分布式队列",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 5979,
+"pass": 3147
+},
+{
+"pid": "P12123",
+"name": "[蓝桥杯 2024 省 B 第二场] 传送阵",
+"year": 2024,
+"token": "省 B 第二场",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "传送阵",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 3286,
+"pass": 1093
+},
+{
+"pid": "P12157",
+"name": "[蓝桥杯 2025 省 Java B] 魔法科考试",
+"year": 2025,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "魔法科考试",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 10520,
+"pass": 2106
+},
+{
+"pid": "P12165",
+"name": "[蓝桥杯 2025 省 C/Java A] 最短距离",
+"year": 2025,
+"token": "省 C/Java A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学C组",
+"Java 大学A组"
+],
+"no": "",
+"title": "最短距离",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 6797,
+"pass": 3148
+},
+{
+"pid": "P12169",
+"name": "[蓝桥杯 2025 省 C/Python A/Java C] 登山",
+"year": 2025,
+"token": "省 C/Python A/Java C",
+"stage": "省赛",
+"group": [
+"C/C++ 大学C组",
+"Python 大学A组",
+"Java 大学C组"
+],
+"no": "",
+"title": "登山",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 2461,
+"pass": 319
+},
+{
+"pid": "P12171",
+"name": "[蓝桥杯 2025 省 Python B] 最长字符串",
+"year": 2025,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "最长字符串",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 3197,
+"pass": 987
+},
+{
+"pid": "P12185",
+"name": "[蓝桥杯 2025 省 Python A/研究生组] IPv6",
+"year": 2025,
+"token": "省 Python A/研究生组",
+"stage": "省赛",
+"group": [
+"Python 大学A组",
+"研究生组"
+],
+"no": "",
+"title": "IPv6",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 1434,
+"pass": 592
+},
+{
+"pid": "P12239",
+"name": "[蓝桥杯 2023 国 Java A] 游戏的得分",
+"year": 2023,
+"token": "国 Java A",
+"stage": "国赛",
+"group": [
+"Java 大学A组"
+],
+"no": "",
+"title": "游戏的得分",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 469,
+"pass": 67
+},
+{
+"pid": "P12271",
+"name": "[蓝桥杯 2024 国 Python B] 括号与字母",
+"year": 2024,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "括号与字母",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 1558,
+"pass": 408
+},
+{
+"pid": "P12276",
+"name": "[蓝桥杯 2024 国 Python A/Java A] 汉字田",
+"year": 2024,
+"token": "国 Python A/Java A",
+"stage": "国赛",
+"group": [
+"Python 大学A组",
+"Java 大学A组"
+],
+"no": "",
+"title": "汉字田",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 1871,
+"pass": 1427
+},
+{
+"pid": "P12280",
+"name": "[蓝桥杯 2024 国 Python A] 特别的数组",
+"year": 2024,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "特别的数组",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1925,
+"pass": 616
+},
+{
+"pid": "P12281",
+"name": "[蓝桥杯 2024 国 Python A/Java A] 记事本",
+"year": 2024,
+"token": "国 Python A/Java A",
+"stage": "国赛",
+"group": [
+"Python 大学A组",
+"Java 大学A组"
+],
+"no": "",
+"title": "记事本",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1111,
+"pass": 470
+},
+{
+"pid": "P12284",
+"name": "[蓝桥杯 2024 国 Python A] 数字与留言",
+"year": 2024,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "数字与留言",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 547,
+"pass": 144
+},
+{
+"pid": "P12319",
+"name": "[蓝桥杯 2024 国研究生组] 最短路",
+"year": 2024,
+"token": "国研究生组",
+"stage": "国赛",
+"group": [
+"研究生组"
+],
+"no": "",
+"title": "最短路",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 359,
+"pass": 106
+},
+{
+"pid": "P12379",
+"name": "[蓝桥杯 2023 省 Python B] 松散子序列",
+"year": 2023,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "松散子序列",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 2924,
+"pass": 1625
+},
+{
+"pid": "P12386",
+"name": "[蓝桥杯 2023 省 Python B] 混乱的数组",
+"year": 2023,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "混乱的数组",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 764,
+"pass": 146
+},
+{
+"pid": "P12847",
+"name": "[蓝桥杯 2025 国 A] 斐波那契数列",
+"year": 2025,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "斐波那契数列",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 2440,
+"pass": 770
+},
+{
+"pid": "P13873",
+"name": "[蓝桥杯 2024 省 Java/Python A] 智力测试",
+"year": 2024,
+"token": "省 Java/Python A",
+"stage": "省赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "智力测试",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 516,
+"pass": 107
+},
+{
+"pid": "P13876",
+"name": "[蓝桥杯 2023 省 Java/Python A] 特殊日期",
+"year": 2023,
+"token": "省 Java/Python A",
+"stage": "省赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "特殊日期",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 2757,
+"pass": 1256
+},
+{
+"pid": "P13931",
+"name": "[蓝桥杯 2022 省 Java B] 最少刷题数",
+"year": 2022,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "最少刷题数",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 2342,
+"pass": 578
+},
+{
+"pid": "P13933",
+"name": "[蓝桥杯 2022 省 Java B] 最大子矩阵",
+"year": 2022,
+"token": "省 Java B",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "最大子矩阵",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 669,
+"pass": 183
+},
+{
+"pid": "P15440",
+"name": "[蓝桥杯 2025 国 Python C] 切换信号灯",
+"year": 2025,
+"token": "国 Python C",
+"stage": "国赛",
+"group": [
+"Python 大学C组"
+],
+"no": "",
+"title": "切换信号灯",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 387,
+"pass": 250
+},
+{
+"pid": "P16230",
+"name": "[蓝桥杯 2026 省 A] 综合应变指标",
+"year": 2026,
+"token": "省 A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "综合应变指标",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 1694,
+"pass": 510
+},
+{
+"pid": "P16264",
+"name": "[蓝桥杯 2026 省 Python B 组] 奇偶博弈",
+"year": 2026,
+"token": "省 Python B 组",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "奇偶博弈",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1116,
+"pass": 609
+},
+{
+"pid": "P16266",
+"name": "[蓝桥杯 2026 省 Python B 组] 星光共鸣",
+"year": 2026,
+"token": "省 Python B 组",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "星光共鸣",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 839,
+"pass": 215
+},
+{
+"pid": "P16267",
+"name": "[蓝桥杯 2026 省 Python B 组] 位数求和",
+"year": 2026,
+"token": "省 Python B 组",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "位数求和",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 738,
+"pass": 119
+},
+{
+"pid": "P16270",
+"name": "[蓝桥杯 2026 省 Java B 组] 共享单车",
+"year": 2026,
+"token": "省 Java B 组",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "共享单车",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1418,
+"pass": 410
+},
+{
+"pid": "P16283",
+"name": "[蓝桥杯 2026 省 Python A 组] 平面选点",
+"year": 2026,
+"token": "省 Python A 组",
+"stage": "省赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "平面选点",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 592,
+"pass": 335
+},
+{
+"pid": "P16287",
+"name": "[蓝桥杯 2026 省 Python A 组] 单词合并",
+"year": 2026,
+"token": "省 Python A 组",
+"stage": "省赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "单词合并",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1066,
+"pass": 432
+},
+{
+"pid": "P16289",
+"name": "[蓝桥杯 2026 省 Python A 组] 购电优化",
+"year": 2026,
+"token": "省 Python A 组",
+"stage": "省赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "购电优化",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 1244,
+"pass": 284
+},
+{
+"pid": "P16291",
+"name": "[蓝桥杯 2026 省 Java A 组] 连续打卡",
+"year": 2026,
+"token": "省 Java A 组",
+"stage": "省赛",
+"group": [
+"Java 大学A组"
+],
+"no": "",
+"title": "连续打卡",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 687,
+"pass": 304
+},
+{
+"pid": "P16292",
+"name": "[蓝桥杯 2026 省 Java A 组] 两栖作战",
+"year": 2026,
+"token": "省 Java A 组",
+"stage": "省赛",
+"group": [
+"Java 大学A组"
+],
+"no": "",
+"title": "两栖作战",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1494,
+"pass": 521
+},
+{
+"pid": "P16294",
+"name": "[蓝桥杯 2026 省 Java A 组] 子树染色",
+"year": 2026,
+"token": "省 Java A 组",
+"stage": "省赛",
+"group": [
+"Java 大学A组"
+],
+"no": "",
+"title": "子树染色",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 696,
+"pass": 424
+},
+{
+"pid": "P16295",
+"name": "[蓝桥杯 2026 省 Java A 组] 勇闯迷宫",
+"year": 2026,
+"token": "省 Java A 组",
+"stage": "省赛",
+"group": [
+"Java 大学A组"
+],
+"no": "",
+"title": "勇闯迷宫",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 587,
+"pass": 130
+},
+{
+"pid": "P16299",
+"name": "[蓝桥杯 2026 省 Python C 组] 底层协议",
+"year": 2026,
+"token": "省 Python C 组",
+"stage": "省赛",
+"group": [
+"Python 大学C组"
+],
+"no": "",
+"title": "底层协议",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 919,
+"pass": 283
+},
+{
+"pid": "P16304",
+"name": "[蓝桥杯 2026 省 Java C 组] 抽奖活动",
+"year": 2026,
+"token": "省 Java C 组",
+"stage": "省赛",
+"group": [
+"Java 大学C组"
+],
+"no": "",
+"title": "抽奖活动",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 305,
+"pass": 140
+},
+{
+"pid": "P16305",
+"name": "[蓝桥杯 2026 省 Java C 组] 奇偶交换",
+"year": 2026,
+"token": "省 Java C 组",
+"stage": "省赛",
+"group": [
+"Java 大学C组"
+],
+"no": "",
+"title": "奇偶交换",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 234,
+"pass": 140
+},
+{
+"pid": "P16789",
+"name": "[蓝桥杯 2026 国 A] 核心任务调度",
+"year": 2026,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "核心任务调度",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 1759,
+"pass": 618
+},
+{
+"pid": "P16803",
+"name": "[蓝桥杯 2026 国 Python A] 机器人移动",
+"year": 2026,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "机器人移动",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 673,
+"pass": 448
+},
+{
+"pid": "P16812",
+"name": "[蓝桥杯 2026 国 Python A] 压缩字符串",
+"year": 2026,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "压缩字符串",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 297,
+"pass": 60
+},
+{
+"pid": "P16817",
+"name": "[蓝桥杯 2026 国 Python B] 稳定史莱姆",
+"year": 2026,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "稳定史莱姆",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 997,
+"pass": 403
+},
+{
+"pid": "P16820",
+"name": "[蓝桥杯 2026 国 Python B] 控制机器人",
+"year": 2026,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "控制机器人",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 545,
+"pass": 118
+},
+{
+"pid": "P8721",
+"name": "[蓝桥杯 2020 省 AB3] 填空问题(缺少 inc.txt, E 题数据)",
+"year": 2020,
+"token": "省 AB3",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组"
+],
+"no": "3",
+"title": "填空问题(缺少 inc.txt, E 题数据)",
+"diff": null,
+"diffRaw": null,
+"submit": 1705,
+"pass": 804
+},
+{
+"pid": "P8730",
+"name": "[蓝桥杯 2020 国 ABC] 皮亚诺曲线距离",
+"year": 2020,
+"token": "国 ABC",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组",
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "皮亚诺曲线距离",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1741,
+"pass": 460
+},
+{
+"pid": "P10999",
+"name": "[蓝桥杯 2024 省 Python B] 穿越时空之门",
+"year": 2024,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "穿越时空之门",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 5543,
+"pass": 3639
+},
+{
+"pid": "P12128",
+"name": "[蓝桥杯 2024 省 B 第二场] 质数变革",
+"year": 2024,
+"token": "省 B 第二场",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "质数变革",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 408,
+"pass": 59
+},
+{
+"pid": "P12166",
+"name": "[蓝桥杯 2025 省 C/Java A/研究生组] 冷热数据队列",
+"year": 2025,
+"token": "省 C/Java A/研究生组",
+"stage": "省赛",
+"group": [
+"C/C++ 大学C组",
+"Java 大学A组",
+"研究生组"
+],
+"no": "",
+"title": "冷热数据队列",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 2951,
+"pass": 855
+},
+{
+"pid": "P12187",
+"name": "[蓝桥杯 2025 省 Python A/Java A/研究生组] 原料采购",
+"year": 2025,
+"token": "省 Python A/Java A/研究生组",
+"stage": "省赛",
+"group": [
+"Python 大学A组",
+"Java 大学A组",
+"研究生组"
+],
+"no": "",
+"title": "原料采购",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 2090,
+"pass": 512
+},
+{
+"pid": "P12188",
+"name": "[蓝桥杯 2025 省 Java A/研究生组] 变换数组",
+"year": 2025,
+"token": "省 Java A/研究生组",
+"stage": "省赛",
+"group": [
+"Java 大学A组",
+"研究生组"
+],
+"no": "",
+"title": "变换数组",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 1942,
+"pass": 1217
+},
+{
+"pid": "P12266",
+"name": "[蓝桥杯 2024 国 Python B] 不同的总分值",
+"year": 2024,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "不同的总分值",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 2969,
+"pass": 2015
+},
+{
+"pid": "P12337",
+"name": "[蓝桥杯 2025 省 AB/Python B 第二场] 密密摆放",
+"year": 2025,
+"token": "省 AB/Python B 第二场",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组",
+"Python 大学B组"
+],
+"no": "",
+"title": "密密摆放",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 6612,
+"pass": 4638
+},
+{
+"pid": "P12372",
+"name": "[蓝桥杯 2022 省 Python B] 最优清零方案",
+"year": 2022,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "最优清零方案",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 948,
+"pass": 286
+},
+{
+"pid": "P12869",
+"name": "[蓝桥杯 2025 国 Python A] 特殊整数对的数量",
+"year": 2025,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "特殊整数对的数量",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 2464,
+"pass": 1164
+},
+{
+"pid": "P12870",
+"name": "[蓝桥杯 2025 国 Python A] 铺设能源管道",
+"year": 2025,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "铺设能源管道",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 11934,
+"pass": 3976
+},
+{
+"pid": "P12894",
+"name": "[蓝桥杯 2025 国 Java B] 智能交通信号灯",
+"year": 2025,
+"token": "国 Java B",
+"stage": "国赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "智能交通信号灯",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 860,
+"pass": 377
+},
+{
+"pid": "P16249",
+"name": "[蓝桥杯 2026 省研究生组] 评测漏洞",
+"year": 2026,
+"token": "省研究生组",
+"stage": "省赛",
+"group": [
+"研究生组"
+],
+"no": "",
+"title": "评测漏洞",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 1289,
+"pass": 492
+},
+{
+"pid": "P16250",
+"name": "[蓝桥杯 2026 省研究生组] 人类识别审查",
+"year": 2026,
+"token": "省研究生组",
+"stage": "省赛",
+"group": [
+"研究生组"
+],
+"no": "",
+"title": "人类识别审查",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 1537,
+"pass": 612
+},
+{
+"pid": "P16269",
+"name": "[蓝桥杯 2026 省 Java B 组] 量子态叠加计数器",
+"year": 2026,
+"token": "省 Java B 组",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "量子态叠加计数器",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 1199,
+"pass": 700
+},
+{
+"pid": "P8603",
+"name": "[蓝桥杯 2013 国 C] 横向打印二叉树",
+"year": 2013,
+"token": "国 C",
+"stage": "国赛",
+"group": [
+"C/C++ 大学C组"
+],
+"no": "",
+"title": "横向打印二叉树",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 1685,
+"pass": 733
+},
+{
+"pid": "P8609",
+"name": "[蓝桥杯 2013 国 A] 约数倍数选卡片",
+"year": 2013,
+"token": "国 A",
+"stage": "国赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "约数倍数选卡片",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 984,
+"pass": 177
+},
+{
+"pid": "P8786",
+"name": "[蓝桥杯 2022 省 B] 李白打酒加强版",
+"year": 2022,
+"token": "省 B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "李白打酒加强版",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 29091,
+"pass": 9616
+},
+{
+"pid": "P10915",
+"name": "[蓝桥杯 2024 国 B] 最长回文前后缀",
+"year": 2024,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "最长回文前后缀",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 6243,
+"pass": 1889
+},
+{
+"pid": "P10992",
+"name": "[蓝桥杯 2023 国 Python A] 最长同类子串",
+"year": 2023,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "最长同类子串",
+"diff": "困难",
+"diffRaw": "省选/NOI−",
+"submit": 3158,
+"pass": 704
+},
+{
+"pid": "P12124",
+"name": "[蓝桥杯 2024 省 B 第二场] 前缀总分",
+"year": 2024,
+"token": "省 B 第二场",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "前缀总分",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 986,
+"pass": 193
+},
+{
+"pid": "P12126",
+"name": "[蓝桥杯 2024 省 B 第二场] 狡兔 k 窟",
+"year": 2024,
+"token": "省 B 第二场",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "狡兔 k 窟",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 2161,
+"pass": 642
+},
+{
+"pid": "P12127",
+"name": "[蓝桥杯 2024 省 B 第二场] 最强小队",
+"year": 2024,
+"token": "省 B 第二场",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "最强小队",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 1399,
+"pass": 223
+},
+{
+"pid": "P12168",
+"name": "[蓝桥杯 2025 省 C/Python A/Java A] 拼好数",
+"year": 2025,
+"token": "省 C/Python A/Java A",
+"stage": "省赛",
+"group": [
+"C/C++ 大学C组",
+"Python 大学A组",
+"Java 大学A组"
+],
+"no": "",
+"title": "拼好数",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 4705,
+"pass": 567
+},
+{
+"pid": "P12189",
+"name": "[蓝桥杯 2025 省 Java A/研究生组] 甘蔗",
+"year": 2025,
+"token": "省 Java A/研究生组",
+"stage": "省赛",
+"group": [
+"Java 大学A组",
+"研究生组"
+],
+"no": "",
+"title": "甘蔗",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1613,
+"pass": 488
+},
+{
+"pid": "P12219",
+"name": "[蓝桥杯 2023 国 Java B] 不完整的算式",
+"year": 2023,
+"token": "国 Java B",
+"stage": "国赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "不完整的算式",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 2143,
+"pass": 693
+},
+{
+"pid": "P12223",
+"name": "[蓝桥杯 2023 国 Java B] 非对称二叉树",
+"year": 2023,
+"token": "国 Java B",
+"stage": "国赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "非对称二叉树",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 338,
+"pass": 190
+},
+{
+"pid": "P12286",
+"name": "[蓝桥杯 2024 国 Java A] 空间传送装置",
+"year": 2024,
+"token": "国 Java A",
+"stage": "国赛",
+"group": [
+"Java 大学A组"
+],
+"no": "",
+"title": "空间传送装置",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 1165,
+"pass": 837
+},
+{
+"pid": "P12346",
+"name": "[蓝桥杯 2025 省 A 第二场] 基因配对",
+"year": 2025,
+"token": "省 A 第二场",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "基因配对",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 1616,
+"pass": 603
+},
+{
+"pid": "P12347",
+"name": "[蓝桥杯 2025 省 A 第二场] 栈与乘积",
+"year": 2025,
+"token": "省 A 第二场",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "栈与乘积",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 3393,
+"pass": 487
+},
+{
+"pid": "P12349",
+"name": "[蓝桥杯 2025 省 B 第二场] 翻转硬币",
+"year": 2025,
+"token": "省 B 第二场",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "翻转硬币",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 4037,
+"pass": 973
+},
+{
+"pid": "P12369",
+"name": "[蓝桥杯 2022 省 Python B] 全排列的价值",
+"year": 2022,
+"token": "省 Python B",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "全排列的价值",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 867,
+"pass": 416
+},
+{
+"pid": "P12833",
+"name": "[蓝桥杯 2025 国 B] 斐波那契字符串",
+"year": 2025,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "斐波那契字符串",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 9799,
+"pass": 3481
+},
+{
+"pid": "P12837",
+"name": "[蓝桥杯 2025 国 B] 近似回文字符串",
+"year": 2025,
+"token": "国 B",
+"stage": "国赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "近似回文字符串",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 1653,
+"pass": 284
+},
+{
+"pid": "P12875",
+"name": "[蓝桥杯 2025 国 Python A] 网络流量监控",
+"year": 2025,
+"token": "国 Python A",
+"stage": "国赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "网络流量监控",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 442,
+"pass": 94
+},
+{
+"pid": "P13874",
+"name": "[蓝桥杯 2024 省 Python A] 最大异或结点",
+"year": 2024,
+"token": "省 Python A",
+"stage": "省赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "最大异或结点",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 1681,
+"pass": 703
+},
+{
+"pid": "P13880",
+"name": "[蓝桥杯 2023 省 Java A] 互质数的个数",
+"year": 2023,
+"token": "省 Java A",
+"stage": "省赛",
+"group": [
+"Java 大学A组"
+],
+"no": "",
+"title": "互质数的个数",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 2127,
+"pass": 893
+},
+{
+"pid": "P13885",
+"name": "[蓝桥杯 2023 省 Java/Python A] 反异或 01 串",
+"year": 2023,
+"token": "省 Java/Python A",
+"stage": "省赛",
+"group": [
+"Python 大学A组"
+],
+"no": "",
+"title": "反异或 01 串",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 1221,
+"pass": 415
+},
+{
+"pid": "P15430",
+"name": "[蓝桥杯 2025 国 Python B] 等差数列计数",
+"year": 2025,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "等差数列计数",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 5705,
+"pass": 2834
+},
+{
+"pid": "P15431",
+"name": "[蓝桥杯 2025 国 Python B] 派对邀请方案",
+"year": 2025,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "派对邀请方案",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 829,
+"pass": 414
+},
+{
+"pid": "P16251",
+"name": "[蓝桥杯 2026 省研究生组] 基态坍缩",
+"year": 2026,
+"token": "省研究生组",
+"stage": "省赛",
+"group": [
+"研究生组"
+],
+"no": "",
+"title": "基态坍缩",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 615,
+"pass": 220
+},
+{
+"pid": "P16252",
+"name": "[蓝桥杯 2026 省研究生组] 通信链路",
+"year": 2026,
+"token": "省研究生组",
+"stage": "省赛",
+"group": [
+"研究生组"
+],
+"no": "",
+"title": "通信链路",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 151,
+"pass": 60
+},
+{
+"pid": "P16261",
+"name": "[蓝桥杯 2026 省 Python/Java B 组] 干涉条纹",
+"year": 2026,
+"token": "省 Python/Java B 组",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "干涉条纹",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 2196,
+"pass": 887
+},
+{
+"pid": "P16262",
+"name": "[蓝桥杯 2026 省 Python B 组] 定制展示盘",
+"year": 2026,
+"token": "省 Python B 组",
+"stage": "省赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "定制展示盘",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 2133,
+"pass": 625
+},
+{
+"pid": "P16282",
+"name": "[蓝桥杯 2026 省 Python/Java A 组] 罐头编号",
+"year": 2026,
+"token": "省 Python/Java A 组",
+"stage": "省赛",
+"group": [
+"Java 大学A组"
+],
+"no": "",
+"title": "罐头编号",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 1083,
+"pass": 550
+},
+{
+"pid": "P16288",
+"name": "[蓝桥杯 2026 省 Python/Java A 组] 魔法骰子",
+"year": 2026,
+"token": "省 Python/Java A 组",
+"stage": "省赛",
+"group": [
+"Java 大学A组"
+],
+"no": "",
+"title": "魔法骰子",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 361,
+"pass": 119
+},
+{
+"pid": "P16290",
+"name": "[蓝桥杯 2026 省 Java A 组] 间歇性发射",
+"year": 2026,
+"token": "省 Java A 组",
+"stage": "省赛",
+"group": [
+"Java 大学A组"
+],
+"no": "",
+"title": "间歇性发射",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 719,
+"pass": 418
+},
+{
+"pid": "P16819",
+"name": "[蓝桥杯 2026 国 Python B] 最小耗水定额",
+"year": 2026,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "最小耗水定额",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 796,
+"pass": 258
+},
+{
+"pid": "P10989",
+"name": "[蓝桥杯 2023 国 Python A/Java A] 等腰三角形",
+"year": 2023,
+"token": "国 Python A/Java A",
+"stage": "国赛",
+"group": [
+"Python 大学A组",
+"Java 大学A组"
+],
+"no": "",
+"title": "等腰三角形",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 1227,
+"pass": 185
+},
+{
+"pid": "P12122",
+"name": "[蓝桥杯 2024 省 B 第二场] 逆序对期望",
+"year": 2024,
+"token": "省 B 第二场",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "逆序对期望",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 2669,
+"pass": 1319
+},
+{
+"pid": "P12129",
+"name": "[蓝桥杯 2024 省 B 第二场] 遗迹（加强版）",
+"year": 2024,
+"token": "省 B 第二场",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组"
+],
+"no": "",
+"title": "遗迹（加强版）",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 1252,
+"pass": 357
+},
+{
+"pid": "P12162",
+"name": "[蓝桥杯 2025 省 C/Java A/研究生组] 数位倍数",
+"year": 2025,
+"token": "省 C/Java A/研究生组",
+"stage": "省赛",
+"group": [
+"C/C++ 大学C组",
+"Java 大学A组",
+"研究生组"
+],
+"no": "",
+"title": "数位倍数",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 5457,
+"pass": 3730
+},
+{
+"pid": "P12345",
+"name": "[蓝桥杯 2025 省 A 第二场] 双子星的讯息",
+"year": 2025,
+"token": "省 A 第二场",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组"
+],
+"no": "",
+"title": "双子星的讯息",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 3208,
+"pass": 1699
+},
+{
+"pid": "P15441",
+"name": "[蓝桥杯 2025 国 Python/Java 研究生组] 耗时最短的路径",
+"year": 2025,
+"token": "国 Python/Java 研究生组",
+"stage": "国赛",
+"group": [
+"Java 研究生组"
+],
+"no": "",
+"title": "耗时最短的路径",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 517,
+"pass": 183
+},
+{
+"pid": "P16247",
+"name": "[蓝桥杯 2026 省研究生组] 魔法矩阵能量值",
+"year": 2026,
+"token": "省研究生组",
+"stage": "省赛",
+"group": [
+"研究生组"
+],
+"no": "",
+"title": "魔法矩阵能量值",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 1316,
+"pass": 894
+},
+{
+"pid": "P16260",
+"name": "[蓝桥杯 2026 省 Python/Java B 组] 和平干饭日",
+"year": 2026,
+"token": "省 Python/Java B 组",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "和平干饭日",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 3122,
+"pass": 1661
+},
+{
+"pid": "P16268",
+"name": "[蓝桥杯 2026 省 Java B 组] 游戏指令解析器",
+"year": 2026,
+"token": "省 Java B 组",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "游戏指令解析器",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 903,
+"pass": 468
+},
+{
+"pid": "P16296",
+"name": "[蓝桥杯 2026 省 Python C 组] 小青蛙跳荷叶",
+"year": 2026,
+"token": "省 Python C 组",
+"stage": "省赛",
+"group": [
+"Python 大学C组"
+],
+"no": "",
+"title": "小青蛙跳荷叶",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 1547,
+"pass": 1208
+},
+{
+"pid": "P16306",
+"name": "[蓝桥杯 2026 省 Java/Python 研究生组] 读书计划",
+"year": 2026,
+"token": "省 Java/Python 研究生组",
+"stage": "省赛",
+"group": [
+"Python 研究生组"
+],
+"no": "",
+"title": "读书计划",
+"diff": "入门",
+"diffRaw": "入门",
+"submit": 2000,
+"pass": 1236
+},
+{
+"pid": "P12213",
+"name": "[蓝桥杯 2023 国 Python B] 最长回文前后缀",
+"year": 2023,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "最长回文前后缀",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 3394,
+"pass": 721
+},
+{
+"pid": "P12318",
+"name": "[蓝桥杯 2024 国研究生组] 分割字符串",
+"year": 2024,
+"token": "国研究生组",
+"stage": "国赛",
+"group": [
+"研究生组"
+],
+"no": "",
+"title": "分割字符串",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 332,
+"pass": 110
+},
+{
+"pid": "P12321",
+"name": "[蓝桥杯 2024 国研究生组] 生成树问题",
+"year": 2024,
+"token": "国研究生组",
+"stage": "国赛",
+"group": [
+"研究生组"
+],
+"no": "",
+"title": "生成树问题",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 204,
+"pass": 46
+},
+{
+"pid": "P12341",
+"name": "[蓝桥杯 2025 省 A/Python B 第二场] 消消乐",
+"year": 2025,
+"token": "省 A/Python B 第二场",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组",
+"Python 大学B组"
+],
+"no": "",
+"title": "消消乐",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 7723,
+"pass": 2772
+},
+{
+"pid": "P13875",
+"name": "[蓝桥杯 2024 省研究生组] 植物生命力",
+"year": 2024,
+"token": "省研究生组",
+"stage": "省赛",
+"group": [
+"研究生组"
+],
+"no": "",
+"title": "植物生命力",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 330,
+"pass": 146
+},
+{
+"pid": "P15442",
+"name": "[蓝桥杯 2025 国研究生组] 山峰子序列",
+"year": 2025,
+"token": "国研究生组",
+"stage": "国赛",
+"group": [
+"研究生组"
+],
+"no": "",
+"title": "山峰子序列",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 245,
+"pass": 61
+},
+{
+"pid": "P15443",
+"name": "[蓝桥杯 2025 国研究生组] 黑球与白球",
+"year": 2025,
+"token": "国研究生组",
+"stage": "国赛",
+"group": [
+"研究生组"
+],
+"no": "",
+"title": "黑球与白球",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 359,
+"pass": 183
+},
+{
+"pid": "P12186",
+"name": "[蓝桥杯 2025 省 Python A/研究生组] 最大数字",
+"year": 2025,
+"token": "省 Python A/研究生组",
+"stage": "省赛",
+"group": [
+"Python 大学A组",
+"研究生组"
+],
+"no": "",
+"title": "最大数字",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 3359,
+"pass": 549
+},
+{
+"pid": "P12343",
+"name": "[蓝桥杯 2025 省 AB/Python B 第二场] 树上寻宝",
+"year": 2025,
+"token": "省 AB/Python B 第二场",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组",
+"C/C++ 大学B组",
+"Python 大学B组"
+],
+"no": "",
+"title": "树上寻宝",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 8873,
+"pass": 3230
+},
+{
+"pid": "P16248",
+"name": "[蓝桥杯 2026 省研究生组] 2026 的出现次数",
+"year": 2026,
+"token": "省研究生组",
+"stage": "省赛",
+"group": [
+"研究生组"
+],
+"no": "",
+"title": "2026 的出现次数",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 1378,
+"pass": 519
+},
+{
+"pid": "P12320",
+"name": "[蓝桥杯 2024 国研究生组] 深度优先搜索",
+"year": 2024,
+"token": "国研究生组",
+"stage": "国赛",
+"group": [
+"研究生组"
+],
+"no": "",
+"title": "深度优先搜索",
+"diff": "困难",
+"diffRaw": "NOI/NOI+",
+"submit": 290,
+"pass": 94
+},
+{
+"pid": "P12342",
+"name": "[蓝桥杯 2025 省 B/Python B 第二场] 数列差分",
+"year": 2025,
+"token": "省 B/Python B 第二场",
+"stage": "省赛",
+"group": [
+"C/C++ 大学B组",
+"Python 大学B组"
+],
+"no": "",
+"title": "数列差分",
+"diff": "简单",
+"diffRaw": "普及−",
+"submit": 12940,
+"pass": 4803
+},
+{
+"pid": "P15437",
+"name": "[蓝桥杯 2025 国 Python B] 机器人充电站规划",
+"year": 2025,
+"token": "国 Python B",
+"stage": "国赛",
+"group": [
+"Python 大学B组"
+],
+"no": "",
+"title": "机器人充电站规划",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 577,
+"pass": 57
+},
+{
+"pid": "P16272",
+"name": "[蓝桥杯 2026 省 Java B 组] 星座导航校准器",
+"year": 2026,
+"token": "省 Java B 组",
+"stage": "省赛",
+"group": [
+"Java 大学B组"
+],
+"no": "",
+"title": "星座导航校准器",
+"diff": "中等",
+"diffRaw": "普及+/提高",
+"submit": 156,
+"pass": 68
+},
+{
+"pid": "P16300",
+"name": "[蓝桥杯 2026 省 Python C 组] 智能产线排程优化",
+"year": 2026,
+"token": "省 Python C 组",
+"stage": "省赛",
+"group": [
+"Python 大学C组"
+],
+"no": "",
+"title": "智能产线排程优化",
+"diff": "简单",
+"diffRaw": "普及/提高−",
+"submit": 363,
+"pass": 195
+},
+{
+"pid": "P8776",
+"name": "[蓝桥杯 2022 省 A/Python B] 最长不下降子序列",
+"year": 2022,
+"token": "省 A/Python B",
+"stage": "省赛",
+"group": [
+"C/C++ 大学A组",
+"Python 大学B组"
+],
+"no": "",
+"title": "最长不下降子序列",
+"diff": "中等",
+"diffRaw": "提高+/省选−",
+"submit": 11040,
+"pass": 2862
+}
+]
+}
