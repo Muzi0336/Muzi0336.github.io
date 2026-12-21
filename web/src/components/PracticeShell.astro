@@ -1,0 +1,41 @@
+---
+import Site from '../layouts/Site.astro';
+import PracticeDesk from './PracticeDesk.vue';
+
+interface Props {
+  title: string;
+  section: string;
+  description?: string;
+  styles?: string[];
+  scripts?: string[];
+  fallbackHref?: string;
+  fallbackLabel?: string;
+}
+const {
+  title,
+  section,
+  description = '',
+  styles = [],
+  scripts = [],
+  fallbackHref = 'index.html',
+  fallbackLabel = '返回题目列表',
+} = Astro.props;
+---
+
+<Site title={title} section={section} bodyClass="secondary practice-page" standalone>
+  <Fragment slot="head">
+    {description && <meta name="description" content={description} />}
+    {styles.map((href) => <link rel="stylesheet" href={href} />)}
+    {scripts.map((src) => <script is:inline src={src}></script>)}
+  </Fragment>
+  <main id="main" class="practice-main">
+    <div id="practice-host">
+      <PracticeDesk client:only="vue" />
+    </div>
+    <noscript>
+      <p class="pd pd-native-state">
+        需要启用 JavaScript 才能加载题目与练习台。<a href={fallbackHref}>{fallbackLabel}</a>
+      </p>
+    </noscript>
+  </main>
+</Site>

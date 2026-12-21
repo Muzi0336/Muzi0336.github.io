@@ -150,11 +150,30 @@ try {
   await rows.first().waitFor();
   assert.equal(new URL(p.url()).searchParams.get('group'), '大学B组');
   await p.goto('/problems/contest/q.html?id=2025-1');
+  await p.locator('.pd-choice').waitFor();
+  assert.deepEqual(
+    await p.evaluate(() => ({
+      legacy: !!document.querySelector('.qwrap, #stem, .qnav, #editorMount'),
+      handedOver: typeof window.practiceQuestion,
+      ladder: typeof window.__contestLadder,
+    })),
+    { legacy: false, handedOver: 'undefined', ladder: 'object' },
+  );
   await p.locator('.pd-choice button').first().click();
   await btn('提交答案').click();
   await p.getByText(/正确答案 C/).waitFor();
+  await btn('题解').click();
+  await p.locator('#hintLadder .hl-step').first().waitFor();
+  assert.ok(await p.locator('#hintLadder.is-unlocked').count());
   await p.goto('/problems/algorithm/q.html?id=275');
   await ed.waitFor();
+  assert.deepEqual(
+    await p.evaluate(() => ({
+      legacy: !!document.querySelector('.qwrap, #editorSec, #edText, aside.qside'),
+      handedOver: typeof window.practiceQuestion,
+    })),
+    { legacy: false, handedOver: 'undefined' },
+  );
   await btn('自测与演示').click();
   await p.locator('.pd #quiz').waitFor();
   await btn('题解').click();
@@ -500,6 +519,56 @@ print(max(0, y - x + 1))
   await solutionRoot.locator('.sol-head').first().click();
   await solutions.waitForFunction(() => document.querySelector('.pd-solution .sol-body')?.hidden);
   await solutions.close();
+  // Native contest/algorithm pages: no legacy HTML/scripts, hint ladders, reference code, quiz and demo.
+  const native = await browser.newPage({ baseURL: new URL(p.url()).origin });
+  native.on('pageerror', (e) => errors.push(e.message));
+  native.setDefaultTimeout(15000);
+  await native.goto('/problems/contest/q.html?id=2025-P1');
+  await native.locator('.pd-code').waitFor();
+  assert.ok((await native.locator('[data-slot="io"] .subblock').count()) > 0);
+  assert.ok((await native.locator('.pd-samples').count()) > 0);
+  await native.locator('.pd-left .pd-tabs button').filter({ hasText: '题解' }).click();
+  await native.locator('#hintLadder .hl-step').first().waitFor();
+  assert.ok((await native.locator('#hintLadder .hl-step').count()) >= 2);
+  await native.locator('.refbar').click();
+  await native.waitForFunction(() => !document.querySelector('#codeview')?.hidden);
+  assert.ok((await native.locator('#codeview .cv-line').count()) > 0);
+  for (const [entry, label] of [
+    ['cpp', 'C++17'],
+    ['java', 'Java'],
+    ['python', 'Python 3'],
+  ]) {
+    await native.goto(`/problems/contest/${entry}/q.html?id=2025-1`);
+    await native.locator('.pd-choice').waitFor();
+    assert.ok((await native.locator('.pd-nav').innerText()).includes(label), entry + ' language label');
+    assert.ok((await native.locator('[data-slot="stem"]').innerText()).length > 0);
+    assert.equal(await native.evaluate(() => typeof window.practiceQuestion), 'undefined');
+  }
+  await native.goto('/problems/algorithm/q.html?id=275');
+  await native.locator('.pd-code').waitFor();
+  await native.locator('.pd-left .pd-tabs button').filter({ hasText: '自测与演示' }).click();
+  await native.locator('#quiz .qopt').first().waitFor();
+  assert.ok((await native.locator('#quiz .quiz-item').count()) > 0);
+  await native.locator('#quiz .qopt').first().click();
+  assert.equal(await native.locator('#quiz .qopt.picked').count(), 1);
+  await native.locator('.pd-left .pd-tabs button').filter({ hasText: '题解' }).click();
+  await native.locator('#deriveLadder .hl-step').first().waitFor();
+  assert.ok(await native.locator('#deriveLadder.is-unlocked').count());
+  await native.locator('#foldBtn').click();
+  await native.locator('#codeCard .code-tabs button[data-lang="python"]').click();
+  assert.ok(await native.locator('#codeCard.open .code-view.on[data-lang="python"]').count());
+  assert.ok((await native.locator('#codeCard .code-view.on .tok-k').count()) > 0);
+  await native.reload();
+  await native.locator('.pd-code').waitFor();
+  await native.locator('.pd-left .pd-tabs button').filter({ hasText: '自测与演示' }).click();
+  await native.locator('#quiz .qopt.picked').first().waitFor();
+  assert.equal(await native.locator('#quiz .qopt.picked').count(), 1);
+  await native.goto('/problems/algorithm/q.html?id=269');
+  await native.locator('.pd-code').waitFor();
+  await native.locator('.pd-left .pd-tabs button').filter({ hasText: '自测与演示' }).click();
+  await native.locator('#demo .player-head').waitFor();
+  assert.ok(await native.locator('#demo .player-head').isVisible());
+  await native.close();
   assert.deepEqual(errors, []);
   console.log(
     'Passed: Python run, syntax, mismatch, cancellation, timeout; reflection, solved, retry, filter navigation, quiz, lessons, AI consent and mobile.',

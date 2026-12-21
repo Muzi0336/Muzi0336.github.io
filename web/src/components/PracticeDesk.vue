@@ -35,7 +35,31 @@ import {
   statementText,
   type PaperMeta,
 } from '../data/lanqiao-unit';
-import { renderQuestionMarkdown } from '../data/site-markdown';
+import {
+  contestCodeId,
+  contestCodeInfo,
+  contestConfig,
+  contestNavigation,
+  contestStemParagraphs,
+  contestSubblocks,
+  contestTitle,
+  loadContestData,
+  type ContestConfig,
+} from '../data/contest-unit';
+import {
+  algorithmCodeLangs,
+  algorithmCodeText,
+  algorithmHighlight,
+  algorithmInfoRows,
+  algorithmQuizState,
+  algorithmSameTrack,
+  algorithmSourceInfo,
+  formatAlgorithmText,
+  loadAlgorithmUnit,
+  saveAlgorithmQuiz,
+  type AlgorithmUnit,
+} from '../data/algorithm-unit';
+import { escapeHtml, renderQuestionMarkdown } from '../data/site-markdown';
 import {
   attempts,
   saveAttempt,
@@ -53,8 +77,12 @@ import { diagnose, enabled, type AdviceMode, type Finding } from '../data/diagno
 import { markdownToText } from '../data/markdown';
 import { runPython } from '../data/python';
 import { runWandbox } from '../data/wandbox';
+import { runJudge } from '../data/judge/engine';
+import { loadJudgeConfig } from '../data/judge/load';
+import type { JudgeConfig, SubmissionResult, ProgressEvent, JudgeLanguage } from '../data/judge/types';
 import type { StarterLang } from '../data/lq';
 import CodeDesk from './CodeDesk.vue';
+import JudgePanel from './JudgePanel.vue';
 import AutoDiagnose from './AutoDiagnose.vue';
 import AttemptHistory from './AttemptHistory.vue';
 import MarkdownAnswer from './MarkdownAnswer.vue';
@@ -75,12 +103,25 @@ const desk = ref<HTMLElement>(),
   editor = ref<InstanceType<typeof CodeDesk>>();
 const q = shallowRef<Question>(),
   info = shallowRef<ReturnType<typeof adapt>>();
-// 蓝桥题目页已切到 Astro 独立路由：此时没有旧 problem.html 的 DOM 与脚本，
-// PracticeDesk 自己加载单题分片并在 Vue 内渲染题面、信息与题解。
-const nativeLq = ref(false),
+// 三类题目页均已切到独立 Astro 路由：PracticeDesk 自己加载数据并原生渲染。
+// 学院蓝桥课程练习页仍通过 window.practiceQuestion + practice-ready 交接，保留旧路径。
+type NativeKind = '' | 'lq' | 'contest' | 'algorithm';
+const nativeKind = ref<NativeKind>(''),
   loading = ref(false),
   loadError = ref(''),
   papers = ref<Record<string, PaperMeta>>({});
+const nativeLq = computed(() => nativeKind.value === 'lq');
+const nativeContest = computed(() => nativeKind.value === 'contest');
+const nativeAlgorithm = computed(() => nativeKind.value === 'algorithm');
+const errorBack = computed(() =>
+  nativeAlgorithm.value
+    ? { href: 'bank.html', label: '返回算法题库' }
+    : nativeLq.value
+      ? { href: 'index.html', label: '返回蓝桥真题大厅' }
+      : { href: 'index.html', label: '返回真题列表' },
+);
+const contestInfo = shallowRef<ContestConfig>();
+const algorithmUnit = shallowRef<AlgorithmUnit>();
 const tab = ref('题目'),
   panel = ref('测试用例'),
   mode = ref('分屏'),
@@ -99,6 +140,11 @@ const sample = ref(0),
   expected = ref(''),
   manual = ref(false),
   noStdin = ref(false);
+// 分点评测（阶段3）：仅当本题存在 data/judge/<id>.js 配置时启用；否则回退旧单样例路径。
+const judgeConfig = shallowRef<JudgeConfig>(),
+  judgeResult = shallowRef<SubmissionResult>(),
+  judgeRunning = ref(false),
+  judgeProgress = ref<ProgressEvent | null>(null);
 const cases = computed(() => info.value?.samples || []),
   example = computed(() => cases.value[sample.value]),
   fill = computed(() => info.value?.lqInfo?.fill),
@@ -141,6 +187,62 @@ const noteHtml = computed(() => renderQuestionMarkdown(q.value?.note));
 const infoRows = computed(() => (q.value ? buildInfoRows(q.value, fill.value?.label || '') : []));
 const refItems = computed(() => (q.value ? refLinks(q.value) : []));
 const paperItems = computed(() => (q.value ? paperLinks(q.value, papers.value) : []));
+
+/* ---------- contest 原生渲染状态 ---------- */
+const contestLadderEl = ref<HTMLElement>();
+const contestRefOpen = ref(false);
+const contestSource = computed(() => {
+  const source = q.value?.source;
+  return typeof source === 'object' && source ? source : {};
+});
+const contestCode = computed(() => (nativeContest.value && q.value ? contestCodeInfo(q.value) : null));
+const contestParagraphs = computed(() => (nativeContest.value && q.value ? contestStemParagraphs(q.value) : []));
+const contestBlocks = computed(() =>
+  nativeContest.value && q.value ? contestSubblocks(q.value) : { io: [], tail: [] },
+);
+const contestCodeText = computed(() => contestCode.value?.text || '');
+
+/* ---------- algorithm 原生渲染状态 ---------- */
+const algorithmLadderEl = ref<HTMLElement>();
+const algorithmDemoEl = ref<HTMLElement>();
+const algorithmLang = ref('cpp');
+const algorithmCodeOpen = ref(false);
+const algorithmQuiz = ref<Record<string, number>>({});
+const algorithmLangs = algorithmCodeLangs();
+const algorithmStem = computed(() =>
+  nativeAlgorithm.value && q.value ? formatAlgorithmText(q.value.statement) : '',
+);
+const algorithmIoCards = computed(() =>
+  nativeAlgorithm.value && q.value
+    ? [
+        { label: 'INPUT', html: formatAlgorithmText(q.value.input) },
+        { label: 'OUTPUT', html: formatAlgorithmText(q.value.output) },
+      ]
+    : [],
+);
+const algorithmRows = computed(() => (nativeAlgorithm.value && q.value ? algorithmInfoRows(q.value) : []));
+const algorithmSource = computed(() =>
+  nativeAlgorithm.value && q.value ? algorithmSourceInfo(q.value) : { url: '', text: '—' },
+);
+const algorithmSame = computed(() =>
+  nativeAlgorithm.value && algorithmUnit.value ? algorithmSameTrack(algorithmUnit.value.arena, q.value!) : [],
+);
+const algorithmQuizzes = computed(() => (nativeAlgorithm.value && q.value ? q.value.quizzes || [] : []));
+const algorithmHasDemo = computed(
+  () => !!(q.value?.animation && q.value.animation.type && q.value.animation.type !== 'none'),
+);
+const algorithmCodeViews = computed(() =>
+  algorithmLangs.map((item) => ({
+    ...item,
+    html: nativeAlgorithm.value && q.value ? algorithmHighlight(q.value, item.key) : '',
+    raw: nativeAlgorithm.value && q.value ? algorithmCodeText(q.value, item.key) : '',
+  })),
+);
+const algorithmCurrentCode = computed(
+  () => algorithmCodeViews.value.find((item) => item.key === algorithmLang.value)?.raw || '',
+);
+const algorithmCodeId = computed(() => String(q.value?.id || ''));
+
 const items = ref<Attempt[]>([]),
   current = ref<Attempt>(),
   review = ref(false),
@@ -266,38 +368,117 @@ function prepareNativePaper() {
   for (const slot of ['stem', 'io', 'tail']) renderMath(host.querySelector<HTMLElement>(`[data-slot="${slot}"]`));
 }
 
+function prepareContestPaper(question: Question, config: ContestConfig, ephemeral: boolean) {
+  const root = contestLadderEl.value;
+  if (!root || !window.HintLadder) return;
+  const steps = window.ProgressiveAnalysis
+    ? window.ProgressiveAnalysis.contest(question, escapeHtml)
+    : [{ title: '完整解析', html: '<p>' + escapeHtml(question.expl || '这道题暂无解析。') + '</p>' }];
+  const ladder = window.HintLadder.mount(root, {
+    key: 'contest:' + config.lang + ':' + question.id,
+    steps,
+    note: question.kind === 'single' ? '作答后直接查看解析' : '未作答时逐步引导；展开后逐步推导',
+    ephemeral,
+  });
+  window.__contestLadder = ladder || undefined;
+  if (ladder && !ephemeral && question.kind === 'single') {
+    try {
+      const saved = JSON.parse(localStorage.getItem(config.answerKey) || '{}');
+      if (saved[question.id]) ladder.unlock({ expand: false });
+    } catch {}
+  }
+}
+
+function prepareAlgorithmPaper(question: Question, ephemeral: boolean) {
+  algorithmQuiz.value = ephemeral ? {} : algorithmQuizState(question);
+  const root = algorithmLadderEl.value;
+  if (root && window.HintLadder) {
+    const steps = window.ProgressiveAnalysis
+      ? window.ProgressiveAnalysis.algorithm(question, formatAlgorithmText)
+      : [
+          {
+            title: '完整推导',
+            html: '<p>' + formatAlgorithmText(String(question.analysis?.approach || '暂无推导。')) + '</p>',
+          },
+        ];
+    const ladder = window.HintLadder.mount(root, {
+      key: 'algorithm:' + question.id,
+      steps,
+      note: ephemeral ? '复习模式：提示只保留在当前页面' : '未作答时逐步引导；作答自测后全部解锁',
+      ephemeral,
+    });
+    window.__deriveLadder = ladder || undefined;
+    if (ladder && !ephemeral && Object.keys(algorithmQuiz.value).length) ladder.unlock({ expand: false });
+  }
+  if (algorithmDemoEl.value && window.renderArenaDemo && question.animation?.type !== 'none') {
+    window.renderArenaDemo(algorithmDemoEl.value, question, { compact: false });
+  }
+}
+
+function chooseAlgorithmQuiz(questionIndex: number, optionIndex: number) {
+  algorithmQuiz.value = { ...algorithmQuiz.value, [String(questionIndex)]: optionIndex };
+  if (!info.value?.retry && q.value) saveAlgorithmQuiz(q.value, questionIndex, optionIndex);
+  window.__deriveLadder?.unlock({ expand: false });
+}
+
+function algorithmSameHref(id: string) {
+  return 'q.html?id=' + encodeURIComponent(id) + (info.value?.retry ? '&review=1' : '');
+}
+
+function optionLetter(index: number) {
+  return String.fromCharCode(65 + index);
+}
+
 async function start() {
   if (info.value) return;
-  let unitLinks: { prev?: string; next?: string } | undefined;
+  let unitLinks: { prev?: string; next?: string; back?: string } | undefined;
+  const params = new URLSearchParams(location.search);
+  let contestCfg: ContestConfig | undefined;
   if (window.practiceQuestion) {
     q.value = window.practiceQuestion;
-  } else if (location.pathname.includes('/lanqiao/')) {
-    // 新版蓝桥题目页不再包含旧 problem.html 的脚本与 DOM：自己读分片、自己渲染。
+  } else {
     loading.value = true;
     loadError.value = '';
-    const id = new URLSearchParams(location.search).get('id') || '';
-    if (!id) {
-      loadError.value = '缺少题号参数';
-      loading.value = false;
-      return;
-    }
     try {
-      const unit = await loadLanqiaoUnit(id);
-      q.value = unit.q;
-      nativeLq.value = true;
-      unitLinks = lanqiaoLinks(unit, new URLSearchParams(location.search));
+      if (location.pathname.includes('/lanqiao/')) {
+        const id = params.get('id') || '';
+        if (!id) throw new Error('缺少题号参数');
+        const unit = await loadLanqiaoUnit(id);
+        q.value = unit.q;
+        nativeKind.value = 'lq';
+        unitLinks = lanqiaoLinks(unit, params);
+      } else if (/\/problems\/contest\/.*q\.html$/.test(location.pathname)) {
+        contestCfg = contestConfig();
+        const data = await loadContestData(contestCfg);
+        const id = params.get('id') || '';
+        const item = data.questions.find((question) => String(question.id) === id);
+        if (!item) throw new Error('没有找到这道题');
+        q.value = item;
+        contestInfo.value = contestCfg;
+        nativeKind.value = 'contest';
+        unitLinks = contestNavigation(data.questions, item, params.get('review') === '1');
+      } else if (/\/problems\/algorithm\/q\.html$/.test(location.pathname)) {
+        const unit = await loadAlgorithmUnit(params.get('id') || undefined);
+        q.value = unit.problem;
+        algorithmUnit.value = unit;
+        nativeKind.value = 'algorithm';
+        unitLinks = { prev: unit.prev, next: unit.next, back: unit.back };
+      } else {
+        loading.value = false;
+        return;
+      }
     } catch (error) {
       loadError.value = error instanceof Error ? error.message : String(error);
       loading.value = false;
       return;
     }
-  } else {
-    return;
   }
   const question = q.value!;
   const d = (info.value = adapt(question, unitLinks));
   loading.value = false;
   if (nativeLq.value) document.title = question.title + ' · 蓝桥真题｜朝云暮辞';
+  else if (nativeContest.value && contestCfg) document.title = contestTitle(question, contestCfg);
+  else if (nativeAlgorithm.value) document.title = question.title + ' · 朝云暮辞 ARENA';
   if (d.single) panel.value = '运行结果';
   if (d.retry) hints.add('重做');
   lang.value = d.lang;
@@ -320,16 +501,34 @@ async function start() {
   if (st?.kind === 'code' && st.langs.length && !starterText(lang.value))
     lang.value = languageForStarter(st.langs[0]);
   await nextTick();
-  if (nativeLq.value) {
-    try {
-      const seen = JSON.parse(localStorage.getItem('lq.seen') || '{}') || {};
-      seen[question.id] = 1;
-      localStorage.setItem('lq.seen', JSON.stringify(seen));
-    } catch {}
-    if (question.paperRefs?.length) papers.value = await loadLanqiaoPapers();
-    statement = statementText(question);
-    prepareNativePaper();
+  if (nativeKind.value) {
+    const ephemeral = d.retry;
+    if (nativeLq.value) {
+      try {
+        const seen = JSON.parse(localStorage.getItem('lq.seen') || '{}') || {};
+        seen[question.id] = 1;
+        localStorage.setItem('lq.seen', JSON.stringify(seen));
+      } catch {}
+      if (question.paperRefs?.length) papers.value = await loadLanqiaoPapers();
+      statement = statementText(question);
+      prepareNativePaper();
+    } else if (nativeContest.value && contestCfg) {
+      prepareContestPaper(question, contestCfg, ephemeral);
+    } else if (nativeAlgorithm.value) {
+      prepareAlgorithmPaper(question, ephemeral);
+    }
     document.body.classList.add('desk-active');
+    if (!nativeLq.value) {
+      const readSlot = (name: string) =>
+        desk.value?.querySelector<HTMLElement>(`[data-slot="${name}"]`)?.textContent || '';
+      statement = [
+        question.title,
+        readSlot('stem'),
+        readSlot('io'),
+        readSlot('tail'),
+        JSON.stringify(question.options || {}),
+      ].join('\n');
+    }
   } else {
     statement = connectLesson(desk.value!, question, () => ask('给我一点思路', 'hint'));
     document.body.classList.add('desk-active');
@@ -547,7 +746,14 @@ async function persist(a: Attempt) {
     storageError.value = '本次记录未保存，请检查存储空间后重试。';
   }
 }
-function record(outcome: Outcome, method: string, output = '', error = '', snap = snapshot()) {
+function record(
+  outcome: Outcome,
+  method: string,
+  output = '',
+  error = '',
+  snap = snapshot(),
+  extra: Partial<Attempt> = {},
+) {
   const d = info.value!,
     at = Date.now();
   seconds = 0;
@@ -569,6 +775,7 @@ function record(outcome: Outcome, method: string, output = '', error = '', snap 
   flushDraft();
   const a: Attempt = {
     ...snap,
+    ...extra,
     id: crypto.randomUUID(),
     at,
     updated: at,
@@ -840,12 +1047,46 @@ function jump(line: number) {
                 />
               </div>
             </template>
+            <template v-else-if="nativeContest && q">
+              <template v-if="q.kind === 'single'">
+                <template v-for="(block, index) in q.stem || []" :key="index">
+                  <div v-if="block.t === 'code'" class="codeblock">
+                    <div class="code-head">
+                      <span>{{ contestInfo?.langLabel }}</span
+                      ><button class="copy" type="button" @click="copy(block.v)">复制</button>
+                    </div>
+                    <pre>{{ block.v }}</pre>
+                  </div>
+                  <p v-else class="prose">{{ block.v }}</p>
+                </template>
+              </template>
+              <template v-else>
+                <p v-for="(paragraph, index) in contestParagraphs" :key="index" class="prose">
+                  {{ paragraph }}
+                </p>
+              </template>
+            </template>
+            <template v-else-if="nativeAlgorithm">
+              <div class="prose" v-html="algorithmStem"></div>
+            </template>
           </div>
           <div data-slot="io">
             <template v-if="nativeLq">
               <div v-for="card in ioCards" :key="card.label" class="io-card">
                 <div class="cap">{{ card.label }}</div>
                 <div class="io-txt" v-html="card.html"></div>
+              </div>
+            </template>
+            <template v-else-if="nativeContest && q && q.kind !== 'single'">
+              <div v-for="(block, index) in contestBlocks.io" :key="index" class="subblock">
+                <h3>{{ block.h }}</h3>
+                <p v-for="(paragraph, pi) in block.p || []" :key="pi" class="prose">{{ paragraph }}</p>
+              </div>
+            </template>
+            <template v-else-if="nativeAlgorithm">
+              <div v-for="card in algorithmIoCards" :key="card.label" class="io-card">
+                <div class="cap">{{ card.label }}</div>
+                <div class="prose" v-html="card.html"></div>
               </div>
             </template>
           </div>
@@ -876,6 +1117,17 @@ function jump(line: number) {
               <div v-for="section in nativeTail" :id="section.id" :key="section.id" class="prose">
                 <div class="pd-subhead">{{ section.h }}</div>
                 <div v-html="section.html"></div>
+              </div>
+            </template>
+            <template v-else-if="nativeContest && q && q.kind !== 'single'">
+              <div v-for="(block, index) in contestBlocks.tail" :key="index" class="subblock">
+                <h3>{{ block.h }}</h3>
+                <p v-for="(paragraph, pi) in block.p || []" :key="pi" class="prose">{{ paragraph }}</p>
+              </div>
+            </template>
+            <template v-else-if="nativeAlgorithm">
+              <div v-if="q?.constraints?.length" class="constraints">
+                <span v-for="constraint in q.constraints" :key="constraint">{{ constraint }}</span>
               </div>
             </template>
           </div>
@@ -918,6 +1170,54 @@ function jump(line: number) {
                 </table>
                 <div v-if="q.note" class="lq-question-note" v-html="noteHtml"></div>
               </template>
+              <template v-else-if="nativeContest && q">
+                <dl id="src">
+                  <dt>FILE</dt>
+                  <dd>{{ contestSource.file || '—' }}</dd>
+                  <dt>LOCATOR</dt>
+                  <dd>{{ contestSource.locator || (q.kind === 'single' ? '单选题 ' + q.no : '编程题 ' + q.no) }}</dd>
+                  <dt>SHA-256</dt>
+                  <dd class="hash">{{ contestSource.sha || '—' }}</dd>
+                </dl>
+              </template>
+              <template v-else-if="nativeAlgorithm && q">
+                <div class="card" id="infoCard">
+                  <div class="card-head"><span class="k">INFO <span>/ 题目</span></span></div>
+                  <div class="side-meta">
+                    <div v-for="row in algorithmRows" :key="row[0]" class="r">
+                      <span>{{ row[0] }}</span><b>{{ row[1] }}</b>
+                    </div>
+                    <div class="r">
+                      <span>来源</span>
+                      <b
+                        ><a
+                          v-if="algorithmSource.url"
+                          :href="algorithmSource.url"
+                          target="_blank"
+                          rel="noopener"
+                          style="text-decoration: underline"
+                          >OJ 原题 ↗</a
+                        ><span v-else>整理稿</span></b
+                      >
+                    </div>
+                  </div>
+                  <p class="side-note">{{ algorithmSource.text }}</p>
+                </div>
+                <div class="card">
+                  <div class="card-head">
+                    <span class="k">SAME TRACK <span>/ {{ q.track }}</span></span
+                    ><a class="act" :href="'bank.html?track=' + encodeURIComponent(q.track || '')">全部 →</a>
+                  </div>
+                  <div class="side-practice">
+                    <a v-for="item in algorithmSame" :key="item.id" :href="algorithmSameHref(item.id)"
+                      ><span style="color: var(--muted); font-family: var(--mono); font-size: 11.5px">{{
+                        item.id
+                      }}</span
+                      ><span>{{ item.title }}</span></a
+                    >
+                  </div>
+                </div>
+              </template>
             </div>
             <p v-if="info.algorithm">题目、解析与演示整理自 ARENA LAB，经作者授权收录。</p>
             <a v-if="info.source && !info.lq" :href="info.source" target="_blank" rel="noopener">查看原题 ↗</a>
@@ -927,9 +1227,147 @@ function jump(line: number) {
           <button class="pd-ai" @click="ask('给我一点思路', 'hint')"><Sparkles />先给我一点思路</button>
           <div data-slot="solution">
             <LanqiaoSolution v-if="nativeLq" :q="q" @ask="ask('给我一点思路', 'hint')" />
+            <div v-else-if="nativeContest" class="contest-solution">
+              <div id="hintLadder" ref="contestLadderEl"></div>
+              <template v-if="q && q.kind !== 'single' && contestCode">
+                <div class="note-bar">
+                  <b>备注</b><span>{{ contestCode.note }}</span>
+                </div>
+                <template v-if="contestCode.hasCode">
+                  <button
+                    class="refbar"
+                    id="refToggle"
+                    type="button"
+                    :aria-expanded="contestRefOpen"
+                    @click="contestRefOpen = !contestRefOpen"
+                  >
+                    <span class="lock">SOLUTION</span><b>{{ contestCode.title }}</b
+                    ><span class="sp"></span
+                    ><span class="cta">{{ contestRefOpen ? '收起代码' : '展开查看' }}</span>
+                  </button>
+                  <div class="codeview" id="codeview" :hidden="!contestRefOpen">
+                    <div class="cv-head">
+                      <span class="lang">{{ contestInfo?.langLabel }}</span
+                      ><button class="copy" type="button" @click="copy(contestCodeText)">复制代码</button>
+                    </div>
+                    <div class="cv-body">
+                      <div v-for="(line, index) in contestCode.lines" :key="index" class="cv-line">
+                        <span class="n">{{ index + 1 }}</span
+                        ><span class="t">{{ line }}</span>
+                      </div>
+                    </div>
+                    <div class="cv-foot">
+                      <span>{{ q && contestInfo ? contestCodeId(q, contestInfo) : '' }} · {{ contestInfo?.lang }}</span
+                      ><span>{{ contestCode.lines.length }} LINES</span>
+                    </div>
+                  </div>
+                </template>
+              </template>
+            </div>
+            <div v-else-if="nativeAlgorithm && q" class="algorithm-solution">
+              <div class="sec">
+                <div class="sec-head"><span class="sec-no">04</span><h2>目标与关键问题</h2></div>
+                <div class="objectives">
+                  <div v-for="(item, index) in q.objectives || []" :key="index" class="objective">
+                    <span class="k">0{{ index + 1 }}</span
+                    ><span v-html="formatAlgorithmText(item)"></span>
+                  </div>
+                </div>
+                <div v-if="q.keyQuestion" class="keyq">
+                  <b>KEY QUESTION</b><span v-html="formatAlgorithmText(q.keyQuestion)"></span>
+                </div>
+              </div>
+              <div class="sec">
+                <div class="sec-head">
+                  <span class="sec-no">05</span><h2>思路推导</h2><span class="note">先想，再看</span>
+                </div>
+                <div id="deriveLadder" ref="algorithmLadderEl"></div>
+              </div>
+              <div class="sec">
+                <div class="sec-head">
+                  <span class="sec-no">06</span><h2>参考代码</h2
+                  ><span class="note">默认折叠 · 可复制</span>
+                </div>
+                <div class="code-card" id="codeCard" :class="{ open: algorithmCodeOpen }">
+                  <div class="code-tabs">
+                    <button
+                      v-for="lang in algorithmLangs"
+                      :key="lang.key"
+                      type="button"
+                      :data-lang="lang.key"
+                      :class="{ on: algorithmLang === lang.key }"
+                      @click="algorithmLang = lang.key"
+                    >
+                      {{ lang.label }}
+                    </button>
+                    <span class="sp"></span>
+                    <button class="fold" id="foldBtn" type="button" @click="algorithmCodeOpen = !algorithmCodeOpen">
+                      {{ algorithmCodeOpen ? '收起代码' : '展开代码' }}
+                    </button>
+                    <button class="copy" id="copyBtn" type="button" @click="copy(algorithmCurrentCode)">复制</button>
+                  </div>
+                  <div
+                    v-for="lang in algorithmCodeViews"
+                    :key="lang.key"
+                    class="code-view"
+                    :class="{ on: algorithmLang === lang.key }"
+                    :data-lang="lang.key"
+                  >
+                    <pre v-html="lang.html"></pre>
+                  </div>
+                </div>
+                <p class="code-tip">先自己写一遍，再展开对照。三份代码是同一思路的不同写法，不保证是唯一解。</p>
+              </div>
+            </div>
           </div>
         </div>
-        <div v-show="tab === '自测与演示'" class="pd-scroll pd-paper" data-slot="lesson"></div>
+        <div v-show="tab === '自测与演示'" class="pd-scroll pd-paper" data-slot="lesson">
+          <template v-if="nativeAlgorithm && q">
+            <div class="sec">
+              <div class="sec-head">
+                <span class="sec-no">08</span><h2>理解自测</h2
+                ><span class="note">{{ algorithmQuizzes.length }} 题 · 不自动判分</span>
+              </div>
+              <div v-if="algorithmQuizzes.length" class="quiz" id="quiz">
+                <div v-for="(quizItem, qi) in algorithmQuizzes" :key="qi" class="quiz-item">
+                  <div class="quiz-q">
+                    <b>Q{{ qi + 1 }}</b
+                    ><span v-html="formatAlgorithmText(quizItem.question)"></span>
+                  </div>
+                  <div class="quiz-opts">
+                    <button
+                      v-for="(option, oi) in quizItem.options"
+                      :key="oi"
+                      class="qopt"
+                      :class="{ picked: algorithmQuiz[String(qi)] === oi }"
+                      type="button"
+                      :data-q="qi"
+                      :data-o="oi"
+                      @click="chooseAlgorithmQuiz(qi, oi)"
+                    >
+                      <span class="l">{{ optionLetter(oi) }}</span
+                      ><span v-html="formatAlgorithmText(option)"></span>
+                    </button>
+                  </div>
+                </div>
+                <p class="quiz-note">
+                  {{
+                    info.retry
+                      ? '复习模式：本次自测选择只保留到离开页面，历史自测记录保持不变。'
+                      : '选择会记在本机。这里没有标准答案的自动判定——回到上面的推导，自己核对为什么。'
+                  }}
+                </p>
+              </div>
+              <p v-else class="prose small">这道题没有附自测。</p>
+            </div>
+            <div v-if="algorithmHasDemo" class="sec">
+              <div class="sec-head">
+                <span class="sec-no">09</span><h2>算法演示</h2><span class="note">可逐帧查看</span>
+              </div>
+              <div id="demo" ref="algorithmDemoEl"></div>
+            </div>
+          </template>
+        </div>
         <div v-show="tab === '做题记录'" class="pd-scroll pd-paper">
           <AttemptHistory :items="items" /><a href="/tools/mistakes/index.html">全部练习与复习安排 →</a>
         </div>
@@ -1270,7 +1708,7 @@ function jump(line: number) {
   <div v-else-if="loading || loadError" class="pd pd-native-state" role="status">
     <p v-if="loadError">
       {{ loadError }}
-      <a href="index.html">返回蓝桥真题大厅</a>
+      <a :href="errorBack.href">{{ errorBack.label }}</a>
     </p>
     <p v-else>正在加载题目…</p>
   </div>

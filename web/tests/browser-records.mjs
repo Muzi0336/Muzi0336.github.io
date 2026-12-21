@@ -21,7 +21,7 @@ try {
   await page.addInitScript(() => { window.legacySetItem = Storage.prototype.setItem; });
   // Seed the original format before the candidate's bootstrap runs.
   await page.route('**/assets/records/study-store.js', (route) => route.fulfill({ contentType: 'text/javascript', body: '' }));
-  await page.goto('/problems/contest/q.html');
+  await page.goto('/problems/contest/q.html?id=2025-1');
   await page.evaluate(() => {
     localStorage.setItem('cquiz.code.demo', 'original draft');
     localStorage.setItem('cquiz.ans.v1', JSON.stringify({ initial: { k: 'A', ok: false, at: 1 } }));

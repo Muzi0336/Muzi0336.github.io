@@ -271,273 +271,28 @@ test('notebook preferences, links, and answer evidence follow the shared contrac
   assert.doesNotMatch(source, /reviewedAt/);
 });
 
-test('contest review pages isolate answers, hints, resets, and navigation', () => {
-  const pages = [
-    'problems/contest/q.html',
-    'problems/contest/cpp/q.html',
-    'problems/contest/java/q.html',
-    'problems/contest/python/q.html'
-  ];
-
-  for (const page of pages) {
-    const source = read(page);
-    assert.match(source, /hints\/hint-ladder\.js\?v=4/, page);
-    assert.match(source, /const REVIEW_MODE = params\.get\('review'\) === '1'/, page);
-    assert.match(source, /function saveAns\(id, rec\) \{\s*if \(REVIEW_MODE\) return;/, page);
-    assert.match(source, /let rec = REVIEW_MODE \? reviewAnswer : loadAns\(\)\[q\.id\]/, page);
-    assert.match(source, /if \(REVIEW_MODE\) \{\s*rec = null;[\s\S]*?window\.__contestLadder\.reset\(\)/, page);
-    assert.match(source, /ephemeral: REVIEW_MODE/, page);
-    assert.match(source, /href="\$\{questionHref\(prev\.id\)\}"/, page);
-    assert.match(source, /href="\$\{questionHref\(next\.id\)\}"/, page);
-    assert.match(source, /e\.key === 'ArrowLeft' && prev\) location\.href = questionHref\(prev\.id\)/, page);
-    assert.match(source, /REVIEW_MODE \? 'disabled' : ''/, page);
-  }
-});
-
-test('contest answer saves are no-ops only in review mode', () => {
-  const pages = [
-    'problems/contest/q.html',
-    'problems/contest/cpp/q.html',
-    'problems/contest/java/q.html',
-    'problems/contest/python/q.html'
-  ];
-
-  for (const page of pages) {
-    const source = read(page);
-    const { values, api: localStorage } = storageFrom([]);
-    const context = {
-      ANS_KEY: 'answers',
-      REVIEW_MODE: true,
-      localStorage
-    };
-    vm.createContext(context);
-    vm.runInContext([
-      'function loadAns() { try { return JSON.parse(localStorage.getItem(ANS_KEY) || "{}"); } catch (e) { return {}; } }',
-      extractFunction(source, 'saveAns'),
-      'result = { saveAns };'
-    ].join('\n'), context, { filename: page });
-
-    context.result.saveAns('q1', { k: 'A' });
-    assert.equal(values.has('answers'), false, page + ' review write');
-
-    context.REVIEW_MODE = false;
-    context.result.saveAns('q1', { k: 'A' });
-    assert.deepEqual(JSON.parse(values.get('answers')), { q1: { k: 'A' } }, page + ' normal write');
-  }
-});
-
-test('algorithm review modes preserve navigation and temporary quiz state', () => {
-  const algorithm = read('problems/algorithm/q.html');
-  assert.match(algorithm, /const REVIEW_MODE = A\.qp\('review'\) === '1'/);
-  assert.match(algorithm, /let qState = REVIEW_MODE \? \{\} : \(A\.state\.quiz\[p\.id\] \|\| \{\}\)/);
-  assert.match(algorithm, /if \(REVIEW_MODE\) \{\s*qState\[qi\] = oi;\s*\} else \{\s*A\.state\.quiz\[p\.id\]/);
-  assert.match(algorithm, /ephemeral: REVIEW_MODE/);
-  assert.match(algorithm, /重新自测/);
-  assert.match(algorithm, /window\.__deriveLadder\.reset\(\)/);
-  assert.match(algorithm, /href="\$\{questionHref\(x\.id\)\}"/);
-  assert.match(algorithm, /e\.key === 'ArrowRight' && next\) location\.href = questionHref\(next\.id\)/);
-});
-
-test('inline scripts in the changed HTML pages parse', () => {
-  const pages = [
-    'tools/mistakes/index.html',
+test('contest and algorithm problem pages use native practice routes', () => {
+  const retired = [
     'problems/contest/q.html',
     'problems/contest/cpp/q.html',
     'problems/contest/java/q.html',
     'problems/contest/python/q.html',
     'problems/algorithm/q.html'
   ];
-
-  for (const page of pages) {
+  for (const page of retired) assert.equal(fs.existsSync(path.join(root, page)), false, page);
+  for (const page of [
+    'web/src/pages/problems/contest/q.astro',
+    'web/src/pages/problems/contest/cpp/q.astro',
+    'web/src/pages/problems/contest/java/q.astro',
+    'web/src/pages/problems/contest/python/q.astro',
+    'web/src/pages/problems/algorithm/q.astro'
+  ]) {
     const source = read(page);
-    const scripts = Array.from(source.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi));
-    scripts.forEach((match, index) => {
-      assert.doesNotThrow(
-        () => new vm.Script(match[1], { filename: page + '#inline-' + index }),
-        page + ' inline script ' + index
-      );
-    });
+    assert.match(source, /PracticeShell/, page);
+    assert.match(source, /hints\/hint-ladder\.js\?v=4/, page);
   }
+  assert.match(read('web/src/components/PracticeShell.astro'), /<PracticeDesk client:only="vue" \/>/);
 });
-
-
-// Run the real editor handlers with a small DOM/timer adapter, without a browser.
-class EditorElement extends FakeElement {
-  constructor() {
-    super();
-    this.value = '';
-    this.selectionStart = this.selectionEnd = 0;
-    this.style = {};
-    this.dataset = {};
-    this.clientWidth = 600;
-    this.parentNode = this;
-  }
-  focus() {}
-  appendChild() {}
-  remove() {}
-  getBoundingClientRect() { return { top: 0, left: 0 }; }
-  fire(type, extra = {}) {
-    assert.equal(typeof this.listeners[type], 'function', 'missing handler: ' + type);
-    this.listeners[type]({ target: this, preventDefault() {}, ...extra });
-  }
-}
-
-function editorHarness(entries) {
-  const { values, api } = storageFrom(entries);
-  const accesses = [];
-  const localStorage = Object.fromEntries(Object.entries(api).map(([name, fn]) => [name, (...args) => {
-    accesses.push([name, ...args]);
-    return fn(...args);
-  }]));
-  let nodes = new Map();
-  const get = (id) => {
-    if (!nodes.has(id)) nodes.set(id, new EditorElement());
-    return nodes.get(id);
-  };
-  const languages = ['cpp', 'c', 'py'].map(lang => {
-    const button = new EditorElement();
-    button.dataset.lang = lang;
-    return button;
-  });
-  const mount = new EditorElement();
-  Object.defineProperty(mount, 'innerHTML', {
-    set() { nodes = new Map(); },
-    get() { return ''; }
-  });
-  mount.querySelector = selector => get(selector.slice(1));
-  mount.querySelectorAll = selector => selector === '#edLangs button' ? languages : [];
-  let nextTimer = 0;
-  const pending = new Map();
-  const context = {
-    localStorage, window: {}, confirm: () => true,
-    getComputedStyle: () => ({ lineHeight: '18' }),
-    document: {
-      getElementById: get,
-      createElement: () => new EditorElement()
-    },
-    setTimeout(fn) { pending.set(++nextTimer, fn); return nextTimer; },
-    clearTimeout(id) { pending.delete(id); }
-  };
-  vm.createContext(context);
-  return {
-    values, accesses, context, get, mount,
-    run(code, file) { vm.runInContext(code, context, { filename: file }); },
-    type(id, text) {
-      const ed = get(id);
-      ed.value = text;
-      ed.selectionStart = ed.selectionEnd = text.length;
-      ed.fire('input');
-    },
-    flush() {
-      const callbacks = [...pending.values()];
-      pending.clear();
-      callbacks.forEach(fn => fn());
-    }
-  };
-}
-
-const contestPages = [
-  ['problems/contest/q.html', 'cquiz.code.'],
-  ['problems/contest/cpp/q.html', 'contest.code.cpp.'],
-  ['problems/contest/java/q.html', 'contest.code.java.'],
-  ['problems/contest/python/q.html', 'contest.code.python.']
-];
-
-for (const [page, prefix] of contestPages) {
-  test(page + ': review editor starts blank and isolates typing, completion, keys and clear', () => {
-    const source = read(page);
-    const h = editorHarness([[prefix + 'q1', 'historical code'], ['answers', '{"q1":{"k":"A"}}']]);
-    const before = [...h.values];
-    Object.assign(h.context, {
-      REVIEW_MODE: true, CODE_PREFIX: prefix, q: { id: 'q1' },
-      $: selector => h.get(selector.slice(1))
-    });
-    h.run(source.slice(source.indexOf('const KEYWORDS ='), source.indexOf('// ---------- 复制')) + '\ninitEditor();', page);
-    assert.equal(h.get('ed').value, '');
-    h.type('ed', 'ret');
-    h.get('ed').fire('keydown', { key: 'Enter' });
-    assert.equal(h.get('ed').value, 'return');
-    h.flush();
-    h.get('ed').fire('keydown', { key: 'Tab' });
-    h.get('ed').fire('keydown', { key: '(' });
-    h.flush();
-    h.type('ed', '123'); // Also clear while a delayed save is pending.
-    h.get('edClear').fire('click');
-    h.flush();
-    assert.equal(h.get('ed').value, '');
-    assert.match(h.get('edState').textContent, /仅本页暂存/);
-    assert.deepEqual([...h.values], before);
-    assert.deepEqual(h.accesses, [], 'review editor must never access persistent drafts');
-  });
-
-  test(page + ': normal editor still loads, saves and clears persistent drafts', () => {
-    const source = read(page);
-    const h = editorHarness([[prefix + 'q1', 'historical code']]);
-    Object.assign(h.context, {
-      REVIEW_MODE: false, CODE_PREFIX: prefix, q: { id: 'q1' },
-      $: selector => h.get(selector.slice(1))
-    });
-    h.run(source.slice(source.indexOf('const KEYWORDS ='), source.indexOf('// ---------- 复制')) + '\ninitEditor();', page);
-    assert.equal(h.get('ed').value, 'historical code');
-    h.type('ed', '123'); h.flush();
-    assert.equal(h.values.get(prefix + 'q1'), '123');
-    h.get('edClear').fire('click'); h.flush();
-    assert.equal(h.values.get(prefix + 'q1'), '');
-  });
-}
-
-function algorithmEditor(review) {
-  const page = 'problems/algorithm/q.html';
-  const source = read(page);
-  const h = editorHarness([['arena.v1', JSON.stringify({ code: { q1: { cpp: 'old cpp', python: 'old python' } }, quiz: { q1: { 0: 2 } } })]]);
-  // Exercise the actual arena storage methods as well as the editor handlers.
-  h.run(read('problems/algorithm/assets/arena.js'), 'problems/algorithm/assets/arena.js');
-  h.context.A = h.context.window.A;
-  h.context.p = { id: 'q1' };
-  h.context.REVIEW_MODE = review;
-  h.get('edLang').value = 'cpp';
-  h.run(source.slice(source.indexOf('const KW ='), source.indexOf('// 自测选择')), page);
-  h.switchAlgorithm = lang => { h.get('edLang').value = lang; h.get('edLang').fire('change'); };
-  return h;
-}
-
-for (const review of [true, false]) {
-  test('algorithm editor: language switching, delayed saves, completion and clear (' + (review ? 'review' : 'normal') + ')', () => {
-    const h = algorithmEditor(review);
-    const beforeStorage = [...h.values];
-    const beforeArena = JSON.stringify(h.context.A.state);
-    assert.equal(h.get('edText').value, review ? '' : 'old cpp');
-    h.type('edText', '111'); // Switch before debounce fires: save under OLD language.
-    h.switchAlgorithm('python');
-    assert.equal(h.get('edText').value, review ? '' : 'old python');
-    h.type('edText', '222'); h.flush();
-    h.switchAlgorithm('cpp');
-    assert.equal(h.get('edText').value, '111');
-    h.flush();
-    assert.equal(h.get('edText').value, '111');
-    h.type('edText', 'ret');
-    h.get('edText').fire('keydown', { key: 'Enter' });
-    assert.equal(h.get('edText').value, 'return');
-    h.flush();
-    h.switchAlgorithm('python');
-    assert.equal(h.get('edText').value, '222');
-    h.get('edClear').fire('click'); h.flush();
-    h.switchAlgorithm('cpp');
-    assert.equal(h.get('edText').value, 'return');
-    h.switchAlgorithm('python');
-    assert.equal(h.get('edText').value, '');
-    if (review) {
-      assert.deepEqual([...h.values], beforeStorage);
-      assert.equal(JSON.stringify(h.context.A.state), beforeArena);
-      assert.deepEqual(h.accesses.filter(([method]) => method !== 'getItem'), []);
-      assert.equal(algorithmEditor(true).get('edText').value, '', 'new review loses temporary drafts');
-    } else {
-      const saved = JSON.parse(h.values.get('arena.v1'));
-      assert.deepEqual(saved.code.q1, { cpp: 'return', python: '' });
-      assert.deepEqual(saved.quiz.q1, { 0: 2 });
-    }
-  });
-}
 
 test('lanqiao problem page uses the native practice desk instead of the legacy source page', () => {
   assert.equal(fs.existsSync(path.join(root, 'problems/lanqiao/problem.html')), false);

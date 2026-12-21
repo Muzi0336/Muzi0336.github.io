@@ -16,9 +16,9 @@ export interface Question {
   pctFrom?: string;
   num?: string;
   no?: number | string;
+  dup?: boolean;
   label?: string;
   snippet?: string;
-  expl?: string;
   answerFixed?: boolean;
   stem?: { t?: string; v: string }[];
   codeBlocks?: { t?: string; v: string }[];

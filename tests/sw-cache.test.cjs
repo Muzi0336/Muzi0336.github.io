@@ -210,11 +210,11 @@ test('invalid shard manifests cannot replace a verified cached index', async () 
 
 test('question pages reference the versioned hint ladder included in precache', () => {
   const pages = [
-    'problems/contest/q.html',
-    'problems/contest/cpp/q.html',
-    'problems/contest/java/q.html',
-    'problems/contest/python/q.html',
-    'problems/algorithm/q.html'
+    'web/src/pages/problems/contest/q.astro',
+    'web/src/pages/problems/contest/cpp/q.astro',
+    'web/src/pages/problems/contest/java/q.astro',
+    'web/src/pages/problems/contest/python/q.astro',
+    'web/src/pages/problems/algorithm/q.astro'
   ];
 
   for (const page of pages) {

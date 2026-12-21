@@ -155,3 +155,21 @@ test('lanqiao problem page is generated without the legacy static layer', () => 
   assert.doesNotMatch(html, /exam\.js|practice-ready|practiceQuestion|assets\/content\/markdown\.js/);
   assert.equal($('script[src="/assets/records/study-store.js"]').length, 1);
 });
+
+test('contest and algorithm question pages are generated without legacy wrappers', () => {
+  for (const path of [
+    'problems/contest/q.html',
+    'problems/contest/cpp/q.html',
+    'problems/contest/java/q.html',
+    'problems/contest/python/q.html',
+    'problems/algorithm/q.html',
+  ]) {
+    const html = read(path);
+    const $ = load(html);
+    assert.equal($('#practice-host astro-island').length, 1, path);
+    assert.equal($('.qwrap, #stem, #editorMount, #edText, .qnav').length, 0, path);
+    assert.doesNotMatch(html, /practice-ready|practiceQuestion/, path);
+    assert.match(html, /hint-ladder\.js\?v=4/, path);
+    assert.equal($('script[src="/assets/records/study-store.js"]').length, 1, path);
+  }
+});
