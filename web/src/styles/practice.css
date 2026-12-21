@@ -1053,3 +1053,29 @@ html[data-theme="dark"] .pd .cm-content { caret-color: var(--ink); }
 html[data-theme="dark"] .pd .cm-cursor { border-color: var(--ink); }
 html[data-theme="dark"] .pd .cm-tooltip { background: var(--paper-3); color: var(--ink); border-color: var(--line-2); }
 html[data-theme="dark"] .pd .cm-editor .cm-selectionBackground { background: var(--selection); }
+
+/* 蓝桥题目页原生渲染：加载态与来源信息里的声明正文。 */
+.pd.pd-native-state {
+  display: grid;
+  place-items: center;
+  min-height: 60dvh;
+  padding: 32px;
+  color: var(--ink-2);
+  font-size: 15px;
+  text-align: center;
+}
+.pd.pd-native-state a {
+  color: var(--blue);
+  text-decoration: underline;
+  margin-left: 6px;
+}
+/* 蓝桥题目页的静态 <main id="main"> 只作为跳转目标；练习台自身占满 body 的纵向布局。 */
+.practice-main {
+  display: contents;
+}
+.pd .pd-paper .lq-question-note {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--ink-2);
+}

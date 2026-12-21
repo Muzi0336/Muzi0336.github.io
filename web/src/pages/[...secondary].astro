@@ -11,6 +11,9 @@ import '../styles/secondary.css';
 export function getStaticPaths() {
   const problems = readdirSync('../problems', { recursive: true, encoding: 'utf8' })
     .filter((file) => /^(algorithm|contest|lanqiao)[\\/](?:(cpp|java|python)[\\/])?[a-z]+\.html$/.test(file))
+    // 蓝桥题目页已由 pages/problems/lanqiao/problem.astro 直接生成完整的新练习台，
+    // 不再把旧 problem.html 套进 Astro 外壳；其余旧页面仍留在迁移清单里。
+    .filter((file) => !/^lanqiao[\\/]problem\.html$/.test(file))
     .map((file) => `problems/${file.split(sep).join('/')}`);
   return [...problems, 'assets/notices/detail.html', 'tools/mistakes/classic.html', '404.html'].map(
     (path) => ({

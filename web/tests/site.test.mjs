@@ -146,3 +146,12 @@ test('candidate storage bootstrap runs before generated and legacy scripts', () 
   }
   assert.ok(existsSync(resolve(base, 'assets/records/study-store.js')));
 });
+
+test('lanqiao problem page is generated without the legacy static layer', () => {
+  const html = read('problems/lanqiao/problem.html');
+  const $ = load(html);
+  assert.equal($('#practice-host astro-island').length, 1);
+  assert.equal($('.problem-wrap, #editorMount, .io-grid').length, 0);
+  assert.doesNotMatch(html, /exam\.js|practice-ready|practiceQuestion|assets\/content\/markdown\.js/);
+  assert.equal($('script[src="/assets/records/study-store.js"]').length, 1);
+});

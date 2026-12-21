@@ -1,0 +1,22 @@
+---
+import Site from '../../../layouts/Site.astro';
+import PracticeDesk from '../../../components/PracticeDesk.vue';
+---
+
+<Site title="蓝桥真题" section="竞赛志" bodyClass="secondary practice-page" standalone>
+  <Fragment slot="head">
+    <meta
+      name="description"
+      content="蓝桥杯真题题目页：题面分节、输入输出、样例、时限与通过率，支持分屏练习、样例核对与错因复盘。"
+    />
+    <link rel="stylesheet" href="/problems/lanqiao/assets/exam.css" />
+  </Fragment>
+  <main id="main" class="practice-main">
+    <div id="practice-host">
+      <PracticeDesk client:only="vue" />
+    </div>
+    <noscript>
+      <p class="pd pd-native-state">需要启用 JavaScript 才能加载题目与练习台。<a href="index.html">返回蓝桥真题大厅</a></p>
+    </noscript>
+  </main>
+</Site>

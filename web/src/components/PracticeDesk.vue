@@ -24,6 +24,19 @@ import {
 } from 'lucide-vue-next';
 import { adapt, connectLesson, type Question } from '../data/question';
 import {
+  buildInfoRows,
+  lanqiaoLinks,
+  loadLanqiaoPapers,
+  loadLanqiaoUnit,
+  paperLinks,
+  paperSections,
+  refLinks,
+  renderMath,
+  statementText,
+  type PaperMeta,
+} from '../data/lanqiao-unit';
+import { renderQuestionMarkdown } from '../data/site-markdown';
+import {
   attempts,
   saveAttempt,
   draftKey,
@@ -45,6 +58,7 @@ import CodeDesk from './CodeDesk.vue';
 import AutoDiagnose from './AutoDiagnose.vue';
 import AttemptHistory from './AttemptHistory.vue';
 import MarkdownAnswer from './MarkdownAnswer.vue';
+import LanqiaoSolution from './LanqiaoSolution.vue';
 import { useTheme } from './useTheme';
 import '../styles/practice.css';
 
@@ -61,6 +75,12 @@ const desk = ref<HTMLElement>(),
   editor = ref<InstanceType<typeof CodeDesk>>();
 const q = shallowRef<Question>(),
   info = shallowRef<ReturnType<typeof adapt>>();
+// 蓝桥题目页已切到 Astro 独立路由：此时没有旧 problem.html 的 DOM 与脚本，
+// PracticeDesk 自己加载单题分片并在 Vue 内渲染题面、信息与题解。
+const nativeLq = ref(false),
+  loading = ref(false),
+  loadError = ref(''),
+  papers = ref<Record<string, PaperMeta>>({});
 const tab = ref('题目'),
   panel = ref('测试用例'),
   mode = ref('分屏'),
@@ -83,6 +103,44 @@ const cases = computed(() => info.value?.samples || []),
   example = computed(() => cases.value[sample.value]),
   fill = computed(() => info.value?.lqInfo?.fill),
   fillAnswer = ref('');
+const paperView = computed(() => (nativeLq.value && q.value ? paperSections(q.value) : null));
+const nativeStem = computed(() =>
+  (paperView.value?.stem || []).map((section) => ({
+    ...section,
+    html: renderQuestionMarkdown(section.md),
+  })),
+);
+const nativeTail = computed(() =>
+  (paperView.value?.tail || []).map((section) => ({
+    ...section,
+    html: renderQuestionMarkdown(section.md),
+  })),
+);
+const nativeImages = computed(() => paperView.value?.extraImages || []);
+const ioCards = computed(() => {
+  const view = paperView.value;
+  if (!view || fill.value?.kind === 'result') return [];
+  const cards: { label: string; html: string }[] = [];
+  if (view.ioIn || view.ioOut) {
+    cards.push({
+      label: '输入格式',
+      html: view.ioIn
+        ? renderQuestionMarkdown(view.ioIn.md)
+        : '<span style="color:var(--muted)">原题未单列输入格式</span>',
+    });
+    cards.push({
+      label: '输出格式',
+      html: view.ioOut
+        ? renderQuestionMarkdown(view.ioOut.md)
+        : '<span style="color:var(--muted)">原题未单列输出格式</span>',
+    });
+  }
+  return cards;
+});
+const noteHtml = computed(() => renderQuestionMarkdown(q.value?.note));
+const infoRows = computed(() => (q.value ? buildInfoRows(q.value, fill.value?.label || '') : []));
+const refItems = computed(() => (q.value ? refLinks(q.value) : []));
+const paperItems = computed(() => (q.value ? paperLinks(q.value, papers.value) : []));
 const items = ref<Attempt[]>([]),
   current = ref<Attempt>(),
   review = ref(false),
@@ -169,10 +227,77 @@ function drag(e: PointerEvent) {
 function active() {
   lastActive = Date.now();
 }
+function mergeAdjacentLists(root: ParentNode) {
+  for (const list of root.querySelectorAll<HTMLOListElement>('ol + ol')) {
+    const previous = list.previousElementSibling;
+    if (!previous || previous.tagName !== 'OL') continue;
+    previous.append(...list.children);
+    list.remove();
+  }
+}
+
+// 3351 的存档题面把减号写成了问号；只在原生渲染的题面里修复，不改题库数据。
+function fixRotatedNotation(root: HTMLElement) {
+  for (const paragraph of root.querySelectorAll<HTMLElement>('p')) {
+    if (paragraph.children.length) continue;
+    const text = paragraph.textContent || '';
+    const parts = text.replace('Bk?1', 'Bk−1').split(/(Ai|B(?:k−1|[12k]))/g);
+    if (parts.length === 1) continue;
+    paragraph.replaceChildren();
+    parts.forEach((part, i) => {
+      if (i % 2 === 0) paragraph.append(part);
+      else {
+        const sub = document.createElement('sub');
+        sub.textContent = part.slice(1);
+        paragraph.append(part[0], sub);
+      }
+    });
+  }
+}
+
+function prepareNativePaper() {
+  const host = desk.value;
+  if (!host) return;
+  if (String(q.value?.id) === '3351') {
+    const stem = host.querySelector<HTMLElement>('[data-slot="stem"]');
+    if (stem) fixRotatedNotation(stem);
+  }
+  mergeAdjacentLists(host);
+  for (const slot of ['stem', 'io', 'tail']) renderMath(host.querySelector<HTMLElement>(`[data-slot="${slot}"]`));
+}
+
 async function start() {
-  if (info.value || !window.practiceQuestion) return;
-  q.value = window.practiceQuestion;
-  const d = (info.value = adapt(q.value));
+  if (info.value) return;
+  let unitLinks: { prev?: string; next?: string } | undefined;
+  if (window.practiceQuestion) {
+    q.value = window.practiceQuestion;
+  } else if (location.pathname.includes('/lanqiao/')) {
+    // 新版蓝桥题目页不再包含旧 problem.html 的脚本与 DOM：自己读分片、自己渲染。
+    loading.value = true;
+    loadError.value = '';
+    const id = new URLSearchParams(location.search).get('id') || '';
+    if (!id) {
+      loadError.value = '缺少题号参数';
+      loading.value = false;
+      return;
+    }
+    try {
+      const unit = await loadLanqiaoUnit(id);
+      q.value = unit.q;
+      nativeLq.value = true;
+      unitLinks = lanqiaoLinks(unit, new URLSearchParams(location.search));
+    } catch (error) {
+      loadError.value = error instanceof Error ? error.message : String(error);
+      loading.value = false;
+      return;
+    }
+  } else {
+    return;
+  }
+  const question = q.value!;
+  const d = (info.value = adapt(question, unitLinks));
+  loading.value = false;
+  if (nativeLq.value) document.title = question.title + ' · 蓝桥真题｜朝云暮辞';
   if (d.single) panel.value = '运行结果';
   if (d.retry) hints.add('重做');
   lang.value = d.lang;
@@ -195,13 +320,25 @@ async function start() {
   if (st?.kind === 'code' && st.langs.length && !starterText(lang.value))
     lang.value = languageForStarter(st.langs[0]);
   await nextTick();
-  statement = connectLesson(desk.value!, q.value, () => ask('给我一点思路', 'hint'));
-  document.body.classList.add('desk-active');
-  const legacy = document.querySelector<HTMLElement>('.qwrap,.problem-wrap');
-  legacy?.setAttribute('inert', '');
-  legacy?.querySelector('.qtitle')?.classList.remove('qtitle');
-  document.querySelector('#main')?.removeAttribute('id');
-  desk.value!.id = 'main';
+  if (nativeLq.value) {
+    try {
+      const seen = JSON.parse(localStorage.getItem('lq.seen') || '{}') || {};
+      seen[question.id] = 1;
+      localStorage.setItem('lq.seen', JSON.stringify(seen));
+    } catch {}
+    if (question.paperRefs?.length) papers.value = await loadLanqiaoPapers();
+    statement = statementText(question);
+    prepareNativePaper();
+    document.body.classList.add('desk-active');
+  } else {
+    statement = connectLesson(desk.value!, question, () => ask('给我一点思路', 'hint'));
+    document.body.classList.add('desk-active');
+    const legacy = document.querySelector<HTMLElement>('.qwrap,.problem-wrap');
+    legacy?.setAttribute('inert', '');
+    legacy?.querySelector('.qtitle')?.classList.remove('qtitle');
+    document.querySelector('#main')?.removeAttribute('id');
+    desk.value!.id = 'main';
+  }
   if (!cases.value.length) manual.value = true;
   readDraft();
   if (st?.kind === 'code' && !code.value.trim() && starterText(lang.value)) {
@@ -685,8 +822,33 @@ function jump(line: number) {
             {{ info.meta }} <span v-if="info.lq && info.contestTrack"> · {{ info.contestTrack }}</span>
             <b v-if="fill?.label" class="pd-fill-tag">{{ fill.label }}</b>
           </div>
-          <div data-slot="stem"></div>
-          <div data-slot="io"></div>
+          <div data-slot="stem">
+            <template v-if="nativeLq">
+              <div v-for="section in nativeStem" :id="section.id" :key="section.id" class="prose">
+                <div class="pd-subhead">{{ section.h }}</div>
+                <div v-html="section.html"></div>
+              </div>
+              <div v-if="nativeImages.length" class="prose">
+                <div class="pd-subhead">题目配图</div>
+                <img
+                  v-for="src in nativeImages"
+                  :key="src"
+                  :src="src"
+                  alt="题目配图"
+                  loading="lazy"
+                  style="display: block; max-width: 100%; border: 1px solid var(--line); margin: 0 0 14px"
+                />
+              </div>
+            </template>
+          </div>
+          <div data-slot="io">
+            <template v-if="nativeLq">
+              <div v-for="card in ioCards" :key="card.label" class="io-card">
+                <div class="cap">{{ card.label }}</div>
+                <div class="io-txt" v-html="card.html"></div>
+              </div>
+            </template>
+          </div>
           <section v-if="example" id="sec-samples" class="pd-samples">
             <div class="pd-row">
               <button
@@ -709,17 +871,63 @@ function jump(line: number) {
             </div>
             <p v-if="example.why">{{ example.why }}</p>
           </section>
-          <div data-slot="tail"></div>
+          <div data-slot="tail">
+            <template v-if="nativeLq">
+              <div v-for="section in nativeTail" :id="section.id" :key="section.id" class="prose">
+                <div class="pd-subhead">{{ section.h }}</div>
+                <div v-html="section.html"></div>
+              </div>
+            </template>
+          </div>
           <details>
             <summary>来源与题目信息</summary>
-            <div data-slot="details"></div>
+            <div data-slot="details">
+              <template v-if="nativeLq">
+                <table class="lq-question-info" aria-label="来源与题目信息">
+                  <tbody>
+                    <tr v-for="row in infoRows" :key="row[0]">
+                      <th scope="row">{{ row[0] }}</th>
+                      <td>{{ row[1] }}</td>
+                    </tr>
+                    <tr v-if="refItems.length">
+                      <th scope="row">同名题号</th>
+                      <td>
+                        <template v-for="(item, index) in refItems" :key="item.href"
+                          ><a :href="item.href" target="_blank" rel="noopener">{{ item.label }} ↗</a
+                          ><template v-if="index < refItems.length - 1">、</template></template
+                        >
+                      </td>
+                    </tr>
+                    <tr v-if="paperItems.length">
+                      <th scope="row">真题卷</th>
+                      <td>
+                        <template v-for="(paper, index) in paperItems.slice(0, 4)" :key="paper.href + '-' + paper.slot"
+                          ><a :href="paper.href" target="_blank" rel="noopener" :title="paper.title"
+                            >{{ paper.brief }} · 第 {{ paper.slot }} 题 ↗</a
+                          ><br v-if="index < Math.min(paperItems.length, 4) - 1" /></template
+                        ><span v-if="paperItems.length > 4" class="muted">另 {{ paperItems.length - 4 }} 张卷</span>
+                      </td>
+                    </tr>
+                    <tr v-if="q.url && /^https?:\/\//i.test(q.url)">
+                      <th scope="row">题目链接</th>
+                      <td>
+                        <a :href="q.url" target="_blank" rel="noopener">查看原题 ↗</a>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div v-if="q.note" class="lq-question-note" v-html="noteHtml"></div>
+              </template>
+            </div>
             <p v-if="info.algorithm">题目、解析与演示整理自 ARENA LAB，经作者授权收录。</p>
             <a v-if="info.source && !info.lq" :href="info.source" target="_blank" rel="noopener">查看原题 ↗</a>
           </details>
         </div>
         <div v-show="tab === '题解'" class="pd-scroll pd-paper" @click="hints.add('提示')">
           <button class="pd-ai" @click="ask('给我一点思路', 'hint')"><Sparkles />先给我一点思路</button>
-          <div data-slot="solution"></div>
+          <div data-slot="solution">
+            <LanqiaoSolution v-if="nativeLq" :q="q" @ask="ask('给我一点思路', 'hint')" />
+          </div>
         </div>
         <div v-show="tab === '自测与演示'" class="pd-scroll pd-paper" data-slot="lesson"></div>
         <div v-show="tab === '做题记录'" class="pd-scroll pd-paper">
@@ -1058,5 +1266,12 @@ function jump(line: number) {
       <button @click="openPanel('运行结果')"><ClipboardCheck />看结果</button>
       <button class="pd-ai" @click="openPanel('AI 诊断')"><Sparkles />问 AI</button>
     </nav>
+  </div>
+  <div v-else-if="loading || loadError" class="pd pd-native-state" role="status">
+    <p v-if="loadError">
+      {{ loadError }}
+      <a href="index.html">返回蓝桥真题大厅</a>
+    </p>
+    <p v-else>正在加载题目…</p>
   </div>
 </template>

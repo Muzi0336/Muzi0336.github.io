@@ -24,6 +24,16 @@ try {
   };
   await p.goto(path);
   await ed.waitFor();
+  assert.deepEqual(
+    await p.evaluate(() => ({
+      legacyWrap: !!document.querySelector('.problem-wrap'),
+      legacyEditor: !!document.querySelector('#editorMount'),
+      legacyGlobal: typeof window.LQ,
+      handedOver: typeof window.practiceQuestion,
+      host: !!document.querySelector('#practice-host .pd'),
+    })),
+    { legacyWrap: false, legacyEditor: false, legacyGlobal: 'undefined', handedOver: 'undefined', host: true },
+  );
   await btn('阅读').click();
   assert.equal(await ed.isVisible(), false);
   await btn('编辑').click();
@@ -103,6 +113,8 @@ try {
     .waitFor();
   await p.goto('/problems/lanqiao/problem.html?id=P9420&lang=python');
   await ed.waitFor();
+  await p.locator('.pd-paper .katex').first().waitFor();
+  assert.ok((await p.locator('.pd-paper .katex').count()) > 0);
   assert.equal(await p.locator('.pd-samples').count(), 0);
   await p.locator('.pd-test textarea').first().fill('42');
   await run('print(int(input())+1)', '运行完成');
@@ -470,6 +482,24 @@ print(max(0, y - x + 1))
     .first()
     .waitFor();
   await fresh.close();
+  // Native solution pane: lazy-load the year's cached solutions, expand one, and re-collapse it.
+  const solutions = await browser.newPage({ baseURL: new URL(p.url()).origin });
+  solutions.on('pageerror', (e) => errors.push(e.message));
+  await solutions.goto('/problems/lanqiao/problem.html?id=3380');
+  await solutions.locator('.pd-paper').first().waitFor();
+  await solutions.locator('.pd-left .pd-tabs button').filter({ hasText: '题解' }).click();
+  const solutionRoot = solutions.locator('.pd-solution');
+  assert.equal(await solutionRoot.locator('.sec-title em').innerText(), '按需加载');
+  await solutionRoot.locator('[data-load-sol]').click();
+  await solutionRoot.locator('.sol-item').first().waitFor();
+  assert.equal(await solutionRoot.locator('.sec-title em').innerText(), '2 篇 · 来自Dotcpp 博客');
+  assert.equal(await solutionRoot.locator('.sol-body').first().evaluate((el) => el.hidden), true);
+  await solutionRoot.locator('.sol-head').first().click();
+  await solutions.waitForFunction(() => !document.querySelector('.pd-solution .sol-body')?.hidden);
+  assert.equal(await solutionRoot.locator('.sol-arrow').first().innerText(), '收起 ↑');
+  await solutionRoot.locator('.sol-head').first().click();
+  await solutions.waitForFunction(() => document.querySelector('.pd-solution .sol-body')?.hidden);
+  await solutions.close();
   assert.deepEqual(errors, []);
   console.log(
     'Passed: Python run, syntax, mismatch, cancellation, timeout; reflection, solved, retry, filter navigation, quiz, lessons, AI consent and mobile.',
@@ -477,4 +507,3 @@ print(max(0, y - x + 1))
 } finally {
   await browser.close();
 }
-

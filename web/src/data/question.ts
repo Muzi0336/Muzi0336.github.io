@@ -10,6 +10,11 @@ export interface Question {
   tracks?: string[];
   stages?: string[];
   diff?: string;
+  diffRaw?: string;
+  diffFrom?: string;
+  pct?: number | null;
+  pctFrom?: string;
+  num?: string;
   difficulty?: string;
   timeLimit?: string;
   memLimit?: string;
@@ -25,6 +30,13 @@ export interface Question {
   output?: string;
   constraints?: string[];
   url?: string;
+  images?: string[];
+  refs?: { src: string; num: string; slot?: string }[];
+  slot?: string | number;
+  paperRefs?: { p: string; s: number | string }[];
+  papers?: string[];
+  rawTitle?: string;
+  trackFrom?: string;
   source?: string | { file?: string; locator?: string };
 }
 declare global {
@@ -46,7 +58,7 @@ export function sampleText(raw: string, dotcpp: boolean) {
 }
 
 // 蓝桥专项纯函数（输入格式、云课示例兜底、填空识别等）见 ./lq.ts。
-export function adapt(q: Question) {
+export function adapt(q: Question, linksOverride?: { prev?: string; next?: string }) {
   const lq = location.pathname.includes('/lanqiao/'),
     algorithm = location.pathname.includes('/algorithm/');
   const params = new URLSearchParams(location.search),
@@ -103,8 +115,8 @@ export function adapt(q: Question) {
         : algorithm
           ? 'bank.html'
           : document.querySelector<HTMLAnchorElement>('#crumbYear')?.href || 'index.html'),
-    prev: order?.prev ?? links[0]?.getAttribute('href'),
-    next: order?.next ?? links[1]?.getAttribute('href'),
+    prev: order?.prev ?? linksOverride?.prev ?? links[0]?.getAttribute('href'),
+    next: order?.next ?? linksOverride?.next ?? links[1]?.getAttribute('href'),
     source: source && /^https?:\/\//.test(source) ? source : '',
     samples: effectiveSamples.map((s) => ({
       rawIn: s.in ?? s.input ?? '',

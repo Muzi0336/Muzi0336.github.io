@@ -326,7 +326,7 @@ test('contest answer saves are no-ops only in review mode', () => {
   }
 });
 
-test('algorithm and lanqiao review modes preserve navigation and temporary quiz state', () => {
+test('algorithm review modes preserve navigation and temporary quiz state', () => {
   const algorithm = read('problems/algorithm/q.html');
   assert.match(algorithm, /const REVIEW_MODE = A\.qp\('review'\) === '1'/);
   assert.match(algorithm, /let qState = REVIEW_MODE \? \{\} : \(A\.state\.quiz\[p\.id\] \|\| \{\}\)/);
@@ -336,12 +336,6 @@ test('algorithm and lanqiao review modes preserve navigation and temporary quiz 
   assert.match(algorithm, /window\.__deriveLadder\.reset\(\)/);
   assert.match(algorithm, /href="\$\{questionHref\(x\.id\)\}"/);
   assert.match(algorithm, /e\.key === 'ArrowRight' && next\) location\.href = questionHref\(next\.id\)/);
-
-  const lanqiao = read('problems/lanqiao/problem.html');
-  assert.match(lanqiao, /var reviewMode = LQ\.qs\('review'\) === '1'/);
-  assert.match(lanqiao, /var qs = \(paper \? .* : ''\) \+ reviewQuery/);
-  assert.match(lanqiao, /at: Date\.now\(\)/);
-  assert.match(lanqiao, /wrongBtn\.disabled = reviewMode/);
 });
 
 test('inline scripts in the changed HTML pages parse', () => {
@@ -351,8 +345,7 @@ test('inline scripts in the changed HTML pages parse', () => {
     'problems/contest/cpp/q.html',
     'problems/contest/java/q.html',
     'problems/contest/python/q.html',
-    'problems/algorithm/q.html',
-    'problems/lanqiao/problem.html'
+    'problems/algorithm/q.html'
   ];
 
   for (const page of pages) {
@@ -596,8 +589,10 @@ for (const ephemeral of [true, false]) {
   });
 }
 
-test('lanqiao problem opts into ephemeral editor and versions the shared script', () => {
-  const source = read('problems/lanqiao/problem.html');
-  assert.match(source, /assets\/exam\.js\?v=2/);
-  assert.match(source, /LQ\.mountEditor\(\{[^}]*ephemeral: reviewMode/);
+test('lanqiao problem page uses the native practice desk instead of the legacy source page', () => {
+  assert.equal(fs.existsSync(path.join(root, 'problems/lanqiao/problem.html')), false);
+  const source = read('web/src/pages/problems/lanqiao/problem.astro');
+  assert.match(source, /<PracticeDesk client:only="vue" \/>/);
+  assert.match(source, /id="practice-host"/);
+  assert.doesNotMatch(source, /exam\.js|practice-ready|practiceQuestion/);
 });
