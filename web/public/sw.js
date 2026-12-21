@@ -1,5 +1,5 @@
 // Only public, same-origin GET resources enter this cache. No install-time crawl.
-const CACHE = "zyyc-web-public-4";
+const CACHE = "zyyc-web-public-5";
 const MAX_ENTRIES = 160;
 const SLOW_NETWORK_MS = 3000;
 self.addEventListener("activate", (event) =>

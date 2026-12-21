@@ -102,6 +102,7 @@ const creditLinks: string[][] | null = footer === "home" ? [
         if (root.dataset.theme === 'dark') document.querySelector('meta[name=theme-color]').content = palette.ground;
       })();
     </script>
+    <script is:inline defer src="/assets/js/doc-viewer.js"></script>
     <slot name="head" />
     <title>{title} · 朝云暮辞</title>
   </head>

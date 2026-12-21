@@ -1,0 +1,38 @@
+---
+import Site from '../../../../layouts/Site.astro';
+import '../../../../styles/secondary.css';
+---
+
+<Site title="知识点 · 学院蓝桥课程" section="研习录" footer="knowledge" bodyClass="secondary course-page cc-lesson">
+  <Fragment slot="head">
+    <meta
+      name="description"
+      content="学院蓝桥课程知识点页：左侧切换知识文档、C 语言习题及解答、Python 习题及解答，右侧在统一文档演示器中直接阅读 PPT、PDF、Word 与 Markdown。"
+    />
+    <link rel="stylesheet" href="/assets/css/doc-viewer.css" />
+    <link rel="stylesheet" href="/articles/bluebridge-course/assets/course.css" />
+    <link rel="preload" as="script" href="/articles/bluebridge-course/data/catalog.js" />
+  </Fragment>
+
+  <nav class="cc-crumbs" id="crumbs" aria-label="位置"></nav>
+
+  <header class="cc-lhead" id="lhead"></header>
+
+  <div class="cc-body">
+    <aside class="cc-tree" id="tree" aria-label="本知识点资料"></aside>
+    <section class="cc-view">
+      <div class="cc-viewer" id="viewer" hidden></div>
+      <div class="cc-empty" id="empty">
+        <b>这个知识点还没有资料</b>
+        <span>回到<a href="/articles/bluebridge-course/index.html">课程总览</a>选择其他知识点。</span>
+      </div>
+    </section>
+  </div>
+
+  <nav class="cc-pager" id="pager" aria-label="上下节"></nav>
+
+  <Fragment slot="after">
+    <script is:inline defer src="/articles/bluebridge-course/data/catalog.js"></script>
+    <script is:inline defer src="/articles/bluebridge-course/assets/course.js"></script>
+  </Fragment>
+</Site>

@@ -16,6 +16,9 @@ const upstreamCourses = existsSync(catalogPath)
 const generatedDirectories = new Set([
   'tutorials',
   ...upstreamCourses.map((id) => `tutorials/${id}`),
+  // 学院蓝桥课程（Astro 新页，无旧版 index.html 源文件）与其知识点页。
+  'articles/bluebridge-course',
+  'articles/bluebridge-course/topic',
 ]);
 for (const path of readdirSync(out, { recursive: true })) {
   if (!path.endsWith(".html")) continue;

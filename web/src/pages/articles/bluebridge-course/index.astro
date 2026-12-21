@@ -1,0 +1,90 @@
+---
+import Site from '../../../layouts/Site.astro';
+import ChapterMark from '../../../components/ChapterMark.astro';
+import '../../../styles/secondary.css';
+---
+
+<Site title="学院蓝桥课程" section="研习录" footer="knowledge" bodyClass="secondary course-page">
+  <Fragment slot="head">
+    <meta
+      name="description"
+      content="学院蓝桥课程：按 7 大类、39 个知识点整理的蓝桥杯算法讲义与练习，每个知识点含知识文档（PPT/PDF/Word/Markdown）、C 语言习题及解答、Python 习题及解答，课件在站内直接演示。"
+    />
+    <link rel="stylesheet" href="/assets/css/doc-viewer.css" />
+    <link rel="stylesheet" href="/articles/bluebridge-course/assets/course.css" />
+    <link rel="preload" as="script" href="/articles/bluebridge-course/data/catalog.js" />
+  </Fragment>
+
+  <header class="page-mast secondary-mast">
+    <div>
+      <p class="edition">
+        <a href="/knowledge.html#tutorials">学习资料</a> / 蓝桥课程
+      </p>
+      <h1>学院蓝桥课程</h1>
+    </div>
+    <ChapterMark kind="study" />
+    <nav aria-label="栏目导航">
+      <a href="/problems/lanqiao/index.html">蓝桥真题</a>
+      <a href="/problems/lanqiao/bank.html">全部题目</a>
+      <a href="/knowledge.html#algorithm">算法训练</a>
+    </nav>
+  </header>
+
+  <div class="cc-lede">
+    <p class="lede">
+      7 大类、39 个知识点的完整讲义与练习。每个知识点固定三段式：知识文档、C 语言习题及解答、Python 习题及解答；PPT、PDF、Word、Markdown 全部在站内直接演示，不用下载再打开。
+    </p>
+    <p class="cc-hero-links"><a id="ccFirst" href="/articles/bluebridge-course/topic/">开始学习 →</a></p>
+  </div>
+
+  <div class="cc-stat-row">
+    <div class="cc-stat-cell">
+      <b id="ccTopics">39</b>
+      <span>个知识点</span>
+    </div>
+    <div class="cc-stat-cell">
+      <b id="ccGroups">7</b>
+      <span>大类</span>
+    </div>
+    <div class="cc-stat-cell">
+      <b id="ccDocs">55</b>
+      <span>份课件</span>
+    </div>
+    <div class="cc-stat-cell">
+      <b id="ccC">158</b>
+      <span>C 题解</span>
+    </div>
+    <div class="cc-stat-cell">
+      <b id="ccPy">158</b>
+      <span>Python 题解</span>
+    </div>
+  </div>
+
+  <section class="cc-note" aria-label="课程结构">
+    <div>
+      <h3>目录结构</h3>
+      <p>
+        与原始讲义一致：<code>大类 / 知识点 /</code> 下分 <code>1.知识文档</code>、<code>2.C语言习题及解答</code>、<code>3.Python习题及解答</code> 三个子目录，同一道题的两种语言解法并排收录。
+      </p>
+    </div>
+    <div>
+      <h3>课件来源</h3>
+      <p>蓝桥杯官方冲刺课、西安交通大学 ACM 小学期讲义、洛谷网校阮行止课件，以及配套的精讲 Word 文档；同一份课件被多个知识点引用时只存一份。</p>
+    </div>
+    <div>
+      <h3>站内演示</h3>
+      <p>统一的文档演示器：Markdown 带公式排版与代码高亮，PDF / Word / 幻灯片按页翻看，支持缩放、全屏与下载原文件。这套演示器全站可用。</p>
+    </div>
+  </section>
+
+  <div id="groups"></div>
+
+  <p class="cc-foot">
+    讲义与题解整理自学院蓝桥课程资料包，题面取自洛谷公开题单，版权归原作者与命题方所有，本页仅作学习归档。每份题解含题意、思路、参考代码、复杂度与易错点。
+  </p>
+
+  <Fragment slot="after">
+    <script is:inline defer src="/articles/bluebridge-course/data/catalog.js"></script>
+    <script is:inline defer src="/articles/bluebridge-course/assets/course.js"></script>
+  </Fragment>
+</Site>
