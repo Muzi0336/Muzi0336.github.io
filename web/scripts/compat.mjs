@@ -42,6 +42,11 @@ const lessonUnits = resolve('../problems/lanqiao/data/q');
 if (existsSync(lessonUnits)) {
   cpSync(lessonUnits, resolve(out, 'problems/lanqiao/data/q'), { recursive: true, force: true });
 }
+// 分点评测分片（data/judge/<id>.js + catalog.js），阶段3起供练习台懒加载。
+const judgeUnits = resolve('../problems/lanqiao/data/judge');
+if (existsSync(judgeUnits)) {
+  cpSync(judgeUnits, resolve(out, 'problems/lanqiao/data/judge'), { recursive: true, force: true });
+}
 const runtimePath = resolve(out, 'assets/records/study-store.js');
 mkdirSync(resolve(out, 'assets/records'), { recursive: true });
 writeFileSync(runtimePath, ts.transpileModule(readFileSync('src/records/runtime.ts', 'utf8'), {

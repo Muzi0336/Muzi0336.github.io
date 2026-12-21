@@ -168,6 +168,29 @@ note        洛谷"测试数据为洛谷自造"一类声明，无则空串
 
 样式复用站点 `assets/css/site.css` + `assets/css/detail.css`；公式由 `vendor/` 下的 KaTeX 本地渲染 `$...$` 与 `$$...$$`。手敲代码按计挑赛形态（语言切换、关键词补全、Tab 缩进、括号配对、自动保存），存放在 localStorage 的 `lq.code.<题 id>.<语言>`，不运行、不判题。已读痕迹存在 `lq.seen`。
 
+## 评测分片（judge/，分点得分）
+
+`data/judge/<id>.js` 是单题分点评测配置，题目页按需懒加载 `window.LQ_JUDGE_<id>`；`data/judge/catalog.js` 是轻量索引 `window.LQ_JUDGE_CATALOG`。与题面分片 `data/q/` 平级、独立维护，不被 `build_cloud.py` 重建覆盖。
+
+单题配置字段（TS 类型见 `web/src/data/judge/types.ts`）：
+
+```
+problemId   对应 data/q/<id>.js 的题目 id
+kind        program | result-fill | code-fill
+languages   允许语言：cpp / c / java / python
+totalScore  题目总分（默认 100）；scoring=sum 时 testCases 分值合计必须等于它
+timeLimitMs / memLimitMb  运行时限/内存（对齐题面）
+checker     exact | whitespace | numeric | tokenset
+testCases[] { id, input, expected, score, visible, kind, source, checker?, tolerance? }
+version     配置 schema 版本
+```
+
+- `visible=true` 为公开样例；`false` 为自造/隐藏练习点，练习台对 false 只展示状态、不展示输入。
+- `source`：sample（题面公开样例）/ generated（自造，期望由参考解或手工核验）/ authorized（授权来源）/ manual。
+- 本站用例是**练习用例**，非蓝桥官方隐藏评测数据，分值为练习口径；每题 `note` 注明来源与可信度。
+- 校验：`python source/build/check_judge.py`（schema、分值合计、case id 唯一、q 分片存在、catalog 一致）；前端结构测试 `node --test web/tests/judge-schema.test.mjs`。
+- 批量导入公开样例与自造用例的管线在阶段 5 落地（`build_judge_samples.py` / `gen_judge_cases.py`）。
+
 ## 生成
 
 `source/build/build_layer0.py` → 读 `source/蓝桥杯真题数据.json` + 15 个年度 md + `source/cache/problems/<pid>.html`（可选，补 Dotcpp 样例输出）→ 输出 `data/`，并把全量 `problems.json` 写到 `source/build/`。

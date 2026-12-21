@@ -1,0 +1,353 @@
+# 蓝桥真题「分点得分」评测改造计划
+
+- 生成日期：2026-12-21
+- 工作分支：`feat/judge-scoring`（从 `main` 切出）
+- 状态：**阶段 0 待验收**
+- 负责人：沐子（决策/验收）＋ 豆包（执行/汇报）
+- 汇报机制：**每完成一个阶段 → 跑该阶段验收清单 → 向沐子汇报 → 收到「同意」后才进入下一阶段**；未获同意不跨阶段推进。
+
+---
+
+## 0. 背景与修正基线（已与沐子确认）
+
+1. **蓝桥云课练习平台 = 官方比赛方式**：同一套评测语义——编译后**逐测试用例独立运行、按点计分**，过几个点得几个点的分；`pass_rate:100` 只是全对时的汇总值，**不是「全过才给分」**。练习与正式赛差异仅在**用例集、每点分值、时限/内存、题目总分**等配置，不是两套引擎。
+2. **目标语言收敛为 4 种**：C++17（g++）、C11（gcc）、Java 11、Python 3。PyPy3 / Go / JavaScript 不投入；现有 `csharp` 适配器保留不删，但不进蓝桥主线。
+3. **本站复刻「评测机制」而非调用蓝桥 API**：静态站不合法、不稳定地依赖官方 opcenter；在浏览器（可选自建后端）复刻「编译 → 逐点运行 → 比对 → 计分 → 汇总」，使用本站自建用例与分值，UI 明确标注「练习用例，非官方隐藏数据，成绩仅供练习」。
+
+> 官方规则依据：蓝桥杯官网通知《软件赛竞赛规则及说明》「编程大题：多个评测数据，每个评测数据有对应分数，输出匹配即得该点分数」；英文规则 PDF 含 partition score ranges（分区评分）；高校转发规则含「多个测试用例单独计分，通过则该用例得分」「C/C++ main 返回 0、Java 无 package 且主类 Main」等约束。
+
+---
+
+## 1. 目标评测模型（单一引擎，对标官方）
+
+### 1.1 评测管线
+
+```
+代码 + 语言 + JudgeConfig（用例集/分值/时限/内存/checker）
+  → 编译阶段：按语言选编译器；CE 则整题 0 分，原样回传 stderr
+  → 逐测试点独立运行：stdin 喂入，限时/限内存，捕获 stdout/stderr/退出码/用时/内存
+  → 输出判定：二元 AC / 非 AC（不做相似度给分）；checker 按题选择
+  → 逐点计分：AC 得该点 score，WA/TLE/MLE/RE 得 0；CE 全 0
+  → 汇总：totalScore = Σ 各点得分（默认 sum；可选 partition 分区加权）
+  → 持久化 + 分点 UI：总分、用例表、状态、用时/内存、编译错误、历史回放
+```
+
+### 1.2 状态机
+
+| 状态 | 含义 | 该点得分 |
+|---|---|---|
+| `AC` | 输出与期望匹配 | 该点 `score` |
+| `WA` | 运行成功但输出不符（含多余输出、空白/换行不符） | 0 |
+| `TLE` | 超时被终止 | 0 |
+| `MLE` | 超内存被终止 | 0 |
+| `RE` | 运行时错误（非 0 退出、异常、Java 主类错误等） | 0 |
+| `CE` | 编译错误（整题短路，所有点 0，回传编译器 stderr） | 0 |
+| `SE` | 评测引擎/网络/服务异常（不计入用户失分，可重试） | — |
+
+### 1.3 判题规则（UI/模板对齐官方）
+
+- 严格输出格式：多余空格、换行、调试输出都判 WA；默认 checker 做行尾空白 / CRLF / 末尾空行规范化，不做模糊匹配。
+- 浮点题可选 `numeric`（容差）、多解题可选 `tokenset`（无序 token 集合）；蓝桥多数题用 `exact` / `whitespace`。
+- C/C++：`main` 返回值必须 0（否则 RE）；Java：无 package、主类必须 `Main`（Wandbox 已自动去 `public`）；Python：仅标准库。
+- 超时/内存：练习平台实测 2s/256M，正式赛按题面 `timeLimit`/`memLimit`；前端 Wandbox/Pyodide 仅软超时（AbortController），硬沙箱留待可选后端。
+
+### 1.4 数据结构（TS 为准，新旧版共用）
+
+```ts
+// web/src/data/judge/types.ts
+type JudgeStatus = 'AC'|'WA'|'TLE'|'MLE'|'RE'|'CE'|'SE';
+type CheckerKind = 'exact'|'whitespace'|'numeric'|'tokenset';
+interface TestCase {
+  id: string; input: string; expected: string;
+  score: number;                 // 该点分值（默认 100/用例数，或按分区加权）
+  visible: boolean;               // 公开样例=true；自造/隐藏=false
+  kind: 'sample'|'normal'|'boundary'|'stress';
+  timeLimitMs?: number; memLimitMb?: number;
+  checker?: CheckerKind; tolerance?: number;
+  source: 'sample'|'generated'|'authorized'|'manual';
+}
+interface JudgeConfig {
+  problemId: string;
+  kind: 'program'|'result-fill'|'code-fill';
+  languages: Array<'cpp'|'c'|'java'|'python'>;
+  totalScore: number;             // 默认 100
+  scoring: 'sum'|'partition';
+  timeLimitMs: number; memLimitMb: number;
+  checker: CheckerKind;
+  testCases: TestCase[];
+  note?: string;                 // 用例来源/可信度/非官方声明
+  version: number;
+}
+interface CaseResult {
+  caseId: string; status: JudgeStatus; score: number;
+  timeMs?: number; memoryKb?: number;
+  output?: string; error?: string;
+}
+interface SubmissionResult {
+  id: string; problemId: string; language: string; code: string;
+  totalScore: number; maxScore: number; status: JudgeStatus;
+  cases: CaseResult[]; compilerError?: string;
+  submittedAt: number; engine: 'wandbox'|'pyodide'|'judge0';
+  configVersion: number;
+}
+```
+
+---
+
+## 2. 仓库现状与切入点（阶段 0 已核对到文件/函数）
+
+| 现状 | 位置 | 改造约束 |
+|---|---|---|
+| 新版练习台单次运行 | `web/src/components/PracticeDesk.vue:508 verify()`：Python 走 `runPython`，编译型走 `runWandbox`，仅 `normalize(output)!==expected` 判 `mismatch/sample/match/run` | 升级为批量用例 + 逐点计分；保留手动 stdin、AI 诊断、attempts 流程 |
+| 记录 schema 严格校验 | `web/src/records/practice.ts:28 Attempt`、`:49 validAttempt()` | 新增 `score/maxScore/caseResults` 必须同步扩展类型与校验，否则 `attempts()` 抛「练习记录格式无效」 |
+| 持久化白名单 | `web/src/records/runtime.ts:30 allowed()` | 复用 `practice.attempt.<uuid>` 则无需改；若新增 `practice.judge.*` 前缀必须加白名单 |
+| 语言表已含 4 语言 | `practice.ts:1 languages`（cpp/c/python/java/csharp） | 主线 4 种；csharp 保留不主推 |
+| 蓝桥题目适配 | `web/src/data/question.ts:49 adapt()`、`web/src/data/lq.ts buildLqInfo()` | JudgeConfig 按 `lq::<id>` 注入；**阶段 3 需对齐新入口 `lanqiao-unit.ts`** |
+| 旧版编辑器只编辑 | `problems/lanqiao/assets/exam.js:361 LQ.mountEditor`，`editorLangs` 仅 cpp/c/py（缺 Java） | 线上 Astro 页在 `#practice-host` 存在时跳过它；阶段 4 仅补 Java 草稿键兼容，不重写引擎 |
+| 新旧共存挂载 | `web/src/pages/[...secondary].astro:23,131` 对 `problem.html/q.html` 注入 `#practice-host`；旧 `problem.html:511/524/608` 检测后跳过旧编辑器并派发 `practice-ready`；`PracticeDesk.vue:220-228` 监听并 `start()` | 主战场 = Astro PracticeDesk + 新增 judge 模块 |
+| 部署合并 | `web/astro.config.mjs`（outDir `.cache/web-site`）+ `web/scripts/compat.mjs`（打包旧站→合并→同步 `data/q`→注入 study-store→拷 Pyodide） | 新增 judge 数据目录需在 compat 同步清单加一行；SW 缓存版本同步 |
+| 已有测试可扩展 | `web/tests/wandbox.test.mjs`、`practice.test.mjs`、`lq-adapt.test.mjs`、`browser-practice.mjs`、`run-browser.mjs` | 扩展现有文件，不重复新建 |
+| 数据层无评测字段 | `problems/lanqiao/data/q/<id>.js` 仅 `samples`；`data/README.md:111-138` | JudgeConfig 独立分片 `data/judge/`，不污染 q 题面分片（防 `build_cloud.py` 重建覆盖） |
+
+### 2.1 阶段 0 实测：工作区在途改动（非本任务产生，保留不提交）
+
+切到 `feat/judge-scoring` 后 `git status` 显示：
+
+- `M web/src/data/question.ts`（+15/-3）：`Question` 补 `diffRaw/diffFrom/pct/pctFrom/num/images/refs/slot/paperRefs/papers/rawTitle/trackFrom` 字段；`adapt(q, linksOverride?)` 增加可选 prev/next 覆盖参数。
+- `?? web/src/data/lanqiao-unit.ts`（13.3KB）：**蓝桥题目页新数据入口**，直接加载 `data/q/<id>.js`（必要时回退 catalog + 整年分片），不再依赖旧 `problem.html` 写入 `window.practiceQuestion`；含 `LanqiaoUnit/LanqiaoNav/SolutionItem/PaperMeta` 类型。
+- `?? web/src/data/site-markdown.ts`（6.6KB）：从 `assets/content/markdown.js` 迁移的 TS 版 Markdown 渲染，供练习台独立渲染题面。
+
+处置原则：**不回退、不覆盖、不代提交**；阶段 1 只新增文件（零冲突）；阶段 3 改 `PracticeDesk.vue`/`question.ts` 前先与 `lanqiao-unit.ts` 新入口对齐，JudgeConfig 注入挂到 `LanqiaoUnit.q`。
+
+---
+
+## 3. 阶段点总览
+
+| 阶段 | 名称 | 核心产出 | 验收方式 | 依赖 |
+|---|---|---|---|---|
+| 0 | 基线保护与入口厘清 | 分支、git 状态盘点、practice-host 映射、试点 lq97 | 本文件 + 阶段 0 汇报 | — |
+| 1 | 评测数据 Schema 与校验 | `web/src/data/judge/types.ts`、`data/judge/<id>.js`、`check_judge.py`、schema 测试 | 校验脚本 + 单测绿 | 0 |
+| 2 | 前端分点评测引擎 | `web/src/data/judge/`（normalize/runners/engine/score/storage） | mock 单测覆盖全路径 + `npm run check` | 1 |
+| 3 | 集成 PracticeDesk + 分点 UI | `JudgePanel.vue`、Attempt 扩展、verify 批量分点、历史回放 | lq97 浏览器四路径 E2E | 2 |
+| 4 | 旧版入口与草稿兼容 | practice-host 嵌入/跳转确认、exam.js 补 Java、旧草稿不丢 | 旧 URL 可进入、草稿保留 | 3 |
+| 5 | 用例与分值数据管线 | samples 批量导入、自造用例、分值模型、catalog 覆盖率 | check_judge 全绿 + 首批代表题 | 1 |
+| 6 | 测试与质量保障 | 单元/回归/E2E/数据校验、构建与 archive 自检 | 全测试 + build + 自检清单 | 3,5 |
+| 7 | 部署、文档与灰度 | compat 同步、SW、docs、可选后端、灰度 3–5 题 | 生产构建 + 灰度验收 | 6 |
+
+> 阶段 5（数据管线）与阶段 3/4 可并行推进，但验收以阶段 1 schema 为前提。
+
+---
+
+## 4. 各阶段详细任务与验收清单
+
+### 阶段 0 · 基线保护与入口厘清（当前）
+
+**任务**
+- [x] 从 `main` 创建并切换 `feat/judge-scoring`。
+- [x] `git status --short` / `git diff` 盘点工作区，识别 3 个在途改动并保留。
+- [x] 厘清 `#practice-host` 注入与新旧 DOM 融合机制（`[...secondary].astro` + `PracticeDesk.vue` + 旧 `problem.html`）。
+- [x] 选定试点题 `lq97`（k倍区间，已在蓝桥实测过 7 用例与 C++/Java/Python 行为）。
+- [x] 本计划落盘 `docs/judge-overhaul-plan.md`。
+- [ ] 沐子确认 3 个在途改动的处置（保留在工作区 / 自行提交 / 其他）。
+
+**验收标准**
+- 分支存在且当前在 `feat/judge-scoring`；未丢失任何用户改动。
+- 入口映射结论明确：线上蓝桥题目页由 Astro PracticeDesk 接管评测，旧 exam.js 编辑器在 `#practice-host` 存在时不挂载。
+- 试点题与阶段 1 首个 JudgeConfig 确定。
+
+**汇报要点**：分支名、工作区改动清单与处置、practice-host 结论、试点、下一步（阶段 1）。
+
+---
+
+### 阶段 1 · 评测数据 Schema 与校验（1–2 天）
+
+**任务**
+- [ ] 新建 `web/src/data/judge/types.ts`：§1.4 全部类型 + 状态/checker 常量。
+- [ ] 新建 `problems/lanqiao/data/judge/<id>.js`：`window.LQ_JUDGE[id] = { config }`，按需懒加载。
+- [ ] 新建 `problems/lanqiao/data/judge/catalog.js`：轻量索引（题 id、用例数、总分、来源、更新时间）。
+- [ ] 新建 `problems/lanqiao/source/build/check_judge.py`：schema、input/expected 配对、score 合计=totalScore、id 唯一、时限/内存合理、problemId 对应 `q/<id>.js`、source 合法。
+- [ ] 新建 `web/tests/judge-schema.test.mjs`（与 TS 类型同构，node:test）。
+- [ ] 为 `lq97` 手写首份 JudgeConfig（公开样例 + 2–3 个自造边界用例，总分 100，样例点均分）。
+- [ ] 更新 `problems/lanqiao/data/README.md`：judge 分片字段、分值口径、非官方声明。
+
+**验收命令**
+```powershell
+node --test web/tests/judge-schema.test.mjs
+python problems/lanqiao/source/build/check_judge.py
+```
+
+**验收标准**：两条命令通过；`lq97` 分片可被 `window.LQ_JUDGE` 读取；README 字段说明更新；不修改 `data/q/` 题面分片。
+
+**汇报要点**：新增文件清单、lq97 配置摘要（用例数/分值/来源）、校验结果、是否进入阶段 2。
+
+---
+
+### 阶段 2 · 前端分点评测引擎（3–5 天）
+
+**新增 `web/src/data/judge/`**
+
+| 文件 | 职责 |
+|---|---|
+| `normalize.ts` | CRLF→LF、行尾空白、末尾空行规范化；`compareOutput(actual, expected, checker, tolerance)` 二元判定 |
+| `runners/wandbox.ts` | 复用 `../wandbox.ts` 的 `runWandbox/pickCompiler/prepareSource`，包统一 `run()`，补超时 Abort、错误归类、输出截断 |
+| `runners/pyodide.ts` | 复用现有 `runPython`（`PracticeDesk.vue:526` 引用，定位 `web/src/data/python.ts`），统一 stdin/超时/stdout |
+| `runners/index.ts` | cpp/c/java→wandbox，python→pyodide；返回 `{status,output,error,timeMs,memoryKb}`；串行+限流 |
+| `engine.ts` | `runJudge(config, code, lang, signal, onProgress)`：CE 短路 → 逐点执行 → 逐点结果 → 汇总 |
+| `score.ts` | `aggregate(caseResults, config)`：sum/partition；CE 整题 0；总分/满分/等级 |
+| `storage.ts` | 复用 `practice.attempt.<uuid>` 存 SubmissionResult（优先），或独立键（需改 runtime 白名单） |
+
+**关键实现点**
+- 软超时：AbortController + 竞速；UI 标注「前端超时为练习级，硬沙箱由可选后端提供」。
+- CE：不跑用例，`compilerError` 原样保留（对齐实测 g++/javac 格式）。
+- 内存：Wandbox/Pyodide 无可靠 memory 时留空，不编造。
+- 默认串行（公共 API 稳定性），预留 `concurrency` 给可选后端。
+
+**验收命令**
+```powershell
+npm run check          # astro check + vue-tsc
+node --test web/tests/judge-engine.test.mjs
+```
+
+**验收标准**：mock runner 覆盖全 AC 满分、部分 AC 按点得分、WA/TLE/RE/CE 分类、sum/partition、checker 规范化/数值容差；类型检查通过。
+
+**汇报要点**：模块结构、引擎 API、单测覆盖、与 Wandbox/Pyodide 复用情况、是否进入阶段 3。
+
+---
+
+### 阶段 3 · 集成 PracticeDesk + 分点结果 UI（3–4 天）
+
+**改动文件**
+1. `web/src/records/practice.ts`：`Attempt` 增可选 `score/maxScore/caseResults/judgeConfigVersion`；`validAttempt()` 同步校验（旧记录可读）。
+2. `web/src/components/PracticeDesk.vue`：
+   - `verify()`：有 JudgeConfig 走 `runJudge()` 批量分点；无配置保留现有单样例路径（向后兼容 1393 题未建分片前）。
+   - `record()`：写入 SubmissionResult；`outcome` 映射全 AC/部分分；**部分分默认不自动进错题本**（仅记录）。
+   - 新增分点面板：总分进度条、用例表（序号/类型/输入摘要/期望/实际/状态徽章/得分/用时）、失败点 diff、编译错误块、手动 stdin、重跑、历史回放。
+   - 蓝桥语言选择器只显示 cpp/c/java/python（csharp 对蓝桥隐藏，底层保留）。
+3. 新增 `web/src/components/JudgePanel.vue`（展示 + 进度事件），PracticeDesk 引入。
+4. `web/src/data/question.ts` / `data/lq.ts` / `data/lanqiao-unit.ts`：按 `lq::<id>` 注入 JudgeConfig（懒加载 `window.LQ_JUDGE[id]`）；**对齐 lanqiao-unit 新入口**。
+5. `web/src/components/AttemptHistory.vue`：展示总分/分点摘要，点击回放 `caseResults`。
+
+**验收标准**：`lq97` 在 Astro 练习台：正确代码全 AC 满分；故意错部分点按点得分；语法错 CE 显示 stderr；死循环 TLE；刷新后历史可回放；`practice.test.mjs`、`lq-adapt.test.mjs` 不回归。
+
+**汇报要点**：UI 截图/交互说明、Attempt schema 变更、四路径实测结果、是否进入阶段 4。
+
+---
+
+### 阶段 4 · 旧版入口与草稿兼容（1–2 天，可与阶段 3 并行）
+
+**任务**
+- [ ] 确认线上 `problems/lanqiao/problem.html` 经 `[...secondary].astro` 注入 PracticeDesk 的完整链路（含 compat 合并产物）。
+- [ ] 旧版 `exam.js` 的 `LQ.mountEditor` 维持「只编辑+本地保存」，不重写评测引擎；仅把 `editorLangs` 补 `java:'Java 11'`，保证草稿键 `lq.code.<id>.java` 可用（`practice.ts:draftKey` 已支持）。
+- [ ] 验证旧草稿 `lq.code.*` 在新练习台 `readDraft()` 不丢失；`#practice-host` 存在时旧编辑器确实不挂载。
+- [ ] 若要求旧 HTML 直开（非 Astro）也能评测：备选把阶段 2 引擎编译为 ESM/UMD 放 `problems/lanqiao/assets/judge/`，额外 +2–3 天（**默认不做**）。
+
+**验收标准**：旧 URL `problems/lanqiao/problem.html?id=lq97` 可进入分点练习；旧草稿保留；SW 缓存清单与 compat 同步验证旧 URL 不失效。
+
+**汇报要点**：新旧入口结论、Java 草稿兼容、是否需要旧版直开评测（默认否）。
+
+---
+
+### 阶段 5 · 测试用例与分值数据管线（持续，最大工程）
+
+**目录与脚本（归 `problems/lanqiao/source/build/`）**
+1. `build_judge_samples.py`：从 `data/q/<id>.js` 的 `samples` 生成 `visible=true, source='sample'` 用例；默认 `score=100/n`（整数权重分配并校验合计 100）；`kind='sample'`。
+2. 填空题：结果填空生成 `kind:'result-fill'` 单点精确匹配（0/100）；代码补全先导入样例、标记 `code-fill`，判题后置。
+3. `gen_judge_cases.py`：按题面数据范围生成边界/压力输入；期望由参考解/暴力解生成，`source='generated'`、`oracle='community'`（来自 `sol-*.js`，需可运行校验），不冒充官方答案。
+4. 可选授权补点：复用 `fetch_luogu_index.py` cookie 模式（cookie 仅存 `.cache/cloud_cookie.txt`，不提交）补洛谷/Dotcpp 公开点；**不逆向依赖蓝桥 opcenter 隐藏用例**。
+5. 分值模型：编程题默认 100 分，样例均分；隐藏点按数据规模分区加权（参考官方小数据低分/大数据高分）；结果填空 0/100；代码补全 0/100（或按空缺数，后置）。每题 `JudgeConfig.note` 写明来源与可信度。
+6. `check_judge.py` 全量校验；`catalog.js` 统计覆盖率（有 judge 分片题数/1393、用例总数、来源分布）。
+
+**验收标准**：`check_judge.py` 全绿；10–20 道代表题（编程/结果填空/代码补全）有完整分片；catalog 可索引；练习台显示「已支持分点练习」标记。
+
+**汇报要点**：覆盖率、用例来源分布、分值口径、代表题清单、是否进入阶段 6。
+
+---
+
+### 阶段 6 · 测试与质量保障（1–2 天）
+
+- [ ] 单元：`web/tests/judge-normalize.test.mjs`、`judge-score.test.mjs`、`judge-engine.test.mjs`（mock runner）。
+- [ ] 回归扩展：`wandbox.test.mjs`（4 语言选择/Java 去 public）、`practice.test.mjs`（Attempt 新字段兼容）、`lq-adapt.test.mjs`（judgeConfig 注入）。
+- [ ] E2E：扩展 `web/tests/browser-practice.mjs`，对 `lq97` 跑四路径：全 AC 满分 / 部分点得分 / CE 显示 stderr / 死循环 TLE。
+- [ ] 数据：`tests/judge-schema.test.cjs` 全量校验 judge 分片。
+- [ ] 交付自检（AGENTS.md）：`npm run check`、`npm test`（web）、根 `node tests/*.test.cjs`、`node archive.cjs --check`、`npm run build`；`git status --short` 确认根目录新增项符合白名单、`.cache/` 与临时脚本未混入、不自动 commit。
+
+**验收标准**：全部测试与构建通过；E2E 四路径符合预期；无临时产物混入交付。
+
+**汇报要点**：测试结果汇总、构建产物、自检清单、遗留问题。
+
+---
+
+### 阶段 7 · 部署、文档与灰度（1–2 天）
+
+1. 静态部署：`npm run build` → `.cache/web-site` → `compat.mjs` 合并；在 `compat.mjs` 同步清单加入 `problems/lanqiao/data/judge`（参照 `data/q`，`compat.mjs:41-44`）；核对 `sw.js` 缓存版本（当前 `sw.js` 有在途改动，需保留并升版本）。
+2. StudyRecords 兼容：复用 `practice.attempt.*` 则无需改 `runtime.ts`；新增前缀必须在 `allowed()`（`runtime.ts:30`）加白名单并补测试。
+3. 可选后端（需沐子确认服务器）：Docker Compose 部署 Judge0/Piston 到 `git.zyyc.cc`（或其他 VPS），提供 `/api/judge` 沙箱（硬超时/内存、隐藏用例、持久化）；前端新增 `runners/judge0.ts` 实现同一 `run()` 接口，`engine.ts` 不改；密钥/限流/鉴权在后端。
+4. 文档：新增 `docs/judge-system.md`（架构、schema、计分、用例来源与合规、4 语言版本差异、纯前端限制、后端可选方案）；更新 `problems/lanqiao/data/README.md`。
+5. 灰度：先 3–5 道代表题上线分点练习，验证后经 `build_judge_samples.py` 批量铺开 1393 题样例点，再逐步补自造/授权用例。
+
+**验收标准**：生产构建成功且旧 URL/ SW / 记录兼容；灰度题可分点得分；文档齐全；不自动提交。
+
+**汇报要点**：部署清单、灰度题与数据、后端决策、全量铺开计划。
+
+---
+
+## 5. 目录归属与 AGENTS.md 合规
+
+| 产物 | 落点 | 说明 |
+|---|---|---|
+| 评测引擎 TS | `web/src/data/judge/`、`web/src/components/JudgePanel.vue` | Astro 新站正式源码 |
+| 评测数据 | `problems/lanqiao/data/judge/<id>.js` + `catalog.js` | 题库数据，与 `data/q/` 平级 |
+| 构建/校验脚本 | `problems/lanqiao/source/build/build_judge_samples.py`、`gen_judge_cases.py`、`check_judge.py` | 归 `source/build/`，不进访客 `tools/` |
+| 测试 | `web/tests/judge-*.test.mjs`、`tests/judge-schema.test.cjs` | 扩展现有测试目录 |
+| 文档 | `docs/judge-overhaul-plan.md`（本文件）、`docs/judge-system.md`、更新 `problems/lanqiao/data/README.md` | `docs/` 已存在 |
+| 临时脚本/截图/缓存 | `.cache/scripts/`、`.cache/screenshots/` | 不提交、不部署 |
+| 根目录 | **不新增文件**（白名单外） | 新页面进 `problems/` 或 `web/src/pages/` |
+
+---
+
+## 6. 计分与数据口径
+
+- 编程题默认总分 100，按测试点 `score` 加权；AC 得该点分，其余状态 0；CE 整题 0。
+- 结果填空题 0/100（精确 + 规范化匹配）；代码补全题 0/100（后置：补全片段注入完整模板运行）。
+- 本站用例为练习用例（公开样例 / 自造 / 授权），**非蓝桥官方隐藏评测数据**；每题 `JudgeConfig.note` 标注来源与可信度，UI 同步提示。
+- 蓝桥官方未公开固定每点分值，本站分值为练习口径，不声称等同正式赛分数。
+
+---
+
+## 7. 风险与回滚
+
+| 风险 | 应对 |
+|---|---|
+| 与在途 `lanqiao-unit.ts`/`question.ts` 改动冲突 | 阶段 1 只新增文件；阶段 3 前先对齐新入口，改前 `git diff` 复查 |
+| Wandbox 公共 API 不稳定/限流 | 串行 + 重试 + 明确错误提示；可选后端 Judge0/Piston 兜底 |
+| 纯前端无硬沙箱/可靠计时内存 | UI 标注练习级；硬沙箱留待可选后端；不编造 memory |
+| 隐藏用例合规风险 | 不逆向 opcenter；仅公开样例 + 自造 + 授权来源，标注非官方 |
+| Attempt schema 变更导致旧记录失效 | 新字段可选 + `validAttempt` 兼容旧记录；补回归测试 |
+| SW 缓存/旧 URL 失效 | 阶段 7 同步 `sw.js` 版本与 compat 清单，交付前验证旧链接 |
+| 未提交改动被覆盖 | 全程不 `checkout/reset/clean` 用户文件；不自动 commit；每阶段 `git status` 自检 |
+
+**回滚**：所有改动在 `feat/judge-scoring` 分支，未合并 main；如需放弃，`git checkout main` 即可（未提交的用户在途改动不受影响）。
+
+---
+
+## 8. 决策记录（沐子已授权按推荐默认推进，验收时可调整）
+
+1. 主战场：**Astro PracticeDesk 为主**，旧版走 practice-host 嵌入/兼容，不双写引擎。
+2. 执行路线：**阶段一纯前端**（Wandbox 跑 C++/C/Java + Pyodide 跑 Python），schema/UI 与后端解耦；阶段 7 可选自建 Judge0/Piston（需确认 `git.zyyc.cc` 服务器）。
+3. 用例来源：**先公开 samples 自动导入 + 自造边界用例**；登录态抓取洛谷/Dotcpp 为可选增强，不碰蓝桥 opcenter 隐藏数据。
+4. 分值口径：**模拟官方 100 分制、按点加权**，UI 标注「练习分/非官方用例」；结果填空 0/100。
+5. 填空题深度：**先结果填空精确匹配**；代码补全「补全片段注入运行」后置。
+6. 语言：**C++/C/Java/Python3** 四种；csharp 保留不主推；PyPy3/Go/JS 不投入。
+
+---
+
+## 9. 阶段汇报模板（每阶段完成后豆包提交）
+
+1. 本阶段计划任务勾选情况；
+2. 新增/修改文件清单（含路径，符合目录规范）；
+3. 验收命令实际输出（测试/构建/校验结果）；
+4. 与计划的偏差及原因；
+5. `git status --short` 自检（确认无临时产物混入、未自动提交）；
+6. 下一阶段建议与需要沐子拍板的点。
+
+> 沐子回复「同意」后进入下一阶段；如需调整，直接指出，豆包先改计划/代码再验收。

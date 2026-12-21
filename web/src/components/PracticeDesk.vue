@@ -78,9 +78,9 @@ import { diagnose, enabled, type AdviceMode, type Finding } from '../data/diagno
 import { markdownToText } from '../data/markdown';
 import { runPython } from '../data/python';
 import { runWandbox } from '../data/wandbox';
-import { runJudge } from '../data/judge/engine';
+import { runJudge, type ProgressEvent } from '../data/judge/engine';
 import { loadJudgeConfig } from '../data/judge/load';
-import type { JudgeConfig, SubmissionResult, ProgressEvent, JudgeLanguage } from '../data/judge/types';
+import type { JudgeConfig, SubmissionResult, JudgeLanguage } from '../data/judge/types';
 import type { StarterLang } from '../data/lq';
 import CodeDesk from './CodeDesk.vue';
 import JudgePanel from './JudgePanel.vue';
@@ -150,6 +150,8 @@ const cases = computed(() => info.value?.samples || []),
   example = computed(() => cases.value[sample.value]),
   fill = computed(() => info.value?.lqInfo?.fill),
   fillAnswer = ref('');
+// 语言下拉始终展示全部支持语言（含 C#）；默认选中由 adapt 按题目赛道推断，
+// 分点引擎仅对 cpp/c/java/python 生效，其它语言回退单样例在线运行。
 const paperView = computed(() => (nativeLq.value && q.value ? paperSections(q.value) : null));
 const nativeStem = computed(() =>
   (paperView.value?.stem || []).map((section) => ({
@@ -506,6 +508,11 @@ async function start() {
   if (nativeKind.value) {
     const ephemeral = d.retry;
     if (nativeLq.value) {
+      judgeConfig.value = undefined;
+      judgeResult.value = undefined;
+      void loadJudgeConfig(String(question.id)).then((cfg) => {
+        judgeConfig.value = cfg;
+      });
       try {
         const seen = JSON.parse(localStorage.getItem('lq.seen') || '{}') || {};
         seen[question.id] = 1;
@@ -861,6 +868,11 @@ async function verify() {
     scrollMobile('.pd-right');
     return;
   }
+  // 本题存在分点评测配置且当前语言受支持：走逐用例批量评测，否则回退旧单样例路径。
+  if (judgeConfig.value && judgeConfig.value.languages.includes(lang.value as JudgeLanguage)) {
+    await verifyJudge(snap);
+    return;
+  }
   const method = python ? 'Python 运行' : `${languages[lang.value]} 在线运行`;
   let output = '';
   notice.value = '';
@@ -910,6 +922,84 @@ async function verify() {
     snap,
   );
 }
+// 分点评测：逐用例串行运行，按点计分；全 AC 记 solved，部分分记 mismatch（不自动进错题本），
+// 全失败记 wrong（进错题本），CE 记 error，SE/中止不计分可重试。
+async function verifyJudge(snap: ReturnType<typeof snapshot>) {
+  const cfg = judgeConfig.value;
+  if (!cfg) return;
+  judgeRunning.value = true;
+  judgeResult.value = undefined;
+  judgeProgress.value = null;
+  running.value = '正在逐点评测…';
+  notice.value = '';
+  openPanel('运行结果');
+  run = new AbortController();
+  try {
+    const result = await runJudge(cfg, code.value, lang.value as JudgeLanguage, {
+      signal: run.signal,
+      onProgress: (p) => {
+        judgeProgress.value = p;
+        running.value = `正在评测第 ${p.index + 1}/${p.total} 点…`;
+      },
+    });
+    if (run.signal.aborted) return;
+    judgeResult.value = result;
+    const earned = result.totalScore;
+    const max = result.maxScore;
+    let outcome: Outcome;
+    if (result.status === 'AC') outcome = 'solved';
+    else if (result.status === 'CE') outcome = 'error';
+    else if (result.status === 'SE') {
+      notice.value = '评测引擎异常或已中止，本次不计分，可重试。';
+      return;
+    } else outcome = earned > 0 ? 'mismatch' : 'wrong';
+    const passed = result.cases.filter((c) => c.status === 'AC').length;
+    record(
+      outcome,
+      '分点评测',
+      `得分 ${earned}/${max} · ${passed}/${result.cases.length} 点通过`,
+      result.compilerError || '',
+      snap,
+      {
+        score: earned,
+        maxScore: max,
+        caseResults: result.cases,
+        judgeConfigVersion: result.configVersion,
+        judgeEngine: result.engine,
+      },
+    );
+  } catch (e) {
+    if (!run.signal.aborted)
+      notice.value = e instanceof Error ? e.message : '评测失败，请检查网络后重试。';
+  } finally {
+    judgeRunning.value = false;
+    judgeProgress.value = null;
+    running.value = '';
+    run = undefined;
+  }
+}
+// 刷新后从最近一条分点 Attempt 回放（内存结果优先），供运行结果面板与历史回看共用。
+const activeJudgeResult = computed<SubmissionResult | null>(() => {
+  if (judgeResult.value) return judgeResult.value;
+  const a = current.value;
+  if (a?.caseResults?.length) {
+    return {
+      id: a.id,
+      problemId: info.value?.id || '',
+      language: a.lang as JudgeLanguage,
+      code: a.code,
+      totalScore: a.score ?? 0,
+      maxScore: a.maxScore ?? judgeConfig.value?.totalScore ?? 100,
+      status: (a.outcome === 'solved' ? 'AC' : a.outcome === 'error' ? 'CE' : 'WA') as SubmissionResult['status'],
+      cases: a.caseResults as SubmissionResult['cases'],
+      compilerError: a.error || undefined,
+      submittedAt: a.at,
+      engine: (a.judgeEngine as SubmissionResult['engine']) || 'wandbox',
+      configVersion: a.judgeConfigVersion ?? judgeConfig.value?.version ?? 1,
+    };
+  }
+  return null;
+});
 async function ask(task: string, mode: AdviceMode = 'diagnosis', automatic = false) {
   task = task.trim();
   if (!task) return;
@@ -1553,11 +1643,19 @@ function jump(line: number) {
             </button>
           </div>
           <div v-show="panel === '运行结果'" class="pd-scroll pd-result" aria-live="polite">
+            <JudgePanel
+              v-if="judgeConfig && (judgeRunning || activeJudgeResult)"
+              :config="judgeConfig"
+              :result="activeJudgeResult"
+              :progress="judgeProgress"
+              :running="judgeRunning"
+              @replay="verify"
+            />
             <template v-if="running">
               <p>{{ running }}</p>
               <button class="pd-mobile-only" @click="run?.abort()"><Square />停止运行</button>
             </template>
-            <template v-else-if="current"
+            <template v-else-if="current && !current.caseResults?.length"
               ><div class="pd-row">
                 <b :class="failed(current.outcome) ? 'pd-red' : 'pd-green'">{{
                   outcomes[current.outcome]
@@ -1608,7 +1706,7 @@ function jump(line: number) {
               </div>
               <button v-else @click="review = true">补充复盘</button>
             </template>
-            <p v-else>
+            <p v-else-if="!current">
               还没有本次结果。{{ info.single ? '选择并提交答案。' : '先运行代码，或记录做题结果。' }}
             </p>
           </div>

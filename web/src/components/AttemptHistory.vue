@@ -26,6 +26,17 @@ const changes = computed(() =>
     : [],
 );
 const date = (t: number) => new Date(t).toLocaleString('zh-CN', { hour12: false });
+const CASE_STATUS_LABEL: Record<string, string> = {
+  AC: '通过',
+  WA: '答案错误',
+  TLE: '超时',
+  MLE: '超内存',
+  RE: '运行错误',
+  CE: '编译错误',
+  SE: '引擎异常',
+};
+const caseStatusLabel = (s: string) => CASE_STATUS_LABEL[s] || s;
+const casePassed = (a: Attempt) => (a.caseResults || []).filter((c) => c.status === 'AC').length;
 </script>
 <template>
   <div class="pd-history">
@@ -52,7 +63,12 @@ const date = (t: number) => new Date(t).toLocaleString('zh-CN', { hour12: false 
     <details v-for="(a, i) in items" :key="a.id" class="pd-version">
       <summary>
         第 {{ items.length - i }} 次 · {{ outcomes[a.outcome] }}　{{ languages[a.lang]
-        }}<small>{{ date(a.at) }} · {{ a.seconds }} 秒 · {{ a.method }} {{ a.aids.join(' / ') }}</small>
+        }}<span
+          v-if="a.score != null"
+          class="pd-history-score"
+          :class="{ full: a.score >= (a.maxScore || 100) }"
+          >{{ a.score }}/{{ a.maxScore }}</span
+        ><small>{{ date(a.at) }} · {{ a.seconds }} 秒 · {{ a.method }} {{ a.aids.join(' / ') }}</small>
         <p v-if="a.tags.length || a.note">{{ a.tags.join(' · ') }} {{ a.note }}</p>
       </summary>
       <p v-if="a.contestTrack">竞赛赛道：{{ a.contestTrack }}</p>
@@ -63,6 +79,27 @@ const date = (t: number) => new Date(t).toLocaleString('zh-CN', { hour12: false 
       <pre v-if="a.expected">{{ a.expected }}</pre>
       <p v-if="a.output || a.error">实际结果</p>
       <pre v-if="a.output || a.error">{{ a.output }} {{ a.error }}</pre>
+      <div v-if="a.caseResults?.length" class="pd-history-cases">
+        <b>分点结果 · {{ casePassed(a) }}/{{ a.caseResults.length }} 点通过</b>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>状态</th>
+              <th>得分</th>
+              <th>用时</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="(c, ci) in a.caseResults" :key="c.caseId" :class="c.status === 'AC' ? 'ok' : 'bad'">
+              <td>{{ ci + 1 }}</td>
+              <td>{{ caseStatusLabel(c.status) }}</td>
+              <td>{{ c.score }}</td>
+              <td>{{ c.timeMs == null ? '—' : c.timeMs + ' ms' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <div v-if="a.diagnosis" class="pd-history-ai">
         <b>AI 推测</b>
         <MarkdownAnswer :source="a.diagnosis" />
@@ -70,3 +107,40 @@ const date = (t: number) => new Date(t).toLocaleString('zh-CN', { hour12: false 
     </details>
   </div>
 </template>
+<style scoped>
+.pd-history-score {
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: var(--mono, ui-monospace, monospace);
+  color: #b26a00;
+  border: 1px solid #b26a00;
+}
+.pd-history-score.full {
+  color: #1a7f37;
+  border-color: #1a7f37;
+}
+.pd-history-cases {
+  margin: 8px 0;
+}
+.pd-history-cases table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  margin-top: 4px;
+}
+.pd-history-cases th,
+.pd-history-cases td {
+  border-bottom: 1px solid var(--line, rgba(128, 128, 128, 0.25));
+  padding: 4px 8px;
+  text-align: left;
+}
+.pd-history-cases tr.ok td {
+  color: #1a7f37;
+}
+.pd-history-cases tr.bad td {
+  color: #cf222e;
+}
+</style>

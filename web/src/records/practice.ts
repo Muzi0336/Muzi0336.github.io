@@ -25,6 +25,16 @@ export const outcomes = {
 export type Outcome = keyof typeof outcomes;
 export const solved = (v: Outcome) => ['solved', 'external', 'correct'].includes(v);
 export const failed = (v: Outcome) => ['wrong', 'error', 'mismatch'].includes(v);
+// 分点评测的逐点结果（与 data/judge/types.ts 的 CaseResult 结构兼容，records 层不反向依赖 data 层）。
+export interface AttemptCaseResult {
+  caseId: string;
+  status: string;
+  score: number;
+  timeMs?: number;
+  memoryKb?: number;
+  output?: string;
+  error?: string;
+}
 export type Attempt = {
   id: string;
   key: string;
@@ -45,6 +55,12 @@ export type Attempt = {
   note: string;
   aids: string[];
   diagnosis: string;
+  /** 分点评测：实际得分 / 满分 / 逐点结果 / 配置版本 / 引擎；旧记录缺省，保持可读 */
+  score?: number;
+  maxScore?: number;
+  caseResults?: AttemptCaseResult[];
+  judgeConfigVersion?: number;
+  judgeEngine?: string;
 };
 export function validAttempt(key: string, a: Attempt) {
   return (
@@ -58,7 +74,22 @@ export function validAttempt(key: string, a: Attempt) {
     [a.title, a.key, a.method, a.code, a.input, a.expected, a.output, a.error, a.note, a.diagnosis].every(
       (v) => typeof v === 'string',
     ) &&
-    [a.tags, a.aids].every((v) => Array.isArray(v) && v.every((s) => typeof s === 'string'))
+    [a.tags, a.aids].every((v) => Array.isArray(v) && v.every((s) => typeof s === 'string')) &&
+    (a.score === undefined || (Number.isFinite(a.score) && a.score >= 0)) &&
+    (a.maxScore === undefined || (Number.isFinite(a.maxScore) && a.maxScore >= 0)) &&
+    (a.judgeConfigVersion === undefined ||
+      (Number.isInteger(a.judgeConfigVersion) && a.judgeConfigVersion > 0)) &&
+    (a.judgeEngine === undefined || typeof a.judgeEngine === 'string') &&
+    (a.caseResults === undefined ||
+      (Array.isArray(a.caseResults) &&
+        a.caseResults.every(
+          (c) =>
+            c &&
+            typeof c.caseId === 'string' &&
+            typeof c.status === 'string' &&
+            Number.isFinite(c.score) &&
+            c.score >= 0,
+        )))
   );
 }
 export function attempts(entries: Record<string, string>, key?: string): Attempt[] {
@@ -106,13 +137,27 @@ export function validDraft(
     d.storage === draftKey(d.key, d.lang, d.retry)
   );
 }
+// 错题本收录范围：整题失败（wrong），或分点评测拿到部分分但未满分（mismatch + 逐点结果 + 0<score<max）。
+// 旧单样例 mismatch（无 caseResults/score）维持原行为不进错题本；CE/SE 不自动收录。
+export function isMistakeAttempt(a: Attempt): boolean {
+  if (a.outcome === 'wrong') return true;
+  return (
+    a.outcome === 'mismatch' &&
+    Array.isArray(a.caseResults) &&
+    a.caseResults.length > 0 &&
+    typeof a.score === 'number' &&
+    typeof a.maxScore === 'number' &&
+    a.score > 0 &&
+    a.score < a.maxScore
+  );
+}
 export function saveAttempt(a: Attempt) {
   const name = 'practice.attempt.' + a.id,
     value = JSON.stringify(a);
   if (!validAttempt(name, a)) throw Error('尝试格式无效');
   return window.StudyRecords.merge((entries) => {
     const next = { ...entries, [name]: value };
-    if (!entries[name] && a.outcome === 'wrong') {
+    if (!entries[name] && isMistakeAttempt(a)) {
       const progress = JSON.parse(entries['mistakes.review.v1'] || '{}');
       progress[a.key] = { stage: 0, due: a.at, last: a.at, mastered: false, updatedAt: a.at };
       next['mistakes.review.v1'] = JSON.stringify(progress);
