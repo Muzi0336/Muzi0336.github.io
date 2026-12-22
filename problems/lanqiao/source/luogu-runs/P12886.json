@@ -1,0 +1,80 @@
+{
+ "qid": "P12886",
+ "runs": [
+  {
+   "lid": "s7jm4eh9",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "728601046",
+   "kind": "int",
+   "stdout": "728601046\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "lksdyu8b",
+   "lang": "python",
+   "block": 0,
+   "status": "ok",
+   "value": "728601046",
+   "kind": "int",
+   "stdout": "728601046\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "ly9digkz",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "728601046",
+   "kind": "int",
+   "stdout": "728601046\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "ogqs5fcf",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "728601046",
+   "kind": "int",
+   "stdout": "728601046\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "k6na71wb",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "728601046",
+   "kind": "int",
+   "stdout": "728601046\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "xfdbr4mw",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "728601046",
+   "kind": "int",
+   "stdout": "728601046",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "728601046",
+   "kind": "int",
+   "lids": [
+    "s7jm4eh9",
+    "lksdyu8b",
+    "ly9digkz",
+    "ogqs5fcf",
+    "k6na71wb",
+    "xfdbr4mw"
+   ],
+   "votes": 6
+  }
+ ]
+}

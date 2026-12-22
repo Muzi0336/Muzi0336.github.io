@@ -1,0 +1,81 @@
+{
+ "qid": "P12324",
+ "title": "幸运数字",
+ "answer": "215040",
+ "confidence": "verified-cross",
+ "votes": 8,
+ "text": {
+  "value": null,
+  "votes": 0,
+  "candidates": 0,
+  "lids": []
+ },
+ "run": {
+  "value": "215040",
+  "votes": 8,
+  "runs": 10,
+  "ok": 10,
+  "lids": [
+   "3yts47qh",
+   "bf9nryze",
+   "cqcwvrs4",
+   "5vaw8ttm",
+   "kb45hjtm",
+   "gmwsebyh",
+   "cvufe21g",
+   "wgpw6q5w"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "3yts47qh",
+   "title": "题解：P12324 [蓝桥杯 2023 省 Java B] 幸运数字",
+   "author": "Aurelia_Veil",
+   "url": "https://www.luogu.com.cn/article/3yts47qh"
+  },
+  {
+   "lid": "bf9nryze",
+   "title": "题解：P12324 [蓝桥杯 2023 省 Java B] 幸运数字",
+   "author": "zhz_cptbtptp",
+   "url": "https://www.luogu.com.cn/article/bf9nryze"
+  },
+  {
+   "lid": "cqcwvrs4",
+   "title": "题解：P12324 [蓝桥杯 2023 省 Java B] 幸运数字",
+   "author": "zyx13765814016",
+   "url": "https://www.luogu.com.cn/article/cqcwvrs4"
+  },
+  {
+   "lid": "5vaw8ttm",
+   "title": "题解：P12324 [蓝桥杯 2023 省 Java B] 幸运数字",
+   "author": "腼腆的立辉",
+   "url": "https://www.luogu.com.cn/article/5vaw8ttm"
+  },
+  {
+   "lid": "kb45hjtm",
+   "title": "题解：P12324 [蓝桥杯 2023 省 Java B] 幸运数字",
+   "author": "ArenaBreakout78",
+   "url": "https://www.luogu.com.cn/article/kb45hjtm"
+  },
+  {
+   "lid": "gmwsebyh",
+   "title": "题解：P12324 [蓝桥杯 2023 省 Java B] 幸运数字",
+   "author": "JIN_LONG",
+   "url": "https://www.luogu.com.cn/article/gmwsebyh"
+  },
+  {
+   "lid": "cvufe21g",
+   "title": "题解：P12324 [蓝桥杯 2023 省 Java B] 幸运数字",
+   "author": "ccxXF",
+   "url": "https://www.luogu.com.cn/article/cvufe21g"
+  },
+  {
+   "lid": "wgpw6q5w",
+   "title": "P12324 [蓝桥杯 2023 省 Java B] 幸运数字 题解",
+   "author": "#SUSPENDED#",
+   "url": "https://www.luogu.com.cn/article/wgpw6q5w"
+  }
+ ],
+ "note": "仅运行通道 8 篇程序输出一致",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

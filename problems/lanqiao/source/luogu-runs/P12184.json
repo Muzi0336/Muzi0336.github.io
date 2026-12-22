@@ -1,0 +1,143 @@
+{
+ "qid": "P12184",
+ "runs": [
+  {
+   "lid": "69j5gt5y",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "5559680",
+   "kind": "int",
+   "stdout": "5559680",
+   "stderr": ""
+  },
+  {
+   "lid": "q0gowrij",
+   "lang": "python",
+   "block": 0,
+   "status": "ok",
+   "value": "5559680",
+   "kind": "int",
+   "stdout": "5559680\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "q0gowrij",
+   "lang": "python",
+   "block": 1,
+   "status": "ok",
+   "value": "5559680",
+   "kind": "int",
+   "stdout": "5559680\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "bzjjrdaa",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "5559680",
+   "kind": "int",
+   "stdout": "5559680\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "w2l2q7jy",
+   "lang": "python",
+   "block": 0,
+   "status": "ok",
+   "value": "5559680",
+   "kind": "int",
+   "stdout": "5559680\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "w2l2q7jy",
+   "lang": "python",
+   "block": 1,
+   "status": "ok",
+   "value": "5559680",
+   "kind": "int",
+   "stdout": "5559680\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "4ggi8a58",
+   "lang": "python",
+   "block": 0,
+   "status": "ok",
+   "value": "5559680",
+   "kind": "int",
+   "stdout": "5559680\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "98zn2pno",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "5559680",
+   "kind": "int",
+   "stdout": "5559680",
+   "stderr": ""
+  },
+  {
+   "lid": "98zn2pno",
+   "lang": "python",
+   "block": 1,
+   "status": "ok",
+   "value": "5559680",
+   "kind": "int",
+   "stdout": "5559680\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "cgdqvsru",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "5559680",
+   "kind": "int",
+   "stdout": "5559680",
+   "stderr": ""
+  },
+  {
+   "lid": "sg2eanci",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "5559680",
+   "kind": "int",
+   "stdout": "5559680",
+   "stderr": ""
+  },
+  {
+   "lid": "m82bu3sz",
+   "lang": "python",
+   "block": 0,
+   "status": "ok",
+   "value": "5559680",
+   "kind": "int",
+   "stdout": "5559680\r\n",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "5559680",
+   "kind": "int",
+   "lids": [
+    "69j5gt5y",
+    "q0gowrij",
+    "bzjjrdaa",
+    "w2l2q7jy",
+    "4ggi8a58",
+    "98zn2pno",
+    "cgdqvsru",
+    "sg2eanci",
+    "m82bu3sz"
+   ],
+   "votes": 9
+  }
+ ]
+}

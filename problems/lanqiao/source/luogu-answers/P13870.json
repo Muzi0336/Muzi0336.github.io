@@ -1,0 +1,41 @@
+{
+ "qid": "P13870",
+ "title": null,
+ "articles": 6,
+ "votedArticles": 2,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "40480826628086",
+   "kind": "int",
+   "lids": [
+    "cibhi253",
+    "vmz3qnb4"
+   ],
+   "authors": [
+    "CSP_S_2023_T2",
+    "LanceJ"
+   ],
+   "tiers": [
+    1,
+    2
+   ],
+   "evidence": [
+    {
+     "lid": "cibhi253",
+     "author": "CSP_S_2023_T2",
+     "tier": 1,
+     "text": "算出答案为 $40480826628086$，输出即可。"
+    },
+    {
+     "lid": "vmz3qnb4",
+     "author": "LanceJ",
+     "tier": 2,
+     "text": "于是计算 $\\lfloor\\frac{2024041331404202}{200}\\rfloor\\times 4=40480826628084$，再加上最开始的 $1$ 和 $3$，由于这两个数并不属于上述求解得到的 $i$ 的范围，于是加上这两个数得到最终结果为 $40480826628086$，直接输出即可。"
+    }
+   ],
+   "votes": 2
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

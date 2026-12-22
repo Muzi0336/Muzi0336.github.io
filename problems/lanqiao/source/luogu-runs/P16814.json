@@ -1,0 +1,88 @@
+{
+ "qid": "P16814",
+ "runs": [
+  {
+   "lid": "x3s34cg3",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "146753746",
+   "kind": "int",
+   "stdout": "146753746",
+   "stderr": ""
+  },
+  {
+   "lid": "uwhdftkq",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "146753746",
+   "kind": "int",
+   "stdout": "146753746",
+   "stderr": ""
+  },
+  {
+   "lid": "s4p0nbrj",
+   "lang": "python",
+   "block": 0,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "  File \"main.py\", line 3\r\n    但是这样很明显时间复杂度太高，是 $O(2026^3)$。所以我们考虑把最里面那层循环给优化掉。\r\n                  ^\r\nSyntaxError: invalid character '，' (U+FF0C)\r\n"
+  },
+  {
+   "lid": "rku6zvqg",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "146753746",
+   "kind": "int",
+   "stdout": "146753746",
+   "stderr": ""
+  },
+  {
+   "lid": "rku6zvqg",
+   "lang": "python",
+   "block": 1,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "  File \"main.py\", line 32\r\n    :::info[输出答案（C++,Python）]\r\n                ^\r\nSyntaxError: invalid character '（' (U+FF08)\r\n"
+  },
+  {
+   "lid": "rku6zvqg",
+   "lang": "python",
+   "block": 2,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "Traceback (most recent call last):\r\n  File \"C:\\Users\\21371\\Documents\\PYTTON\\Muzi0336.github.io\\.cache\\answer-run\\P16814-rku6zvqg-2\\main.py\", line 1, in <module>\r\n    Python\r\nNameError: name 'Python' i"
+  },
+  {
+   "lid": "np8jwzc1",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "146753746",
+   "kind": "int",
+   "stdout": "146753746",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "146753746",
+   "kind": "int",
+   "lids": [
+    "x3s34cg3",
+    "uwhdftkq",
+    "rku6zvqg",
+    "np8jwzc1"
+   ],
+   "votes": 4
+  }
+ ]
+}

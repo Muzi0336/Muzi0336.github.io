@@ -1,0 +1,62 @@
+{
+ "qid": "P12206",
+ "title": "弹珠堆放",
+ "answer": "494",
+ "confidence": "verified-cross",
+ "votes": 6,
+ "text": {
+  "value": "494",
+  "votes": 1,
+  "candidates": 1,
+  "lids": [
+   "sr2mba6g"
+  ]
+ },
+ "run": {
+  "value": "494",
+  "votes": 5,
+  "runs": 8,
+  "ok": 5,
+  "lids": [
+   "sr2mba6g",
+   "xnmp23id",
+   "rcxu7o5y",
+   "mkwv12hc",
+   "ujyzyihm"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "sr2mba6g",
+   "title": "题解：P12206 [蓝桥杯 2023 国 Python B] 弹珠堆放",
+   "author": "Ddun_mt19937",
+   "url": "https://www.luogu.com.cn/article/sr2mba6g"
+  },
+  {
+   "lid": "xnmp23id",
+   "title": "题解：P12206 [蓝桥杯 2023 国 Python B] 弹珠堆放",
+   "author": "Fall_Dream",
+   "url": "https://www.luogu.com.cn/article/xnmp23id"
+  },
+  {
+   "lid": "rcxu7o5y",
+   "title": "题解：P12206 [蓝桥杯 2023 国 Python B] 弹珠堆放",
+   "author": "OldFemalePig",
+   "url": "https://www.luogu.com.cn/article/rcxu7o5y"
+  },
+  {
+   "lid": "mkwv12hc",
+   "title": "题解：P12206 [蓝桥杯 2023 国 Python B] 弹珠堆放",
+   "author": "Kratos_Charger",
+   "url": "https://www.luogu.com.cn/article/mkwv12hc"
+  },
+  {
+   "lid": "ujyzyihm",
+   "title": "题解：P12206 [蓝桥杯 2023 国 Python B] 弹珠堆放",
+   "author": "LINYUHENG2",
+   "url": "https://www.luogu.com.cn/article/ujyzyihm"
+  }
+ ],
+ "note": "文本明写 1 篇 + 程序 stdout 5 篇一致",
+ "updatedAt": "2026-12-22T02:27:14+08:00"
+}

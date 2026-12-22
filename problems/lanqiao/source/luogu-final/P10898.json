@@ -1,0 +1,47 @@
+{
+ "qid": "P10898",
+ "title": "拼正方形",
+ "answer": "5435122",
+ "confidence": "verified-cross",
+ "votes": 3,
+ "text": {
+  "value": "5435122",
+  "votes": 1,
+  "candidates": 2,
+  "lids": [
+   "cf8wg9ks"
+  ]
+ },
+ "run": {
+  "value": "5435122",
+  "votes": 2,
+  "runs": 2,
+  "ok": 2,
+  "lids": [
+   "1ranimya",
+   "euhezu29"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "1ranimya",
+   "title": "题解：P10898 [蓝桥杯 2024 省 C] 拼正方形",
+   "author": "__const_int__",
+   "url": "https://www.luogu.com.cn/article/1ranimya"
+  },
+  {
+   "lid": "cf8wg9ks",
+   "title": "题解：P10898 [蓝桥杯 2024 省 C] 拼正方形",
+   "author": "wht_1218",
+   "url": "https://www.luogu.com.cn/article/cf8wg9ks"
+  },
+  {
+   "lid": "euhezu29",
+   "title": "题解：P10898 [蓝桥杯 2024 省 C] 拼正方形",
+   "author": "focus_aurora",
+   "url": "https://www.luogu.com.cn/article/euhezu29"
+  }
+ ],
+ "note": "文本明写 1 篇 + 程序 stdout 2 篇一致",
+ "updatedAt": "2026-12-22T02:27:14+08:00"
+}

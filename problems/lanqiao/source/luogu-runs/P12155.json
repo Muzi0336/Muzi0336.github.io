@@ -1,0 +1,89 @@
+{
+ "qid": "P12155",
+ "runs": [
+  {
+   "lid": "ylytz9d9",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "409876661809331",
+   "kind": "int",
+   "stdout": "409876661809331",
+   "stderr": ""
+  },
+  {
+   "lid": "bbt4c5h3",
+   "lang": "cpp",
+   "block": 0,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "timeout"
+  },
+  {
+   "lid": "bbt4c5h3",
+   "lang": "cpp",
+   "block": 1,
+   "status": "ok",
+   "value": "409876661809331",
+   "kind": "int",
+   "stdout": "409876661809331",
+   "stderr": ""
+  },
+  {
+   "lid": "o9ib98bh",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "409876661809331",
+   "kind": "int",
+   "stdout": "409876661809331",
+   "stderr": ""
+  },
+  {
+   "lid": "o9ib98bh",
+   "lang": "java",
+   "block": 1,
+   "status": "ok",
+   "value": "409876661809331",
+   "kind": "int",
+   "stdout": "409876661809331\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "cqaqfqqb",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "409876661809331",
+   "kind": "int",
+   "stdout": "409876661809331",
+   "stderr": ""
+  },
+  {
+   "lid": "1fn6rwyk",
+   "lang": "cpp",
+   "block": 1,
+   "status": "ok",
+   "value": "409876661809331",
+   "kind": "int",
+   "stdout": "409876661809331",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "409876661809331",
+   "kind": "int",
+   "lids": [
+    "ylytz9d9",
+    "bbt4c5h3",
+    "o9ib98bh",
+    "cqaqfqqb",
+    "1fn6rwyk"
+   ],
+   "votes": 5
+  }
+ ]
+}

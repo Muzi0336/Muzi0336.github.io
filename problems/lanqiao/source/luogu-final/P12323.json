@@ -1,0 +1,90 @@
+{
+ "qid": "P12323",
+ "title": "阶乘求和",
+ "answer": "420940313",
+ "confidence": "verified-cross",
+ "votes": 10,
+ "text": {
+  "value": "420940313",
+  "votes": 1,
+  "candidates": 1,
+  "lids": [
+   "g2y0ejl5"
+  ]
+ },
+ "run": {
+  "value": "420940313",
+  "votes": 9,
+  "runs": 11,
+  "ok": 11,
+  "lids": [
+   "usfnni7t",
+   "zar8qugo",
+   "3fthp04t",
+   "g2y0ejl5",
+   "z9hj121p",
+   "4pi4khc3",
+   "whlv076q",
+   "atpf9u20",
+   "pqrl5z3c"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "usfnni7t",
+   "title": "题解：P12323 [蓝桥杯 2023 省 Java B] 阶乘求和",
+   "author": "ArenaBreakout78",
+   "url": "https://www.luogu.com.cn/article/usfnni7t"
+  },
+  {
+   "lid": "zar8qugo",
+   "title": "题解：P12323 [蓝桥杯 2023 省 Java B] 阶乘求和",
+   "author": "kuaiCreator",
+   "url": "https://www.luogu.com.cn/article/zar8qugo"
+  },
+  {
+   "lid": "3fthp04t",
+   "title": "题解：P12323 [蓝桥杯 2023 省 Java B] 阶乘求和",
+   "author": "zhz_cptbtptp",
+   "url": "https://www.luogu.com.cn/article/3fthp04t"
+  },
+  {
+   "lid": "g2y0ejl5",
+   "title": "题解：P12323 [蓝桥杯 2023 省 Java B] 阶乘求和",
+   "author": "weifengzhaomi",
+   "url": "https://www.luogu.com.cn/article/g2y0ejl5"
+  },
+  {
+   "lid": "z9hj121p",
+   "title": "题解：P12323 [蓝桥杯 2023 省 Java B] 阶乘求和",
+   "author": "#SUSPENDED#",
+   "url": "https://www.luogu.com.cn/article/z9hj121p"
+  },
+  {
+   "lid": "4pi4khc3",
+   "title": "题解：P12323 [蓝桥杯 2023 省 Java B] 阶乘求和",
+   "author": "Aurelia_Veil",
+   "url": "https://www.luogu.com.cn/article/4pi4khc3"
+  },
+  {
+   "lid": "whlv076q",
+   "title": "题解：P12323 [蓝桥杯 2023 省 Java B] 阶乘求和",
+   "author": "腼腆的立辉",
+   "url": "https://www.luogu.com.cn/article/whlv076q"
+  },
+  {
+   "lid": "atpf9u20",
+   "title": "题解：P12323 [蓝桥杯 2023 省 Java B] 阶乘求和",
+   "author": "tengteng666666",
+   "url": "https://www.luogu.com.cn/article/atpf9u20"
+  },
+  {
+   "lid": "pqrl5z3c",
+   "title": "题解：P12323 [蓝桥杯 2023 省 Java B] 阶乘求和",
+   "author": "JIN_LONG",
+   "url": "https://www.luogu.com.cn/article/pqrl5z3c"
+  }
+ ],
+ "note": "文本明写 1 篇 + 程序 stdout 9 篇一致",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

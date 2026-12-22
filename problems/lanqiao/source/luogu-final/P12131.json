@@ -1,0 +1,55 @@
+{
+ "qid": "P12131",
+ "title": "客流量上限",
+ "answer": "781448427",
+ "confidence": "verified-cross",
+ "votes": 5,
+ "text": {
+  "value": "781448427",
+  "votes": 2,
+  "candidates": 1,
+  "lids": [
+   "zzxdxhlx",
+   "0nzet3z8"
+  ]
+ },
+ "run": {
+  "value": "781448427",
+  "votes": 3,
+  "runs": 5,
+  "ok": 4,
+  "lids": [
+   "zzxdxhlx",
+   "8z2hdpch",
+   "zibbgol3"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "zzxdxhlx",
+   "title": "P12131 [蓝桥杯 2025 省 B] 客流量上限 题解",
+   "author": "TangyixiaoQAQ",
+   "url": "https://www.luogu.com.cn/article/zzxdxhlx"
+  },
+  {
+   "lid": "0nzet3z8",
+   "title": "题解：P12131 [蓝桥杯 2025 省 B] 客流量上限",
+   "author": "Naoero",
+   "url": "https://www.luogu.com.cn/article/0nzet3z8"
+  },
+  {
+   "lid": "8z2hdpch",
+   "title": "题解：P12131 [蓝桥杯 2025 省 B] 客流量上限",
+   "author": "Maxsong",
+   "url": "https://www.luogu.com.cn/article/8z2hdpch"
+  },
+  {
+   "lid": "zibbgol3",
+   "title": "题解：P12131 [蓝桥杯 2025 省 B] 客流量上限",
+   "author": "cxy_chen0",
+   "url": "https://www.luogu.com.cn/article/zibbgol3"
+  }
+ ],
+ "note": "文本明写 2 篇 + 程序 stdout 3 篇一致",
+ "updatedAt": "2026-12-22T02:27:14+08:00"
+}

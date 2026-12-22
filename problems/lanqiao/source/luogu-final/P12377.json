@@ -1,0 +1,71 @@
+{
+ "qid": "P12377",
+ "title": "2023",
+ "answer": "85959030",
+ "confidence": "verified-cross",
+ "votes": 9,
+ "text": {
+  "value": "85959030",
+  "votes": 3,
+  "candidates": 2,
+  "lids": [
+   "ksp0kuzl",
+   "bkdk1pxx",
+   "yhh1df0i"
+  ]
+ },
+ "run": {
+  "value": "85959030",
+  "votes": 6,
+  "runs": 9,
+  "ok": 7,
+  "lids": [
+   "ksp0kuzl",
+   "5pzs3g6b",
+   "9dk04mlj",
+   "bkdk1pxx",
+   "79zri7vi",
+   "yhh1df0i"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "ksp0kuzl",
+   "title": "题解：P12377 [蓝桥杯 2023 省 Python B] 2023",
+   "author": "Little_Cart",
+   "url": "https://www.luogu.com.cn/article/ksp0kuzl"
+  },
+  {
+   "lid": "5pzs3g6b",
+   "title": "题解：P12377 [蓝桥杯 2023 省 Python B] 2023",
+   "author": "HZY1618yzh",
+   "url": "https://www.luogu.com.cn/article/5pzs3g6b"
+  },
+  {
+   "lid": "9dk04mlj",
+   "title": "题解：P12377 [蓝桥杯 2023 省 Python B] 2023",
+   "author": "Evan2000",
+   "url": "https://www.luogu.com.cn/article/9dk04mlj"
+  },
+  {
+   "lid": "bkdk1pxx",
+   "title": "题解：P12377 [蓝桥杯 2023 省 Python B] 2023",
+   "author": "ArenaBreakout78",
+   "url": "https://www.luogu.com.cn/article/bkdk1pxx"
+  },
+  {
+   "lid": "79zri7vi",
+   "title": "题解：P12377 [蓝桥杯 2023 省 Python B] 2023",
+   "author": "EricShuN",
+   "url": "https://www.luogu.com.cn/article/79zri7vi"
+  },
+  {
+   "lid": "yhh1df0i",
+   "title": "题解：P12377 [蓝桥杯 2023 省 Python B] 2023",
+   "author": "GSQ0829",
+   "url": "https://www.luogu.com.cn/article/yhh1df0i"
+  }
+ ],
+ "note": "文本明写 3 篇 + 程序 stdout 6 篇一致",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

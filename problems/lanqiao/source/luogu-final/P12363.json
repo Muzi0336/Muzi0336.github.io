@@ -1,0 +1,70 @@
+{
+ "qid": "P12363",
+ "title": "排列字母",
+ "answer": "AAAEEEEEEHHHIIILLRRRSSTTWWWY",
+ "confidence": "verified-cross",
+ "votes": 8,
+ "text": {
+  "value": "AAAEEEEEEHHHIIILLRRRSSTTWWWY",
+  "votes": 2,
+  "candidates": 1,
+  "lids": [
+   "gfbpx20s",
+   "xdq6ukph"
+  ]
+ },
+ "run": {
+  "value": "AAAEEEEEEHHHIIILLRRRSSTTWWWY",
+  "votes": 6,
+  "runs": 8,
+  "ok": 8,
+  "lids": [
+   "gfbpx20s",
+   "iurhlilu",
+   "xdq6ukph",
+   "5v9cmsvn",
+   "x42p8bji",
+   "hwp9qe8v"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "gfbpx20s",
+   "title": "题解：P12363 [蓝桥杯 2023 省 Python B] 排列字母",
+   "author": "Aurelia_Veil",
+   "url": "https://www.luogu.com.cn/article/gfbpx20s"
+  },
+  {
+   "lid": "iurhlilu",
+   "title": "P12363 [蓝桥杯 2023 省 Python B] 排列字母",
+   "author": "Genius_Star",
+   "url": "https://www.luogu.com.cn/article/iurhlilu"
+  },
+  {
+   "lid": "xdq6ukph",
+   "title": "题解：P12363 [蓝桥杯 2023 省 Python B] 排列字母",
+   "author": "l15130880055",
+   "url": "https://www.luogu.com.cn/article/xdq6ukph"
+  },
+  {
+   "lid": "5v9cmsvn",
+   "title": "P12363 [蓝桥杯 2023 省 Python B] 排列字母 题解",
+   "author": "fiee_Lina",
+   "url": "https://www.luogu.com.cn/article/5v9cmsvn"
+  },
+  {
+   "lid": "x42p8bji",
+   "title": "题解：P12363 [蓝桥杯 2023 省 Python B] 排列字母",
+   "author": "ArenaBreakout78",
+   "url": "https://www.luogu.com.cn/article/x42p8bji"
+  },
+  {
+   "lid": "hwp9qe8v",
+   "title": "题解：P12363 [蓝桥杯 2023 省 Python B] 排列字母",
+   "author": "Joe2028",
+   "url": "https://www.luogu.com.cn/article/hwp9qe8v"
+  }
+ ],
+ "note": "文本明写 2 篇 + 程序 stdout 6 篇一致",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

@@ -1,0 +1,41 @@
+{
+ "qid": "P12131",
+ "title": null,
+ "articles": 10,
+ "votedArticles": 2,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "781448427",
+   "kind": "int",
+   "lids": [
+    "zzxdxhlx",
+    "0nzet3z8"
+   ],
+   "authors": [
+    "Naoero",
+    "TangyixiaoQAQ"
+   ],
+   "tiers": [
+    3,
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "zzxdxhlx",
+     "author": "TangyixiaoQAQ",
+     "tier": 3,
+     "text": "可以用快速幂实现或直接输出 $781448427$。"
+    },
+    {
+     "lid": "0nzet3z8",
+     "author": "Naoero",
+     "tier": 1,
+     "text": "可用快速幂进行计算，答案为 $781448427$ ，输出即可。"
+    }
+   ],
+   "votes": 2
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

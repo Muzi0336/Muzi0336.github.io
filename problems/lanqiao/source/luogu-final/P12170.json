@@ -1,0 +1,99 @@
+{
+ "qid": "P12170",
+ "title": "攻击次数",
+ "answer": "103",
+ "confidence": "verified-cross",
+ "votes": 13,
+ "text": {
+  "value": "103",
+  "votes": 3,
+  "candidates": 3,
+  "lids": [
+   "zdqnbmxo",
+   "ilzmewrj",
+   "j9qyhbuz"
+  ]
+ },
+ "run": {
+  "value": "103",
+  "votes": 10,
+  "runs": 11,
+  "ok": 11,
+  "lids": [
+   "zdqnbmxo",
+   "mgb4b4dy",
+   "yr0u8znt",
+   "us0jnicy",
+   "ilzmewrj",
+   "8fq91syu",
+   "j9qyhbuz",
+   "2ipv3riq",
+   "k90uxkqp",
+   "aceor79v"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "zdqnbmxo",
+   "title": "题解：P12170 [蓝桥杯 2025 省 Python B] 攻击次数",
+   "author": "ridewindHE",
+   "url": "https://www.luogu.com.cn/article/zdqnbmxo"
+  },
+  {
+   "lid": "mgb4b4dy",
+   "title": "题解：P12170 [蓝桥杯 2025 省 Python B] 攻击次数",
+   "author": "wen_hao_shi_wo",
+   "url": "https://www.luogu.com.cn/article/mgb4b4dy"
+  },
+  {
+   "lid": "yr0u8znt",
+   "title": "题解：P12170 [蓝桥杯 2025 省 Python B] 攻击次数",
+   "author": "Nebuleuse",
+   "url": "https://www.luogu.com.cn/article/yr0u8znt"
+  },
+  {
+   "lid": "us0jnicy",
+   "title": "题解：P12170 [蓝桥杯 2025 省 Python B] 攻击次数",
+   "author": "XsIeEiKcEk",
+   "url": "https://www.luogu.com.cn/article/us0jnicy"
+  },
+  {
+   "lid": "ilzmewrj",
+   "title": "题解：P12170 [蓝桥杯 2025 省 Python B] 攻击次数",
+   "author": "佩露薇利",
+   "url": "https://www.luogu.com.cn/article/ilzmewrj"
+  },
+  {
+   "lid": "8fq91syu",
+   "title": "题解：P12170 [蓝桥杯 2025 省 Python B] 攻击次数",
+   "author": "zhazha_bomb",
+   "url": "https://www.luogu.com.cn/article/8fq91syu"
+  },
+  {
+   "lid": "j9qyhbuz",
+   "title": "题解：P12170 [蓝桥杯 2025 省 Python B] 攻击次数",
+   "author": "Tracy_Loght",
+   "url": "https://www.luogu.com.cn/article/j9qyhbuz"
+  },
+  {
+   "lid": "2ipv3riq",
+   "title": "题解：P12170 [蓝桥杯 2025 省 Python B] 攻击次数",
+   "author": "easy42",
+   "url": "https://www.luogu.com.cn/article/2ipv3riq"
+  },
+  {
+   "lid": "k90uxkqp",
+   "title": "题解：P12170 [蓝桥杯 2025 省 Python B] 攻击次数",
+   "author": "Cheese_zzz",
+   "url": "https://www.luogu.com.cn/article/k90uxkqp"
+  },
+  {
+   "lid": "aceor79v",
+   "title": "题解：P12170 [蓝桥杯 2025 省 Python B] 攻击次数",
+   "author": "mclyx",
+   "url": "https://www.luogu.com.cn/article/aceor79v"
+  }
+ ],
+ "note": "文本明写 3 篇 + 程序 stdout 10 篇一致",
+ "updatedAt": "2026-12-22T02:27:14+08:00"
+}

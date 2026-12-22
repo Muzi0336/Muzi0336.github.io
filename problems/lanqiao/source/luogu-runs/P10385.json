@@ -1,0 +1,25 @@
+{
+ "qid": "P10385",
+ "runs": [
+  {
+   "lid": "zz0y6a6s",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "3228",
+   "kind": "int",
+   "stdout": "3228",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "3228",
+   "kind": "int",
+   "lids": [
+    "zz0y6a6s"
+   ],
+   "votes": 1
+  }
+ ]
+}

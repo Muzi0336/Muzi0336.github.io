@@ -1,0 +1,32 @@
+{
+ "qid": "P12323",
+ "title": null,
+ "articles": 10,
+ "votedArticles": 1,
+ "status": "single",
+ "candidates": [
+  {
+   "value": "420940313",
+   "kind": "int",
+   "lids": [
+    "g2y0ejl5"
+   ],
+   "authors": [
+    "weifengzhaomi"
+   ],
+   "tiers": [
+    2
+   ],
+   "evidence": [
+    {
+     "lid": "g2y0ejl5",
+     "author": "weifengzhaomi",
+     "tier": 2,
+     "text": "这道题我们可以手算，只要不嫌麻烦，可以根据上面的思路来一步一步计算，只要不算错，就可以了，算出来取模 $10 ^ 9$ 的结果为 $420940313$。"
+    }
+   ],
+   "votes": 1
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

@@ -1,0 +1,140 @@
+{
+ "qid": "P12841",
+ "runs": [
+  {
+   "lid": "44igxldc",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "253",
+   "kind": "int",
+   "stdout": "253\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "uyi8h9t2",
+   "lang": "python",
+   "block": 0,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "  File \"main.py\", line 2\r\n    using namespace std;\r\n          ^^^^^^^^^\r\nSyntaxError: invalid syntax\r\n"
+  },
+  {
+   "lid": "7032j2ku",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "253",
+   "kind": "int",
+   "stdout": "253\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "3ucuf2qe",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "253",
+   "kind": "int",
+   "stdout": "253",
+   "stderr": ""
+  },
+  {
+   "lid": "h8xl4fpy",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "253",
+   "kind": "int",
+   "stdout": "253",
+   "stderr": ""
+  },
+  {
+   "lid": "h8xl4fpy",
+   "lang": "cpp",
+   "block": 1,
+   "status": "ok",
+   "value": "253",
+   "kind": "int",
+   "stdout": "253",
+   "stderr": ""
+  },
+  {
+   "lid": "mgceq229",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "253",
+   "kind": "int",
+   "stdout": "253",
+   "stderr": ""
+  },
+  {
+   "lid": "ugdebghz",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "253",
+   "kind": "int",
+   "stdout": "253",
+   "stderr": ""
+  },
+  {
+   "lid": "ugdebghz",
+   "lang": "python",
+   "block": 1,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "  File \"main.py\", line 1\r\n    ~~众所周知，只需要把大佬们的代码复制下来运行就行了。~~\r\n          ^\r\nSyntaxError: invalid character '，' (U+FF0C)\r\n"
+  },
+  {
+   "lid": "ugdebghz",
+   "lang": "python",
+   "block": 2,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "  File \"main.py\", line 1\r\n    重要的是 if 里的判断条件。\r\n                  ^\r\nSyntaxError: invalid character '。' (U+3002)\r\n"
+  },
+  {
+   "lid": "ugdebghz",
+   "lang": "python",
+   "block": 3,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "  File \"main.py\", line 1\r\n    然后要判断这三个数是否由 0，0，2，2，5，5，1，6 组成。\r\n                  ^\r\nSyntaxError: invalid character '，' (U+FF0C)\r\n"
+  },
+  {
+   "lid": "ugdebghz",
+   "lang": "python",
+   "block": 4,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "  File \"main.py\", line 1\r\n    ~~相信大家都能看懂。~~\r\n              ^\r\nSyntaxError: invalid character '。' (U+3002)\r\n"
+  }
+ ],
+ "tally": [
+  {
+   "value": "253",
+   "kind": "int",
+   "lids": [
+    "44igxldc",
+    "7032j2ku",
+    "3ucuf2qe",
+    "h8xl4fpy",
+    "mgceq229",
+    "ugdebghz"
+   ],
+   "votes": 6
+  }
+ ]
+}

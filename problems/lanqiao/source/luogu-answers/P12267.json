@@ -1,0 +1,41 @@
+{
+ "qid": "P12267",
+ "title": null,
+ "articles": 8,
+ "votedArticles": 2,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "17978112",
+   "kind": "int",
+   "lids": [
+    "vbjt3sws",
+    "7owhp4z6"
+   ],
+   "authors": [
+    "jsisonx",
+    "zhongchentao_"
+   ],
+   "tiers": [
+    3,
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "vbjt3sws",
+     "author": "zhongchentao_",
+     "tier": 3,
+     "text": "输出：$17978112$。"
+    },
+    {
+     "lid": "7owhp4z6",
+     "author": "jsisonx",
+     "tier": 1,
+     "text": "经过编程计算，答案为 $17978112$。"
+    }
+   ],
+   "votes": 2
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

@@ -1,0 +1,86 @@
+{
+ "qid": "P16282",
+ "runs": [
+  {
+   "lid": "dokid70o",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "4329564255776",
+   "kind": "int",
+   "stdout": "4329564255776",
+   "stderr": ""
+  },
+  {
+   "lid": "2o03pu9z",
+   "lang": "python",
+   "block": 0,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "timeout"
+  },
+  {
+   "lid": "2o03pu9z",
+   "lang": "python",
+   "block": 1,
+   "status": "ok",
+   "value": "134329564255776",
+   "kind": "int",
+   "stdout": "13\r\n4329564255776",
+   "stderr": ""
+  },
+  {
+   "lid": "j9vu2826",
+   "lang": "java",
+   "block": 0,
+   "status": "ok",
+   "value": "4329564255776",
+   "kind": "int",
+   "stdout": "4329564255776",
+   "stderr": ""
+  },
+  {
+   "lid": "1zb5hb0l",
+   "lang": "python",
+   "block": 0,
+   "status": "ok",
+   "value": "4329564255776",
+   "kind": "int",
+   "stdout": "4329564255776",
+   "stderr": ""
+  },
+  {
+   "lid": "aq6iwftf",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "4329564255776",
+   "kind": "int",
+   "stdout": "4329564255776",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "4329564255776",
+   "kind": "int",
+   "lids": [
+    "dokid70o",
+    "j9vu2826",
+    "1zb5hb0l",
+    "aq6iwftf"
+   ],
+   "votes": 4
+  },
+  {
+   "value": "134329564255776",
+   "kind": "int",
+   "lids": [
+    "2o03pu9z"
+   ],
+   "votes": 1
+  }
+ ]
+}

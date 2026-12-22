@@ -1,0 +1,99 @@
+{
+ "qid": "P12206",
+ "runs": [
+  {
+   "lid": "sr2mba6g",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "494",
+   "kind": "int",
+   "stdout": "494\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "xnmp23id",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "494",
+   "kind": "int",
+   "stdout": "494",
+   "stderr": ""
+  },
+  {
+   "lid": "rcxu7o5y",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "494",
+   "kind": "int",
+   "stdout": "494",
+   "stderr": ""
+  },
+  {
+   "lid": "mkwv12hc",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "494",
+   "kind": "int",
+   "stdout": "494",
+   "stderr": ""
+  },
+  {
+   "lid": "ujyzyihm",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "494",
+   "kind": "int",
+   "stdout": "494",
+   "stderr": ""
+  },
+  {
+   "lid": "ujyzyihm",
+   "lang": "python",
+   "block": 1,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "  File \"main.py\", line 7\r\n    i++\r\n       ^\r\nSyntaxError: invalid syntax\r\n"
+  },
+  {
+   "lid": "ip7zn2bq",
+   "lang": "python",
+   "block": 0,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "Traceback (most recent call last):\r\n  File \"C:\\Users\\21371\\Documents\\PYTTON\\Muzi0336.github.io\\.cache\\answer-run\\P12206-ip7zn2bq-0\\main.py\", line 1, in <module>\r\n    k += 1\r\n    ^\r\nNameError: name 'k'"
+  },
+  {
+   "lid": "ip7zn2bq",
+   "lang": "python",
+   "block": 2,
+   "status": "empty",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "494",
+   "kind": "int",
+   "lids": [
+    "sr2mba6g",
+    "xnmp23id",
+    "rcxu7o5y",
+    "mkwv12hc",
+    "ujyzyihm"
+   ],
+   "votes": 5
+  }
+ ]
+}

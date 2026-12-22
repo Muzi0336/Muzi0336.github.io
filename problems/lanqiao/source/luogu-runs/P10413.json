@@ -1,0 +1,47 @@
+{
+ "qid": "P10413",
+ "runs": [
+  {
+   "lid": "xj761n59",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "104",
+   "kind": "int",
+   "stdout": "104\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "uusfqhh3",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "104",
+   "kind": "int",
+   "stdout": "104",
+   "stderr": ""
+  },
+  {
+   "lid": "jlon8rqk",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "104",
+   "kind": "int",
+   "stdout": "104",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "104",
+   "kind": "int",
+   "lids": [
+    "xj761n59",
+    "uusfqhh3",
+    "jlon8rqk"
+   ],
+   "votes": 3
+  }
+ ]
+}

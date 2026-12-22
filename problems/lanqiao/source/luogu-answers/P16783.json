@@ -1,0 +1,63 @@
+{
+ "qid": "P16783",
+ "title": null,
+ "articles": 7,
+ "votedArticles": 3,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "891",
+   "kind": "int",
+   "lids": [
+    "pukozpui",
+    "s727ay6a"
+   ],
+   "authors": [
+    "EndeavourCHN",
+    "NoneOfTheAbove"
+   ],
+   "tiers": [
+    1,
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "pukozpui",
+     "author": "NoneOfTheAbove",
+     "tier": 1,
+     "text": "直接查表可以得到第 $2026,20260523,20262632$ 位分别是 $8,9,1$，所以答案是 $891$。"
+    },
+    {
+     "lid": "s727ay6a",
+     "author": "EndeavourCHN",
+     "tier": 1,
+     "text": "故答案为：$891$。"
+    }
+   ],
+   "votes": 2
+  },
+  {
+   "value": "257",
+   "kind": "int",
+   "lids": [
+    "wahucz0f"
+   ],
+   "authors": [
+    "_MsgNotFound_"
+   ],
+   "tiers": [
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "wahucz0f",
+     "author": "_MsgNotFound_",
+     "tier": 1,
+     "text": "现在，请你求出由这三个提取出的数字按顺序组成的三位整数 $\\overline{d_1 d_2 d_3}$ 的值。这里 $d_1$ 为百位数字（保证 $d_1$ 不为 $0$），$d_2$ 为十位数字，$d_3$ 为个位数字。例如，若提取出的三个数字分别为 $d_1=2, d_2=5, d_3=7$，则你应当提交的答案为 $257$。"
+    }
+   ],
+   "votes": 1
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

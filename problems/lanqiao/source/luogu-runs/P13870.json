@@ -1,0 +1,88 @@
+{
+ "qid": "P13870",
+ "runs": [
+  {
+   "lid": "ctc5k5lh",
+   "lang": "python",
+   "block": 0,
+   "status": "ok",
+   "value": "40480826628086",
+   "kind": "int",
+   "stdout": "40480826628086\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "ctc5k5lh",
+   "lang": "java",
+   "block": 1,
+   "status": "ok",
+   "value": "40480826628086",
+   "kind": "int",
+   "stdout": "40480826628086\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "ctc5k5lh",
+   "lang": "cpp",
+   "block": 2,
+   "status": "ok",
+   "value": "40480826628086",
+   "kind": "int",
+   "stdout": "40480826628086",
+   "stderr": ""
+  },
+  {
+   "lid": "gb6hum6s",
+   "lang": "python",
+   "block": 0,
+   "status": "ok",
+   "value": "40480826628086",
+   "kind": "int",
+   "stdout": "40480826628086\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "cibhi253",
+   "lang": "python",
+   "block": 0,
+   "status": "ok",
+   "value": "40480826628086",
+   "kind": "int",
+   "stdout": "40480826628086\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "cibhi253",
+   "lang": "java",
+   "block": 1,
+   "status": "ok",
+   "value": "40480826628086",
+   "kind": "int",
+   "stdout": "40480826628086",
+   "stderr": ""
+  },
+  {
+   "lid": "9s6cnk4s",
+   "lang": "python",
+   "block": 0,
+   "status": "ok",
+   "value": "40480826628086",
+   "kind": "int",
+   "stdout": "40480826628086\r\n",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "40480826628086",
+   "kind": "int",
+   "lids": [
+    "ctc5k5lh",
+    "gb6hum6s",
+    "cibhi253",
+    "9s6cnk4s"
+   ],
+   "votes": 4
+  }
+ ]
+}

@@ -13,6 +13,12 @@ try {
   const errors = [];
   p.on('pageerror', (e) => errors.push(e.message));
   p.setDefaultTimeout(15000);
+  // 本脚本覆盖旧单样例运行链路与练习台通用交互（主题/记录/筛选/AI/移动端/导入导出/题解）；
+  // 逐测试点分点评测由 browser-judge.mjs 独立覆盖。拦截蓝桥 judge 分片（返回空脚本），强制
+  // verify() 回退到旧单运行路径，避免 3351 等已接入分点的题被 JudgePanel 接管而找不到旧结果文案。
+  await p.route('**/problems/lanqiao/data/judge/*.js', (route) =>
+    route.fulfill({ status: 204, contentType: 'text/javascript', body: '' }),
+  );
   const btn = (name) => p.getByRole('button', { name, exact: true });
   const shot = (name) => p.screenshot({ path: `../.cache/screenshots/practice-${name}.png` });
   const path = '/problems/lanqiao/problem.html?id=3351';
@@ -97,6 +103,8 @@ try {
   await ed.waitFor();
   await p.locator('.cm-content').getByText(/max/).first().waitFor();
   await shot('desktop');
+  // 重载后语言按赛道默认预选（3351 默认 C++），本段 Python 停止/超时/截断用例需显式切到 Python。
+  await p.getByLabel('编写语言').selectOption('python');
   await ed.fill('while True: pass');
   await btn('运行').click();
   await btn('停止').click();
@@ -384,6 +392,9 @@ print(max(0, y - x + 1))
     reducedMotion: 'reduce',
   });
   mobile.on('pageerror', (e) => errors.push(e.message));
+  await mobile.route('**/problems/lanqiao/data/judge/*.js', (route) =>
+    route.fulfill({ status: 204, contentType: 'text/javascript', body: '' }),
+  );
   await mobile.route('https://wandbox.org/api/list.json', (route) =>
     route.fulfill({ json: [{ name: 'gcc-13.2.0', version: '13.2.0', language: 'C++' }] }),
   );

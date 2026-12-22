@@ -1,0 +1,69 @@
+{
+ "qid": "P16290",
+ "title": "间歇性发射",
+ "answer": "98765445405960",
+ "confidence": "cross-run",
+ "votes": 6,
+ "text": {
+  "value": "1oplus",
+  "votes": 1,
+  "candidates": 2,
+  "lids": [
+   "z52mwadk"
+  ]
+ },
+ "run": {
+  "value": "98765445405960",
+  "votes": 6,
+  "runs": 9,
+  "ok": 6,
+  "lids": [
+   "7pidu606",
+   "c7uv2bju",
+   "z52mwadk",
+   "9vnvq3c6",
+   "yus1wa33",
+   "8ieb1x35"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "7pidu606",
+   "title": "题解：P16290 [蓝桥杯 2026 省 Java A 组] 间歇性发射",
+   "author": "Dr_KC_Haus",
+   "url": "https://www.luogu.com.cn/article/7pidu606"
+  },
+  {
+   "lid": "c7uv2bju",
+   "title": "题解：P16290 [蓝桥杯 2026 省 Java A 组] 间歇性发射",
+   "author": "fdd1_",
+   "url": "https://www.luogu.com.cn/article/c7uv2bju"
+  },
+  {
+   "lid": "z52mwadk",
+   "title": "P16290 [蓝桥杯 2026 省 Java A 组] 间歇性发射 解题报告",
+   "author": "_mi_ka_",
+   "url": "https://www.luogu.com.cn/article/z52mwadk"
+  },
+  {
+   "lid": "9vnvq3c6",
+   "title": "题解：P16290 [蓝桥杯 2026 省 Java A 组] 间歇性发射",
+   "author": "zheco68",
+   "url": "https://www.luogu.com.cn/article/9vnvq3c6"
+  },
+  {
+   "lid": "yus1wa33",
+   "title": "题解：P16290 [蓝桥杯 2026 省 Java A 组] 间歇性发射",
+   "author": "Dxdongxun",
+   "url": "https://www.luogu.com.cn/article/yus1wa33"
+  },
+  {
+   "lid": "8ieb1x35",
+   "title": "题解：P16290 [蓝桥杯 2026 省 Java A 组] 间歇性发射",
+   "author": "zhunbeihaolema",
+   "url": "https://www.luogu.com.cn/article/8ieb1x35"
+  }
+ ],
+ "note": "文本异议 1oplus(1 篇) vs 运行 98765445405960(6 篇)，取运行多数",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

@@ -1,0 +1,60 @@
+{
+ "qid": "P12171",
+ "title": "最长字符串",
+ "answer": "afplcu",
+ "confidence": "verified-cross",
+ "votes": 5,
+ "text": {
+  "value": null,
+  "votes": 0,
+  "candidates": 0,
+  "lids": []
+ },
+ "run": {
+  "value": "afplcu",
+  "votes": 5,
+  "runs": 7,
+  "ok": 7,
+  "lids": [
+   "2uqyvms8",
+   "mxnqkirp",
+   "17v9gqrq",
+   "7n26lcgx",
+   "2ehbg5gl"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "2uqyvms8",
+   "title": "题解：P12171 [蓝桥杯 2025 省 Python B] 最长字符串",
+   "author": "SegmentSplay",
+   "url": "https://www.luogu.com.cn/article/2uqyvms8"
+  },
+  {
+   "lid": "mxnqkirp",
+   "title": "题解：P12171 [蓝桥杯 2025 省 Python B] 最长字符串",
+   "author": "HuangRuibo",
+   "url": "https://www.luogu.com.cn/article/mxnqkirp"
+  },
+  {
+   "lid": "17v9gqrq",
+   "title": "题解：P12171 [蓝桥杯 2025 省 Python B] 最长字符串",
+   "author": "ABCD789",
+   "url": "https://www.luogu.com.cn/article/17v9gqrq"
+  },
+  {
+   "lid": "7n26lcgx",
+   "title": "题解：P12171 [蓝桥杯 2025 省 Python B] 最长字符串",
+   "author": "Zzy31415926",
+   "url": "https://www.luogu.com.cn/article/7n26lcgx"
+  },
+  {
+   "lid": "2ehbg5gl",
+   "title": "题解：P12171 [蓝桥杯 2025 省 Python B] 最长字符串",
+   "author": "_Shine",
+   "url": "https://www.luogu.com.cn/article/2ehbg5gl"
+  }
+ ],
+ "note": "仅运行通道 5 篇程序输出一致",
+ "updatedAt": "2026-12-22T02:27:14+08:00"
+}

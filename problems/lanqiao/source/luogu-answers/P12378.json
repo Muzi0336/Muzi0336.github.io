@@ -1,0 +1,41 @@
+{
+ "qid": "P12378",
+ "title": null,
+ "articles": 3,
+ "votedArticles": 2,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "682425",
+   "kind": "int",
+   "lids": [
+    "umr7tmkn",
+    "ksifmowv"
+   ],
+   "authors": [
+    "JIN_LONG",
+    "Little_Cart"
+   ],
+   "tiers": [
+    1,
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "umr7tmkn",
+     "author": "JIN_LONG",
+     "tier": 1,
+     "text": "代码打完后可以得到答案为 $682425$。"
+    },
+    {
+     "lid": "ksifmowv",
+     "author": "Little_Cart",
+     "tier": 1,
+     "text": "综上，答案为 $682425$。"
+    }
+   ],
+   "votes": 2
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

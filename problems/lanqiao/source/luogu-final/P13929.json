@@ -1,0 +1,78 @@
+{
+ "qid": "P13929",
+ "title": "山",
+ "answer": "3138",
+ "confidence": "verified-cross",
+ "votes": 10,
+ "text": {
+  "value": "3138",
+  "votes": 4,
+  "candidates": 2,
+  "lids": [
+   "hyjafga1",
+   "zsg4u40d",
+   "r4n9rnbd",
+   "7bf5nmon"
+  ]
+ },
+ "run": {
+  "value": "3138",
+  "votes": 6,
+  "runs": 9,
+  "ok": 6,
+  "lids": [
+   "46ccgv9r",
+   "hyjafga1",
+   "zsg4u40d",
+   "qm0krqbw",
+   "7bf5nmon",
+   "khy2rgwo"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "46ccgv9r",
+   "title": "题解：P13929 [蓝桥杯 2022 省 Java B] 山",
+   "author": "langlang_",
+   "url": "https://www.luogu.com.cn/article/46ccgv9r"
+  },
+  {
+   "lid": "hyjafga1",
+   "title": "题解：P13929 [蓝桥杯 2022 省 Java B] 山",
+   "author": "libu2333",
+   "url": "https://www.luogu.com.cn/article/hyjafga1"
+  },
+  {
+   "lid": "zsg4u40d",
+   "title": "题解：P13929 [蓝桥杯 2022 省 Java B] 山",
+   "author": "Velleity",
+   "url": "https://www.luogu.com.cn/article/zsg4u40d"
+  },
+  {
+   "lid": "qm0krqbw",
+   "title": "题解：P13929 [蓝桥杯 2022 省 Java B] 山",
+   "author": "xiaowenxu_qwq",
+   "url": "https://www.luogu.com.cn/article/qm0krqbw"
+  },
+  {
+   "lid": "r4n9rnbd",
+   "title": "题解：P13929 [蓝桥杯 2022 省 Java B] 山",
+   "author": "Violet_Eternal",
+   "url": "https://www.luogu.com.cn/article/r4n9rnbd"
+  },
+  {
+   "lid": "7bf5nmon",
+   "title": "题解：P13929 [蓝桥杯 2022 省 Java B] 山",
+   "author": "Ethan_sun",
+   "url": "https://www.luogu.com.cn/article/7bf5nmon"
+  },
+  {
+   "lid": "khy2rgwo",
+   "title": "题解：P13929 [蓝桥杯 2022 省 Java B] 山",
+   "author": "Fennec",
+   "url": "https://www.luogu.com.cn/article/khy2rgwo"
+  }
+ ],
+ "note": "文本明写 4 篇 + 程序 stdout 6 篇一致",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

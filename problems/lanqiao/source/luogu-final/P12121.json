@@ -1,0 +1,81 @@
+{
+ "qid": "P12121",
+ "title": "进制",
+ "answer": "32",
+ "confidence": "verified-cross",
+ "votes": 8,
+ "text": {
+  "value": null,
+  "votes": 0,
+  "candidates": 0,
+  "lids": []
+ },
+ "run": {
+  "value": "32",
+  "votes": 8,
+  "runs": 13,
+  "ok": 10,
+  "lids": [
+   "ikegirjx",
+   "052z1tb7",
+   "pbh7tolg",
+   "dczcpty8",
+   "x7t76mri",
+   "czwxbeud",
+   "3loh4eww",
+   "d3r8cwtx"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "ikegirjx",
+   "title": "题解：P12121 [蓝桥杯 2024 省 B 第二场] 进制",
+   "author": "guojia2824",
+   "url": "https://www.luogu.com.cn/article/ikegirjx"
+  },
+  {
+   "lid": "052z1tb7",
+   "title": "题解：P12121 [蓝桥杯 2024 省 B 第二场] 进制",
+   "author": "Aurelia_Veil",
+   "url": "https://www.luogu.com.cn/article/052z1tb7"
+  },
+  {
+   "lid": "pbh7tolg",
+   "title": "题解：P12121 [蓝桥杯 2024 省 B 第二场] 进制",
+   "author": "langlang_",
+   "url": "https://www.luogu.com.cn/article/pbh7tolg"
+  },
+  {
+   "lid": "dczcpty8",
+   "title": "题解：P12121 [蓝桥杯 2024 省 B 第二场] 进制",
+   "author": "许卿安",
+   "url": "https://www.luogu.com.cn/article/dczcpty8"
+  },
+  {
+   "lid": "x7t76mri",
+   "title": "题解：P12121 [蓝桥杯 2024 省 B 第二场] 进制",
+   "author": "XsIeEiKcEk",
+   "url": "https://www.luogu.com.cn/article/x7t76mri"
+  },
+  {
+   "lid": "czwxbeud",
+   "title": "题解：P12121 [蓝桥杯 2024 省 B 第二场] 进制",
+   "author": "Ddun_mt19937",
+   "url": "https://www.luogu.com.cn/article/czwxbeud"
+  },
+  {
+   "lid": "3loh4eww",
+   "title": "题解：P12121 [蓝桥杯 2024 省 B 第二场] 进制",
+   "author": "zhangzirui66",
+   "url": "https://www.luogu.com.cn/article/3loh4eww"
+  },
+  {
+   "lid": "d3r8cwtx",
+   "title": "题解：P12121 [蓝桥杯 2024 省 B 第二场] 进制",
+   "author": "_Fireflies_",
+   "url": "https://www.luogu.com.cn/article/d3r8cwtx"
+  }
+ ],
+ "note": "仅运行通道 8 篇程序输出一致",
+ "updatedAt": "2026-12-22T02:27:14+08:00"
+}

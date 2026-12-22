@@ -1,0 +1,36 @@
+{
+ "qid": "P10898",
+ "runs": [
+  {
+   "lid": "1ranimya",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "5435122",
+   "kind": "int",
+   "stdout": "5435122",
+   "stderr": ""
+  },
+  {
+   "lid": "euhezu29",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "5435122",
+   "kind": "int",
+   "stdout": "5435122",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "5435122",
+   "kind": "int",
+   "lids": [
+    "1ranimya",
+    "euhezu29"
+   ],
+   "votes": 2
+  }
+ ]
+}

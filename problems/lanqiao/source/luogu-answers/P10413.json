@@ -1,0 +1,41 @@
+{
+ "qid": "P10413",
+ "title": null,
+ "articles": 4,
+ "votedArticles": 2,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "104",
+   "kind": "int",
+   "lids": [
+    "xj761n59",
+    "uusfqhh3"
+   ],
+   "authors": [
+    "ImmatureDreamer",
+    "wangbinfeng"
+   ],
+   "tiers": [
+    1,
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "xj761n59",
+     "author": "ImmatureDreamer",
+     "tier": 1,
+     "text": "答案为 $104$，直接提交即可。"
+    },
+    {
+     "lid": "uusfqhh3",
+     "author": "wangbinfeng",
+     "tier": 1,
+     "text": "组合数和卡特兰数的计算可以使用预处理，不要忘记对 $2023$ 取余，代码如下，答案为 `104`。"
+    }
+   ],
+   "votes": 2
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

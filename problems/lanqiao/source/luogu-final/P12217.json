@@ -1,0 +1,62 @@
+{
+ "qid": "P12217",
+ "title": "逆元",
+ "answer": "1307261675",
+ "confidence": "verified-cross",
+ "votes": 6,
+ "text": {
+  "value": "1307261675",
+  "votes": 3,
+  "candidates": 1,
+  "lids": [
+   "kduux9ed",
+   "5n8w6e9q",
+   "3ql56k16"
+  ]
+ },
+ "run": {
+  "value": "1307261675",
+  "votes": 3,
+  "runs": 9,
+  "ok": 3,
+  "lids": [
+   "kduux9ed",
+   "8h4xnpwp",
+   "gxuynvgc"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "kduux9ed",
+   "title": "P12217 [蓝桥杯 2023 国 Java B] 逆元 题解",
+   "author": "EasonLIkeMath",
+   "url": "https://www.luogu.com.cn/article/kduux9ed"
+  },
+  {
+   "lid": "5n8w6e9q",
+   "title": "题解：P12217 [蓝桥杯 2023 国 Java B] 逆元",
+   "author": "langmouren",
+   "url": "https://www.luogu.com.cn/article/5n8w6e9q"
+  },
+  {
+   "lid": "8h4xnpwp",
+   "title": "题解：P12217 [蓝桥杯 2023 国 Java B] 逆元",
+   "author": "yanmingqian",
+   "url": "https://www.luogu.com.cn/article/8h4xnpwp"
+  },
+  {
+   "lid": "gxuynvgc",
+   "title": "题解：P12217 [蓝桥杯 2023 国 Java B] 逆元",
+   "author": "JIN_LONG",
+   "url": "https://www.luogu.com.cn/article/gxuynvgc"
+  },
+  {
+   "lid": "3ql56k16",
+   "title": "题解：P12217 [蓝桥杯 2023 国 Java B] 逆元",
+   "author": "Jayzx",
+   "url": "https://www.luogu.com.cn/article/3ql56k16"
+  }
+ ],
+ "note": "文本明写 3 篇 + 程序 stdout 3 篇一致",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

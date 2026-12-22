@@ -1,0 +1,32 @@
+{
+ "qid": "P12206",
+ "title": null,
+ "articles": 6,
+ "votedArticles": 1,
+ "status": "single",
+ "candidates": [
+  {
+   "value": "494",
+   "kind": "int",
+   "lids": [
+    "sr2mba6g"
+   ],
+   "authors": [
+    "Ddun_mt19937"
+   ],
+   "tiers": [
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "sr2mba6g",
+     "author": "Ddun_mt19937",
+     "tier": 1,
+     "text": "知道这些我们可以计算了，题目转换为求出最大的解使得 $20230610\\le\\displaystyle \\sum_{i=1}^{n}\\dfrac{i(i+1)}{2}$，不过我不会，所以暴力枚举。设 $n=20230610,m=0,ans=0$，每次让 $m=m+\\dfrac{ans(ams+1)}{2}$，如果 $m>n$ 说明不够建 $ans$ 层，输出 $ans-1$。接着让 $ans$ 加"
+    }
+   ],
+   "votes": 1
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

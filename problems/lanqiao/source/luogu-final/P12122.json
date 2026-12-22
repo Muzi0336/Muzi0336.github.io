@@ -1,0 +1,83 @@
+{
+ "qid": "P12122",
+ "title": "逆序对期望",
+ "answer": "65.33",
+ "confidence": "verified-cross",
+ "votes": 9,
+ "text": {
+  "value": "65.33",
+  "votes": 1,
+  "candidates": 1,
+  "lids": [
+   "sji6lxjb"
+  ]
+ },
+ "run": {
+  "value": "65.33",
+  "votes": 8,
+  "runs": 12,
+  "ok": 12,
+  "lids": [
+   "sgv4u1q3",
+   "5e113nl8",
+   "0fli9lg4",
+   "sji6lxjb",
+   "8x0wqp36",
+   "tpdtw0d1",
+   "jyrrs9tu",
+   "lnizo9r0"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "sgv4u1q3",
+   "title": "题解：P12122 [蓝桥杯 2024 省 B 第二场] 逆序对期望",
+   "author": "yanmingqian",
+   "url": "https://www.luogu.com.cn/article/sgv4u1q3"
+  },
+  {
+   "lid": "5e113nl8",
+   "title": "题解：P12122 [蓝桥杯 2024 省 B 第二场] 逆序对期望",
+   "author": "_Z_YX_",
+   "url": "https://www.luogu.com.cn/article/5e113nl8"
+  },
+  {
+   "lid": "0fli9lg4",
+   "title": "题解：P12122 [蓝桥杯 2024 省 B 第二场] 逆序对期望",
+   "author": "Ma_Zeshu",
+   "url": "https://www.luogu.com.cn/article/0fli9lg4"
+  },
+  {
+   "lid": "sji6lxjb",
+   "title": "题解：P12122 [蓝桥杯 2024 省 B 第二场] 逆序对期望",
+   "author": "Charles_with_wkc",
+   "url": "https://www.luogu.com.cn/article/sji6lxjb"
+  },
+  {
+   "lid": "8x0wqp36",
+   "title": "题解：P12122 [蓝桥杯 2024 省 B 第二场] 逆序对期望",
+   "author": "Lyte_Mos",
+   "url": "https://www.luogu.com.cn/article/8x0wqp36"
+  },
+  {
+   "lid": "tpdtw0d1",
+   "title": "题解：P12122 [蓝桥杯 2024 省 B 第二场] 逆序对期望",
+   "author": "lczhouzihao",
+   "url": "https://www.luogu.com.cn/article/tpdtw0d1"
+  },
+  {
+   "lid": "jyrrs9tu",
+   "title": "题解：P12122 [蓝桥杯 2024 省 B 第二场] 逆序对期望",
+   "author": "syy999",
+   "url": "https://www.luogu.com.cn/article/jyrrs9tu"
+  },
+  {
+   "lid": "lnizo9r0",
+   "title": "题解：P12122 [蓝桥杯 2024 省 B 第二场] 逆序对期望",
+   "author": "yhqajj",
+   "url": "https://www.luogu.com.cn/article/lnizo9r0"
+  }
+ ],
+ "note": "文本明写 1 篇 + 程序 stdout 8 篇一致",
+ "updatedAt": "2026-12-22T02:27:14+08:00"
+}

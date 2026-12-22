@@ -1,0 +1,36 @@
+{
+ "qid": "P11041",
+ "runs": [
+  {
+   "lid": "gyawfdbq",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "2429042904288",
+   "kind": "int",
+   "stdout": "2429042904288",
+   "stderr": ""
+  },
+  {
+   "lid": "jb86cvyk",
+   "lang": "java",
+   "block": 0,
+   "status": "ok",
+   "value": "2429042904288",
+   "kind": "int",
+   "stdout": "2429042904288\r\n",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "2429042904288",
+   "kind": "int",
+   "lids": [
+    "gyawfdbq",
+    "jb86cvyk"
+   ],
+   "votes": 2
+  }
+ ]
+}

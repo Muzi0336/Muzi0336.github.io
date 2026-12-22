@@ -1,0 +1,68 @@
+{
+ "qid": "P16224",
+ "runs": [
+  {
+   "lid": "titgbb8z",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "2251799847239679",
+   "kind": "int",
+   "stdout": "2251799847239679",
+   "stderr": ""
+  },
+  {
+   "lid": "ugvm92rr",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "2251799847239679",
+   "kind": "int",
+   "stdout": "2251799847239679",
+   "stderr": ""
+  },
+  {
+   "lid": "rwzlfnuy",
+   "lang": "python",
+   "block": 0,
+   "status": "empty",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": ""
+  },
+  {
+   "lid": "rwzlfnuy",
+   "lang": "cpp",
+   "block": 1,
+   "status": "ok",
+   "value": "2251799847239679",
+   "kind": "int",
+   "stdout": "2251799847239679",
+   "stderr": ""
+  },
+  {
+   "lid": "nqvzeonl",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "2251799847239679",
+   "kind": "int",
+   "stdout": "2251799847239679\r\n",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "2251799847239679",
+   "kind": "int",
+   "lids": [
+    "titgbb8z",
+    "ugvm92rr",
+    "rwzlfnuy",
+    "nqvzeonl"
+   ],
+   "votes": 4
+  }
+ ]
+}

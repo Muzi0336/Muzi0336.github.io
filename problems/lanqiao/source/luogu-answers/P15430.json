@@ -1,0 +1,32 @@
+{
+ "qid": "P15430",
+ "title": null,
+ "articles": 4,
+ "votedArticles": 1,
+ "status": "single",
+ "candidates": [
+  {
+   "value": "2048288",
+   "kind": "int",
+   "lids": [
+    "cw0s0dfi"
+   ],
+   "authors": [
+    "Rainbow_0124"
+   ],
+   "tiers": [
+    2
+   ],
+   "evidence": [
+    {
+     "lid": "cw0s0dfi",
+     "author": "Rainbow_0124",
+     "tier": 2,
+     "text": "最终的输出结果为 `2048288`。"
+    }
+   ],
+   "votes": 1
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

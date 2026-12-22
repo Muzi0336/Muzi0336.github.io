@@ -1,0 +1,32 @@
+{
+ "qid": "P12122",
+ "title": null,
+ "articles": 8,
+ "votedArticles": 1,
+ "status": "single",
+ "candidates": [
+  {
+   "value": "65.33",
+   "kind": "float",
+   "lids": [
+    "sji6lxjb"
+   ],
+   "authors": [
+    "Charles_with_wkc"
+   ],
+   "tiers": [
+    3
+   ],
+   "evidence": [
+    {
+     "lid": "sji6lxjb",
+     "author": "Charles_with_wkc",
+     "tier": 3,
+     "text": "当然，本题可以直接输出。这个代码就不阐述了，直接输出 $65.33$。"
+    }
+   ],
+   "votes": 1
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

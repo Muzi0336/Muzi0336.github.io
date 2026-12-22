@@ -1,0 +1,32 @@
+{
+ "qid": "P12337",
+ "title": null,
+ "articles": 6,
+ "votedArticles": 1,
+ "status": "single",
+ "candidates": [
+  {
+   "value": "200",
+   "kind": "int",
+   "lids": [
+    "kgn9p5u4"
+   ],
+   "authors": [
+    "AFO_Lzx"
+   ],
+   "tiers": [
+    3
+   ],
+   "evidence": [
+    {
+     "lid": "kgn9p5u4",
+     "author": "AFO_Lzx",
+     "tier": 3,
+     "text": "设大箱子的体积为 $V_1$，小箱子的体积为 $V_2$，则根据体积公式可得：可以放下 $\\dfrac{V_1}{V_2}=\\dfrac{200 \\times 250 \\times 240}{30 \\times 40 \\times 50} = 200$ 个小箱子，代码特别简单，输出 $200$ 即可。"
+    }
+   ],
+   "votes": 1
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

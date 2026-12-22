@@ -1,0 +1,56 @@
+{
+ "qid": "P12869",
+ "title": null,
+ "articles": 9,
+ "votedArticles": 5,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "93816892",
+   "kind": "int",
+   "lids": [
+    "e287duc2",
+    "jmz1pt75",
+    "rynglfug",
+    "gq11xepx",
+    "7u8zp7a1"
+   ],
+   "authors": [
+    "SuyctidohanQ",
+    "_WCW_",
+    "longyitongxue",
+    "ziyaojia",
+    "违规用户名968688"
+   ],
+   "tiers": [
+    1,
+    2,
+    1,
+    1,
+    2
+   ],
+   "evidence": [
+    {
+     "lid": "e287duc2",
+     "author": "SuyctidohanQ",
+     "tier": 1,
+     "text": "运行可得答案为 $93816892$。"
+    },
+    {
+     "lid": "jmz1pt75",
+     "author": "_WCW_",
+     "tier": 2,
+     "text": "等待几分钟后，可以得到输出结果是 $93816892$，直接输出就可以。"
+    },
+    {
+     "lid": "rynglfug",
+     "author": "违规用户名968688",
+     "tier": 1,
+     "text": "最后答案是 $93816892$，输出即可。"
+    }
+   ],
+   "votes": 5
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

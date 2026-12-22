@@ -1,0 +1,36 @@
+{
+ "qid": "P12378",
+ "runs": [
+  {
+   "lid": "s14azwe5",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "682425",
+   "kind": "int",
+   "stdout": "682425",
+   "stderr": ""
+  },
+  {
+   "lid": "ksifmowv",
+   "lang": "python",
+   "block": 0,
+   "status": "ok",
+   "value": "682425",
+   "kind": "int",
+   "stdout": "682425\r\n",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "682425",
+   "kind": "int",
+   "lids": [
+    "s14azwe5",
+    "ksifmowv"
+   ],
+   "votes": 2
+  }
+ ]
+}

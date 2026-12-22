@@ -1,0 +1,41 @@
+{
+ "qid": "P12162",
+ "title": null,
+ "articles": 10,
+ "votedArticles": 2,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "40500",
+   "kind": "int",
+   "lids": [
+    "l97y0djo",
+    "sb8j3032"
+   ],
+   "authors": [
+    "jcf666",
+    "xingshuyan000"
+   ],
+   "tiers": [
+    1,
+    2
+   ],
+   "evidence": [
+    {
+     "lid": "l97y0djo",
+     "author": "jcf666",
+     "tier": 1,
+     "text": "最后得到答案为 `40500`。"
+    },
+    {
+     "lid": "sb8j3032",
+     "author": "xingshuyan000",
+     "tier": 2,
+     "text": "这样，输出结果是 $40500$，提交一下，确实是这个数。所以，这道题我们就做完了。"
+    }
+   ],
+   "votes": 2
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

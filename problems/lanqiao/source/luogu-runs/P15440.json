@@ -1,0 +1,77 @@
+{
+ "qid": "P15440",
+ "runs": [
+  {
+   "lid": "vcg3j2m4",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "125793683",
+   "kind": "int",
+   "stdout": "125793683",
+   "stderr": ""
+  },
+  {
+   "lid": "vcg3j2m4",
+   "lang": "cpp",
+   "block": 1,
+   "status": "ok",
+   "value": "125793683",
+   "kind": "int",
+   "stdout": "125793683",
+   "stderr": ""
+  },
+  {
+   "lid": "epusbmbn",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "125793683",
+   "kind": "int",
+   "stdout": "125793683",
+   "stderr": ""
+  },
+  {
+   "lid": "nbjkczp8",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "125793683",
+   "kind": "int",
+   "stdout": "125793683\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "nbjkczp8",
+   "lang": "python",
+   "block": 1,
+   "status": "ok",
+   "value": "125793683",
+   "kind": "int",
+   "stdout": "125793683\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "0fbcgbh0",
+   "lang": "python",
+   "block": 0,
+   "status": "empty",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "125793683",
+   "kind": "int",
+   "lids": [
+    "vcg3j2m4",
+    "epusbmbn",
+    "nbjkczp8"
+   ],
+   "votes": 3
+  }
+ ]
+}

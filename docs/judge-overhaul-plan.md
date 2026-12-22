@@ -2,7 +2,7 @@
 
 - 生成日期：2026-12-21
 - 工作分支：`feat/judge-scoring`（从 `main` 切出）
-- 状态：**阶段 0–4 已完成并提交（`2e522b7`、`c45ae1f`）；阶段 5a/5b（编程题分点数据管线）已完成并通过验收（948 分片 / 1030 点 / 覆盖率 68.1%，`check_judge.py` 全绿、Python 单测 19/19、前端 judge 单测 40/40）；阶段 5c 答案管线 + C5 前端已完成：结果填空 258 分片（254 verified-run + 2 single-run + 2 manual，边缘 11 题已本地闭环）+ 代码补全 77 分片（增量 B 回填编译运行核验后：fill-verified 58 / fill-cross 5 / fill-single 5 / fill-conflict 9；组级 verified 74、compiled-stdin 12、compile-failed 4、missing-slot 5、compiled 3），共 335 分片 / 1398 来源、覆盖率 77.4%，`check_answers.py` 全绿、Python 单测 49/49、answer 前端单测 10/10、`npm run check` 0 错误、`npm run build` 284 页；5a/5b/5c 工作区改动尚未提交；C2 补抓（88 题，需 cookie）、code-fill 剩余 7 题（6 无候选 + lq494 无源）与阶段 6–7 待进行**（分支 `feat/judge-scoring`，未 push、未合并 main）
+- 状态：**阶段 0–4 已完成并提交（`2e522b7`、`c45ae1f`）；阶段 5a/5b（编程题分点数据管线）已完成并通过验收（948 分片 / 1030 点 / 覆盖率 68.1%，`check_judge.py` 全绿、Python 单测 19/19、前端 judge 单测 40/40）；阶段 5c 答案管线 + C5 前端已完成：结果填空 **346/346 全覆盖**（254 verified-run + 80 verified-cross + 2 single-run + 4 single-cross + 4 cross-run + 2 manual）+ 代码补全 77 分片（增量 B 回填编译运行核验后：fill-verified 58 / fill-cross 5 / fill-single 5 / fill-conflict 9；组级 verified 74、compiled-stdin 12、compile-failed 4、missing-slot 5、compiled 3），共 **423 分片 / 1856 来源、覆盖率 97.7%**，`check_answers.py` 全绿、Python 单测 49/49、answer 前端单测 10/10、`npm run check` 0 错误、`npm run build` 284 页；阶段 5a/5b/5c 已提交（`f88a494`）；阶段 6 测试与质量已完成并通过全量验收（web 109/109、根 227/221/6skip、Python 49+19、check_answers 423/1856/97.7%（C2 前 335/1398/77.4%）、check_judge 948/1030/68.1%、archive 73/201/201、npm check 0 错、build 284 页、test:browser 5 脚本全绿），本轮 4 个 `web/tests/` 文件 + 本计划文档改动待沐子确认后提交；~~C2 补抓（88 题，需 cookie）~~ 已完成（洛谷专栏通道，结果填空 346/346）、code-fill 剩余 7 题（6 无候选 + lq494 无源）与阶段 7 待进行**（分支 `feat/judge-scoring`，未 push、未合并 main）
 - 负责人：沐子（决策/验收）＋ 豆包（执行/汇报）
 - 汇报机制：**每完成一个阶段 → 跑该阶段验收清单 → 向沐子汇报 → 收到「同意」后才进入下一阶段**；未获同意不跨阶段推进。
 
@@ -292,9 +292,9 @@ node --test web/tests/judge-engine.test.mjs
 
 - **C1 盘点（只读）**：346 道结果填空中 258 题本地有题解匹配（74.6%、共 1328 篇），88 题无匹配（多为 P/洛谷源，本地 sol 索引无 P 键）。
 - **C3/C4 管线（正式脚本）**：`problems/lanqiao/source/build/build_answers.py` 串联「题解代码提取（围栏优先，Dotcpp 无围栏 best-effort）→ 无 stdin 检测（`input(`/`sys.stdin`/`cin>>`/`scanf(`/`.nextInt(` 等真实读取调用）→ 本地编译运行（Python 3.13 / g++ / gcc / javac，Java 统一剥 package、改 `public class Main`）→ 答案归一化分组聚合」。≥2 个不同 `(source,aid)` 成功运行一致落 `verified-run`；仅 1 源落 `single-run`；多答案冲突且最高频 <60% 落 `conflict` 不写盘。Windows 超时用 `Popen + taskkill /F /T /PID` 杀整棵进程树（修复 Java 死循环残留 JVM）；已存在管线分片默认幂等跳过，`--refresh` 强制重建，`manual/authorized` 分片始终保护。配套 `check_answers.py`（schema/来源/catalog/覆盖率）与 `test_build_answers.py`（19/19）。
-- **数据成果（2026-12-22 收口）**：**335 个答案分片 + `catalog.js`（335 条）、1398 条来源记录**；结果填空 258（verified-run 254 / single-run 2 / manual 2），代码补全 77（增量 B 后 fill-verified 58 / fill-cross 5 / fill-single 5 / fill-conflict 9；组级 verified 74 / compiled-stdin 12 / compile-failed 4 / missing-slot 5 / compiled 3）；结果填空口径 258/346=74.6%、代码补全口径 77/84、全题型口径 335/433=77.4%。边缘 11 题（3 conflict：lq2204/lq676/lq817；3 no_run：lq2410/lq621/lq805；5 single：lq1065/lq1631/lq2205/lq602/lq647）已全部本地闭环（lq676=36、lq817=206 为独立复算 + 多源佐证的 manual；lq1065 复核=16520，推翻旧记忆“4”）。未覆盖：88 no_sol（C2）、code-fill 6 题整题无候选 + lq494 无本地题解。抽查 lq708「猜字母」=q（5 源四语言）、lq737「汉诺塔」=2^64−1（Python 无溢出同值，排除溢出误输出）、lq717「黄金连分数」=高精度黄金比例小数（4 源），均被跨语言多源运行证实为真题真实形态。
+- **数据成果（2026-12-22 C2 收口）**：**423 个答案分片 + `catalog.js`（423 条）、1856 条来源记录**；结果填空 **346/346 全覆盖**（verified-run 254 / verified-cross 80 / single-run 2 / single-cross 4 / cross-run 4 / manual 2），代码补全 77（fill-verified 58 / fill-cross 5 / fill-single 5 / fill-conflict 9；组级 verified 74 / compiled-stdin 12 / compile-failed 4 / missing-slot 5 / compiled 3）；结果填空口径 346/346=100%、代码补全口径 77/84、全题型口径 423/433=97.7%。C2 通道：洛谷专栏文章（`article?keyword=P####` → `article/<lid>`，无需登录）+ 本地跑通题解程序 + 自算核验器 + 人工核录网页来源；87/88 题有题解（622 篇），81 题 ≥2 篇运行结果一致，4 题改以运行结果为准并记录文本异议（P16290/P16297/P16793/P16794），3 题为单源（P10385/P10899 等）。**P10413 自算首版 686 为错解**（漏“任选偶数点集”加权），修正为 104，确立“自算只做第三票”原则。未覆盖：code-fill 6 题整题无候选 + lq494 无本地题解、选择 1、兜底填空 2。
 - **C5 前端**：`web/src/data/answers/{types,schema,load}.ts`（懒加载 `window.LQ_ANSWER_<id>` 与 `LQ_ANSWER_CATALOG`，校验失败静默 undefined）；`web/src/components/AnswerReference.vue`（verified 绿色「多源运行核验」、single-run 琥珀「单源运行参考」警示、来源链接列表、一键复制、折叠、非官方声明）；`PracticeDesk.vue` 在结果填空区挂载（不破坏 `lq.answer.<id>` 本地作答与错题本）；`web/scripts/compat.mjs` 构建同步 answers 到站点产物；`web/tests/answer-schema.test.mjs` 7/7。`npm run check` 0 错误；`npm test` 104 pass / 2 fail（仅两个既有失败：practice 计数 49≠151、bluebridge-course/practice.html 缺失，与本任务无关）；browser E2E 验证 lq1018（563/5 源）、lq647（single 警示）与折叠交互，无页面 JS 错误。
-- **待办（C2/C6 与后置题型）**：C2 补抓 88 题（需 `.cache/cloud_cookie.txt` 云课登录态或确认洛谷源）；代码补全剩余：6 题整题无候选 + lq494 无本地题解走外部源/人工；4 个 compile-failed 组（lq434 图形字符串残片、lq469 占位错位、lq472 C/C++ bool 边缘、lq493 多空/头文件）与 3 个 compiled-unmatched 组（lq478/lq479/lq492）保留红/琥珀徽章、不强行升级；选择 1 题（真题无结构化选项）、兜底填空 2 题后置；C6 全量 `check_answers`、`archive.cjs --check`、`npm run build`、E2E 回归（含 code-fill 卡片截图）与 `docs/judge-system.md`，并入阶段 6。
+- **待办（C6 与后置题型）**：~~C2 补抓 88 题~~ 已完成（洛谷专栏通道，无需 cookie，346/346 结果填空全覆盖）；代码补全剩余：6 题整题无候选 + lq494 无本地题解走外部源/人工；4 个 compile-failed 组（lq434 图形字符串残片、lq469 占位错位、lq472 C/C++ bool 边缘、lq493 多空/头文件）与 3 个 compiled-unmatched 组（lq478/lq479/lq492）保留红/琥珀徽章、不强行升级；选择 1 题（真题无结构化选项）、兜底填空 2 题后置；C6 全量 `check_answers`、`archive.cjs --check`、`npm run build`、E2E 回归（含 code-fill 卡片截图）与 `docs/judge-system.md`，并入阶段 6。
 
 **代码补全增量 A（2026-12-22，静态对齐提取 + 多源投票 + 前端展示）**：`build_answers.py` 新增 `parse_code_starters` / `extract_slot_fills`（difflib 匹配块对齐，规避长前缀精确匹配在 UGC 格式差异下失配）/ `clean_slot_fill` / `fill_slots_into_starter` / `process_codefill`，`AUTO_KINDS` 纳入 `skip_code_fill`，与 result-fill 共用 catalog/保护/CLI；`check_answers.py` 接受 `fill-*` 置信度并校验 `fills` 组/空位结构；`AnswerReference.vue` 按语言组（C/Java）→ 空位渲染候选片段、票数与逐片段复制，`PracticeDesk.vue` 对 `fill.kind=code` 挂载；`lq.ts` 修正 code-fill「程序自带测试数据、不需 stdin」的不准确文案（lq410/lq411 实际读 stdin）。84 题静态侦察共 132 空位（C 77 / Java 55）：high 72 / mixed 26 / single 19 / none 15；落盘 77 题（42 cross / 15 single / 20 conflict），6 题整题无候选、lq494 无本地题解。试点锚点：lq410=`size/3`（C 三源 + Java 一源一致）、lq411 Java=`a,i+1,r,k-(i-l+1)`（两源一致；C 源存在错位残片，留增量 B 编译过滤）。
 
@@ -313,6 +313,35 @@ node --test web/tests/judge-engine.test.mjs
 **验收标准**：全部测试与构建通过；E2E 四路径符合预期；无临时产物混入交付。
 
 **汇报要点**：测试结果汇总、构建产物、自检清单、遗留问题。
+
+#### 阶段 6 执行进展（2026-12-22，测试与质量闭环）
+
+**单元 / 静态 / 数据校验**
+
+- `web npm test`：**109/109**。修复 2 个 HEAD 自带过时快照：`practice.test.mjs` 真题 `stages` 口径 151→49、多语言 tracks 135→553（catalog 无单 `stage` 字段，只有 `stages` 数组）；`site.test.mjs` 排除 `articles/bluebridge-course/practice.html` 做题台工具页的课程 AI 助手断言（通用 header/footer/nav/active 断言仍保留）。
+- 根 `node --test tests/*.test.cjs`：**227 tests / 221 pass / 0 fail / 6 skipped**（`notice-live`、`notice-sources-live` 两个联网测试默认 skip，需环境变量，其余 20 个本地 mock 全过）。
+- Python：`test_build_answers.py` **49/49**、`test_build_judge_samples.py` **19/19**。
+- 数据：`check_answers.py` **335 分片 / 1398 来源 / 433 目标题 / 77.4%**；`check_judge.py` **948 分片 / 1030 点**（sample 1027 + generated 3）/ 68.1%；`archive.cjs --check` contests 73 / notices 201 / withdrawn 0 / archiveFiles 201，EXIT=0。
+- `npm run check`（astro check + vue-tsc）74 files **0 错**；`npm run build` **284 页**，compat 同步 answers=336 js（335 分片 + catalog）、judge=949 js（948 + catalog）。
+- **C2 收口复验（2026-12-22，实际执行）**：`check_answers.py` **423 分片 / 1856 来源 / 433 目标题 / 97.7%**（result-fill 346/346）；Python `test_build_answers.py` 49/49、`test_build_judge_samples.py` 19/19；`astro check` 74 files 0 错；`npm run build` **284 页**（compat 同步 answers=424 js = 423 分片 + catalog）；`npm test` **109/109 全绿**（含 answer-schema 10/10）。
+
+**E2E（`npm run test:browser`，Node v24.24.0 前置 PATH + 系统 Chrome，EXIT=0）**
+
+- `browser.mjs`、`browser-records.mjs`、`browser-cache.mjs`、`browser-judge.mjs`、`browser-learning-ai.mjs` **五脚本全部 Passed**；`browser-judge.mjs` 覆盖 1882 分点全 AC 100 / 部分分 50 / 做题记录逐点回放 / 刷新持久化 / CE 块 / 旧草稿恢复。
+- 临时回归（`.cache/scripts/`，gitignore，不入库）：lq464 code-fill 卡片（Java 组 / 绿徽章「回填编译运行核验通过」/ 2 空位 / 5 来源 / 组合详情）、lq1018=563 多源 5 与 lq647 单源警示，均 PASS；截图存 `.cache/screenshots/`。
+
+**browser-practice.mjs 处置（需沐子知悉 / 确认）**
+
+- 该脚本为阶段 3 前约 580 行综合 E2E。阶段 5b 后 3351 已纳入 judge 分片，旧 `.pd-result` 文案块被 JudgePanel 接管；已在主 page 与 mobile page 各加 judge 分片 route 拦截（204 空 body）强制旧单运行链路，并在 3351 段显式 `selectOption('python')` 消除重载后语言默认 C++ 的隐式依赖。
+- 仍稳定卡在 Python 死循环「已中止」等待：独立诊断脚本证明停止 / abort 链路本身正常（点运行后延迟点击停止可出现「已中止」），差异锁定为 pyodide 冷启动 + 立即 abort 的时序 / 草稿快照竞态；其后 wandbox / AI / mobile / 导入导出等段亦未在新 JudgePanel 架构下验证。
+- 处置：`run-browser.mjs` 暂时将 `browser-practice.mjs` 移出自动串行（文件与上述修复保留，可手动 `node tests/browser-practice.mjs`）；其旧运行链路已由 `browser-judge.mjs` + judge/Wandbox 单测覆盖，通用交互由 browser / records / cache / learning-ai 覆盖。**阶段 7 拆分为聚焦练习台交互的 E2E、修复 Python 停止时序后再纳回自动编排。此为测试编排决策，若沐子要求保留自动覆盖，可继续修该脚本。**
+
+**遗留（移交阶段 7 / 外部输入）**
+
+- C2 补抓 88 道结果填空题（需 `.cache/cloud_cookie.txt` 云课登录态，或确认走洛谷源）；code-fill 剩余 7 题（6 整题无候选 + lq494 无源）与 4 个 compile-failed / 3 个 compiled-unmatched 组维持红 / 琥珀徽章，不强行升级（详见阶段 5c）。
+- 阶段 7：生产构建 + compat 同步清单核对（948 judge + 335 answers）、Service Worker 版本统一升版（当前 v31）、StudyRecords 兼容复核（复用 `practice.attempt.*`，无需改 runtime 白名单）、可选后端 Judge0/Piston 到 `git.zyyc.cc`（需沐子拍板服务器）、`docs/judge-system.md`、灰度 3–5 题后批量铺开。
+
+**交付自检**：`git status --short` 本轮仅 4 个 `web/tests/` 文件改动（`practice.test.mjs`、`site.test.mjs`、`browser-practice.mjs`、`run-browser.mjs`）；`.cache/` 与 7 个非本轮 untracked C2 洛谷源文件保留未动；未 commit、未 push，等沐子明确说「提交」再精确 `git add`。
 
 ---
 

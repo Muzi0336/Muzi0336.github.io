@@ -1,0 +1,63 @@
+{
+ "qid": "P16283",
+ "title": "平面选点",
+ "answer": "5277593321988",
+ "confidence": "verified-cross",
+ "votes": 7,
+ "text": {
+  "value": "5277593321988",
+  "votes": 2,
+  "candidates": 1,
+  "lids": [
+   "vvdidxj0",
+   "dyng5ofb"
+  ]
+ },
+ "run": {
+  "value": "5277593321988",
+  "votes": 5,
+  "runs": 8,
+  "ok": 7,
+  "lids": [
+   "ko0a8ww4",
+   "dio1tu2q",
+   "aiw2jja0",
+   "vvdidxj0",
+   "dyng5ofb"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "ko0a8ww4",
+   "title": "题解：P16283 [蓝桥杯 2026 省 Python A 组] 平面选点",
+   "author": "zhuyiping",
+   "url": "https://www.luogu.com.cn/article/ko0a8ww4"
+  },
+  {
+   "lid": "dio1tu2q",
+   "title": "题解：P16283 [蓝桥杯 2026 省 Python A 组] 平面选点",
+   "author": "Hey3_smallZ",
+   "url": "https://www.luogu.com.cn/article/dio1tu2q"
+  },
+  {
+   "lid": "aiw2jja0",
+   "title": "题解：P16283 [蓝桥杯 2026 省 Python A 组] 平面选点",
+   "author": "Dr_KC_Haus",
+   "url": "https://www.luogu.com.cn/article/aiw2jja0"
+  },
+  {
+   "lid": "vvdidxj0",
+   "title": "题解：P16283 [蓝桥杯 2026 省 Python A 组] 平面选点",
+   "author": "wrlabcdefg",
+   "url": "https://www.luogu.com.cn/article/vvdidxj0"
+  },
+  {
+   "lid": "dyng5ofb",
+   "title": "题解：P16283 [蓝桥杯 2026 省 Python A 组] 平面选点",
+   "author": "lizihan15550390562",
+   "url": "https://www.luogu.com.cn/article/dyng5ofb"
+  }
+ ],
+ "note": "文本明写 2 篇 + 程序 stdout 5 篇一致",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

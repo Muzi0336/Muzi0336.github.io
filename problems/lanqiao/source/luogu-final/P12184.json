@@ -1,0 +1,90 @@
+{
+ "qid": "P12184",
+ "title": "偏蓝",
+ "answer": "5559680",
+ "confidence": "verified-cross",
+ "votes": 10,
+ "text": {
+  "value": "5559680",
+  "votes": 1,
+  "candidates": 1,
+  "lids": [
+   "q0gowrij"
+  ]
+ },
+ "run": {
+  "value": "5559680",
+  "votes": 9,
+  "runs": 12,
+  "ok": 12,
+  "lids": [
+   "69j5gt5y",
+   "q0gowrij",
+   "bzjjrdaa",
+   "w2l2q7jy",
+   "4ggi8a58",
+   "98zn2pno",
+   "cgdqvsru",
+   "sg2eanci",
+   "m82bu3sz"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "69j5gt5y",
+   "title": "P12184 [蓝桥杯 2025 省 Python A] 偏蓝题解",
+   "author": "粥2414",
+   "url": "https://www.luogu.com.cn/article/69j5gt5y"
+  },
+  {
+   "lid": "q0gowrij",
+   "title": "题解：P12184 [蓝桥杯 2025 省 Python A] 偏蓝",
+   "author": "yanmingqian",
+   "url": "https://www.luogu.com.cn/article/q0gowrij"
+  },
+  {
+   "lid": "bzjjrdaa",
+   "title": "题解：P12184 [蓝桥杯 2025 省 Python A] 偏蓝",
+   "author": "#SUSPENDED#",
+   "url": "https://www.luogu.com.cn/article/bzjjrdaa"
+  },
+  {
+   "lid": "w2l2q7jy",
+   "title": "题解：P12184 [蓝桥杯 2025 省 Python A] 偏蓝",
+   "author": "_Epsilon_",
+   "url": "https://www.luogu.com.cn/article/w2l2q7jy"
+  },
+  {
+   "lid": "4ggi8a58",
+   "title": "题解：P12184 [蓝桥杯 2025 省 Python A] 偏蓝",
+   "author": "starowo",
+   "url": "https://www.luogu.com.cn/article/4ggi8a58"
+  },
+  {
+   "lid": "98zn2pno",
+   "title": "P12184 [蓝桥杯 2025 省 Python A] 偏蓝 题解",
+   "author": "Zskioaert1106",
+   "url": "https://www.luogu.com.cn/article/98zn2pno"
+  },
+  {
+   "lid": "cgdqvsru",
+   "title": "题解：P12184 [蓝桥杯 2025 省 Python A] 偏蓝",
+   "author": "#SUSPENDED#",
+   "url": "https://www.luogu.com.cn/article/cgdqvsru"
+  },
+  {
+   "lid": "sg2eanci",
+   "title": "题解：P12184 [蓝桥杯 2025 省 Python A] 偏蓝",
+   "author": "Bill_luogu",
+   "url": "https://www.luogu.com.cn/article/sg2eanci"
+  },
+  {
+   "lid": "m82bu3sz",
+   "title": "题解：P12184 [蓝桥杯 2025 省 Python A] 偏蓝",
+   "author": "lkrqwq",
+   "url": "https://www.luogu.com.cn/article/m82bu3sz"
+  }
+ ],
+ "note": "文本明写 1 篇 + 程序 stdout 9 篇一致",
+ "updatedAt": "2026-12-22T02:27:14+08:00"
+}

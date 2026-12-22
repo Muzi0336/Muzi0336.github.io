@@ -1,0 +1,67 @@
+{
+ "qid": "P13893",
+ "runs": [
+  {
+   "lid": "hllshqos",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "0",
+   "kind": "int",
+   "stdout": "0",
+   "stderr": ""
+  },
+  {
+   "lid": "0ec3cckl",
+   "lang": "cpp",
+   "block": 1,
+   "status": "ok",
+   "value": "5101913",
+   "kind": "int",
+   "stdout": "5101913",
+   "stderr": ""
+  },
+  {
+   "lid": "lcmq1koi",
+   "lang": "python",
+   "block": 1,
+   "status": "ok",
+   "value": "5101913",
+   "kind": "int",
+   "stdout": "5101913\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "671izh2k",
+   "lang": "python",
+   "block": 0,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "Traceback (most recent call last):\r\n  File \"C:\\Users\\21371\\Documents\\PYTTON\\Muzi0336.github.io\\.cache\\answer-run\\P13893-671izh2k-0\\main.py\", line 3, in <module>\r\n    with open(\"1.in\", \"r\") as f:\r\n    "
+  },
+  {
+   "lid": "671izh2k",
+   "lang": "python",
+   "block": 1,
+   "status": "ok",
+   "value": "5101913",
+   "kind": "int",
+   "stdout": "5101913\r\n",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "5101913",
+   "kind": "int",
+   "lids": [
+    "0ec3cckl",
+    "lcmq1koi",
+    "671izh2k"
+   ],
+   "votes": 3
+  }
+ ]
+}

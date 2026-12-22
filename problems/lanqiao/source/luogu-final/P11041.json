@@ -1,0 +1,54 @@
+{
+ "qid": "P11041",
+ "title": "报数游戏",
+ "answer": "2429042904288",
+ "confidence": "verified-cross",
+ "votes": 4,
+ "text": {
+  "value": "2429042904288",
+  "votes": 2,
+  "candidates": 2,
+  "lids": [
+   "jkz0523u",
+   "7q7pssys"
+  ]
+ },
+ "run": {
+  "value": "2429042904288",
+  "votes": 2,
+  "runs": 2,
+  "ok": 2,
+  "lids": [
+   "gyawfdbq",
+   "jb86cvyk"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "jkz0523u",
+   "title": "题解：P11041 [蓝桥杯 2024 省 Java B] 报数游戏",
+   "author": "wht_1218",
+   "url": "https://www.luogu.com.cn/article/jkz0523u"
+  },
+  {
+   "lid": "gyawfdbq",
+   "title": "题解：P11041 [蓝桥杯 2024 省 Java B] 报数游戏",
+   "author": "jnxx_zhuyueqi",
+   "url": "https://www.luogu.com.cn/article/gyawfdbq"
+  },
+  {
+   "lid": "7q7pssys",
+   "title": "题解：P11041 [蓝桥杯 2024 省 Java B] 报数游戏",
+   "author": "_xdd_",
+   "url": "https://www.luogu.com.cn/article/7q7pssys"
+  },
+  {
+   "lid": "jb86cvyk",
+   "title": "题解：P11041 [蓝桥杯 2024 省 Java B] 报数游戏",
+   "author": "Fail_Void_Vanish",
+   "url": "https://www.luogu.com.cn/article/jb86cvyk"
+  }
+ ],
+ "note": "文本明写 2 篇 + 程序 stdout 2 篇一致",
+ "updatedAt": "2026-12-22T02:27:14+08:00"
+}

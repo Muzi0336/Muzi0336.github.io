@@ -1,0 +1,46 @@
+{
+ "qid": "P16260",
+ "title": "和平干饭日",
+ "answer": "76",
+ "confidence": "verified-cross",
+ "votes": 3,
+ "text": {
+  "value": null,
+  "votes": 0,
+  "candidates": 0,
+  "lids": []
+ },
+ "run": {
+  "value": "76",
+  "votes": 3,
+  "runs": 4,
+  "ok": 4,
+  "lids": [
+   "gjwmyj3j",
+   "f7xmq0w9",
+   "kkch0njy"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "gjwmyj3j",
+   "title": "题解：P16260 [蓝桥杯 2026 省 Python/Java B 组] 和平干饭日",
+   "author": "CTLM_qwq_",
+   "url": "https://www.luogu.com.cn/article/gjwmyj3j"
+  },
+  {
+   "lid": "f7xmq0w9",
+   "title": "题解：P16260 [蓝桥杯 2026 省 Python/Java B 组] 和平干饭日",
+   "author": "Shirleynie",
+   "url": "https://www.luogu.com.cn/article/f7xmq0w9"
+  },
+  {
+   "lid": "kkch0njy",
+   "title": "超级水题",
+   "author": "_ZXY_",
+   "url": "https://www.luogu.com.cn/article/kkch0njy"
+  }
+ ],
+ "note": "仅运行通道 3 篇程序输出一致",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

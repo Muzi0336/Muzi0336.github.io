@@ -1,0 +1,79 @@
+{
+ "qid": "P12869",
+ "title": "特殊整数对的数量",
+ "answer": "93816892",
+ "confidence": "verified-cross",
+ "votes": 11,
+ "text": {
+  "value": "93816892",
+  "votes": 5,
+  "candidates": 1,
+  "lids": [
+   "e287duc2",
+   "jmz1pt75",
+   "rynglfug",
+   "gq11xepx",
+   "7u8zp7a1"
+  ]
+ },
+ "run": {
+  "value": "93816892",
+  "votes": 6,
+  "runs": 16,
+  "ok": 8,
+  "lids": [
+   "e287duc2",
+   "9kf1s722",
+   "9qfoys82",
+   "jmz1pt75",
+   "gq11xepx",
+   "7u8zp7a1"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "e287duc2",
+   "title": "题解：P12869 [蓝桥杯 2025 国 Python A] 特殊整数对的数量",
+   "author": "SuyctidohanQ",
+   "url": "https://www.luogu.com.cn/article/e287duc2"
+  },
+  {
+   "lid": "9kf1s722",
+   "title": "题解：P12869 [蓝桥杯 2025 国 Python A] 特殊整数对的数量",
+   "author": "#SUSPENDED#",
+   "url": "https://www.luogu.com.cn/article/9kf1s722"
+  },
+  {
+   "lid": "9qfoys82",
+   "title": "题解：P12869 [蓝桥杯 2025 国 Python A] 特殊整数对的数量",
+   "author": "tengteng666666",
+   "url": "https://www.luogu.com.cn/article/9qfoys82"
+  },
+  {
+   "lid": "jmz1pt75",
+   "title": "题解：P12869 [蓝桥杯 2025 国 Python A] 特殊整数对的数量",
+   "author": "_WCW_",
+   "url": "https://www.luogu.com.cn/article/jmz1pt75"
+  },
+  {
+   "lid": "rynglfug",
+   "title": "题解：P12869 [蓝桥杯 2025 国 Python A] 特殊整数对的数量",
+   "author": "违规用户名968688",
+   "url": "https://www.luogu.com.cn/article/rynglfug"
+  },
+  {
+   "lid": "gq11xepx",
+   "title": "P12869 [蓝桥杯 2025 国 Python A] 特殊整数对的数量——暴力总能出奇迹——题解",
+   "author": "longyitongxue",
+   "url": "https://www.luogu.com.cn/article/gq11xepx"
+  },
+  {
+   "lid": "7u8zp7a1",
+   "title": "题解：P12869 [蓝桥杯 2025 国 Python A] 特殊整数对的数量",
+   "author": "ziyaojia",
+   "url": "https://www.luogu.com.cn/article/7u8zp7a1"
+  }
+ ],
+ "note": "文本明写 5 篇 + 程序 stdout 6 篇一致",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

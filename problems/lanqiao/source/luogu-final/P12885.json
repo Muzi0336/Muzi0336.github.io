@@ -1,0 +1,32 @@
+{
+ "qid": "P12885",
+ "title": "农场监控",
+ "answer": "4207934255625",
+ "confidence": "single-cross",
+ "votes": 1,
+ "text": {
+  "value": null,
+  "votes": 0,
+  "candidates": 0,
+  "lids": []
+ },
+ "run": {
+  "value": "4207934255625",
+  "votes": 1,
+  "runs": 3,
+  "ok": 3,
+  "lids": [
+   "zjsp21nc"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "zjsp21nc",
+   "title": "题解：P12885 [蓝桥杯 2025 国 Java B] 农场监控",
+   "author": "ToastBread",
+   "url": "https://www.luogu.com.cn/article/zjsp21nc"
+  }
+ ],
+ "note": "仅 1 篇程序输出",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

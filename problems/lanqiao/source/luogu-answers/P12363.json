@@ -1,0 +1,41 @@
+{
+ "qid": "P12363",
+ "title": null,
+ "articles": 6,
+ "votedArticles": 2,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "AAAEEEEEEHHHIIILLRRRSSTTWWWY",
+   "kind": "alpha",
+   "lids": [
+    "gfbpx20s",
+    "xdq6ukph"
+   ],
+   "authors": [
+    "Aurelia_Veil",
+    "l15130880055"
+   ],
+   "tiers": [
+    2,
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "gfbpx20s",
+     "author": "Aurelia_Veil",
+     "tier": 2,
+     "text": "直接手算排序，得出结果为 `AAAEEEEEEHHHIIILLRRRSSTTWWWY`，直接输出即可。"
+    },
+    {
+     "lid": "xdq6ukph",
+     "author": "l15130880055",
+     "tier": 1,
+     "text": "答案是 `AAAEEEEEEHHHIIILLRRRSSTTWWWY`。"
+    }
+   ],
+   "votes": 2
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

@@ -1,0 +1,32 @@
+{
+ "qid": "P16306",
+ "title": null,
+ "articles": 10,
+ "votedArticles": 1,
+ "status": "single",
+ "candidates": [
+  {
+   "value": "259",
+   "kind": "int",
+   "lids": [
+    "6izxiafy"
+   ],
+   "authors": [
+    "metrocoding"
+   ],
+   "tiers": [
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "6izxiafy",
+     "author": "metrocoding",
+     "tier": 1,
+     "text": "答案为 $259$。"
+    }
+   ],
+   "votes": 1
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

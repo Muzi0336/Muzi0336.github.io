@@ -1,0 +1,87 @@
+{
+ "qid": "P12364",
+ "title": "寻找整数",
+ "answer": "2022040920220409",
+ "confidence": "verified-cross",
+ "votes": 13,
+ "text": {
+  "value": "2022040920220409",
+  "votes": 5,
+  "candidates": 1,
+  "lids": [
+   "2qvb7q3q",
+   "asopp8bh",
+   "c9fsup6p",
+   "pxgt6pgk",
+   "nm8z8cqc"
+  ]
+ },
+ "run": {
+  "value": "2022040920220409",
+  "votes": 8,
+  "runs": 14,
+  "ok": 11,
+  "lids": [
+   "68yiryyi",
+   "d5vgiv92",
+   "2qvb7q3q",
+   "asopp8bh",
+   "c9fsup6p",
+   "pxgt6pgk",
+   "xiwxmzi5",
+   "nm8z8cqc"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "68yiryyi",
+   "title": "题解：P12364 [蓝桥杯 2022 省 Python B] 寻找整数",
+   "author": "ArenaBreakout78",
+   "url": "https://www.luogu.com.cn/article/68yiryyi"
+  },
+  {
+   "lid": "d5vgiv92",
+   "title": "题解：P12364 [蓝桥杯 2022 省 Python B] 寻找整数",
+   "author": "lkk1030",
+   "url": "https://www.luogu.com.cn/article/d5vgiv92"
+  },
+  {
+   "lid": "2qvb7q3q",
+   "title": "题解：P12364 [蓝桥杯 2022 省 Python B] 寻找整数",
+   "author": "chrispang",
+   "url": "https://www.luogu.com.cn/article/2qvb7q3q"
+  },
+  {
+   "lid": "asopp8bh",
+   "title": "题解：P12364 [蓝桥杯 2022 省 Python B] 寻找整数",
+   "author": "Fire__Fly",
+   "url": "https://www.luogu.com.cn/article/asopp8bh"
+  },
+  {
+   "lid": "c9fsup6p",
+   "title": "题解：P12364 [蓝桥杯 2022 省 Python B] 寻找整数",
+   "author": "XsIeEiKcEk",
+   "url": "https://www.luogu.com.cn/article/c9fsup6p"
+  },
+  {
+   "lid": "pxgt6pgk",
+   "title": "题解：P12364 [蓝桥杯 2023 省 Python B] 寻找整数",
+   "author": "Clare613",
+   "url": "https://www.luogu.com.cn/article/pxgt6pgk"
+  },
+  {
+   "lid": "xiwxmzi5",
+   "title": "题解：P12364 [蓝桥杯 2022 省 Python B] 寻找整数",
+   "author": "easy42",
+   "url": "https://www.luogu.com.cn/article/xiwxmzi5"
+  },
+  {
+   "lid": "nm8z8cqc",
+   "title": "题解：P12364 [蓝桥杯 2022 省 Python B] 寻找整数",
+   "author": "chen_zi_lang",
+   "url": "https://www.luogu.com.cn/article/nm8z8cqc"
+  }
+ ],
+ "note": "文本明写 5 篇 + 程序 stdout 8 篇一致",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

@@ -1,0 +1,77 @@
+{
+ "qid": "P10414",
+ "title": "2023 次方",
+ "answer": "869",
+ "confidence": "verified-cross",
+ "votes": 9,
+ "text": {
+  "value": "869",
+  "votes": 5,
+  "candidates": 1,
+  "lids": [
+   "4j4qw9x2",
+   "8qv72vwr",
+   "6kc9n3yo",
+   "bkza37e0",
+   "k677j4nz"
+  ]
+ },
+ "run": {
+  "value": "869",
+  "votes": 4,
+  "runs": 8,
+  "ok": 8,
+  "lids": [
+   "e1slm7n8",
+   "4j4qw9x2",
+   "8qv72vwr",
+   "au3fg9ml"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "e1slm7n8",
+   "title": "题解：P10414 [蓝桥杯 2023 国 A] 2023 次方",
+   "author": "_IceCream_",
+   "url": "https://www.luogu.com.cn/article/e1slm7n8"
+  },
+  {
+   "lid": "4j4qw9x2",
+   "title": "题解：P10414 [蓝桥杯 2023 国 A] 2023 次方",
+   "author": "wangbinfeng",
+   "url": "https://www.luogu.com.cn/article/4j4qw9x2"
+  },
+  {
+   "lid": "8qv72vwr",
+   "title": "题解：P10414 [蓝桥杯 2023 国 A] 2023 次方",
+   "author": "#SUSPENDED#",
+   "url": "https://www.luogu.com.cn/article/8qv72vwr"
+  },
+  {
+   "lid": "6kc9n3yo",
+   "title": "题解：P10414 [蓝桥杯 2023 国 A] 2023 次方",
+   "author": "ybw0731",
+   "url": "https://www.luogu.com.cn/article/6kc9n3yo"
+  },
+  {
+   "lid": "bkza37e0",
+   "title": "题解：P10414 [蓝桥杯 2023 国 A] 2023 次方",
+   "author": "大橘猫喵～",
+   "url": "https://www.luogu.com.cn/article/bkza37e0"
+  },
+  {
+   "lid": "k677j4nz",
+   "title": "题解：P10414 [蓝桥杯 2023 国 A] 2023 次方",
+   "author": "__delta_epsilon__",
+   "url": "https://www.luogu.com.cn/article/k677j4nz"
+  },
+  {
+   "lid": "au3fg9ml",
+   "title": "题解：P10414 [蓝桥杯 2023 国 A] 2023 次方",
+   "author": "luckyyunji",
+   "url": "https://www.luogu.com.cn/article/au3fg9ml"
+  }
+ ],
+ "note": "文本明写 5 篇 + 程序 stdout 4 篇一致",
+ "updatedAt": "2026-12-22T02:27:14+08:00"
+}

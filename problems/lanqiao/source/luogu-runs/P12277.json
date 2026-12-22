@@ -1,0 +1,36 @@
+{
+ "qid": "P12277",
+ "runs": [
+  {
+   "lid": "tetvuzx6",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "27",
+   "kind": "int",
+   "stdout": "27",
+   "stderr": ""
+  },
+  {
+   "lid": "ivpqwayx",
+   "lang": "python",
+   "block": 0,
+   "status": "ok",
+   "value": "27",
+   "kind": "int",
+   "stdout": "27\r\n",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "27",
+   "kind": "int",
+   "lids": [
+    "tetvuzx6",
+    "ivpqwayx"
+   ],
+   "votes": 2
+  }
+ ]
+}

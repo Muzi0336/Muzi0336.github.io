@@ -1,0 +1,55 @@
+{
+ "qid": "P15440",
+ "title": "切换信号灯",
+ "answer": "125793683",
+ "confidence": "verified-cross",
+ "votes": 5,
+ "text": {
+  "value": "125793683",
+  "votes": 2,
+  "candidates": 2,
+  "lids": [
+   "nbjkczp8",
+   "48yvlun1"
+  ]
+ },
+ "run": {
+  "value": "125793683",
+  "votes": 3,
+  "runs": 6,
+  "ok": 5,
+  "lids": [
+   "vcg3j2m4",
+   "epusbmbn",
+   "nbjkczp8"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "vcg3j2m4",
+   "title": "题解：P15440 [蓝桥杯 2025 国 Python C] 切换信号灯",
+   "author": "lcliruiyan",
+   "url": "https://www.luogu.com.cn/article/vcg3j2m4"
+  },
+  {
+   "lid": "epusbmbn",
+   "title": "题解：P15440 [蓝桥杯 2025 国 Python C] 切换信号灯",
+   "author": "tuntunQwQ",
+   "url": "https://www.luogu.com.cn/article/epusbmbn"
+  },
+  {
+   "lid": "nbjkczp8",
+   "title": "（P15440）众所周知提交答案题的正解是",
+   "author": "NiY_",
+   "url": "https://www.luogu.com.cn/article/nbjkczp8"
+  },
+  {
+   "lid": "48yvlun1",
+   "title": "题解：P15440 [蓝桥杯 2025 国 Python C] 切换信号灯",
+   "author": "LZYG",
+   "url": "https://www.luogu.com.cn/article/48yvlun1"
+  }
+ ],
+ "note": "文本明写 2 篇 + 程序 stdout 3 篇一致",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

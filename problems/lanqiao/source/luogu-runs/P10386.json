@@ -1,0 +1,129 @@
+{
+ "qid": "P10386",
+ "runs": [
+  {
+   "lid": "8bprqnxz",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "3126376",
+   "kind": "int",
+   "stdout": "3126376",
+   "stderr": ""
+  },
+  {
+   "lid": "ex8l8n1q",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "3126376",
+   "kind": "int",
+   "stdout": "3126376",
+   "stderr": ""
+  },
+  {
+   "lid": "d6sv7046",
+   "lang": "cpp",
+   "block": 3,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "main.cpp: In function 'bool check()':\nmain.cpp:7:23: error: reference to 'size' is ambiguous\n    7 |  for (int i = 1; i <= size; i++)\n      |                       ^~~~\nIn file included from c:\\users\\"
+  },
+  {
+   "lid": "jev8laww",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "3126376",
+   "kind": "int",
+   "stdout": "3126376",
+   "stderr": ""
+  },
+  {
+   "lid": "penyl2za",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "不要复制哦",
+   "kind": "text",
+   "stdout": "不要复制哦",
+   "stderr": ""
+  },
+  {
+   "lid": "vmbi73gt",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "3126376",
+   "kind": "int",
+   "stdout": "3126376",
+   "stderr": ""
+  },
+  {
+   "lid": "w0onyepa",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "3126376",
+   "kind": "int",
+   "stdout": "3126376\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "z4e1mn69",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "3126376",
+   "kind": "int",
+   "stdout": "3126376",
+   "stderr": ""
+  },
+  {
+   "lid": "ot932tkm",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "3126376",
+   "kind": "int",
+   "stdout": "3126376",
+   "stderr": ""
+  },
+  {
+   "lid": "ot932tkm",
+   "lang": "cpp",
+   "block": 1,
+   "status": "ok",
+   "value": "3126376",
+   "kind": "int",
+   "stdout": "3126376",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "3126376",
+   "kind": "int",
+   "lids": [
+    "8bprqnxz",
+    "ex8l8n1q",
+    "jev8laww",
+    "vmbi73gt",
+    "w0onyepa",
+    "z4e1mn69",
+    "ot932tkm"
+   ],
+   "votes": 7
+  },
+  {
+   "value": "不要复制哦",
+   "kind": "text",
+   "lids": [
+    "penyl2za"
+   ],
+   "votes": 1
+  }
+ ]
+}

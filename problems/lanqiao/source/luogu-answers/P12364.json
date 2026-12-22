@@ -1,0 +1,56 @@
+{
+ "qid": "P12364",
+ "title": null,
+ "articles": 10,
+ "votedArticles": 5,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "2022040920220409",
+   "kind": "int",
+   "lids": [
+    "2qvb7q3q",
+    "asopp8bh",
+    "c9fsup6p",
+    "pxgt6pgk",
+    "nm8z8cqc"
+   ],
+   "authors": [
+    "Clare613",
+    "Fire__Fly",
+    "XsIeEiKcEk",
+    "chen_zi_lang",
+    "chrispang"
+   ],
+   "tiers": [
+    1,
+    1,
+    1,
+    1,
+    4
+   ],
+   "evidence": [
+    {
+     "lid": "2qvb7q3q",
+     "author": "chrispang",
+     "tier": 1,
+     "text": "可以得到答案为 $2022040920220409$，于是有了最终的代码："
+    },
+    {
+     "lid": "asopp8bh",
+     "author": "Fire__Fly",
+     "tier": 1,
+     "text": "可算出答案为 $2022040920220409$。"
+    },
+    {
+     "lid": "c9fsup6p",
+     "author": "XsIeEiKcEk",
+     "tier": 1,
+     "text": "答案为 $2022040920220409$。"
+    }
+   ],
+   "votes": 5
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

@@ -1,0 +1,53 @@
+{
+ "qid": "P12130",
+ "title": "移动距离",
+ "answer": "1576",
+ "confidence": "verified-cross",
+ "votes": 4,
+ "text": {
+  "value": null,
+  "votes": 0,
+  "candidates": 0,
+  "lids": []
+ },
+ "run": {
+  "value": "1576",
+  "votes": 4,
+  "runs": 4,
+  "ok": 4,
+  "lids": [
+   "q4no9ayq",
+   "1bbxuj04",
+   "qwetyavo",
+   "kk1rfhjk"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "q4no9ayq",
+   "title": "P12130 [蓝桥杯 2025 省 B] 移动距离 题解",
+   "author": "chess_OIer",
+   "url": "https://www.luogu.com.cn/article/q4no9ayq"
+  },
+  {
+   "lid": "1bbxuj04",
+   "title": "题解：P12130 [蓝桥杯 2025 省 B] 移动距离",
+   "author": "枫原万叶",
+   "url": "https://www.luogu.com.cn/article/1bbxuj04"
+  },
+  {
+   "lid": "qwetyavo",
+   "title": "题解：P12130 [蓝桥杯 2025 省 B] 移动距离",
+   "author": "ethanho",
+   "url": "https://www.luogu.com.cn/article/qwetyavo"
+  },
+  {
+   "lid": "kk1rfhjk",
+   "title": "题解：P12130 [蓝桥杯 2025 省 B] 移动距离",
+   "author": "brofea",
+   "url": "https://www.luogu.com.cn/article/kk1rfhjk"
+  }
+ ],
+ "note": "仅运行通道 4 篇程序输出一致",
+ "updatedAt": "2026-12-22T02:27:14+08:00"
+}

@@ -1,0 +1,53 @@
+{
+ "qid": "P12831",
+ "title": null,
+ "articles": 7,
+ "votedArticles": 4,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "174149196",
+   "kind": "int",
+   "lids": [
+    "667709eb",
+    "3auc8cuq",
+    "7ay46h98",
+    "f99g6tkr"
+   ],
+   "authors": [
+    "Lcs2013",
+    "sunqihuan",
+    "wjh27465",
+    "wucanrong"
+   ],
+   "tiers": [
+    5,
+    2,
+    5,
+    5
+   ],
+   "evidence": [
+    {
+     "lid": "667709eb",
+     "author": "Lcs2013",
+     "tier": 5,
+     "text": "将 $9132174213120$ 对 $10^9+7$ 取余，得到 $174149196$。"
+    },
+    {
+     "lid": "3auc8cuq",
+     "author": "sunqihuan",
+     "tier": 2,
+     "text": "计算机计算可知，结果为 $9132174213120$，对 $10^9+7$ 取余后得到 $174149196$，输出这个数即可。"
+    },
+    {
+     "lid": "7ay46h98",
+     "author": "wucanrong",
+     "tier": 5,
+     "text": "所以答案就是 $14 \\times 8 \\times 6 \\times 5 \\times 4 \\times 3^4 \\times 2^23 = 9132174213120$，对 $10^9 + 7$ 取模得到 $174149196$。"
+    }
+   ],
+   "votes": 4
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

@@ -1,0 +1,41 @@
+{
+ "qid": "P12830",
+ "title": null,
+ "articles": 7,
+ "votedArticles": 2,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "385787853",
+   "kind": "int",
+   "lids": [
+    "6fxjmeto",
+    "25f99l5v"
+   ],
+   "authors": [
+    "Maxsong",
+    "Sunrise_up"
+   ],
+   "tiers": [
+    2,
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "6fxjmeto",
+     "author": "Sunrise_up",
+     "tier": 2,
+     "text": "所以使用编程进行~~复杂的~~运算后，我们得出结果是 $385787853$。"
+    },
+    {
+     "lid": "25f99l5v",
+     "author": "Maxsong",
+     "tier": 1,
+     "text": "答案是 $385787853$ 。"
+    }
+   ],
+   "votes": 2
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

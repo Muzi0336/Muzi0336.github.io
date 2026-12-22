@@ -1,0 +1,68 @@
+{
+ "qid": "P12266",
+ "runs": [
+  {
+   "lid": "j565hhg5",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "31",
+   "kind": "int",
+   "stdout": "31\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "j565hhg5",
+   "lang": "cpp",
+   "block": 1,
+   "status": "ok",
+   "value": "31",
+   "kind": "int",
+   "stdout": "31\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "uo19gxhx",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "31",
+   "kind": "int",
+   "stdout": "31\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "9sap46gp",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "31",
+   "kind": "int",
+   "stdout": "31",
+   "stderr": ""
+  },
+  {
+   "lid": "88qcaoyv",
+   "lang": "python",
+   "block": 0,
+   "status": "ok",
+   "value": "31",
+   "kind": "int",
+   "stdout": "31\r\n",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "31",
+   "kind": "int",
+   "lids": [
+    "j565hhg5",
+    "uo19gxhx",
+    "9sap46gp",
+    "88qcaoyv"
+   ],
+   "votes": 4
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "qid": "P12252",
+ "title": null,
+ "articles": 9,
+ "votedArticles": 2,
+ "status": "conflict",
+ "candidates": [
+  {
+   "value": "1024204791742101",
+   "kind": "int",
+   "lids": [
+    "qgc93mtb"
+   ],
+   "authors": [
+    "wrh316"
+   ],
+   "tiers": [
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "qgc93mtb",
+     "author": "wrh316",
+     "tier": 1,
+     "text": "答案为 $1024204791742101$。"
+    }
+   ],
+   "votes": 1
+  },
+  {
+   "value": "1024204791742101n",
+   "kind": "mixed",
+   "lids": [
+    "9317j0mw"
+   ],
+   "authors": [
+    "weifengzhaomi"
+   ],
+   "tiers": [
+    4
+   ],
+   "evidence": [
+    {
+     "lid": "9317j0mw",
+     "author": "weifengzhaomi",
+     "tier": 4,
+     "text": "printf(\"1024204791742101\\n\");// 我比较懒，直接输出。"
+    }
+   ],
+   "votes": 1
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

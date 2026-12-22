@@ -1,0 +1,36 @@
+{
+ "qid": "P16232",
+ "runs": [
+  {
+   "lid": "tt7svv8u",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "1013101260121012",
+   "kind": "int",
+   "stdout": "1013101260121012",
+   "stderr": ""
+  },
+  {
+   "lid": "8x0x99ry",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "1013101260121012",
+   "kind": "int",
+   "stdout": "1013101260121012",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "1013101260121012",
+   "kind": "int",
+   "lids": [
+    "tt7svv8u",
+    "8x0x99ry"
+   ],
+   "votes": 2
+  }
+ ]
+}

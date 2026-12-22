@@ -1,0 +1,132 @@
+{
+ "qid": "P12312",
+ "runs": [
+  {
+   "lid": "u7v2hyia",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "51349141107",
+   "kind": "int",
+   "stdout": "51349141107\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "u7v2hyia",
+   "lang": "cpp",
+   "block": 1,
+   "status": "ok",
+   "value": "51349141107",
+   "kind": "int",
+   "stdout": "51349141107\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "36bvow59",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "51349141107",
+   "kind": "int",
+   "stdout": "51349141107\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "mwr05y9k",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "51349141107",
+   "kind": "int",
+   "stdout": "51349141107",
+   "stderr": ""
+  },
+  {
+   "lid": "vxbhahq9",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "51349141107",
+   "kind": "int",
+   "stdout": "51349141107\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "vxbhahq9",
+   "lang": "python",
+   "block": 1,
+   "status": "ok",
+   "value": "51349141107",
+   "kind": "int",
+   "stdout": "51349141107\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "x0s0rjtz",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "51349141107",
+   "kind": "int",
+   "stdout": "51349141107",
+   "stderr": ""
+  },
+  {
+   "lid": "5cq8xkfp",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "51349141107",
+   "kind": "int",
+   "stdout": "51349141107\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "9f84th0c",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "51349141107",
+   "kind": "int",
+   "stdout": "51349141107",
+   "stderr": ""
+  },
+  {
+   "lid": "9f84th0c",
+   "lang": "cpp",
+   "block": 1,
+   "status": "ok",
+   "value": "51349141107",
+   "kind": "int",
+   "stdout": "51349141107",
+   "stderr": ""
+  },
+  {
+   "lid": "odgc6rdh",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "51349141107",
+   "kind": "int",
+   "stdout": "51349141107\r\n",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "51349141107",
+   "kind": "int",
+   "lids": [
+    "u7v2hyia",
+    "36bvow59",
+    "mwr05y9k",
+    "vxbhahq9",
+    "x0s0rjtz",
+    "5cq8xkfp",
+    "9f84th0c",
+    "odgc6rdh"
+   ],
+   "votes": 8
+  }
+ ]
+}

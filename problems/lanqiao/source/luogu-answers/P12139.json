@@ -1,0 +1,32 @@
+{
+ "qid": "P12139",
+ "title": null,
+ "articles": 8,
+ "votedArticles": 1,
+ "status": "single",
+ "candidates": [
+  {
+   "value": "101001010011101100010110011001100110",
+   "kind": "int",
+   "lids": [
+    "bbviki2c"
+   ],
+   "authors": [
+    "AASDFGHJKL"
+   ],
+   "tiers": [
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "bbviki2c",
+     "author": "AASDFGHJKL",
+     "tier": 1,
+     "text": "而最终的答案是 **101001010011101100010110011001100110**。（这一个数直接输出便可以 AC）"
+    }
+   ],
+   "votes": 1
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

@@ -1,0 +1,50 @@
+{
+ "qid": "P11042",
+ "title": null,
+ "articles": 3,
+ "votedArticles": 3,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "7913837",
+   "kind": "int",
+   "lids": [
+    "uy2mdvv7",
+    "n91r3d5b",
+    "198dh8ja"
+   ],
+   "authors": [
+    "39xiemy",
+    "GYHL",
+    "__owowow__"
+   ],
+   "tiers": [
+    1,
+    1,
+    3
+   ],
+   "evidence": [
+    {
+     "lid": "uy2mdvv7",
+     "author": "__owowow__",
+     "tier": 1,
+     "text": "结果输出 $7913837$，那么答案就是 $7913837$。"
+    },
+    {
+     "lid": "n91r3d5b",
+     "author": "39xiemy",
+     "tier": 1,
+     "text": "先将 $N$ 的每一位分解出来放入 $S$ 中，然后再根据规则生成 $S$ 的其他数。如果生成出来的数恰好等于 $N$，就输出并退出程序。为了加快效率，可以从 $10^7$ 向 $0$ 枚举。最终答案为 $7913837$，直接输出即可。"
+    },
+    {
+     "lid": "198dh8ja",
+     "author": "GYHL",
+     "tier": 3,
+     "text": "暴力得出答案，输出 $7913837$ 即可。"
+    }
+   ],
+   "votes": 3
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

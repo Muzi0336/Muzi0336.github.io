@@ -1,0 +1,74 @@
+{
+ "qid": "P10386",
+ "title": "五子棋对弈",
+ "answer": "3126376",
+ "confidence": "verified-cross",
+ "votes": 7,
+ "text": {
+  "value": null,
+  "votes": 0,
+  "candidates": 0,
+  "lids": []
+ },
+ "run": {
+  "value": "3126376",
+  "votes": 7,
+  "runs": 10,
+  "ok": 9,
+  "lids": [
+   "8bprqnxz",
+   "ex8l8n1q",
+   "jev8laww",
+   "vmbi73gt",
+   "w0onyepa",
+   "z4e1mn69",
+   "ot932tkm"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "8bprqnxz",
+   "title": "题解：P10386 [蓝桥杯 2024 省 A] 五子棋对弈",
+   "author": "we_are_the_chuibing",
+   "url": "https://www.luogu.com.cn/article/8bprqnxz"
+  },
+  {
+   "lid": "ex8l8n1q",
+   "title": "题解：P10386 [蓝桥杯 2024 省 A] 五子棋对弈",
+   "author": "_C_ccx_N_",
+   "url": "https://www.luogu.com.cn/article/ex8l8n1q"
+  },
+  {
+   "lid": "jev8laww",
+   "title": "题解：P10386 [蓝桥杯 2024 省 A] 五子棋对弈",
+   "author": "LittleI_qwq",
+   "url": "https://www.luogu.com.cn/article/jev8laww"
+  },
+  {
+   "lid": "vmbi73gt",
+   "title": "题解：P10386 [蓝桥杯 2024 省 A] 五子棋对弈",
+   "author": "chenbinghe",
+   "url": "https://www.luogu.com.cn/article/vmbi73gt"
+  },
+  {
+   "lid": "w0onyepa",
+   "title": "题解：P10386 [蓝桥杯 2024 省 A] 五子棋对弈",
+   "author": "Belia",
+   "url": "https://www.luogu.com.cn/article/w0onyepa"
+  },
+  {
+   "lid": "z4e1mn69",
+   "title": "题解：P10386 [蓝桥杯 2024 省 A] 五子棋对弈",
+   "author": "mengjh",
+   "url": "https://www.luogu.com.cn/article/z4e1mn69"
+  },
+  {
+   "lid": "ot932tkm",
+   "title": "题解：P10386 [蓝桥杯 2024 省 A] 五子棋对弈",
+   "author": "Andy2011",
+   "url": "https://www.luogu.com.cn/article/ot932tkm"
+  }
+ ],
+ "note": "仅运行通道 7 篇程序输出一致",
+ "updatedAt": "2026-12-22T02:27:14+08:00"
+}

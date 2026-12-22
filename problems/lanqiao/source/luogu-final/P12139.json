@@ -1,0 +1,62 @@
+{
+ "qid": "P12139",
+ "title": "黑白棋",
+ "answer": "101001010011101100010110011001100110",
+ "confidence": "verified-cross",
+ "votes": 6,
+ "text": {
+  "value": "101001010011101100010110011001100110",
+  "votes": 1,
+  "candidates": 1,
+  "lids": [
+   "bbviki2c"
+  ]
+ },
+ "run": {
+  "value": "101001010011101100010110011001100110",
+  "votes": 5,
+  "runs": 23,
+  "ok": 5,
+  "lids": [
+   "26ykeoia",
+   "pldxlmk9",
+   "bbviki2c",
+   "9n1mdq82",
+   "60te1ps1"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "26ykeoia",
+   "title": "题解：P12139 [蓝桥杯 2025 省 A] 黑白棋",
+   "author": "wenqinghua1001",
+   "url": "https://www.luogu.com.cn/article/26ykeoia"
+  },
+  {
+   "lid": "pldxlmk9",
+   "title": "题解：P12139 [蓝桥杯 2025 省 A] 黑白棋",
+   "author": "yuxinrui0618",
+   "url": "https://www.luogu.com.cn/article/pldxlmk9"
+  },
+  {
+   "lid": "bbviki2c",
+   "title": "题解：P12139 [蓝桥杯 2025 省 A] 黑白棋",
+   "author": "AASDFGHJKL",
+   "url": "https://www.luogu.com.cn/article/bbviki2c"
+  },
+  {
+   "lid": "9n1mdq82",
+   "title": "题解：P12139 [蓝桥杯 2025 省 A] 黑白棋",
+   "author": "コマエダ",
+   "url": "https://www.luogu.com.cn/article/9n1mdq82"
+  },
+  {
+   "lid": "60te1ps1",
+   "title": "题解：P12139 [蓝桥杯 2025 省 A] 黑白棋",
+   "author": "Zyy67418",
+   "url": "https://www.luogu.com.cn/article/60te1ps1"
+  }
+ ],
+ "note": "文本明写 1 篇 + 程序 stdout 5 篇一致",
+ "updatedAt": "2026-12-22T02:27:14+08:00"
+}

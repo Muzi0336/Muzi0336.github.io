@@ -1,0 +1,133 @@
+{
+ "qid": "P12323",
+ "runs": [
+  {
+   "lid": "usfnni7t",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "420940313",
+   "kind": "int",
+   "stdout": "420940313",
+   "stderr": ""
+  },
+  {
+   "lid": "zar8qugo",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "420940313",
+   "kind": "int",
+   "stdout": "420940313",
+   "stderr": ""
+  },
+  {
+   "lid": "3fthp04t",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "420940313",
+   "kind": "int",
+   "stdout": "420940313",
+   "stderr": ""
+  },
+  {
+   "lid": "g2y0ejl5",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "420940313",
+   "kind": "int",
+   "stdout": "420940313\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "g2y0ejl5",
+   "lang": "cpp",
+   "block": 1,
+   "status": "ok",
+   "value": "420940313",
+   "kind": "int",
+   "stdout": "420940313",
+   "stderr": ""
+  },
+  {
+   "lid": "z9hj121p",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "420940313",
+   "kind": "int",
+   "stdout": "420940313",
+   "stderr": ""
+  },
+  {
+   "lid": "4pi4khc3",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "420940313",
+   "kind": "int",
+   "stdout": "420940313",
+   "stderr": ""
+  },
+  {
+   "lid": "whlv076q",
+   "lang": "java",
+   "block": 0,
+   "status": "ok",
+   "value": "420940313",
+   "kind": "int",
+   "stdout": "420940313\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "whlv076q",
+   "lang": "cpp",
+   "block": 1,
+   "status": "ok",
+   "value": "420940313",
+   "kind": "int",
+   "stdout": "420940313",
+   "stderr": ""
+  },
+  {
+   "lid": "atpf9u20",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "420940313",
+   "kind": "int",
+   "stdout": "420940313",
+   "stderr": ""
+  },
+  {
+   "lid": "pqrl5z3c",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "420940313",
+   "kind": "int",
+   "stdout": "420940313",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "420940313",
+   "kind": "int",
+   "lids": [
+    "usfnni7t",
+    "zar8qugo",
+    "3fthp04t",
+    "g2y0ejl5",
+    "z9hj121p",
+    "4pi4khc3",
+    "whlv076q",
+    "atpf9u20",
+    "pqrl5z3c"
+   ],
+   "votes": 9
+  }
+ ]
+}

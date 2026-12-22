@@ -1,0 +1,55 @@
+{
+ "qid": "P12138",
+ "title": "寻找质数",
+ "answer": "17609",
+ "confidence": "verified-cross",
+ "votes": 5,
+ "text": {
+  "value": "17609",
+  "votes": 1,
+  "candidates": 1,
+  "lids": [
+   "q2h0ft17"
+  ]
+ },
+ "run": {
+  "value": "17609",
+  "votes": 4,
+  "runs": 5,
+  "ok": 5,
+  "lids": [
+   "pcts05qs",
+   "qswpq67g",
+   "q2h0ft17",
+   "eo2erc7a"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "pcts05qs",
+   "title": "题解：P12138 [蓝桥杯 2025 省 A] 寻找质数",
+   "author": "许卿安",
+   "url": "https://www.luogu.com.cn/article/pcts05qs"
+  },
+  {
+   "lid": "qswpq67g",
+   "title": "题解：P12138 [蓝桥杯 2025 省 A] 寻找质数",
+   "author": "MasterArcherSkeleton",
+   "url": "https://www.luogu.com.cn/article/qswpq67g"
+  },
+  {
+   "lid": "q2h0ft17",
+   "title": "题解：P12138 [蓝桥杯 2025 省 A] 寻找质数",
+   "author": "GSQ0829",
+   "url": "https://www.luogu.com.cn/article/q2h0ft17"
+  },
+  {
+   "lid": "eo2erc7a",
+   "title": "题解：P12138 [蓝桥杯 2025 省 A] 寻找质数",
+   "author": "FISH酱",
+   "url": "https://www.luogu.com.cn/article/eo2erc7a"
+  }
+ ],
+ "note": "文本明写 1 篇 + 程序 stdout 4 篇一致",
+ "updatedAt": "2026-12-22T02:27:14+08:00"
+}

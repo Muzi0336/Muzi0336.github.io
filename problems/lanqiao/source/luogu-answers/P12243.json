@@ -1,0 +1,50 @@
+{
+ "qid": "P12243",
+ "title": null,
+ "articles": 7,
+ "votedArticles": 3,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "590",
+   "kind": "int",
+   "lids": [
+    "dcwifnta",
+    "ifwc80dj",
+    "66hgiif9"
+   ],
+   "authors": [
+    "EricShuN",
+    "_Null_Ptr",
+    "what_can_I_do"
+   ],
+   "tiers": [
+    3,
+    1,
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "dcwifnta",
+     "author": "_Null_Ptr",
+     "tier": 3,
+     "text": "代码输出 $590$，直接输出即可。"
+    },
+    {
+     "lid": "ifwc80dj",
+     "author": "EricShuN",
+     "tier": 1,
+     "text": "最终答案是 590。"
+    },
+    {
+     "lid": "66hgiif9",
+     "author": "what_can_I_do",
+     "tier": 1,
+     "text": "最终求出答案为 $590$。"
+    }
+   ],
+   "votes": 3
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

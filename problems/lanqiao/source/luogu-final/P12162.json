@@ -1,0 +1,91 @@
+{
+ "qid": "P12162",
+ "title": "数位倍数",
+ "answer": "40500",
+ "confidence": "verified-cross",
+ "votes": 11,
+ "text": {
+  "value": "40500",
+  "votes": 2,
+  "candidates": 1,
+  "lids": [
+   "l97y0djo",
+   "sb8j3032"
+  ]
+ },
+ "run": {
+  "value": "40500",
+  "votes": 9,
+  "runs": 10,
+  "ok": 10,
+  "lids": [
+   "4dyvrovc",
+   "4oo4n2uf",
+   "l97y0djo",
+   "doayw0ii",
+   "sb8j3032",
+   "o5s6sz02",
+   "nmnvlhdb",
+   "iqb1p2px",
+   "94v01pjb"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "4dyvrovc",
+   "title": "题解：P12162 [蓝桥杯 2024 省 C] 数位倍数",
+   "author": "许卿安",
+   "url": "https://www.luogu.com.cn/article/4dyvrovc"
+  },
+  {
+   "lid": "4oo4n2uf",
+   "title": "题解：P12162 [蓝桥杯 2024 省 C] 数位倍数",
+   "author": "wangyanxiang2013",
+   "url": "https://www.luogu.com.cn/article/4oo4n2uf"
+  },
+  {
+   "lid": "l97y0djo",
+   "title": "题解：P12162 [蓝桥杯 2025 省 C] 数位倍数",
+   "author": "jcf666",
+   "url": "https://www.luogu.com.cn/article/l97y0djo"
+  },
+  {
+   "lid": "doayw0ii",
+   "title": "题解：P12162 [蓝桥杯 2025 省 C] 数位倍数",
+   "author": "LINYUHENG2",
+   "url": "https://www.luogu.com.cn/article/doayw0ii"
+  },
+  {
+   "lid": "sb8j3032",
+   "title": "题解：P12162 [蓝桥杯 2025 省 C] 数位倍数",
+   "author": "xingshuyan000",
+   "url": "https://www.luogu.com.cn/article/sb8j3032"
+  },
+  {
+   "lid": "o5s6sz02",
+   "title": "题解：P12162 [蓝桥杯 2025 省 C] 数位倍数",
+   "author": "GSQ0829",
+   "url": "https://www.luogu.com.cn/article/o5s6sz02"
+  },
+  {
+   "lid": "nmnvlhdb",
+   "title": "题解：P12162 [蓝桥杯 2025 省 C] 数位倍数",
+   "author": "_Fireflies_",
+   "url": "https://www.luogu.com.cn/article/nmnvlhdb"
+  },
+  {
+   "lid": "iqb1p2px",
+   "title": "题解：P12162 [蓝桥杯 2025 省 C] 数位倍数",
+   "author": "wen_hao_shi_wo",
+   "url": "https://www.luogu.com.cn/article/iqb1p2px"
+  },
+  {
+   "lid": "94v01pjb",
+   "title": "题解：P12162 [蓝桥杯 2025 省 C] 数位倍数",
+   "author": "AFO_Lzx",
+   "url": "https://www.luogu.com.cn/article/94v01pjb"
+  }
+ ],
+ "note": "文本明写 2 篇 + 程序 stdout 9 篇一致",
+ "updatedAt": "2026-12-22T02:27:14+08:00"
+}

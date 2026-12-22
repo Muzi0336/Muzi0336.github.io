@@ -14,6 +14,9 @@ export const ANSWER_CONFIDENCES: readonly AnswerConfidence[] = [
   'fill-cross',
   'fill-single',
   'fill-conflict',
+  'verified-cross',
+  'cross-run',
+  'single-cross',
 ];
 
 export interface ValidationResult {
@@ -103,6 +106,16 @@ export function validateAnswerShard(raw: unknown): ValidationResult {
       if (bad.length) errors.push('verified-run 每个来源需含 aid 且 method=run');
     } else if (c.confidence === 'single-run' && sources.length < 1) {
       errors.push('single-run 至少需要 1 个来源');
+    } else if (c.confidence === 'verified-cross' || c.confidence === 'cross-run') {
+      const distinct = new Set(sources.map((s) => `${s.source ?? ''}|${s.aid}`));
+      if (c.confidence === 'verified-cross' && distinct.size < 2) {
+        errors.push('verified-cross 至少需要 2 个独立来源');
+      }
+      if (c.confidence === 'cross-run' && !sources.some((s) => s.method === 'run')) {
+        errors.push('cross-run 至少需要 1 个本地运行来源');
+      }
+    } else if (c.confidence === 'single-cross' && sources.length < 1) {
+      errors.push('single-cross 至少需要 1 个来源');
     }
   }
 
@@ -180,6 +193,12 @@ export function confidenceMeta(confidence: AnswerConfidence): ConfidenceMeta {
       return { label: '单源片段', tone: 'warn', hint: '仅 1 篇题解提取，建议交叉核对' };
     case 'fill-conflict':
       return { label: '候选分散/缺失', tone: 'bad', hint: '多源片段不一致或未提取到，需结合题面与题解判断' };
+    case 'verified-cross':
+      return { label: '多源交叉核验', tone: 'ok', hint: '题解正文明写答案与本地跑通题解程序输出的结果一致，≥2 个独立来源' };
+    case 'cross-run':
+      return { label: '运行核对（存文本异议）', tone: 'warn', hint: '以本地跑通题解程序的输出为准，题解正文存在不同说法，已记录异议' };
+    case 'single-cross':
+      return { label: '单源交叉核验', tone: 'warn', hint: '仅 1 个可追溯来源（题解正文/运行/网页/自算），建议交叉核对' };
     default:
       return { label: '参考答案', tone: 'muted', hint: '公开题解整理，仅供练习参考' };
   }

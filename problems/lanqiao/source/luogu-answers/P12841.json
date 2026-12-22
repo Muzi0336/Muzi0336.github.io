@@ -1,0 +1,53 @@
+{
+ "qid": "P12841",
+ "title": null,
+ "articles": 8,
+ "votedArticles": 4,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "253",
+   "kind": "int",
+   "lids": [
+    "44igxldc",
+    "uyi8h9t2",
+    "7032j2ku",
+    "h8xl4fpy"
+   ],
+   "authors": [
+    "GEnx",
+    "Maxsong",
+    "__Hmoshuang__",
+    "xiaozouxu"
+   ],
+   "tiers": [
+    1,
+    2,
+    1,
+    3
+   ],
+   "evidence": [
+    {
+     "lid": "44igxldc",
+     "author": "GEnx",
+     "tier": 1,
+     "text": "- 由于判断条件已经保证三边边长 $i \\leq j \\leq k$ 且能构成三角形，所以直接将这三边边长以 `vector` 的形式添加到 `ans` 中，`ans.size()` 为最终答案（答案为 $253$）。"
+    },
+    {
+     "lid": "uyi8h9t2",
+     "author": "__Hmoshuang__",
+     "tier": 2,
+     "text": "最终结果为 $253$。"
+    },
+    {
+     "lid": "7032j2ku",
+     "author": "Maxsong",
+     "tier": 1,
+     "text": "答案是 $253$。"
+    }
+   ],
+   "votes": 4
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

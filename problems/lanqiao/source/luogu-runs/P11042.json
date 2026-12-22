@@ -1,0 +1,46 @@
+{
+ "qid": "P11042",
+ "runs": [
+  {
+   "lid": "uy2mdvv7",
+   "lang": "python",
+   "block": 1,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "timeout"
+  },
+  {
+   "lid": "uy2mdvv7",
+   "lang": "python",
+   "block": 2,
+   "status": "ok",
+   "value": "7913837",
+   "kind": "int",
+   "stdout": "7913837\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "n91r3d5b",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "7913837",
+   "kind": "int",
+   "stdout": "7913837",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "7913837",
+   "kind": "int",
+   "lids": [
+    "uy2mdvv7",
+    "n91r3d5b"
+   ],
+   "votes": 2
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "qid": "P12216",
+ "title": null,
+ "articles": 9,
+ "votedArticles": 4,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "640720414",
+   "kind": "int",
+   "lids": [
+    "exkyr1mt",
+    "vk76s0se",
+    "7spb3mud",
+    "m8lhjdyj"
+   ],
+   "authors": [
+    "b__b",
+    "gaomingshuo",
+    "jnxx_zhuyueqi",
+    "langmouren"
+   ],
+   "tiers": [
+    1,
+    3,
+    1,
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "exkyr1mt",
+     "author": "b__b",
+     "tier": 1,
+     "text": "答案为 $640720414$。"
+    },
+    {
+     "lid": "vk76s0se",
+     "author": "gaomingshuo",
+     "tier": 3,
+     "text": "也可以直接输出答案：640720414。"
+    },
+    {
+     "lid": "7spb3mud",
+     "author": "langmouren",
+     "tier": 1,
+     "text": "可以计算出答案为 $640720414$。"
+    }
+   ],
+   "votes": 4
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

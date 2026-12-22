@@ -1,0 +1,152 @@
+{
+ "qid": "P12121",
+ "runs": [
+  {
+   "lid": "ikegirjx",
+   "lang": "cpp",
+   "block": 1,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "main.cpp: In function 'int main()':\nmain.cpp:5:12: error: 'check' was not declared in this scope\n    5 |         if(check(i))//判断是否满足要求。\n      |            ^~~~~\nmain.cpp:7:13: error: 'printf' was not"
+  },
+  {
+   "lid": "ikegirjx",
+   "lang": "cpp",
+   "block": 2,
+   "status": "ok",
+   "value": "32",
+   "kind": "int",
+   "stdout": "32",
+   "stderr": ""
+  },
+  {
+   "lid": "ikegirjx",
+   "lang": "cpp",
+   "block": 3,
+   "status": "ok",
+   "value": "32",
+   "kind": "int",
+   "stdout": "32",
+   "stderr": ""
+  },
+  {
+   "lid": "052z1tb7",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "32",
+   "kind": "int",
+   "stdout": "32",
+   "stderr": ""
+  },
+  {
+   "lid": "pbh7tolg",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "32",
+   "kind": "int",
+   "stdout": "32 ",
+   "stderr": ""
+  },
+  {
+   "lid": "pbh7tolg",
+   "lang": "cpp",
+   "block": 1,
+   "status": "ok",
+   "value": "32",
+   "kind": "int",
+   "stdout": "32",
+   "stderr": ""
+  },
+  {
+   "lid": "hs7wmf9i",
+   "lang": "cpp",
+   "block": 0,
+   "status": "empty",
+   "value": "",
+   "kind": "too-long",
+   "stdout": "11 1A36A6A552944030\r\n12 6385A4A97862280\r\n13 2098A27612753CA\r\n14 A2C38A54058080\r\n15 4266E3850DE9B3\r\n16 1CC711D2720500\r\n17 DF5G4E6738FAC\r\n18 700BG149155F6\r\n19 3CA344CH71I6H\r\n20 1JB0D4C5I9DI8\r\n21 122D2JAGCJFH0\r\n22 DILB27KK4DI0\r\n23 8BC511CBL1DE\r\n24 57I3EC7996G0\r\n25 39NA86OEK72I\r\n26 259MO5I9AAJA\r\n27 1C969E296OG6\r\n28 R9K7JEONL40\r\n29 J7AARB55MRP\r\n30 DLFSG7FQ65I\r\n31 9RB9S23O6MR\r\n32 76727974180\r\n33 59HFOUO",
+   "stderr": ""
+  },
+  {
+   "lid": "hs7wmf9i",
+   "lang": "python",
+   "block": 1,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "  File \"main.py\", line 1\r\n    11 1A36A6A552944030\r\n       ^\r\nSyntaxError: invalid decimal literal\r\n"
+  },
+  {
+   "lid": "dczcpty8",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "32",
+   "kind": "int",
+   "stdout": "32",
+   "stderr": ""
+  },
+  {
+   "lid": "x7t76mri",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "32",
+   "kind": "int",
+   "stdout": "32",
+   "stderr": ""
+  },
+  {
+   "lid": "czwxbeud",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "32",
+   "kind": "int",
+   "stdout": "32\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "3loh4eww",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "32",
+   "kind": "int",
+   "stdout": "32 ",
+   "stderr": ""
+  },
+  {
+   "lid": "d3r8cwtx",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "32",
+   "kind": "int",
+   "stdout": "32\r\n",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "32",
+   "kind": "int",
+   "lids": [
+    "ikegirjx",
+    "052z1tb7",
+    "pbh7tolg",
+    "dczcpty8",
+    "x7t76mri",
+    "czwxbeud",
+    "3loh4eww",
+    "d3r8cwtx"
+   ],
+   "votes": 8
+  }
+ ]
+}

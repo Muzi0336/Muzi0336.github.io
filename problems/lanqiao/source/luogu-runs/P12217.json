@@ -1,0 +1,107 @@
+{
+ "qid": "P12217",
+ "runs": [
+  {
+   "lid": "holp1of4",
+   "lang": "java",
+   "block": 0,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "timeout"
+  },
+  {
+   "lid": "kduux9ed",
+   "lang": "java",
+   "block": 0,
+   "status": "ok",
+   "value": "1307261675",
+   "kind": "int",
+   "stdout": "1307261675\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "5n8w6e9q",
+   "lang": "cpp",
+   "block": 0,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "timeout"
+  },
+  {
+   "lid": "5n8w6e9q",
+   "lang": "java",
+   "block": 1,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "timeout"
+  },
+  {
+   "lid": "8h4xnpwp",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "1307261675",
+   "kind": "int",
+   "stdout": "1307261675",
+   "stderr": ""
+  },
+  {
+   "lid": "gxuynvgc",
+   "lang": "cpp",
+   "block": 1,
+   "status": "ok",
+   "value": "1307261675",
+   "kind": "int",
+   "stdout": "1307261675",
+   "stderr": ""
+  },
+  {
+   "lid": "gxuynvgc",
+   "lang": "java",
+   "block": 2,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "timeout"
+  },
+  {
+   "lid": "vpxdc8ky",
+   "lang": "python",
+   "block": 1,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "  File \"main.py\", line 1\r\n    （请读者自行补全代码并在本地运行后得到输出）\r\n    ^\r\nSyntaxError: invalid character '（' (U+FF08)\r\n"
+  },
+  {
+   "lid": "3ql56k16",
+   "lang": "cpp",
+   "block": 0,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "timeout"
+  }
+ ],
+ "tally": [
+  {
+   "value": "1307261675",
+   "kind": "int",
+   "lids": [
+    "kduux9ed",
+    "8h4xnpwp",
+    "gxuynvgc"
+   ],
+   "votes": 3
+  }
+ ]
+}

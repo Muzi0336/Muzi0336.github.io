@@ -1,0 +1,70 @@
+{
+ "qid": "P12243",
+ "title": "混乘数字",
+ "answer": "590",
+ "confidence": "verified-cross",
+ "votes": 8,
+ "text": {
+  "value": "590",
+  "votes": 3,
+  "candidates": 1,
+  "lids": [
+   "dcwifnta",
+   "ifwc80dj",
+   "66hgiif9"
+  ]
+ },
+ "run": {
+  "value": "590",
+  "votes": 5,
+  "runs": 8,
+  "ok": 6,
+  "lids": [
+   "ifwc80dj",
+   "ksu9ndab",
+   "j5m5vwa6",
+   "m8iysfu4",
+   "66hgiif9"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "dcwifnta",
+   "title": "题解：P12243 [蓝桥杯 2023 国研究生组] 混乘数字",
+   "author": "_Null_Ptr",
+   "url": "https://www.luogu.com.cn/article/dcwifnta"
+  },
+  {
+   "lid": "ifwc80dj",
+   "title": "题解：P12243 [蓝桥杯 2023 国研究生组] 混乘数字",
+   "author": "EricShuN",
+   "url": "https://www.luogu.com.cn/article/ifwc80dj"
+  },
+  {
+   "lid": "ksu9ndab",
+   "title": "P12243 [蓝桥杯 2023 国研究生组] 混乘数字 题解",
+   "author": "Yang18630303",
+   "url": "https://www.luogu.com.cn/article/ksu9ndab"
+  },
+  {
+   "lid": "j5m5vwa6",
+   "title": "题解：P12243 [蓝桥杯 2023 国研究生组] 混乘数字",
+   "author": "_TwilightSnow_",
+   "url": "https://www.luogu.com.cn/article/j5m5vwa6"
+  },
+  {
+   "lid": "m8iysfu4",
+   "title": "题解：P12243 [蓝桥杯 2023 国研究生组] 混乘数字",
+   "author": "_dmy_",
+   "url": "https://www.luogu.com.cn/article/m8iysfu4"
+  },
+  {
+   "lid": "66hgiif9",
+   "title": "题解：P12243 [蓝桥杯 2023 国研究生组] 混乘数字",
+   "author": "what_can_I_do",
+   "url": "https://www.luogu.com.cn/article/66hgiif9"
+  }
+ ],
+ "note": "文本明写 3 篇 + 程序 stdout 5 篇一致",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

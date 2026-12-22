@@ -1,0 +1,62 @@
+{
+ "qid": "P12155",
+ "title": "消失的蓝宝",
+ "answer": "409876661809331",
+ "confidence": "verified-cross",
+ "votes": 6,
+ "text": {
+  "value": "409876661809331",
+  "votes": 1,
+  "candidates": 2,
+  "lids": [
+   "1fn6rwyk"
+  ]
+ },
+ "run": {
+  "value": "409876661809331",
+  "votes": 5,
+  "runs": 7,
+  "ok": 6,
+  "lids": [
+   "ylytz9d9",
+   "bbt4c5h3",
+   "o9ib98bh",
+   "cqaqfqqb",
+   "1fn6rwyk"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "ylytz9d9",
+   "title": "题解：P12155 [蓝桥杯 2025 省 Java B] 消失的蓝宝",
+   "author": "xiyangz",
+   "url": "https://www.luogu.com.cn/article/ylytz9d9"
+  },
+  {
+   "lid": "bbt4c5h3",
+   "title": "题解：P12155 [蓝桥杯 2025 省 Java B] 消失的蓝宝",
+   "author": "langlang_",
+   "url": "https://www.luogu.com.cn/article/bbt4c5h3"
+  },
+  {
+   "lid": "o9ib98bh",
+   "title": "P12155 [蓝桥杯 2025 省 Java B] 消失的蓝宝 题解1",
+   "author": "Zskioaert1106",
+   "url": "https://www.luogu.com.cn/article/o9ib98bh"
+  },
+  {
+   "lid": "cqaqfqqb",
+   "title": "题解：P12155 [蓝桥杯 2025 省 Java B] 消失的蓝宝",
+   "author": "yanmingqian",
+   "url": "https://www.luogu.com.cn/article/cqaqfqqb"
+  },
+  {
+   "lid": "1fn6rwyk",
+   "title": "题解：P12155 [蓝桥杯 2025 省 Java B] 消失的蓝宝",
+   "author": "ccxXF",
+   "url": "https://www.luogu.com.cn/article/1fn6rwyk"
+  }
+ ],
+ "note": "文本明写 1 篇 + 程序 stdout 5 篇一致",
+ "updatedAt": "2026-12-22T02:27:14+08:00"
+}

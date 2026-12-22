@@ -1,0 +1,41 @@
+{
+ "qid": "P16283",
+ "title": null,
+ "articles": 9,
+ "votedArticles": 2,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "5277593321988",
+   "kind": "int",
+   "lids": [
+    "vvdidxj0",
+    "dyng5ofb"
+   ],
+   "authors": [
+    "lizihan15550390562",
+    "wrlabcdefg"
+   ],
+   "tiers": [
+    2,
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "vvdidxj0",
+     "author": "wrlabcdefg",
+     "tier": 2,
+     "text": "算出的结果为 $5277593321988$。"
+    },
+    {
+     "lid": "dyng5ofb",
+     "author": "lizihan15550390562",
+     "tier": 1,
+     "text": "答案是 $5277593321988$。"
+    }
+   ],
+   "votes": 2
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

@@ -1,0 +1,50 @@
+{
+ "qid": "P16804",
+ "title": null,
+ "articles": 6,
+ "votedArticles": 3,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "338867718",
+   "kind": "int",
+   "lids": [
+    "yp80p2f1",
+    "yj57cmqe",
+    "rlfdj3r6"
+   ],
+   "authors": [
+    "TLE_qwq",
+    "ToastBread",
+    "liangxiao2011"
+   ],
+   "tiers": [
+    1,
+    1,
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "yp80p2f1",
+     "author": "TLE_qwq",
+     "tier": 1,
+     "text": "最后答案是 $338867718$。"
+    },
+    {
+     "lid": "yj57cmqe",
+     "author": "liangxiao2011",
+     "tier": 1,
+     "text": "最终答案为 $338867718$。"
+    },
+    {
+     "lid": "rlfdj3r6",
+     "author": "ToastBread",
+     "tier": 1,
+     "text": "直接 DP 算答案即可。答案为 $338867718$。"
+    }
+   ],
+   "votes": 3
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

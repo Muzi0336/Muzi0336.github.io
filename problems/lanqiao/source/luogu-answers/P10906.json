@@ -1,0 +1,53 @@
+{
+ "qid": "P10906",
+ "title": null,
+ "articles": 10,
+ "votedArticles": 4,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "400",
+   "kind": "int",
+   "lids": [
+    "yb1mc6vn",
+    "mem487h4",
+    "v5onwztp",
+    "e5c06d1u"
+   ],
+   "authors": [
+    "George222",
+    "LeftChild",
+    "canwen",
+    "hexuchen"
+   ],
+   "tiers": [
+    1,
+    1,
+    1,
+    3
+   ],
+   "evidence": [
+    {
+     "lid": "yb1mc6vn",
+     "author": "hexuchen",
+     "tier": 1,
+     "text": "暴力思路很简单，双重循环，分别枚举起点和终点。再写一个判断函数，先遍历枚举的这个子串，判断子串里有没有出现过特殊字符和数字。再统计长度，判断长度合不合法，如果都合法，则答案加一。最后的答案就是 $400$。"
+    },
+    {
+     "lid": "mem487h4",
+     "author": "LeftChild",
+     "tier": 1,
+     "text": "最终答案为 $400$，这里给出求解出答案的代码。"
+    },
+    {
+     "lid": "v5onwztp",
+     "author": "George222",
+     "tier": 1,
+     "text": "最后答案为 $400$。"
+    }
+   ],
+   "votes": 4
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

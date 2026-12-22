@@ -1,0 +1,58 @@
+{
+ "qid": "P12130",
+ "runs": [
+  {
+   "lid": "q4no9ayq",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "1576",
+   "kind": "int",
+   "stdout": "1576",
+   "stderr": ""
+  },
+  {
+   "lid": "1bbxuj04",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "1576",
+   "kind": "int",
+   "stdout": "1576",
+   "stderr": ""
+  },
+  {
+   "lid": "qwetyavo",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "1576",
+   "kind": "int",
+   "stdout": "1576\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "kk1rfhjk",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "1576",
+   "kind": "int",
+   "stdout": "1576",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "1576",
+   "kind": "int",
+   "lids": [
+    "q4no9ayq",
+    "1bbxuj04",
+    "qwetyavo",
+    "kk1rfhjk"
+   ],
+   "votes": 4
+  }
+ ]
+}

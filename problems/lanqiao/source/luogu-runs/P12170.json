@@ -1,0 +1,142 @@
+{
+ "qid": "P12170",
+ "runs": [
+  {
+   "lid": "zdqnbmxo",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "103",
+   "kind": "int",
+   "stdout": "103",
+   "stderr": ""
+  },
+  {
+   "lid": "mgb4b4dy",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "103",
+   "kind": "int",
+   "stdout": "103",
+   "stderr": ""
+  },
+  {
+   "lid": "yr0u8znt",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "103",
+   "kind": "int",
+   "stdout": "103\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "us0jnicy",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "103",
+   "kind": "int",
+   "stdout": "103",
+   "stderr": ""
+  },
+  {
+   "lid": "us0jnicy",
+   "lang": "cpp",
+   "block": 1,
+   "status": "ok",
+   "value": "181",
+   "kind": "int",
+   "stdout": "181",
+   "stderr": ""
+  },
+  {
+   "lid": "ilzmewrj",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "103",
+   "kind": "int",
+   "stdout": "103\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "8fq91syu",
+   "lang": "python",
+   "block": 0,
+   "status": "ok",
+   "value": "103",
+   "kind": "int",
+   "stdout": "103\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "j9qyhbuz",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "103",
+   "kind": "int",
+   "stdout": "103",
+   "stderr": ""
+  },
+  {
+   "lid": "2ipv3riq",
+   "lang": "cpp",
+   "block": 2,
+   "status": "ok",
+   "value": "103",
+   "kind": "int",
+   "stdout": "103",
+   "stderr": ""
+  },
+  {
+   "lid": "k90uxkqp",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "103",
+   "kind": "int",
+   "stdout": "103",
+   "stderr": ""
+  },
+  {
+   "lid": "aceor79v",
+   "lang": "python",
+   "block": 0,
+   "status": "ok",
+   "value": "103",
+   "kind": "int",
+   "stdout": "103\r\n",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "103",
+   "kind": "int",
+   "lids": [
+    "zdqnbmxo",
+    "mgb4b4dy",
+    "yr0u8znt",
+    "us0jnicy",
+    "ilzmewrj",
+    "8fq91syu",
+    "j9qyhbuz",
+    "2ipv3riq",
+    "k90uxkqp",
+    "aceor79v"
+   ],
+   "votes": 10
+  },
+  {
+   "value": "181",
+   "kind": "int",
+   "lids": [
+    "us0jnicy"
+   ],
+   "votes": 1
+  }
+ ]
+}

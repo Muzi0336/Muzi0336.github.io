@@ -1,0 +1,67 @@
+{
+ "qid": "P12242",
+ "title": "钉板上的正方形",
+ "answer": "21",
+ "confidence": "verified-cross",
+ "votes": 6,
+ "text": {
+  "value": null,
+  "votes": 0,
+  "candidates": 0,
+  "lids": []
+ },
+ "run": {
+  "value": "21",
+  "votes": 6,
+  "runs": 7,
+  "ok": 6,
+  "lids": [
+   "5mz68hpi",
+   "6hsqyepo",
+   "lk0nyc5p",
+   "4cj9ih63",
+   "3jgkdgrb",
+   "8jcikf69"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "5mz68hpi",
+   "title": "题解：P12242 [蓝桥杯 2023 国研究生组] 钉板上的正方形",
+   "author": "Cookie_King",
+   "url": "https://www.luogu.com.cn/article/5mz68hpi"
+  },
+  {
+   "lid": "6hsqyepo",
+   "title": "题解：P12242 [蓝桥杯 2023 国研究生组] 钉板上的正方形",
+   "author": "akaryan",
+   "url": "https://www.luogu.com.cn/article/6hsqyepo"
+  },
+  {
+   "lid": "lk0nyc5p",
+   "title": "题解：P12242 [蓝桥杯 2023 国研究生组] 钉板上的正方形",
+   "author": "Holy_Cabbage",
+   "url": "https://www.luogu.com.cn/article/lk0nyc5p"
+  },
+  {
+   "lid": "4cj9ih63",
+   "title": "题解：P12242 [蓝桥杯 2023 国研究生组] 钉板上的正方形",
+   "author": "违规用户名1338182",
+   "url": "https://www.luogu.com.cn/article/4cj9ih63"
+  },
+  {
+   "lid": "3jgkdgrb",
+   "title": "题解：P12242 [蓝桥杯 2023 国研究生组] 钉板上的正方形",
+   "author": "BeansKing",
+   "url": "https://www.luogu.com.cn/article/3jgkdgrb"
+  },
+  {
+   "lid": "8jcikf69",
+   "title": "题解：P12242 [蓝桥杯 2023 国研究生组] 钉板上的正方形",
+   "author": "wjh27465",
+   "url": "https://www.luogu.com.cn/article/8jcikf69"
+  }
+ ],
+ "note": "仅运行通道 6 篇程序输出一致",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

@@ -1,0 +1,54 @@
+{
+ "qid": "P16793",
+ "title": null,
+ "articles": 7,
+ "votedArticles": 2,
+ "status": "conflict",
+ "candidates": [
+  {
+   "value": "2026",
+   "kind": "int",
+   "lids": [
+    "u2ml9jih"
+   ],
+   "authors": [
+    "JonnynbZLY"
+   ],
+   "tiers": [
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "u2ml9jih",
+     "author": "JonnynbZLY",
+     "tier": 1,
+     "text": "这道题是结果填空题，我们将题目给的式子进行求解。题目给出式子：$$ S = \\frac{1}{1 \\times 3} + \\frac{1}{3 \\times 5} + \\frac{1}{5 \\times 7} + \\dots + \\frac{1}{4051 \\times 4053} $$，要求求出结果的分子和分母的和。易发现式子中每一项都可以化简为 $$ \\frac{1}{(2n-1)(2n+1)"
+    }
+   ],
+   "votes": 1
+  },
+  {
+   "value": "6079",
+   "kind": "int",
+   "lids": [
+    "m9dbfjxq"
+   ],
+   "authors": [
+    "Wang_Kevin"
+   ],
+   "tiers": [
+    3
+   ],
+   "evidence": [
+    {
+     "lid": "m9dbfjxq",
+     "author": "Wang_Kevin",
+     "tier": 3,
+     "text": "显然这已经是最简形式。由于 $2026 + 4053 = 6079$，故输出 $6079$。"
+    }
+   ],
+   "votes": 1
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

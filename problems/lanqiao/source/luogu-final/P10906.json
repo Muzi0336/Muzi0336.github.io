@@ -1,0 +1,92 @@
+{
+ "qid": "P10906",
+ "title": "合法密码",
+ "answer": "400",
+ "confidence": "verified-cross",
+ "votes": 12,
+ "text": {
+  "value": "400",
+  "votes": 4,
+  "candidates": 1,
+  "lids": [
+   "yb1mc6vn",
+   "mem487h4",
+   "v5onwztp",
+   "e5c06d1u"
+  ]
+ },
+ "run": {
+  "value": "400",
+  "votes": 8,
+  "runs": 8,
+  "ok": 8,
+  "lids": [
+   "yb1mc6vn",
+   "6iil6vg0",
+   "jqq0gsfm",
+   "lwbss4ja",
+   "mem487h4",
+   "unli1pko",
+   "e5c06d1u",
+   "gdk2mdfy"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "yb1mc6vn",
+   "title": "P10906 [蓝桥杯 2024 国 B] 合法密码题解",
+   "author": "hexuchen",
+   "url": "https://www.luogu.com.cn/article/yb1mc6vn"
+  },
+  {
+   "lid": "6iil6vg0",
+   "title": "题解：P10906 [蓝桥杯 2024 国 B] 合法密码",
+   "author": "zhoujunchen",
+   "url": "https://www.luogu.com.cn/article/6iil6vg0"
+  },
+  {
+   "lid": "jqq0gsfm",
+   "title": "题解：P10906 [蓝桥杯 2024 国 B] 合法密码",
+   "author": "Unlimited_",
+   "url": "https://www.luogu.com.cn/article/jqq0gsfm"
+  },
+  {
+   "lid": "lwbss4ja",
+   "title": "题解：P10906 [蓝桥杯 2024 国 B] 合法密码",
+   "author": "Lele_Programmer",
+   "url": "https://www.luogu.com.cn/article/lwbss4ja"
+  },
+  {
+   "lid": "mem487h4",
+   "title": "【模拟】【枚举】P10906 [蓝桥杯 2024 国 B] 合法密码",
+   "author": "LeftChild",
+   "url": "https://www.luogu.com.cn/article/mem487h4"
+  },
+  {
+   "lid": "v5onwztp",
+   "title": "题解：P10906 [蓝桥杯 2024 国 B] 合法密码",
+   "author": "George222",
+   "url": "https://www.luogu.com.cn/article/v5onwztp"
+  },
+  {
+   "lid": "unli1pko",
+   "title": "P10906 [蓝桥杯 2024 国 B] 合法密码 题解",
+   "author": "2023gdgz01",
+   "url": "https://www.luogu.com.cn/article/unli1pko"
+  },
+  {
+   "lid": "e5c06d1u",
+   "title": "题解：P10906 [蓝桥杯 2024 国 B] 合法密码",
+   "author": "canwen",
+   "url": "https://www.luogu.com.cn/article/e5c06d1u"
+  },
+  {
+   "lid": "gdk2mdfy",
+   "title": "题解：P10906 [蓝桥杯 2024 国 B] 合法密码",
+   "author": "Fail_Void_Vanish",
+   "url": "https://www.luogu.com.cn/article/gdk2mdfy"
+  }
+ ],
+ "note": "文本明写 4 篇 + 程序 stdout 8 篇一致",
+ "updatedAt": "2026-12-22T02:27:14+08:00"
+}

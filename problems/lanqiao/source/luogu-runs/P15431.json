@@ -1,0 +1,119 @@
+{
+ "qid": "P15431",
+ "runs": [
+  {
+   "lid": "v2p0if8v",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "547847952",
+   "kind": "int",
+   "stdout": "547847952",
+   "stderr": ""
+  },
+  {
+   "lid": "4ph46qf9",
+   "lang": "python",
+   "block": 0,
+   "status": "ok",
+   "value": "547847952",
+   "kind": "int",
+   "stdout": "547847952\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "ii05smvt",
+   "lang": "python",
+   "block": 0,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "  File \"main.py\", line 1\r\n    若员工 x 受邀参加派对，则其直属上司 2x 不得受邀。\r\n                ^\r\nSyntaxError: invalid character '，' (U+FF0C)\r\n"
+  },
+  {
+   "lid": "ii05smvt",
+   "lang": "cpp",
+   "block": 1,
+   "status": "ok",
+   "value": "547847952",
+   "kind": "int",
+   "stdout": "547847952",
+   "stderr": ""
+  },
+  {
+   "lid": "ii05smvt",
+   "lang": "python",
+   "block": 2,
+   "status": "empty",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": ""
+  },
+  {
+   "lid": "mv7u8b1e",
+   "lang": "python",
+   "block": 0,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "  File \"main.py\", line 1\r\n    int s[2050]={0},vis[2050]={0};\r\n        ^\r\nSyntaxError: invalid syntax\r\n"
+  },
+  {
+   "lid": "mv7u8b1e",
+   "lang": "python",
+   "block": 1,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "  File \"main.py\", line 1\r\n    long long fbnc[15]={0,1};//14个足够了\r\n         ^^^^\r\nSyntaxError: invalid syntax\r\n"
+  },
+  {
+   "lid": "mv7u8b1e",
+   "lang": "python",
+   "block": 2,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "  File \"main.py\", line 1\r\n    long long ans=1;\r\n         ^^^^\r\nSyntaxError: invalid syntax\r\n"
+  },
+  {
+   "lid": "mv7u8b1e",
+   "lang": "cpp",
+   "block": 3,
+   "status": "ok",
+   "value": "547847952",
+   "kind": "int",
+   "stdout": "547847952",
+   "stderr": ""
+  },
+  {
+   "lid": "v7082qpp",
+   "lang": "cpp",
+   "block": 1,
+   "status": "ok",
+   "value": "547847952",
+   "kind": "int",
+   "stdout": "547847952",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "547847952",
+   "kind": "int",
+   "lids": [
+    "v2p0if8v",
+    "4ph46qf9",
+    "ii05smvt",
+    "mv7u8b1e",
+    "v7082qpp"
+   ],
+   "votes": 5
+  }
+ ]
+}

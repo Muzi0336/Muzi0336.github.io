@@ -21,7 +21,10 @@ VALID_KIND = {"result-fill", "code-fill", "choice"}
 VALID_CONF = {
     "verified-run", "single-run", "cross", "manual", "authorized",
     "fill-verified", "fill-cross", "fill-single", "fill-conflict",
+    # C2：洛谷专栏题解（文本明写 / 程序本地运行）+ 网页来源 + 自算核验
+    "verified-cross", "cross-run", "single-cross",
 }
+VALID_METHOD = {"run", "text", "web", "solver", "extract"}
 TARGET_STATUS = {"skip_result_fill", "skip_code_fill", "skip_choice", "skip_fill"}
 
 
@@ -70,6 +73,18 @@ def main():
             for s in srcs:
                 if not s.get("aid") or not s.get("method"):
                     errors.append("%s: source 缺 aid/method" % p.name)
+                elif s.get("method") not in VALID_METHOD:
+                    errors.append("%s: 非法来源 method=%r" % (p.name, s.get("method")))
+            if obj.get("confidence") in ("verified-cross", "cross-run", "single-cross"):
+                if obj.get("kind") != "result-fill":
+                    errors.append("%s: %s 仅用于 result-fill" % (p.name, obj.get("confidence")))
+                distinct = {(s.get("source"), s.get("aid")) for s in srcs}
+                if obj.get("confidence") == "verified-cross" and len(distinct) < 2:
+                    errors.append("%s: verified-cross 需≥2 独立来源，实际 %d" % (p.name, len(distinct)))
+                if obj.get("confidence") == "cross-run" and not any(s.get("method") == "run" for s in srcs):
+                    errors.append("%s: cross-run 需至少 1 个 run 来源" % p.name)
+                if not any(s.get("method") in ("text", "run", "web", "solver") for s in srcs):
+                    errors.append("%s: 缺可追溯来源（text/run/web/solver）" % p.name)
             if obj.get("confidence") == "verified-run":
                 distinct = {(s.get("source"), s.get("aid")) for s in srcs if s.get("method") == "run"}
                 if len(distinct) < 2:

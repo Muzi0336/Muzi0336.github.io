@@ -1,0 +1,54 @@
+{
+ "qid": "P12155",
+ "title": null,
+ "articles": 10,
+ "votedArticles": 2,
+ "status": "conflict",
+ "candidates": [
+  {
+   "value": "409876661809331",
+   "kind": "int",
+   "lids": [
+    "1fn6rwyk"
+   ],
+   "authors": [
+    "ccxXF"
+   ],
+   "tiers": [
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "1fn6rwyk",
+     "author": "ccxXF",
+     "tier": 1,
+     "text": "答案为 $409876661809331$。"
+    }
+   ],
+   "votes": 1
+  },
+  {
+   "value": "20250412",
+   "kind": "int",
+   "lids": [
+    "0d8kbgbx"
+   ],
+   "authors": [
+    "Zdc0614"
+   ],
+   "tiers": [
+    5
+   ],
+   "evidence": [
+    {
+     "lid": "0d8kbgbx",
+     "author": "Zdc0614",
+     "tier": 5,
+     "text": "根据辗转相除我们可以得到 $20250412$ 和 $20240413$ 互质，"
+    }
+   ],
+   "votes": 1
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

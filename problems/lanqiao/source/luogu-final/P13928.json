@@ -1,0 +1,74 @@
+{
+ "qid": "P13928",
+ "title": "星期计算",
+ "answer": "7",
+ "confidence": "verified-cross",
+ "votes": 7,
+ "text": {
+  "value": null,
+  "votes": 0,
+  "candidates": 0,
+  "lids": []
+ },
+ "run": {
+  "value": "7",
+  "votes": 7,
+  "runs": 9,
+  "ok": 9,
+  "lids": [
+   "tduvv9ok",
+   "otr9ksdk",
+   "ewl0njkf",
+   "i62roc3c",
+   "zsj631a1",
+   "z7ythkkl",
+   "nn2akt06"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "tduvv9ok",
+   "title": "题解：P13928 [蓝桥杯 2022 省 Java B] 星期计算",
+   "author": "iroka",
+   "url": "https://www.luogu.com.cn/article/tduvv9ok"
+  },
+  {
+   "lid": "otr9ksdk",
+   "title": "题解：P13928 [蓝桥杯 2022 省 Java B] 星期计算",
+   "author": "Rainbow_0124",
+   "url": "https://www.luogu.com.cn/article/otr9ksdk"
+  },
+  {
+   "lid": "ewl0njkf",
+   "title": "题解：P13928 [蓝桥杯 2022 省 Java B] 星期计算",
+   "author": "New_Void",
+   "url": "https://www.luogu.com.cn/article/ewl0njkf"
+  },
+  {
+   "lid": "i62roc3c",
+   "title": "题解：P13928 [蓝桥杯 2022 省 Java B] 星期计算",
+   "author": "CTLM_qwq_",
+   "url": "https://www.luogu.com.cn/article/i62roc3c"
+  },
+  {
+   "lid": "zsj631a1",
+   "title": "题解：P13928 [蓝桥杯 2022 省 Java B] 星期计算",
+   "author": "Out_Silt_Acid",
+   "url": "https://www.luogu.com.cn/article/zsj631a1"
+  },
+  {
+   "lid": "z7ythkkl",
+   "title": "题解：P13928 [蓝桥杯 2022 省 Java B] 星期计算",
+   "author": "Violet_Eternal",
+   "url": "https://www.luogu.com.cn/article/z7ythkkl"
+  },
+  {
+   "lid": "nn2akt06",
+   "title": "题解：P13928 [蓝桥杯 2022 省 Java B] 星期计算",
+   "author": "20240101ylz",
+   "url": "https://www.luogu.com.cn/article/nn2akt06"
+  }
+ ],
+ "note": "仅运行通道 7 篇程序输出一致",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

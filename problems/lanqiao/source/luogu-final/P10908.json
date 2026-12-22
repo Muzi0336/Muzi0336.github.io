@@ -1,0 +1,67 @@
+{
+ "qid": "P10908",
+ "title": "选数概率",
+ "answer": "55,94,56",
+ "confidence": "verified-cross",
+ "votes": 6,
+ "text": {
+  "value": null,
+  "votes": 0,
+  "candidates": 0,
+  "lids": []
+ },
+ "run": {
+  "value": "55,94,56",
+  "votes": 6,
+  "runs": 13,
+  "ok": 7,
+  "lids": [
+   "hyxc36pb",
+   "mzbxfyy3",
+   "zfa815j8",
+   "6zsnisaj",
+   "rs4oi6z5",
+   "tzhr3iwj"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "hyxc36pb",
+   "title": "题解：P10908 [蓝桥杯 2024 国 B] 选数概率",
+   "author": "nerdy69",
+   "url": "https://www.luogu.com.cn/article/hyxc36pb"
+  },
+  {
+   "lid": "mzbxfyy3",
+   "title": "题解：P10908 [蓝桥杯 2024 国 B] 选数概率",
+   "author": "ridewindHE",
+   "url": "https://www.luogu.com.cn/article/mzbxfyy3"
+  },
+  {
+   "lid": "zfa815j8",
+   "title": "题解：P10908 [蓝桥杯 2024 国 B] 选数概率",
+   "author": "AutumnMoon",
+   "url": "https://www.luogu.com.cn/article/zfa815j8"
+  },
+  {
+   "lid": "6zsnisaj",
+   "title": "题解：P10908 [蓝桥杯 2024 国 B] 选数概率",
+   "author": "佩露薇利",
+   "url": "https://www.luogu.com.cn/article/6zsnisaj"
+  },
+  {
+   "lid": "rs4oi6z5",
+   "title": "题解：P10908 [蓝桥杯 2024 国 B] 选数概率",
+   "author": "FJ_EYoungOneC",
+   "url": "https://www.luogu.com.cn/article/rs4oi6z5"
+  },
+  {
+   "lid": "tzhr3iwj",
+   "title": "题解：P10908 [蓝桥杯 2024 国 B] 选数概率",
+   "author": "block_in_mc",
+   "url": "https://www.luogu.com.cn/article/tzhr3iwj"
+  }
+ ],
+ "note": "仅运行通道 6 篇程序输出一致",
+ "updatedAt": "2026-12-22T02:27:14+08:00"
+}

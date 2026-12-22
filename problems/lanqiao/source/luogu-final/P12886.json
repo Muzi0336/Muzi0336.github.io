@@ -1,0 +1,77 @@
+{
+ "qid": "P12886",
+ "title": "分配房子",
+ "answer": "728601046",
+ "confidence": "verified-cross",
+ "votes": 9,
+ "text": {
+  "value": "728601046",
+  "votes": 3,
+  "candidates": 1,
+  "lids": [
+   "bhmzd6hy",
+   "ly9digkz",
+   "k6na71wb"
+  ]
+ },
+ "run": {
+  "value": "728601046",
+  "votes": 6,
+  "runs": 6,
+  "ok": 6,
+  "lids": [
+   "s7jm4eh9",
+   "lksdyu8b",
+   "ly9digkz",
+   "ogqs5fcf",
+   "k6na71wb",
+   "xfdbr4mw"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "s7jm4eh9",
+   "title": "题解：P12886 [蓝桥杯 2025 国 Java B] 分配房子",
+   "author": "佩露薇利",
+   "url": "https://www.luogu.com.cn/article/s7jm4eh9"
+  },
+  {
+   "lid": "bhmzd6hy",
+   "title": "题解：P12886 [蓝桥杯 2025 国 Java B] 分配房子",
+   "author": "CSP_S_2023_T2",
+   "url": "https://www.luogu.com.cn/article/bhmzd6hy"
+  },
+  {
+   "lid": "lksdyu8b",
+   "title": "题解：P12886 [蓝桥杯 2025 国 Java B] 分配房子",
+   "author": "xtzhangziche",
+   "url": "https://www.luogu.com.cn/article/lksdyu8b"
+  },
+  {
+   "lid": "ly9digkz",
+   "title": "题解：P12886 [蓝桥杯 2025 国 Java B] 分配房子",
+   "author": "rxr2018360074",
+   "url": "https://www.luogu.com.cn/article/ly9digkz"
+  },
+  {
+   "lid": "ogqs5fcf",
+   "title": "题解：P12886 [蓝桥杯 2025 国 Java B] 分配房子",
+   "author": "Zenn",
+   "url": "https://www.luogu.com.cn/article/ogqs5fcf"
+  },
+  {
+   "lid": "k6na71wb",
+   "title": "题解：P12886 [蓝桥杯 2025 国 Java B] 分配房子",
+   "author": "Lecoo",
+   "url": "https://www.luogu.com.cn/article/k6na71wb"
+  },
+  {
+   "lid": "xfdbr4mw",
+   "title": "题解：P12886 [蓝桥杯 2025 国 Java B] 分配房子",
+   "author": "whz121018",
+   "url": "https://www.luogu.com.cn/article/xfdbr4mw"
+  }
+ ],
+ "note": "文本明写 3 篇 + 程序 stdout 6 篇一致",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

@@ -1,0 +1,94 @@
+{
+ "qid": "P12170",
+ "title": null,
+ "articles": 10,
+ "votedArticles": 5,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "103",
+   "kind": "int",
+   "lids": [
+    "zdqnbmxo",
+    "ilzmewrj",
+    "j9qyhbuz"
+   ],
+   "authors": [
+    "Tracy_Loght",
+    "ridewindHE",
+    "佩露薇利"
+   ],
+   "tiers": [
+    1,
+    3,
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "zdqnbmxo",
+     "author": "ridewindHE",
+     "tier": 1,
+     "text": "答案就是 $103$。"
+    },
+    {
+     "lid": "ilzmewrj",
+     "author": "佩露薇利",
+     "tier": 3,
+     "text": "你也可以直接输出答案 $103$，所以你只需要手算出答案就可以了，~~你也可以写代码。~~"
+    },
+    {
+     "lid": "j9qyhbuz",
+     "author": "Tracy_Loght",
+     "tier": 1,
+     "text": "答案为 $103$。"
+    }
+   ],
+   "votes": 3
+  },
+  {
+   "value": "181",
+   "kind": "int",
+   "lids": [
+    "us0jnicy"
+   ],
+   "authors": [
+    "XsIeEiKcEk"
+   ],
+   "tiers": [
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "us0jnicy",
+     "author": "XsIeEiKcEk",
+     "tier": 1,
+     "text": ">【2025-04-13 13:05】本题题目有**歧义**，根据多数用户理解我们修改了数据，目前洛谷数据判定为：$3$ 个英雄**只要能攻击就一起攻击**。如果 $3$ 个英雄**只能选择能攻击的中攻击最高的**，答案为 $181$。"
+    }
+   ],
+   "votes": 1
+  },
+  {
+   "value": "2025",
+   "kind": "int",
+   "lids": [
+    "mgb4b4dy"
+   ],
+   "authors": [
+    "wen_hao_shi_wo"
+   ],
+   "tiers": [
+    4
+   ],
+   "evidence": [
+    {
+     "lid": "mgb4b4dy",
+     "author": "wen_hao_shi_wo",
+     "tier": 4,
+     "text": "int ans=2025,i=1;//ans为血量，i为回合数"
+    }
+   ],
+   "votes": 1
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

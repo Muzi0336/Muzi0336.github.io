@@ -1,0 +1,81 @@
+{
+ "qid": "P12377",
+ "title": null,
+ "articles": 7,
+ "votedArticles": 5,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "85959030",
+   "kind": "int",
+   "lids": [
+    "ksp0kuzl",
+    "bkdk1pxx",
+    "yhh1df0i"
+   ],
+   "authors": [
+    "ArenaBreakout78",
+    "GSQ0829",
+    "Little_Cart"
+   ],
+   "tiers": [
+    1,
+    1,
+    2
+   ],
+   "evidence": [
+    {
+     "lid": "ksp0kuzl",
+     "author": "Little_Cart",
+     "tier": 1,
+     "text": "通过 C++ 代码得到答案为 $85959030$。"
+    },
+    {
+     "lid": "bkdk1pxx",
+     "author": "ArenaBreakout78",
+     "tier": 1,
+     "text": "然后在本地中跑出的答案为 `85959030` 直接输出即可。"
+    },
+    {
+     "lid": "yhh1df0i",
+     "author": "GSQ0829",
+     "tier": 2,
+     "text": "最后结果为 $85959030$。"
+    }
+   ],
+   "votes": 3
+  },
+  {
+   "value": "2023",
+   "kind": "int",
+   "lids": [
+    "9dk04mlj",
+    "79zri7vi"
+   ],
+   "authors": [
+    "EricShuN",
+    "Evan2000"
+   ],
+   "tiers": [
+    5,
+    5
+   ],
+   "evidence": [
+    {
+     "lid": "9dk04mlj",
+     "author": "Evan2000",
+     "tier": 5,
+     "text": "这道题就是让你求出 $12345678$ 到 $98765432$ 中有多少数就算移除一部分数位也无法得到 $2023$。"
+    },
+    {
+     "lid": "79zri7vi",
+     "author": "EricShuN",
+     "tier": 5,
+     "text": "完全不包含 $2023$ 是指无论将这个数的哪些数位移除都不能得到 $2023$。求出在 $12345678$ 至 $98765432$ 中，有多少个数中完全不包含 $2023$。"
+    }
+   ],
+   "votes": 2
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

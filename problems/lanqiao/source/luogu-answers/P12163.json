@@ -1,0 +1,50 @@
+{
+ "qid": "P12163",
+ "title": null,
+ "articles": 10,
+ "votedArticles": 3,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "506754",
+   "kind": "int",
+   "lids": [
+    "4vqtlswi",
+    "u0n50ykp",
+    "0myngqg6"
+   ],
+   "authors": [
+    "AFO_Lzx",
+    "ridewindHE",
+    "wqbzs"
+   ],
+   "tiers": [
+    1,
+    1,
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "4vqtlswi",
+     "author": "wqbzs",
+     "tier": 1,
+     "text": "得出最终答案为 $506754$。"
+    },
+    {
+     "lid": "u0n50ykp",
+     "author": "AFO_Lzx",
+     "tier": 1,
+     "text": "答案为 $506754$。"
+    },
+    {
+     "lid": "0myngqg6",
+     "author": "ridewindHE",
+     "tier": 1,
+     "text": "可以发现最后答案是 $506754$。"
+    }
+   ],
+   "votes": 3
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

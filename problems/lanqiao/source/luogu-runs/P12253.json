@@ -1,0 +1,96 @@
+{
+ "qid": "P12253",
+ "runs": [
+  {
+   "lid": "wb80hfqw",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "4352115243243153215451432",
+   "kind": "int",
+   "stdout": "4352115243243153215451432",
+   "stderr": ""
+  },
+  {
+   "lid": "6p1eqijn",
+   "lang": "python",
+   "block": 0,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "  File \"main.py\", line 1\r\n    4 * 5 * *\r\n            ^\r\nSyntaxError: invalid syntax\r\n"
+  },
+  {
+   "lid": "6p1eqijn",
+   "lang": "python",
+   "block": 1,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "  File \"main.py\", line 1\r\n    4 3 5 2 1\r\n      ^\r\nSyntaxError: invalid syntax\r\n"
+  },
+  {
+   "lid": "rt8hs454",
+   "lang": "python",
+   "block": 0,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "  File \"main.py\", line 1\r\n    ? ? 5 ? ?\r\n    ^\r\nSyntaxError: invalid syntax\r\n"
+  },
+  {
+   "lid": "rt8hs454",
+   "lang": "python",
+   "block": 1,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "  File \"main.py\", line 1\r\n    4 ? 5 ? ?\r\n      ^\r\nSyntaxError: invalid syntax\r\n"
+  },
+  {
+   "lid": "rt8hs454",
+   "lang": "python",
+   "block": 2,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "  File \"main.py\", line 1\r\n    4 ? 5 ? ?\r\n      ^\r\nSyntaxError: invalid syntax\r\n"
+  },
+  {
+   "lid": "rt8hs454",
+   "lang": "python",
+   "block": 3,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "  File \"main.py\", line 1\r\n    4 3 5 2 1\r\n      ^\r\nSyntaxError: invalid syntax\r\n"
+  },
+  {
+   "lid": "cpp2b67p",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "4352115243243153215451432",
+   "kind": "int",
+   "stdout": "4352115243243153215451432",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "4352115243243153215451432",
+   "kind": "int",
+   "lids": [
+    "wb80hfqw",
+    "cpp2b67p"
+   ],
+   "votes": 2
+  }
+ ]
+}

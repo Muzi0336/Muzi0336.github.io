@@ -1,0 +1,57 @@
+{
+ "qid": "P12868",
+ "runs": [
+  {
+   "lid": "1v6bleap",
+   "lang": "python",
+   "block": 0,
+   "status": "ok",
+   "value": "4052",
+   "kind": "int",
+   "stdout": "4052\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "hbm4am7t",
+   "lang": "python",
+   "block": 0,
+   "status": "ok",
+   "value": "4052",
+   "kind": "int",
+   "stdout": "4052\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "hbm4am7t",
+   "lang": "cpp",
+   "block": 1,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "main.cpp: In function 'int main()':\nmain.cpp:4:8: error: expected primary-expression before '<' token\n    4 |  cout<<<4052;\n      |        ^\n"
+  },
+  {
+   "lid": "h84mg1pw",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "4052",
+   "kind": "int",
+   "stdout": "4052\r\n",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "4052",
+   "kind": "int",
+   "lids": [
+    "1v6bleap",
+    "hbm4am7t",
+    "h84mg1pw"
+   ],
+   "votes": 3
+  }
+ ]
+}

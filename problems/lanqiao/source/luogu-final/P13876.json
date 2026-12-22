@@ -1,0 +1,72 @@
+{
+ "qid": "P13876",
+ "title": "特殊日期",
+ "answer": "35813063",
+ "confidence": "verified-cross",
+ "votes": 10,
+ "text": {
+  "value": "35813063",
+  "votes": 4,
+  "candidates": 1,
+  "lids": [
+   "j2b0yg0v",
+   "p8oung7h",
+   "2hvxhpm5",
+   "xnbzqt06"
+  ]
+ },
+ "run": {
+  "value": "35813063",
+  "votes": 6,
+  "runs": 8,
+  "ok": 8,
+  "lids": [
+   "j2b0yg0v",
+   "p8oung7h",
+   "7575drm0",
+   "2hvxhpm5",
+   "gq6l5qfm",
+   "xnbzqt06"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "j2b0yg0v",
+   "title": "题解：P13876 [蓝桥杯 2023 省 Java/Python A] 特殊日期",
+   "author": "TLE_qwq",
+   "url": "https://www.luogu.com.cn/article/j2b0yg0v"
+  },
+  {
+   "lid": "p8oung7h",
+   "title": "题解：P13876 [蓝桥杯 2023 省 Java/Python A] 特殊日期",
+   "author": "Hughpig",
+   "url": "https://www.luogu.com.cn/article/p8oung7h"
+  },
+  {
+   "lid": "7575drm0",
+   "title": "题解：P13876 [蓝桥杯 2023 省 Java/Python A] 特殊日期",
+   "author": "LanceJ",
+   "url": "https://www.luogu.com.cn/article/7575drm0"
+  },
+  {
+   "lid": "2hvxhpm5",
+   "title": "题解：P13876 [蓝桥杯 2023 省 Java/Python A] 特殊日期",
+   "author": "Swordfishqwq",
+   "url": "https://www.luogu.com.cn/article/2hvxhpm5"
+  },
+  {
+   "lid": "gq6l5qfm",
+   "title": "题解：P13876 [蓝桥杯 2023 省 Java/Python A] 特殊日期",
+   "author": "Canbo",
+   "url": "https://www.luogu.com.cn/article/gq6l5qfm"
+  },
+  {
+   "lid": "xnbzqt06",
+   "title": "题解：P13876 [蓝桥杯 2023 省 Java/Python A] 特殊日期",
+   "author": "Velleity",
+   "url": "https://www.luogu.com.cn/article/xnbzqt06"
+  }
+ ],
+ "note": "文本明写 4 篇 + 程序 stdout 6 篇一致",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

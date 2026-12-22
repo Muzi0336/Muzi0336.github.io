@@ -1,0 +1,75 @@
+{
+ "qid": "P12253",
+ "title": "宝塔",
+ "answer": "4352115243243153215451432",
+ "confidence": "verified-cross",
+ "votes": 7,
+ "text": {
+  "value": "4352115243243153215451432",
+  "votes": 5,
+  "candidates": 1,
+  "lids": [
+   "rt8hs454",
+   "4xf18wo0",
+   "m8qfaluk",
+   "l9e5fexw",
+   "r5313zpk"
+  ]
+ },
+ "run": {
+  "value": "4352115243243153215451432",
+  "votes": 2,
+  "runs": 8,
+  "ok": 2,
+  "lids": [
+   "wb80hfqw",
+   "cpp2b67p"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "wb80hfqw",
+   "title": "题解：P12253 [蓝桥杯 2024 国 Java B] 宝塔",
+   "author": "clarinet_pht",
+   "url": "https://www.luogu.com.cn/article/wb80hfqw"
+  },
+  {
+   "lid": "rt8hs454",
+   "title": "题解：P12253 [蓝桥杯 2024 国 Java B] 宝塔",
+   "author": "_xiaobaozi_",
+   "url": "https://www.luogu.com.cn/article/rt8hs454"
+  },
+  {
+   "lid": "4xf18wo0",
+   "title": "题解：P12253 [蓝桥杯 2024 国 Java B] 宝塔",
+   "author": "Blackox_xxx",
+   "url": "https://www.luogu.com.cn/article/4xf18wo0"
+  },
+  {
+   "lid": "m8qfaluk",
+   "title": "题解：P12253 [蓝桥杯 2024 国 Java B] 宝塔",
+   "author": "Clare613",
+   "url": "https://www.luogu.com.cn/article/m8qfaluk"
+  },
+  {
+   "lid": "cpp2b67p",
+   "title": "题解：P12253 [蓝桥杯 2024 国 Java B] 宝塔",
+   "author": "Wsl886",
+   "url": "https://www.luogu.com.cn/article/cpp2b67p"
+  },
+  {
+   "lid": "l9e5fexw",
+   "title": "题解：P12253 [蓝桥杯 2024 国 Java B] 宝塔",
+   "author": "xiaowenxu_qwq",
+   "url": "https://www.luogu.com.cn/article/l9e5fexw"
+  },
+  {
+   "lid": "r5313zpk",
+   "title": "题解：P12253 [蓝桥杯 2024 国 Java B] 宝塔",
+   "author": "ljc2230",
+   "url": "https://www.luogu.com.cn/article/r5313zpk"
+  }
+ ],
+ "note": "文本明写 5 篇 + 程序 stdout 2 篇一致",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

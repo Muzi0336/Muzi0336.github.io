@@ -1,0 +1,57 @@
+{
+ "qid": "P16803",
+ "title": "机器人移动",
+ "answer": "1638",
+ "confidence": "verified-cross",
+ "votes": 7,
+ "text": {
+  "value": "1638",
+  "votes": 3,
+  "candidates": 1,
+  "lids": [
+   "9jsjlygb",
+   "pfqhri3n",
+   "qizt4eqc"
+  ]
+ },
+ "run": {
+  "value": "1638",
+  "votes": 4,
+  "runs": 4,
+  "ok": 4,
+  "lids": [
+   "9jsjlygb",
+   "pfqhri3n",
+   "t3b61t5o",
+   "qizt4eqc"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "9jsjlygb",
+   "title": "题解：P16803 [蓝桥杯 2026 国 Python A] 机器人移动",
+   "author": "nyt_nyt2012",
+   "url": "https://www.luogu.com.cn/article/9jsjlygb"
+  },
+  {
+   "lid": "pfqhri3n",
+   "title": "题解：P16803 [蓝桥杯 2026 国 Python A] 机器人移动",
+   "author": "YAJ_",
+   "url": "https://www.luogu.com.cn/article/pfqhri3n"
+  },
+  {
+   "lid": "t3b61t5o",
+   "title": "题解：P16803 [蓝桥杯 2026 国 Python A] 机器人移动",
+   "author": "CJJ_niuniu",
+   "url": "https://www.luogu.com.cn/article/t3b61t5o"
+  },
+  {
+   "lid": "qizt4eqc",
+   "title": "题解：P16803 [蓝桥杯 2026 国 Python A] 机器人移动",
+   "author": "wmy20201014",
+   "url": "https://www.luogu.com.cn/article/qizt4eqc"
+  }
+ ],
+ "note": "文本明写 3 篇 + 程序 stdout 4 篇一致",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

@@ -1,0 +1,69 @@
+{
+ "qid": "P16794",
+ "title": "生成派生码",
+ "answer": "288577593",
+ "confidence": "cross-run",
+ "votes": 6,
+ "text": {
+  "value": "8577603",
+  "votes": 1,
+  "candidates": 2,
+  "lids": [
+   "uw2go73j"
+  ]
+ },
+ "run": {
+  "value": "288577593",
+  "votes": 6,
+  "runs": 10,
+  "ok": 7,
+  "lids": [
+   "3bo1dr3a",
+   "uw2go73j",
+   "00how6ws",
+   "tbxo0c7l",
+   "u3hjy44h",
+   "kop69txd"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "3bo1dr3a",
+   "title": "题解：P16794 [蓝桥杯 2026 国 B] 生成派生码",
+   "author": "kskbl_zdjd_wk",
+   "url": "https://www.luogu.com.cn/article/3bo1dr3a"
+  },
+  {
+   "lid": "uw2go73j",
+   "title": "P16794 [蓝桥杯 2026 国 B] 生成派生码 题解",
+   "author": "jsntzth666",
+   "url": "https://www.luogu.com.cn/article/uw2go73j"
+  },
+  {
+   "lid": "00how6ws",
+   "title": "题解：P16794 [蓝桥杯 2026 国 B] 生成派生码",
+   "author": "lhh2015",
+   "url": "https://www.luogu.com.cn/article/00how6ws"
+  },
+  {
+   "lid": "tbxo0c7l",
+   "title": "题解：P16794 [蓝桥杯 2026 国 B] 生成派生码",
+   "author": "shaonianxi",
+   "url": "https://www.luogu.com.cn/article/tbxo0c7l"
+  },
+  {
+   "lid": "u3hjy44h",
+   "title": "题解：P16794 [蓝桥杯 2026 国 B] 生成派生码",
+   "author": "FarmerJohn19",
+   "url": "https://www.luogu.com.cn/article/u3hjy44h"
+  },
+  {
+   "lid": "kop69txd",
+   "title": "题解：P16794 [蓝桥杯 2026 国 B] 生成派生码",
+   "author": "xiaoniao2024",
+   "url": "https://www.luogu.com.cn/article/kop69txd"
+  }
+ ],
+ "note": "文本异议 8577603(1 篇) vs 运行 288577593(6 篇)，取运行多数",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

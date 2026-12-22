@@ -1,0 +1,158 @@
+{
+ "qid": "P10908",
+ "runs": [
+  {
+   "lid": "hyxc36pb",
+   "lang": "cpp",
+   "block": 0,
+   "status": "fail",
+   "value": "",
+   "kind": "too-long",
+   "stdout": "41820,205\r\n1944630,1395\r\n4370190,2091\r\n5269320,2296\r\n12148710,3486\r\n13612410,3690\r\n21850950,4675\r\n33414180,5781\r\n45771990,6766\r\n48573930,6970\r\n66577440,8160\r\n69964860,8365\r\n82092660,9061\r\n105072750,10251\r\n109296570,10455\r\n109317480,10456\r\n113624940,10660\r\n140410650,11850\r\n157389570,12546\r\n162575250,12751\r\n194337540,13941\r\n200066880,14145\r\n228901770,15130\r\n263591460,16236\r\n296545620,17221\r\n30361320",
+   "stderr": "timeout"
+  },
+  {
+   "lid": "hyxc36pb",
+   "lang": "python",
+   "block": 1,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "  File \"main.py\", line 8\r\n    ... ...\r\n        ^^^\r\nSyntaxError: invalid syntax\r\n"
+  },
+  {
+   "lid": "hyxc36pb",
+   "lang": "cpp",
+   "block": 2,
+   "status": "ok",
+   "value": "55,94,56",
+   "kind": "text",
+   "stdout": "55,94,56\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "mzbxfyy3",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "55,94,56",
+   "kind": "text",
+   "stdout": "55,94,56",
+   "stderr": ""
+  },
+  {
+   "lid": "zfa815j8",
+   "lang": "python",
+   "block": 0,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "  File \"main.py\", line 1\r\n    55 94 56\r\n       ^^\r\nSyntaxError: invalid syntax\r\n"
+  },
+  {
+   "lid": "zfa815j8",
+   "lang": "cpp",
+   "block": 1,
+   "status": "ok",
+   "value": "55,94,56",
+   "kind": "text",
+   "stdout": "55,94,56",
+   "stderr": ""
+  },
+  {
+   "lid": "6zsnisaj",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "55,94,56",
+   "kind": "text",
+   "stdout": "55,94,56\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "rs4oi6z5",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "55,94,56",
+   "kind": "text",
+   "stdout": "55,94,56\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "tzhr3iwj",
+   "lang": "cpp",
+   "block": 0,
+   "status": "empty",
+   "value": "",
+   "kind": "too-long",
+   "stdout": "41820 205\r\n1944630 1395\r\n4370190 2091\r\n5269320 2296\r\n12148710 3486\r\n13612410 3690\r\n21850950 4675\r\n33414180 5781\r\n45771990 6766\r\n48573930 6970\r\n66577440 8160\r\n69964860 8365\r\n82092660 9061\r\n105072750 10251\r\n109296570 10455\r\n109317480 10456\r\n113624940 10660\r\n140410650 11850\r\n157389570 12546\r\n162575250 12751\r\n194337540 13941\r\n200066880 14145\r\n228901770 15130\r\n263591460 16236\r\n296545620 17221\r\n30361320",
+   "stderr": ""
+  },
+  {
+   "lid": "tzhr3iwj",
+   "lang": "python",
+   "block": 1,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "  File \"main.py\", line 1\r\n    41820 205\r\n          ^^^\r\nSyntaxError: invalid syntax\r\n"
+  },
+  {
+   "lid": "tzhr3iwj",
+   "lang": "cpp",
+   "block": 2,
+   "status": "ok",
+   "value": "559456",
+   "kind": "int",
+   "stdout": "55 94 56\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "tzhr3iwj",
+   "lang": "python",
+   "block": 3,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "  File \"main.py\", line 1\r\n    55 94 56\r\n       ^^\r\nSyntaxError: invalid syntax\r\n"
+  },
+  {
+   "lid": "tzhr3iwj",
+   "lang": "cpp",
+   "block": 4,
+   "status": "ok",
+   "value": "55,94,56",
+   "kind": "text",
+   "stdout": "55,94,56",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "55,94,56",
+   "kind": "text",
+   "lids": [
+    "hyxc36pb",
+    "mzbxfyy3",
+    "zfa815j8",
+    "6zsnisaj",
+    "rs4oi6z5",
+    "tzhr3iwj"
+   ],
+   "votes": 6
+  },
+  {
+   "value": "559456",
+   "kind": "int",
+   "lids": [
+    "tzhr3iwj"
+   ],
+   "votes": 1
+  }
+ ]
+}

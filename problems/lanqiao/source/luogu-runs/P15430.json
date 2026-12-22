@@ -1,0 +1,47 @@
+{
+ "qid": "P15430",
+ "runs": [
+  {
+   "lid": "ztwb3pfd",
+   "lang": "python",
+   "block": 0,
+   "status": "ok",
+   "value": "2048288",
+   "kind": "int",
+   "stdout": "2048288\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "uhqqia7h",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "2048288",
+   "kind": "int",
+   "stdout": "2048288",
+   "stderr": ""
+  },
+  {
+   "lid": "cw0s0dfi",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "2048288",
+   "kind": "int",
+   "stdout": "2048288\r\n",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "2048288",
+   "kind": "int",
+   "lids": [
+    "ztwb3pfd",
+    "uhqqia7h",
+    "cw0s0dfi"
+   ],
+   "votes": 3
+  }
+ ]
+}

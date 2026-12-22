@@ -1,0 +1,41 @@
+{
+ "qid": "P13893",
+ "title": null,
+ "articles": 7,
+ "votedArticles": 2,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "5101913",
+   "kind": "int",
+   "lids": [
+    "0ec3cckl",
+    "671izh2k"
+   ],
+   "authors": [
+    "Zayn_Pan",
+    "dengxk"
+   ],
+   "tiers": [
+    1,
+    2
+   ],
+   "evidence": [
+    {
+     "lid": "0ec3cckl",
+     "author": "Zayn_Pan",
+     "tier": 1,
+     "text": "最终答案为 $5101913$，直接输出。"
+    },
+    {
+     "lid": "671izh2k",
+     "author": "dengxk",
+     "tier": 2,
+     "text": "计算出来结果是 $5101913$。但是注意，评测环境下没有 `1.in` 文件，所以要在本地运行这个程序再将结果在评测环境中输出，或者直接使用下面的程序。"
+    }
+   ],
+   "votes": 2
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

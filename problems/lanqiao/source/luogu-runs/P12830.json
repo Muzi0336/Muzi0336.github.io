@@ -1,0 +1,89 @@
+{
+ "qid": "P12830",
+ "runs": [
+  {
+   "lid": "6fxjmeto",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "385787853",
+   "kind": "int",
+   "stdout": "385787853",
+   "stderr": ""
+  },
+  {
+   "lid": "6fxjmeto",
+   "lang": "python",
+   "block": 1,
+   "status": "ok",
+   "value": "385787853",
+   "kind": "int",
+   "stdout": "385787853\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "bl8rh682",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "385787853",
+   "kind": "int",
+   "stdout": "385787853",
+   "stderr": ""
+  },
+  {
+   "lid": "25f99l5v",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "385787853",
+   "kind": "int",
+   "stdout": "385787853\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "j1yxnfrh",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "385787853",
+   "kind": "int",
+   "stdout": "385787853",
+   "stderr": ""
+  },
+  {
+   "lid": "shnl1hin",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "385787853",
+   "kind": "int",
+   "stdout": "385787853",
+   "stderr": ""
+  },
+  {
+   "lid": "shnl1hin",
+   "lang": "python",
+   "block": 1,
+   "status": "ok",
+   "value": "385787853",
+   "kind": "int",
+   "stdout": "385787853\r\n",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "385787853",
+   "kind": "int",
+   "lids": [
+    "6fxjmeto",
+    "bl8rh682",
+    "25f99l5v",
+    "j1yxnfrh",
+    "shnl1hin"
+   ],
+   "votes": 5
+  }
+ ]
+}

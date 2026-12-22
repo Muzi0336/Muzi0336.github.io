@@ -1,0 +1,72 @@
+{
+ "qid": "P16224",
+ "title": null,
+ "articles": 10,
+ "votedArticles": 4,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "2251799847239679",
+   "kind": "int",
+   "lids": [
+    "nqvzeonl",
+    "e6483lr4",
+    "xnq1frv1"
+   ],
+   "authors": [
+    "Elgo87",
+    "WhiteSilver",
+    "di1236"
+   ],
+   "tiers": [
+    3,
+    3,
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "nqvzeonl",
+     "author": "di1236",
+     "tier": 3,
+     "text": "故输出 $2251799847239679$。"
+    },
+    {
+     "lid": "e6483lr4",
+     "author": "Elgo87",
+     "tier": 3,
+     "text": "利用计算器算得它们分别是 $2251799780130816$ 和 $2251799847239679$，按计算器得出后者差 $2026202620262026$ 更小，因此输出 $2251799847239679$ 即可。"
+    },
+    {
+     "lid": "xnq1frv1",
+     "author": "WhiteSilver",
+     "tier": 1,
+     "text": "答案是 $2251799847239679$。"
+    }
+   ],
+   "votes": 3
+  },
+  {
+   "value": "111001100101101001000001111011011000111011010001010",
+   "kind": "int",
+   "lids": [
+    "y86kqvnu"
+   ],
+   "authors": [
+    "XsIeEiKcEk"
+   ],
+   "tiers": [
+    2
+   ],
+   "evidence": [
+    {
+     "lid": "y86kqvnu",
+     "author": "XsIeEiKcEk",
+     "tier": 2,
+     "text": "考虑先将 $20262026202602026$ 化成二进制，结果是 `111001100101101001000001111011011000111011010001010`。\\"
+    }
+   ],
+   "votes": 1
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

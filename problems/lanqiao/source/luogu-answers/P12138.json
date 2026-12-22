@@ -1,0 +1,32 @@
+{
+ "qid": "P12138",
+ "title": null,
+ "articles": 4,
+ "votedArticles": 1,
+ "status": "single",
+ "candidates": [
+  {
+   "value": "17609",
+   "kind": "int",
+   "lids": [
+    "q2h0ft17"
+   ],
+   "authors": [
+    "GSQ0829"
+   ],
+   "tiers": [
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "q2h0ft17",
+     "author": "GSQ0829",
+     "tier": 1,
+     "text": "最后算出来答案为 $17609$。"
+    }
+   ],
+   "votes": 1
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

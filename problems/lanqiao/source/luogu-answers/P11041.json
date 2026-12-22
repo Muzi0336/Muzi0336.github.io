@@ -1,0 +1,63 @@
+{
+ "qid": "P11041",
+ "title": null,
+ "articles": 7,
+ "votedArticles": 3,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "2429042904288",
+   "kind": "int",
+   "lids": [
+    "jkz0523u",
+    "7q7pssys"
+   ],
+   "authors": [
+    "_xdd_",
+    "wht_1218"
+   ],
+   "tiers": [
+    1,
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "jkz0523u",
+     "author": "wht_1218",
+     "tier": 1,
+     "text": "接下来继续模拟即可~~不会有人连这点数都不想枚举吧~~，答案是 $2429042904288$。"
+    },
+    {
+     "lid": "7q7pssys",
+     "author": "_xdd_",
+     "tier": 1,
+     "text": "故答案为 $2429042904288$。"
+    }
+   ],
+   "votes": 2
+  },
+  {
+   "value": "20242024202times",
+   "kind": "mixed",
+   "lids": [
+    "jb86cvyk"
+   ],
+   "authors": [
+    "Fail_Void_Vanish"
+   ],
+   "tiers": [
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "jb86cvyk",
+     "author": "Fail_Void_Vanish",
+     "tier": 1,
+     "text": "因此考虑把 $202420242024$ 拆分成 $20242024202\\times 10 + 4$，这样答案就是 $20242024202\\times 120 + a_4$，$a = \\{20,24,40,48,60,72,80,96,100,120\\}$（下标从 $1$ 开始）。"
+    }
+   ],
+   "votes": 1
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

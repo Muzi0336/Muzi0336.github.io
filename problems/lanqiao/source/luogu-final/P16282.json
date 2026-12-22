@@ -1,0 +1,53 @@
+{
+ "qid": "P16282",
+ "title": "罐头编号",
+ "answer": "4329564255776",
+ "confidence": "verified-cross",
+ "votes": 4,
+ "text": {
+  "value": null,
+  "votes": 0,
+  "candidates": 0,
+  "lids": []
+ },
+ "run": {
+  "value": "4329564255776",
+  "votes": 4,
+  "runs": 6,
+  "ok": 5,
+  "lids": [
+   "dokid70o",
+   "j9vu2826",
+   "1zb5hb0l",
+   "aq6iwftf"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "dokid70o",
+   "title": "题解：P16282 [蓝桥杯 2026 省 Python/Java A 组] 罐头编号",
+   "author": "nnmmcxn",
+   "url": "https://www.luogu.com.cn/article/dokid70o"
+  },
+  {
+   "lid": "j9vu2826",
+   "title": "题解：P16282 [蓝桥杯 2026 省 Python/Java A 组] 罐头编号",
+   "author": "xuzihao1230",
+   "url": "https://www.luogu.com.cn/article/j9vu2826"
+  },
+  {
+   "lid": "1zb5hb0l",
+   "title": "题解：P16282 [蓝桥杯 2026 省 Python/Java A 组] 罐头编号",
+   "author": "CZXeon",
+   "url": "https://www.luogu.com.cn/article/1zb5hb0l"
+  },
+  {
+   "lid": "aq6iwftf",
+   "title": "题解：P16282 [蓝桥杯 2026 省 Python/Java A 组] 罐头编号",
+   "author": "jych121031",
+   "url": "https://www.luogu.com.cn/article/aq6iwftf"
+  }
+ ],
+ "note": "仅运行通道 4 篇程序输出一致",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

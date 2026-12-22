@@ -1,0 +1,48 @@
+{
+ "qid": "P15430",
+ "title": "等差数列计数",
+ "answer": "2048288",
+ "confidence": "verified-cross",
+ "votes": 4,
+ "text": {
+  "value": "2048288",
+  "votes": 1,
+  "candidates": 1,
+  "lids": [
+   "cw0s0dfi"
+  ]
+ },
+ "run": {
+  "value": "2048288",
+  "votes": 3,
+  "runs": 3,
+  "ok": 3,
+  "lids": [
+   "ztwb3pfd",
+   "uhqqia7h",
+   "cw0s0dfi"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "ztwb3pfd",
+   "title": "题解：P15430 [蓝桥杯 2025 国 Python B] 等差数列计数",
+   "author": "chenbs",
+   "url": "https://www.luogu.com.cn/article/ztwb3pfd"
+  },
+  {
+   "lid": "uhqqia7h",
+   "title": "题解：P15430 [蓝桥杯 2025 国 Python B] 等差数列计数",
+   "author": "#SUSPENDED#",
+   "url": "https://www.luogu.com.cn/article/uhqqia7h"
+  },
+  {
+   "lid": "cw0s0dfi",
+   "title": "题解：P15430 [蓝桥杯 2025 国 Python B] 等差数列计数",
+   "author": "Rainbow_0124",
+   "url": "https://www.luogu.com.cn/article/cw0s0dfi"
+  }
+ ],
+ "note": "文本明写 1 篇 + 程序 stdout 3 篇一致",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

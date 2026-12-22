@@ -1,0 +1,92 @@
+{
+ "qid": "P16296",
+ "title": "小青蛙跳荷叶",
+ "answer": "503",
+ "confidence": "verified-cross",
+ "votes": 12,
+ "text": {
+  "value": "503",
+  "votes": 3,
+  "candidates": 2,
+  "lids": [
+   "w1c8m7dj",
+   "exzc7hok",
+   "pwum0p8s"
+  ]
+ },
+ "run": {
+  "value": "503",
+  "votes": 9,
+  "runs": 10,
+  "ok": 10,
+  "lids": [
+   "fxtbwdsc",
+   "w1c8m7dj",
+   "as1v7ax2",
+   "exzc7hok",
+   "k4aqdpez",
+   "pwum0p8s",
+   "71jn6urd",
+   "9ehvrpt7",
+   "4g5we6cv"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "fxtbwdsc",
+   "title": "题解：P16296 [蓝桥杯 2026 省 Python C 组] 小青蛙跳荷叶",
+   "author": "ElysiaTruE",
+   "url": "https://www.luogu.com.cn/article/fxtbwdsc"
+  },
+  {
+   "lid": "w1c8m7dj",
+   "title": "题解：P16296 [蓝桥杯 2026 省 Python C 组] 小青蛙跳荷叶",
+   "author": "chenqiyan",
+   "url": "https://www.luogu.com.cn/article/w1c8m7dj"
+  },
+  {
+   "lid": "as1v7ax2",
+   "title": "题解：P16296 [蓝桥杯 2026 省 Python C 组] 小青蛙跳荷叶",
+   "author": "GreenMelon",
+   "url": "https://www.luogu.com.cn/article/as1v7ax2"
+  },
+  {
+   "lid": "exzc7hok",
+   "title": "题解：P16296 [蓝桥杯 2026 省 Python C 组] 小青蛙跳荷叶",
+   "author": "Wang_Kevin",
+   "url": "https://www.luogu.com.cn/article/exzc7hok"
+  },
+  {
+   "lid": "k4aqdpez",
+   "title": "题解：P16296 [蓝桥杯 2026 省 Python C 组] 小青蛙跳荷叶",
+   "author": "daodaoguan",
+   "url": "https://www.luogu.com.cn/article/k4aqdpez"
+  },
+  {
+   "lid": "pwum0p8s",
+   "title": "题解：P16296 [蓝桥杯 2026 省 Python C 组] 小青蛙跳荷叶",
+   "author": "liulinrui1488154",
+   "url": "https://www.luogu.com.cn/article/pwum0p8s"
+  },
+  {
+   "lid": "71jn6urd",
+   "title": "题解：P16296 [蓝桥杯 2026 省 Python C 组] 小青蛙跳荷叶",
+   "author": "__SSY__",
+   "url": "https://www.luogu.com.cn/article/71jn6urd"
+  },
+  {
+   "lid": "9ehvrpt7",
+   "title": "题解：P16296 [蓝桥杯 2026 省 Python C 组] 小青蛙跳荷叶",
+   "author": "Strive_to_do",
+   "url": "https://www.luogu.com.cn/article/9ehvrpt7"
+  },
+  {
+   "lid": "4g5we6cv",
+   "title": "题解：P16296 [蓝桥杯 2026 省 Python C 组] 小青蛙跳荷叶",
+   "author": "jsc_want_AK_IOI",
+   "url": "https://www.luogu.com.cn/article/4g5we6cv"
+  }
+ ],
+ "note": "文本明写 3 篇 + 程序 stdout 9 篇一致",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

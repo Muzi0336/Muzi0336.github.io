@@ -1,0 +1,62 @@
+{
+ "qid": "P13877",
+ "title": "与或异或",
+ "answer": "30528",
+ "confidence": "verified-cross",
+ "votes": 6,
+ "text": {
+  "value": "30528",
+  "votes": 1,
+  "candidates": 1,
+  "lids": [
+   "38nmvqm4"
+  ]
+ },
+ "run": {
+  "value": "30528",
+  "votes": 5,
+  "runs": 8,
+  "ok": 7,
+  "lids": [
+   "yx6cr701",
+   "38nmvqm4",
+   "3e9ka6e7",
+   "c92mjil3",
+   "rj8o6ain"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "yx6cr701",
+   "title": "题解：P13877 [蓝桥杯 2023 省 Java A] 与或异或",
+   "author": "LanceJ",
+   "url": "https://www.luogu.com.cn/article/yx6cr701"
+  },
+  {
+   "lid": "38nmvqm4",
+   "title": "题解：P13877 [蓝桥杯 2023 省 Java A] 与或异或",
+   "author": "Clouds_dream",
+   "url": "https://www.luogu.com.cn/article/38nmvqm4"
+  },
+  {
+   "lid": "3e9ka6e7",
+   "title": "题解：P13877 [蓝桥杯 2023 省 Java A] 与或异或",
+   "author": "Faque",
+   "url": "https://www.luogu.com.cn/article/3e9ka6e7"
+  },
+  {
+   "lid": "c92mjil3",
+   "title": "题解：P13877 [蓝桥杯 2023 省 Java A] 与或异或",
+   "author": "___AaAa_bBcCd___",
+   "url": "https://www.luogu.com.cn/article/c92mjil3"
+  },
+  {
+   "lid": "rj8o6ain",
+   "title": "题解：P13877 [蓝桥杯 2023 省 Java A] 与或异或",
+   "author": "xiaowenxu_qwq",
+   "url": "https://www.luogu.com.cn/article/rj8o6ain"
+  }
+ ],
+ "note": "文本明写 1 篇 + 程序 stdout 5 篇一致",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

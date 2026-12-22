@@ -1,0 +1,49 @@
+{
+ "qid": "P10413",
+ "title": "圆上的连线",
+ "answer": "104",
+ "confidence": "verified-cross",
+ "votes": 5,
+ "text": {
+  "value": "104",
+  "votes": 2,
+  "candidates": 1,
+  "lids": [
+   "xj761n59",
+   "uusfqhh3"
+  ]
+ },
+ "run": {
+  "value": "104",
+  "votes": 3,
+  "runs": 3,
+  "ok": 3,
+  "lids": [
+   "xj761n59",
+   "uusfqhh3",
+   "jlon8rqk"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "xj761n59",
+   "title": "题解 of P10413 [蓝桥杯 2023 国 A] 圆上的连线",
+   "author": "ImmatureDreamer",
+   "url": "https://www.luogu.com.cn/article/xj761n59"
+  },
+  {
+   "lid": "uusfqhh3",
+   "title": "题解：P10413 [蓝桥杯 2023 国 A] 圆上的连线",
+   "author": "wangbinfeng",
+   "url": "https://www.luogu.com.cn/article/uusfqhh3"
+  },
+  {
+   "lid": "jlon8rqk",
+   "title": "题解 P10413 【蓝桥杯 2023 国 A 圆上的连线】",
+   "author": "破壁人罗辑",
+   "url": "https://www.luogu.com.cn/article/jlon8rqk"
+  }
+ ],
+ "note": "文本明写 2 篇 + 程序 stdout 3 篇一致",
+ "updatedAt": "2026-12-22T02:27:14+08:00"
+}

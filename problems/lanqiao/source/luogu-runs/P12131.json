@@ -1,0 +1,75 @@
+{
+ "qid": "P12131",
+ "runs": [
+  {
+   "lid": "zzxdxhlx",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "781448427",
+   "kind": "int",
+   "stdout": "781448427",
+   "stderr": ""
+  },
+  {
+   "lid": "8z2hdpch",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "781448427",
+   "kind": "int",
+   "stdout": "781448427",
+   "stderr": ""
+  },
+  {
+   "lid": "zibbgol3",
+   "lang": "python",
+   "block": 0,
+   "status": "empty",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": ""
+  },
+  {
+   "lid": "zibbgol3",
+   "lang": "cpp",
+   "block": 1,
+   "status": "ok",
+   "value": "781448427",
+   "kind": "int",
+   "stdout": "781448427",
+   "stderr": ""
+  },
+  {
+   "lid": "mq3ylj0r",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "781448427781448427",
+   "kind": "int",
+   "stdout": "781448427\r\n781448427\r\n",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "781448427",
+   "kind": "int",
+   "lids": [
+    "zzxdxhlx",
+    "8z2hdpch",
+    "zibbgol3"
+   ],
+   "votes": 3
+  },
+  {
+   "value": "781448427781448427",
+   "kind": "int",
+   "lids": [
+    "mq3ylj0r"
+   ],
+   "votes": 1
+  }
+ ]
+}

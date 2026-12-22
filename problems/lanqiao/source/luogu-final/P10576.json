@@ -1,0 +1,63 @@
+{
+ "qid": "P10576",
+ "title": "儿童节快乐",
+ "answer": "37044368843012180000",
+ "confidence": "verified-cross",
+ "votes": 7,
+ "text": {
+  "value": "37044368843012180000",
+  "votes": 2,
+  "candidates": 1,
+  "lids": [
+   "ttve5f0k",
+   "t918g6g1"
+  ]
+ },
+ "run": {
+  "value": "37044368843012180000",
+  "votes": 5,
+  "runs": 7,
+  "ok": 5,
+  "lids": [
+   "jwwkafuz",
+   "ttve5f0k",
+   "cjftoj8q",
+   "t918g6g1",
+   "4p2hfyah"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "jwwkafuz",
+   "title": "题解：P10576 [蓝桥杯 2024 国 A] 儿童节快乐",
+   "author": "Ybll_",
+   "url": "https://www.luogu.com.cn/article/jwwkafuz"
+  },
+  {
+   "lid": "ttve5f0k",
+   "title": "题解：P10576 [蓝桥杯 2024 国 A] 儿童节快乐",
+   "author": "weifengzhaomi",
+   "url": "https://www.luogu.com.cn/article/ttve5f0k"
+  },
+  {
+   "lid": "cjftoj8q",
+   "title": "题解：P10576 [蓝桥杯 2024 国 A] 儿童节快乐",
+   "author": "Meovow",
+   "url": "https://www.luogu.com.cn/article/cjftoj8q"
+  },
+  {
+   "lid": "t918g6g1",
+   "title": "题解：P10576 [蓝桥杯 2024 国 A] 儿童节快乐",
+   "author": "Like_Amao",
+   "url": "https://www.luogu.com.cn/article/t918g6g1"
+  },
+  {
+   "lid": "4p2hfyah",
+   "title": "题解：P10576 [蓝桥杯 2024 国 A] 儿童节快乐",
+   "author": "adminh",
+   "url": "https://www.luogu.com.cn/article/4p2hfyah"
+  }
+ ],
+ "note": "文本明写 2 篇 + 程序 stdout 5 篇一致",
+ "updatedAt": "2026-12-22T02:27:14+08:00"
+}

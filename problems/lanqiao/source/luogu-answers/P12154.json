@@ -1,0 +1,53 @@
+{
+ "qid": "P12154",
+ "title": null,
+ "articles": 8,
+ "votedArticles": 4,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "202",
+   "kind": "int",
+   "lids": [
+    "h7m93ku8",
+    "b9jctbbg",
+    "lxucrkwg",
+    "mfzvuia5"
+   ],
+   "authors": [
+    "ElysiaTruE",
+    "LINYUHENG2",
+    "xzys",
+    "许卿安"
+   ],
+   "tiers": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "h7m93ku8",
+     "author": "xzys",
+     "tier": 1,
+     "text": "因此答案为 $202$。"
+    },
+    {
+     "lid": "b9jctbbg",
+     "author": "LINYUHENG2",
+     "tier": 1,
+     "text": "最终的答案是 $202$。"
+    },
+    {
+     "lid": "lxucrkwg",
+     "author": "许卿安",
+     "tier": 1,
+     "text": "对于一个数 $x$，设它等于 $10s+t$，其中 $s\\ge0$ 且 $0\\le t<10$。那么 $x^3\\bmod 10=(10s+t)^3\\bmod 10=t^3\\bmod 10$。我们枚举 $t=0,1,2,\\cdots ,9$，发现当且仅当 $t=7$ 时 $t^3\\bmod 10=3$。则答案为 $1,2,\\cdots ,2025$ 中个位数字为 $7$ 的数的个数。答案为 $202"
+    }
+   ],
+   "votes": 4
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

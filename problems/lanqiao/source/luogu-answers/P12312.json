@@ -1,0 +1,41 @@
+{
+ "qid": "P12312",
+ "title": null,
+ "articles": 9,
+ "votedArticles": 2,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "51349141107",
+   "kind": "int",
+   "lids": [
+    "u7v2hyia",
+    "5cq8xkfp"
+   ],
+   "authors": [
+    "JIN_LONG",
+    "TLE_qwq"
+   ],
+   "tiers": [
+    1,
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "u7v2hyia",
+     "author": "JIN_LONG",
+     "tier": 1,
+     "text": "打完后得到答案为 $51349141107$。"
+    },
+    {
+     "lid": "5cq8xkfp",
+     "author": "TLE_qwq",
+     "tier": 1,
+     "text": "最终答案是 $51349141107$。"
+    }
+   ],
+   "votes": 2
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

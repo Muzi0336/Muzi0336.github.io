@@ -1,0 +1,72 @@
+{
+ "qid": "P16296",
+ "title": null,
+ "articles": 10,
+ "votedArticles": 4,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "503",
+   "kind": "int",
+   "lids": [
+    "w1c8m7dj",
+    "exzc7hok",
+    "pwum0p8s"
+   ],
+   "authors": [
+    "Wang_Kevin",
+    "chenqiyan",
+    "liulinrui1488154"
+   ],
+   "tiers": [
+    3,
+    3,
+    2
+   ],
+   "evidence": [
+    {
+     "lid": "w1c8m7dj",
+     "author": "chenqiyan",
+     "tier": 3,
+     "text": "输出 $503$ 即可。"
+    },
+    {
+     "lid": "exzc7hok",
+     "author": "Wang_Kevin",
+     "tier": 3,
+     "text": "显然是可以让程序帮你算的。但是也可以直接输出答案 $503$。"
+    },
+    {
+     "lid": "pwum0p8s",
+     "author": "liulinrui1488154",
+     "tier": 2,
+     "text": "结果是 $503$。"
+    }
+   ],
+   "votes": 3
+  },
+  {
+   "value": "1004",
+   "kind": "int",
+   "lids": [
+    "qo39qfa4"
+   ],
+   "authors": [
+    "Evan2000"
+   ],
+   "tiers": [
+    3
+   ],
+   "evidence": [
+    {
+     "lid": "qo39qfa4",
+     "author": "Evan2000",
+     "tier": 3,
+     "text": "最后输出 $1004 \\div 2 + 1 = 503$ 即可。"
+    }
+   ],
+   "votes": 1
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

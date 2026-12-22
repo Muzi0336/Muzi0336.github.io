@@ -1,0 +1,62 @@
+{
+ "qid": "P13870",
+ "title": "召唤数学精灵",
+ "answer": "40480826628086",
+ "confidence": "verified-cross",
+ "votes": 6,
+ "text": {
+  "value": "40480826628086",
+  "votes": 2,
+  "candidates": 1,
+  "lids": [
+   "cibhi253",
+   "vmz3qnb4"
+  ]
+ },
+ "run": {
+  "value": "40480826628086",
+  "votes": 4,
+  "runs": 7,
+  "ok": 7,
+  "lids": [
+   "ctc5k5lh",
+   "gb6hum6s",
+   "cibhi253",
+   "9s6cnk4s"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "ctc5k5lh",
+   "title": "题解： P13870 [蓝桥杯 2024 省 Java/Python A] 召唤数学精灵",
+   "author": "_Weslie_",
+   "url": "https://www.luogu.com.cn/article/ctc5k5lh"
+  },
+  {
+   "lid": "gb6hum6s",
+   "title": "题解：P13870 [蓝桥杯 2024 省 Java/Python A] 召唤数学精灵",
+   "author": "SatoruXia",
+   "url": "https://www.luogu.com.cn/article/gb6hum6s"
+  },
+  {
+   "lid": "cibhi253",
+   "title": "题解：P13870 [蓝桥杯 2024 省 Java/Python A] 召唤数学精灵",
+   "author": "CSP_S_2023_T2",
+   "url": "https://www.luogu.com.cn/article/cibhi253"
+  },
+  {
+   "lid": "vmz3qnb4",
+   "title": "题解：P13870 [蓝桥杯 2024 省 Java/Python A] 召唤数学精灵",
+   "author": "LanceJ",
+   "url": "https://www.luogu.com.cn/article/vmz3qnb4"
+  },
+  {
+   "lid": "9s6cnk4s",
+   "title": "P13870 [蓝桥杯 2024 省 Java/Python A] 召唤数学精灵 题解",
+   "author": "Zskioaert1106",
+   "url": "https://www.luogu.com.cn/article/9s6cnk4s"
+  }
+ ],
+ "note": "文本明写 2 篇 + 程序 stdout 4 篇一致",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

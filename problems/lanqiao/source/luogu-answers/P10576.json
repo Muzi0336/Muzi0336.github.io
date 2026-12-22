@@ -1,0 +1,41 @@
+{
+ "qid": "P10576",
+ "title": null,
+ "articles": 8,
+ "votedArticles": 2,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "37044368843012180000",
+   "kind": "int",
+   "lids": [
+    "ttve5f0k",
+    "t918g6g1"
+   ],
+   "authors": [
+    "Like_Amao",
+    "weifengzhaomi"
+   ],
+   "tiers": [
+    1,
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "ttve5f0k",
+     "author": "weifengzhaomi",
+     "tier": 1,
+     "text": "暴力算出答案为：$37044368843012180000$。"
+    },
+    {
+     "lid": "t918g6g1",
+     "author": "Like_Amao",
+     "tier": 1,
+     "text": "~~硬算，得出答案为 37044368843012180000。~~"
+    }
+   ],
+   "votes": 2
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

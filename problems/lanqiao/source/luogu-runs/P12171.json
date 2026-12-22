@@ -1,0 +1,89 @@
+{
+ "qid": "P12171",
+ "runs": [
+  {
+   "lid": "2uqyvms8",
+   "lang": "python",
+   "block": 0,
+   "status": "ok",
+   "value": "afplcu",
+   "kind": "mixed",
+   "stdout": "afplcu\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "mxnqkirp",
+   "lang": "python",
+   "block": 0,
+   "status": "ok",
+   "value": "afplcu",
+   "kind": "mixed",
+   "stdout": "afplcu\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "mxnqkirp",
+   "lang": "cpp",
+   "block": 1,
+   "status": "ok",
+   "value": "afplcu",
+   "kind": "mixed",
+   "stdout": "afplcu",
+   "stderr": ""
+  },
+  {
+   "lid": "17v9gqrq",
+   "lang": "python",
+   "block": 0,
+   "status": "ok",
+   "value": "afplcu",
+   "kind": "mixed",
+   "stdout": "afplcu\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "7n26lcgx",
+   "lang": "python",
+   "block": 0,
+   "status": "ok",
+   "value": "afplcu",
+   "kind": "mixed",
+   "stdout": "afplcu\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "7n26lcgx",
+   "lang": "cpp",
+   "block": 1,
+   "status": "ok",
+   "value": "afplcu",
+   "kind": "mixed",
+   "stdout": "afplcu\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "2ehbg5gl",
+   "lang": "cpp",
+   "block": 1,
+   "status": "ok",
+   "value": "afplcu",
+   "kind": "mixed",
+   "stdout": "afplcu",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "afplcu",
+   "kind": "mixed",
+   "lids": [
+    "2uqyvms8",
+    "mxnqkirp",
+    "17v9gqrq",
+    "7n26lcgx",
+    "2ehbg5gl"
+   ],
+   "votes": 5
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "qid": "P12217",
+ "title": null,
+ "articles": 8,
+ "votedArticles": 3,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "1307261675",
+   "kind": "int",
+   "lids": [
+    "kduux9ed",
+    "5n8w6e9q",
+    "3ql56k16"
+   ],
+   "authors": [
+    "EasonLIkeMath",
+    "Jayzx",
+    "langmouren"
+   ],
+   "tiers": [
+    1,
+    1,
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "kduux9ed",
+     "author": "EasonLIkeMath",
+     "tier": 1,
+     "text": "运行后直接提交答案即可，答案为 $1307261675$。"
+    },
+    {
+     "lid": "5n8w6e9q",
+     "author": "langmouren",
+     "tier": 1,
+     "text": "可以得到答案为 $1307261675$。"
+    },
+    {
+     "lid": "3ql56k16",
+     "author": "Jayzx",
+     "tier": 1,
+     "text": "最后答案为 $1307261675$。"
+    }
+   ],
+   "votes": 3
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

@@ -1,0 +1,48 @@
+{
+ "qid": "P16297",
+ "title": "调皮的橘猫",
+ "answer": "31305548425621140",
+ "confidence": "cross-run",
+ "votes": 3,
+ "text": {
+  "value": "2027",
+  "votes": 1,
+  "candidates": 1,
+  "lids": [
+   "kuyyanw7"
+  ]
+ },
+ "run": {
+  "value": "31305548425621140",
+  "votes": 3,
+  "runs": 3,
+  "ok": 3,
+  "lids": [
+   "p0yla2mc",
+   "kuyyanw7",
+   "fw4krtgn"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "p0yla2mc",
+   "title": "题解：P16297 [蓝桥杯 2026 省 Python C 组] 调皮的橘猫",
+   "author": "GreenMelon",
+   "url": "https://www.luogu.com.cn/article/p0yla2mc"
+  },
+  {
+   "lid": "kuyyanw7",
+   "title": "题解：P16297 [蓝桥杯 2026 省 Python C 组] 调皮的橘猫",
+   "author": "Evan2000",
+   "url": "https://www.luogu.com.cn/article/kuyyanw7"
+  },
+  {
+   "lid": "fw4krtgn",
+   "title": "题解：P16297 [蓝桥杯 2026 省 Python C 组] 调皮的橘猫",
+   "author": "__Hollow_Knight__",
+   "url": "https://www.luogu.com.cn/article/fw4krtgn"
+  }
+ ],
+ "note": "文本异议 2027(1 篇) vs 运行 31305548425621140(3 篇)，取运行多数",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

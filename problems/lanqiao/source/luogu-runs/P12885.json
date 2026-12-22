@@ -1,0 +1,45 @@
+{
+ "qid": "P12885",
+ "runs": [
+  {
+   "lid": "zjsp21nc",
+   "lang": "java",
+   "block": 0,
+   "status": "ok",
+   "value": "4207934255625",
+   "kind": "int",
+   "stdout": "4207934255625\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "zjsp21nc",
+   "lang": "python",
+   "block": 1,
+   "status": "ok",
+   "value": "4207934255625",
+   "kind": "int",
+   "stdout": "4207934255625\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "zjsp21nc",
+   "lang": "cpp",
+   "block": 2,
+   "status": "ok",
+   "value": "4207934255625",
+   "kind": "int",
+   "stdout": "4207934255625\r\n",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "4207934255625",
+   "kind": "int",
+   "lids": [
+    "zjsp21nc"
+   ],
+   "votes": 1
+  }
+ ]
+}

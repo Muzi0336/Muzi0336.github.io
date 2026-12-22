@@ -1,0 +1,83 @@
+{
+ "qid": "P16247",
+ "title": "魔法矩阵能量值",
+ "answer": "138966",
+ "confidence": "verified-cross",
+ "votes": 9,
+ "text": {
+  "value": "138966",
+  "votes": 2,
+  "candidates": 1,
+  "lids": [
+   "8j9ev11n",
+   "nkow5zpk"
+  ]
+ },
+ "run": {
+  "value": "138966",
+  "votes": 7,
+  "runs": 7,
+  "ok": 7,
+  "lids": [
+   "8j9ev11n",
+   "o0ixummk",
+   "il8qt9h2",
+   "6uy1tkzu",
+   "tgen05o0",
+   "7v6fw6kl",
+   "u6vd357b"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "8j9ev11n",
+   "title": "P16247 [蓝桥杯 2026 省研究生组] 魔法矩阵能量值",
+   "author": "cjz1234",
+   "url": "https://www.luogu.com.cn/article/8j9ev11n"
+  },
+  {
+   "lid": "o0ixummk",
+   "title": "题解：P16247 [蓝桥杯 2026 省研究生组] 魔法矩阵能量值",
+   "author": "zroa",
+   "url": "https://www.luogu.com.cn/article/o0ixummk"
+  },
+  {
+   "lid": "il8qt9h2",
+   "title": "题解：P16247 [蓝桥杯 2026 省研究生组] 魔法矩阵能量值",
+   "author": "giantsoft",
+   "url": "https://www.luogu.com.cn/article/il8qt9h2"
+  },
+  {
+   "lid": "nkow5zpk",
+   "title": "题解：P16247 [蓝桥杯 2026 省研究生组] 魔法矩阵能量值",
+   "author": "ycy25",
+   "url": "https://www.luogu.com.cn/article/nkow5zpk"
+  },
+  {
+   "lid": "6uy1tkzu",
+   "title": "题解：P16247 [蓝桥杯 2026 省研究生组] 魔法矩阵能量值",
+   "author": "AFOed_on_20260726",
+   "url": "https://www.luogu.com.cn/article/6uy1tkzu"
+  },
+  {
+   "lid": "tgen05o0",
+   "title": "题解：P16247 [蓝桥杯 2026 省研究生组] 魔法矩阵能量值",
+   "author": "QuantumFizz",
+   "url": "https://www.luogu.com.cn/article/tgen05o0"
+  },
+  {
+   "lid": "7v6fw6kl",
+   "title": "题解：P16247 [蓝桥杯 2026 省研究生组] 魔法矩阵能量值",
+   "author": "_Shine",
+   "url": "https://www.luogu.com.cn/article/7v6fw6kl"
+  },
+  {
+   "lid": "u6vd357b",
+   "title": "题解：P16247 [蓝桥杯 2026 省研究生组] 魔法矩阵能量值",
+   "author": "_CMZ_Lychee_",
+   "url": "https://www.luogu.com.cn/article/u6vd357b"
+  }
+ ],
+ "note": "文本明写 2 篇 + 程序 stdout 7 篇一致",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

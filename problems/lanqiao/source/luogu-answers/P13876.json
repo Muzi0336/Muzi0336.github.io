@@ -1,0 +1,53 @@
+{
+ "qid": "P13876",
+ "title": null,
+ "articles": 6,
+ "votedArticles": 4,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "35813063",
+   "kind": "int",
+   "lids": [
+    "j2b0yg0v",
+    "p8oung7h",
+    "2hvxhpm5",
+    "xnbzqt06"
+   ],
+   "authors": [
+    "Hughpig",
+    "Swordfishqwq",
+    "TLE_qwq",
+    "Velleity"
+   ],
+   "tiers": [
+    1,
+    1,
+    2,
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "j2b0yg0v",
+     "author": "TLE_qwq",
+     "tier": 1,
+     "text": "最终答案是 $35813063$。"
+    },
+    {
+     "lid": "p8oung7h",
+     "author": "Hughpig",
+     "tier": 1,
+     "text": "答案是 $35813063$。"
+    },
+    {
+     "lid": "2hvxhpm5",
+     "author": "Swordfishqwq",
+     "tier": 2,
+     "text": "结果为 $35813063$。所以也可以直接提交答案。"
+    }
+   ],
+   "votes": 4
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

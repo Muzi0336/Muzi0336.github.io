@@ -1,0 +1,39 @@
+{
+ "qid": "P16813",
+ "title": "平均年龄",
+ "answer": "35",
+ "confidence": "verified-cross",
+ "votes": 2,
+ "text": {
+  "value": null,
+  "votes": 0,
+  "candidates": 0,
+  "lids": []
+ },
+ "run": {
+  "value": "35",
+  "votes": 2,
+  "runs": 3,
+  "ok": 2,
+  "lids": [
+   "0v6eg9rp",
+   "qujg8ypz"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "0v6eg9rp",
+   "title": "题解：P16813 [蓝桥杯 2026 国 Python B] 平均年龄",
+   "author": "Accepted_MAXN",
+   "url": "https://www.luogu.com.cn/article/0v6eg9rp"
+  },
+  {
+   "lid": "qujg8ypz",
+   "title": "题解：P16813 [蓝桥杯 2026 国 Python B] 平均年龄",
+   "author": "linzeyu2012",
+   "url": "https://www.luogu.com.cn/article/qujg8ypz"
+  }
+ ],
+ "note": "仅运行通道 2 篇程序输出一致",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

@@ -1,0 +1,32 @@
+{
+ "qid": "P12233",
+ "title": null,
+ "articles": 5,
+ "votedArticles": 1,
+ "status": "single",
+ "candidates": [
+  {
+   "value": "989457",
+   "kind": "int",
+   "lids": [
+    "ji160op0"
+   ],
+   "authors": [
+    "guojia2824"
+   ],
+   "tiers": [
+    3
+   ],
+   "evidence": [
+    {
+     "lid": "ji160op0",
+     "author": "guojia2824",
+     "tier": 3,
+     "text": "代码输出 ``989457``，可以直接输出或把上面代码交上去。"
+    }
+   ],
+   "votes": 1
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

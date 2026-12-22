@@ -1,0 +1,46 @@
+{
+ "qid": "P12338",
+ "title": "脉冲强度之和",
+ "answer": "6172830",
+ "confidence": "verified-cross",
+ "votes": 3,
+ "text": {
+  "value": null,
+  "votes": 0,
+  "candidates": 0,
+  "lids": []
+ },
+ "run": {
+  "value": "6172830",
+  "votes": 3,
+  "runs": 5,
+  "ok": 5,
+  "lids": [
+   "c97mdufg",
+   "4x84gxsd",
+   "05ixx7ol"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "c97mdufg",
+   "title": "题解：P12338 [蓝桥杯 2025 省 B/Python B 第二场] 脉冲强度之和",
+   "author": "Clare613",
+   "url": "https://www.luogu.com.cn/article/c97mdufg"
+  },
+  {
+   "lid": "4x84gxsd",
+   "title": "题解：P12338 [蓝桥杯 2025 省 B/Python B 第二场] 脉冲强度之和",
+   "author": "ccxXF",
+   "url": "https://www.luogu.com.cn/article/4x84gxsd"
+  },
+  {
+   "lid": "05ixx7ol",
+   "title": "题解：P12338 [蓝桥杯 2025 省 B/Python B 第二场] 脉冲强度之和",
+   "author": "long_long_inf",
+   "url": "https://www.luogu.com.cn/article/05ixx7ol"
+  }
+ ],
+ "note": "仅运行通道 3 篇程序输出一致",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

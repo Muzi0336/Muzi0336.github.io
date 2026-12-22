@@ -1,0 +1,32 @@
+{
+ "qid": "P16297",
+ "title": null,
+ "articles": 5,
+ "votedArticles": 1,
+ "status": "single",
+ "candidates": [
+  {
+   "value": "2027",
+   "kind": "int",
+   "lids": [
+    "kuyyanw7"
+   ],
+   "authors": [
+    "Evan2000"
+   ],
+   "tiers": [
+    3
+   ],
+   "evidence": [
+    {
+     "lid": "kuyyanw7",
+     "author": "Evan2000",
+     "tier": 3,
+     "text": "输出 $2027$ 到 $2026041221046202$ 中的所有数字的位数之和。"
+    }
+   ],
+   "votes": 1
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

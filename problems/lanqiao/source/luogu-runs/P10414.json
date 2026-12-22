@@ -1,0 +1,130 @@
+{
+ "qid": "P10414",
+ "runs": [
+  {
+   "lid": "e1slm7n8",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "869",
+   "kind": "int",
+   "stdout": "869",
+   "stderr": ""
+  },
+  {
+   "lid": "4j4qw9x2",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "869",
+   "kind": "int",
+   "stdout": "869",
+   "stderr": ""
+  },
+  {
+   "lid": "8qv72vwr",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "869",
+   "kind": "int",
+   "stdout": "869",
+   "stderr": ""
+  },
+  {
+   "lid": "k677j4nz",
+   "lang": "python",
+   "block": 0,
+   "status": "ok",
+   "value": "409",
+   "kind": "int",
+   "stdout": "409\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "au3fg9ml",
+   "lang": "python",
+   "block": 0,
+   "status": "ok",
+   "value": "408",
+   "kind": "int",
+   "stdout": "408\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "au3fg9ml",
+   "lang": "python",
+   "block": 1,
+   "status": "ok",
+   "value": "16",
+   "kind": "int",
+   "stdout": "16\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "au3fg9ml",
+   "lang": "python",
+   "block": 2,
+   "status": "ok",
+   "value": "1460",
+   "kind": "int",
+   "stdout": "1460\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "au3fg9ml",
+   "lang": "python",
+   "block": 3,
+   "status": "ok",
+   "value": "869",
+   "kind": "int",
+   "stdout": "869\r\n",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "869",
+   "kind": "int",
+   "lids": [
+    "e1slm7n8",
+    "4j4qw9x2",
+    "8qv72vwr",
+    "au3fg9ml"
+   ],
+   "votes": 4
+  },
+  {
+   "value": "409",
+   "kind": "int",
+   "lids": [
+    "k677j4nz"
+   ],
+   "votes": 1
+  },
+  {
+   "value": "408",
+   "kind": "int",
+   "lids": [
+    "au3fg9ml"
+   ],
+   "votes": 1
+  },
+  {
+   "value": "16",
+   "kind": "int",
+   "lids": [
+    "au3fg9ml"
+   ],
+   "votes": 1
+  },
+  {
+   "value": "1460",
+   "kind": "int",
+   "lids": [
+    "au3fg9ml"
+   ],
+   "votes": 1
+  }
+ ]
+}

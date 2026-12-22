@@ -1,0 +1,57 @@
+{
+ "qid": "P16814",
+ "title": "蓝桥大富翁",
+ "answer": "146753746",
+ "confidence": "verified-cross",
+ "votes": 7,
+ "text": {
+  "value": "146753746",
+  "votes": 3,
+  "candidates": 1,
+  "lids": [
+   "x3s34cg3",
+   "uwhdftkq",
+   "rku6zvqg"
+  ]
+ },
+ "run": {
+  "value": "146753746",
+  "votes": 4,
+  "runs": 7,
+  "ok": 4,
+  "lids": [
+   "x3s34cg3",
+   "uwhdftkq",
+   "rku6zvqg",
+   "np8jwzc1"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "x3s34cg3",
+   "title": "题解：P16814 [蓝桥杯 2026 国 Python B] 蓝桥大富翁",
+   "author": "__Hawkins__",
+   "url": "https://www.luogu.com.cn/article/x3s34cg3"
+  },
+  {
+   "lid": "uwhdftkq",
+   "title": "题解：P16814 [蓝桥杯 2026 国 Python B] 蓝桥大富翁",
+   "author": "违规用户名1764483",
+   "url": "https://www.luogu.com.cn/article/uwhdftkq"
+  },
+  {
+   "lid": "rku6zvqg",
+   "title": "题解：P16814 [蓝桥杯 2026 国 Python B] 蓝桥大富翁",
+   "author": "ToastBread",
+   "url": "https://www.luogu.com.cn/article/rku6zvqg"
+  },
+  {
+   "lid": "np8jwzc1",
+   "title": "题解：P16814 [蓝桥杯 2026 国 Python B] 蓝桥大富翁",
+   "author": "_SCX2014_",
+   "url": "https://www.luogu.com.cn/article/np8jwzc1"
+  }
+ ],
+ "note": "文本明写 3 篇 + 程序 stdout 4 篇一致",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

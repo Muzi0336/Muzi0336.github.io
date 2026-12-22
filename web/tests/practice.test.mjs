@@ -18,8 +18,10 @@ test('every Lanqiao problem is discoverable; cross-track combinations are not in
         `${p.id} ${k} ${p[k]}`,
       );
   }
-  assert.equal(problems.filter((p) => match(p, { stage: '省赛及国赛' })).length, 151);
-  assert.equal(problems.filter((p) => p.tracks.length > 1).length, 135);
+  // 快照基线随 problems/lanqiao/data/catalog.js 重建更新（2026-12-22：stages 为数组口径，
+  // “省赛及国赛”是精确赛段标签共 49 题；多语言/多组别 tracks 共 553 题）。
+  assert.equal(problems.filter((p) => match(p, { stage: '省赛及国赛' })).length, 49);
+  assert.equal(problems.filter((p) => p.tracks.length > 1).length, 553);
   const p = { ...problems[0], tracks: ['Java 大学A组', 'Python 大学B组'] };
   assert.equal(match(p, { track: 'Java', group: '大学B组' }), false);
 });

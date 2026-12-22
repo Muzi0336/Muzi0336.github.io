@@ -1,0 +1,54 @@
+{
+ "qid": "P16794",
+ "title": null,
+ "articles": 7,
+ "votedArticles": 2,
+ "status": "conflict",
+ "candidates": [
+  {
+   "value": "8577603",
+   "kind": "int",
+   "lids": [
+    "uw2go73j"
+   ],
+   "authors": [
+    "jsntzth666"
+   ],
+   "tiers": [
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "uw2go73j",
+     "author": "jsntzth666",
+     "tier": 1,
+     "text": "大概等了一会就求出了答案为 $8577603$。"
+    }
+   ],
+   "votes": 1
+  },
+  {
+   "value": "288577593",
+   "kind": "int",
+   "lids": [
+    "3thr971r"
+   ],
+   "authors": [
+    "xh_1020"
+   ],
+   "tiers": [
+    4
+   ],
+   "evidence": [
+    {
+     "lid": "3thr971r",
+     "author": "xh_1020",
+     "tier": 4,
+     "text": "cout << 288577593;// 通过上述程序计算得出的结果"
+    }
+   ],
+   "votes": 1
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

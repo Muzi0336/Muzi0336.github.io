@@ -1,0 +1,83 @@
+{
+ "qid": "P12252",
+ "title": "七边形",
+ "answer": "1024204791742101",
+ "confidence": "verified-cross",
+ "votes": 9,
+ "text": {
+  "value": "1024204791742101",
+  "votes": 1,
+  "candidates": 2,
+  "lids": [
+   "qgc93mtb"
+  ]
+ },
+ "run": {
+  "value": "1024204791742101",
+  "votes": 8,
+  "runs": 12,
+  "ok": 11,
+  "lids": [
+   "qgc93mtb",
+   "4wpd78hh",
+   "bsv9hqts",
+   "nuugslns",
+   "i957f5v7",
+   "numex72o",
+   "9317j0mw",
+   "dvvm44qk"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "qgc93mtb",
+   "title": "题解：P12252 [蓝桥杯 2024 国 Java B] 七边形",
+   "author": "wrh316",
+   "url": "https://www.luogu.com.cn/article/qgc93mtb"
+  },
+  {
+   "lid": "4wpd78hh",
+   "title": "题解：P12252 [蓝桥杯 2024 国 Java B] 七边形",
+   "author": "yanmingqian",
+   "url": "https://www.luogu.com.cn/article/4wpd78hh"
+  },
+  {
+   "lid": "bsv9hqts",
+   "title": "题解：P12252 [蓝桥杯 2024 国 Java B] 七边形",
+   "author": "W_C_B_H",
+   "url": "https://www.luogu.com.cn/article/bsv9hqts"
+  },
+  {
+   "lid": "nuugslns",
+   "title": "题解：P12252 [蓝桥杯 2024 国 Java B] 七边形",
+   "author": "LINYUHENG2",
+   "url": "https://www.luogu.com.cn/article/nuugslns"
+  },
+  {
+   "lid": "i957f5v7",
+   "title": "P12252 [蓝桥杯 2024 国 Java B] 七边形 题解",
+   "author": "yan_yu_feng_chen",
+   "url": "https://www.luogu.com.cn/article/i957f5v7"
+  },
+  {
+   "lid": "numex72o",
+   "title": "题解：P12252 [蓝桥杯 2024 国 Java B] 七边形",
+   "author": "#SUSPENDED#",
+   "url": "https://www.luogu.com.cn/article/numex72o"
+  },
+  {
+   "lid": "9317j0mw",
+   "title": "题解：P12252 [蓝桥杯 2024 国 Java B] 七边形",
+   "author": "weifengzhaomi",
+   "url": "https://www.luogu.com.cn/article/9317j0mw"
+  },
+  {
+   "lid": "dvvm44qk",
+   "title": "题解：P12252 [蓝桥杯 2024 国 Java B] 七边形",
+   "author": "kuaiCreator",
+   "url": "https://www.luogu.com.cn/article/dvvm44qk"
+  }
+ ],
+ "note": "文本明写 1 篇 + 程序 stdout 8 篇一致",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

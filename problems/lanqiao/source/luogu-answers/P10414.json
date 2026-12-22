@@ -1,0 +1,56 @@
+{
+ "qid": "P10414",
+ "title": null,
+ "articles": 8,
+ "votedArticles": 5,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "869",
+   "kind": "int",
+   "lids": [
+    "4j4qw9x2",
+    "8qv72vwr",
+    "6kc9n3yo",
+    "bkza37e0",
+    "k677j4nz"
+   ],
+   "authors": [
+    "#SUSPENDED#",
+    "__delta_epsilon__",
+    "wangbinfeng",
+    "ybw0731",
+    "大橘猫喵～"
+   ],
+   "tiers": [
+    1,
+    1,
+    3,
+    1,
+    2
+   ],
+   "evidence": [
+    {
+     "lid": "4j4qw9x2",
+     "author": "wangbinfeng",
+     "tier": 1,
+     "text": "算出答案为 `869`，代码如下："
+    },
+    {
+     "lid": "8qv72vwr",
+     "author": "#SUSPENDED#",
+     "tier": 1,
+     "text": "所以答案是 $869$。"
+    },
+    {
+     "lid": "6kc9n3yo",
+     "author": "ybw0731",
+     "tier": 3,
+     "text": "- 懒人们直接输出 $869$ 即可。"
+    }
+   ],
+   "votes": 5
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

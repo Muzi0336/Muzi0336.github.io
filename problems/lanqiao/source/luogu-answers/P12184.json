@@ -1,0 +1,32 @@
+{
+ "qid": "P12184",
+ "title": null,
+ "articles": 10,
+ "votedArticles": 1,
+ "status": "single",
+ "candidates": [
+  {
+   "value": "5559680",
+   "kind": "int",
+   "lids": [
+    "q0gowrij"
+   ],
+   "authors": [
+    "yanmingqian"
+   ],
+   "tiers": [
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "q0gowrij",
+     "author": "yanmingqian",
+     "tier": 1,
+     "text": "算出来答案是 $5559680$，所以也可以直接输出。"
+    }
+   ],
+   "votes": 1
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

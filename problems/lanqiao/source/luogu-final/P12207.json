@@ -1,0 +1,69 @@
+{
+ "qid": "P12207",
+ "title": "划分",
+ "answer": "12873625444",
+ "confidence": "verified-cross",
+ "votes": 7,
+ "text": {
+  "value": "12873625444",
+  "votes": 2,
+  "candidates": 1,
+  "lids": [
+   "ppf58gqy",
+   "n945hc35"
+  ]
+ },
+ "run": {
+  "value": "12873625444",
+  "votes": 5,
+  "runs": 13,
+  "ok": 11,
+  "lids": [
+   "hlozohay",
+   "b2ruhedy",
+   "ppf58gqy",
+   "i45mc9l3",
+   "x1nuxz0c"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "hlozohay",
+   "title": "题解：P12207 [蓝桥杯 2023 国 Python B] 划分",
+   "author": "Fall_Dream",
+   "url": "https://www.luogu.com.cn/article/hlozohay"
+  },
+  {
+   "lid": "b2ruhedy",
+   "title": "题解：P12207 [蓝桥杯 2023 国 Python B] 划分",
+   "author": "_Ec__yt_qwq_",
+   "url": "https://www.luogu.com.cn/article/b2ruhedy"
+  },
+  {
+   "lid": "ppf58gqy",
+   "title": "题解：P12207 [蓝桥杯 2023 国 Python B] 划分",
+   "author": "腼腆的立辉",
+   "url": "https://www.luogu.com.cn/article/ppf58gqy"
+  },
+  {
+   "lid": "i45mc9l3",
+   "title": "题解：P12207 [蓝桥杯 2023 国 Python B] 划分",
+   "author": "czh1005",
+   "url": "https://www.luogu.com.cn/article/i45mc9l3"
+  },
+  {
+   "lid": "n945hc35",
+   "title": "题解：P12207 [蓝桥杯 2023 国 Python B] 划分",
+   "author": "l15130880055",
+   "url": "https://www.luogu.com.cn/article/n945hc35"
+  },
+  {
+   "lid": "x1nuxz0c",
+   "title": "题解：P12207 [蓝桥杯 2023 国 Python B] 划分",
+   "author": "HZY1618yzh",
+   "url": "https://www.luogu.com.cn/article/x1nuxz0c"
+  }
+ ],
+ "note": "文本明写 2 篇 + 程序 stdout 5 篇一致",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

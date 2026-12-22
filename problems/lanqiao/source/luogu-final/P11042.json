@@ -1,0 +1,49 @@
+{
+ "qid": "P11042",
+ "title": "类斐波那契循环数",
+ "answer": "7913837",
+ "confidence": "verified-cross",
+ "votes": 5,
+ "text": {
+  "value": "7913837",
+  "votes": 3,
+  "candidates": 1,
+  "lids": [
+   "uy2mdvv7",
+   "n91r3d5b",
+   "198dh8ja"
+  ]
+ },
+ "run": {
+  "value": "7913837",
+  "votes": 2,
+  "runs": 3,
+  "ok": 2,
+  "lids": [
+   "uy2mdvv7",
+   "n91r3d5b"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "uy2mdvv7",
+   "title": "题解：P11042 [蓝桥杯 2024 省 Java B] 类斐波那契循环数",
+   "author": "__owowow__",
+   "url": "https://www.luogu.com.cn/article/uy2mdvv7"
+  },
+  {
+   "lid": "n91r3d5b",
+   "title": "题解：P11042 [蓝桥杯 2024 省 Java B] 类斐波那契循环数",
+   "author": "39xiemy",
+   "url": "https://www.luogu.com.cn/article/n91r3d5b"
+  },
+  {
+   "lid": "198dh8ja",
+   "title": "题解：P11042 [蓝桥杯 2024 省 Java B] 类斐波那契循环数",
+   "author": "GYHL",
+   "url": "https://www.luogu.com.cn/article/198dh8ja"
+  }
+ ],
+ "note": "文本明写 3 篇 + 程序 stdout 2 篇一致",
+ "updatedAt": "2026-12-22T02:27:14+08:00"
+}

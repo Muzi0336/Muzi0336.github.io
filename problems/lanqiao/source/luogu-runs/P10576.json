@@ -1,0 +1,89 @@
+{
+ "qid": "P10576",
+ "runs": [
+  {
+   "lid": "jwwkafuz",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "37044368843012180000",
+   "kind": "int",
+   "stdout": "37044368843012180000",
+   "stderr": ""
+  },
+  {
+   "lid": "ttve5f0k",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "37044368843012180000",
+   "kind": "int",
+   "stdout": "37044368843012180000",
+   "stderr": ""
+  },
+  {
+   "lid": "ttve5f0k",
+   "lang": "cpp",
+   "block": 1,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "timeout"
+  },
+  {
+   "lid": "cjftoj8q",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "37044368843012180000",
+   "kind": "int",
+   "stdout": "37044368843012180000",
+   "stderr": ""
+  },
+  {
+   "lid": "3fqmi3ip",
+   "lang": "cpp",
+   "block": 0,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "main.cpp: In function 'int main()':\nmain.cpp:6:39: error: expected primary-expression before '?' token\n    6 |  for(long long i = 10120300501 ; i <= ??? ; i++){\n      |                                "
+  },
+  {
+   "lid": "t918g6g1",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "37044368843012180000",
+   "kind": "int",
+   "stdout": "37044368843012180000",
+   "stderr": ""
+  },
+  {
+   "lid": "4p2hfyah",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "37044368843012180000",
+   "kind": "int",
+   "stdout": "37044368843012180000",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "37044368843012180000",
+   "kind": "int",
+   "lids": [
+    "jwwkafuz",
+    "ttve5f0k",
+    "cjftoj8q",
+    "t918g6g1",
+    "4p2hfyah"
+   ],
+   "votes": 5
+  }
+ ]
+}

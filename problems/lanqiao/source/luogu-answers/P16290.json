@@ -1,0 +1,54 @@
+{
+ "qid": "P16290",
+ "title": null,
+ "articles": 10,
+ "votedArticles": 2,
+ "status": "conflict",
+ "candidates": [
+  {
+   "value": "1oplus",
+   "kind": "mixed",
+   "lids": [
+    "z52mwadk"
+   ],
+   "authors": [
+    "_mi_ka_"
+   ],
+   "tiers": [
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "z52mwadk",
+     "author": "_mi_ka_",
+     "tier": 1,
+     "text": "由于奇数个 $1$ 的异或结果为 $1$，则答案为 $1\\oplus M\\oplus S$。"
+    }
+   ],
+   "votes": 1
+  },
+  {
+   "value": "98765445405960",
+   "kind": "int",
+   "lids": [
+    "mmzkoqoa"
+   ],
+   "authors": [
+    "TLE_qwq"
+   ],
+   "tiers": [
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "mmzkoqoa",
+     "author": "TLE_qwq",
+     "tier": 1,
+     "text": "计算得答案为 $98765445405960$。"
+    }
+   ],
+   "votes": 1
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

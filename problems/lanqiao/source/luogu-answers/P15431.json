@@ -1,0 +1,41 @@
+{
+ "qid": "P15431",
+ "title": null,
+ "articles": 8,
+ "votedArticles": 2,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "547847952",
+   "kind": "int",
+   "lids": [
+    "rgxzly7x",
+    "sgl3pqrk"
+   ],
+   "authors": [
+    "ImmatureDreamer",
+    "Lcs2013"
+   ],
+   "tiers": [
+    1,
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "rgxzly7x",
+     "author": "Lcs2013",
+     "tier": 1,
+     "text": "答案为：$547847952$ 种。"
+    },
+    {
+     "lid": "sgl3pqrk",
+     "author": "ImmatureDreamer",
+     "tier": 1,
+     "text": "得到答案为 $547847952$。"
+    }
+   ],
+   "votes": 2
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

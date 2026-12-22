@@ -12,7 +12,7 @@ import {
 } from 'lucide-vue-next';
 import { loadAnswer } from '../data/answers/load';
 import { confidenceMeta } from '../data/answers/schema';
-import type { AnswerShard, CodeFillGroup, CodeFillSlot } from '../data/answers/types';
+import type { AnswerShard, AnswerSource, CodeFillGroup, CodeFillSlot } from '../data/answers/types';
 
 const props = defineProps<{ problemId: string }>();
 
@@ -24,6 +24,19 @@ const copiedKey = ref('');
 
 const meta = computed(() => (shard.value ? confidenceMeta(shard.value.confidence) : null));
 const sourceCount = computed(() => shard.value?.source?.length ?? 0);
+// 来源标签：优先显示核验方式（本地运行 / 题解正文 / 网页 / 自算），lang 仅作语言补充。
+const METHOD_LABEL: Record<string, string> = {
+  run: '本地运行',
+  text: '题解正文',
+  web: '网页来源',
+  solver: '自算核验',
+  extract: '片段抽取',
+};
+function srcTag(s: AnswerSource): string {
+  const method = s.method ? (METHOD_LABEL[s.method] ?? s.method) : '';
+  const lang = s.lang && !['text', 'md', 'mixed'].includes(s.lang) ? s.lang : '';
+  return [method, lang].filter(Boolean).join(' / ');
+}
 const isCodeFill = computed(
   () =>
     shard.value?.kind === 'code-fill' &&
@@ -206,12 +219,13 @@ function verifyMeta(v: NonNullable<CodeFillGroup['verify']>) {
             :title="s.url"
           >
             {{ s.author || '匿名'
-            }}<span v-if="s.lang"> · {{ s.lang }}</span><span v-if="s.year"> · {{ s.year }}</span
+            }}<span v-if="srcTag(s)"> · {{ srcTag(s) }}</span
+            ><span v-if="s.year"> · {{ s.year }}</span
             ><span v-if="s.aid"> · #{{ s.aid }}</span>
             <ExternalLink class="ar-ext" />
           </a>
           <span v-else>
-            {{ s.author || '匿名' }}<span v-if="s.lang"> · {{ s.lang }}</span>
+            {{ s.author || '匿名' }}<span v-if="srcTag(s)"> · {{ srcTag(s) }}</span>
           </span>
         </li>
       </ul>

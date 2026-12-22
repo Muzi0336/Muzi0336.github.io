@@ -1,0 +1,142 @@
+{
+ "qid": "P12122",
+ "runs": [
+  {
+   "lid": "sgv4u1q3",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "65.33",
+   "kind": "float",
+   "stdout": "65.33",
+   "stderr": ""
+  },
+  {
+   "lid": "5e113nl8",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "65.33",
+   "kind": "float",
+   "stdout": "65.33",
+   "stderr": ""
+  },
+  {
+   "lid": "5e113nl8",
+   "lang": "cpp",
+   "block": 1,
+   "status": "ok",
+   "value": "65.33",
+   "kind": "float",
+   "stdout": "65.33",
+   "stderr": ""
+  },
+  {
+   "lid": "0fli9lg4",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "65.33",
+   "kind": "float",
+   "stdout": "65.33",
+   "stderr": ""
+  },
+  {
+   "lid": "0fli9lg4",
+   "lang": "cpp",
+   "block": 1,
+   "status": "ok",
+   "value": "65.33",
+   "kind": "float",
+   "stdout": "65.33",
+   "stderr": ""
+  },
+  {
+   "lid": "sji6lxjb",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "65.33",
+   "kind": "float",
+   "stdout": "65.33",
+   "stderr": ""
+  },
+  {
+   "lid": "8x0wqp36",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "65.33",
+   "kind": "float",
+   "stdout": "65.33",
+   "stderr": ""
+  },
+  {
+   "lid": "8x0wqp36",
+   "lang": "cpp",
+   "block": 1,
+   "status": "ok",
+   "value": "65.33",
+   "kind": "float",
+   "stdout": "65.33",
+   "stderr": ""
+  },
+  {
+   "lid": "tpdtw0d1",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "65.33",
+   "kind": "float",
+   "stdout": "65.33",
+   "stderr": ""
+  },
+  {
+   "lid": "jyrrs9tu",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "65.33",
+   "kind": "float",
+   "stdout": "65.33",
+   "stderr": ""
+  },
+  {
+   "lid": "jyrrs9tu",
+   "lang": "cpp",
+   "block": 1,
+   "status": "ok",
+   "value": "65.33",
+   "kind": "float",
+   "stdout": "65.33",
+   "stderr": ""
+  },
+  {
+   "lid": "lnizo9r0",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "65.33",
+   "kind": "float",
+   "stdout": "65.33",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "65.33",
+   "kind": "float",
+   "lids": [
+    "sgv4u1q3",
+    "5e113nl8",
+    "0fli9lg4",
+    "sji6lxjb",
+    "8x0wqp36",
+    "tpdtw0d1",
+    "jyrrs9tu",
+    "lnizo9r0"
+   ],
+   "votes": 8
+  }
+ ]
+}

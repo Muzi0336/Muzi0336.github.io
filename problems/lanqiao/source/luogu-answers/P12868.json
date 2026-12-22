@@ -1,0 +1,32 @@
+{
+ "qid": "P12868",
+ "title": null,
+ "articles": 4,
+ "votedArticles": 1,
+ "status": "single",
+ "candidates": [
+  {
+   "value": "4052",
+   "kind": "int",
+   "lids": [
+    "hbm4am7t"
+   ],
+   "authors": [
+    "Scktiy"
+   ],
+   "tiers": [
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "hbm4am7t",
+     "author": "Scktiy",
+     "tier": 1,
+     "text": "根据上面的解析得出答案为 $4052$，下面是 Python 和 C++ 的输出答案的代码："
+    }
+   ],
+   "votes": 1
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

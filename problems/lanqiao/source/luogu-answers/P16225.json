@@ -1,0 +1,75 @@
+{
+ "qid": "P16225",
+ "title": null,
+ "articles": 10,
+ "votedArticles": 5,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "618395416",
+   "kind": "int",
+   "lids": [
+    "edph40dw",
+    "tokybl7c",
+    "dx5mm5q8",
+    "v38lupq5"
+   ],
+   "authors": [
+    "#SUSPENDED#",
+    "CJJ_niuniu",
+    "Rated",
+    "zhangboqun"
+   ],
+   "tiers": [
+    1,
+    3,
+    2,
+    3
+   ],
+   "evidence": [
+    {
+     "lid": "edph40dw",
+     "author": "CJJ_niuniu",
+     "tier": 1,
+     "text": "总而言之，结果是 **$2^{4093} \\bmod 998244353$**，算出答案为：**$618395416$**。"
+    },
+    {
+     "lid": "tokybl7c",
+     "author": "Rated",
+     "tier": 3,
+     "text": "}//输出618395416"
+    },
+    {
+     "lid": "dx5mm5q8",
+     "author": "zhangboqun",
+     "tier": 2,
+     "text": "//结果是618395416"
+    }
+   ],
+   "votes": 4
+  },
+  {
+   "value": "8192",
+   "kind": "int",
+   "lids": [
+    "iigbjj6h"
+   ],
+   "authors": [
+    "WanderOvO"
+   ],
+   "tiers": [
+    4
+   ],
+   "evidence": [
+    {
+     "lid": "iigbjj6h",
+     "author": "WanderOvO",
+     "tier": 4,
+     "text": "n = 8, ans = 8192"
+    }
+   ],
+   "votes": 1
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

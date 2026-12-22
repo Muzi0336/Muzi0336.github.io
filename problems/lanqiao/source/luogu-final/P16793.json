@@ -1,0 +1,54 @@
+{
+ "qid": "P16793",
+ "title": "玩具青蛙",
+ "answer": "6079",
+ "confidence": "cross-run",
+ "votes": 3,
+ "text": {
+  "value": "2026",
+  "votes": 1,
+  "candidates": 2,
+  "lids": [
+   "u2ml9jih"
+  ]
+ },
+ "run": {
+  "value": "6079",
+  "votes": 3,
+  "runs": 3,
+  "ok": 3,
+  "lids": [
+   "frp9xb3s",
+   "m9dbfjxq",
+   "48pinp6t"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "frp9xb3s",
+   "title": "题解：P16793 [蓝桥杯 2026 国 B] 玩具青蛙",
+   "author": "claudecode",
+   "url": "https://www.luogu.com.cn/article/frp9xb3s"
+  },
+  {
+   "lid": "m9dbfjxq",
+   "title": "题解：P16793 [蓝桥杯 2026 国 B] 玩具青蛙",
+   "author": "Wang_Kevin",
+   "url": "https://www.luogu.com.cn/article/m9dbfjxq"
+  },
+  {
+   "lid": "u2ml9jih",
+   "title": "题解：P16793 [蓝桥杯 2026 国 B] 玩具青蛙",
+   "author": "JonnynbZLY",
+   "url": "https://www.luogu.com.cn/article/u2ml9jih"
+  },
+  {
+   "lid": "48pinp6t",
+   "title": "题解：P16793 [蓝桥杯 2026 国 B] 玩具青蛙",
+   "author": "s12316",
+   "url": "https://www.luogu.com.cn/article/48pinp6t"
+  }
+ ],
+ "note": "文本异议 2026(1 篇) vs 运行 6079(3 篇)，取运行多数",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

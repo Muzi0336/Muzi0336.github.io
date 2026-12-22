@@ -1,0 +1,63 @@
+{
+ "qid": "P15440",
+ "title": null,
+ "articles": 5,
+ "votedArticles": 3,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "125793683",
+   "kind": "int",
+   "lids": [
+    "nbjkczp8",
+    "48yvlun1"
+   ],
+   "authors": [
+    "LZYG",
+    "NiY_"
+   ],
+   "tiers": [
+    3,
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "nbjkczp8",
+     "author": "NiY_",
+     "tier": 3,
+     "text": "~~众所周知此题的正解是找到 @[tuntunQwQ](https://www.luogu.com.cn/user/1360328) 巨佬向祂抄一份答案，然后输出 `125793683`，交一发AC了，然后此题就做完了。~~"
+    },
+    {
+     "lid": "48yvlun1",
+     "author": "LZYG",
+     "tier": 1,
+     "text": "经过以下计算，最终得到的答案是 `125793683`。"
+    }
+   ],
+   "votes": 2
+  },
+  {
+   "value": "Delta",
+   "kind": "alpha",
+   "lids": [
+    "vcg3j2m4"
+   ],
+   "authors": [
+    "lcliruiyan"
+   ],
+   "tiers": [
+    5
+   ],
+   "evidence": [
+    {
+     "lid": "vcg3j2m4",
+     "author": "lcliruiyan",
+     "tier": 5,
+     "text": "我们再定义 $\\Delta t=d_{t+1}-d_t$。将 $d_{t+1}$ 和 $d_t$ 的计算公式代入后得到：$\\Delta t=1-2 \\times x_t$。由于 $x_t$ 只能等于 $0$ 或 $1$，所以有："
+    }
+   ],
+   "votes": 1
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

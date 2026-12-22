@@ -10,7 +10,11 @@ export type AnswerConfidence =
   | 'fill-verified'
   | 'fill-cross'
   | 'fill-single'
-  | 'fill-conflict';
+  | 'fill-conflict'
+  // 洛谷专栏题解通道（结果填空）：文本明写 / 程序本地运行 / 网页来源 / 自算核验
+  | 'verified-cross'
+  | 'cross-run'
+  | 'single-cross';
 
 export interface AnswerSource {
   aid: string;

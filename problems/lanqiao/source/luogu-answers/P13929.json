@@ -1,0 +1,75 @@
+{
+ "qid": "P13929",
+ "title": null,
+ "articles": 9,
+ "votedArticles": 5,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "3138",
+   "kind": "int",
+   "lids": [
+    "hyjafga1",
+    "zsg4u40d",
+    "r4n9rnbd",
+    "7bf5nmon"
+   ],
+   "authors": [
+    "Ethan_sun",
+    "Velleity",
+    "Violet_Eternal",
+    "libu2333"
+   ],
+   "tiers": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "hyjafga1",
+     "author": "libu2333",
+     "tier": 1,
+     "text": "当然，这是一道结果填空题，所以本题的正确答案是 $3138$，也就是上面的代码跑出来的结果。"
+    },
+    {
+     "lid": "zsg4u40d",
+     "author": "Velleity",
+     "tier": 1,
+     "text": "在等待快一分钟后，我们得到了答案是 $3138$，所以直接输出答案即可。"
+    },
+    {
+     "lid": "r4n9rnbd",
+     "author": "Violet_Eternal",
+     "tier": 1,
+     "text": "最终答案便是 $3138$。"
+    }
+   ],
+   "votes": 4
+  },
+  {
+   "value": "495",
+   "kind": "int",
+   "lids": [
+    "s0zzazd6"
+   ],
+   "authors": [
+    "_lovely_"
+   ],
+   "tiers": [
+    5
+   ],
+   "evidence": [
+    {
+     "lid": "s0zzazd6",
+     "author": "_lovely_",
+     "tier": 5,
+     "text": "从 $1000000000$ 到 $1999999999$ 这些，排除第一位为 $1$ 后，中间四位就带入 $n=9,k=4$ 即可。得到 $495$"
+    }
+   ],
+   "votes": 1
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

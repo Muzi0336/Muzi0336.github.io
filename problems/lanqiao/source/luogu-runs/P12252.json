@@ -1,0 +1,142 @@
+{
+ "qid": "P12252",
+ "runs": [
+  {
+   "lid": "qgc93mtb",
+   "lang": "java",
+   "block": 0,
+   "status": "ok",
+   "value": "1024204791742101",
+   "kind": "int",
+   "stdout": "1024204791742101\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "qgc93mtb",
+   "lang": "cpp",
+   "block": 1,
+   "status": "ok",
+   "value": "1024204791742101",
+   "kind": "int",
+   "stdout": "1024204791742101",
+   "stderr": ""
+  },
+  {
+   "lid": "4wpd78hh",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "1024204791742101",
+   "kind": "int",
+   "stdout": "1024204791742101",
+   "stderr": ""
+  },
+  {
+   "lid": "4wpd78hh",
+   "lang": "java",
+   "block": 1,
+   "status": "ok",
+   "value": "1024204791742101",
+   "kind": "int",
+   "stdout": "1024204791742101\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "bsv9hqts",
+   "lang": "java",
+   "block": 0,
+   "status": "ok",
+   "value": "1024204791742101",
+   "kind": "int",
+   "stdout": "1024204791742101\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "nuugslns",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "1024204791742101",
+   "kind": "int",
+   "stdout": "1024204791742101",
+   "stderr": ""
+  },
+  {
+   "lid": "nuugslns",
+   "lang": "java",
+   "block": 1,
+   "status": "ok",
+   "value": "1024204791742101",
+   "kind": "int",
+   "stdout": "1024204791742101\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "i957f5v7",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "1024204791742101",
+   "kind": "int",
+   "stdout": "1024204791742101\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "i957f5v7",
+   "lang": "java",
+   "block": 1,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "Main.java:3: 错误: 找不到符号\r\n        ing n = 20240601;\r\n        ^\r\n  符号:   类 ing\r\n  位置: 类 Main\r\n1 个错误\r\n"
+  },
+  {
+   "lid": "numex72o",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "1024204791742101",
+   "kind": "int",
+   "stdout": "1024204791742101\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "9317j0mw",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "1024204791742101",
+   "kind": "int",
+   "stdout": "1024204791742101\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "dvvm44qk",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "1024204791742101",
+   "kind": "int",
+   "stdout": "1024204791742101\r\n",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "1024204791742101",
+   "kind": "int",
+   "lids": [
+    "qgc93mtb",
+    "4wpd78hh",
+    "bsv9hqts",
+    "nuugslns",
+    "i957f5v7",
+    "numex72o",
+    "9317j0mw",
+    "dvvm44qk"
+   ],
+   "votes": 8
+  }
+ ]
+}

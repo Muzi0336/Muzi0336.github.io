@@ -1,0 +1,36 @@
+{
+ "qid": "P12276",
+ "runs": [
+  {
+   "lid": "vurbh8rl",
+   "lang": "python",
+   "block": 0,
+   "status": "ok",
+   "value": "12",
+   "kind": "int",
+   "stdout": "12\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "7rxuv572",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "12",
+   "kind": "int",
+   "stdout": "12",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "12",
+   "kind": "int",
+   "lids": [
+    "vurbh8rl",
+    "7rxuv572"
+   ],
+   "votes": 2
+  }
+ ]
+}

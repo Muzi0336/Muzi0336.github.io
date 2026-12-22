@@ -1,0 +1,47 @@
+{
+ "qid": "P16793",
+ "runs": [
+  {
+   "lid": "frp9xb3s",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "6079",
+   "kind": "int",
+   "stdout": "6079",
+   "stderr": ""
+  },
+  {
+   "lid": "m9dbfjxq",
+   "lang": "python",
+   "block": 0,
+   "status": "ok",
+   "value": "6079",
+   "kind": "int",
+   "stdout": "6079\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "48pinp6t",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "6079",
+   "kind": "int",
+   "stdout": "6079",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "6079",
+   "kind": "int",
+   "lids": [
+    "frp9xb3s",
+    "m9dbfjxq",
+    "48pinp6t"
+   ],
+   "votes": 3
+  }
+ ]
+}

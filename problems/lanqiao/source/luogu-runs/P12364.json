@@ -1,0 +1,170 @@
+{
+ "qid": "P12364",
+ "runs": [
+  {
+   "lid": "68yiryyi",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "2022040920220409",
+   "kind": "int",
+   "stdout": "2022040920220409\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "68yiryyi",
+   "lang": "python",
+   "block": 1,
+   "status": "ok",
+   "value": "2022040920220409",
+   "kind": "int",
+   "stdout": "2022040920220409\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "d5vgiv92",
+   "lang": "cpp",
+   "block": 1,
+   "status": "ok",
+   "value": "2022040920220409",
+   "kind": "int",
+   "stdout": "2022040920220409",
+   "stderr": ""
+  },
+  {
+   "lid": "2qvb7q3q",
+   "lang": "cpp",
+   "block": 2,
+   "status": "ok",
+   "value": "2022040920220409",
+   "kind": "int",
+   "stdout": "2022040920220409\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "asopp8bh",
+   "lang": "python",
+   "block": 2,
+   "status": "ok",
+   "value": "2022040920220409",
+   "kind": "int",
+   "stdout": "2022040920220409\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "4d1cpqkk",
+   "lang": "cpp",
+   "block": 0,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "timeout"
+  },
+  {
+   "lid": "c9fsup6p",
+   "lang": "python",
+   "block": 0,
+   "status": "ok",
+   "value": "59609",
+   "kind": "int",
+   "stdout": "59609\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "c9fsup6p",
+   "lang": "python",
+   "block": 1,
+   "status": "ok",
+   "value": "2022040920220409",
+   "kind": "int",
+   "stdout": "2022040920220409\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "pxgt6pgk",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "2022040920220409",
+   "kind": "int",
+   "stdout": "2022040920220409",
+   "stderr": ""
+  },
+  {
+   "lid": "xiwxmzi5",
+   "lang": "cpp",
+   "block": 0,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "timeout"
+  },
+  {
+   "lid": "xiwxmzi5",
+   "lang": "python",
+   "block": 1,
+   "status": "ok",
+   "value": "2022040920220409",
+   "kind": "int",
+   "stdout": "2022040920220409\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "oz2s4mhe",
+   "lang": "python",
+   "block": 1,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "  File \"main.py\", line 3\r\n    在得出答案之后，只要再写一个代码输出答案 $ 2022040920220409 $ 就可以了。\r\n           ^\r\nSyntaxError: invalid character '，' (U+FF0C)\r\n"
+  },
+  {
+   "lid": "nm8z8cqc",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "2022040920220409",
+   "kind": "int",
+   "stdout": "2022040920220409",
+   "stderr": ""
+  },
+  {
+   "lid": "nm8z8cqc",
+   "lang": "cpp",
+   "block": 1,
+   "status": "ok",
+   "value": "2022040920220409",
+   "kind": "int",
+   "stdout": "2022040920220409",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "2022040920220409",
+   "kind": "int",
+   "lids": [
+    "68yiryyi",
+    "d5vgiv92",
+    "2qvb7q3q",
+    "asopp8bh",
+    "c9fsup6p",
+    "pxgt6pgk",
+    "xiwxmzi5",
+    "nm8z8cqc"
+   ],
+   "votes": 8
+  },
+  {
+   "value": "59609",
+   "kind": "int",
+   "lids": [
+    "c9fsup6p"
+   ],
+   "votes": 1
+  }
+ ]
+}

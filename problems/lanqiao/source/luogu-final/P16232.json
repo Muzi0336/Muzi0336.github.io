@@ -1,0 +1,48 @@
+{
+ "qid": "P16232",
+ "title": "青春常数",
+ "answer": "1013101260121012",
+ "confidence": "verified-cross",
+ "votes": 4,
+ "text": {
+  "value": "1013101260121012",
+  "votes": 2,
+  "candidates": 1,
+  "lids": [
+   "42e5hie0",
+   "8x0x99ry"
+  ]
+ },
+ "run": {
+  "value": "1013101260121012",
+  "votes": 2,
+  "runs": 2,
+  "ok": 2,
+  "lids": [
+   "tt7svv8u",
+   "8x0x99ry"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "tt7svv8u",
+   "title": "题解：P16232 [蓝桥杯 2026 省 B] 青春常数",
+   "author": "__LCT__",
+   "url": "https://www.luogu.com.cn/article/tt7svv8u"
+  },
+  {
+   "lid": "42e5hie0",
+   "title": "题解：P16232 [蓝桥杯 2026 省 B] 青春常数",
+   "author": "Ethan_sun",
+   "url": "https://www.luogu.com.cn/article/42e5hie0"
+  },
+  {
+   "lid": "8x0x99ry",
+   "title": "题解：P16232 [蓝桥杯 2026 省 B] 青春常数",
+   "author": "Wang_Kevin",
+   "url": "https://www.luogu.com.cn/article/8x0x99ry"
+  }
+ ],
+ "note": "文本明写 2 篇 + 程序 stdout 2 篇一致",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

@@ -1,0 +1,77 @@
+{
+ "qid": "P16804",
+ "runs": [
+  {
+   "lid": "mnr5pbh5",
+   "lang": "cpp",
+   "block": 0,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": ""
+  },
+  {
+   "lid": "mnr5pbh5",
+   "lang": "cpp",
+   "block": 1,
+   "status": "ok",
+   "value": "338867718",
+   "kind": "int",
+   "stdout": "338867718\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "rlfdj3r6",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "338867718",
+   "kind": "int",
+   "stdout": "338867718",
+   "stderr": ""
+  },
+  {
+   "lid": "rlfdj3r6",
+   "lang": "python",
+   "block": 1,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "  File \"main.py\", line 28\r\n    :::info[输出答案（C++,Python）]\r\n                ^\r\nSyntaxError: invalid character '（' (U+FF08)\r\n"
+  },
+  {
+   "lid": "rlfdj3r6",
+   "lang": "python",
+   "block": 2,
+   "status": "fail",
+   "value": "",
+   "kind": "empty",
+   "stdout": "",
+   "stderr": "Traceback (most recent call last):\r\n  File \"C:\\Users\\21371\\Documents\\PYTTON\\Muzi0336.github.io\\.cache\\answer-run\\P16804-rlfdj3r6-2\\main.py\", line 1, in <module>\r\n    Python\r\nNameError: name 'Python' i"
+  },
+  {
+   "lid": "sk6mu19z",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "338867718",
+   "kind": "int",
+   "stdout": "338867718",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "338867718",
+   "kind": "int",
+   "lids": [
+    "mnr5pbh5",
+    "rlfdj3r6",
+    "sk6mu19z"
+   ],
+   "votes": 3
+  }
+ ]
+}

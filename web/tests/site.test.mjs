@@ -44,7 +44,10 @@ test('standalone pages keep the shared header, footer, section and public links'
       assert.equal($('.course-reader script[src$="/js/site.js"]').length, 1, path);
       assert.equal($('body > .unit, body > .content').length, 0, path);
     }
-    if (path.startsWith('articles/') && !path.endsWith('/index.html')) {
+    // 蓝桥课程做题台（PracticeDesk）是工具页而非课程正文，不挂 article AI 助手；
+    // 其 header/footer/nav/active 等通用布局仍由上方断言统一校验。
+    const isCoursePracticeTool = path === 'articles/bluebridge-course/practice.html';
+    if (path.startsWith('articles/') && !path.endsWith('/index.html') && !isCoursePracticeTool) {
       const assistant = $('[data-learning-ai="article"]');
       assert.equal(assistant.length, 1, path);
       const content = assistant.attr('data-ai-content');

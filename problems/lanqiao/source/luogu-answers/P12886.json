@@ -1,0 +1,50 @@
+{
+ "qid": "P12886",
+ "title": null,
+ "articles": 10,
+ "votedArticles": 3,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "728601046",
+   "kind": "int",
+   "lids": [
+    "bhmzd6hy",
+    "ly9digkz",
+    "k6na71wb"
+   ],
+   "authors": [
+    "CSP_S_2023_T2",
+    "Lecoo",
+    "rxr2018360074"
+   ],
+   "tiers": [
+    1,
+    1,
+    2
+   ],
+   "evidence": [
+    {
+     "lid": "bhmzd6hy",
+     "author": "CSP_S_2023_T2",
+     "tier": 1,
+     "text": "答案为 $728601046$，输出即可。"
+    },
+    {
+     "lid": "ly9digkz",
+     "author": "rxr2018360074",
+     "tier": 1,
+     "text": "答案为 $728601046$。"
+    },
+    {
+     "lid": "k6na71wb",
+     "author": "Lecoo",
+     "tier": 2,
+     "text": "经过计算，得出结果是 $728601046$。"
+    }
+   ],
+   "votes": 3
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

@@ -1,0 +1,46 @@
+{
+ "qid": "P16261",
+ "title": "干涉条纹",
+ "answer": "315082704",
+ "confidence": "verified-cross",
+ "votes": 3,
+ "text": {
+  "value": null,
+  "votes": 0,
+  "candidates": 0,
+  "lids": []
+ },
+ "run": {
+  "value": "315082704",
+  "votes": 3,
+  "runs": 4,
+  "ok": 4,
+  "lids": [
+   "22bf2zwn",
+   "khaiwza3",
+   "1fw07li8"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "22bf2zwn",
+   "title": "题解：P16261 [蓝桥杯 2026 省 Python/Java B 组] 干涉条纹",
+   "author": "YAJ_",
+   "url": "https://www.luogu.com.cn/article/22bf2zwn"
+  },
+  {
+   "lid": "khaiwza3",
+   "title": "题解：P16261 [蓝桥杯 2026 省 Python/Java B 组] 干涉条纹",
+   "author": "Jayzx",
+   "url": "https://www.luogu.com.cn/article/khaiwza3"
+  },
+  {
+   "lid": "1fw07li8",
+   "title": "题解：P16261 [蓝桥杯 2026 省 Python/Java B 组] 干涉条纹",
+   "author": "lkk1030",
+   "url": "https://www.luogu.com.cn/article/1fw07li8"
+  }
+ ],
+ "note": "仅运行通道 3 篇程序输出一致",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

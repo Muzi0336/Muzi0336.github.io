@@ -1,0 +1,41 @@
+{
+ "qid": "P12207",
+ "title": null,
+ "articles": 7,
+ "votedArticles": 2,
+ "status": "cross",
+ "candidates": [
+  {
+   "value": "12873625444",
+   "kind": "int",
+   "lids": [
+    "ppf58gqy",
+    "n945hc35"
+   ],
+   "authors": [
+    "l15130880055",
+    "腼腆的立辉"
+   ],
+   "tiers": [
+    1,
+    1
+   ],
+   "evidence": [
+    {
+     "lid": "ppf58gqy",
+     "author": "腼腆的立辉",
+     "tier": 1,
+     "text": "花费一小时多，最后跑出来答案是 $12873625444$，直接输出即可。"
+    },
+    {
+     "lid": "n945hc35",
+     "author": "l15130880055",
+     "tier": 1,
+     "text": "最后经笔者这边跑出来答案就是 `12873625444`。"
+    }
+   ],
+   "votes": 2
+  }
+ ],
+ "updatedAt": "2026-12-22T02:04:44+08:00"
+}

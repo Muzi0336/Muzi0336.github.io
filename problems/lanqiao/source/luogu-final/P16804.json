@@ -1,0 +1,62 @@
+{
+ "qid": "P16804",
+ "title": "键盘失灵",
+ "answer": "338867718",
+ "confidence": "verified-cross",
+ "votes": 6,
+ "text": {
+  "value": "338867718",
+  "votes": 3,
+  "candidates": 1,
+  "lids": [
+   "yp80p2f1",
+   "yj57cmqe",
+   "rlfdj3r6"
+  ]
+ },
+ "run": {
+  "value": "338867718",
+  "votes": 3,
+  "runs": 6,
+  "ok": 3,
+  "lids": [
+   "mnr5pbh5",
+   "rlfdj3r6",
+   "sk6mu19z"
+  ]
+ },
+ "sources": [
+  {
+   "lid": "yp80p2f1",
+   "title": "题解：P16804 [蓝桥杯 2026 国 Python A] 键盘失灵",
+   "author": "TLE_qwq",
+   "url": "https://www.luogu.com.cn/article/yp80p2f1"
+  },
+  {
+   "lid": "yj57cmqe",
+   "title": "题解：P16804 [蓝桥杯 2026 国 Python A] 键盘失灵",
+   "author": "liangxiao2011",
+   "url": "https://www.luogu.com.cn/article/yj57cmqe"
+  },
+  {
+   "lid": "mnr5pbh5",
+   "title": "题解：P16804 [蓝桥杯 2026 国 Python A] 键盘失灵",
+   "author": "Harry_W",
+   "url": "https://www.luogu.com.cn/article/mnr5pbh5"
+  },
+  {
+   "lid": "rlfdj3r6",
+   "title": "题解：P16804 [蓝桥杯 2026 国 Python A] 键盘失灵",
+   "author": "ToastBread",
+   "url": "https://www.luogu.com.cn/article/rlfdj3r6"
+  },
+  {
+   "lid": "sk6mu19z",
+   "title": "题解：P16804 [蓝桥杯 2026 国 Python A] 键盘失灵",
+   "author": "XsIeEiKcEk",
+   "url": "https://www.luogu.com.cn/article/sk6mu19z"
+  }
+ ],
+ "note": "文本明写 3 篇 + 程序 stdout 3 篇一致",
+ "updatedAt": "2026-12-22T02:27:15+08:00"
+}

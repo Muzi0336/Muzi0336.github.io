@@ -1,0 +1,36 @@
+{
+ "qid": "P12840",
+ "runs": [
+  {
+   "lid": "o4nuxna3",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "750044309",
+   "kind": "int",
+   "stdout": "750044309\r\n",
+   "stderr": ""
+  },
+  {
+   "lid": "3s1cvczh",
+   "lang": "cpp",
+   "block": 0,
+   "status": "ok",
+   "value": "750044309",
+   "kind": "int",
+   "stdout": "750044309\r\n",
+   "stderr": ""
+  }
+ ],
+ "tally": [
+  {
+   "value": "750044309",
+   "kind": "int",
+   "lids": [
+    "o4nuxna3",
+    "3s1cvczh"
+   ],
+   "votes": 2
+  }
+ ]
+}
