@@ -76,4 +76,4 @@ node scripts/import-upstream.mjs html --force     # 忽略 .cache 快照重抓
 - **图片**：正文图片已下载入仓（当前 5 张，合计约 480 KB），`_media/manifest.json` 记录每张图的原始地址、体积、许可证与署名；图片版权随上游文档，仓库 MIT License 不覆盖。下载失败或域名不在白名单时保留外链，日志会提示。
 - **发布**：`package-site` 按 `git ls-files` 取文件，`_media/` 需随正文一起提交才会进入正式部署；本地构建靠 `compat.mjs` 同步，不受影响。
 - **外链课程**：`java` 只有目录条目和外链，等选定明确许可的开源教材后再进入全文链路。
-- **旧外链索引已移除**：`articles/w3ccoo/` 的目录数据、抓取脚本、页面与测试都已删除，入口改到 `/tutorials/`；`sw.js` 与 `web/public/sw.js` 的缓存版本同步 bump，旧客户端会丢弃缓存的索引页。
+- **旧外链索引已移除**：`articles/w3ccoo/` 的目录数据、抓取脚本、页面与测试都已删除，入口改到 `/tutorials/`；站点唯一 Service Worker 为 `web/public/sw.js`（构建为 `/sw.js`），更新缓存策略时 bump 其 `CACHE` 版本，旧客户端会丢弃缓存的索引页。

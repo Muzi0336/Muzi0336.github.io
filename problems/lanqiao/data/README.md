@@ -170,6 +170,8 @@ note        洛谷"测试数据为洛谷自造"一类声明，无则空串
 
 ## 评测分片（judge/，分点得分）
 
+> 前端评测引擎、计分状态机、记录/草稿兼容、Service Worker 缓存、构建部署与灰度铺开计划，统一见 [`docs/judge-system.md`](../../../docs/judge-system.md)。
+
 `data/judge/<id>.js` 是单题分点评测配置，题目页按需懒加载 `window.LQ_JUDGE_<id>`；`data/judge/catalog.js` 是轻量索引 `window.LQ_JUDGE_CATALOG`。与题面分片 `data/q/` 平级、独立维护，不被 `build_cloud.py` 重建覆盖。
 
 单题配置字段（TS 类型见 `web/src/data/judge/types.ts`）：

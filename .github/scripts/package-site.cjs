@@ -15,7 +15,6 @@ const SITE_ROOT_FILES = new Set([
   'knowledge.html',
   'ai.html',
   'settings.html',
-  'sw.js',
   'CNAME',
   '.nojekyll',
   'dcfe347e64a5c755d3f03163960726d4.txt'

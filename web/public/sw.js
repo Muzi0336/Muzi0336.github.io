@@ -1,11 +1,15 @@
 // Only public, same-origin GET resources enter this cache. No install-time crawl.
-const CACHE = "zyyc-web-public-5";
+const CACHE = "zyyc-web-public-7";
 const MAX_ENTRIES = 160;
 const SLOW_NETWORK_MS = 3000;
 self.addEventListener("activate", (event) =>
   event.waitUntil((async () => {
-    for (const name of await caches.keys())
-      if (name.startsWith('zyyc-web-public-') && name !== CACHE) await caches.delete(name);
+    // 统一为新站唯一 SW：回收旧根静态站缓存 zyyc-static-* 与旧版新站缓存。
+    for (const name of await caches.keys()) {
+      const legacyRoot = name.startsWith("zyyc-static-");
+      const oldWeb = name.startsWith("zyyc-web-public-") && name !== CACHE;
+      if (legacyRoot || oldWeb) await caches.delete(name);
+    }
     await self.clients.claim();
   })()),
 );

@@ -153,8 +153,8 @@ node assets/notices/_build/catalog-audit.cjs --output .cache/notices/catalog-gap
    - 按阶段语义返回状态：比赛文字窗（before=备赛中, in=比赛中, after=过期）；报名/提交窗（before=即将开始, in=报名中/提交中, after=过期）；公示/获奖文字窗：日期不够精确时未来保持待公布，窗口结束后不再阻塞已结束状态。
    - `pendingEventState` 按阶段与关键词生成标签：`比赛时间待公布` / `全国总决赛待公布` / `获奖公示待公布` / `报名时间待公布` / `提交时间待公布` 等；公示类仍保“公示待公布”。
    - 对已完赛的 track，较早轮次的未定报名/初赛不要覆盖已结束；无时间依据的纯说明性公告不要拖住已结束赛季。
-   - 修改状态显示脚本时同步 bump `sw.js` 的 `CACHE = 'zyyc-static-vNN'`（当前版本以文件为准，历史已到 v27），避免浏览器用旧脚本；`tests/sw-cache.test.cjs` 校验。
-4. **回归测试**：在 `tests/contest-schedule.test.cjs` 加本月区间/无年份/已过期/未定早期阶段/说明公告/标签文案测试；跑全套 schedule、notices、archive、portal、sw 测试。
+   - 修改状态显示脚本时同步 bump `web/public/sw.js` 的 `CACHE = "zyyc-web-public-N"`（当前版本以文件为准），避免浏览器用旧脚本；`web/tests/cache.test.mjs` 从源码正则校验版本与 activate 清理逻辑。根目录旧 `sw.js`（`zyyc-static-*`）已在阶段 7 删除，不再维护。
+4. **回归测试**：在 `tests/contest-schedule.test.cjs` 加本月区间/无年份/已过期/未定早期阶段/说明公告/标签文案测试；跑全套 schedule、notices、archive、portal 与 web `cache.test.mjs` / `browser-cache.mjs` 测试。
 5. **重算全量状态**：再用固定 `now` 跑所有 tracks，确认无“有精确过期日期却待公布”的赛道；真实未公布（2027 细则未出、官方写时间待定）可以保留待公布，不得强行设为已结束。
 
 ## 6. 删除整项赛事
@@ -179,7 +179,7 @@ node tests/contest-catalog.test.cjs
 node tests/contest-notices.test.cjs
 node tests/contest-sync.test.cjs
 node tests/portal-notices.test.cjs
-node tests/sw-cache.test.cjs
+# 根 sw-cache.test.cjs 已随根 sw.js 删除；SW 测试在 web/ 下：cd web; npm test（cache.test.mjs）、npm run test:browser（browser-cache.mjs）
 python .cache/scripts/build-source-backup.py
 python .cache/scripts/finish-source-backup.py
 ```

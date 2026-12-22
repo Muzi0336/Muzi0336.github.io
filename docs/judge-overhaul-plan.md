@@ -2,7 +2,7 @@
 
 - 生成日期：2026-12-21
 - 工作分支：`feat/judge-scoring`（从 `main` 切出）
-- 状态：**阶段 0–4 已完成并提交（`2e522b7`、`c45ae1f`）；阶段 5a/5b（编程题分点数据管线）已完成并通过验收（948 分片 / 1030 点 / 覆盖率 68.1%，`check_judge.py` 全绿、Python 单测 19/19、前端 judge 单测 40/40）；阶段 5c 答案管线 + C5 前端已完成：结果填空 **346/346 全覆盖**（254 verified-run + 80 verified-cross + 2 single-run + 4 single-cross + 4 cross-run + 2 manual）+ 代码补全 77 分片（增量 B 回填编译运行核验后：fill-verified 58 / fill-cross 5 / fill-single 5 / fill-conflict 9；组级 verified 74、compiled-stdin 12、compile-failed 4、missing-slot 5、compiled 3），共 **423 分片 / 1856 来源、覆盖率 97.7%**，`check_answers.py` 全绿、Python 单测 49/49、answer 前端单测 10/10、`npm run check` 0 错误、`npm run build` 284 页；阶段 5a/5b/5c 已提交（`f88a494`）；阶段 6 测试与质量已完成并通过全量验收（web 109/109、根 227/221/6skip、Python 49+19、check_answers 423/1856/97.7%（C2 前 335/1398/77.4%）、check_judge 948/1030/68.1%、archive 73/201/201、npm check 0 错、build 284 页、test:browser 5 脚本全绿），本轮 4 个 `web/tests/` 文件 + 本计划文档改动待沐子确认后提交；~~C2 补抓（88 题，需 cookie）~~ 已完成（洛谷专栏通道，结果填空 346/346）、code-fill 剩余 7 题（6 无候选 + lq494 无源）与阶段 7 待进行**（分支 `feat/judge-scoring`，未 push、未合并 main）
+- 状态：**阶段 0–4 已完成并提交（`2e522b7`、`c45ae1f`）；阶段 5a/5b（编程题分点数据管线）已完成并通过验收（948 分片 / 1030 点 / 覆盖率 68.1%，`check_judge.py` 全绿、Python 单测 19/19、前端 judge 单测 40/40）；阶段 5c 答案管线 + C5 前端已完成：结果填空 **346/346 全覆盖**（254 verified-run + 80 verified-cross + 2 single-run + 4 single-cross + 4 cross-run + 2 manual）+ 代码补全 77 分片（增量 B 回填编译运行核验后：fill-verified 58 / fill-cross 5 / fill-single 5 / fill-conflict 9；组级 verified 74、compiled-stdin 12、compile-failed 4、missing-slot 5、compiled 3），共 **423 分片 / 1856 来源、覆盖率 97.7%**，`check_answers.py` 全绿、Python 单测 49/49、answer 前端单测 10/10、`npm run check` 0 错误、`npm run build` 284 页；阶段 5a/5b/5c 已提交（`f88a494`）；阶段 6 测试与质量已完成并通过全量验收（web 109/109、根 227/221/6skip、Python 49+19、check_answers 423/1856/97.7%（C2 前 335/1398/77.4%）、check_judge 948/1030/68.1%、archive 73/201/201、npm check 0 错、build 284 页、test:browser 5 脚本全绿），本轮 4 个 `web/tests/` 文件 + 本计划文档改动待沐子确认后提交；~~C2 补抓（88 题，需 cookie）~~ 已完成（洛谷专栏通道，结果填空 346/346）、code-fill 剩余 7 题（6 无候选 + lq494 无源）；阶段 7 已完成代码与文档：生产构建与 compat 核对、StudyRecords 复核（复用 `practice.attempt.*`，无需改 runtime）、`docs/judge-system.md`、**SW 统一为 `web/public/sw.js` 唯一（沐子拍板删除根 `sw.js` 与 legacy 迁移 E2E，新 SW activate 回收 `zyyc-static-*`，`browser-cache.mjs` 重写为单一 SW 回归）**、无服务器后端暂缓（纯前端交付）；最终全套验收后提交**（分支 `feat/judge-scoring`，未 push、未合并 main）
 - 负责人：沐子（决策/验收）＋ 豆包（执行/汇报）
 - 汇报机制：**每完成一个阶段 → 跑该阶段验收清单 → 向沐子汇报 → 收到「同意」后才进入下一阶段**；未获同意不跨阶段推进。
 
@@ -345,17 +345,18 @@ node --test web/tests/judge-engine.test.mjs
 
 ---
 
-### 阶段 7 · 部署、文档与灰度（1–2 天）
+### 阶段 7 · 部署、文档与灰度（代码与文档已完成，待最终验收提交）
 
-1. 静态部署：`npm run build` → `.cache/web-site` → `compat.mjs` 合并；在 `compat.mjs` 同步清单加入 `problems/lanqiao/data/judge`（参照 `data/q`，`compat.mjs:41-44`）；核对 `sw.js` 缓存版本（当前 `sw.js` 有在途改动，需保留并升版本）。
-2. StudyRecords 兼容：复用 `practice.attempt.*` 则无需改 `runtime.ts`；新增前缀必须在 `allowed()`（`runtime.ts:30`）加白名单并补测试。
-3. 可选后端（需沐子确认服务器）：Docker Compose 部署 Judge0/Piston 到 `git.zyyc.cc`（或其他 VPS），提供 `/api/judge` 沙箱（硬超时/内存、隐藏用例、持久化）；前端新增 `runners/judge0.ts` 实现同一 `run()` 接口，`engine.ts` 不改；密钥/限流/鉴权在后端。
-4. 文档：新增 `docs/judge-system.md`（架构、schema、计分、用例来源与合规、4 语言版本差异、纯前端限制、后端可选方案）；更新 `problems/lanqiao/data/README.md`。
-5. 灰度：先 3–5 道代表题上线分点练习，验证后经 `build_judge_samples.py` 批量铺开 1393 题样例点，再逐步补自造/授权用例。
+1. 静态部署：`npm run build`（clean → astro build 到 `.cache/web-site` → `compat.mjs` 合并）；`compat.mjs` 已同步 `problems/lanqiao/data/judge`、`data/answers`、`data/q` 与 Pyodide 运行时；生产产物核对 judge/answers 分片齐全。
+2. StudyRecords 兼容：`runtime.ts` 已用 `practice.attempt.<36位UUID>` 白名单放行，`PracticeDesk.vue` 用 `crypto.randomUUID()` 生成 id，`validAttempt` 覆盖 score/caseResults/judgeConfigVersion/judgeEngine；**无需改 runtime**，`browser-records.mjs` 与 `browser-judge.mjs` 覆盖记录与刷新持久化。
+3. 可选后端：沐子明确「没有服务器」，**阶段 7 不实施 Judge0/Piston**，纯前端（Pyodide + Wandbox）交付；`engine` 类型已预留 `'judge0'`，未来有 VPS 时按 `docs/judge-system.md` §11 接入，引擎不改。
+4. 文档：新增 `docs/judge-system.md`（13 节 + 附录：架构、状态机计分、schema、合规不编造、语言版本、记录错题、SW 缓存、构建 CI、灰度、后端暂缓、故障排查、测试命令）；更新 `problems/lanqiao/data/README.md` 评测分片链接。
+5. **SW 单一化（沐子拍板「不要共存」）**：删除根 `sw.js`（旧 `zyyc-static-v32`）与 `tests/sw-cache.test.cjs`；`web/public/sw.js` 升 `zyyc-web-public-7`，activate 同时回收旧版 `zyyc-web-public-*` 与旧根站遗留 `zyyc-static-*`、保留无关缓存；移除 `assets/js/site.js` 旧站 SW 注册块；`package-site.cjs` 根白名单移除 `sw.js`；`Backup.vue` 清缓存补 `zyyc-static-` 前缀；`browser-cache.mjs` 由 legacy→candidate 迁移/回滚 E2E 重写为单一 SW 注册/回收/弱网/离线/记录回归；`cache.test.mjs` 断言同步；AGENTS.md、根 README、web/README 同步为单一 SW。
+6. 灰度与铺开：编程分点 948 分片/1030 点（68.1%，所有有公开样例题 100% 覆盖），答案 423 分片/1856 来源（97.7%，结果填空 346/346）；剩余无样例题、code-fill 边缘组与自造点生成器按 `docs/judge-system.md` §10 后续补齐，不编造。
 
-**验收标准**：生产构建成功且旧 URL/ SW / 记录兼容；灰度题可分点得分；文档齐全；不自动提交。
+**验收标准**：web `npm test`、根 `node --test tests/*.test.cjs`、Python 49+19、`check_judge`/`check_answers`、`archive.cjs --check`、`npm run check`、`npm run build`、`npm run test:browser` 全绿；工作区仅含阶段 7 该有文件，精确 `git add` 后提交，不 push。
 
-**汇报要点**：部署清单、灰度题与数据、后端决策、全量铺开计划。
+**汇报要点**：SW 单一化清单、测试基线、数据覆盖、后端暂缓决策、剩余数据缺口。
 
 ---
 
@@ -391,7 +392,7 @@ node --test web/tests/judge-engine.test.mjs
 | 纯前端无硬沙箱/可靠计时内存 | UI 标注练习级；硬沙箱留待可选后端；不编造 memory |
 | 隐藏用例合规风险 | 不逆向 opcenter；仅公开样例 + 自造 + 授权来源，标注非官方 |
 | Attempt schema 变更导致旧记录失效 | 新字段可选 + `validAttempt` 兼容旧记录；补回归测试 |
-| SW 缓存/旧 URL 失效 | 阶段 7 同步 `sw.js` 版本与 compat 清单，交付前验证旧链接 |
+| SW 缓存/旧 URL 失效 | 阶段 7 已统一为 `web/public/sw.js` 唯一 SW（`zyyc-web-public-7`），activate 回收旧 `zyyc-static-*`；旧 URL 由根 `404.html` 与 compat 合并兼容，`browser-cache.mjs` 覆盖弱网/离线/记录回归，交付前验证旧链接 |
 | 未提交改动被覆盖 | 全程不 `checkout/reset/clean` 用户文件；不自动 commit；每阶段 `git status` 自检 |
 
 **回滚**：所有改动在 `feat/judge-scoring` 分支，未合并 main；如需放弃，`git checkout main` 即可（未提交的用户在途改动不受影响）。

@@ -1,6 +1,6 @@
 # 朝云暮辞 · 学习档案
 
-静态学习站点，根目录只保留门户、旧地址兼容文件、Service Worker 和部署配置。
+静态学习站点，根目录只保留门户、旧地址兼容文件和部署配置；Service Worker 统一在 `web/public/sw.js` 维护。
 内容按 `articles/`、`problems/`、`tools/` 分类，共享资源进入 `assets/`。
 
 ## 目录
@@ -8,7 +8,7 @@
 ```text
 /
 ├── index.html / contests.html / knowledge.html / ai.html
-├── 404.html / settings.html / sw.js / CNAME / .nojekyll
+├── 404.html / settings.html / CNAME / .nojekyll
 ├── articles/                 教程、课程与笔记
 ├── problems/                 题库、真题与题目详情
 ├── tools/                    访客学习工具及旧地址入口

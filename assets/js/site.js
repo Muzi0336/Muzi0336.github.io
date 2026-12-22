@@ -547,14 +547,4 @@
   window.addEventListener('pageshow', function (event) {
     if (event.persisted && portalMotion) portalMotion.restore();
   });
-
-  if (sharedHeader || !('serviceWorker' in navigator)) return;
-  if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
-
-  window.addEventListener('load', function () {
-    try {
-      var sw = new URL('sw.js', root);
-      navigator.serviceWorker.register(sw.href).catch(function () { });
-    } catch (e) { }
-  });
 })();

@@ -5,10 +5,10 @@
 ## 根目录边界
 
 - 根目录只放站点入口、全站部署配置和兼容性文件，不放分类正文、访客工具、测试、截图、日志或临时产物；项目临时产物根目录 `.cache/` 除外。
-- 根目录新增文件默认禁止。现有白名单为：`index.html`、`404.html`、`contests.html`、`knowledge.html`、`ai.html`、`settings.html`、`sw.js`、`CNAME`、`_config.yml`、`.nojekyll`、`.gitignore`、`README.md`、`LICENSE`、`AGENTS.md`、`dcfe347e64a5c755d3f03163960726d4.txt`；`.cache/` 仅用于不提交、不部署的临时产物。
+- 根目录新增文件默认禁止。现有白名单为：`index.html`、`404.html`、`contests.html`、`knowledge.html`、`ai.html`、`settings.html`、`CNAME`、`_config.yml`、`.nojekyll`、`.gitignore`、`README.md`、`LICENSE`、`AGENTS.md`、`dcfe347e64a5c755d3f03163960726d4.txt`；`.cache/` 仅用于不提交、不部署的临时产物。
 - `index.html` 等根级门户页属于现有公开 URL 兼容面，不是新增根级页面的先例。不能据此持续增加门户；新页面必须进入对应分类目录。
 - 仅当技术平台明确要求根路径的新验证文件或配置文件时可例外。文件应最小化，交付时说明平台依据与必要性，不另造审批流程。
-- 根级 `404.html`、`sw.js` 和站点验证文件承担旧 URL、离线缓存或平台验证兼容性，不得为“整理目录”盲目移动。
+- 根级 `404.html` 和站点验证文件承担旧 URL 或平台验证兼容性，不得为“整理目录”盲目移动；站点 Service Worker 统一由 `web/public/sw.js` 构建为 `/sw.js`，根目录不再保留 `sw.js`。
 
 ## 目录职责
 
@@ -36,7 +36,7 @@
 - 本规范只约定协作方式，不授权清理、移动或删除其他用户文件；任何清理或迁移都必须有明确任务范围。
 - 创建文件前先检查所属目录与相近文件，确认职责、命名和复用方式；不要把文件先放到根目录再等待整理。
 - 迁移、重命名或删除仅在任务明确要求时进行。迁移时同步检查站内链接、查询参数、锚点、导航、Service Worker 缓存、部署路径和旧 URL 兼容性。
-- 不以目录整洁为由迁移根级门户兼容文件、`sw.js` 或平台验证文件。
+- 不以目录整洁为由迁移根级门户兼容文件或平台验证文件；Service Worker 统一在 `web/public/sw.js` 维护。
 
 ## 交付自检
 

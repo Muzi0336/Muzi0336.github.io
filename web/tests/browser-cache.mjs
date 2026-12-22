@@ -1,18 +1,16 @@
 import assert from 'node:assert/strict';
 import { createServer, request } from 'node:http';
-import { readFileSync, mkdirSync, mkdtempSync } from 'node:fs';
-import { resolve, join, sep, extname } from 'node:path';
+import { readFileSync, mkdtempSync } from 'node:fs';
+import { resolve, join } from 'node:path';
 import { chromium } from 'playwright-core';
 import { browserProfileRoot, chromiumLaunchOptions } from './browser-launch.mjs';
 
 const profiles = browserProfileRoot();
 process.env.TMPDIR = process.env.TMP = process.env.TEMP = profiles;
-const legacyRoot = resolve('../.cache/web-compat');
-const legacyWorker = readFileSync(resolve('../sw.js'));
+// 统一为新站唯一 Service Worker：构建产物 web/public/sw.js 输出到 /sw.js。
 const candidateWorker = readFileSync(resolve('../.cache/web-site/sw.js'));
-const fixture = '<!doctype html><html lang="en"><head><title>Cache migration test</title></head><body>Cache migration test</body></html>';
-const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
-let mode = 'legacy', stall = false;
+const fixture = '<!doctype html><html lang="en"><head><title>Cache unified test</title></head><body>Cache unified test</body></html>';
+let stall = false;
 const held = [], requests = [];
 async function bounded(promise) {
   let timer;
@@ -21,26 +19,19 @@ async function bounded(promise) {
   } finally { clearTimeout(timer); }
 }
 
-// Serve the real old/candidate workers under an isolated origin. This never
-// changes the user's preview, live files, or deployment configuration.
+// 在隔离 origin 下直接提供唯一候选 SW，其余路径转发到 astro preview。
+// 不改动用户预览、线上文件或部署配置。
 const server = createServer((req, res) => {
   const url = new URL(req.url, 'http://localhost');
   requests.push(url.pathname);
   if (url.pathname === '/sw.js') {
     res.writeHead(200, { 'Content-Type': 'text/javascript', 'Cache-Control': 'no-store' });
-    res.end(mode === 'legacy' ? legacyWorker : candidateWorker);
+    res.end(candidateWorker);
     return;
   }
   if (url.pathname === '/__cache_probe.html') {
     res.writeHead(200, { 'Content-Type': 'text/html', 'Cache-Control': 'no-store' });
     res.end(fixture);
-    return;
-  }
-  if (mode === 'legacy') {
-    const path = resolve(legacyRoot, '.' + decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname));
-    if (!path.startsWith(legacyRoot + sep)) { res.writeHead(403); res.end(); return; }
-    try { const content = readFileSync(path); res.writeHead(200, { 'Content-Type': mime[extname(path)] ?? 'application/octet-stream' }); res.end(content); }
-    catch { res.writeHead(404); res.end('Not found'); }
     return;
   }
   const forward = () => {
@@ -57,49 +48,50 @@ const server = createServer((req, res) => {
 await new Promise((done) => server.listen(0, '127.0.0.1', done));
 let context;
 try {
-  context = await chromium.launchPersistentContext(mkdtempSync(join(profiles, 'cache-migration-')), {
+  context = await chromium.launchPersistentContext(mkdtempSync(join(profiles, 'cache-unified-')), {
     executablePath: process.env.BROWSER_PATH, headless: true,
     baseURL: `http://127.0.0.1:${server.address().port}`, downloadsPath: profiles,
     ...chromiumLaunchOptions,
   });
   let page = await context.newPage();
   await page.goto('/__cache_probe.html');
+  // 预置旧根 SW、旧版新 SW 与无关第三方缓存：唯一新 SW activate 应回收前两者、保留第三方。
   await page.evaluate(async () => {
     localStorage.setItem('cquiz.code.upgrade', 'draft before upgrade');
     localStorage.setItem('zyyc.rotate.events', 'false');
+    await caches.open('zyyc-static-v31').then((c) => c.put('/legacy-probe', new Response('legacy')));
+    await caches.open('zyyc-web-public-1').then((c) => c.put('/old-web-probe', new Response('old')));
+    await caches.open('unrelated-app').then((c) => c.put('/unrelated-probe', new Response('keep')));
+  });
+  requests.length = 0;
+  await page.evaluate(async () => {
     await navigator.serviceWorker.register('/sw.js');
     await navigator.serviceWorker.ready;
+    const deadline = Date.now() + 10000;
+    while (Date.now() < deadline) {
+      const keys = await caches.keys();
+      if (!keys.some((k) => k.startsWith('zyyc-static-') || k.startsWith('zyyc-web-public-1'))) break;
+      await new Promise((r) => setTimeout(r, 50));
+    }
   });
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
-  const legacyCaches = await page.evaluate(async () => (await caches.keys()).filter((name) => name.startsWith('zyyc-static-')));
-  assert.ok(legacyCaches.length > 0);
-  await page.evaluate(async () => {
-    await caches.open('zyyc-web-public-1');
-    await caches.open('unrelated-app');
-  });
-  mode = 'candidate';
-  requests.length = 0;
-  const installing = context.waitForEvent('serviceworker');
-  await page.evaluate(async () => { await (await navigator.serviceWorker.getRegistration('/')).update(); });
-  const candidate = await installing;
-  await page.waitForFunction(async () => (await navigator.serviceWorker.getRegistration('/'))?.waiting?.state === 'installed');
-  // 期望值直接来自 service worker 源码，避免版本 bump 后测试失配。
-  const expectedCache = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8').match(/const CACHE = "([^"]+)";/)[1];
-  assert.equal(await candidate.evaluate(() => CACHE), expectedCache);
-  assert.deepEqual(requests, ['/sw.js'], 'install must not download the archive or replace an open old page');
-  const activated = candidate.evaluate(() => new Promise((done) => self.addEventListener('activate', () => done(true), { once: true })));
-  await page.close();
-  await bounded(activated);
+  const registrationCount = await page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length);
+  assert.equal(registrationCount, 1, 'only one service worker registration may exist');
+  assert.ok((await page.evaluate(() => navigator.serviceWorker.controller.scriptURL)).endsWith('/sw.js'));
+  assert.deepEqual(requests, ['/sw.js'], 'install must not download the archive or replace an open page');
+  const names = await page.evaluate(() => caches.keys());
+  assert.ok(!names.includes('zyyc-static-v31'), 'legacy root sw cache must be reclaimed');
+  assert.ok(!names.includes('zyyc-web-public-1'), 'older web cache must be reclaimed');
+  assert.ok(names.includes('unrelated-app'), 'unrelated cache must be preserved');
+
+  // SW 升级/缓存清理不得影响本机学习记录。
   page = await context.newPage();
   await page.goto('/tools/settings/index.html');
   const entries = await page.evaluate(() => window.StudyRecords.snapshot());
   assert.equal(entries['cquiz.code.upgrade'], 'draft before upgrade');
   assert.equal(entries['zyyc.rotate.events'], 'false');
-  const names = await page.evaluate(() => caches.keys());
-  assert.ok(legacyCaches.every((name) => names.includes(name)), 'candidate keeps old cache available for rollback');
-  assert.ok(names.includes('unrelated-app'));
-  assert.ok(!names.includes('zyyc-web-public-1'));
 
+  // 导航缓存优先：弱网后台刷新被挂起时仍立即渲染缓存页；离线也可回访。
   await page.goto('/knowledge.html');
   await page.waitForLoadState('networkidle');
   stall = true;
@@ -113,39 +105,7 @@ try {
   await page.reload();
   assert.equal(await page.locator('h1').textContent(), '研习录');
   await context.setOffline(false);
-
-  mode = 'legacy';
-  await bounded(page.evaluate(async () => {
-    const changed = new Promise((done) => navigator.serviceWorker.addEventListener('controllerchange', done, { once: true }));
-    await (await navigator.serviceWorker.getRegistration('/')).update();
-    await changed;
-  }));
-  await page.goto('/tools/settings/index.html');
-  assert.equal(await page.evaluate(() => localStorage.getItem('cquiz.code.upgrade')), 'draft before upgrade');
-  assert.equal(await page.evaluate(() => localStorage.getItem('zyyc.rotate.events')), 'false');
-  const durable = await page.evaluate(() => new Promise((done, fail) => {
-    const open = indexedDB.open('zyyc-study', 1);
-    open.onerror = () => fail(open.error);
-    open.onsuccess = () => {
-      const db = open.result, read = db.transaction('records').objectStore('records').get('cquiz.code.upgrade');
-      read.onsuccess = () => { done(read.result?.value); db.close(); };
-      read.onerror = () => { fail(read.error); db.close(); };
-    };
-  }));
-  assert.equal(durable, 'draft before upgrade');
-  await page.evaluate(() => localStorage.setItem('cquiz.code.upgrade', 'edited after rollback'));
-  mode = 'candidate';
-  const reinstalling = context.waitForEvent('serviceworker');
-  await page.evaluate(async () => { await (await navigator.serviceWorker.getRegistration('/')).update(); });
-  const returning = await reinstalling;
-  await page.waitForFunction(async () => (await navigator.serviceWorker.getRegistration('/'))?.waiting?.state === 'installed');
-  const reactivated = returning.evaluate(() => new Promise((done) => self.addEventListener('activate', () => done(true), { once: true })));
-  await page.close();
-  await bounded(reactivated);
-  page = await context.newPage();
-  await page.goto('/tools/settings/index.html');
-  assert.equal((await page.evaluate(() => window.StudyRecords.snapshot()))['cquiz.code.upgrade'], 'edited after rollback');
-  console.log('Passed: real legacy worker upgrade/waiting/rollback/return, isolated cache cleanup, stalled-network fallback, offline revisit and retained learning records.');
+  console.log('Passed: single unified SW registration, legacy/old cache reclamation, unrelated cache kept, stalled-network fallback, offline revisit and retained learning records.');
 } finally {
   stall = false;
   for (const release of held.splice(0)) release();

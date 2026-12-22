@@ -66,7 +66,7 @@ async function confirm() {
 async function clearCache() {
   try {
     for (const k of await caches.keys())
-      if (k.startsWith("zyyc-web-public-")) await caches.delete(k);
+      if (k.startsWith("zyyc-web-public-") || k.startsWith("zyyc-static-")) await caches.delete(k);
     message.value = "网页缓存已清除，学习记录未修改。";
   } catch {
     message.value = "当前环境不支持清除网页缓存。";

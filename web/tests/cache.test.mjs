@@ -43,11 +43,11 @@ function worker(fetch, seed = [], failedRead = false) {
     async activate() { let task; listeners.get('activate')({ waitUntil: (p) => { task = p; } }); await task; },
   };
 }
-test('candidate cache has no install crawl and only retires its own older versions', async () => {
+test('candidate cache has no install crawl and retires legacy root plus older web caches', async () => {
   const sw = worker(() => { throw Error('unexpected request'); });
   assert.equal(sw.listeners.has('install'), false);
   await sw.activate();
-  assert.deepEqual(sw.removed, ['zyyc-web-public-1']);
+  assert.deepEqual(sw.removed, ['zyyc-static-v18', 'zyyc-web-public-1']);
 });
 test('cache ignores AI, authenticated, range, POST and unknown-query requests', () => {
   const sw = worker(() => { throw Error('unexpected request'); });
