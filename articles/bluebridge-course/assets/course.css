@@ -62,40 +62,6 @@
     max-width: 900px;
 }
 
-.cc-note {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1px;
-    margin: 4px 0 46px;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    overflow: hidden;
-    background: var(--line);
-}
-
-.cc-note div {
-    padding: 18px 20px;
-    background: color-mix(in srgb, var(--paper-2, #faf9f3) 70%, transparent);
-}
-
-.cc-note h3 {
-    font-size: 12px;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    font-family: var(--mono);
-    color: var(--muted);
-    margin-bottom: 8px;
-}
-
-.cc-note p { font-size: 13.5px; line-height: 1.8; color: var(--ink-2); }
-.cc-note code {
-    font-family: var(--mono);
-    font-size: 12px;
-    padding: 1px 5px;
-    border-radius: 4px;
-    background: rgba(34, 37, 32, .07);
-}
-
 /* ---------- 大类 ---------- */
 
 .cc-group { margin-bottom: 52px; }
@@ -705,7 +671,6 @@
     }
     .cc-hero-links a { white-space: normal; }
     .cc-stat-row { gap: 14px 24px; }
-    .cc-note { grid-template-columns: 1fr; }
     .cc-tree {
         position: static;
         max-height: 218px;
@@ -743,7 +708,6 @@
     .cc-item-go { display: none; }
     .cc-hero .hero-left h1 { font-size: 27px; }
     .cc-stat .num { font-size: 40px; }
-    .cc-note { grid-template-columns: 1fr; }
     .cc-ghead { align-items: flex-start; flex-direction: column; gap: 6px; }
     .cc-stat-row {
         display: grid;
