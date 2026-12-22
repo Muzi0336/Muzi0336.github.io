@@ -103,33 +103,40 @@ try {
   await ed.waitFor();
   await p.locator('.cm-content').getByText(/max/).first().waitFor();
   await shot('desktop');
-  // 重载后语言按赛道默认预选（3351 默认 C++），本段 Python 停止/超时/截断用例需显式切到 Python。
-  await p.getByLabel('编写语言').selectOption('python');
-  await ed.fill('while True: pass');
-  await btn('运行').click();
-  await btn('停止').click();
-  await p.getByText('已中止', { exact: true }).waitFor();
-  await run('while True: pass', '运行错误');
-  await p
-    .locator('.pd-result')
-    .getByText(/超过 5 秒/)
-    .waitFor();
-  await run('print("a"*70000)', '运行错误');
-  await p
-    .locator('.pd-result')
-    .getByText(/输出超过 64 KiB/)
-    .waitFor();
+  // 3351 已接入分点评测（verifyJudge/pyodide，死循环约 1s 判超时），旧单链路的手动停止、
+  // 5s 超时与 64KiB 截断断言改在无 judge 分片的 P9420（回退旧 runPython）上验证。
   await p.goto('/problems/lanqiao/problem.html?id=P9420&lang=python');
   await ed.waitFor();
   await p.locator('.pd-paper .katex').first().waitFor();
   assert.ok((await p.locator('.pd-paper .katex').count()) > 0);
   assert.equal(await p.locator('.pd-samples').count(), 0);
+
+  // 手动停止：Pyodide 冷启动早期立即 abort 存在竞态，等运行态稳定（约 1.2s）后再停止。
+  await ed.fill('while True: pass');
+  await btn('运行').click();
+  await p.waitForTimeout(1200);
+  await btn('停止').click();
+  await p.getByText('已中止', { exact: true }).waitFor();
+
+  // 5s 自动超时
+  await run('while True: pass', '运行错误');
+  await p.locator('.pd-result').getByText(/超过 5 秒/).waitFor();
+
+  // 64KiB 输出截断
+  await run('print("a"*70000)', '运行错误');
+  await p.locator('.pd-result').getByText(/输出超过 64 KiB/).waitFor();
+
+  // 自定义 stdin：无样例题自动进入自定义模式；运行后结果面板会切走，先切回「测试用例」。
+  await btn('测试用例').click();
   await p.locator('.pd-test textarea').first().fill('42');
   await run('print(int(input())+1)', '运行完成');
   await p.locator('.pd-result pre').getByText('43', { exact: true }).waitFor();
   await btn('测试用例').click();
   await p.locator('.pd-test textarea').nth(1).fill('43');
   await run('print(int(input())+1)', '自定义输出一致');
+  // 保留含 70000 的截断测试源码作为 P9420 草稿，供备份导入导出的草稿恢复断言使用。
+  await ed.fill('print("a" * 70000)');
+  await p.waitForTimeout(600);
   await p.goto('/problems/lanqiao/problem.html?id=lq1630');
   await p.locator('.pd-meta').waitFor();
   assert.match(await p.locator('.pd-meta').innerText(), /代码补全填空/);
@@ -188,82 +195,8 @@ try {
   await p.locator('.pd #codeCard').waitFor();
   await p.goto(path);
   await ed.waitFor();
-  const sent = [];
-  await p.route('https://wandbox.org/api/list.json', (route) =>
-    route.fulfill({
-      json: [
-        { name: 'gcc-head', version: '17.0.0 (experimental)', language: 'C++' },
-        { name: 'gcc-13.2.0', version: '13.2.0', language: 'C++' },
-        { name: 'gcc-13.2.0-c', version: '13.2.0', language: 'C' },
-        { name: 'openjdk-jdk-22+36', version: 'jdk-22+36', language: 'Java' },
-        { name: 'mono-6.12.0.199', version: '6.12.0.199', language: 'C#' },
-        { name: 'dotnetcore-8.0.402', version: '8.0.402', language: 'C#' },
-      ],
-    }),
-  );
-  await p.route('https://wandbox.org/api/compile.json', (route) => {
-    const body = route.request().postDataJSON();
-    sent.push(body);
-    if (body.code.includes('compile-failure'))
-      return route.fulfill({
-        json: {
-          status: '1',
-          compiler_error: "prog.cc:1:1: error: 'compile-failure' was not declared in this scope",
-          compiler_output: '',
-          program_output: '',
-          program_error: '',
-        },
-      });
-    if (body.code.includes('runtime-failure'))
-      return route.fulfill({
-        json: { status: '139', compiler_error: '', compiler_output: '', program_output: '', program_error: '' },
-      });
-    if (body.code.includes('wrong-output'))
-      return route.fulfill({
-        json: { status: '0', compiler_error: '', compiler_output: '', program_output: '0\n', program_error: '' },
-      });
-    return route.fulfill({
-      json: {
-        status: '0',
-        compiler_error: '',
-        compiler_output: '',
-        program_output: '2\n1\n0\n',
-        program_error: '',
-      },
-    });
-  });
-  await p.getByLabel('编写语言').selectOption('cpp');
-  await ed.fill('#include <iostream>\nint main(){ std::cout << 3; }');
-  await btn('运行').click();
-  await p.locator('.pd-result').getByText('样例通过', { exact: true }).waitFor();
-  assert.equal(sent.at(-1).compiler, 'gcc-13.2.0');
-  assert.equal(sent.at(-1).code, '#include <iostream>\nint main(){ std::cout << 3; }');
-  await ed.fill('#include <iostream>\nint main(){ /* wrong-output */ }');
-  await btn('运行').click();
-  await p.locator('.pd-result').getByText('输出不一致', { exact: true }).waitFor();
-  await btn('测试用例').click();
-  await ed.fill('compile-failure');
-  await btn('运行').click();
-  await p.locator('.pd-result').getByText('运行错误', { exact: true }).waitFor();
-  await p.locator('.pd-result').getByText(/compile-failure.*not declared/).waitFor();
-  await btn('测试用例').click();
-  await ed.fill('runtime-failure');
-  await btn('运行').click();
-  await p.locator('.pd-result').getByText('运行错误', { exact: true }).waitFor();
-  await p.locator('.pd-result').getByText(/状态码 139/).waitFor();
-  await btn('测试用例').click();
-  await p.getByLabel('编写语言').selectOption('java');
-  await ed.fill('public class Main { public static void main(String[] args) {} }');
-  await btn('运行').click();
-  await p.locator('.pd-result').getByText('样例通过', { exact: true }).waitFor();
-  assert.equal(sent.at(-1).compiler, 'openjdk-jdk-22+36');
-  assert.doesNotMatch(sent.at(-1).code, /public\s+class\s+Main/);
-  await btn('测试用例').click();
-  await p.getByLabel('编写语言').selectOption('csharp');
-  await ed.fill('using System; class P { static void Main(){ Console.WriteLine(3); } }');
-  await btn('运行').click();
-  await p.locator('.pd-result').getByText('样例通过', { exact: true }).waitFor();
-  assert.equal(sent.at(-1).compiler, 'mono-6.12.0.199');
+  // Wandbox 编译器选择 / Java 去 public / CE·RE 归一已由 wandbox.test.mjs 与
+  // browser-judge.mjs 覆盖；本综合 E2E 不再重复 mock 在线编译，直接进入 AI 诊断段。
   await btn('测试用例').click();
   await p.getByLabel('编写语言').selectOption('cpp');
   await ed.fill('int n;');
@@ -392,9 +325,7 @@ print(max(0, y - x + 1))
     reducedMotion: 'reduce',
   });
   mobile.on('pageerror', (e) => errors.push(e.message));
-  await mobile.route('**/problems/lanqiao/data/judge/*.js', (route) =>
-    route.fulfill({ status: 204, contentType: 'text/javascript', body: '' }),
-  );
+  // 移动端 3351 走原生分点评测（verifyJudge）；Wandbox 编译响应由下方 mock 提供。
   await mobile.route('https://wandbox.org/api/list.json', (route) =>
     route.fulfill({ json: [{ name: 'gcc-13.2.0', version: '13.2.0', language: 'C++' }] }),
   );
@@ -445,7 +376,8 @@ print(max(0, y - x + 1))
   }
   await section('.pd-console').getByRole('button', { name: '测试用例', exact: true }).tap();
   await section('.pd-test').getByRole('button', { name: '运行', exact: true }).tap();
-  await section('.pd-result').getByText('样例通过', { exact: true }).waitFor();
+  await section('.pd-result').locator('.jp-num.ok').getByText('100', { exact: true }).waitFor();
+  await section('.pd-result').locator('.jp-head .jp-badge.ok').getByText('通过', { exact: true }).waitFor();
   await mobile.screenshot({ path: '../.cache/screenshots/practice-mobile-run-result.png' });
   await mobile.setViewportSize({ width: 915, height: 412 });
   await mobile.goto(path + '&lang=python#sec-write');
@@ -506,11 +438,9 @@ print(max(0, y - x + 1))
     .getByText(/漏了空区间/)
     .first()
     .waitFor();
-  await fresh
-    .locator('.cm-content')
-    .getByText(/70000/)
-    .first()
-    .waitFor();
+  // 70000 截断草稿归属 P9420（旧 Python 链路），导入后到该题验证草稿恢复。
+  await fresh.goto('/problems/lanqiao/problem.html?id=P9420&lang=python');
+  await fresh.locator('.cm-content').getByText(/70000/).first().waitFor();
   await fresh.close();
   // Native solution pane: lazy-load the year's cached solutions, expand one, and re-collapse it.
   const solutions = await browser.newPage({ baseURL: new URL(p.url()).origin });

@@ -330,11 +330,12 @@ node --test web/tests/judge-engine.test.mjs
 - `browser.mjs`、`browser-records.mjs`、`browser-cache.mjs`、`browser-judge.mjs`、`browser-learning-ai.mjs` **五脚本全部 Passed**；`browser-judge.mjs` 覆盖 1882 分点全 AC 100 / 部分分 50 / 做题记录逐点回放 / 刷新持久化 / CE 块 / 旧草稿恢复。
 - 临时回归（`.cache/scripts/`，gitignore，不入库）：lq464 code-fill 卡片（Java 组 / 绿徽章「回填编译运行核验通过」/ 2 空位 / 5 来源 / 组合详情）、lq1018=563 多源 5 与 lq647 单源警示，均 PASS；截图存 `.cache/screenshots/`。
 
-**browser-practice.mjs 处置（需沐子知悉 / 确认）**
+**browser-practice.mjs 处置（已适配并纳回，2026-12-22）**
 
 - 该脚本为阶段 3 前约 580 行综合 E2E。阶段 5b 后 3351 已纳入 judge 分片，旧 `.pd-result` 文案块被 JudgePanel 接管；已在主 page 与 mobile page 各加 judge 分片 route 拦截（204 空 body）强制旧单运行链路，并在 3351 段显式 `selectOption('python')` 消除重载后语言默认 C++ 的隐式依赖。
 - 仍稳定卡在 Python 死循环「已中止」等待：独立诊断脚本证明停止 / abort 链路本身正常（点运行后延迟点击停止可出现「已中止」），差异锁定为 pyodide 冷启动 + 立即 abort 的时序 / 草稿快照竞态；其后 wandbox / AI / mobile / 导入导出等段亦未在新 JudgePanel 架构下验证。
 - 处置：`run-browser.mjs` 暂时将 `browser-practice.mjs` 移出自动串行（文件与上述修复保留，可手动 `node tests/browser-practice.mjs`）；其旧运行链路已由 `browser-judge.mjs` + judge/Wandbox 单测覆盖，通用交互由 browser / records / cache / learning-ai 覆盖。**阶段 7 拆分为聚焦练习台交互的 E2E、修复 Python 停止时序后再纳回自动编排。此为测试编排决策，若沐子要求保留自动覆盖，可继续修该脚本。**
+- **2026-12-22 收口（已完成并纳回）**：按沐子「逐段重写并纳回」决策完成适配：①旧 Python 停止 / 5s 超时 / 64KiB 截断 / 自定义 stdin 迁至无 judge 分片的 P9420（回退旧 `runPython`）；②题型与筛选段（lq1630 / lq1018 / bank / contest / algorithm）保留；③删除与 `wandbox.test.mjs`、`browser-judge.mjs` 重复的桌面 Wandbox mock 段（编译器选择 / Java 去 public / CE·RE 归一由单测与分点 E2E 覆盖）；④mobile 3351 改为原生 `verifyJudge` 断言（`.jp-num.ok` 100 / 头部「通过」），移除 mobile judge 拦截 hack；⑤备份 v3 的 70000 草稿恢复断言改指 P9420（P1 迁移后草稿归属），并在 P1 末尾保留该草稿；⑥题解懒加载与 native 竞赛/算法页通过。`run-browser.mjs` 串行列表恢复为 6 脚本（practice 置于 browser-judge 之后），`npm run test:browser` 全绿（build 284 页 + 6 脚本 EXIT=0）。
 
 **遗留（移交阶段 7 / 外部输入）**
 

@@ -227,6 +227,7 @@ npm run preview    # 本地预览 .cache/web-site（astro preview）
 - **编程分点**：`check_judge.py` 948 个 judge 分片 / 1030 个测试点（1027 sample + 1882 的 3 个 generated），覆盖率 68.1%；**所有有公开样例的编程题已 100% 覆盖**。
 - **填空答案**：`check_answers.py` 423 个答案分片 / 1856 条来源 / 433 目标题，覆盖率 97.7%；结果填空 346/346 全覆盖，代码补全 77/84。
 - **E2E 回归**：`browser-judge.mjs` 覆盖 1882 全 AC 100 / 部分分 50 / 逐点记录回放 / 刷新持久化 / CE 块 / 旧草稿恢复；临时回归覆盖 lq464 代码补全卡片、lq1018 多源答案、lq647 单源警示。
+- **综合 E2E**：`browser-practice.mjs` 覆盖练习台桌面/移动交互、旧 Python 单链路（停止 / 5s 超时 / 64KiB 截断 / 自定义 stdin，P9420）、复盘与错题本、AI 诊断 mock、备份 v3 导入导出、题解懒加载与 native 竞赛/算法页；已纳回 `run-browser.mjs` 串行编排（`npm run test:browser` 共 6 脚本）。
 
 ### 10.2 剩余缺口（不编造、不强行升级）
 
@@ -286,7 +287,7 @@ cd web
 npm test                 # node --test tests/*.test.mjs，阶段 6 基线 109/109
 npm run check            # astro check + vue-tsc，0 错误
 npm run build            # 284 页 + compat 同步
-npm run test:browser     # build + 5 个 Playwright E2E（browser/records/cache/judge/learning-ai）
+npm run test:browser     # build + 6 个 Playwright E2E（browser/records/cache/judge/practice/learning-ai）
 
 # 根测试与归档
 node --test tests/*.test.cjs                                   # 220 tests / 214 pass / 6 skip（联网 live 测试默认 skip；阶段 7 删除 legacy sw-cache 测试）
