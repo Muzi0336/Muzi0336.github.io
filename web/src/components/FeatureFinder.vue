@@ -24,7 +24,6 @@ const destinations = [
   ['学习资料', '上游教程正文', '/tutorials/index.html', 'MDN python cppreference Microsoft C C++ C# HTML CSS JavaScript 教程 文档 正文 教材'],
   ['学习资料', '教程与文档', '/knowledge.html#tutorials', '研习录 笔记'],
   ['学习资料', '算法学习路径', '/problems/algorithm/paths.html', '分类 路线'],
-  ['学习资料', '全部章节索引', '/knowledge.html#notes', '笔记 教程'],
   ['学习资料', '校内课程', '/knowledge.html#courses', '学校 专业'],
   ['工具', 'AI 问学', '/ai.html#demo', '人工智能 提示 追问 答疑'],
   ['设置', '页面外观', '/tools/settings/index.html#appearance', '主题 夜间 深色 暗色 浅色 配色 跟随系统'],

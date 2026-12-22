@@ -418,6 +418,36 @@ print(max(0, y - x + 1))
   await mobile.getByRole('button', { name: '提交答案' }).tap();
   await section('.pd-result').getByText(/正确答案 C/).waitFor();
   await mobile.screenshot({ path: '../.cache/screenshots/practice-mobile-quiz-result.png' });
+  // 学院蓝桥课程总览页：窄屏不得横向溢出，导语 CTA 单列且在视口内（回归手机端布局错乱）。
+  await mobile.goto('/articles/bluebridge-course/');
+  await mobile.locator('.cc-lede').waitFor();
+  assert.ok(
+    await mobile.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
+    'course overview must not overflow horizontally at 390px',
+  );
+  assert.equal(
+    await mobile.locator('.cc-lede').evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length),
+    1,
+    'course lede must be single column on mobile',
+  );
+  assert.ok(
+    await mobile.locator('.cc-hero-links a').evaluate((el) => el.getBoundingClientRect().right <= window.innerWidth + 1),
+    'course CTA must stay inside viewport',
+  );
+  // 知识点详情页：移动端文档/PPT 必须整页自然滚动，不得锁在 .dv-stage 内部容器，并提供回顶按钮。
+  await mobile.goto('/articles/bluebridge-course/topic/');
+  await mobile.locator('.cc-viewer .dv-stage').waitFor();
+  assert.equal(
+    await mobile.locator('.cc-viewer .dv-stage').evaluate((el) => getComputedStyle(el).overflowY),
+    'visible',
+    'topic doc stage must not trap touch scroll',
+  );
+  assert.equal(
+    await mobile.locator('.cc-viewer .dv-stage').evaluate((el) => getComputedStyle(el).overscrollBehavior),
+    'auto',
+    'topic doc stage must pass scroll chain to the page',
+  );
+  assert.equal(await mobile.locator('.cc-to-top').count(), 1, 'topic mobile back-to-top button');
   await mobile.close();
   await p.goto('/tools/settings/index.html');
   const download = p.waitForEvent('download');

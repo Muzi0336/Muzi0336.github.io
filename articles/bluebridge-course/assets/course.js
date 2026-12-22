@@ -453,4 +453,30 @@
 
     if (document.getElementById('groups')) renderIndex();
     if (document.getElementById('viewer')) renderLesson();
+
+    // 移动端课程页悬浮回顶：详情页文档/PPT 自然展开后，提供单手可达的回顶入口。
+    (function injectCourseToTop() {
+        if (!document.getElementById('viewer') && !document.getElementById('groups')) return;
+        if (document.querySelector('.cc-to-top')) return;
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cc-to-top';
+        btn.setAttribute('aria-label', '回到顶部');
+        btn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        document.body.appendChild(btn);
+        var ticking = false;
+        function onScroll() {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(function () {
+                btn.classList.toggle('show', window.scrollY > 560);
+                ticking = false;
+            });
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+        btn.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    })();
 })();

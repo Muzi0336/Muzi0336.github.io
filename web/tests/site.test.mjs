@@ -94,7 +94,7 @@ test("HTML alone contains reminders, all directory pages and reachable course ch
   );
   for (const path of seen) assert.ok(existsSync(resolve(base, "." + path)), path);
   const $ = load(read("knowledge.html"));
-  assert.ok($("[data-course] li a").length > 30);
+  assert.ok($("[data-course] .book-link").length > 0);
   $("[data-course] a").each((_, e) =>
     assert.ok(
       existsSync(resolve(base, "." + decodeURIComponent($(e).attr("href")))),

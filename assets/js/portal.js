@@ -438,7 +438,7 @@
             if (major) {
                 target.textContent = '专业已设置 · ' + major;
             } else {
-                target.innerHTML = '专业待设置 · <a href="tools/settings/index.html#profile">前往设置</a>';
+                target.textContent = '专业待设置';
             }
         }
 

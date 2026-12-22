@@ -501,7 +501,7 @@
       menu.className = 'atlas-reader-nav';
       menu.setAttribute('role', 'navigation');
       menu.setAttribute('aria-label', '阅读导航');
-      [['首页', 'index.html'], ['学习资料', 'knowledge.html#tutorials'], ['章节索引', 'knowledge.html#notes']].forEach(function (item) {
+      [['首页', 'index.html'], ['学习资料', 'knowledge.html#tutorials']].forEach(function (item) {
         var a = document.createElement('a');
         a.href = new URL(item[1], root).href;
         a.textContent = item[0];

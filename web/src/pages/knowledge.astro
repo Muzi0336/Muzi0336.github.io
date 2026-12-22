@@ -3,15 +3,25 @@ import ChapterMark from '../components/ChapterMark.astro';
 import Site from "../layouts/Site.astro";
 import KnowledgeDirectory from "../components/KnowledgeDirectory.vue";
 import { courses } from "../data/articles";
-import { upstreamChapterCount, upstreamCourseCount } from "../data/upstream";
-const chapterCount = courses.reduce((total, course) => total + course.chapters.length, 0);
+import { upstreamChapterCount, upstreamCourseCount, upstreamCourses } from "../data/upstream";
+
+// 上游官方文档与站内课程共用同一个书架：可搜索、可按主题筛选，章节链接全部指向已构建页面。
+const upstreamDirectoryCourses = upstreamCourses.map((course) => ({
+  id: `upstream-${course.id}`,
+  name: course.name,
+  topic: course.topic,
+  type: "官方文档",
+  href: course.href,
+  chapters: course.chapters.map((chapter) => ({ title: chapter.title, href: chapter.href })),
+}));
+const directoryCourses = [...courses, ...upstreamDirectoryCourses];
 ---
 
 <Site title="研习录" bodyClass="library-page" section="研习录" footer="knowledge">
   <header class="page-mast">
     <div><p class="edition">学习资料 / LIBRARY</p><h1 id="knowledgeTitle">研习录</h1></div>
     <ChapterMark kind="study" />
-    <nav aria-label="栏目导航"><a href="#algorithm">算法训练</a><a href="#tutorials">教程检索</a><a href="#notes">章节索引</a><a href="#courses">校内课程</a></nav>
+    <nav aria-label="栏目导航"><a href="#algorithm">算法训练</a><a href="#tutorials">教程检索</a><a href="#courses">校内课程</a></nav>
   </header>
 
   <section class="portal-section study-section" id="algorithm" aria-labelledby="algorithmTitle">
@@ -19,7 +29,6 @@ const chapterCount = courses.reduce((total, course) => total + course.chapters.l
       <div>
         <h2 id="algorithmTitle">算法训练</h2>
       </div>
-      <a class="text-link" href="/contests.html#papers">找竞赛真题 →</a>
     </div>
     <nav class="algo-shelf" aria-label="算法训练工具">
       <a href="/problems/algorithm/index.html">
@@ -35,10 +44,6 @@ const chapterCount = courses.reduce((total, course) => total + course.chapters.l
         <span><b>算法动画</b><small>逐步演示运行过程</small></span><em>↗</em>
       </a>
     </nav>
-    <nav class="shelf-links" aria-label="更多学习入口">
-      <a href="/problems/algorithm/paths.html">学习路径 →</a>
-      <a href="/articles/algorithm-competition/index.html">算法竞赛教程 →</a>
-    </nav>
   </section>
 
   <section class="portal-section study-section" id="tutorials" aria-labelledby="tutorialsTitle">
@@ -46,28 +51,29 @@ const chapterCount = courses.reduce((total, course) => total + course.chapters.l
       <div>
         <h2 id="tutorialsTitle">教程与文档</h2>
       </div>
-      <a class="text-link" href="#notes">全部 {chapterCount} 篇章节 ↓</a>
     </div>
-    <KnowledgeDirectory client:load courses={courses} />
-    <div class="study-directory external-index-entry" id="upstream-tutorials">
-      <ul class="study-list">
-        <li class="study-item">
-          <a class="study-item-link" href="/tutorials/index.html">
-            <span class="study-item-copy">
-              <span class="study-item-meta">
-                <span>上游正文</span>
-                <span>{upstreamCourseCount} 门课</span>
-                <span>{upstreamChapterCount} 篇正文</span>
-              </span>
-              <b>C、Python、C# 与 Web 文档的站内正文</b>
-              <span class="study-item-summary">
-                正文按 MDN、Python 官方文档、cppreference 与 Microsoft Learn 的许可证导入，每篇标注来源、页面版本和署名；先在站内读，再回原文核对。
-              </span>
-            </span>
-            <span class="study-item-action">开始阅读 →</span>
-          </a>
-        </li>
-      </ul>
+    <KnowledgeDirectory client:load courses={directoryCourses} />
+    <div class="upstream-overview" id="upstream-tutorials">
+      <a class="study-item-link upstream-overview-link" href="/tutorials/index.html">
+        <span class="upstream-overview-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+        </span>
+        <span class="study-item-copy">
+          <span class="study-item-meta">
+            <span>上游正文</span>
+            <span>{upstreamCourseCount} 门课 · {upstreamChapterCount} 篇正文</span>
+            <span>MDN · Python · cppreference · Microsoft Learn</span>
+          </span>
+          <b>官方文档总览、来源与许可</b>
+          <span class="study-item-summary">
+            C、Python、C# 与 Web 官方文档已并入上方书架，可直接搜索章节；本页汇总各来源的许可证、页面版本与署名，以及仅外链的 Java 教程。先在站内读，再回原文核对。
+          </span>
+        </span>
+        <span class="study-item-action">查看总览 →</span>
+      </a>
     </div>
   </section>
 
@@ -105,97 +111,104 @@ const chapterCount = courses.reduce((total, course) => total + course.chapters.l
       </details>
     </div>
   </section>
-
-  <details id="notes" class="study-chapter-index" data-course>
-    <summary>全部章节索引 · {chapterCount} 篇</summary>
-    <div class="study-chapter-groups">
-      {courses.map((course) => (
-        <section>
-          <h3>{course.name}</h3>
-          <ul>
-            {course.chapters.map((chapter) => (
-              <li><a href={chapter.href}>{chapter.title}</a></li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </div>
-  </details>
 </Site>
 
-<script>
-  const index = document.querySelector<HTMLDetailsElement>('#notes');
-  function openChapterIndex() {
-    if (location.hash === '#notes' && index) index.open = true;
-  }
-  openChapterIndex();
-  window.addEventListener('hashchange', openChapterIndex);
-  document.querySelectorAll('a[href="#notes"]').forEach(link => link.addEventListener('click', () => {
-    if (index) index.open = true;
-  }));
-</script>
-
 <style is:global>
-  .external-index-entry {
-    margin-top: 18px;
-    border-top: 0;
+  /* 上游官方文档入口：与书架同一套卡片语言，不再沿用旧版整行列表样式。 */
+  #upstream-tutorials {
+    margin-top: 22px;
   }
 
-  .study-chapter-index {
-    width: min(1280px, calc(100% - 48px));
-    margin: 0 auto 64px;
-    border-top: 1px solid var(--portal-line-strong);
-    border-bottom: 1px solid var(--portal-line-strong);
+  #upstream-tutorials .study-item-link {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 18px;
+    min-height: 0;
+    padding: 20px 22px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper-2);
+    color: var(--ink);
+    transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
   }
 
-  .study-chapter-index summary {
-    padding: 18px 0;
-    cursor: pointer;
-    font-family: var(--portal-display);
-    font-size: 18px;
+  #upstream-tutorials .study-item-link:hover,
+  #upstream-tutorials .study-item-link:focus-visible {
+    border-color: var(--accent);
+    background: var(--paper-2);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px -20px rgba(28, 28, 24, 0.55);
+  }
+
+  #upstream-tutorials .upstream-overview-mark {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, var(--paper-2));
+  }
+
+  #upstream-tutorials .upstream-overview-mark svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  #upstream-tutorials .study-item-copy {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  #upstream-tutorials .study-item-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+
+  #upstream-tutorials .study-item-meta span:first-child {
+    color: var(--accent);
     font-weight: 700;
   }
 
-  .study-chapter-groups {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 28px;
-    padding: 8px 0 28px;
+  #upstream-tutorials .study-item-copy b {
+    font-family: var(--portal-display);
+    font-size: 18px;
+    line-height: 1.4;
   }
 
-  .study-chapter-groups h3 {
-    margin: 0 0 10px;
-    font-size: 16px;
-  }
-
-  .study-chapter-groups ul {
-    margin: 0;
-    padding-left: 18px;
-  }
-
-  .study-chapter-groups li + li {
-    margin-top: 6px;
-  }
-
-  .study-chapter-groups a {
-    color: var(--portal-ink);
+  #upstream-tutorials .study-item-summary {
+    color: var(--ink-2);
     font-size: 13px;
-    line-height: 1.55;
+    line-height: 1.75;
   }
 
-  @media (max-width: 900px) {
-    .study-chapter-groups {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  #upstream-tutorials .study-item-action {
+    color: var(--accent);
+    font-size: 14px;
+    white-space: nowrap;
   }
 
-  @media (max-width: 560px) {
-    .study-chapter-index {
-      width: calc(100% - 32px);
+  @media (max-width: 720px) {
+    #upstream-tutorials .study-item-link {
+      grid-template-columns: 40px minmax(0, 1fr);
+      gap: 14px;
+      padding: 18px 16px;
     }
 
-    .study-chapter-groups {
-      grid-template-columns: 1fr;
+    #upstream-tutorials .upstream-overview-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+    }
+
+    #upstream-tutorials .study-item-action {
+      grid-column: 2;
     }
   }
 </style>

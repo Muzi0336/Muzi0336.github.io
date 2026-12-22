@@ -53,7 +53,11 @@ function reset() {
       <li v-for="course in filtered" :key="course.id" :data-volume="course.id">
         <a class="book-link" :href="course.href">
           <span class="spine" aria-hidden="true">{{ String(courses.indexOf(course) + 1).padStart(2, '0') }}</span>
-          <span><b>{{ course.name }}</b><small>{{ course.topic }} · {{ course.chapters.length }} 章</small></span>
+          <span class="book-copy">
+            <b>{{ course.name }}</b>
+            <small>{{ course.topic }} · {{ course.chapters.length }} 章</small>
+            <span v-if="course.type === '官方文档'" class="book-tag">官方文档</span>
+          </span>
           <ArrowUpRight :size="21" aria-hidden="true" />
         </a>
         <div v-if="matches(course).length" class="chapter-matches">

@@ -697,6 +697,15 @@
 
 @media (max-width: 980px) {
     .cc-body { grid-template-columns: 1fr; }
+    .cc-lede {
+        grid-template-columns: 1fr;
+        align-items: start;
+        gap: 16px;
+        padding: 22px 0 20px;
+    }
+    .cc-hero-links a { white-space: normal; }
+    .cc-stat-row { gap: 14px 24px; }
+    .cc-note { grid-template-columns: 1fr; }
     .cc-tree {
         position: static;
         max-height: 218px;
@@ -736,4 +745,62 @@
     .cc-stat .num { font-size: 40px; }
     .cc-note { grid-template-columns: 1fr; }
     .cc-ghead { align-items: flex-start; flex-direction: column; gap: 6px; }
+    .cc-stat-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 12px;
+        margin-bottom: 28px;
+    }
+    .cc-stat-cell { min-width: 0; gap: 6px; }
+    .cc-stat-cell b { font-size: 26px; }
+    .cc-stat-cell span { font-size: 11.5px; }
+    .cc-stat-cell:last-child { grid-column: 1 / -1; }
+}
+
+/* ---------- 移动端知识点详情：文档/PPT 整页自然滚动 + 悬浮回顶 ---------- */
+.cc-to-top { display: none; }
+
+@media (max-width: 980px) {
+    /* 内嵌 DocViewer 取消固定高与 .dv-stage 内部滚动链，避免手指在文档/PPT 区域
+       被容器吞掉滚动、翻不回顶部；深度阅读仍可用工具栏「全屏 / 新窗口」。 */
+    .cc-viewer { height: auto; }
+    .cc-viewer .dv:not(:fullscreen):not(.dv-maximized) {
+        position: relative;
+        height: auto;
+        overflow: visible;
+    }
+    .cc-viewer .dv:not(:fullscreen):not(.dv-maximized) .dv-stage {
+        flex: none;
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+        overscroll-behavior: auto;
+    }
+    .cc-to-top {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        right: 16px;
+        bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+        z-index: 800;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        border: 1px solid var(--line-2, rgba(34, 37, 32, .28));
+        background: color-mix(in srgb, var(--paper-2, #faf9f3) 92%, transparent);
+        color: var(--accent, #294f88);
+        box-shadow: 0 6px 18px rgba(20, 22, 20, .18);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(10px) scale(.96);
+        transition: opacity .2s ease, transform .2s ease;
+        -webkit-tap-highlight-color: transparent;
+    }
+    .cc-to-top.show {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0) scale(1);
+    }
+    .cc-to-top:active { transform: scale(.92); }
 }
