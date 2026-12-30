@@ -21,8 +21,14 @@ import '../../../../styles/secondary.css';
   <div class="cc-body">
     <aside class="cc-tree" id="tree" aria-label="本知识点资料"></aside>
     <section class="cc-view">
+      <div class="cc-boot" id="boot" role="status" aria-live="polite">
+        <span class="cc-boot-spin" aria-hidden="true"></span>
+        <b>正在加载本页资料…</b>
+        <p>左侧目录已可浏览，解析器与当前文档在后台并行加载。</p>
+        <span class="cc-boot-bar" aria-hidden="true"><i></i></span>
+      </div>
       <div class="cc-viewer" id="viewer" hidden></div>
-      <div class="cc-empty" id="empty">
+      <div class="cc-empty" id="empty" hidden>
         <b>这个知识点还没有资料</b>
         <span>回到<a href="/articles/bluebridge-course/index.html">课程总览</a>选择其他知识点。</span>
       </div>

@@ -134,7 +134,7 @@
         return rankPromise;
     }
 
-    function fetchFromSource(src, path, onProgress) {
+    function fetchFromSource(src, path, onProgress, priority) {
         return new Promise(function (resolve, reject) {
             var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
             var settled = false;
@@ -153,12 +153,14 @@
             }
             connectTimer = setTimeout(function () { abort(new Error(src.label + ' 连接超时')); }, 7000);
             kickStall();
-            fetch(sourceUrl(src, path), {
+            var init = {
                 cache: 'no-store',
                 credentials: src.base ? 'omit' : 'same-origin',
                 mode: src.base ? 'cors' : 'same-origin',
                 signal: ctrl ? ctrl.signal : undefined
-            }).then(function (res) {
+            };
+            if (priority) init.priority = priority;
+            fetch(sourceUrl(src, path), init).then(function (res) {
                 clearTimeout(connectTimer);
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 var total = Number(res.headers.get('Content-Length')) || 0;
@@ -215,7 +217,7 @@
                     if (i >= order.length) throw lastErr || new Error('所有下载线路都不可用');
                     var src = order[i];
                     if (i > 0 && opts.onRetry) opts.onRetry(src);
-                    return fetchFromSource(src, path, opts.onProgress).then(function (buf) {
+                    return fetchFromSource(src, path, opts.onProgress, opts.priority).then(function (buf) {
                         return cachePut(path, buf, opts.type).then(function () { return buf; });
                     }, function (err) {
                         return tryNext(i + 1, err);
@@ -559,6 +561,15 @@
         this.status.innerHTML = '';
     };
 
+    Viewer.prototype.fireReady = function () {
+        if (this.destroyed) return;
+        var cb = this.onReady;
+        if (typeof cb === 'function') {
+            this.onReady = null;
+            try { cb(); } catch (e) { }
+        }
+    };
+
     Viewer.prototype.setChrome = function (kind, tag, note) {
         this.kind = kind;
         this.stage.setAttribute('data-kind', kind);
@@ -594,40 +605,72 @@
         this.pages = [];
         this.clearPdf();
         this.setChrome('pdf', tag || 'PDF', '');
-        this.setLoading('正在准备 PDF 阅读器…');
-        libStatus = function (loaded, total) {
-            if (self.destroyed || token !== self.token) return;
-            self.setProgress('正在下载 PDF 阅读器', loaded, total);
-        };
+        var libReady = false;
+        var libGot = { loaded: 0, total: 0 };
+        var fileState = { loaded: 0, total: 0, cached: false };
+        var parsing = false;
 
-        loadPdfLib()
-            .then(function (lib) {
-                if (self.destroyed || token !== self.token) return null;
+        function paint() {
+            if (self.destroyed || token !== self.token) return;
+            if (!libReady) {
+                if (libGot.loaded) self.setProgress('正在并行加载 · 解析器', libGot.loaded, libGot.total);
+                else self.setLoading('正在并行加载解析器与文档…');
+                return;
+            }
+            if (parsing) return;
+            if (fileState.cached) {
+                self.setLoading('正在从本地缓存打开（' + (fileState.loaded / 1048576).toFixed(1) + ' MB）…');
+            } else if (fileState.loaded) {
+                self.setProgress('正在下载 PDF', fileState.loaded, fileState.total);
+            } else {
                 self.setLoading('正在连接文档…');
-                return fetchAssetBytes(url, {
-                    type: 'application/pdf',
-                    onCached: function (bytes) {
-                        if (self.destroyed || token !== self.token) return;
-                        self.setLoading('正在从本地缓存打开（' + (bytes / 1048576).toFixed(1) + ' MB）…');
-                    },
-                    onProgress: function (loaded, total) {
-                        if (self.destroyed || token !== self.token) return;
-                        self.setProgress('正在下载 PDF', loaded, total);
-                    },
-                    onRetry: function (src) {
-                        if (self.destroyed || token !== self.token) return;
-                        self.setLoading('当前线路不通，正在切换「' + src.label + '」…');
-                    }
-                }).then(function (buf) {
-                    if (self.destroyed || token !== self.token) return null;
-                    self.setLoading('正在解析 PDF（' + (buf.byteLength / 1048576).toFixed(1) + ' MB）…');
-                    return lib.getDocument({
-                        data: new Uint8Array(buf),
-                        cMapUrl: BASE + 'pdfjs/cmaps/',
-                        cMapPacked: true,
-                        standardFontDataUrl: BASE + 'pdfjs/standard_fonts/'
-                    }).promise;
-                });
+            }
+        }
+
+        libStatus = function (loaded, total) {
+            libGot.loaded = loaded;
+            libGot.total = total;
+            paint();
+        };
+        this.setLoading('正在并行加载解析器与文档…');
+
+        /* 解析器（主程序 + Worker）与当前 PPT / PDF 预览同时开始下载，耗时取最慢的一项而不是相加。 */
+        var libPromise = loadPdfLib().then(function (lib) {
+            libReady = true;
+            paint();
+            return lib;
+        });
+        var filePromise = fetchAssetBytes(url, {
+            type: 'application/pdf',
+            onCached: function (bytes) {
+                fileState.cached = true;
+                fileState.loaded = bytes;
+                fileState.total = bytes;
+                paint();
+            },
+            onProgress: function (loaded, total) {
+                fileState.loaded = loaded;
+                fileState.total = total;
+                paint();
+            },
+            onRetry: function (src) {
+                if (self.destroyed || token !== self.token) return;
+                if (libReady && !parsing) self.setLoading('当前线路不通，正在切换「' + src.label + '」…');
+            }
+        });
+
+        Promise.all([libPromise, filePromise])
+            .then(function (results) {
+                var lib = results[0], buf = results[1];
+                if (self.destroyed || token !== self.token) return null;
+                parsing = true;
+                self.setLoading('正在解析 PDF（' + (buf.byteLength / 1048576).toFixed(1) + ' MB）…');
+                return lib.getDocument({
+                    data: new Uint8Array(buf),
+                    cMapUrl: BASE + 'pdfjs/cmaps/',
+                    cMapPacked: true,
+                    standardFontDataUrl: BASE + 'pdfjs/standard_fonts/'
+                }).promise;
             })
             .then(function (doc) {
                 if (!doc) return;
@@ -699,6 +742,7 @@
                 self.observePages();
                 self.relayout();
                 self.ready();
+                self.fireReady();
             });
         });
     };
@@ -842,7 +886,7 @@
             .then(function (html) {
                 if (self.destroyed) return;
                 self.stage.innerHTML = '<article class="dv-md">' + html + '</article>';
-                return applyMath(self.stage.querySelector('.dv-md')).then(function () { self.ready(); });
+                return applyMath(self.stage.querySelector('.dv-md')).then(function () { self.ready(); self.fireReady(); });
             })
             .catch(function (err) { self.fail(err, 'Markdown 载入失败'); });
     };
@@ -859,6 +903,7 @@
             box.setAttribute('data-zoom', wide ? 'fit' : 'actual');
             self.noteEl.textContent = img.naturalWidth + ' × ' + img.naturalHeight;
             self.ready();
+            self.fireReady();
         });
         img.addEventListener('error', function () { self.fail(null, '图片载入失败'); });
         box.addEventListener('click', function () {
@@ -875,6 +920,7 @@
                 if (self.destroyed) return;
                 self.stage.innerHTML = '<pre class="dv-text">' + esc(text) + '</pre>';
                 self.ready();
+                self.fireReady();
             })
             .catch(function (err) { self.fail(err, '文本载入失败'); });
     };
@@ -900,6 +946,7 @@
         opts = opts || {};
         url = String(url || '');
         this._last = { url: url, opts: opts };
+        this.onReady = typeof opts.onReady === 'function' ? opts.onReady : null;
         var kind = opts.kind || kindOf(url);
         if (this.doc) { try { this.doc.destroy(); } catch (e) { } this.doc = null; }
         this.token += 1;
@@ -986,6 +1033,11 @@
         detect: kindOf,
         label: function (kind) { return KIND_LABEL[kind] || ''; },
         previewOf: previewOf,
+        /* 低优先级后台预取（当前文件加载完之后，再预热同分类的 PPT/PDF 预览） */
+        prefetch: function (url) {
+            if (!url) return Promise.resolve();
+            return fetchAssetBytes(url, { type: 'application/pdf', priority: 'low' }).catch(function () { });
+        },
         formatSize: fmtSize,
         escape: esc
     };

@@ -278,7 +278,13 @@
             if (topics[i].group.dir + '/' + topics[i].topic.dir === decodeURIComponent(key)) { cursor = i; break; }
         }
         var cur = topics[cursor];
-        if (!cur) return;
+        var boot = document.getElementById('boot');
+        if (!cur) {
+            if (boot) boot.hidden = true;
+            var emptyEarly = document.getElementById('empty');
+            if (emptyEarly) emptyEarly.hidden = false;
+            return;
+        }
         var g = cur.group, t = cur.topic;
         document.title = t.title + ' · 学院蓝桥课程｜朝云暮辞';
 
@@ -317,6 +323,35 @@
         var empty = document.getElementById('empty');
         var dvHost = null, pcHost = null, viewer = null;
         var probData = null, probLoading = null;
+        var prefetchSeq = 0;
+
+        /* 当前这份 PPT/PDF 真正加载完之后，再按顺序低优先级预取同一分类里的其他资料 */
+        function prefetchSameCategory(btn) {
+            if (!btn || !window.DocViewer || !window.DocViewer.prefetch) return;
+            var group = btn.closest('.cc-tgroup');
+            var slot = group && group.getAttribute('data-slot');
+            if (slot !== 'slides' && slot !== 'notes') return;
+            var current = btn.getAttribute('data-url');
+            var queue = [];
+            tree.querySelectorAll('.cc-tgroup[data-slot="' + slot + '"] button[data-url]').forEach(function (b) {
+                var u = b.getAttribute('data-url');
+                if (!u || u === current) return;
+                var ext = (String(u).split('#')[0].split('?')[0].match(/\.([a-z0-9]+)$/i) || [])[1];
+                ext = ext ? ext.toLowerCase() : '';
+                var target = '';
+                if (ext === 'pptx' || ext === 'ppt' || ext === 'docx') target = window.DocViewer.previewOf(u);
+                else if (ext === 'pdf') target = u;
+                if (target && queue.indexOf(target) < 0) queue.push(target);
+            });
+            if (!queue.length) return;
+            var seq = ++prefetchSeq;
+            setTimeout(function () {
+                (function next(i) {
+                    if (seq !== prefetchSeq || i >= queue.length) return;
+                    window.DocViewer.prefetch(queue[i]).then(function () { next(i + 1); });
+                })(0);
+            }, 500);
+        }
 
         function ensureProbData() {
             if (probData) return Promise.resolve(probData);
@@ -348,6 +383,7 @@
             pcHost.hidden = which !== 'prob';
             viewerHost.classList.toggle('is-prob', which === 'prob');
             viewerHost.hidden = false;
+            if (boot) boot.hidden = true;
             if (empty) empty.hidden = true;
         }
 
@@ -362,9 +398,14 @@
         function openFile(btn, push) {
             var url = btn.getAttribute('data-url');
             var name = btn.getAttribute('data-name');
+            prefetchSeq += 1;
             mark(btn);
             showPanel('doc');
-            var opts = { title: name, preview: window.DocViewer.previewOf(url) };
+            var opts = {
+                title: name,
+                preview: window.DocViewer.previewOf(url),
+                onReady: function () { prefetchSameCategory(btn); }
+            };
             if (!viewer) viewer = window.DocViewer.mount(dvHost, Object.assign({ url: url }, opts));
             else viewer.load(url, opts);
             if (push !== false) pushQuery({ f: url, p: '', l: '' });
@@ -372,6 +413,7 @@
         }
 
         function openProblem(no, lang, push) {
+            prefetchSeq += 1;
             ensureProbData().then(function (list) {
                 var p = null;
                 for (var i = 0; i < list.length; i++) if (list[i].no === no) { p = list[i]; break; }
@@ -426,6 +468,7 @@
             if (firstFile) openFile(firstFile, false);
             else if (firstProb) openProblem(firstProb.getAttribute('data-no'), firstProb.getAttribute('data-lang'), false);
             else {
+                if (boot) boot.hidden = true;
                 if (empty) empty.hidden = false;
                 viewerHost.hidden = true;
             }
