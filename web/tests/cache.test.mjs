@@ -61,19 +61,19 @@ test('a failed cache read still allows the network response', async () => {
   const sw = worker(async () => publicResponse('network page'), [], true);
   assert.equal(await (await sw.fetch('/knowledge.html')).text(), 'network page');
 });
-test('immutable assets use cache and stalled network returns a visited page', async () => {
+test('immutable assets use cache and cached resources return immediately while the network stalls', async () => {
   let fetches = 0;
   const sw = worker(() => { fetches++; return new Promise(() => {}); }, [
     [origin + '/_astro/page.hash.js', publicResponse('asset', 'text/javascript')],
+    [origin + '/assets/records/study-store.js', publicResponse('runtime', 'text/javascript')],
     [origin + '/knowledge.html', publicResponse('saved page')],
   ]);
   assert.equal(await (await sw.fetch('/_astro/page.hash.js')).text(), 'asset');
   assert.equal(fetches, 0);
-  const response = sw.fetch('/knowledge.html');
-  await new Promise((done) => setImmediate(done));
-  assert.equal(sw.timers.length, 1);
-  sw.timers[0]();
-  assert.equal(await (await response).text(), 'saved page');
+  // 关键：命中缓存的普通脚本/页面不能等 3 秒，必须立刻返回，后台刷新另算。
+  assert.equal(await (await sw.fetch('/assets/records/study-store.js')).text(), 'runtime');
+  assert.equal(await (await sw.fetch('/knowledge.html')).text(), 'saved page');
+  assert.equal(sw.timers.length, 0);
 });
 test('invalid JSON never poisons a verified cache and public storage is bounded', async () => {
   for (const invalid of [publicResponse('<html>error</html>'), publicResponse('{', 'application/json')]) {

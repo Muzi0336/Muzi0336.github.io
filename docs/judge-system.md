@@ -177,11 +177,11 @@
 
 ## 8. Service Worker 与缓存
 
-站点只有**一套** Service Worker：`web/public/sw.js`（缓存名 `zyyc-web-public-7`），Astro 构建输出到 `/sw.js`，由 `web/src/layouts/Site.astro` 注册。旧静态站根 `sw.js`（`zyyc-static-*`）已在阶段 7 移除，不再双轨并存。
+站点只有**一套** Service Worker：`web/public/sw.js`（缓存名 `zyyc-web-public-8`），Astro 构建输出到 `/sw.js`，由 `web/src/layouts/Site.astro` 注册。旧静态站根 `sw.js`（`zyyc-static-*`）已在阶段 7 移除，不再双轨并存。
 
 | SW | 缓存名 | 服务对象 | 关键策略 |
 |---|---|---|---|
-| `web/public/sw.js`（构建产物 `/sw.js`） | `zyyc-web-public-7` | Astro 新站（全站唯一） | **无 install 预缓存**；页面导航缓存优先 + 后台静默更新；其他资源 network race（慢于 3s 先用缓存）；`/_astro/` 不可变缓存；JSON 响应校验；最多 160 条；activate 回收旧版 `zyyc-web-public-*` 与旧根站遗留 `zyyc-static-*`，保留无关第三方缓存 |
+| `web/public/sw.js`（构建产物 `/sw.js`） | `zyyc-web-public-8` | Astro 新站（全站唯一） | **无 install 预缓存**；命中缓存立即返回并在后台静默刷新（导航与静态资源一致）；`/_astro/` 不可变缓存；JSON 响应校验；最多 160 条；activate 回收旧版 `zyyc-web-public-*` 与旧根站遗留 `zyyc-static-*`，保留无关第三方缓存 |
 
 - 全站唯一 SW 由 `web/src/layouts/Site.astro` 注册 `/sw.js`；旧站 `assets/js/site.js` 的 SW 注册块已在阶段 7 移除，根目录不再保留 `sw.js`，`package-site.cjs` 根文件白名单同步删除该项。
 - 注册唯一性、旧根缓存与旧版新缓存回收、无关缓存保留、弱网 stalled 回退、离线回访与学习记录不丢，由 `web/tests/browser-cache.mjs` 端到端覆盖（隔离 origin 直接提供产物 SW，其余路径转发 astro preview）。
@@ -314,5 +314,5 @@ python problems/lanqiao/source/build/check_answers.py              # 423 分片 
 - 数据分片：`problems/lanqiao/data/judge/`、`problems/lanqiao/data/answers/`
 - 数据管线：`problems/lanqiao/source/build/{build_judge_samples,check_judge,build_answers,check_answers}.py`
 - 构建部署：`web/scripts/compat.mjs`、`web/package.json`、`.github/workflows/site.yml`
-- 缓存：`web/public/sw.js`（全站唯一 SW，`zyyc-web-public-7`，构建为 `/sw.js`）
+- 缓存：`web/public/sw.js`（全站唯一 SW，`zyyc-web-public-8`，构建为 `/sw.js`）
 - 计划与阶段记录：`docs/judge-overhaul-plan.md`

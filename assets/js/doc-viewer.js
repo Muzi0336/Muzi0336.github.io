@@ -21,6 +21,210 @@
     if (window.DocViewer) return;
 
     var BASE = '/assets/vendor/docviewer/';
+
+    /* GitHub Pages 直连在国内经常只有几十 KB/s。PDF 解析器与预览文件改为从本仓库的多个镜像里
+     * 择优下载，并落到 Cache Storage 里，第二次打开直接命中本地缓存。 */
+    var REPO = 'Muzi0336/Muzi0336.github.io';
+    var REV = 'main';
+    var SOURCES = [
+        { id: 'site', label: '本站', base: '' },
+        { id: 'raw', label: 'GitHub Raw', base: 'https://raw.githubusercontent.com/' + REPO + '/' + REV + '/' },
+        { id: 'gcore', label: 'jsDelivr', base: 'https://gcore.jsdelivr.net/gh/' + REPO + '@' + REV + '/' }
+    ];
+    var ASSET_CACHE = 'zyyc-doc-assets-v1';
+    var CACHE_MAX = 80;
+    var PROBE_PATH = '/assets/vendor/docviewer/katex/katex.min.css';
+    var PROBE_KEY = 'dv-src-rank-v1';
+    var PROBE_TTL = 10 * 60 * 1000;
+
+    function sourceUrl(src, path) {
+        if (!src.base) return path;
+        return src.base + String(path).replace(/^\/+/, '');
+    }
+
+    function cacheKeyOf(path) {
+        try { return new URL(path, location.origin).href; } catch (e) { return String(path); }
+    }
+
+    function cacheGet(path) {
+        if (!('caches' in window)) return Promise.resolve(null);
+        return caches.open(ASSET_CACHE)
+            .then(function (c) { return c.match(cacheKeyOf(path)); })
+            .then(function (res) { return res ? res.arrayBuffer() : null; })
+            .then(function (buf) { return buf && buf.byteLength ? buf : null; })
+            .catch(function () { return null; });
+    }
+
+    function cachePut(path, buf, type) {
+        if (!('caches' in window)) return Promise.resolve();
+        try {
+            var copy = new Blob([buf.slice(0)], { type: type || 'application/octet-stream' });
+            return caches.open(ASSET_CACHE).then(function (c) {
+                return c.put(cacheKeyOf(path), new Response(copy, {
+                    headers: { 'Content-Type': type || 'application/octet-stream' }
+                })).then(function () { return c.keys(); }).then(function (keys) {
+                    return Promise.all(keys.slice(0, Math.max(0, keys.length - CACHE_MAX)).map(function (k) {
+                        return c.delete(k);
+                    }));
+                });
+            }).catch(function () { });
+        } catch (e) { return Promise.resolve(); }
+    }
+
+    function probeSource(src) {
+        return new Promise(function (resolve, reject) {
+            var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+            var timer = setTimeout(function () {
+                if (ctrl) ctrl.abort();
+                reject(new Error('probe timeout'));
+            }, 5000);
+            fetch(sourceUrl(src, PROBE_PATH), {
+                cache: 'no-store',
+                credentials: src.base ? 'omit' : 'same-origin',
+                mode: src.base ? 'cors' : 'same-origin',
+                signal: ctrl ? ctrl.signal : undefined
+            }).then(function (res) {
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return res.arrayBuffer();
+            }).then(function (buf) {
+                clearTimeout(timer);
+                resolve({ src: src, bytes: buf.byteLength });
+            }).catch(function (err) {
+                clearTimeout(timer);
+                reject(err);
+            });
+        });
+    }
+
+    var rankPromise = null;
+    function rankSources() {
+        if (rankPromise) return rankPromise;
+        var cached = null;
+        try { cached = JSON.parse(sessionStorage.getItem(PROBE_KEY) || 'null'); } catch (e) { }
+        if (cached && cached.at && Date.now() - cached.at < PROBE_TTL && Array.isArray(cached.order)) {
+            var mapped = cached.order.map(function (id) {
+                for (var i = 0; i < SOURCES.length; i++) if (SOURCES[i].id === id) return SOURCES[i];
+                return null;
+            }).filter(Boolean);
+            if (mapped.length === SOURCES.length) {
+                rankPromise = Promise.resolve(mapped);
+                return rankPromise;
+            }
+        }
+        rankPromise = new Promise(function (resolve) {
+            var settled = false;
+            function finish(order) {
+                if (settled) return;
+                settled = true;
+                try { sessionStorage.setItem(PROBE_KEY, JSON.stringify({ at: Date.now(), order: order.map(function (s) { return s.id; }) })); } catch (e) { }
+                resolve(order);
+            }
+            SOURCES.forEach(function (src) {
+                probeSource(src).then(function () {
+                    var rest = SOURCES.filter(function (s) { return s.id !== src.id; });
+                    finish([src].concat(rest));
+                }, function () { });
+            });
+            setTimeout(function () {
+                if (settled) return;
+                finish(SOURCES.slice());
+            }, 2600);
+            /* 探测期间若全部失败，最多等 2.6 秒就按默认顺序先试，避免白屏。 */
+        });
+        return rankPromise;
+    }
+
+    function fetchFromSource(src, path, onProgress) {
+        return new Promise(function (resolve, reject) {
+            var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+            var settled = false;
+            var connectTimer = 0, stallTimer = 0, lastReport = 0;
+            function clearTimers() { clearTimeout(connectTimer); clearTimeout(stallTimer); }
+            function abort(err) {
+                if (settled) return;
+                settled = true;
+                clearTimers();
+                if (ctrl) { try { ctrl.abort(); } catch (e) { } }
+                reject(err);
+            }
+            function kickStall() {
+                clearTimeout(stallTimer);
+                stallTimer = setTimeout(function () { abort(new Error(src.label + ' 响应超时')); }, 10000);
+            }
+            connectTimer = setTimeout(function () { abort(new Error(src.label + ' 连接超时')); }, 7000);
+            kickStall();
+            fetch(sourceUrl(src, path), {
+                cache: 'no-store',
+                credentials: src.base ? 'omit' : 'same-origin',
+                mode: src.base ? 'cors' : 'same-origin',
+                signal: ctrl ? ctrl.signal : undefined
+            }).then(function (res) {
+                clearTimeout(connectTimer);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                var total = Number(res.headers.get('Content-Length')) || 0;
+                if (!res.body || !res.body.getReader) {
+                    return res.arrayBuffer().then(function (buf) {
+                        if (onProgress) onProgress(buf.byteLength, buf.byteLength);
+                        return buf;
+                    });
+                }
+                var reader = res.body.getReader();
+                var chunks = [], loaded = 0;
+                function pump() {
+                    kickStall();
+                    return reader.read().then(function (r) {
+                        if (settled) { try { reader.cancel(); } catch (e) { } return null; }
+                        if (r.done) {
+                            var out = new Uint8Array(loaded), off = 0;
+                            for (var i = 0; i < chunks.length; i++) { out.set(chunks[i], off); off += chunks[i].byteLength; }
+                            if (onProgress) onProgress(loaded, total);
+                            return out.buffer;
+                        }
+                        if (r.value && r.value.byteLength) {
+                            loaded += r.value.byteLength;
+                            chunks.push(r.value);
+                            var now = Date.now();
+                            if (onProgress && (now - lastReport > 120 || (total && loaded >= total))) {
+                                lastReport = now;
+                                onProgress(loaded, total);
+                            }
+                        }
+                        return pump();
+                    });
+                }
+                return pump();
+            }).then(function (buf) {
+                if (settled || !buf) return;
+                settled = true;
+                clearTimers();
+                resolve(buf);
+            }).catch(function (err) { abort(err); });
+        });
+    }
+
+    /* 取文件字节：Cache Storage → 最快镜像 → 失败自动换下一个镜像。 */
+    function fetchAssetBytes(path, opts) {
+        opts = opts || {};
+        return cacheGet(path).then(function (cached) {
+            if (cached) {
+                if (opts.onCached) opts.onCached(cached.byteLength);
+                return cached;
+            }
+            return rankSources().then(function (order) {
+                function tryNext(i, lastErr) {
+                    if (i >= order.length) throw lastErr || new Error('所有下载线路都不可用');
+                    var src = order[i];
+                    if (i > 0 && opts.onRetry) opts.onRetry(src);
+                    return fetchFromSource(src, path, opts.onProgress).then(function (buf) {
+                        return cachePut(path, buf, opts.type).then(function () { return buf; });
+                    }, function (err) {
+                        return tryNext(i + 1, err);
+                    });
+                }
+                return tryNext(0, null);
+            });
+        });
+    }
     var KIND_LABEL = {
         md: 'Markdown', pdf: 'PDF', docx: 'Word', pptx: '幻灯片', ppt: 'PPT',
         image: '图片', text: '文本', file: '文件'
@@ -78,14 +282,47 @@
         });
     }
 
+    var PDF_LIB = '/assets/vendor/docviewer/pdfjs/pdf.min.mjs';
+    var PDF_WORKER = '/assets/vendor/docviewer/pdfjs/pdf.worker.min.mjs';
+    var pdfWorkerUrl = '';
+    var libStatus = null;
+
+    function blobUrlOf(buf) {
+        return URL.createObjectURL(new Blob([buf], { type: 'text/javascript' }));
+    }
+
     function loadPdfLib() {
         return once('pdfjs', function () {
-            return import(BASE + 'pdfjs/pdf.min.mjs').then(function (mod) {
-                var lib = mod.getDocument ? mod : (mod.default || mod);
-                if (lib.GlobalWorkerOptions) {
-                    lib.GlobalWorkerOptions.workerSrc = BASE + 'pdfjs/pdf.worker.min.mjs';
-                }
-                return lib;
+            var got = { lib: 0, worker: 0 }, total = { lib: 0, worker: 0 };
+            function report() {
+                if (!libStatus) return;
+                var t = total.lib && total.worker ? total.lib + total.worker : 0;
+                libStatus(got.lib + got.worker, t);
+            }
+            return Promise.all([
+                fetchAssetBytes(PDF_LIB, {
+                    type: 'text/javascript',
+                    onProgress: function (l, t) { got.lib = l; if (t) total.lib = t; report(); }
+                }),
+                fetchAssetBytes(PDF_WORKER, {
+                    type: 'text/javascript',
+                    onProgress: function (l, t) { got.worker = l; if (t) total.worker = t; report(); }
+                })
+            ]).then(function (bufs) {
+                libStatus = null;
+                var libUrl = blobUrlOf(bufs[0]);
+                pdfWorkerUrl = blobUrlOf(bufs[1]);
+                return import(libUrl).then(function (mod) {
+                    try { URL.revokeObjectURL(libUrl); } catch (e) { }
+                    var lib = mod.getDocument ? mod : (mod.default || mod);
+                    if (lib.GlobalWorkerOptions) {
+                        lib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
+                    }
+                    return lib;
+                }, function (err) {
+                    try { URL.revokeObjectURL(libUrl); } catch (e) { }
+                    throw err;
+                });
             });
         });
     }
@@ -126,13 +363,6 @@
         var path = String(url || '').split('#')[0].split('?')[0];
         if (path.indexOf('/docs/') < 0) return '';
         return path.replace('/docs/', '/previews/').replace(/\.[^./]+$/, '.pdf');
-    }
-
-    function headOk(url) {
-        if (!url) return Promise.resolve(false);
-        return fetch(url, { method: 'HEAD', credentials: 'same-origin' })
-            .then(function (res) { return res.ok; })
-            .catch(function () { return false; });
     }
 
     function debounce(fn, ms) {
@@ -250,6 +480,7 @@
             if (!btn) return;
             var act = btn.getAttribute('data-act');
             if (act === 'full') self.toggleFull();
+            else if (act === 'refresh') self.reload();
             else if (act === 'zoom-out') self.setZoom(self.zoom / 1.25);
             else if (act === 'zoom-in') self.setZoom(self.zoom * 1.25);
             else if (act === 'zoom-fit') self.setZoom(1);
@@ -295,9 +526,32 @@
         else this.host.classList.toggle('dv-maximized');
     };
 
-    Viewer.prototype.setLoading = function (msg) {
+    Viewer.prototype.setLoading = function (msg, pct) {
         this.status.hidden = false;
-        this.status.innerHTML = '<span class="dv-spin"></span><span>' + esc(msg || '正在载入…') + '</span>';
+        var bar = '';
+        if (typeof pct === 'number' && isFinite(pct)) {
+            var w = Math.max(0, Math.min(100, pct));
+            bar = '<span class="dv-progress"><i style="width:' + w.toFixed(1) + '%"></i></span>';
+        }
+        this.status.innerHTML = '<span class="dv-spin"></span><span data-role="msg">' + esc(msg || '正在载入…') + '</span>' + bar;
+    };
+
+    Viewer.prototype.setProgress = function (label, loaded, total) {
+        var kb = function (n) {
+            if (n < 1048576) return Math.max(1, Math.round(n / 1024)) + ' KB';
+            return (n / 1048576).toFixed(1) + ' MB';
+        };
+        if (total && loaded <= total * 1.03) {
+            var pct = Math.min(100, loaded / total * 100);
+            this.setLoading(label + ' · ' + kb(loaded) + ' / ' + kb(total) + '（' + Math.round(pct) + '%）', pct);
+        } else {
+            this.setLoading(label + ' · 已下载 ' + kb(loaded));
+        }
+    };
+
+    Viewer.prototype.reload = function () {
+        if (!this._last) return;
+        this.load(this._last.url, this._last.opts);
     };
 
     Viewer.prototype.ready = function () {
@@ -319,7 +573,7 @@
         if (this.tabEl) this.tabEl.setAttribute('href', this.url || '#');
     };
 
-    Viewer.prototype.fail = function (err, hint) {
+    Viewer.prototype.fail = function (err, hint, showRetry) {
         this.stage.innerHTML =
             '<div class="dv-fallback">' +
                 '<b>' + esc(hint || '这个文件没能显示') + '</b>' +
@@ -327,37 +581,63 @@
                 '<span>可以先下载原文件，用本机 Office / WPS 打开。' +
                 (this.original ? ' <a href="' + esc(this.original) + '" download>下载 ' + esc(this.original.split('/').pop()) + '</a>' : '') +
                 '</span>' +
+                (showRetry !== false ? '<button type="button" class="dv-btn dv-retry" data-act="refresh">重新加载</button>' : '') +
             '</div>';
         this.ready();
     };
 
     /* ---------------- PDF（pdf.js 引擎 + 本站页面卡片） ---------------- */
 
-    Viewer.prototype.renderPdf = function (url, tag) {
+    Viewer.prototype.renderPdf = function (url, tag, failHint) {
         var self = this;
         var token = ++this.token;
         this.pages = [];
         this.clearPdf();
         this.setChrome('pdf', tag || 'PDF', '');
-        this.setLoading('正在排版…');
+        this.setLoading('正在准备 PDF 阅读器…');
+        libStatus = function (loaded, total) {
+            if (self.destroyed || token !== self.token) return;
+            self.setProgress('正在下载 PDF 阅读器', loaded, total);
+        };
 
         loadPdfLib()
             .then(function (lib) {
-                return lib.getDocument({
-                    url: url,
-                    cMapUrl: BASE + 'pdfjs/cmaps/',
-                    cMapPacked: true,
-                    standardFontDataUrl: BASE + 'pdfjs/standard_fonts/'
-                }).promise;
+                if (self.destroyed || token !== self.token) return null;
+                self.setLoading('正在连接文档…');
+                return fetchAssetBytes(url, {
+                    type: 'application/pdf',
+                    onCached: function (bytes) {
+                        if (self.destroyed || token !== self.token) return;
+                        self.setLoading('正在从本地缓存打开（' + (bytes / 1048576).toFixed(1) + ' MB）…');
+                    },
+                    onProgress: function (loaded, total) {
+                        if (self.destroyed || token !== self.token) return;
+                        self.setProgress('正在下载 PDF', loaded, total);
+                    },
+                    onRetry: function (src) {
+                        if (self.destroyed || token !== self.token) return;
+                        self.setLoading('当前线路不通，正在切换「' + src.label + '」…');
+                    }
+                }).then(function (buf) {
+                    if (self.destroyed || token !== self.token) return null;
+                    self.setLoading('正在解析 PDF（' + (buf.byteLength / 1048576).toFixed(1) + ' MB）…');
+                    return lib.getDocument({
+                        data: new Uint8Array(buf),
+                        cMapUrl: BASE + 'pdfjs/cmaps/',
+                        cMapPacked: true,
+                        standardFontDataUrl: BASE + 'pdfjs/standard_fonts/'
+                    }).promise;
+                });
             })
             .then(function (doc) {
+                if (!doc) return;
                 if (self.destroyed || token !== self.token) { try { doc.destroy(); } catch (e) { } return; }
                 self.doc = doc;
                 return self.buildPages(token);
             })
             .catch(function (err) {
                 if (self.destroyed || token !== self.token) return;
-                self.fail(err, 'PDF 载入失败');
+                self.fail(err, failHint || 'PDF 载入失败');
             });
     };
 
@@ -388,6 +668,9 @@
                 index += 1;
                 if (index > total) return Promise.resolve();
                 if (self.destroyed || token !== self.token) return Promise.resolve();
+                if (index === 1 || index % 8 === 0 || index === total) {
+                    self.setLoading('正在排版页面 ' + index + ' / ' + total + '…', index / total * 100);
+                }
                 return doc.getPage(index).then(function (p) {
                     var v = p.getViewport({ scale: self.baseScale * self.zoom });
                     var shell = document.createElement('div');
@@ -604,12 +887,8 @@
             this.fail(new Error('这里没有 ' + label + ' 的 PDF 预览。'), '这份 ' + label + ' 需要下载后查看');
             return;
         }
-        this.setLoading('正在打开排版预览…');
-        headOk(this.preview).then(function (ok) {
-            if (self.destroyed) return;
-            if (ok) self.renderPdf(self.preview, label + ' · PDF 预览');
-            else self.fail(new Error('预览文件缺失：' + self.preview), '这份 ' + label + ' 需要下载后查看');
-        });
+        /* 不再先发 HEAD 探测预览是否存在：多一次跨洋往返就多几秒，缺文件时下载阶段会报错。 */
+        this.renderPdf(self.preview, label + ' · PDF 预览', '这份 ' + label + ' 的预览没能载入，可下载原件查看');
     };
 
     Viewer.prototype.renderFile = function (url, kind) {
@@ -620,6 +899,7 @@
     Viewer.prototype.load = function (url, opts) {
         opts = opts || {};
         url = String(url || '');
+        this._last = { url: url, opts: opts };
         var kind = opts.kind || kindOf(url);
         if (this.doc) { try { this.doc.destroy(); } catch (e) { } this.doc = null; }
         this.token += 1;

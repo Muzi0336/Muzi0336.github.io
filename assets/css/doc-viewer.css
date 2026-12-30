@@ -117,9 +117,11 @@
     position: absolute;
     inset: 0;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: 10px;
+    padding: 0 24px;
     color: var(--dv-muted);
     font-size: 13.5px;
     background: var(--dv-bg);
@@ -127,6 +129,24 @@
 }
 
 .dv-status[hidden] { display: none; }
+
+.dv-progress {
+    flex: 0 0 100%;
+    max-width: 320px;
+    height: 4px;
+    border-radius: 99px;
+    background: var(--dv-line);
+    overflow: hidden;
+}
+
+.dv-progress i {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--dv-accent);
+    border-radius: inherit;
+    transition: width .18s linear;
+}
 
 .dv-spin {
     width: 15px;
@@ -275,6 +295,7 @@
 
 .dv-fallback b { font-size: 15px; color: var(--dv-ink); }
 .dv-fallback a { color: var(--dv-accent); border-bottom: 1px solid currentColor; }
+.dv-fallback .dv-retry { margin-top: 4px; border-color: var(--dv-line-2); color: var(--dv-ink); cursor: pointer; }
 
 /* ---------- Markdown（本站唯一自己排版的内容） ---------- */
 

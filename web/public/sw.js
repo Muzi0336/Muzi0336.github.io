@@ -1,7 +1,6 @@
 // Only public, same-origin GET resources enter this cache. No install-time crawl.
-const CACHE = "zyyc-web-public-7";
+const CACHE = "zyyc-web-public-8";
 const MAX_ENTRIES = 160;
-const SLOW_NETWORK_MS = 3000;
 self.addEventListener("activate", (event) =>
   event.waitUntil((async () => {
     // 统一为新站唯一 SW：回收旧根静态站缓存 zyyc-static-* 与旧版新站缓存。
@@ -78,20 +77,10 @@ self.addEventListener("fetch", (event) => {
         throw error;
       } })();
       if (!saved) return network;
-      // 页面导航：有缓存就直接渲染，网络结果在后台静默刷新缓存，
-      // 这样重复打开不再被一次跨洋往返挡住。
-      if (req.mode === "navigate") {
-        event.waitUntil(network.then(() => {}).catch(() => {}));
-        return saved;
-      }
-      // 其他资源：网络慢于 SLOW_NETWORK_MS 时才先用缓存。
+      // 命中缓存就立刻返回，网络在后台静默刷新。
+      // 之前非导航资源要等网络最多 3 秒才肯退回缓存，导致每个页面都被首屏阻塞脚本/样式拖住 3 秒。
       event.waitUntil(network.then(() => {}).catch(() => {}));
-      let timeout;
-      try {
-        return await Promise.race([network, new Promise((resolve) => {
-          timeout = setTimeout(() => resolve(saved), SLOW_NETWORK_MS);
-        })]);
-      } finally { clearTimeout(timeout); }
+      return saved;
     })(),
   );
 });
